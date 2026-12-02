@@ -15,7 +15,7 @@ for r in rows:
     if int(r["size"]) < a.min_size or r["name"] in skip:
         continue
     t = (ROOT / f"asm/nonmatchings/main/{r['name']}.s").read_text()
-    if "endlabel" not in t or "Handwritten" in t or "syscall" in t or ".word" in t or "%gp_rel" in t:
+    if "glabel" not in t or "endlabel" not in t or "Handwritten" in t or "syscall" in t or ".word" in t or "%gp_rel" in t:
         continue
     body = t[t.index("glabel"):t.index("endlabel")]
     out = []
