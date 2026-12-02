@@ -91,6 +91,8 @@ tell versions apart.
   verified by `make check`.
 - Whether a call becomes a tail call depends on the source: e.g. a callee
   returning `s8` into an `s32` return value keeps a normal call + frame.
+- Globals accessed as `lui/addiu base` + field offset (instead of a folded
+  `%lo(sym+off)`) were written through a local pointer: `u8 *p = D_xxx; p[off]`.
 - When C++ files are split out, the compiler's own DWARF2 unwind tables are
   dropped (`tools/fix_cc_asm.py`) because the originals are still in raw `.data`.
 - Build notes: VU0 macro instructions and `.L` jump labels are rewritten by
