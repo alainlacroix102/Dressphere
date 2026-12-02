@@ -3,10 +3,6 @@
 
 #include "common.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 /* Global variables referenced from decompiled C. Types are inferred from
    access width and may be refined as code is understood. */
 
@@ -147,6 +143,7 @@ extern s32 D_0037FFBC;
 extern u8 D_0037FFF0[];
 extern s32 D_00382B04;
 extern s32 D_0046B404;
+extern u8 D_0046C0F8[];
 extern u8 D_0046C4C8[];
 extern s32 D_0046E940;
 extern s32 D_0046E944;
@@ -173,7 +170,16 @@ extern u8 D_00483800[];
 extern u8 D_00483D38[];
 extern u8 D_00484880[];
 extern u8 D_00484A30[];
+extern u8 D_004874A0[];
+extern u8 D_00489998[];
+extern u8 D_00489A10[];
+extern u8 D_00489A68[];
+extern u8 D_0048A5B0[];
 extern s8 D_0048CEA1;
+extern u8 D_0048EC18[];
+extern u8 D_0048EC48[];
+extern u8 D_0048EC60[];
+extern u8 D_0048EC98[];
 extern u8 D_0048F350[];
 extern u8 D_00490158[];
 extern s8 D_00497980;
@@ -266,6 +272,7 @@ extern s8 D_0049B13F;
 extern s8 D_0049B140;
 extern s8 D_0049B1C0;
 extern s32 D_0049B1C4;
+extern u8 D_0049B1E8[];
 extern s8 D_0049B234;
 extern s8 D_0049B235;
 extern s32 D_0049B240;
@@ -331,6 +338,7 @@ extern s32 D_004B3138;
 extern s32 D_004B57BC;
 extern s32 D_004B57C0;
 extern s32 D_004B9930;
+extern u8 D_004BBC00[];
 extern s32 D_005185A8;
 extern u8 D_005186B0[];
 extern u8 D_005186F0[];
@@ -458,9 +466,5 @@ extern s32 D_005B4B74;
 extern u8 D_005B7E28[];
 extern u8 D_005B8CE8[];
 extern u8 D_005BC058[];
-
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* VARIABLES_H */

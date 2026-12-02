@@ -94,10 +94,40 @@ def delay_slot_only(name, op, args):
     return None
 
 
+FN = r"(func_[0-9A-F]{8})"
+
+
+def tail_call(name, ops, a):
+    """Frameless tail calls: `j callee` with arguments passed through or set in the delay slot.
+
+    Prototypes are recorded as "fn:<name>" entries so conflicting signatures are skipped.
+    """
+    if len(ops) == 1 and ops[0] == "j" and re.fullmatch(FN, a[0]):  # trailing nop was stripped
+        return f"void {name}(void) {{\n    {a[0]}();\n}}\n", {"fn:" + a[0]: "void (void)"}
+    if len(ops) == 2 and ops[0] == "j" and re.fullmatch(FN, a[0]):
+        f = a[0]
+        if ops[1] == "nop":
+            return f"void {name}(void) {{\n    {f}();\n}}\n", {"fn:" + f: "void (void)"}
+        m = re.fullmatch(r"\$4, \$0, " + IMM, a[1])
+        if ops[1] == "addiu" and m:
+            return f"void {name}(void) {{\n    {f}({num(m.group(1))});\n}}\n", {"fn:" + f: "void (s32)"}
+    if len(ops) == 3 and ops[0] == "lui" and ops[1] == "j" and ops[2] == "addiu" and re.fullmatch(FN, a[1]):
+        m1 = re.fullmatch(r"\$4, %hi\(" + SYM + r"\)", a[0])
+        m2 = re.fullmatch(r"\$4, \$4, %lo\(" + SYM + r"\)", a[2])
+        if m1 and m2 and m1.group(1) == m2.group(1):
+            s, f = m1.group(1), a[1]
+            return (f"void {name}(void) {{\n    {f}({s});\n}}\n",
+                    {s: "u8[]", "fn:" + f: "void (void *)"})
+    return None
+
+
 def propose(name, ins):
     """Return (c_code, {sym: type}) or None."""
     ops = [o for o, _ in ins]
     a = [x for _, x in ins]
+    r = tail_call(name, ops, a)
+    if r:
+        return r
     # return N
     if ops == ["jr", "addiu"] and a[0] == "$31":
         m = re.fullmatch(r"\$2, \$0, (-?0x[0-9A-Fa-f]+|-?\d+)", a[1])
@@ -158,11 +188,24 @@ def propose(name, ins):
     return None
 
 
+FUNCS = ROOT / "include" / "functions.h"
+PROTO = re.compile(r"^(\w+(?: \*)?) ?\*?(func_[0-9A-F]{8})\(([^)]*)\);", re.M)
+
+
 def load_vars():
     known = {}
     if VARS.exists():
         for m in re.finditer(r"^extern (\w+) (\w+)(\[\])?;", VARS.read_text(), re.M):
             known[m.group(2)] = m.group(1) + ("[]" if m.group(3) else "")
+    # Function prototypes already declared (functions.h and the top of main.c).
+    for p in (FUNCS, SRC):
+        if p.exists():
+            for m in PROTO.finditer(p.read_text()):
+                known["fn:" + m.group(2)] = f"{m.group(1).strip()} ({m.group(3)})"
+    # Functions already defined in C with a different signature can't be redeclared.
+    for m in re.finditer(r"^(\w+(?: \*)?) ?\*?(func_[0-9A-F]{8})\(([^)]*)\) \{", SRC.read_text(), re.M):
+        params = ", ".join(re.sub(r"\s*\barg\d+$", "", x.strip()) for x in m.group(3).split(","))
+        known.setdefault("fn:" + m.group(2), f"{m.group(1).strip()} ({params})")
     return known
 
 
@@ -190,6 +233,10 @@ def main():
         if not p:
             continue
         code, syms = p
+        # The function's own signature must agree with how others call it.
+        m = re.match(r"(\w+(?: \*)?) ?\*?(func_[0-9A-F]{8})\(([^)]*)\) \{", code)
+        params = ", ".join(re.sub(r"\s*\barg\d+$", "", x.strip()) for x in m.group(3).split(","))
+        syms = dict(syms, **{"fn:" + r["name"]: f"{m.group(1).strip()} ({params})"})
         if any(known.get(s, new_vars.get(s, t)) != t for s, t in syms.items()):
             continue  # type conflict with an existing declaration
         for s, t in syms.items():
@@ -207,9 +254,24 @@ def main():
         src = src.replace(f'INCLUDE_ASM("asm/nonmatchings/main", {n});\n', c, 1)
     if '#include "variables.h"' not in src:
         src = src.replace('#include "common.h"\n', '#include "common.h"\n#include "variables.h"\n', 1)
+    if '#include "functions.h"' not in src:
+        src = src.replace('#include "variables.h"\n', '#include "variables.h"\n#include "functions.h"\n', 1)
     SRC.write_text(src)
 
-    allv = dict(known, **new_vars)
+    # Function prototypes go to include/functions.h (only ones not declared elsewhere).
+    existing = FUNCS.read_text() if FUNCS.exists() else ""
+    protos = [l for l in existing.splitlines() if PROTO.match(l)]
+    for k, sig in new_vars.items():
+        if k.startswith("fn:"):
+            ret, ps = re.fullmatch(r"(.+?) \((.*)\)", sig).groups()
+            protos.append(f"{ret} {k[3:]}({ps});")
+    protos.sort(key=lambda l: PROTO.match(l).group(2))
+    FUNCS.write_text("\n".join(["#ifndef FUNCTIONS_H", "#define FUNCTIONS_H", "", '#include "common.h"', "",
+                                "/* Prototypes of functions called from decompiled C. Signatures are",
+                                "   only as precise as the call sites verified so far. */", ""]
+                               + protos + ["", "#endif /* FUNCTIONS_H */", ""]))
+
+    allv = {k: v for k, v in dict(known, **new_vars).items() if not k.startswith("fn:")}
     lines = ["#ifndef VARIABLES_H", "#define VARIABLES_H", "", '#include "common.h"', "",
              "/* Global variables referenced from decompiled C. Types are inferred from",
              "   access width and may be refined as code is understood. */", ""]

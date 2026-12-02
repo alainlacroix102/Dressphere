@@ -4,7 +4,7 @@ A work-in-progress decompilation of **Final Fantasy X-2 (USA, PS2, `SLUS_206.72`
 
 Goals:
 1. **Matching decompilation** — C source that compiles back to a byte-identical
-   `SLUS_206.72` with the original toolchain (Sony EE-GCC 2.9-ee-991111 in C++ mode, SDK 2.3.x).
+   `SLUS_206.72` with the original toolchain (Sony EE-GCC 2.9-ee-991111, SDK 2.3.x).
    Matching is the proof that each function is decompiled *correctly*.
 2. **Moddability** — once code is in C, gameplay can be changed freely.
 3. **Native port** — later, replace the PS2 hardware layers (GS/VU/IOP/SIF/CDVD)
@@ -63,7 +63,9 @@ No public FFX-2 decompilation existed as of 2026-12; related projects
 
 ## Compiler identification
 
-Game code is built as **C++ with EE-GCC `2.9-ee-991111`, `-O2 -G0`** (`cc1plus`).
+Game code is built with **EE-GCC `2.9-ee-991111`, `-O2 -G0`**, mostly as **C** (`cc1`).
+Only 97 functions (0x12DBE8–0x33C8B8, listed in `config/cxx_functions.txt` by
+`tools/parse_eh.py`) have DWARF2 unwind entries in `.data`, i.e. were C++ with exceptions.
 Evidence, from compiling test functions and comparing against the original:
 
 | Behaviour in the original | 2.96-ee-001003 | 3.2-ee | 2.9-ee-990721 | 2.9-ee-991111-01 | **2.9-ee-991111** |
@@ -73,7 +75,8 @@ Evidence, from compiling test functions and comparing against the original:
 | `nop` before short-loop branches (R5900 errata; 370 loops) | – | – | no | yes | **yes** |
 | No `nop,nop` before `div.s` after a call (10 cases) | – | – | yes | no | **yes** |
 | DWARF2 unwind CIE in `.data` (5 copies, one per C++ file) | – | – | C++ only | C++ only | **C++ only** |
-| 4 sampled framed functions match (as C++ with exceptions) | 1/4 | 0/4 | 4/4 | 4/4 | **4/4** |
+| 4 sampled framed functions match (as C) | 1/4 | 0/4 | 4/4 | 4/4 | **4/4** |
+| Frameless tail calls (`j func`) in C (186 in the original) | no | no | yes | yes | **yes** |
 
 `2.9-ee-991111a` generates identical code in every test so far. The Windows-only
 SN Systems 2.95.x builds in the archive have not been tested (they need Wine).
@@ -86,8 +89,10 @@ tell versions apart.
   (SHA1 `183475f01ab99b5760dd7160614f4da6ec2ff87f` for the loadable image).
 - The first 314 decompiled functions are empty functions (`void f(void) {}`),
   verified by `make check`.
-- The compiler's own DWARF2 unwind tables are dropped (`tools/fix_cc_asm.py`)
-  because the original tables are still in the raw `.data`.
+- Whether a call becomes a tail call depends on the source: e.g. a callee
+  returning `s8` into an `s32` return value keeps a normal call + frame.
+- When C++ files are split out, the compiler's own DWARF2 unwind tables are
+  dropped (`tools/fix_cc_asm.py`) because the originals are still in raw `.data`.
 - Build notes: VU0 macro instructions and `.L` jump labels are rewritten by
   `tools/fix_vu_asm.py`, and section alignment by `tools/patch_ld.py`; both run
   automatically in `make split`.
