@@ -96,7 +96,14 @@ def main():
             d = d.strip()
             sym = re.match(r"(D_[0-9A-F]+)", d)
             if sym:
-                vars_[sym.group(1)] = f"extern {m.group(1)} {d};"
+                new = f"extern {m.group(1)} {d};"
+                old = vars_.get(sym.group(1))
+                if old and old != new:
+                    # Other decompiled code depends on the existing type; changing it can
+                    # silently alter their output. Keep it and let the build decide.
+                    print(f"WARNING: scratch declares `{new}` but variables.h has `{old}` (kept existing)")
+                    continue
+                vars_[sym.group(1)] = new
     rewrite_header(VARS, "VARIABLES_H", "", [vars_[k] for k in sorted(vars_, key=lambda s: int(s[2:], 16))], isvar)
     print(f"applied {len(applied)} functions")
 
