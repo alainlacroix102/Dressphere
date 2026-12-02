@@ -93,6 +93,8 @@ tell versions apart.
   returning `s8` into an `s32` return value keeps a normal call + frame.
 - Globals accessed as `lui/addiu base` + field offset (instead of a folded
   `%lo(sym+off)`) were written through a local pointer: `u8 *p = D_xxx; p[off]`.
+- "Call and return" wrappers (frame + `jal` instead of a bare `j`) appear when
+  the callee returns a narrower type (`u16`/`s8`) than the wrapper's `s32`.
 - When C++ files are split out, the compiler's own DWARF2 unwind tables are
   dropped (`tools/fix_cc_asm.py`) because the originals are still in raw `.data`.
 - Build notes: VU0 macro instructions and `.L` jump labels are rewritten by
