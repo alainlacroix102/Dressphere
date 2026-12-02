@@ -23,14 +23,22 @@ See [PROGRESS.md](PROGRESS.md) for history.
 
 ## Setup
 
-Requirements (Debian/Ubuntu): `mame-tools git python3-pip python3-venv p7zip-full binutils-mips-linux-gnu`
+Requirements (Debian/Ubuntu): `mame-tools git python3-pip python3-venv p7zip-full binutils-mips-linux-gnu gcc`
+(EE-GCC 2.96 is a 32-bit x86 Linux binary.)
 
 ```bash
 tools/setup.sh "/path/to/Final Fantasy X-2 (USA, Canada).chd"
 ```
 
 This extracts `SLUS_206.72`, verifies it (SHA1 `1cde3cd6d36e0a6ff6ac3d10b2ff6b4d74a6073e`),
-and splits it with [splat](https://github.com/ethteck/splat) into `asm/` and `src/`.
+splits it with [splat](https://github.com/ethteck/splat) into `asm/` and `src/`, and downloads
+Sony EE-GCC 2.96 from the [decomp.me compiler archive](https://github.com/decompme/compilers).
+
+Then build and verify:
+
+```bash
+make check   # rebuilds SLUS_206.72 and confirms it is byte-identical to the original
+```
 
 ## Workflow
 
@@ -55,7 +63,11 @@ No public FFX-2 decompilation existed as of 2026-12; related projects
 
 ## Status / caveats
 
-- The 314 "decompiled" functions so far are empty functions (`jr $ra; nop`)
-  emitted as `void f(void) {}` by splat. They will be confirmed byte-matching
-  once the matching compiler build (`make check`) is in place.
+- `make check` passes: the full executable rebuilds byte-identical
+  (SHA1 `183475f01ab99b5760dd7160614f4da6ec2ff87f` for the loadable image).
+- The first 314 decompiled functions are empty functions (`void f(void) {}`),
+  compiled from C by EE-GCC 2.96 and verified by `make check`.
+- Build notes: VU0 macro instructions and `.L` jump labels are rewritten by
+  `tools/fix_vu_asm.py`, and section alignment by `tools/patch_ld.py`; both run
+  automatically in `make split`.
 - Game data overlays and IOP modules (`*.IRX`) are not yet covered.

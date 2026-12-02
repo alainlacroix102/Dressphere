@@ -20,5 +20,6 @@ if [ ! -x .venv/bin/python ]; then
   python3 -m venv --without-pip .venv
   pip3 --python .venv/bin/python install -r requirements.txt
 fi
-.venv/bin/python -m splat split ffx2.yaml
+make split
+tools/get_compiler.sh
 echo "Setup complete."
