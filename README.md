@@ -52,6 +52,8 @@ make check   # rebuilds SLUS_206.72 and confirms it is byte-identical to the ori
 - splat never overwrites an existing `src/*.c`; rename functions with a tool,
   not by re-splitting.
 
+See [docs/WORKFLOW.md](docs/WORKFLOW.md) for the batch decompilation workflow.
+
 ## Naming sources
 
 | Source | Method | Count |

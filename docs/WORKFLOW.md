@@ -1,0 +1,67 @@
+# Decompilation workflow (for continuing the work)
+
+This is the batch loop used so far. Every step is verified by `make check`
+(byte-identical rebuild of `SLUS_206.72`). Never commit `iso/`, `asm/`,
+`build/`, `tools/compilers/` or any game data.
+
+## Setup check (fresh session)
+
+```bash
+cd /home/andrew/Documents/Dresssphere
+git pull
+make -j8 check            # must print "OK: build/SLUS_206.72.rom matches ..."
+```
+
+If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canada).chd"`
+(then `make check`). The compiler is EE-GCC 2.9-ee-991111 (`tools/get_compiler.sh`).
+
+## One batch
+
+1. **List candidates** (smallest remaining functions, skipping deferred ones):
+   ```bash
+   python3 tools/next_funcs.py 45 --skip $(paste -sd, config/deferred_functions.txt) > build/next.txt
+   ```
+2. **Generate wrappers** (7-instruction call-and-return shape):
+   ```bash
+   python3 tools/gen_wrappers.py build/next.txt > /tmp/…/bNw.c
+   ```
+   If it prints `NOTE: retype func_X to s32`, change that prototype in
+   `include/functions.h` by hand before applying.
+3. **Write the rest by hand** into a scratch file (one function per line is
+   fine; put `typedef`s, `extern` variables and callee prototypes at the top).
+   Check existing declarations in `include/variables.h` / `include/functions.h`
+   first and reuse their types.
+4. **Pre-check**: `python3 tools/try_c.py scratch.c` (MATCH/diff per function;
+   `--show all` for side-by-side). For multi-store functions:
+   `python3 tools/permute_stmts.py scratch.c func_X [--keep-last N]`.
+5. **Apply**: back up, then
+   ```bash
+   python3 tools/apply_batch.py scratch.c
+   python3 tools/fix_passthrough.py      # propagates new signatures through pass-through wrappers
+   make -j8 check && python3 tools/diff_funcs.py
+   ```
+   Heed `WARNING` lines (signature/type clashes). If `fix_passthrough.py` says
+   "fix by hand", the caller is a conditional call: give it the extra parameter
+   and forward it (same machine code).
+6. Functions that won't match: remove them from the scratch file and append
+   them to `config/deferred_functions.txt` (one per line).
+7. **Commit**: `make progress`, then commit (end the message with
+   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`) and `git push`.
+
+## Matching techniques learned (EE-GCC 2.9)
+
+- Two stores at the end of a function: the first source statement goes to the
+  `jr` delay slot. More stores: use `permute_stmts.py`.
+- Global struct fields addressed as `lui/addiu base` + offset: go through a
+  local pointer (`u8 *p = D_xxx; p[off]`).
+- Call-and-return wrappers: `s32 r = g(); return r;` (or a narrower callee
+  return type). A direct `return g();` of the same type becomes a tail call.
+- Flag tests matching `and` + `sltiu`: write `if (x & bit) return 0; return 1;`.
+- `0xFFFFFFFF` / `0xFFFFFFC0` built with `lui/ori`: the value is `u32`.
+- Min/max clamps: chains of in-place `if (a < b) a = b;`.
+- Unsigned byte reads of variables declared `s8`: cast at the use
+  (`*(u8 *)&D_x`); `apply_batch.py` never changes existing variable types.
+- Float zero stored via `mtc1 $0`: use a local `f32 z = 0.0f`.
+- Region 0x315000–0x31D000 (unfilled delay slots) and functions followed by
+  extra file-boundary padding are skipped automatically by `next_funcs.py`.
+- Vector-unit (`cfc2`/`ctc2`/`sqc2`/`v*`) functions stay as assembly.
