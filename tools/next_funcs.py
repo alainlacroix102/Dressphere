@@ -17,6 +17,11 @@ for r in rows:
     t = (ROOT / f"asm/nonmatchings/main/{r['name']}.s").read_text()
     if "glabel" not in t or "endlabel" not in t or "Handwritten" in t or "syscall" in t or ".word" in t or "%gp_rel" in t:
         continue
+    # Extra nops after endlabel beyond 8-byte alignment mark an original file
+    # boundary; C can't reproduce that padding yet, so leave those as asm.
+    tail = t[t.index("endlabel"):].count("*/")
+    if tail * 4 > (8 - int(r["size"]) % 8) % 8:
+        continue
     body = t[t.index("glabel"):t.index("endlabel")]
     out = []
     for l in body.split("\n")[1:]:
