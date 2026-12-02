@@ -36,6 +36,7 @@ $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CPP) $(CPPFLAGS) $< -o $(BUILD)/$*.i
 	$(CC1) $(CC1FLAGS) $(BUILD)/$*.i -o $(BUILD)/$*.s
+	python3 tools/fix_cc_asm.py $(BUILD)/$*.s
 	$(AS) $(ASFLAGS) $(BUILD)/$*.s -o $@
 
 $(BUILD)/%.o: %.s
