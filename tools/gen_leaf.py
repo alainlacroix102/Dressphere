@@ -46,6 +46,54 @@ def num(s):
     return int(s, 0)
 
 
+IMM = r"(-?0x[0-9A-Fa-f]+|-?\d+)"
+ARGS = {"$4": 0, "$5": 1, "$6": 2, "$7": 3}
+
+
+def params(n, last=None):
+    """Parameter list arg0..arg{n-1}: void * by default, `last` type for the final one."""
+    ps = ["void *arg%d" % i for i in range(n)]
+    if last and ps:
+        ps[-1] = f"{last} arg{n - 1}"
+    return ", ".join(ps) or "void"
+
+
+def delay_slot_only(name, op, args):
+    """`jr $ra` with a single instruction in its delay slot."""
+    if op == "daddu" and args == "$2, $0, $0":
+        return f"s32 {name}(void) {{\n    return 0;\n}}\n"
+    m = re.fullmatch(r"\$2, \((0x[0-9A-Fa-f]+) >> 16\)", args)
+    if op == "lui" and m:
+        return f"s32 {name}(void) {{\n    return {m.group(1)};\n}}\n"
+    m = re.fullmatch(r"\$2, \$4, " + IMM, args)
+    if m:
+        v = num(m.group(1))
+        if op == "sll":
+            return f"s32 {name}(s32 arg0) {{\n    return arg0 << {v};\n}}\n"
+        if op == "andi":
+            return f"s32 {name}(s32 arg0) {{\n    return arg0 & {v:#x};\n}}\n"
+        if op == "addiu":
+            return f"s32 {name}(s32 arg0) {{\n    return arg0 + {v:#x};\n}}\n"
+    # load from a field of argN
+    m = re.fullmatch(r"(\$2|\$f0), " + IMM + r"\((\$[4-7])\)", args)
+    if m and op in LOADS and (op == "lwc1") == (m.group(1) == "$f0"):
+        t, off, i = LOADS[op], num(m.group(2)), ARGS[m.group(3)]
+        rt = "f32" if t == "f32" else "s32"
+        return (f"{rt} {name}({params(i + 1)}) {{\n"
+                f"    return *({t} *)((u8 *)arg{i} + {off:#x});\n}}\n")
+    # store argN (or float arg) into a field of arg0
+    m = re.fullmatch(r"(\$[5-7]|\$f12), " + IMM + r"\(\$4\)", args)
+    if m and op in STORES and (op == "swc1") == (m.group(1) == "$f12"):
+        t, off = STORES[op], num(m.group(2))
+        if t == "f32":
+            return (f"void {name}(void *arg0, f32 arg1) {{\n"
+                    f"    *(f32 *)((u8 *)arg0 + {off:#x}) = arg1;\n}}\n")
+        i = ARGS[m.group(1)]
+        return (f"void {name}({params(i + 1, PARAM[t])}) {{\n"
+                f"    *({t} *)((u8 *)arg0 + {off:#x}) = arg{i};\n}}\n")
+    return None
+
+
 def propose(name, ins):
     """Return (c_code, {sym: type}) or None."""
     ops = [o for o, _ in ins]
@@ -58,6 +106,10 @@ def propose(name, ins):
     # return a0
     if ops == ["jr", "daddu"] and a == ["$31", "$2, $4, $0"]:
         return f"s32 {name}(s32 arg0) {{\n    return arg0;\n}}\n", {}
+    if len(ops) == 2 and ops[0] == "jr" and a[0] == "$31":
+        r = delay_slot_only(name, ops[1], a[1])
+        if r:
+            return r, {}
     # return ((T*)arg0)[off]
     if len(ops) == 2 and ops[0] == "jr" and a[0] == "$31" and ops[1] in LOADS and ops[1] != "lwc1":
         m = re.fullmatch(r"\$2, (-?0x[0-9A-Fa-f]+|-?\d+)\(\$4\)", a[1])
