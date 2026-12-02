@@ -10,6 +10,7 @@ typedef unsigned int       u32;
 typedef signed long        s64;  /* EE eabi64: long is 64-bit */
 typedef unsigned long      u64;
 typedef float              f32;
+typedef unsigned int       u128 __attribute__((mode(TI)));  /* EE 128-bit GPR (lq/sq) */
 
 #ifndef NULL
 #define NULL ((void*)0)

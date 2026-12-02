@@ -78,7 +78,13 @@ def main():
     cur = {FN.search(l).group(0): l for l in FUNCS.read_text().splitlines() if isproto(l)}
     own = {FN.search(p).group(0): p for p in protos[:len(applied)]}
     for p in protos[len(applied):]:
-        cur.setdefault(FN.search(p).group(0), p)
+        k = FN.search(p).group(0)
+        if k in cur and cur[k] != p:
+            print(f"WARNING: scratch declares `{p}` but functions.h has `{cur[k]}` (kept existing)")
+        cur.setdefault(k, p)
+    for k, p in own.items():
+        if k in cur and cur[k] != p:
+            print(f"WARNING: {k} redefined as `{p}`, was `{cur[k]}`: existing callers may need updating")
     cur.update(own)
     rewrite_header(FUNCS, "FUNCTIONS_H", "", [cur[k] for k in sorted(cur)], isproto)
 
