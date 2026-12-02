@@ -26,6 +26,52 @@ DELAY = {
 }
 
 
+REG = {f"${r}": r - 4 for r in range(4, 12)}  # $a0-$a3, $t0-$t3 -> argument index (EABI)
+IMM = r"(-?0x[0-9A-Fa-f]+|-?\d+)"
+
+
+def generic_delay(ds):
+    """One argument set in the delay slot: constant, copy, offset or field load.
+
+    Returns (wrapper params, callee args, callee param types) or None.
+    """
+    m = re.fullmatch(r"(addiu|ori) (\$\d+), \$0, " + IMM, ds) or re.fullmatch(r"daddu (\$\d+), \$0, \$0", ds)
+    if m:
+        r = REG.get(m.group(2) if m.lastindex == 3 else m.group(1))
+        val = int(m.group(3), 0) if m.lastindex == 3 else 0
+        expr = {r: f"{val:#x}" if abs(val) > 9 else str(val)}
+        hi = r
+    elif re.fullmatch(r"daddu (\$\d+), (\$\d+), \$0", ds):
+        a, b = re.fullmatch(r"daddu (\$\d+), (\$\d+), \$0", ds).groups()
+        r, s = REG.get(a), REG.get(b)
+        if r is None or s is None:
+            return None
+        expr, hi = {r: f"arg{s}"}, max(r, s)
+    elif re.fullmatch(r"addiu (\$\d+), (\$\d+), " + IMM, ds):
+        a, b, v = re.fullmatch(r"addiu (\$\d+), (\$\d+), " + IMM, ds).groups()
+        r, s = REG.get(a), REG.get(b)
+        if r is None or s is None:
+            return None
+        expr, hi = {r: f"arg{s} + {int(v, 0):#x}"}, max(r, s)
+    elif re.fullmatch(r"lw (\$\d+), " + IMM + r"\((\$\d+)\)", ds):
+        a, off, b = re.fullmatch(r"lw (\$\d+), " + IMM + r"\((\$\d+)\)", ds).groups()
+        r, s = REG.get(a), REG.get(b)
+        if r is None or s is None:
+            return None
+        expr, hi = {r: f"*(s32 *)((u8 *)arg{s} + {int(off, 0):#x})"}, max(r, s)
+    else:
+        return None
+    if r is None:
+        return None
+    # The wrapper receives args 0..r-1 untouched, plus the source argument S if one is read.
+    srcs = [int(x) for x in re.findall(r"arg(\d+)", expr[r])]
+    nparams = max([r] + [s + 1 for s in srcs])
+    sig = ", ".join(f"s32 arg{i}" for i in range(nparams)) or "void"
+    call = ", ".join(expr.get(i, f"arg{i}") for i in range(r + 1))
+    gargs = ", ".join(["s32"] * (r + 1))
+    return sig, call, gargs
+
+
 def proto(name):
     """(return type, param list) from functions.h, else from the C definition in main.c."""
     m = re.search(r"^(\w+(?: \w+)*)\s*(\**)" + name + r"\(([^)]*)\);", HDR, re.M)
@@ -41,18 +87,44 @@ def is_asm(name):
     return f'INCLUDE_ASM("asm/nonmatchings/main", {name});' in SRC
 
 
+def known_arity(lines):
+    """Largest argument count implied for each callee by argument-setting wrappers in this batch."""
+    ar = {}
+    for line in lines:
+        m = re.match(r"## \w+ 28: .* ; jal +(\w+) ; (.*?) ; ld +\$31", line.strip())
+        if m:
+            g_ = generic_delay(re.sub(r"\s+", " ", m.group(2).strip()))
+            if g_:
+                ar[m.group(1)] = max(ar.get(m.group(1), 0), len(g_[2].split(",")))
+    return ar
+
+
 def main():
     protos, defs = {}, []
-    for line in Path(sys.argv[1]).read_text().splitlines():
+    lines = Path(sys.argv[1]).read_text().splitlines()
+    arity = known_arity(lines)
+    for line in lines:
         m = re.match(r"## (\w+) 28: addiu +\$29, \$29, -0x10 ; sd +\$31, 0x0\(\$29\) ; jal +(\w+) ; (.*?) ; "
                      r"ld +\$31, 0x0\(\$29\) ; (jr +\$31|j +(\w+)) ; addiu +\$29, \$29, 0x10$", line.strip())
         if not m:
             continue
         n, g, ds, _, h = m.groups()
         ds = re.sub(r"\s+", " ", ds.strip())
-        if ds not in DELAY:
-            continue
-        sig, call, gargs = DELAY[ds]
+        if ds in DELAY:
+            sig, call, gargs = DELAY[ds]
+        else:
+            g_ = generic_delay(ds)
+            if not g_:
+                continue
+            sig, call, gargs = g_
+            pp = proto(g)
+            if pp and pp[1].strip() not in ("void", "") and len(pp[1].split(",")) != len(gargs.split(",")):
+                continue  # existing prototype has a different arity
+            if pp and pp[1].strip() not in ("void", ""):
+                # cast arguments to the callee's declared pointer parameter types
+                ts = [t.strip() for t in pp[1].split(",")]
+                parts = [x.strip() for x in call.split(",")]
+                call = ", ".join(f"({t}){x}" if "*" in t else x for t, x in zip(ts, parts))
         p = proto(g)
         if h:  # call G, then tail-call H
             if ds != "nop":
@@ -78,6 +150,14 @@ def main():
                 call = ", ".join(f"arg{i}" for i in range(len(ts)))
         else:
             ret = "s32"
+            if ds == "nop" and g in arity:
+                # pass-through to a callee that another wrapper shows takes N arguments
+                k = arity[g]
+                sig = ", ".join(f"s32 arg{i}" for i in range(k))
+                call = ", ".join(f"arg{i}" for i in range(k))
+                gargs = ", ".join(["s32"] * k)
+            elif g in arity:
+                gargs = ", ".join(["s32"] * arity[g])
             protos.setdefault(g, f"s32 {g}({gargs or 'void'});")
         defs.append(f"{ret} {n}({sig}) {{ {ret} r = {g}({call}); return r; }}")
     print("typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;")
