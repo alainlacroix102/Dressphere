@@ -3,6 +3,10 @@
 
 #include "common.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Global variables referenced from decompiled C. Types are inferred from
    access width and may be refined as code is understood. */
 
@@ -454,5 +458,9 @@ extern s32 D_005B4B74;
 extern u8 D_005B7E28[];
 extern u8 D_005B8CE8[];
 extern u8 D_005BC058[];
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* VARIABLES_H */

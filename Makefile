@@ -1,6 +1,8 @@
 PYTHON   ?= .venv/bin/python
 CROSS    ?= mips-linux-gnu-
-CC1      := tools/compilers/ee-gcc2.96/lib/gcc-lib/ee/2.96-ee-001003-1/cc1
+# FFX-2 game code was built as C++ with Sony EE-GCC 2.9 (see README).
+COMPILER ?= ee-gcc2.9-991111
+CC1      := $(firstword $(wildcard tools/compilers/$(COMPILER)/lib/gcc-lib/ee/*/cc1plus))
 CPP      := cpp
 AS       := $(CROSS)as
 LD       := $(CROSS)ld
@@ -13,7 +15,7 @@ ELF      := $(BUILD)/$(TARGET).elf
 ROM      := $(BUILD)/$(TARGET).rom
 BASEROM  := iso/$(TARGET).rom
 
-CPPFLAGS := -undef -nostdinc -P -Iinclude -Isrc -D__GNUC__=2 -D__mips__ -D_LANGUAGE_C
+CPPFLAGS := -undef -nostdinc -P -Iinclude -Isrc -D__GNUC__=2 -D__mips__ -D__cplusplus=1 -D_LANGUAGE_C_PLUS_PLUS
 CC1FLAGS := -quiet -O2 -G0
 ASFLAGS  := -EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -Iinclude
 

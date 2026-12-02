@@ -1,6 +1,13 @@
 #include "common.h"
 #include "variables.h"
 
+extern "C" {
+
+s32 func_00127238(void);
+void *func_00104780(void *);
+void func_0011C958(s32, s32);
+void func_00102E88(s32);
+
 INCLUDE_ASM("asm/nonmatchings/main", func_00100000);
 
 INCLUDE_ASM("asm/nonmatchings/main", _start);
@@ -13,7 +20,10 @@ s32 func_00100108(void) {
     return D_00497982;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00100118);
+void func_00100118(void) {
+    s32 *p = &D_00351480;
+    *p = func_00127238();
+}
 
 s32 func_00100140(void) {
     return D_00497980;
@@ -280,7 +290,9 @@ void func_001046A8(void) {
     D_00497B58 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001046B8);
+void func_001046B8(void *arg0, s32 arg1) {
+    *(s32 *)((u8 *)func_00104780(arg0) + 0x1A8) = arg1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001046E0);
 
@@ -314,7 +326,9 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001056E0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00105748);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00105810);
+void func_00105810(s32 arg0) {
+    func_0011C958(1, arg0);
+}
 
 s32 func_00105830(void) {
     return D_003543C8;
@@ -375,7 +389,9 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001065A0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00106628);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001066A0);
+void func_001066A0(s32 arg0) {
+    func_00102E88((arg0 >> 12) & 0xF);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001066C0);
 
@@ -27222,3 +27238,5 @@ INCLUDE_ASM("asm/nonmatchings/main", func_003512A8);
 INCLUDE_ASM("asm/nonmatchings/main", func_003512D0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00351330);
+
+} /* extern "C" */

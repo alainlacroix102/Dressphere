@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Fix up EE-GCC compiler output so modern GNU as assembles it like the original ee-as.
+"""Fix up EE-GCC compiler output so modern GNU as assembles it like the original build.
 
-The original assembler expanded the `move rd, rs` pseudo-instruction to
-`daddu rd, rs, $0`; modern gas emits `or rd, rs, $0` instead.
+1. The original assembler expanded the `move rd, rs` pseudo-instruction to
+   `daddu rd, rs, $0`; modern gas emits `or rd, rs, $0` instead.
+2. EE-GCC 2.9 in C++ mode emits DWARF2 unwind tables (`__FRAME_BEGIN__`) into
+   .data. The original's tables are still part of the raw .data split from the
+   game (asm/data), so the compiler's copy is dropped to avoid duplicating them.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -10,6 +13,22 @@ import sys
 from pathlib import Path
 
 MOVE = re.compile(r"^(\s+)move\t(\$\w+),(\$\w+)", re.M)
+SECTION = re.compile(r"^\s*\.(text|data|rdata|section|bss|sdata|sbss)\b")
+
+
+def drop_frame_info(lines):
+    out, i = [], 0
+    while i < len(lines):
+        if lines[i].strip() == ".data" and any("__FRAME_BEGIN__" in l for l in lines[i + 1:i + 6]):
+            i += 1
+            while i < len(lines) and not SECTION.match(lines[i]):
+                i += 1
+            continue
+        out.append(lines[i])
+        i += 1
+    return out
+
 
 p = Path(sys.argv[1])
-p.write_text(MOVE.sub(r"\1daddu\t\2,\3,$0", p.read_text()))
+text = MOVE.sub(r"\1daddu\t\2,\3,$0", p.read_text())
+p.write_text("\n".join(drop_frame_info(text.split("\n"))))

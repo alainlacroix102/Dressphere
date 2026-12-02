@@ -4,7 +4,7 @@ A work-in-progress decompilation of **Final Fantasy X-2 (USA, PS2, `SLUS_206.72`
 
 Goals:
 1. **Matching decompilation** — C source that compiles back to a byte-identical
-   `SLUS_206.72` with the original toolchain (Sony EE-GCC 2.96, SDK 2.3.x).
+   `SLUS_206.72` with the original toolchain (Sony EE-GCC 2.9-ee-991111 in C++ mode, SDK 2.3.x).
    Matching is the proof that each function is decompiled *correctly*.
 2. **Moddability** — once code is in C, gameplay can be changed freely.
 3. **Native port** — later, replace the PS2 hardware layers (GS/VU/IOP/SIF/CDVD)
@@ -24,7 +24,7 @@ See [PROGRESS.md](PROGRESS.md) for history.
 ## Setup
 
 Requirements (Debian/Ubuntu): `mame-tools git python3-pip python3-venv p7zip-full binutils-mips-linux-gnu gcc`
-(EE-GCC 2.96 is a 32-bit x86 Linux binary.)
+(EE-GCC 2.9 is a 32-bit x86 Linux binary.)
 
 ```bash
 tools/setup.sh "/path/to/Final Fantasy X-2 (USA, Canada).chd"
@@ -32,7 +32,7 @@ tools/setup.sh "/path/to/Final Fantasy X-2 (USA, Canada).chd"
 
 This extracts `SLUS_206.72`, verifies it (SHA1 `1cde3cd6d36e0a6ff6ac3d10b2ff6b4d74a6073e`),
 splits it with [splat](https://github.com/ethteck/splat) into `asm/` and `src/`, and downloads
-Sony EE-GCC 2.96 from the [decomp.me compiler archive](https://github.com/decompme/compilers).
+Sony EE-GCC 2.9-ee-991111 from the [decomp.me compiler archive](https://github.com/decompme/compilers).
 
 Then build and verify:
 
@@ -61,12 +61,33 @@ make check   # rebuilds SLUS_206.72 and confirms it is byte-identical to the ori
 No public FFX-2 decompilation existed as of 2026-12; related projects
 (e.g. KH2, SSX3) are used only as structural references.
 
+## Compiler identification
+
+Game code is built as **C++ with EE-GCC `2.9-ee-991111`, `-O2 -G0`** (`cc1plus`).
+Evidence, from compiling test functions and comparing against the original:
+
+| Behaviour in the original | 2.96-ee-001003 | 3.2-ee | 2.9-ee-990721 | 2.9-ee-991111-01 | **2.9-ee-991111** |
+|---|---|---|---|---|---|
+| Callee-saved registers in 16-byte stack slots | no | no | yes | yes | **yes** |
+| Byte constant 255 loaded as `0xFF`, not `-1` | no | no | yes | yes | **yes** |
+| `nop` before short-loop branches (R5900 errata; 370 loops) | – | – | no | yes | **yes** |
+| No `nop,nop` before `div.s` after a call (10 cases) | – | – | yes | no | **yes** |
+| DWARF2 unwind CIE in `.data` (5 copies, one per C++ file) | – | – | C++ only | C++ only | **C++ only** |
+| 4 sampled framed functions match (as C++ with exceptions) | 1/4 | 0/4 | 4/4 | 4/4 | **4/4** |
+
+`2.9-ee-991111a` generates identical code in every test so far. The Windows-only
+SN Systems 2.95.x builds in the archive have not been tested (they need Wine).
+Leaf functions with no calls match under every compiler, so they don't help
+tell versions apart.
+
 ## Status / caveats
 
 - `make check` passes: the full executable rebuilds byte-identical
   (SHA1 `183475f01ab99b5760dd7160614f4da6ec2ff87f` for the loadable image).
 - The first 314 decompiled functions are empty functions (`void f(void) {}`),
-  compiled from C by EE-GCC 2.96 and verified by `make check`.
+  verified by `make check`.
+- The compiler's own DWARF2 unwind tables are dropped (`tools/fix_cc_asm.py`)
+  because the original tables are still in the raw `.data`.
 - Build notes: VU0 macro instructions and `.L` jump labels are rewritten by
   `tools/fix_vu_asm.py`, and section alignment by `tools/patch_ld.py`; both run
   automatically in `make split`.
