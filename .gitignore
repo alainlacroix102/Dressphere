@@ -1,0 +1,21 @@
+# --- Copyrighted game data: NEVER commit ---
+*.chd
+*.iso
+*.bin
+*.cue
+iso/
+SLUS_*
+SYSTEM.CNF
+*.IRX
+*.IMG
+assets/
+# --- Generated ---
+build/
+asm/
+.splat/
+build/*.ld
+!linker_scripts/*.ld
+.venv/
+__pycache__/
+*.pyc
+tools/compilers/
