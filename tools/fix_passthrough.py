@@ -26,7 +26,9 @@ def params_of(name, header):
     m = re.search(r"^\w+ \**" + name + r"\(([^)]*)\);", header, re.M)
     if not m or m.group(1).strip() in ("", "void"):
         return None
-    return [p.strip() for p in m.group(1).split(",")]
+    # drop parameter names (keep only the type): "s32 a" -> "s32", "u8 *p" -> "u8 *"
+    return [re.sub(r"\s*\b(?!(?:s8|u8|s16|u16|s32|u32|s64|u64|f32|f64|void|char|int|short|long|unsigned|signed|const|struct)\b)\w+$", "", p.strip()) or p.strip()
+            for p in m.group(1).split(",")]
 
 
 def main():

@@ -16,6 +16,9 @@ typedef unsigned int       u128 __attribute__((mode(TI)));  /* EE 128-bit GPR (l
 #define NULL ((void*)0)
 #endif
 
+/* 20-byte block copied as a whole (struct assignment) */
+typedef struct { s32 w[5]; } S20;
+
 #include "include_asm.h"
 
 #endif /* COMMON_H */

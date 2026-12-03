@@ -85,3 +85,6 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
 - When adding declarations to `include/functions.h` / `include/variables.h` by hand, put them
   *before* the closing `#endif` (appending after it breaks the include guard on the next
   `apply_batch.py` run). `main.o` now depends on every header, so header edits rebuild it.
+- `apply_batch.py` does not add prototypes for callees missing from `include/functions.h`; an
+  implicit `int` declaration silently changes float-returning calls (code grows). After applying,
+  add any scratch-file callee prototypes that the header lacks.
