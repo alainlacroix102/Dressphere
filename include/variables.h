@@ -635,6 +635,8 @@ extern s32 D_004B1314;
 extern s32 D_004B1318;
 extern s32 D_004B1320;
 extern s32 D_004B132C;
+extern s32 D_004B1330[];
+extern s32 D_004B1350[];
 extern u16 D_004B1370;
 extern u16 D_004B1372;
 extern u16 D_004B1374;
