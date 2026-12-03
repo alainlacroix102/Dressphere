@@ -77,4 +77,8 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
   that matches is usually asm order rotated left by one (b, c, d, a).
 - Jumps to overlay addresses (e.g. `j func_207E9A0`) are fine in C: those symbols are
   defined by `build/undefined_funcs_auto.txt`, so just declare and call them.
+- Short loops end with `nop ; nop` before the branch: EE-GCC inserts these itself (R5900
+  short-loop errata), so they are not a reason to defer. Write the loop normally, e.g.
+  `for (i = N; i >= 0; i--) D[i] = 0;`. (`try_c.py` now disassembles with `objdump -z`; before,
+  objdump hid these zero words and short loops looked like mismatches.)
 - Vector-unit (`cfc2`/`ctc2`/`sqc2`/`v*`) functions stay as assembly.

@@ -29,7 +29,7 @@ def build(src, tmp):
         sys.exit(r.stderr)
     subprocess.run([sys.executable, str(ROOT / "tools/fix_cc_asm.py"), str(s)], check=True)
     subprocess.run(["mips-linux-gnu-as", "-EL", "-march=r5900", "-mabi=eabi", "-G0", str(s), "-o", str(o)], check=True)
-    dis = subprocess.run(["mips-linux-gnu-objdump", "-dr", str(o)], capture_output=True, text=True).stdout
+    dis = subprocess.run(["mips-linux-gnu-objdump", "-dzr", str(o)], capture_output=True, text=True).stdout
     funcs, cur = {}, None
     for l in dis.splitlines():
         m = re.match(r"^[0-9a-f]+ <(\w+)>:", l)
