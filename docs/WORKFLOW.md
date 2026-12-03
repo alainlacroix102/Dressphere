@@ -88,3 +88,6 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
 - `apply_batch.py` does not add prototypes for callees missing from `include/functions.h`; an
   implicit `int` declaration silently changes float-returning calls (code grows). After applying,
   add any scratch-file callee prototypes that the header lacks.
+- When a callee's existing prototype narrows a parameter (e.g. `u8 *func_001C5200(u8)`) but a
+  new caller passes the raw register (no `andi`), keep the header and call through a cast:
+  `((u8 *(*)())func_001C5200)(i)`. Changing the header would add/remove masks in older callers.
