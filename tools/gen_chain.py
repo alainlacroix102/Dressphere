@@ -22,9 +22,24 @@ PAT = re.compile(
     r"ld +\$31, 0x0\(\$29\) ; (addiu +\$2, \$0, 0x1|daddu +\$2, \$0, \$0) ; jr +\$31 ; addiu +\$29, \$29, 0x10$")
 
 
+# 13-insn: `v = K(arg0, arg2); G(v); return v;` (v kept in $s0)
+PAT_RET = re.compile(
+    r"## (\w+) 52: .*?jal +func_0014A470 ; daddu +\$5, \$6, \$0 ; daddu +\$16, \$2, \$0 ; "
+    r"jal +(\w+) ; daddu +\$4, \$16, \$0 ; daddu +\$2, \$16, \$0 ; ld .*$")
+
+
 def main():
     protos, defs = {}, []
     for line in Path(sys.argv[1]).read_text().splitlines():
+        r = PAT_RET.match(line.strip())
+        if r:
+            n, g = r.groups()
+            if re.search(r"^\w[\w *]* \**" + g + r"\(void\) \{", SRC, re.M):
+                continue
+            if not re.search(r"^.*\b" + g + r"\(.*\);$", HDR, re.M):
+                protos[g] = f"void {g}(s32);"
+            defs.append(f"s32 {n}(s32 arg0, s32 arg1, s32 arg2) {{ s32 v = func_0014A470(arg0, arg2); {g}(v); return v; }}")
+            continue
         m = PAT.match(line.strip())
         if not m:
             continue
@@ -47,7 +62,7 @@ def main():
     print("typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;")
     print("typedef int s32; typedef unsigned int u32; typedef float f32; typedef long s64;")
     print("s32 func_0014A470(s32, s32);\nf32 func_0014A538(s32, s32);")
-    for g in sorted(set(re.findall(r"(func_[0-9A-F]{8})\(func_0014A", "\n".join(defs)))):
+    for g in sorted(set(re.findall(r"(func_[0-9A-F]{8})\((?:func_0014A|v\))", "\n".join(defs)))):
         if g in protos:
             print(protos[g])
         else:

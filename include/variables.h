@@ -294,6 +294,7 @@ extern u8 D_0046F0E0[];
 extern s32 D_00473968;
 extern s32 D_00473A50;
 extern s8 D_00473A54;
+extern s8 D_00473A58;
 extern u8 D_00473A70[];
 extern s32 D_00473AB0[];
 extern s32 D_00473AD8;
