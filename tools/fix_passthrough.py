@@ -54,6 +54,17 @@ def main():
                 hdr = re.sub(r"^void " + f + r"\(void\);", f"void {f}({', '.join(ps)});", hdr, flags=re.M)
                 print(f"{f}: now forwards ({', '.join(ps)}) to {g}")
                 changed += 1
+            # result-through-a-local form: `T f(void) { T r = g(); return r; }`
+            pat2 = re.compile(r"(\w+(?: \w+)*\s*\**)\s*(func_[0-9A-F]{8})\(void\) \{\n    (\w+(?: \w+)*\s*\**)\s*r = "
+                              + g + r"\(\);\n    return r;\n\}")
+            for m in list(pat2.finditer(src)):
+                ret, f, rty = m.group(1).strip(), m.group(2), m.group(3).strip()
+                decl = ", ".join(f"{t} arg{i}" for i, t in enumerate(ps))
+                args = ", ".join(f"arg{i}" for i in range(len(ps)))
+                src = src.replace(m.group(0), f"{ret} {f}({decl}) {{\n    {rty} r = {g}({args});\n    return r;\n}}", 1)
+                hdr = re.sub(r"^(\w+(?: \w+)*\s*\**)\s*" + f + r"\(void\);", lambda h: f"{h.group(1).strip()} {f}({', '.join(ps)});".replace("* ", "*"), hdr, flags=re.M)
+                print(f"{f}: now forwards ({', '.join(ps)}) to {g}")
+                changed += 1
         if not changed:
             print(out[-2000:])
             raise SystemExit(f"no pass-through wrapper found for {sorted(bad)}; fix by hand")

@@ -66,4 +66,7 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
 - Float zero stored via `mtc1 $0`: use a local `f32 z = 0.0f`.
 - Region 0x315000–0x31D000 (unfilled delay slots) and functions followed by
   extra file-boundary padding are skipped automatically by `next_funcs.py`.
+- `try_c.py`/`permute_stmts.py` mask relocations, so two stores of the same
+  value to different globals look identical: if `make check` then fails on
+  such a function, swap those statements (check the order in the asm).
 - Vector-unit (`cfc2`/`ctc2`/`sqc2`/`v*`) functions stay as assembly.

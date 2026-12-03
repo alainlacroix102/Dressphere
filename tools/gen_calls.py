@@ -54,7 +54,9 @@ def main():
             n, g, op, _, off = m.groups()
             t = LD[op]
             need(g, "u8 *")
-            defs.append(f"{t} {n}(void) {{ return *({t} *)((u8 *){g}() + {off}); }}")
+            own = proto(n)  # keep an existing prototype's return type (same code for a plain getter)
+            rt = own[0] if own and own[0] != "void" else t
+            defs.append(f"{rt} {n}(void) {{ return *({t} *)((u8 *){g}() + {off}); }}")
             continue
         m = re.match(r"## (\w+) 32: addiu \$29, \$29, -0x10 ; sd \$31, 0x0\(\$29\) ; jal (\w+) ; (.*?) ; "
                      r"ld \$31, 0x0\(\$29\) ; (.*?) ; (jr \$31|j (\w+)) ; addiu \$29, \$29, 0x10$", l)
