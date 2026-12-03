@@ -73,6 +73,7 @@ extern s8 D_0035F519;
 extern s32 D_0035F51C;
 extern s32 D_0035F530;
 extern s32 D_0035F538;
+extern s32 D_0035F540;
 extern s8 D_0035F618;
 extern s32 D_0035F620;
 extern s8 D_0035F649;
