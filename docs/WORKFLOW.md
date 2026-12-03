@@ -75,4 +75,6 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
   (`gen_calls.py` handles the `H(G(...))` chain shape this way).
 - Runs of float-zero stores through one pointer (`swc1 $f0, a/b/c/d`): the source order
   that matches is usually asm order rotated left by one (b, c, d, a).
+- Jumps to overlay addresses (e.g. `j func_207E9A0`) are fine in C: those symbols are
+  defined by `build/undefined_funcs_auto.txt`, so just declare and call them.
 - Vector-unit (`cfc2`/`ctc2`/`sqc2`/`v*`) functions stay as assembly.
