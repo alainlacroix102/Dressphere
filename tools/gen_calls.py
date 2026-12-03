@@ -61,6 +61,8 @@ def main():
             pg = proto(g)
             if pg and pg[0] == "void":
                 continue  # callee declared void: its result can't be read
+            if pg and pg[1].strip() not in ("", "void"):
+                continue  # callee takes arguments: pass-through form needs hand-writing
             need(g, "u8 *")
             own = proto(n)  # keep an existing prototype's return type (same code for a plain getter)
             rt = own[0] if own and own[0] != "void" else t
