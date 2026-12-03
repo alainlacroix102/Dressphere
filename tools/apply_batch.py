@@ -57,7 +57,7 @@ def main():
     only = set(a.only.split(",")) if a.only else None
     text = Path(a.scratch).read_text()
     # one declaration per line: scratch files often pack several `extern ...;` / prototypes on a line
-    text = "\n".join(re.sub(r";\s+(?=\S)", ";\n", l) if "{" not in l and "typedef" not in l else l
+    text = "\n".join(re.sub(r";\s+(?=\S)", ";\n", l.rstrip()) if "{" not in l and "typedef" not in l else l
                      for l in text.splitlines())
     src = SRC.read_text()
 

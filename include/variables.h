@@ -117,6 +117,7 @@ extern s8 D_0036A8F7;
 extern u8 D_0036A900;
 extern s8 D_0036A909;
 extern s8 D_0036A91F;
+extern u8 D_0036AFE8[];
 extern u8 D_0036B017;
 extern u8 D_0036B740[];
 extern s32 D_0036B744;
