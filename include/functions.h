@@ -10,6 +10,8 @@
 void KExit(s32);
 s32 FlushCache(s32);
 s32 GetThreadId(void);
+s32 SetAlarm(u16, void (*)(void), s32);
+void SleepThread(void);
 s32 ChangeThreadPriority(s32, s32);
 s32 SignalSema(s32);
 s32 WaitSema(s32);
