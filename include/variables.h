@@ -107,6 +107,7 @@ extern s32 D_0036A6F4;
 extern s32 D_0036A700;
 extern u8 D_0036A8D0[];
 extern s8 D_0036A8E0;
+extern s8 D_0036A8E1;
 extern s8 D_0036A8E6;
 extern s8 D_0036A8F7;
 extern u8 D_0036A900;
@@ -345,6 +346,7 @@ extern u8 D_0047D818[];
 extern u8 D_0047D990[];
 extern u8 D_0047DA28[];
 extern u8 D_0047DB38[];
+extern u8 D_0047DDD0[];
 extern u8 D_0047E3C0[];
 extern u8 D_0047E3D0[];
 extern u8 D_0047E3F0[];
@@ -973,3 +975,10 @@ extern s32 D_005BC180[];
 extern u8 D_005BED68[];
 
 #endif /* VARIABLES_H */
+extern u8 D_0035CE90[];
+extern u8 D_004B3100;
+extern u8 D_004B3101;
+extern s32 D_0035D2A0;
+extern s32 D_0036A708;
+extern u16 D_0036C4B0[];
+extern u8 D_004B13D0[];
