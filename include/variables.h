@@ -322,6 +322,7 @@ extern s32 D_00476BAC;
 extern s32 D_0047785C;
 extern s32 D_00477CE8;
 extern s32 D_004784A8;
+extern s32 D_00478530;
 extern s32 D_00478534;
 extern u8 D_00478588[];
 extern u8 D_0047AD60[];
@@ -963,5 +964,6 @@ extern u8 D_005BC058[];
 extern s32 D_005BC064;
 extern s32 D_005BC06C;
 extern s32 D_005BC180[];
+extern u8 D_005BED68[];
 
 #endif /* VARIABLES_H */
