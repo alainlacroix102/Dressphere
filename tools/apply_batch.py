@@ -94,7 +94,7 @@ def main():
     for m in re.finditer(r"^extern (\w+) ([^;]+);", text, re.M):
         for d in m.group(2).split(","):
             d = d.strip()
-            sym = re.match(r"(D_[0-9A-F]+)", d)
+            sym = re.match(r"\**(D_[0-9A-F]+)", d)  # also `*D_xxx[]` (pointer arrays)
             if sym:
                 new = f"extern {m.group(1)} {d};"
                 old = vars_.get(sym.group(1))
