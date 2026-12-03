@@ -553,6 +553,7 @@ extern u16 D_004B1376;
 extern u16 D_004B1378;
 extern u16 D_004B137A;
 extern s32 D_004B1384;
+extern u8 *D_004B1390[];
 extern s32 D_004B2FDC;
 extern s8 D_004B3102;
 extern s32 D_004B3108[];
