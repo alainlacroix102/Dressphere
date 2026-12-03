@@ -40,8 +40,13 @@ def delay(ds):
 
 def main():
     protos, defs = {}, []
+    text = Path(sys.argv[1]).read_text()
+    # Callees whose result is dereferenced anywhere in the batch return a pointer.
+    ptr_callees = set(re.findall(r"jal +(\w+) ; [^;]* ; (?:lw|lwc1|lhu|lbu|lh|lb) +(?:\$2|\$f0), 0x[0-9A-F]+\(\$2\)", text))
 
     def need(g, ret="s32", args="void"):
+        if g in ptr_callees:
+            ret = "u8 *"
         if not proto(g):
             protos.setdefault(g, f"{ret} {g}({args});")
 
@@ -53,6 +58,9 @@ def main():
         if m:
             n, g, op, _, off = m.groups()
             t = LD[op]
+            pg = proto(g)
+            if pg and pg[0] == "void":
+                continue  # callee declared void: its result can't be read
             need(g, "u8 *")
             own = proto(n)  # keep an existing prototype's return type (same code for a plain getter)
             rt = own[0] if own and own[0] != "void" else t
