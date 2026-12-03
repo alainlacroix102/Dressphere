@@ -73,4 +73,6 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
 - A `void` call as the last statement compiles to a tail jump (`j H`). When the
   original does `jal H` then returns, write `T r = H(...); return r;`
   (`gen_calls.py` handles the `H(G(...))` chain shape this way).
+- Runs of float-zero stores through one pointer (`swc1 $f0, a/b/c/d`): the source order
+  that matches is usually asm order rotated left by one (b, c, d, a).
 - Vector-unit (`cfc2`/`ctc2`/`sqc2`/`v*`) functions stay as assembly.
