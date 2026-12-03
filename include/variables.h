@@ -198,6 +198,7 @@ extern s32 D_0037CFE4;
 extern s32 D_0037D088;
 extern s32 D_0037D0AC;
 extern s32 D_0037D330;
+extern u8 D_0037D4C8[];
 extern s32 D_0037FF94;
 extern s32 D_0037FF9C;
 extern s32 D_0037FFAC;
