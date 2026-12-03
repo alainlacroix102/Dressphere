@@ -82,3 +82,6 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
   `for (i = N; i >= 0; i--) D[i] = 0;`. (`try_c.py` now disassembles with `objdump -z`; before,
   objdump hid these zero words and short loops looked like mismatches.)
 - Vector-unit (`cfc2`/`ctc2`/`sqc2`/`v*`) functions stay as assembly.
+- When adding declarations to `include/functions.h` / `include/variables.h` by hand, put them
+  *before* the closing `#endif` (appending after it breaks the include guard on the next
+  `apply_batch.py` run). `main.o` now depends on every header, so header edits rebuild it.

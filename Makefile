@@ -32,7 +32,7 @@ check: $(ROM)
 	  { echo "MISMATCH: $(ROM) differs from $(BASEROM)"; exit 1; }
 
 NONMATCH := $(shell find asm/nonmatchings -name '*.s' 2>/dev/null)
-$(BUILD)/src/main.o: $(NONMATCH) include/common.h include/include_asm.h include/labels.inc
+$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc
 
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
