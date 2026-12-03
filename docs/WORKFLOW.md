@@ -69,4 +69,7 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
 - `try_c.py`/`permute_stmts.py` mask relocations, so two stores of the same
   value to different globals look identical: if `make check` then fails on
   such a function, swap those statements (check the order in the asm).
+- A `void` call as the last statement compiles to a tail jump (`j H`). When the
+  original does `jal H` then returns, write `T r = H(...); return r;`
+  (`gen_calls.py` handles the `H(G(...))` chain shape this way).
 - Vector-unit (`cfc2`/`ctc2`/`sqc2`/`v*`) functions stay as assembly.

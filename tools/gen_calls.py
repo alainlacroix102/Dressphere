@@ -52,6 +52,34 @@ def main():
 
     for line in Path(sys.argv[1]).read_text().splitlines():
         l = re.sub(r"\s+", " ", line.strip())
+        # 9-insn chain: `jal G ; <delay> ; jal H ; daddu $4,$2 | mov.s $f12,$f0 ; ld ra ; jr ; addiu`
+        # -> `T f(...) { T r = H(G(...)); return r; }` (the local keeps H a real call, not a tail jump)
+        m = re.match(r"## (\w+) 36: addiu \$29, \$29, -0x10 ; sd \$31, 0x0\(\$29\) ; jal (\w+) ; (.*?) ; "
+                     r"jal (\w+) ; (daddu \$4, \$2, \$0|mov\.s \$f12, \$f0) ; ld \$31, 0x0\(\$29\) ; jr \$31 ; "
+                     r"addiu \$29, \$29, 0x10$", l)
+        if m:
+            n, g, ds, h, mv = m.groups()
+            d = delay(ds)
+            if not d:
+                continue
+            sig, call, gargs = d
+            vt = "f32" if mv.startswith("mov.s") else "s32"
+            pg, ph = proto(g), proto(h)
+            if pg and (pg[0] == "void" or (pg[0] == "f32") != (vt == "f32")):
+                continue
+            cnt = lambda s: len([x for x in s.split(",") if x.strip() not in ("", "void")])
+            if pg and cnt(pg[1]) != cnt(gargs):
+                continue
+            if ph and (ph[0] == "void" or cnt(ph[1]) != 1):
+                continue
+            inner = f"{g}({call})"
+            if ph and ("*" in ph[1]) != bool(pg and "*" in pg[0]):
+                inner = f"({ph[1].strip()}){inner}"
+            need(g, vt, gargs)
+            need(h, vt, vt)
+            rt = ph[0] if ph else vt
+            defs.append(f"{rt} {n}({sig}) {{ {rt} r = {h}({inner}); return r; }}")
+            continue
         m = re.match(r"## (\w+) 32: addiu \$29, \$29, -0x10 ; sd \$31, 0x0\(\$29\) ; jal (\w+) ; nop ; "
                      r"(lw|lwc1|lhu|lbu) (\$2|\$f0), (0x[0-9A-F]+)\(\$2\) ; ld \$31, 0x0\(\$29\) ; jr \$31 ; "
                      r"addiu \$29, \$29, 0x10$", l)
