@@ -25,6 +25,8 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
    ```bash
    python3 tools/gen_wrappers.py build/next.txt > /tmp/…/bNw.c
    ```
+   Also try `python3 tools/gen_calls.py build/next.txt` for the 8-instruction
+   "call then return a field / 0 / 1 / != 0" shape.
    If it prints `NOTE: retype func_X to s32`, change that prototype in
    `include/functions.h` by hand before applying.
 3. **Write the rest by hand** into a scratch file (one function per line is
