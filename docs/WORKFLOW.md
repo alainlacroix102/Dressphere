@@ -91,3 +91,5 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
 - When a callee's existing prototype narrows a parameter (e.g. `u8 *func_001C5200(u8)`) but a
   new caller passes the raw register (no `andi`), keep the header and call through a cast:
   `((u8 *(*)())func_001C5200)(i)`. Changing the header would add/remove masks in older callers.
+- Don't write `for (;;)` in scratch files: `apply_batch.py` splits statements on `;` when it
+  reformats definitions. Use `while (1)` for infinite loops.
