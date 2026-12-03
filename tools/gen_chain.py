@@ -24,7 +24,7 @@ PAT = re.compile(
 
 # 13-insn: `v = K(arg0, arg2); G(v); return v;` (v kept in $s0)
 PAT_RET = re.compile(
-    r"## (\w+) 52: .*?jal +func_0014A470 ; daddu +\$5, \$6, \$0 ; daddu +\$16, \$2, \$0 ; "
+    r"## (\w+) 52: .*?jal +func_0014A470 ; daddu +\$5, \$6, \$0 ; (daddu +\$16, \$2, \$0|sltu +\$16, \$0, \$2) ; "
     r"jal +(\w+) ; daddu +\$4, \$16, \$0 ; daddu +\$2, \$16, \$0 ; ld .*$")
 
 
@@ -33,12 +33,12 @@ def main():
     for line in Path(sys.argv[1]).read_text().splitlines():
         r = PAT_RET.match(line.strip())
         if r:
-            n, g = r.groups()
+            n, mv, g = r.groups()
             if re.search(r"^\w[\w *]* \**" + g + r"\(void\) \{", SRC, re.M):
                 continue
             if not re.search(r"^.*\b" + g + r"\(.*\);$", HDR, re.M):
                 protos[g] = f"void {g}(s32);"
-            defs.append(f"s32 {n}(s32 arg0, s32 arg1, s32 arg2) {{ s32 v = func_0014A470(arg0, arg2); {g}(v); return v; }}")
+            defs.append(f"s32 {n}(s32 arg0, s32 arg1, s32 arg2) {{ s32 v = func_0014A470(arg0, arg2){' != 0' if 'sltu' in mv else ''}; {g}(v); return v; }}")
             continue
         m = PAT.match(line.strip())
         if not m:
