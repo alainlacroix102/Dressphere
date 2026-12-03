@@ -170,6 +170,7 @@ extern u8 D_0036C46B;
 extern u8 D_0036C46C;
 extern s8 D_0036C470;
 extern u8 D_0036C472;
+extern s8 D_0036C473;
 extern s8 D_0036C474;
 extern u16 D_0036C4B0[];
 extern s32 D_0036C5E8;
