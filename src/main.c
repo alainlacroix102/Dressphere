@@ -40026,7 +40026,22 @@ void func_002377F8(void) {
     p[1] = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00237840);
+void func_00237840(void) {
+    F_00237840 *f = (F_00237840 *)&D_00540FA0;
+    if (f->on == 0) return;
+    if (f->t == -1) return;
+    if (f->t != 0x1000) { f->t += 0x124;
+    if (f->t >= 0x1000) f->t = 0x1000;
+    } { F_00237840 *f = (F_00237840 *)&D_00540FA0;
+    if (f->c0 != f->e0) f->c0 = f->s0 + f->t * (f->e0 - f->s0) / 4096;
+    if (f->c1 != f->e1) f->c1 = f->s1 + f->t * (f->e1 - f->s1) / 4096;
+    if (f->cc[0] != f->ec[0]) f->cc[0] = f->sc[0] + f->t * (f->ec[0] - f->sc[0]) / 4096;
+    if (f->cc[1] != f->ec[1]) f->cc[1] = f->sc[1] + f->t * (f->ec[1] - f->sc[1]) / 4096;
+    if (f->cc[2] != f->ec[2]) f->cc[2] = f->sc[2] + f->t * (f->ec[2] - f->sc[2]) / 4096;
+    if (f->cc[3] != f->ec[3]) f->cc[3] = f->sc[3] + f->t * (f->ec[3] - f->sc[3]) / 4096;
+    if (f->ca != f->ea) f->ca = f->sa + f->t * (f->ea - f->sa) / 4096;
+    };
+}
 
 void func_00237A28(void) {
     u8 *d = (u8 *)&D_00540FA0;
