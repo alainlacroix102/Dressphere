@@ -21,6 +21,8 @@
    original assembler emitted none, so such pairs go inside `.set noreorder`
    (with a following j/jal/jr placed between them, the cvt in its delay slot,
    as gas's own delay-slot filling would have done).
+7. Modern gas rejects `cvt.w.s` for the r5900; it is emitted as a `.word` with
+   the standard COP1 encoding (fmt S, funct 0x24), which is what the original has.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -31,6 +33,7 @@ from pathlib import Path
 MOVE = re.compile(r"^(\s+)move\t(\$\w+),(\$\w+)", re.M)
 BREAK = re.compile(r"^(\s+)break\t(\d+)$", re.M)
 LID = re.compile(r"^(\s+)li\.d\t(\$\d+),(\S+)$", re.M)
+CVTWS = re.compile(r"^(\s+)cvt\.w\.s\s+\$f(\d+),\$f(\d+)\s*$", re.M)
 SECTION = re.compile(r"^\s*\.(text|data|rdata|section|bss|sdata|sbss)\b")
 
 
@@ -86,6 +89,25 @@ def no_mtc1_nop(lines):
     return out
 
 
+def no_mfc1_nop(lines):
+    """`mfc1` right after a cvt.w.s: gas adds a COP1-move hazard nop before the
+    next instruction; the original has none (the R5900 interlocks)."""
+    out, i = [], 0
+    while i < len(lines):
+        if i >= 1 and "# cvt.w.s" in lines[i - 1] and re.match(r"\s+mfc1\s", lines[i]):
+            j = i + 1
+            while j < len(lines) and lines[j].strip().startswith("#"):
+                j += 1
+            if (j < len(lines) and re.match(r"\s+[a-z]", lines[j])
+                    and not re.match(r"\s+(j|jal|jr|b\w*)\s", lines[j])):
+                out += ["\t.set\tnoreorder", lines[i], lines[j], "\t.set\treorder"]
+                i = j + 1
+                continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+
 def drop_frame_info(lines):
     out, i = [], 0
     while i < len(lines):
@@ -102,6 +124,8 @@ def drop_frame_info(lines):
 p = Path(sys.argv[1])
 text = MOVE.sub(r"\1daddu\t\2,\3,$0", p.read_text())
 text = BREAK.sub(r"\1break\t0,\2", text)
+text = CVTWS.sub(lambda m: "%s.word\t0x%08x\t# cvt.w.s $f%s,$f%s" % (m.group(1),
+                 0x46000024 | (int(m.group(3)) << 11) | (int(m.group(2)) << 6), m.group(2), m.group(3)), text)
 text = LID.sub(lambda m: "%sdli\t%s,0x%016x" % (m.group(1), m.group(2),
                struct.unpack("<Q", struct.pack("<d", float(m.group(3))))[0]), text)
-p.write_text("\n".join(no_mtc1_nop(align_jumps(drop_frame_info(text.split("\n"))))))
+p.write_text("\n".join(no_mfc1_nop(no_mtc1_nop(align_jumps(drop_frame_info(text.split("\n")))))))
