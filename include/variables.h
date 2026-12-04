@@ -496,6 +496,7 @@ extern s32 D_0046C4E4;
 extern s32 D_0046C4F0[];
 extern u8 D_0046C548[];
 extern s32 D_0046C7B0;
+extern s32 D_0046C7E4;
 extern s32 D_0046CAD0;
 extern s32 D_0046E940;
 extern s32 D_0046E944;
