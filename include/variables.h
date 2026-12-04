@@ -2046,6 +2046,7 @@ extern s32 *D_005B4F70;
 extern u8 D_005B4FC0[];
 extern u8 D_005B4FF0[];
 extern u8 D_005B5440[];
+extern u8 D_005B5500[];
 extern u8 D_005B6500[];
 extern s32 D_005B6544;
 extern s32 D_005B6548;
