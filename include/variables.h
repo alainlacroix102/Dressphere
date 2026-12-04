@@ -245,6 +245,7 @@ extern s8 D_0036C455;
 extern u8 D_0036C460;
 extern u8 D_0036C463;
 extern s8 D_0036C465;
+extern s8 D_0036C467;
 extern s8 D_0036C468;
 extern u8 D_0036C46B;
 extern u8 D_0036C46C;
