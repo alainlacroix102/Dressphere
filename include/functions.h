@@ -9029,6 +9029,7 @@ s32 func_00339628(s32 *);
 void func_00339738(FUF *, FPF *);
 s32 *func_003397C8(void *, void *, void *);
 s32 func_00339A00(f32, f32);
+f32 func_00339A58(f32, f32);
 s32 func_00339E18(void *, void *);
 s32 func_00339F30(f32, f32);
 f32 func_00339F80(s32);

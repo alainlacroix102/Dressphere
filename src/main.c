@@ -62957,7 +62957,16 @@ s32 func_003385E8(s64 a, s64 b) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00338640);
+s64 func_00338640(s64 arg_a, s64 arg_b) {
+    FPD a, b, tmp;
+    FUD au, bu;
+    au.value = arg_a;
+    bu.value = arg_b;
+    func_00338308(&au.value, &a);
+    func_00338308(&bu.value, &b);
+    b.sign ^= 1;
+    return ((s64 (*)(s32 *))func_003381D8)(func_003383A8(&a, &b, &tmp));
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003386A8);
 
@@ -63150,7 +63159,13 @@ s32 func_00339A00(f32 a, f32 b) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00339A58);
+f32 func_00339A58(f32 arg_a, f32 arg_b) {
+    FPF a, b, tmp;
+    func_00339738((FUF *)&arg_a, &a);
+    func_00339738((FUF *)&arg_b, &b);
+    b.sign ^= 1;
+    return ((f32 (*)(s32 *))func_00339628)(func_003397C8(&a, &b, &tmp));
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00339AC0);
 
