@@ -196,5 +196,12 @@ typedef struct { u32 cls; s32 sign; s32 exp; u32 frac; } FPF;
 /* fp-bit.c FLO_union_type: raw IEEE bits with the bitfield view unpack_* reads */
 typedef union { f32 value; u32 raw; struct { u32 fraction:23; u32 exp:8; u32 sign:1; } bits; } FUF;
 typedef union { s64 value; u64 raw; struct { u64 fraction:52; u32 exp:11; u32 sign:1; } bits; } FUD;
+/* fp-bit.c class predicates (inline helpers; class: 0 SNAN, 1 QNAN, 2 ZERO, 3 NUMBER, 4 INFINITY) */
+static __inline__ s32 fpd_isnan(FPD *x) { return x->cls == 0 || x->cls == 1; }
+static __inline__ s32 fpd_isinf(FPD *x) { return x->cls == 4; }
+static __inline__ s32 fpd_iszero(FPD *x) { return x->cls == 2; }
+static __inline__ s32 fpf_isnan(FPF *x) { return x->cls == 0 || x->cls == 1; }
+static __inline__ s32 fpf_isinf(FPF *x) { return x->cls == 4; }
+static __inline__ s32 fpf_iszero(FPF *x) { return x->cls == 2; }
 
 #endif /* COMMON_H */

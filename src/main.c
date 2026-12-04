@@ -62972,7 +62972,21 @@ INCLUDE_ASM("asm/nonmatchings/main", func_003386A8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00338950);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00338AB8);
+s32 func_00338AB8(FPD *a, FPD *b) {
+    if (fpd_isnan(a) || fpd_isnan(b)) return 1;
+    if (fpd_isinf(a) && fpd_isinf(b)) return b->sign - a->sign;
+    if (fpd_isinf(a)) return a->sign ? -1 : 1;
+    if (fpd_isinf(b)) return b->sign ? 1 : -1;
+    if (fpd_iszero(a) && fpd_iszero(b)) return 0;
+    if (fpd_iszero(a)) return b->sign ? 1 : -1;
+    if (fpd_iszero(b)) return a->sign ? -1 : 1;
+    if (a->sign != b->sign) return a->sign ? -1 : 1;
+    if (a->exp > b->exp) return a->sign ? -1 : 1;
+    if (a->exp < b->exp) return a->sign ? 1 : -1;
+    if (a->frac > b->frac) return a->sign ? -1 : 1;
+    if (a->frac < b->frac) return a->sign ? 1 : -1;
+    return 0;
+}
 
 s32 func_00338BD0(s64 a, s64 b) {
     u8 x[0x20];
@@ -63171,7 +63185,21 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00339AC0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00339CB8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00339E18);
+s32 func_00339E18(FPF *a, FPF *b) {
+    if (fpf_isnan(a) || fpf_isnan(b)) return 1;
+    if (fpf_isinf(a) && fpf_isinf(b)) return b->sign - a->sign;
+    if (fpf_isinf(a)) return a->sign ? -1 : 1;
+    if (fpf_isinf(b)) return b->sign ? 1 : -1;
+    if (fpf_iszero(a) && fpf_iszero(b)) return 0;
+    if (fpf_iszero(a)) return b->sign ? 1 : -1;
+    if (fpf_iszero(b)) return a->sign ? -1 : 1;
+    if (a->sign != b->sign) return a->sign ? -1 : 1;
+    if (a->exp > b->exp) return a->sign ? -1 : 1;
+    if (a->exp < b->exp) return a->sign ? 1 : -1;
+    if (a->frac > b->frac) return a->sign ? -1 : 1;
+    if (a->frac < b->frac) return a->sign ? 1 : -1;
+    return 0;
+}
 
 s32 func_00339F30(f32 a, f32 b) {
     u8 x[0x10];
