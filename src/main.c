@@ -7190,7 +7190,16 @@ s32 func_00136718(s32 a0, s32 a1, s32 a2) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00136770);
+s32 func_00136770(s32 a, s32 b, s32 c) {
+    s32 w = func_0014A470(a, c);
+    s32 x = func_0014A470(a, c);
+    s32 y = func_0014A470(a, c);
+    u8 *p = func_00148070(func_0014A470(a, c));
+    p[0x1C] = w;
+    *(s16 *)p = y;
+    *(s16 *)(p + 2) = x;
+    return 0;
+}
 
 s32 func_00136808(s32 a0, s32 a1, s32 a2) {
     s32 x = func_0014A470(a0, a2);
@@ -12651,7 +12660,15 @@ void func_0014C318(u8 *p, s32 b) {
     func_001491E8(p, q[0], q[1], q[2]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0014C380);
+void func_0014C380(u8 *a, f32 x, f32 y, f32 z) {
+    u8 *q = *(u8 **)(func_00149F60(a, a[0x32]) + 0x48);
+    f32 *p = (f32 *)func_00147BA0(a);
+    f32 o0;
+    f32 o1;
+    func_00315A10(&o0, &o1, p[0], p[1], p[2], x, y, z);
+    *(f32 *)(q + 0x24) = o0;
+    *(f32 *)(q + 0x28) = o1;
+}
 
 void func_0014C418(u8 *p, s32 b) {
     u8 *e = func_00149F60(p, p[0x32]);
@@ -44281,7 +44298,14 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0023B118);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0023B1C0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023B268);
+void func_0023B268(s32 a, s32 b, s32 c, s32 d) {
+    s32 buf[4];
+    s32 x;
+    s32 y;
+    func_0033EBE0((s32)buf, 0, 0x10);
+    func_00235EB8(&x, &y);
+    func_0023AF60(a, b, (s32)buf, c, 0, 0, d, x, y, 1);
+}
 
 void func_0023B300(s32 a, s32 b, s32 c, s32 d, s32 e) {
     s32 x;
@@ -48138,7 +48162,15 @@ void func_0025FA58(u8 *a) {
     func_00320210(a + 0x50, D_00556760, a + 0x50);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025FAF0);
+void func_0025FAF0(u8 *a) {
+    u8 *g = D_00556610;
+    u8 buf[16];
+    func_00320440(a + 0x50, a + 0x10, *(f32 *)(g + 0x60));
+    func_00320440(a + 0x60, a + 0x20, *(f32 *)(g + 0x64));
+    func_00320440(a + 0x70, a + 0x30, *(f32 *)(g + 0x68));
+    func_003201E0(a + 0x80, D_005566A0, a + 0x40);
+    func_00320210(a + 0x50, D_00556760, a + 0x50);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025FB88);
 
