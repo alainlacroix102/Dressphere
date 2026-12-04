@@ -5207,7 +5207,17 @@ s32 func_0012A360(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0012A370);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012A440);
+void func_0012A440(s16 *a, s16 *b, s16 *c, s32 out) {
+    f32 u[4], v[4], w[4];
+    u[0] = b[0] - a[0];
+    u[1] = b[1] - a[1];
+    u[2] = b[2] - a[2];
+    v[0] = c[0] - a[0];
+    v[1] = c[1] - a[1];
+    v[2] = c[2] - a[2];
+    func_00320258((s32)w, v, u);
+    func_003202A0(out, (s32)w);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0012A510);
 
@@ -26062,9 +26072,25 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001B73E8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001B74C0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B7648);
+void func_001B7648(u8 *a, u8 *b) {
+    f32 t[4];
+    func_001BC208(b + 0x30, (u8 *)*(s32 *)(a + 0x8C), (s32)(a + 0x60), (s32)(a + 0x64), (s32)t);
+    if ((double)*(f32 *)(b + 0x54) != 0.0) *(f32 *)(a + 0x64) += t[0] / *(f32 *)(b + 0x54);
+    *(f32 *)(a + 0x68) = *(f32 *)(b + 0x48);
+    if ((double)*(f32 *)(b + 0x58) != 0.0) *(f32 *)(a + 0x68) += t[0] / *(f32 *)(b + 0x58);
+    *(s32 *)(a + 0x6C) = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B7718);
+void func_001B7718(u8 *a, u8 *b) {
+    f32 t[4];
+    f32 h;
+    func_001BC208(b + 0x30, (u8 *)*(s32 *)(a + 0x8C), (s32)(a + 0x60), (s32)(a + 0x64), (s32)t);
+    if ((double)*(f32 *)(b + 0x54) != 0.0) *(f32 *)(a + 0x64) += t[0] / *(f32 *)(b + 0x54);
+    h = *(f32 *)(b + 0x48);
+    if ((double)*(f32 *)(b + 0x58) != 0.0) h += t[0] / *(f32 *)(b + 0x58);
+    *(s32 *)(a + 0x6C) = 0;
+    *(f32 *)(a + 0x68) = t[0] - h;
+}
 
 void func_001B77E8(s32 a, f32 v) {
     u8 *e;
@@ -34794,7 +34820,16 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001EB3F0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001EB4F8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001EB600);
+f32 func_001EB600(s32 a, s32 b, s32 c) {
+    f32 z = 0.0f;
+    f32 v[4];
+    f32 h;
+    u8 id = *(u8 *)func_00151A50(a);
+    s32 x = func_001C9B48(id, func_0014A470(a, c), 0, 1);
+    h = func_001C8070(x, z);
+    func_001C8640(x, v);
+    return func_001B5850(z, h - v[0]) * 180.0f / 3.1415927f;
+}
 
 f32 func_001EB6C8(s32 a, s32 b, s32 c) {
     f32 z = 0.0f;
