@@ -3487,6 +3487,7 @@ void func_0018B630(s8 *);
 void func_0018B678(s8 *);
 void func_0018B7E8(u8 *);
 void func_0018B810(u8 *, u8 *);
+void func_0018BBA0(u8 *, u8 *);
 void func_0018BCC8(u8 *, u8 *);
 void func_0018BF20(s32 *, s32 *);
 void func_0018BF60(s32 *, s32 *);
