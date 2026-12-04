@@ -1080,6 +1080,7 @@ extern u8 D_00489798[];
 extern u8 D_00489838[];
 extern u8 D_00489850[];
 extern u8 D_00489868[];
+extern u8 D_00489878[];
 extern u8 D_00489998[];
 extern u8 D_00489A10[];
 extern u8 D_00489A68[];
