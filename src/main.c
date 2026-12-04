@@ -51255,7 +51255,29 @@ void func_002F6628(s32 arg0, s32 arg1) {
 void func_002F6650(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F6658);
+void func_002F6658(s32 a) {
+    u8 buf[0x60];
+    switch (a) { case 0: func_0031D7E0(buf, 0x1C80, 4, 2, 0, 0, 0xF0, 0x140);
+    ((void (*)(s32))FlushCache)(0);
+    func_0031DB08(buf, D_0046B514);
+    func_0031D4C8(0, 0);
+    break;
+    case 1: func_0031D7E0(buf, 0x1A00, 4, 2, 0, 0, 0xF0, 0x140);
+    ((void (*)(s32))FlushCache)(0);
+    func_0031DB08(buf, D_0046B510);
+    func_0031D4C8(0, 0);
+    break;
+    case 2: func_0031D7E0(buf, 0x1A00, 4, 2, 0, 0, 0xF0, 0x140);
+    ((void (*)(s32))FlushCache)(0);
+    func_0031DB08(buf, ((SG_002F6658 *)D_0046B3F0)->x120);
+    func_0031D4C8(0, 0);
+    func_0031D7E0(buf, 0x1C80, 4, 2, 0, 0, 0xF0, 0x140);
+    ((void (*)(s32))FlushCache)(0);
+    func_0031DB08(buf, ((SG_002F6658 *)D_0046B3F0)->x124);
+    func_0031D4C8(0, 0);
+    break;
+    };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002F67C8);
 

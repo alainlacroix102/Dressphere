@@ -480,6 +480,8 @@ extern s32 D_0046B3A8;
 extern u8 D_0046B3F0[];
 extern s32 D_0046B400;
 extern s32 D_0046B404;
+extern s32 D_0046B510;
+extern s32 D_0046B514;
 extern s32 D_0046B548;
 extern s32 D_0046B550;
 extern s32 D_0046B558;
