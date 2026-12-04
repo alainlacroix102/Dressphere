@@ -31408,7 +31408,14 @@ void func_001DD288(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     if (arg1) *arg1 = arg3 + 0x730;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DD2A8);
+s32 func_001DD2A8(s32 a, u8 **out) {
+    s32 i = 0;
+    if (a >= 0) { do { D_0051B940[i++] = a % 10;
+    a /= 10;
+    } while (a && i < 9);
+    } if (out) *out = D_0051B940;
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001DD310);
 
@@ -43586,7 +43593,11 @@ s32 func_00235288(void) {
     return ok;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00235350);
+s32 func_00235350(s32 a) {
+    u32 r = (u32)func_00234EC8(a) / 0xBD | 1;
+    if (r % 5 == 0) r += 2;
+    return r;
+}
 
 s32 func_00235398(void) {
     u32 r = (u32)func_00234DD0() / 0xBD | 1;

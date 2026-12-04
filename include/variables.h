@@ -1809,6 +1809,7 @@ extern s32 D_0051B8FC;
 extern s32 D_0051B900;
 extern s32 D_0051B908;
 extern s16 D_0051B910[][3];
+extern u8 D_0051B940[];
 extern s32 D_0051B94C;
 extern u8 D_0051B950[];
 extern s32 D_0051B98C;

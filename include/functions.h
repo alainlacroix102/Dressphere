@@ -4755,6 +4755,7 @@ s32 func_001DD060(u8, s32);
 void func_001DD160(s32, s32, f32);
 void func_001DD240(s32, s32, s32 *, s32 *);
 void func_001DD288(s32 *, s32 *, s32, s32);
+s32 func_001DD2A8(s32, u8 **);
 void func_001DD310(void);
 void func_001DD5A0(void);
 s32 func_001DD7B0(void);
