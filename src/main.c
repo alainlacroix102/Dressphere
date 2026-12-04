@@ -61272,7 +61272,12 @@ INCLUDE_ASM("asm/nonmatchings/main", func_003178E8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00317928);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00317950);
+s32 func_00317950(s32 arg0) {
+    s32 r;
+    func_0033ED50(D_0048C0A8, arg0);
+    r = func_002556B0(arg0);
+    return r;
+}
 
 void func_00317988(s32 arg0) {
     func_00255C60(arg0);
@@ -62272,7 +62277,11 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00321730);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00321798);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003217E8);
+void func_003217E8(u32 arg0, u8 *arg1) {
+    if (arg0 < 0x4) { func_0034062C((s32)arg1, D_00473BD8[arg0]);
+    return;
+    } *arg1 = D_0048D548;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00321820);
 
@@ -65357,7 +65366,23 @@ s32 func_00342D98(s32 a, s32 *p) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00342DE0);
+s32 func_00342DE0(NewlibFILE *fp, s32 fmt, s32 ap) {
+    s32 ret;
+    NewlibFILE fake;
+    u8 buf[0x400];
+    fake.data = fp->data;
+    fake.flags = fp->flags & ~2;
+    fake.file = fp->file;
+    fake.cookie = fp->cookie;
+    fake.write = fp->write;
+    fake.bf_base = fake.p = buf;
+    fake.bf_size = fake.w = 0x400;
+    fake.lbfsize = 0;
+    ret = func_00342E98(&fake, fmt, ap);
+    if (ret >= 0 && ((s32 (*)(NewlibFILE *))func_0033CAE8)(&fake)) ret = -1;
+    if (fake.flags & 0x40) fp->flags |= 0x40;
+    return ret;
+}
 
 s32 func_00342E98(NewlibFILE *fp, s32 a, s32 b) {
     do { if (fp->data == 0) fp->data = (u8 *)D_0047785C;
