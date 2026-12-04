@@ -43745,7 +43745,19 @@ void func_002355C8(void *arg0, s32 arg1) {
     *(s16 *)((u8 *)arg0 + 0x6) = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002355D0);
+void func_002355D0(s8 *p, s32 a, s32 b, s32 c, s32 d) {
+    u16 v;
+    p[0] = b;
+    v = *(u16 *)(p + 6);
+    p[1] = c;
+    p[2] = d;
+    *(u16 *)(p + 4) = v;
+    *(u16 *)(p + 8) = 0;
+    *(u16 *)(p + 6) = a;
+    *(u16 *)(p + 0xA) = 0;
+    *(u16 *)(p + 0xC) = 0;
+    *(u16 *)(p + 0xE) = v;
+}
 
 void func_00235600(s8 *arg0) {
     s8 v = arg0[3];
