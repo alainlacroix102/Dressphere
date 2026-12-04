@@ -62970,7 +62970,21 @@ s64 func_00338640(s64 arg_a, s64 arg_b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003386A8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00338950);
+static __inline__ FPD *fpd_div_parts(FPD *a, FPD *b) {
+    u64 bit, numerator, denominator, quotient; if (fpd_isnan(a)) return a; if (fpd_isnan(b)) return b; a->sign = a->sign ^ b->sign; if (fpd_isinf(a) || fpd_iszero(a)) { if (a->cls == b->cls) return &D_005BB1B8; return a; } if (fpd_isinf(b)) { a->frac = 0; a->exp = 0; return a; } if (fpd_iszero(b)) { a->cls = 4; return a; } a->exp = a->exp - b->exp; numerator = a->frac; denominator = b->frac; if (numerator < denominator) { numerator *= 2; a->exp--; } bit = (u64)1 << 60; quotient = 0; while (bit) { if (numerator >= denominator) { quotient |= bit; numerator -= denominator; } bit >>= 1; numerator *= 2; } if ((quotient & 0xFF) == 0x80) { if (quotient & 0x100) { quotient += 0x80; } else if (numerator) { quotient += 0x80; } } a->frac = quotient; return a;
+}
+
+s64 func_00338950(s64 arg_a, s64 arg_b) {
+    FPD a, b;
+    FPD *res;
+    FUD au, bu;
+    au.value = arg_a;
+    bu.value = arg_b;
+    func_00338308(&au.value, &a);
+    func_00338308(&bu.value, &b);
+    res = fpd_div_parts(&a, &b);
+    return ((s64 (*)(FPD *))func_003381D8)(res);
+}
 
 s32 func_00338AB8(FPD *a, FPD *b) {
     if (fpd_isnan(a) || fpd_isnan(b)) return 1;
@@ -63183,7 +63197,18 @@ f32 func_00339A58(f32 arg_a, f32 arg_b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00339AC0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00339CB8);
+static __inline__ FPF *fpf_div_parts(FPF *a, FPF *b) {
+    u32 bit, numerator, denominator, quotient; if (fpf_isnan(a)) return a; if (fpf_isnan(b)) return b; a->sign = a->sign ^ b->sign; if (fpf_isinf(a) || fpf_iszero(a)) { if (a->cls == b->cls) return &D_005BB1E0; return a; } if (fpf_isinf(b)) { a->frac = 0; a->exp = 0; return a; } if (fpf_iszero(b)) { a->cls = 4; return a; } a->exp = a->exp - b->exp; numerator = a->frac; denominator = b->frac; if (numerator < denominator) { numerator *= 2; a->exp--; } bit = (u32)1 << 30; quotient = 0; while (bit) { if (numerator >= denominator) { quotient |= bit; numerator -= denominator; } bit >>= 1; numerator *= 2; } if ((quotient & 0x7F) == 0x40) { if (quotient & 0x80) { quotient += 0x40; } else if (numerator) { quotient += 0x40; } } a->frac = quotient; return a;
+}
+
+f32 func_00339CB8(f32 arg_a, f32 arg_b) {
+    FPF a, b;
+    FPF *res;
+    func_00339738((FUF *)&arg_a, &a);
+    func_00339738((FUF *)&arg_b, &b);
+    res = fpf_div_parts(&a, &b);
+    return ((f32 (*)(FPF *))func_00339628)(res);
+}
 
 s32 func_00339E18(FPF *a, FPF *b) {
     if (fpf_isnan(a) || fpf_isnan(b)) return 1;
