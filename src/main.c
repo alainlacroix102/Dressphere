@@ -2708,7 +2708,33 @@ s32 func_0011D510(void) {
     return D_0035474C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011D520);
+void func_0011D520(void) {
+    s32 cur;
+    s32 old;
+    D_0035473C = func_00313D08(0, 0, 0);
+    D_00354744 = func_00313DD8(0, 0, 0, 0);
+    D_00354745 = func_00313DD8(0, 0, 1, 0);
+    D_00354746 = func_00313DD8(0, 0, 2, 0);
+    D_00354747 = func_00313DD8(0, 0, 3, 0);
+    cur = D_0035473C;
+    old = D_00354748;
+    D_00354748 = cur;
+    D_00354740 = (cur ^ old) & cur;
+    ((s32 (*)(void))func_00123998)();
+    D_0049A31B = 0;
+    D_0035474C = 0;
+    if (!D_00473A54) return;
+    if (func_0011D450()) return;
+    if (D_0035473C & 1) D_0049A319 = 1;
+    else D_0049A319 = 0;
+    if (D_0035473C & 8) { if (!(D_0035473C & 4)) goto fin;
+    if (D_00354740 & 4) D_00354734++;
+    } if (D_0035473C & 4) { if (D_0035473C & 8) { if (D_00354740 & 8) D_00354734--;
+    } else D_0035474C = 1;
+    } fin: if (D_00354734 < 0) { D_00354734 = 0;
+    D_0049A31B = 1;
+    };
+}
 
 void func_0011D6E0(s32 a, f32 x) {
     switch (a) { case 1: D_0049A320 = x;
