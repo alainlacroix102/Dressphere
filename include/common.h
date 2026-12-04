@@ -26,6 +26,8 @@ typedef struct { s64 d[8]; } S64x8;
 typedef struct { s32 w0; s32 w4; u8 pad8[6]; u16 hE; u8 pad10[0x10]; } S20_453BB0;
 /* 0x20-byte entries of the table at D_00455A00 (layout partly known) */
 typedef struct { s32 w0; u8 *w4; u8 pad8[0x16]; u8 b1E; u8 pad1F; } S20_455A00;
+/* signed 1-bit flag in bit 0 of a word (func_00260610) */
+struct BF { s32 b : 1; };
 #include "include_asm.h"
 
 #endif /* COMMON_H */
