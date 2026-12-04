@@ -29,6 +29,17 @@ typedef struct { s32 w0; u8 *w4; u8 pad8[0x16]; u8 b1E; u8 pad1F; } S20_455A00;
 /* signed 1-bit flag in bit 0 of a word (func_00260610) */
 struct BF { s32 b : 1; };
 /* layouts used by individual decompiled functions (fields partly known) */
+typedef struct { u8 pad[0x20]; u16 f20; u8 pad2[0x7E]; } P_0028D670;
+typedef struct { u8 pad[0x20]; } Q_0028D670;
+typedef struct { P_0028D670 *p; Q_0028D670 *q; s32 n; s32 pad; u16 f10; } A_0028D670;
+typedef struct { s32 f0; s32 f4; s32 f8; u16 fC; u16 fE; } B_0028D670;
+typedef struct { u8 a[3]; u8 b[3]; s16 pos[3]; u8 da[6]; u8 db[6]; s16 vel[3]; s16 mn[3]; s16 mx[3]; } S_00212740;
+typedef struct { u8 pad[0x18]; s32 f18; u8 pad2[0x104]; s32 f120; s32 f124; s32 f128; s32 f12C; } S_002F64B8;
+typedef struct { u8 pad[0x24]; s32 f24; s32 f28; } S_002FD280;
+typedef struct { u8 pad[0x158]; s32 f158; s32 pad15C; s32 f160; s32 f164; } S_002FC810;
+typedef struct { u8 pad[0x24]; s32 f24; } S_003229B8;
+typedef struct { void *(*f0)(s32, s32, void *, void *); s32 pad[3]; void (*f10)(s32); s32 (*f14)(s32); s32 pad2[16]; s32 (*f58)(s32); } V_0011FF78;
+typedef struct { u8 b[4]; } S4_00172740;
 typedef struct { u8 b0; u8 cnt; u8 pad[6]; s16 arr[8]; } S20_00303928;
 typedef struct { s16 h0; s16 h2; s16 h4; s16 h6; s16 h8; s16 hA; s32 wC; s32 w10; s32 w14; s32 w18; s32 w1C; s32 w20; s32 w24; s32 w28; s32 w2C; s32 w30; s32 w34; } E_00306A80;
 typedef struct { u8 pad[0x42C4]; E_00306A80 e[128]; } S_00306A80;
