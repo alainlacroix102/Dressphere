@@ -187,4 +187,7 @@ typedef struct { u8 a; u8 b; u8 pad[0x1A]; } E1C_004B13D0;
 #define SAVE_RA(v) __asm__ volatile ("daddu $15, %0, $0\n\tsw $31, 0($15)" : : "r"(&(v)) : "$15", "memory")
 #include "include_asm.h"
 
+/* newlib FILE (partial): _flags 0xC, _file 0xE, _offset 0x50, _data (struct _reent *) 0x54 */
+typedef struct NewlibFILE { u8 *p; s32 r; s32 w; s16 flags; s16 file; u8 pad10[0x40]; s32 offset; u8 *data; } NewlibFILE;
+
 #endif /* COMMON_H */
