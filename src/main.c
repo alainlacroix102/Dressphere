@@ -62928,7 +62928,14 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00336D60);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00336D90);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00336E88);
+double func_00336E88(s64 u) {
+    double d;
+    d = (s32)(u >> 32);
+    d *= 65536.0;
+    d *= 65536.0;
+    d += (u32)(u & 0xFFFFFFFF);
+    return d;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00336F20);
 

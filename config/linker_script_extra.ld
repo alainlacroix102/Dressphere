@@ -3,3 +3,14 @@ ENTRY(_start);
 D_02008D8A = 0x02008D8A;
 fptodp = 0x0033A1C8;
 D_02008D88 = 0x02008D88;
+/* EE-GCC soft-float double libcalls (fp-bit.c / libgcc2), used by C written with `double` */
+dpadd = 0x003385E8;
+dpsub = 0x00338640;
+dpmul = 0x003386A8;
+dpdiv = 0x00338950;
+dpcmp = 0x00338BD0;
+litodp = 0x00338C20;
+dptoli = 0x00338CD8;
+dptoul = 0x00338D70;
+dptofp = 0x00338E78;
+__floatdidf = 0x00336E88;
