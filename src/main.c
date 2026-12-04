@@ -4756,7 +4756,27 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00131D68);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00131DF0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00131E68);
+void func_00131E68(s32 a) {
+    s32 x;
+    s32 y;
+    u8 *v;
+    s32 n;
+    if (D_0048CEA1) return;
+    func_00131938(D_0047B980);
+    if (a) { x = func_001314A8(0x2C, 1);
+    y = func_00131838(0x2C, 1);
+    } else { x = 0;
+    y = 0;
+    } func_00131938(D_0047B9A0);
+    v = func_00172340();
+    ((s32 (*)(s32))*(s32 *)(v + 0x10))(0x2C);
+    n = ((s32 (*)(s32))*(s32 *)(v + 4))(0);
+    func_0033ED50(D_0047B9B8, n);
+    func_00131938(D_0047B9D8);
+    func_00253B78(x, y, n);
+    func_00131938(D_0047B9F0);
+    if (x) func_001309A0(x);
+}
 
 void func_00131F60(s32 a) {
     s32 x;
@@ -35864,7 +35884,14 @@ void func_0022BB90(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0022BBD8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0022BD08);
+void func_0022BD08(void) {
+    if (!((*(s32 *)func_001D1578() >> 10) & 1) && !D_0037C358 && !func_0022D6A8()) return;
+    if (!D_0037C358 && func_0022D6A8() == 1 && func_0022D698() != 4) return;
+    if (!D_0053EAE8[1]) return;
+    func_0020D468(0, 0, 0x1FF, 0x19F);
+    func_00211250(0, 4, 0x200, 0x20, 0x80000000, 0);
+    func_0020AAA0((s32)(D_0053EAE8 + 8), 8, 0xC, 0);
+}
 
 void func_0022BDF8(void) {
     if (D_0053EAE8[0] != 1) { D_0053EAE8[0] = 1;
@@ -48789,7 +48816,16 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002ECEB0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002ED050);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002ED208);
+void func_002ED208(s32 a, s32 b, s32 c, u32 d, s32 e, s32 f) {
+    s32 *p;
+    s32 *q;
+    if (d >= 2) { p = func_002BCFF8(func_0023A048(), 4, d);
+    q = func_002BCFF8(func_0023A048(), 4, d + 1);
+    } else { u8 *g = D_0046B3F0;
+    p = func_002BCFF8(*(s32 *)(g + 0x14), 4, d);
+    q = func_002BCFF8(*(s32 *)(g + 0x14), 4, d + 1);
+    } func_002EB818(a, b, c, p, q, 1, e, f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002ED2F8);
 
