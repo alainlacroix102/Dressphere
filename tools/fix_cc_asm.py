@@ -23,6 +23,9 @@
    as gas's own delay-slot filling would have done).
 7. Modern gas rejects `cvt.w.s` for the r5900; it is emitted as a `.word` with
    the standard COP1 encoding (fmt S, funct 0x24), which is what the original has.
+8. A float compare directly followed by a reorder-mode `bc1t`/`bc1f`: modern gas
+   puts a hazard nop between them and another in the delay slot; the original
+   has only the delay-slot nop, so the pair is emitted that way in noreorder.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -98,9 +101,30 @@ def no_mfc1_nop(lines):
             j = i + 1
             while j < len(lines) and lines[j].strip().startswith("#"):
                 j += 1
-            if (j < len(lines) and re.match(r"\s+[a-z]", lines[j])
+            if (j < len(lines) and re.match(r"\s+([a-z]|\.word)", lines[j])
                     and not re.match(r"\s+(j|jal|jr|b\w*)\s", lines[j])):
                 out += ["\t.set\tnoreorder", lines[i], lines[j], "\t.set\treorder"]
+                i = j + 1
+                continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+
+def no_fcmp_nop(lines):
+    out, i, noreorder = [], 0, False
+    while i < len(lines):
+        s = lines[i].strip()
+        if s.startswith(".set") and s.endswith("noreorder"):
+            noreorder = True
+        elif s.startswith(".set") and s.endswith("reorder"):
+            noreorder = False
+        if not noreorder and re.match(r"\s+c\.[a-z]+\.s\s", lines[i]):
+            j = i + 1
+            while j < len(lines) and lines[j].strip().startswith("#"):
+                j += 1
+            if j < len(lines) and re.match(r"\s+bc1[tf]\s", lines[j]):
+                out += ["\t.set\tnoreorder", lines[i], lines[j], "\tnop", "\t.set\treorder"]
                 i = j + 1
                 continue
         out.append(lines[i])
@@ -128,4 +152,4 @@ text = CVTWS.sub(lambda m: "%s.word\t0x%08x\t# cvt.w.s $f%s,$f%s" % (m.group(1),
                  0x46000024 | (int(m.group(3)) << 11) | (int(m.group(2)) << 6), m.group(2), m.group(3)), text)
 text = LID.sub(lambda m: "%sdli\t%s,0x%016x" % (m.group(1), m.group(2),
                struct.unpack("<Q", struct.pack("<d", float(m.group(3))))[0]), text)
-p.write_text("\n".join(no_mfc1_nop(no_mtc1_nop(align_jumps(drop_frame_info(text.split("\n")))))))
+p.write_text("\n".join(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(drop_frame_info(text.split("\n"))))))))
