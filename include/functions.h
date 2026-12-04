@@ -432,7 +432,7 @@ void func_00117B78(u8 *, f32, s32);
 void func_00117B90(u8 *, f32, s32);
 void func_00117C68(u8 *, s32, f32);
 void func_00117D30(u8 *, f32, s32);
-void func_00117E18(s32, f32, f32, f32, s32);
+void func_00117E18(u8 *, s32, f32, f32, f32);
 void func_00117F28(u8 *, f32, f32, f32);
 void func_00118008(u8 *, f32, s32);
 void func_001180E0(u8 *, f32, s32);
