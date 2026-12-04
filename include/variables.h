@@ -691,6 +691,7 @@ extern u8 D_0047B430[];
 extern char D_0047B550[];
 extern char D_0047B568[];
 extern u8 D_0047B608[];
+extern u8 D_0047B630[];
 extern u8 D_0047B648[];
 extern u8 D_0047B650[];
 extern S12_00131AF8 D_0047B6B0;
