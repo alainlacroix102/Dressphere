@@ -7,7 +7,7 @@ This is the batch loop used so far. Every step is verified by `make check`
 ## Setup check (fresh session)
 
 ```bash
-cd /home/andrew/Documents/Dresssphere
+cd <path to your Dressphere checkout>
 git pull
 make -j8 check            # must print "OK: build/SLUS_206.72.rom matches ..."
 ```

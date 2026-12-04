@@ -1,4 +1,4 @@
-# Dresssphere — Final Fantasy X-2 decompilation
+# Dressphere — Final Fantasy X-2 decompilation
 
 A work-in-progress decompilation of **Final Fantasy X-2 (USA, PS2, `SLUS_206.72`)**.
 
