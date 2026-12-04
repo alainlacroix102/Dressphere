@@ -1224,6 +1224,7 @@ extern u8 D_00566830[];
 extern u8 D_00566840[];
 extern s32 D_00566940[];
 extern s32 D_00566C98;
+extern u8 D_005772F0[];
 extern u8 D_00577BF0[];
 extern s32 D_00588440;
 extern s32 D_00588448;
