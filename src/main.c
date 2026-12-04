@@ -14403,7 +14403,19 @@ void func_0016C098(void) {
     ((void (*)(void))D_0035F540)();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0016C0C0);
+void func_0016C0C0(s32 a, s32 *b, s32 c) {
+    s32 r = func_00317D38();
+    s32 x;
+    if (r) { func_0033ED50(D_0047DB90);
+    func_0033ED50(D_0047DBA8, r);
+    func_0033ED50(D_0047DB90);
+    } { s32 y;
+    x = func_0014A470(a, c);
+    y = func_0014A470(a, c);
+    b[0] = x;
+    b[1] = y;
+    };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0016C160);
 
@@ -15245,7 +15257,19 @@ s32 func_00176AB0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00176AC0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00176BB0);
+s32 func_00176BB0(void) {
+    s32 r;
+    if (func_0031C148() && D_0035F649) { func_00176508(D_0047ED08);
+    r = func_0034F6C0((s32)D_0047ECB0);
+    if (!r) { func_00176508(D_0047ED18);
+    func_0033ED50(D_0047ED30);
+    D_0035F649 = 0;
+    return 0;
+    } func_00176508(D_0047ED40);
+    func_0033ED50(D_0047ED58);
+    return r;
+    } return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00176C50);
 
@@ -19846,9 +19870,27 @@ s32 func_001C7CA8(s32 arg0, s32 b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001C7D00);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C7DB0);
+s32 func_001C7DB0(s32 a0, f32 *b) {
+    u8 a = a0;
+    s32 r = 0;
+    if (func_001C5188(a)) { u8 *p;
+    r = 1;
+    p = func_001C5200(a);
+    func_001C7BF8(p, (s32)b);
+    if (*(s8 *)(p + 0x10D) != 2) b[1] -= func_001C7810(a) * 0.5f;
+    } return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C7E50);
+s32 func_001C7E50(s32 a0, f32 *b) {
+    u8 a = a0;
+    s32 r = 0;
+    if (func_001C5188(a)) { u8 *p;
+    r = 1;
+    p = func_001C5200(a);
+    func_001C7BF8(p, (s32)b);
+    if (*(s8 *)(p + 0x10D) == 2) b[1] += func_001C7810(a) * 0.5f;
+    } return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001C7EF0);
 
@@ -24861,7 +24903,14 @@ s32 func_001ECBC0(s32 a, s32 b, s32 c) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001ECC58);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001ECD20);
+s32 func_001ECD20(s32 a, s32 b, s32 c) {
+    s32 r = 0;
+    s32 v = *(u8 *)func_00151A50(a);
+    s32 x = func_0014A470(a, c);
+    if (v != 0xFF) { u8 *p = func_001C5200(v);
+    r = func_001D9BE0(v, p, x, func_001EF598(p), 1.5707964f);
+    } return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001ECDC0);
 
