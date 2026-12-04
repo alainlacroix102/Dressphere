@@ -1,7 +1,8 @@
 PYTHON   ?= .venv/bin/python
 CROSS    ?= mips-linux-gnu-
-# FFX-2 game code was built with Sony EE-GCC 2.9-ee-991111, mostly as C (see README).
-COMPILER ?= ee-gcc2.9-991111
+# FFX-2 game code was built with Sony EE-GCC 2.9-ee-991111-01, mostly as C (see README).
+# (991111 gives identical code except that it does not pad div.s with nops.)
+COMPILER ?= ee-gcc2.9-991111-01
 CC1      := $(firstword $(wildcard tools/compilers/$(COMPILER)/lib/gcc-lib/ee/*/cc1))
 CPP      := cpp
 AS       := $(CROSS)as

@@ -4,7 +4,7 @@ A work-in-progress decompilation of **Final Fantasy X-2 (USA, PS2, `SLUS_206.72`
 
 Goals:
 1. **Matching decompilation** — C source that compiles back to a byte-identical
-   `SLUS_206.72` with the original toolchain (Sony EE-GCC 2.9-ee-991111, SDK 2.3.x).
+   `SLUS_206.72` with the original toolchain (Sony EE-GCC 2.9-ee-991111-01, SDK 2.3.x).
    Matching is the proof that each function is decompiled *correctly*.
 2. **Moddability** — once code is in C, gameplay can be changed freely.
 3. **Native port** — later, replace the PS2 hardware layers (GS/VU/IOP/SIF/CDVD)
@@ -32,7 +32,7 @@ tools/setup.sh "/path/to/Final Fantasy X-2 (USA, Canada).chd"
 
 This extracts `SLUS_206.72`, verifies it (SHA1 `1cde3cd6d36e0a6ff6ac3d10b2ff6b4d74a6073e`),
 splits it with [splat](https://github.com/ethteck/splat) into `asm/` and `src/`, and downloads
-Sony EE-GCC 2.9-ee-991111 from the [decomp.me compiler archive](https://github.com/decompme/compilers).
+Sony EE-GCC 2.9-ee-991111-01 from the [decomp.me compiler archive](https://github.com/decompme/compilers).
 
 Then build and verify:
 
@@ -65,22 +65,27 @@ No public FFX-2 decompilation existed as of 2026-12; related projects
 
 ## Compiler identification
 
-Game code is built with **EE-GCC `2.9-ee-991111`, `-O2 -G0`**, mostly as **C** (`cc1`).
+Game code is built with **EE-GCC `2.9-ee-991111-01`, `-O2 -G0`**, mostly as **C** (`cc1`).
 Only 97 functions (0x12DBE8–0x33C8B8, listed in `config/cxx_functions.txt` by
 `tools/parse_eh.py`) have DWARF2 unwind entries in `.data`, i.e. were C++ with exceptions.
 Evidence, from compiling test functions and comparing against the original:
 
-| Behaviour in the original | 2.96-ee-001003 | 3.2-ee | 2.9-ee-990721 | 2.9-ee-991111-01 | **2.9-ee-991111** |
+| Behaviour in the original | 2.96-ee-001003 | 3.2-ee | 2.9-ee-990721 | **2.9-ee-991111-01** | 2.9-ee-991111 |
 |---|---|---|---|---|---|
 | Callee-saved registers in 16-byte stack slots | no | no | yes | yes | **yes** |
 | Byte constant 255 loaded as `0xFF`, not `-1` | no | no | yes | yes | **yes** |
 | `nop` before short-loop branches (R5900 errata; 370 loops) | – | – | no | yes | **yes** |
-| No `nop,nop` before `div.s` after a call (10 cases) | – | – | yes | no | **yes** |
+| No `nop,nop` before `div.s` after a call (10 cases) | – | – | yes | no | yes |
+| `nop,nop` before every other `div.s`, never in a delay slot (~700 cases) | – | – | no | **yes** | no |
 | DWARF2 unwind CIE in `.data` (5 copies, one per C++ file) | – | – | C++ only | C++ only | **C++ only** |
 | 4 sampled framed functions match (as C) | 1/4 | 0/4 | 4/4 | 4/4 | **4/4** |
 | Frameless tail calls (`j func`) in C (186 in the original) | no | no | yes | yes | **yes** |
 
-`2.9-ee-991111a` generates identical code in every test so far. The Windows-only
+991111 and 991111-01 emit identical code for everything matched so far except
+`div.s`: 991111-01 pads it with `nop,nop` and keeps it out of delay slots, as
+~700 divides in the original are. The ~10 unpadded divides after calls are the
+exception and stay unmatched for now (they may come from files built with the
+older 991111). `2.9-ee-991111a` generates identical code in every test so far. The Windows-only
 SN Systems 2.95.x builds in the archive have not been tested (they need Wine).
 Leaf functions with no calls match under every compiler, so they don't help
 tell versions apart.

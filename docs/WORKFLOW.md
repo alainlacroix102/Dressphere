@@ -13,7 +13,7 @@ make -j8 check            # must print "OK: build/SLUS_206.72.rom matches ..."
 ```
 
 If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canada).chd"`
-(then `make check`). The compiler is EE-GCC 2.9-ee-991111 (`tools/get_compiler.sh`).
+(then `make check`). The compiler is EE-GCC 2.9-ee-991111-01 (`tools/get_compiler.sh`).
 
 ## One batch
 

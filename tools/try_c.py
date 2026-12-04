@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CC1 = next((ROOT / "tools/compilers/ee-gcc2.9-991111/lib/gcc-lib/ee").glob("*/cc1"))
+CC1 = next((ROOT / "tools/compilers/ee-gcc2.9-991111-01/lib/gcc-lib/ee").glob("*/cc1"))
 ASM = ROOT / "asm/nonmatchings/main"
 
 
