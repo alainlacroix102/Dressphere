@@ -1834,6 +1834,7 @@ extern S64x8 D_004E3BD0;
 extern u8 D_004E3C50[];
 extern u8 D_004E3DB0[];
 extern u8 D_004E3DC0[];
+extern f32 D_004E3DD0[];
 extern u8 D_004E3F00[];
 extern s32 D_005115A0;
 extern s32 D_005115A4;
