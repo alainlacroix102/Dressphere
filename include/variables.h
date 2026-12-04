@@ -1619,6 +1619,7 @@ extern s32 D_005185A0;
 extern s32 D_005185A4;
 extern s32 D_005185A8;
 extern s32 D_005185AC;
+extern u8 D_005185C0[];
 extern u8 D_005186B0[];
 extern u8 D_005186F0[];
 extern s32 D_00518860;
