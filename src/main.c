@@ -17868,7 +17868,36 @@ s32 func_00178B58(void) {
     return D_0035F65C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00178B78);
+s32 func_00178B78(s32 a) {
+    s32 r = 0;
+    s32 st;
+    s32 v;
+    s32 x;
+    D_0035F654 = 0;
+    D_0035F65C = 0;
+    st = func_0031C148();
+    if (st == 1) { v = func_00177870();
+    func_0033ED50(D_0047F440, v);
+    v = (v < 0) ? -v : v;
+    switch (v & 0xF) { case 0: if (((s32 (*)(void))func_00176AC0)()) { D_00473A58 = 0;
+    } else if (func_001789D8()) { D_0035F65C = 2;
+    D_00473A58 = 0;
+    func_00176BB0();
+    } else { r = func_00177608(a);
+    D_0035F65C = st;
+    if (D_0035F4D6) { x = D_005B7E40;
+    if (x == st) { D_00473A58 = x;
+    func_001320F8();
+    } } } if (!D_0035F61C) { func_00176BB0();
+    r = 0;
+    D_00473A58 = 0;
+    } break;
+    case 1: case 2: case 3: D_00473A58 = 0;
+    break;
+    } } func_0033ED50(D_0047F458, D_0035F65C);
+    func_0033ED50(D_0047F470, D_00473A58, r);
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00178CF8);
 
@@ -30864,7 +30893,25 @@ void func_001F0608(void) {
     i++) func_00107230(func_001CA738(i), 3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F0648);
+s32 func_001F0648(u8 *p, s32 b, s32 c, s32 d) {
+    u8 *q;
+    s32 m = 8;
+    q = func_001C5200(p[0x16]);
+    if ((*(u32 *)(q + 0x1EC) >> 1) & 1) m = 0;
+    else if (*(s8 *)(q + 0x1F6)) m = 0;
+    else if (d && !(*(s32 *)(p + 0x510) & 0x2000) && *(s32 *)(p + 0xB10) > 0) m = 0;
+    else if (*(s8 *)(q + 0x1F4)) m = 0x10;
+    else if (*(s8 *)(q + 0x1F5)) { if ((u32)(c - 0x10) <= 0x1A) m = 4;
+    } if (p[0xA0] == 1) d = *(u16 *)(p + 0xA2);
+    else if (q[0xA0] == 1) d = *(u16 *)(q + 0xA2);
+    else d = (*(u16 *)(q + 0x9C) * m) / 8;
+    if (b) { p[0x9B] = m;
+    if (d != *(u16 *)(p + 0x9E) && !*(s8 *)(p + 0x4A)) { if (*(u16 *)(p + 0x9E) == 0 && d) func_00121C20((u8 *)b, 1);
+    if (*(u16 *)(p + 0x9E) && !d) func_00121C20((u8 *)b, 0);
+    func_00119780(b, d);
+    *(u16 *)(p + 0x9E) = d;
+    } } return d;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001F07C0);
 
