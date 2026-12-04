@@ -3575,6 +3575,7 @@ void func_001C2B58(s32, s32, s32, s32, s32, s32, s32, s32 *);
 s32 func_001C2CF8(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_001C2F58(s32, u8 *, s32, s32);
 s32 func_001C2FA0(void);
+s32 func_001C2FB8(u32, s32, s32, s32);
 void func_001C32D8(s32, s32, s32, s32);
 void func_001C3328(s32, s32, s32, s32);
 s32 func_001C3380(s32, s32, s32);
