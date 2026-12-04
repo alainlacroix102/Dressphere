@@ -97,3 +97,8 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
 - Unprototyped callees (`T f(); /* callers pass their first argument through */`): when
   decompiling such a function, write its definition K&R-style (`T f(a) s32 a; { ... }`) and
   keep the unprototyped header line, so callers that call it with no arguments still compile.
+
+- Keep a global's base address in a callee-saved register (`lui/addiu` into `$s0` before a call,
+  then `lw off($s0)` after it): load it into a local first, e.g. `u8 *b = D_0036A8D0;`, then use
+  `*(s32 *)(b + 0x1874)` on both sides of the call. Writing `D_0036A8D0 + 0x1874` directly folds
+  into `%lo(sym+off)` and re-materialises the address.
