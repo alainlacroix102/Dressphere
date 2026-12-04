@@ -62973,7 +62973,55 @@ s64 func_003381D8(FPD *src) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00338308);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003383A8);
+FPD *func_003383A8(FPD *a, FPD *b, FPD *tmp) {
+    s64 tfraction;
+    s32 a_normal_exp;
+    s32 b_normal_exp;
+    u64 a_fraction;
+    u64 b_fraction;
+    if (fpd_isnan(a)) return a;
+    if (fpd_isnan(b)) return b;
+    if (fpd_isinf(a)) { if (fpd_isinf(b) && a->sign != b->sign) return &D_005BB1B8;
+    return a;
+    } if (fpd_isinf(b)) return b;
+    if (fpd_iszero(b)) { if (fpd_iszero(a)) { *tmp = *a;
+    tmp->sign = a->sign & b->sign;
+    return tmp;
+    } return a;
+    } if (fpd_iszero(a)) return b;
+    { s32 diff;
+    a_normal_exp = a->exp;
+    b_normal_exp = b->exp;
+    a_fraction = a->frac;
+    b_fraction = b->frac;
+    diff = a_normal_exp - b_normal_exp;
+    if (diff < 0) diff = -diff;
+    if (diff < 64) { while (a_normal_exp > b_normal_exp) { b_normal_exp++;
+    b_fraction = (b_fraction & 1) | (b_fraction >> 1);
+    } while (b_normal_exp > a_normal_exp) { a_normal_exp++;
+    a_fraction = (a_fraction & 1) | (a_fraction >> 1);
+    } } else { if (a_normal_exp > b_normal_exp) { b_normal_exp = a_normal_exp;
+    b_fraction = 0;
+    } else { a_normal_exp = b_normal_exp;
+    a_fraction = 0;
+    } } } if (a->sign != b->sign) { if (a->sign) { tfraction = -a_fraction + b_fraction;
+    } else { tfraction = a_fraction - b_fraction;
+    } if (tfraction >= 0) { tmp->sign = 0;
+    tmp->exp = a_normal_exp;
+    tmp->frac = tfraction;
+    } else { tmp->sign = 1;
+    tmp->exp = a_normal_exp;
+    tmp->frac = -tfraction;
+    } while (tmp->frac < (u64)1 << 60 && tmp->frac) { tmp->frac <<= 1;
+    tmp->exp--;
+    } } else { tmp->sign = a->sign;
+    tmp->exp = a_normal_exp;
+    tmp->frac = a_fraction + b_fraction;
+    } tmp->cls = 3;
+    if (tmp->frac >= (u64)1 << 61) { tmp->frac = (tmp->frac & 1) | (tmp->frac >> 1);
+    tmp->exp++;
+    } return tmp;
+}
 
 s32 func_003385E8(s64 a, s64 b) {
     u8 x[0x20];
@@ -63232,7 +63280,55 @@ void func_00339738(FUF *src, FPF *dst) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003397C8);
+FPF *func_003397C8(FPF *a, FPF *b, FPF *tmp) {
+    s32 tfraction;
+    s32 a_normal_exp;
+    s32 b_normal_exp;
+    u32 a_fraction;
+    u32 b_fraction;
+    if (fpf_isnan(a)) return a;
+    if (fpf_isnan(b)) return b;
+    if (fpf_isinf(a)) { if (fpf_isinf(b) && a->sign != b->sign) return &D_005BB1E0;
+    return a;
+    } if (fpf_isinf(b)) return b;
+    if (fpf_iszero(b)) { if (fpf_iszero(a)) { *tmp = *a;
+    tmp->sign = a->sign & b->sign;
+    return tmp;
+    } return a;
+    } if (fpf_iszero(a)) return b;
+    { s32 diff;
+    a_normal_exp = a->exp;
+    b_normal_exp = b->exp;
+    a_fraction = a->frac;
+    b_fraction = b->frac;
+    diff = a_normal_exp - b_normal_exp;
+    if (diff < 0) diff = -diff;
+    if (diff < 32) { while (a_normal_exp > b_normal_exp) { b_normal_exp++;
+    b_fraction = (b_fraction & 1) | (b_fraction >> 1);
+    } while (b_normal_exp > a_normal_exp) { a_normal_exp++;
+    a_fraction = (a_fraction & 1) | (a_fraction >> 1);
+    } } else { if (a_normal_exp > b_normal_exp) { b_normal_exp = a_normal_exp;
+    b_fraction = 0;
+    } else { a_normal_exp = b_normal_exp;
+    a_fraction = 0;
+    } } } if (a->sign != b->sign) { if (a->sign) { tfraction = -a_fraction + b_fraction;
+    } else { tfraction = a_fraction - b_fraction;
+    } if (tfraction >= 0) { tmp->sign = 0;
+    tmp->exp = a_normal_exp;
+    tmp->frac = tfraction;
+    } else { tmp->sign = 1;
+    tmp->exp = a_normal_exp;
+    tmp->frac = -tfraction;
+    } while (tmp->frac < (u32)1 << 30 && tmp->frac) { tmp->frac <<= 1;
+    tmp->exp--;
+    } } else { tmp->sign = a->sign;
+    tmp->exp = a_normal_exp;
+    tmp->frac = a_fraction + b_fraction;
+    } tmp->cls = 3;
+    if (tmp->frac >= (u32)1 << 31) { tmp->frac = (tmp->frac & 1) | (tmp->frac >> 1);
+    tmp->exp++;
+    } return tmp;
+}
 
 s32 func_00339A00(f32 a, f32 b) {
     u8 x[0x10];
