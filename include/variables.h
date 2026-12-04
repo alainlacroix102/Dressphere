@@ -837,6 +837,7 @@ extern u8 D_00485F00[];
 extern u8 D_00485F08[];
 extern u8 D_00485F60[];
 extern char D_00485F80[];
+extern u8 D_00485FE0[];
 extern u8 D_00486020[];
 extern u8 D_00486148[];
 extern u8 D_00486158[];
