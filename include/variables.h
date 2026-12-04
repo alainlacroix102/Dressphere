@@ -347,6 +347,7 @@ extern s32 D_0037BB48;
 extern s32 D_0037BB50[];
 extern u16 D_0037BB5C;
 extern u16 D_0037BB5E;
+extern u8 D_0037BB60[];
 extern s32 D_0037C340;
 extern s32 D_0037C344;
 extern s32 D_0037C348;
