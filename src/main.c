@@ -19826,7 +19826,11 @@ s32 func_001839F0(void) {
     return ((T_004BBC00 *)D_004BBC00)->v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00183A10);
+s32 func_00183A10(u32 i) {
+    TD_004BBC00 *t = (TD_004BBC00 *)D_004BBC00;
+    if (i >= t->n) return -1;
+    return *(u16 *)(t->tbl + i * 0xC0 + 0x84);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00183A50);
 
@@ -19915,7 +19919,10 @@ void func_001848A8(s32 arg0, s32 arg1, s32 arg2) {
     func_00198DC0(D_004BBC00, arg0, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001848C8);
+void func_001848C8(u32 i, f32 *v) {
+    TD_004BBC00 *t = (TD_004BBC00 *)D_004BBC00;
+    if (i < t->n) *(f32 *)(t->tbl + i * 0xC0 + 0x9C) = *v;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00184908);
 
@@ -24898,7 +24905,12 @@ s32 func_001C6300(u8 arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C6338);
+s32 func_001C6338(s32 a, s32 b) {
+    s32 r = 0;
+    s32 x = func_001C6380(a, b);
+    if (x != 0xFF) r = ((s32 (*)(s32))func_001C6300)(x);
+    return r;
+}
 
 s32 func_001C6380(s32 a0, s32 b) {
     u8 a = a0;
@@ -35840,7 +35852,9 @@ s32 func_0020E908(s32 arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0020E928);
+void func_0020E928(s32 a, s32 b, s32 c) {
+    D_0051BE74 = ((s32 (*)(s32, s32, s32, s32))func_0020E908)(D_0051BE74, a, b, c);
+}
 
 s32 func_0020E968(s32 arg0, s32 arg1) {
     s32 r = func_0020E748(arg0, arg1 + 0x50);
@@ -43859,7 +43873,13 @@ void func_00257790(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00257898);
+void func_00257898(void) {
+    u8 b[16];
+    func_001BCE50(b);
+    D_0037D468[0x1B] = b[0];
+    D_0037D468[0x1C] = b[1];
+    func_00256EB8((s32)D_0037D468, 0);
+}
 
 void func_002578D8(void) {
     u8 b[16];
@@ -53751,7 +53771,10 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002F9488);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002F94D0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F9510);
+s32 func_002F9510(s32 a, s32 b, s32 c) {
+    s32 i = c + (b << 6) + (a << 12);
+    return ((u64)D_005ACB48[i >> 6] >> (i & 0x3F)) & 1;
+}
 
 s32 func_002F9550(s32 a, s32 b, s32 c) {
     s32 i = c + (b << 5) + (a << 11);
