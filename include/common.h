@@ -29,6 +29,9 @@ typedef struct { s32 w0; u8 *w4; u8 pad8[0x16]; u8 b1E; u8 pad1F; } S20_455A00;
 /* signed 1-bit flag in bit 0 of a word (func_00260610) */
 struct BF { s32 b : 1; };
 /* layouts used by individual decompiled functions (fields partly known) */
+struct S54 { s32 a, b, c, d, e; };
+struct E38 { s16 a; s16 b; s16 c; s16 d; s16 e; s8 pad[10]; s32 f; s8 pad2[0x20]; };
+struct BigC { u8 pad[0x42C0]; struct E38 e[128]; };
 typedef struct { s32 x0; s32 x4; s32 x8; } Spr_002F62D8;
 typedef struct { u8 pad[0xC]; u16 flags; u16 idx; u8 pad2[0x10]; } Ent_002991C0;
 typedef struct { u8 pad[0xC]; u16 flags; u16 idx; u8 pad2[0x10]; } Ent_00299528;
