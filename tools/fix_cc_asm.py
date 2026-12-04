@@ -18,7 +18,8 @@
    so the labels their unconditional jumps target are given `.p2align 3`.
 6. Modern gas (mips3 rules) puts a nop between `mtc1 $r,$fN` and a following
    `cvt.s.w $fM,$fN` (COP1 move hazard). The R5900 has no such hazard and the
-   original assembler emitted none, so such pairs go inside `.set noreorder`
+   original assembler emitted none, so such pairs go inside `.set noreorder`;
+   the same holds for any other FPU instruction that reads the moved register
    (with a following j/jal/jr placed between them, the cvt in its delay slot,
    as gas's own delay-slot filling would have done).
 7. Modern gas rejects `cvt.w.s` for the r5900; it is emitted as a `.word` with
@@ -77,6 +78,17 @@ def no_mtc1_nop(lines):
     while i < len(lines):
         m = re.match(r"\s+mtc1\s+\$\w+,(\$f\d+)\s*$", lines[i])
         n = re.match(r"\s+cvt\.s\.w\s+\$f\d+,(\$f\d+)\s*$", lines[i + 1]) if m and i + 1 < len(lines) else None
+        if m and not n and i + 1 < len(lines):
+            # any other FPU instruction reading the moved register (not a branch)
+            j = i + 1
+            while j < len(lines) and lines[j].strip().startswith("#"):
+                j += 1
+            u = re.match(r"\s+([a-z][\w.]*)\s+(\S+)\s*$", lines[j]) if j < len(lines) else None
+            if (u and "." in u.group(1) and not u.group(1).startswith("bc1")
+                    and re.search(re.escape(m.group(1)) + r"\b", u.group(2).split(",", 1)[-1] if not u.group(1).startswith("c.") else u.group(2))):
+                out += ["\t.set\tnoreorder", lines[i], lines[j], "\t.set\treorder"]
+                i = j + 1
+                continue
         if m and n and n.group(1) == m.group(1):
             nxt = lines[i + 2] if i + 2 < len(lines) else ""
             if re.match(r"\s+(j|jal|jr)\s", nxt):
