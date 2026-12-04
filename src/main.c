@@ -23400,7 +23400,34 @@ s32 func_001C6380(s32 a0, s32 b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001C6438);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C6540);
+s32 func_001C6540(u8 id, s32 b) {
+    u8 *o;
+    u8 *p;
+    u8 *x;
+    s32 r = 0;
+    s32 q;
+    s32 flag;
+    f32 v[4];
+    f32 f;
+    o = ((u8 *(*)(s32))func_001C5200)(func_001C6380(id, b));
+    if (o) { flag = 0;
+    p = func_001C5200(id);
+    r = *(s32 *)o;
+    q = func_001C6300(id);
+    if (o[0x24] != 0xFF) { if (o[0x23]) { flag = 1;
+    o[0x23] = 0;
+    } } else { x = (u8 *)((s32 (*)(s32, s32))func_001C5DA0)(id, b);
+    flag = 1;
+    if (x) { func_001C75A0(x, 0, 1);
+    if (*(s8 *)(x + 0x1C)) x[0x1C] = 0;
+    else flag = 0;
+    } } if (flag && r && q && *(s8 *)(p + 0x1B)) { func_0010B548(q, o[0xD], (s32)v);
+    f = func_00117518(q);
+    func_00109E60(r, 0, 0);
+    ((void (*)(s32, f32, f32, f32))func_00116F48)(r, v[0], v[1], v[2]);
+    func_001178F8(r, f);
+    } } return r;
+}
 
 void func_001C66B0(s32 arg0) {
     u8 a = arg0;
@@ -34903,7 +34930,17 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00219758);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002197F8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00219988);
+void func_00219988(void) {
+    u8 *e = D_00520260 + func_00217630() * 16;
+    func_00219730(*(s32 *)e, 0x3C00, 0x14, 0, 0, *(s16 *)(e + 0xC), *(s16 *)(e + 0xE));
+    if (func_001BE388()) { if (func_001BEF48()) func_00219730(*(s32 *)(D_00520260 + 0x20), 0x3D00, 0x14, 0, 0, *(s16 *)(D_00520260 + 0x2C), *(s16 *)(D_00520260 + 0x2E));
+    } else { if (func_0015C0A0()) func_00219730(*(s32 *)(D_00520260 + 0x10), 0x3D00, 0x14, 0, 0, *(s16 *)(D_00520260 + 0x1C), *(s16 *)(D_00520260 + 0x1E));
+    } func_00219730(D_005202B4, 0x3D40, 0x13, 0, 0, 0x100, 0xC0);
+    func_00219730(D_005202CC, 0x3E00, 0x13, 0, 0, 0x100, 0x100);
+    func_00219730(D_005202D0, 0x3F00, 0x13, 0, 0, 0x100, 0x100);
+    func_00219730(D_005202C4, 0x2EA0, 0, 0, 0, 0x40, 0x40);
+    if (!func_00218E40()) func_00220280();
+}
 
 void func_00219AF8(void) {
     u8 *e = D_00520260 + func_00217630() * 16;

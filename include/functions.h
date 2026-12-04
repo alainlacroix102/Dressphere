@@ -5298,6 +5298,7 @@ void func_00219288(void);
 void func_00219500(s32, s32, s32, s32, s32, s32, s32, s32);
 void func_00219730(s32, s32, s32, s32, s32, s32, s32);
 void func_002197F8(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_00219988(void);
 void func_00219AF8(void);
 void func_00219C48(void);
 void func_00219D60(void);
