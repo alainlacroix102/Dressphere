@@ -1949,6 +1949,7 @@ extern u8 D_00541A88[];
 extern u8 *D_0054EEFC;
 extern s32 D_0054EF00;
 extern s32 D_0054EF08;
+extern s8 D_0054EF20[];
 extern s32 D_0054F000[];
 extern s32 D_0054F070;
 extern s32 D_0054F074;
