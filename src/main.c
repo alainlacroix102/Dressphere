@@ -14994,7 +14994,27 @@ void func_001673C8(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00167420);
+s32 func_00167420(s32 a, s32 b, u32 c) {
+    s32 r = 0;
+    s32 *p;
+    if (c < 3) { switch (b) { case 0: p = &D_004B3610[c];
+    if (*p) r = *p;
+    else r = *p = func_001B5E88(a, c, 3);
+    break;
+    case 1: p = &D_004B3600[c];
+    if (*p) r = *p;
+    else r = *p = func_001B5E88(a, c, 1);
+    break;
+    case 2: p = &D_004B3620[c];
+    if (*p) r = *p;
+    else r = *p = func_001B5E88(a, c, 5);
+    break;
+    case 3: p = &D_004B3630[c];
+    if (*p) r = *p;
+    else r = *p = func_001B5E88(a, c, 7);
+    break;
+    } } return r;
+}
 
 void func_00167538(s32 a0, u32 a1) {
     if (a1 < 3) { switch (a0) { case 0: func_001B6120(D_004B3610[a1]);

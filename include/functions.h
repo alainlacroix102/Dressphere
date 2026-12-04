@@ -2400,7 +2400,7 @@ s32 func_001670B8(s32, s32, s32);
 s32 func_00167118(void *, s32, s32);
 s32 func_001672A0(s32, s32, s32);
 void func_001673C8(void);
-s32 func_00167420(s32, s32, s32);
+s32 func_00167420(s32, s32, u32);
 void func_00167538(s32, u32);
 void func_001675E8(s32);
 s32 func_00167740(s32, s32, s32);
