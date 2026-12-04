@@ -18,7 +18,9 @@
    so the labels their unconditional jumps target are given `.p2align 3`.
 6. Modern gas (mips3 rules) puts a nop between `mtc1 $r,$fN` and a following
    `cvt.s.w $fM,$fN` (COP1 move hazard). The R5900 has no such hazard and the
-   original assembler emitted none, so such pairs go inside `.set noreorder`.
+   original assembler emitted none, so such pairs go inside `.set noreorder`
+   (with a following j/jal/jr placed between them, the cvt in its delay slot,
+   as gas's own delay-slot filling would have done).
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -70,6 +72,12 @@ def no_mtc1_nop(lines):
         m = re.match(r"\s+mtc1\s+\$\w+,(\$f\d+)\s*$", lines[i])
         n = re.match(r"\s+cvt\.s\.w\s+\$f\d+,(\$f\d+)\s*$", lines[i + 1]) if m and i + 1 < len(lines) else None
         if m and n and n.group(1) == m.group(1):
+            nxt = lines[i + 2] if i + 2 < len(lines) else ""
+            if re.match(r"\s+(j|jal|jr)\s", nxt):
+                # gas would have moved the cvt into this jump's delay slot
+                out += ["\t.set\tnoreorder", lines[i], nxt, lines[i + 1], "\t.set\treorder"]
+                i += 3
+                continue
             out += ["\t.set\tnoreorder", lines[i], lines[i + 1], "\t.set\treorder"]
             i += 2
             continue
