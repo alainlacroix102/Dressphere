@@ -2056,6 +2056,8 @@ void func_0015B780(u8 *);
 void func_0015B7A0(u8 *, s32);
 void func_0015B7D0(u8 *, s32);
 void func_0015B7F8(u8 *, s32, s32);
+void func_0015B888(s32);
+u32 func_0015B9B8(s32, s32);
 void func_0015BA50(s32, s32, s32, s32, s32);
 void func_0015BB48(s32, s32, s32);
 void func_0015BBC0(s32);
