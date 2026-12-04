@@ -33,7 +33,16 @@ def split_defs(text):
             i += 1
         body = text[m.end():i].strip()
         if "\n" not in body:  # one-liner: put each statement on its own line
-            stmts = [s.strip() + ";" for s in body.split(";") if s.strip()]
+            parts, depth, cur = [], 0, ""
+            for ch in body:  # split on ';' only outside parentheses (keeps `for (;;)` intact)
+                depth += (ch == "(") - (ch == ")")
+                if ch == ";" and depth == 0:
+                    parts.append(cur)
+                    cur = ""
+                else:
+                    cur += ch
+            parts.append(cur)
+            stmts = [s.strip() + ";" for s in parts if s.strip()]
             body = "\n".join("    " + s for s in stmts)
         else:
             body = "\n".join(l if l.startswith("    ") else "    " + l.strip() for l in body.splitlines())
