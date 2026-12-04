@@ -93,3 +93,7 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
   `((u8 *(*)())func_001C5200)(i)`. Changing the header would add/remove masks in older callers.
 - Don't write `for (;;)` in scratch files: `apply_batch.py` splits statements on `;` when it
   reformats definitions. Use `while (1)` for infinite loops.
+
+- Unprototyped callees (`T f(); /* callers pass their first argument through */`): when
+  decompiling such a function, write its definition K&R-style (`T f(a) s32 a; { ... }`) and
+  keep the unprototyped header line, so callers that call it with no arguments still compile.
