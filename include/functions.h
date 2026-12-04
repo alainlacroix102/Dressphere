@@ -6638,6 +6638,7 @@ void func_0023ADE0(void);
 void func_0023ADF8(s32, s32, s32, s32, s32);
 void func_0023AF60(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_0023B118(s32, s32, s32, s32, s32, s32);
+void func_0023B1C0(s32, s32, s32, s32, s32, s32, s32);
 void func_0023B268(s32, s32, s32, s32);
 void func_0023B300(s32, s32, s32, s32, s32);
 void func_0023B4E8(s32, s32, s32, s32, s32);

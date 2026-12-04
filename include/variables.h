@@ -1966,6 +1966,7 @@ extern s32 D_00540CF8;
 extern s32 D_00540CFC;
 extern s32 D_00540D00;
 extern s32 D_00540D10;
+extern u8 D_00540D20[];
 extern u8 D_00540D90[];
 extern u8 D_00540DF0[];
 extern u8 D_00540E00[];
