@@ -13,6 +13,9 @@
    `li.d $rN,<value>`, which modern gas rejects for the r5900. The original
    assembler expanded it as a 64-bit integer load, so it becomes `dli` with the
    IEEE bit pattern.
+5. Functions listed in config/align_jumps.txt came from objects built with
+   -malign-jumps=3 (libgcc); main.c is one translation unit compiled without it,
+   so the labels their unconditional jumps target are given `.p2align 3`.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -24,6 +27,38 @@ MOVE = re.compile(r"^(\s+)move\t(\$\w+),(\$\w+)", re.M)
 BREAK = re.compile(r"^(\s+)break\t(\d+)$", re.M)
 LID = re.compile(r"^(\s+)li\.d\t(\$\d+),(\S+)$", re.M)
 SECTION = re.compile(r"^\s*\.(text|data|rdata|section|bss|sdata|sbss)\b")
+
+
+ALIGN_LIST = Path(__file__).resolve().parent.parent / "config/align_jumps.txt"
+
+
+def align_jumps(lines):
+    """In listed functions, 8-byte-align every label that an unconditional
+    `b`/`j` targets."""
+    names = set()
+    if ALIGN_LIST.exists():
+        names = {l.split()[0] for l in ALIGN_LIST.read_text().splitlines() if l.strip() and not l.startswith("#")}
+    targets, cur = set(), None
+    for l in lines:
+        m = re.match(r"\s*\.ent\s+(\w+)", l)
+        if m:
+            cur = m.group(1)
+        m = re.match(r"\s+(?:b|j)\s+(\$?\w+)\s*$", l)
+        if cur in names and m:
+            targets.add(m.group(1))
+    out, cur = [], None
+    for l in lines:
+        m = re.match(r"\s*\.ent\s+(\w+)", l)
+        if m:
+            cur = m.group(1)
+        elif re.match(r"\s*\.end\s+\w+", l):
+            cur = None
+        if cur in names:
+            m = re.match(r"(\$?\w+):", l)
+            if m and m.group(1) in targets and not (out and out[-1].strip() == ".p2align 3"):
+                out.append("\t.p2align 3")
+        out.append(l)
+    return out
 
 
 def drop_frame_info(lines):
@@ -44,4 +79,4 @@ text = MOVE.sub(r"\1daddu\t\2,\3,$0", p.read_text())
 text = BREAK.sub(r"\1break\t0,\2", text)
 text = LID.sub(lambda m: "%sdli\t%s,0x%016x" % (m.group(1), m.group(2),
                struct.unpack("<Q", struct.pack("<d", float(m.group(3))))[0]), text)
-p.write_text("\n".join(drop_frame_info(text.split("\n"))))
+p.write_text("\n".join(align_jumps(drop_frame_info(text.split("\n")))))

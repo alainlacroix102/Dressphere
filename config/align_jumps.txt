@@ -1,0 +1,4 @@
+# Functions from objects the original toolchain built with jump-target alignment
+# (libgcc): labels targeted by an unconditional b/j are 8-byte aligned.
+# tools/fix_cc_asm.py adds `.p2align 3` before those labels in these functions only.
+func_003376C8

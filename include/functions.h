@@ -9000,6 +9000,7 @@ void func_00336D60(s32) __attribute__((noreturn));
 u64 func_00336D90(float);
 double func_00336E88(s64);
 s64 func_00337668(s64, s64);
+u64 func_003376C8(u64, u64);
 s64 func_003381D8(FPD *);
 void func_00338308(s64 *, void *);
 FPD *func_003383A8(FPD *, FPD *, FPD *);
