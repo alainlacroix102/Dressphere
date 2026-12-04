@@ -31127,7 +31127,21 @@ s32 func_001FE8D0(s32 a0, s32 *a1) {
 void func_001FE920(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FE928);
+void func_001FE928(s32 a0, s32 b, s32 c) {
+    u8 a = a0;
+    s32 i;
+    s32 m;
+    s32 r;
+    if (!func_001C5188(a)) return;
+    func_001C5200(a);
+    m = func_001C95E0(a, b, 1, 1);
+    for (i = 0; i < 0x1F; i++) { if (!((m >> i) & 1)) continue;
+    if (i == a) continue;
+    if (*(s8 *)(((u8 *(*)(s32))func_001C5200)(i) + 0x152F)) continue;
+    r = ((s32 (*)(s32, s32, s32, s32, s32, s32, s32))func_001EFF08)(a, i, c, 1, 0, 0, 1);
+    if (r != 0xFF) func_001F2A48(a, r);
+    };
+}
 
 s32 func_001FEA18(void) {
     return 1;
