@@ -451,6 +451,8 @@ extern s32 D_00384868[];
 extern s32 D_003849C8;
 extern u8 D_00384A40[];
 extern u8 D_00384AE0[];
+extern void (*D_00384AEC)(s32);
+extern void (*D_00384AF0)(s32);
 extern u8 D_00384B60[];
 extern s32 D_00404B64;
 extern s8 D_00405300;
