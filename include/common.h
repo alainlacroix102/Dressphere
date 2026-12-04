@@ -151,6 +151,9 @@ typedef struct { s32 id; u8 pad[0xC8]; } E_001F1EF8;
 typedef struct { u8 pad[0xD]; u8 head; u8 n; u8 pad2[0x31]; E_001F1EF8 e[8]; } Q_001F1EF8;
 typedef struct { u8 b[0x400]; } B400_001A7F10;
 typedef struct { s16 on; s16 t; s16 s0; s16 s1; u8 sc[4]; s16 e0; s16 e1; u8 ec[4]; s16 c0; s16 c1; u8 cc[4]; u8 sa; u8 ea; u8 ca; } F_00237840;
+typedef struct { u8 p0[0x140]; u16 a140[8]; u16 a150[17]; u16 a172[9]; u16 a184[8]; u16 a194[9]; u16 a1A6[8]; u16 a1B6[1]; } T_00379E80;
+typedef struct { u8 pad[0x7E10]; u8 a[1]; } T_0036C710;
+typedef struct { u8 pad[0x34]; s32 a[1]; } T_005AA480;
 #include "include_asm.h"
 
 #endif /* COMMON_H */
