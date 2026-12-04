@@ -62940,7 +62940,36 @@ INCLUDE_ASM("asm/nonmatchings/main", func_003376C8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00337C98);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003381D8);
+s64 func_003381D8(FPD *src) {
+    FUD dst;
+    u64 fraction = src->frac;
+    s32 sign = src->sign;
+    s32 exp = 0;
+    if (fpd_isnan(src)) { exp = 0x7FF;
+    fraction |= (u64)1 << 51;
+    } else if (fpd_isinf(src)) { exp = 0x7FF;
+    fraction = 0;
+    } else if (fpd_iszero(src)) { exp = 0;
+    fraction = 0;
+    } else if (fraction == 0) { exp = 0;
+    } else { if (src->exp < -1022) { s32 shift = -1022 - src->exp;
+    exp = 0;
+    if (shift > 64 - 8) { fraction = 0;
+    } else { fraction >>= shift;
+    } fraction >>= 8;
+    } else if (src->exp > 1023) { exp = 0x7FF;
+    fraction = 0;
+    } else { exp = src->exp + 1023;
+    if ((fraction & 0xFF) == 0x80) { if (fraction & (1 << 8)) fraction += 0x7F + 1;
+    } else { fraction += 0x7F;
+    } if (fraction >= (u64)1 << 61) { fraction >>= 1;
+    exp += 1;
+    } fraction >>= 8;
+    } } dst.bits.fraction = fraction;
+    dst.bits.exp = exp;
+    dst.bits.sign = sign;
+    return dst.value;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00338308);
 
@@ -62953,7 +62982,7 @@ s32 func_003385E8(s64 a, s64 b) {
     s32 r;
     func_00338308(&a, x);
     func_00338308(&b, y);
-    r = func_003381D8(func_003383A8(x, y, z));
+    r = ((s32 (*)(void *))func_003381D8)(func_003383A8(x, y, z));
     return r;
 }
 
@@ -63153,7 +63182,36 @@ void **func_003395E8(void) {
     return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00339628);
+f32 func_00339628(FPF *src) {
+    FUF dst;
+    u32 fraction = src->frac;
+    s32 sign = src->sign;
+    s32 exp = 0;
+    if (fpf_isnan(src)) { exp = 0xFF;
+    fraction |= 0x100000;
+    } else if (fpf_isinf(src)) { exp = 0xFF;
+    fraction = 0;
+    } else if (fpf_iszero(src)) { exp = 0;
+    fraction = 0;
+    } else if (fraction == 0) { exp = 0;
+    } else { if (src->exp < -126) { s32 shift = -126 - src->exp;
+    exp = 0;
+    if (shift > 32 - 7) { fraction = 0;
+    } else { fraction >>= shift;
+    } fraction >>= 7;
+    } else if (src->exp > 127) { exp = 0xFF;
+    fraction = 0;
+    } else { exp = src->exp + 127;
+    if ((fraction & 0x7F) == 0x40) { if (fraction & (1 << 7)) fraction += 0x3F + 1;
+    } else { fraction += 0x3F;
+    } if (fraction >= (u32)1 << 31) { fraction >>= 1;
+    exp += 1;
+    } fraction >>= 7;
+    } } dst.bits.fraction = fraction;
+    dst.bits.exp = exp;
+    dst.bits.sign = sign;
+    return dst.value;
+}
 
 void func_00339738(FUF *src, FPF *dst) {
     u32 fraction;
@@ -63183,7 +63241,7 @@ s32 func_00339A00(f32 a, f32 b) {
     s32 r;
     func_00339738(&a, x);
     func_00339738(&b, y);
-    r = func_00339628(func_003397C8(x, y, z));
+    r = ((s32 (*)(void *))func_00339628)(func_003397C8(x, y, z));
     return r;
 }
 
@@ -63285,7 +63343,7 @@ s32 func_0033A198(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     b[1] = arg1;
     b[2] = arg2;
     b[3] = arg3;
-    r = func_00339628(b);
+    r = ((s32 (*)(void *))func_00339628)(b);
     return r;
 }
 
