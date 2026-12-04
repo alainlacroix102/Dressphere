@@ -15289,7 +15289,22 @@ void func_00167538(s32 a0, u32 a1) {
     } };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001675E8);
+void func_001675E8(s32 a) {
+    s32 i;
+    switch (a) { case 0: for (i = 0; i < 3; i++) { func_001B94E0(D_004B3610[i], 0);
+    func_001B94E0(D_004B3610[i], 1);
+    } break;
+    case 1: for (i = 0; i < 3; i++) { func_001B94E0(D_004B3600[i], 0);
+    func_001B94E0(D_004B3600[i], 1);
+    } break;
+    case 2: for (i = 0; i < 3; i++) { func_001B94E0(D_004B3620[i], 0);
+    func_001B94E0(D_004B3620[i], 1);
+    } break;
+    case 3: for (i = 0; i < 3; i++) { func_001B94E0(D_004B3630[i], 0);
+    func_001B94E0(D_004B3630[i], 1);
+    } break;
+    };
+}
 
 s32 func_00167740(s32 a0, s32 a1, s32 a2) {
     s32 *p = (s32 *)func_00147970(a0);
