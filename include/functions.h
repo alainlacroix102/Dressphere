@@ -6900,6 +6900,7 @@ s32 func_00250288(void);
 void func_00250290(void);
 u8 *func_002502D0(void);
 void func_00250348(void);
+s32 func_00250350(void);
 s32 func_00250428(void);
 void func_00250478(s32, s32);
 void func_00251358(s32);
