@@ -94,6 +94,7 @@ void func_001046A8(void);
 void func_001046B8(void *, s32);
 void *func_00104780(void *);
 void func_00104E80(void);
+void func_00104E90(u8 *);
 s32 func_001050B0(void);
 s32 func_00105380(void);
 void func_001054F0(s32);
