@@ -3160,6 +3160,8 @@ void func_001983F0(f32 *, f32 *, f32 *, f32);
 void func_00198578(u8 *);
 void func_001985A0(u8 *a0);
 void func_00198770(u8 *);
+void func_00198918(s32, f32 *, u32);
+void func_00198AB0(u8 *);
 s32 func_00198AF8(u8 *, s32, s32, s32);
 void func_00198DC0(void *, s32, s32, s32);
 s32 func_00198F08(u8 *a, s32, s32);
