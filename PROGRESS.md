@@ -1,12 +1,12 @@
 # Decompilation progress — SLUS_206.72 (main executable)
 
-`███████████████░░░░░░░░░░░░░░░░░░░░░░░░░` **37.17%** of functions decompiled (4,674 / 12,574)  
+`███████████████░░░░░░░░░░░░░░░░░░░░░░░░░` **37.41%** of functions decompiled (4,704 / 12,574)  
 _Last updated 2026-12-04_
 
 | Metric | Done | Total | % |
 |---|---:|---:|---:|
-| Functions decompiled | 4,674 | 12,574 | **37.17%** |
-| Code bytes decompiled | 143,628 | 2,399,380 | **5.99%** |
+| Functions decompiled | 4,704 | 12,574 | **37.41%** |
+| Code bytes decompiled | 145,908 | 2,399,380 | **6.08%** |
 | Functions with verified names | 125 | 12,574 | 0.99% |
 
 Regenerate with `make progress` (or `tools/progress.py`).
@@ -15,4 +15,4 @@ Regenerate with `make progress` (or `tools/progress.py`).
 | Date | Functions | % functions | % bytes | Named |
 |---|---:|---:|---:|---:|
 | 2026-12-03 | 4,083 | 32.47% | 4.37% | 125 |
-| 2026-12-04 | 4,674 | 37.17% | 5.99% | 125 |
+| 2026-12-04 | 4,704 | 37.41% | 6.08% | 125 |
