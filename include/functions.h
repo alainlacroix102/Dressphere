@@ -7093,6 +7093,7 @@ void func_00282BB8(u8 *a, s32, u8 *c);
 void func_00283318(u8 *, u8 *);
 void func_00283340(u8 *a, s32, u8 *c);
 void func_00283AB8(u8 *, u8 *);
+void func_00284630(u8 *, u8 *);
 void func_00284688(u8 *, u8 *);
 void func_00285268(u8 *, u8 *);
 void func_00285A70(u8 *, u8 *);
