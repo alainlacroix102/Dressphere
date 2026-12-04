@@ -63253,7 +63253,18 @@ f32 func_00339A58(f32 arg_a, f32 arg_b) {
     return ((f32 (*)(s32 *))func_00339628)(func_003397C8(&a, &b, &tmp));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00339AC0);
+static __inline__ FPF *fpf_mul_parts(FPF *a, FPF *b, FPF *tmp) {
+    u32 low = 0; u32 high = 0; if (fpf_isnan(a)) { a->sign = a->sign != b->sign; return a; } if (fpf_isnan(b)) { b->sign = a->sign != b->sign; return b; } if (fpf_isinf(a)) { if (fpf_iszero(b)) return &D_005BB1E0; a->sign = a->sign != b->sign; return a; } if (fpf_isinf(b)) { if (fpf_iszero(a)) { return &D_005BB1E0; } b->sign = a->sign != b->sign; return b; } if (fpf_iszero(a)) { a->sign = a->sign != b->sign; return a; } if (fpf_iszero(b)) { b->sign = a->sign != b->sign; return b; } { s64 answer = (s64)a->frac * (s64)b->frac; high = answer >> 32; low = answer; } tmp->exp = a->exp + b->exp; tmp->sign = a->sign != b->sign; tmp->exp += 2; while (high >= (u32)1 << 31) { tmp->exp++; if (high & 1) { low >>= 1; low |= 0x80000000; } high >>= 1; } while (high < (u32)1 << 30) { tmp->exp--; high <<= 1; if (low & 0x80000000) high |= 1; low <<= 1; } if ((high & 0x7F) == 0x40) { if (high & (1 << 7)) { high += 0x3F + 1; } else if (low) { high += 0x3F + 1; } } tmp->frac = high; tmp->cls = 3; return tmp;
+}
+
+f32 func_00339AC0(f32 arg_a, f32 arg_b) {
+    FPF a, b, tmp;
+    FPF *res;
+    func_00339738((FUF *)&arg_a, &a);
+    func_00339738((FUF *)&arg_b, &b);
+    res = fpf_mul_parts(&a, &b, &tmp);
+    return func_00339628(res);
+}
 
 static __inline__ FPF *fpf_div_parts(FPF *a, FPF *b) {
     u32 bit, numerator, denominator, quotient; if (fpf_isnan(a)) return a; if (fpf_isnan(b)) return b; a->sign = a->sign ^ b->sign; if (fpf_isinf(a) || fpf_iszero(a)) { if (a->cls == b->cls) return &D_005BB1E0; return a; } if (fpf_isinf(b)) { a->frac = 0; a->exp = 0; return a; } if (fpf_iszero(b)) { a->cls = 4; return a; } a->exp = a->exp - b->exp; numerator = a->frac; denominator = b->frac; if (numerator < denominator) { numerator *= 2; a->exp--; } bit = (u32)1 << 30; quotient = 0; while (bit) { if (numerator >= denominator) { quotient |= bit; numerator -= denominator; } bit >>= 1; numerator *= 2; } if ((quotient & 0x7F) == 0x40) { if (quotient & 0x80) { quotient += 0x40; } else if (numerator) { quotient += 0x40; } } a->frac = quotient; return a;
