@@ -6,6 +6,7 @@
 /* Global variables referenced from decompiled C. Types are inferred from
    access width and may be refined as code is understood. */
 
+extern u8 D_001A7CC8[];
 extern s32 D_00351480;
 extern s32 D_003514A8;
 extern s32 D_003514AC;
@@ -117,6 +118,7 @@ extern u8 D_00367060[];
 extern u8 D_003670B0[];
 extern s32 D_003675F0;
 extern u8 D_00367600[];
+extern u8 D_00367640[];
 extern s32 D_0036A6F0;
 extern s32 D_0036A6F4;
 extern s32 D_0036A700;
