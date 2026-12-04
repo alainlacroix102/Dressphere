@@ -9012,7 +9012,7 @@ s32 func_00338BD0(s64, s64);
 s64 func_00338C20(s32);
 s32 func_00338CD8(s64);
 u32 func_00338D70(s64);
-s32 func_00338E78(s32);
+f32 func_00338E78(s64);
 s32 func_00338ED0(void);
 s32 func_00338F08(s32);
 s32 func_00338F58(void);

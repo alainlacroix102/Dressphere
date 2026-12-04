@@ -63162,7 +63162,14 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00338E10);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00338E48);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00338E78);
+f32 func_00338E78(s64 arg_a) {
+    FPD in;
+    u32 sffrac;
+    func_00338308(&arg_a, &in);
+    sffrac = in.frac >> 30;
+    if (in.frac & ((1 << 30) - 1)) sffrac |= 1;
+    return ((f32 (*)(s32, s32, s32, s32))func_0033A198)(in.cls, in.sign, in.exp, sffrac);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00338ED0);
 
@@ -64290,7 +64297,7 @@ s32 func_00341C20(s32 arg0, s32 arg1) {
 }
 
 s32 func_00341C50(s32 arg0, s32 arg1) {
-    s32 r = func_00338E78(func_00341C20(arg0, arg1));
+    s32 r = ((s32 (*)(s32))func_00338E78)(func_00341C20(arg0, arg1));
     return r;
 }
 
