@@ -32,7 +32,7 @@ check: $(ROM)
 	  { echo "MISMATCH: $(ROM) differs from $(BASEROM)"; exit 1; }
 
 NONMATCH := $(shell find asm/nonmatchings -name '*.s' 2>/dev/null)
-$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc
+$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc tools/fix_cc_asm.py config/align_jumps.txt
 
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)

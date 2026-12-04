@@ -16,6 +16,9 @@
 5. Functions listed in config/align_jumps.txt came from objects built with
    -malign-jumps=3 (libgcc); main.c is one translation unit compiled without it,
    so the labels their unconditional jumps target are given `.p2align 3`.
+6. Modern gas (mips3 rules) puts a nop between `mtc1 $r,$fN` and a following
+   `cvt.s.w $fM,$fN` (COP1 move hazard). The R5900 has no such hazard and the
+   original assembler emitted none, so such pairs go inside `.set noreorder`.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -61,6 +64,20 @@ def align_jumps(lines):
     return out
 
 
+def no_mtc1_nop(lines):
+    out, i = [], 0
+    while i < len(lines):
+        m = re.match(r"\s+mtc1\s+\$\w+,(\$f\d+)\s*$", lines[i])
+        n = re.match(r"\s+cvt\.s\.w\s+\$f\d+,(\$f\d+)\s*$", lines[i + 1]) if m and i + 1 < len(lines) else None
+        if m and n and n.group(1) == m.group(1):
+            out += ["\t.set\tnoreorder", lines[i], lines[i + 1], "\t.set\treorder"]
+            i += 2
+            continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+
 def drop_frame_info(lines):
     out, i = [], 0
     while i < len(lines):
@@ -79,4 +96,4 @@ text = MOVE.sub(r"\1daddu\t\2,\3,$0", p.read_text())
 text = BREAK.sub(r"\1break\t0,\2", text)
 text = LID.sub(lambda m: "%sdli\t%s,0x%016x" % (m.group(1), m.group(2),
                struct.unpack("<Q", struct.pack("<d", float(m.group(3))))[0]), text)
-p.write_text("\n".join(align_jumps(drop_frame_info(text.split("\n")))))
+p.write_text("\n".join(no_mtc1_nop(align_jumps(drop_frame_info(text.split("\n"))))))

@@ -287,7 +287,15 @@ s32 func_00100FF0(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00101090);
+void func_00101090(void) {
+    u32 d = (D_003514AC - D_00497A10) << 7;
+    D_003514B4 = d;
+    D_003514B8 = (f32)d * 0.00390625f;
+    D_00497A10 = D_003514AC;
+    if (func_0011D4C8() != 1) { D_003514B4 = 0x100;
+    D_003514B8 = 1.0f;
+    };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00101138);
 
