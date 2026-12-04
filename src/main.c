@@ -3118,7 +3118,27 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00122220);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00122388);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001227E8);
+void func_001227E8(s32 f) {
+    func_00127348(0);
+    func_00127390();
+    func_00127718(0, 0);
+    func_00127910(0, 0x200, 0, 0x340);
+    func_00127BF8(1, 1, 0, 0, 0, 0, 1, 1);
+    func_00127560(6);
+    if (f == -1) { func_00127590(0, 0, 0, 0);
+    func_00127D88(0, 0);
+    func_00127D88(0x200, 0x340);
+    } else { func_00127590((f & 2) ? 0xFF : 0, (f & 4) ? 0xFF : 0, (f & 1) ? 0xFF : 0, 0);
+    func_00127D88(0, D_00358CB0);
+    func_00127D88(0x200, D_00358CB0 + 4);
+    if (f & 0xF0) { f >>= 4;
+    func_00127590((f & 2) ? 0xFF : 0, (f & 4) ? 0xFF : 0, (f & 1) ? 0xFF : 0, 0);
+    func_00127D88(0, D_00358CB0);
+    func_00127D88(0x100, D_00358CB0 + 4);
+    } } D_00358CB0 += 6;
+    if (D_00358CB0 >= 0xDD) D_00358CB0 = 0;
+    func_00127498();
+}
 
 void func_00122970(void) {
     D_00358CAC = 1;
@@ -13492,7 +13512,36 @@ s32 func_0015D7C0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0015D7D0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0015DAB0);
+void func_0015DAB0(void) {
+    s32 s;
+    u32 *p;
+    s32 ok;
+    s32 v;
+    u8 *q;
+    s = func_00147AB8(0);
+    p = (u32 *)func_00147A80();
+    ok = p[0] & 1;
+    if (func_001460B0() || (p[0] & 0x3000000)) ok = 0;
+    if (!func_00158328(0)) ok = 0;
+    if (p[0] & 0x80000000) ok = 0;
+    if ((p[0x84] >> 1) & 1) ok = 0;
+    if (func_0016BFC0()) ok = 0;
+    v = func_00158A68();
+    if (v < 4) { if (v >= 1) ok = 0;
+    } if (!((p[0x84] >> 4) & 1)) ok = 0;
+    if (func_00147740() == 0x17) ok = 0;
+    if (func_00130670() || func_00130690()) ok = 0;
+    if (!((p[0x84] >> 6) & 1)) ok = 0;
+    if (func_00317D98()) ok = 0;
+    if (func_00317D68()) ok = 0;
+    if (func_00230CE8()) ok = 0;
+    if (((s32 (*)(void))func_001599A8)()) ok = 0;
+    if (func_001C1298() >= 1) ok = 0;
+    q = func_00172340();
+    if (func_00317D18() || (*(s32 (**)(s32))(q + 8))(1)) ok = 0;
+    func_00147AA8(s);
+    if (ok && func_00155AA0()) func_00155BE0();
+}
 
 void func_0015DC38(s32 a) {
     s32 x[2];

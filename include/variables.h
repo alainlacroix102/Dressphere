@@ -57,6 +57,7 @@ extern s32 D_00354740;
 extern s32 D_0035474C;
 extern s32 D_00354750;
 extern s32 D_00358CAC;
+extern s32 D_00358CB0;
 extern s8 D_00358CB4;
 extern s8 D_00358CB5;
 extern u8 D_00358CC0[];
