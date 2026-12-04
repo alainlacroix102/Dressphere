@@ -63267,7 +63267,16 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0033A3A0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033A608);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033A650);
+void func_0033A650(s32 *p, s32 *list, u32 *lo, u32 *hi) {
+    u32 l = *lo;
+    u32 h = *hi;
+    while (*p) { if (p[1] && p[2]) { ((s32 **)list[0])[list[1]++] = p;
+    if ((u32)p[2] < l) l = p[2];
+    if (h < (u32)(p[2] + p[3])) h = p[2] + p[3];
+    } p = (s32 *)((u8 *)p + *p + 4);
+    } *lo = l;
+    *hi = h;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033A6D8);
 

@@ -9039,6 +9039,7 @@ s32 func_0033A198(s32, s32, s32, s32);
 s64 func_0033A1C8(f32);
 u8 *func_0033A208(u8 *, s32 *);
 u8 *func_0033A250(u8 *, s32 *);
+void func_0033A650(s32 *, s32 *, u32 *, u32 *);
 void func_0033ADA0(s32, s32 *);
 void func_0033ADF8(s32, s32 *);
 s32 func_0033AE50(void);
