@@ -1589,6 +1589,7 @@ extern s32 D_004B365C;
 extern u8 D_004B3660[];
 extern s32 D_004B56E0;
 extern s32 D_004B5704;
+extern s8 D_004B5718;
 extern s32 D_004B5728;
 extern s32 D_004B572C;
 extern s8 D_004B57B0;
