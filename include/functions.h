@@ -4685,7 +4685,7 @@ s32 func_001EE010(s32, u8 *p, s32, s32);
 s32 func_001EE160(s32, u8 *p, s32, s32);
 s32 func_001EE2B0(s32, u8 *p, s32, s32);
 s32 func_001EE400(s32, u8 *p, s32);
-void func_001EE538(s32, u8 *);
+s32 func_001EE538(s32, u8 *p);
 s32 func_001EE6D8(void);
 s32 func_001EE720(void);
 void func_001EE918(s32, u8 *);
