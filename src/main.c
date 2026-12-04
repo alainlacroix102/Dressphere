@@ -62989,9 +62989,31 @@ s64 func_00338C20(s32 a) {
     } } return ((s64 (*)(FPD *))func_003381D8)(&in);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00338CD8);
+s32 func_00338CD8(s64 arg) {
+    FPD a;
+    s32 tmp;
+    func_00338308((FUD *)&arg, &a);
+    if (({ s32 t = a.cls == 2; t; })) return 0;
+    if (a.cls == 0 || a.cls == 1) return 0;
+    if (({ s32 t = a.cls == 4; t; })) return a.sign ? (-0x7FFFFFFF) - 1 : 0x7FFFFFFF;
+    if (a.exp < 0) return 0;
+    if (a.exp > 30) return a.sign ? (-0x7FFFFFFF) - 1 : 0x7FFFFFFF;
+    tmp = a.frac >> (60 - a.exp);
+    return a.sign ? -tmp : tmp;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00338D70);
+u32 func_00338D70(s64 arg) {
+    FPD a;
+    func_00338308((FUD *)&arg, &a);
+    if (({ s32 t = a.cls == 2; t; })) return 0;
+    if (a.cls == 0 || a.cls == 1) return 0;
+    if (a.sign) return 0;
+    if (({ s32 t = a.cls == 4; t; })) return 0xFFFFFFFF;
+    if (a.exp < 0) return 0;
+    if (a.exp > 31) return 0xFFFFFFFF;
+    if (a.exp > 60) return a.frac << (a.exp - 60);
+    else return a.frac >> (60 - a.exp);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00338E10);
 
@@ -63096,7 +63118,24 @@ void **func_003395E8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00339628);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00339738);
+void func_00339738(FUF *src, FPF *dst) {
+    u32 fraction;
+    s32 exp;
+    s32 sign;
+    fraction = src->bits.fraction;
+    exp = src->bits.exp;
+    sign = src->bits.sign;
+    dst->sign = sign;
+    if (exp == 0) { dst->cls = 2;
+    } else if (exp == 0xFF) { if (fraction == 0) { dst->cls = 4;
+    } else { if (fraction & 0x100000) dst->cls = 1;
+    else dst->cls = 0;
+    dst->frac = fraction;
+    } } else { dst->exp = exp - 0x7F;
+    dst->cls = 3;
+    dst->frac = (fraction << 7) | 0x40000000;
+    };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003397C8);
 
@@ -63143,9 +63182,31 @@ f32 func_00339F80(s32 a) {
     } } return ((f32 (*)(FPF *))func_00339628)(&in);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033A038);
+s32 func_0033A038(f32 arg) {
+    FPF a;
+    s32 tmp;
+    func_00339738((FUF *)&arg, &a);
+    if (({ s32 t = a.cls == 2; t; })) return 0;
+    if (a.cls == 0 || a.cls == 1) return 0;
+    if (({ s32 t = a.cls == 4; t; })) return a.sign ? (-0x7FFFFFFF) - 1 : 0x7FFFFFFF;
+    if (a.exp < 0) return 0;
+    if (a.exp > 30) return a.sign ? (-0x7FFFFFFF) - 1 : 0x7FFFFFFF;
+    tmp = a.frac >> (30 - a.exp);
+    return a.sign ? -tmp : tmp;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033A0C8);
+u32 func_0033A0C8(f32 arg) {
+    FPF a;
+    func_00339738((FUF *)&arg, &a);
+    if (({ s32 t = a.cls == 2; t; })) return 0;
+    if (a.cls == 0 || a.cls == 1) return 0;
+    if (a.sign) return 0;
+    if (({ s32 t = a.cls == 4; t; })) return 0xFFFFFFFF;
+    if (a.exp < 0) return 0;
+    if (a.exp > 31) return 0xFFFFFFFF;
+    if (a.exp > 30) return a.frac << (a.exp - 30);
+    else return a.frac >> (30 - a.exp);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033A160);
 

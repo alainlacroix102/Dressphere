@@ -191,7 +191,10 @@ typedef struct { u8 a; u8 b; u8 pad[0x1A]; } E1C_004B13D0;
 typedef struct NewlibFILE { u8 *p; s32 r; s32 w; s16 flags; s16 file; u8 *bf_base; s32 bf_size; s32 lbfsize; void *cookie; void *read; void *write; void *seek; void *close; u8 *ub_base; s32 ub_size; u8 *up; s32 ur; u8 ubuf[3]; u8 nbuf[1]; u8 *lb_base; s32 lb_size; s32 blksize; s32 offset; u8 *data; } NewlibFILE;
 
 /* libgcc soft-float unpacked number (fp-bit.c fp_number_type), double and float forms */
-typedef struct { s32 cls; s32 sign; s32 exp; s32 pad; u64 frac; } FPD;
-typedef struct { s32 cls; s32 sign; s32 exp; u32 frac; } FPF;
+typedef struct { u32 cls; s32 sign; s32 exp; s32 pad; u64 frac; } FPD;
+typedef struct { u32 cls; s32 sign; s32 exp; u32 frac; } FPF;
+/* fp-bit.c FLO_union_type: raw IEEE bits with the bitfield view unpack_* reads */
+typedef union { f32 value; u32 raw; struct { u32 fraction:23; u32 exp:8; u32 sign:1; } bits; } FUF;
+typedef union { s64 value; u64 raw; struct { u64 fraction:52; u32 exp:11; u32 sign:1; } bits; } FUD;
 
 #endif /* COMMON_H */
