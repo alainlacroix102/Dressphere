@@ -3981,6 +3981,7 @@ void func_001D3930(s32, u16 *);
 void *func_001D3970(s32 *);
 void func_001D3990(s32);
 s32 func_001D3B30(s32);
+s32 func_001D3BD0(s32, s32);
 void func_001D3C40(s32, s32, s32);
 s32 func_001D3CD0(void);
 void func_001D3CD8(void);

@@ -51262,7 +51262,28 @@ void func_002F6F70(s32 arg0, s32 arg1) {
     func_002F6F98();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F6F98);
+void func_002F6F98(void) {
+    s32 i;
+    s32 j;
+    s32 r;
+    ((void (*)(s32, s32, s32))func_002F80A8)(0, 0, 0xB);
+    ((void (*)(s32, s32, s32))func_002F80A8)(0, 2, 1);
+    ((void (*)(s32, s32, s32))func_002F80A8)(0, 3, 4);
+    ((void (*)(s32, s32, s32))func_002F80A8)(0, 4, 8);
+    ((void (*)(s32, s32))func_002F8EE0)(0, 0);
+    ((void (*)(s32, s32))func_002F8EE0)(1, 0);
+    ((void (*)(s32, s32))func_002F8EE0)(2, 0);
+    func_002F8600(0, 0, 2);
+    func_002F8600(1, 0, 0);
+    func_002F8600(2, 0, 3);
+    func_001D1C78(0, 0x5001);
+    func_001D1C78(1, 0x500B);
+    func_001D1C78(2, 0x5004);
+    for (i = 0; i < 3; i++) for (j = 0; j < 2; j++) { r = func_001D3BD0(i, j);
+    func_001D3C40(i, j, 0);
+    if (r) ((void (*)(s32, s32))func_001D3990)(r, 1);
+    } for (i = 0; i < 3; i++) func_001D0B68(i);
+}
 
 void func_002F7100(void) {
     func_0033ED50(D_00489868);
