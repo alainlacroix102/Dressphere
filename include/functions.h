@@ -5353,7 +5353,7 @@ void func_0021D330(s32, s32, s32);
 void func_0021D438(s32);
 u8 *func_0021D560(u8 *);
 s32 func_0021D598(s32, s32);
-s32 func_0021D5B8(s32, s32, s32);
+s32 func_0021D5B8(s32, u8 *s, s32);
 void func_0021D708(s32);
 s32 func_0021D848(u8 *, s32 *, s32 *);
 void func_0021E180(s32);
