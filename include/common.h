@@ -204,4 +204,7 @@ static __inline__ s32 fpf_isnan(FPF *x) { return x->cls == 0 || x->cls == 1; }
 static __inline__ s32 fpf_isinf(FPF *x) { return x->cls == 4; }
 static __inline__ s32 fpf_iszero(FPF *x) { return x->cls == 2; }
 
+/* libgcc2 DWunion: a 64-bit value split into 32-bit halves (little-endian) */
+typedef union { struct { s32 low, high; } s; s64 ll; } DWU;
+
 #endif /* COMMON_H */

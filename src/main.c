@@ -62934,7 +62934,17 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00336F20);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00337000);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00337668);
+s64 func_00337668(s64 u, s64 v) {
+    DWU w;
+    DWU uu, vv;
+    uu.ll = u, vv.ll = v;
+    { u32 __w1, __w0;
+    __asm__ ("multu %2,%3" : "=l" (__w0), "=h" (__w1) : "d" ((u32)uu.s.low), "d" ((u32)vv.s.low));
+    w.s.low = __w0;
+    w.s.high = __w1;
+    } w.s.high += ((u32)uu.s.low * (u32)vv.s.high + (u32)uu.s.high * (u32)vv.s.low);
+    return w.ll;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003376C8);
 

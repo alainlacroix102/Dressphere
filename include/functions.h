@@ -8997,6 +8997,7 @@ s32 func_003362A0(void *);
 s32 func_003364C8();
 void func_00336660(void);
 void func_00336D60(s32) __attribute__((noreturn));
+s64 func_00337668(s64, s64);
 s64 func_003381D8(FPD *);
 void func_00338308(s64 *, void *);
 FPD *func_003383A8(FPD *, FPD *, FPD *);
