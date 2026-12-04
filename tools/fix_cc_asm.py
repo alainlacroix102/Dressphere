@@ -27,6 +27,10 @@
 8. A float compare directly followed by a reorder-mode `bc1t`/`bc1f`: modern gas
    puts a hazard nop between them and another in the delay slot; the original
    has only the delay-slot nop, so the pair is emitted that way in noreorder.
+9. Variables declared with __attribute__((section(".sdata"))) are small data:
+   the compiler emits bare-symbol macro loads/stores (`lw $2,D_x`, `l.s $f0,D_x`),
+   which -G0 gas would expand with %hi/%lo. The original addressed them off $gp,
+   so they are rewritten to `op reg,%gp_rel(D_x)($28)`.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -38,6 +42,7 @@ MOVE = re.compile(r"^(\s+)move\t(\$\w+),(\$\w+)", re.M)
 BREAK = re.compile(r"^(\s+)break\t(\d+)$", re.M)
 LID = re.compile(r"^(\s+)li\.d\t(\$\d+),(\S+)$", re.M)
 CVTWS = re.compile(r"^(\s+)cvt\.w\.s\s+\$f(\d+),\$f(\d+)\s*$", re.M)
+GPREL = re.compile(r"^(\s+)(lw|sw|lh|lhu|lb|lbu|sh|sb|ld|sd|l\.s|s\.s|lwc1|swc1)\t(\$\w+),(D_[0-9A-F]+)(\+\d+)?\s*$", re.M)
 SECTION = re.compile(r"^\s*\.(text|data|rdata|section|bss|sdata|sbss)\b")
 
 
@@ -162,6 +167,8 @@ text = MOVE.sub(r"\1daddu\t\2,\3,$0", p.read_text())
 text = BREAK.sub(r"\1break\t0,\2", text)
 text = CVTWS.sub(lambda m: "%s.word\t0x%08x\t# cvt.w.s $f%s,$f%s" % (m.group(1),
                  0x46000024 | (int(m.group(3)) << 11) | (int(m.group(2)) << 6), m.group(2), m.group(3)), text)
+text = GPREL.sub(lambda m: "%s%s\t%s,%%gp_rel(%s%s)($28)" % (m.group(1),
+                 {"l.s": "lwc1", "s.s": "swc1"}.get(m.group(2), m.group(2)), m.group(3), m.group(4), m.group(5) or ""), text)
 text = LID.sub(lambda m: "%sdli\t%s,0x%016x" % (m.group(1), m.group(2),
                struct.unpack("<Q", struct.pack("<d", float(m.group(3))))[0]), text)
 p.write_text("\n".join(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(drop_frame_info(text.split("\n"))))))))
