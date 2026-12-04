@@ -410,7 +410,18 @@ void func_00103BD0(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00103C78);
+void func_00103C78(s32 n) {
+    s32 i;
+    D_00497B58 = 0;
+    D_003514DC = (u8 *)func_00126F68(n * 0x10C0, 5, (s32)D_00478788, 0x340);
+    D_003514E0 = n;
+    for (i = 0; i < D_003514E0; i++) (D_003514DC + i * 0x860)[2] = 0;
+    func_00124FF0((s32)D_003514DC, D_00478DF0, -1);
+    func_0010A768();
+    func_0010C4D0(1.0f);
+    func_0010C3D0(-1.0f);
+    func_0010C400(-1.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00103D60);
 
@@ -17230,7 +17241,17 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00176C50);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00176E50);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00176FD8);
+void func_00176FD8(u8 *s, s32 a, s32 b, s64 c) {
+    s32 i;
+    for (i = 0; (D_004BB7A8[i] = s[i]), ((s8 *)s)[i] != 0; i++);
+    D_004BB7E8 = a;
+    D_004BB7EC = b;
+    D_004BB7F0 = c;
+    while (D_0035F50C) func_00175C50(1);
+    D_0035F50C = 3;
+    func_00313328();
+    while (D_0035F50C) func_00175C50(1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001770B8);
 
@@ -23261,7 +23282,21 @@ f32 func_001CA2F0(s32 a, s32 b) {
     return func_001BBD48(b1, b2) - x - y;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CA370);
+void func_001CA370(s32 a, s32 b) {
+    s32 i;
+    u8 *p;
+    u8 *q;
+    func_001CA470(((u8 *(*)(s32))func_001C5200)(a), ((u8 *(*)(s32))func_001C5200)(b));
+    for (i = 0; i < 4; i++) { p = ((u8 *(*)(s32, s32))func_001C5270)(a, i);
+    q = ((u8 *(*)(s32, s32))func_001C5270)(b, i);
+    *(s32 *)q = *(s32 *)p;
+    *(s32 *)(q + 8) = *(s32 *)(p + 8);
+    *(s32 *)(q + 4) = *(s32 *)(p + 4);
+    q[0x4A] = p[0x4A];
+    func_001CA530(p, q);
+    func_001CA470((void *)((s32 (*)(s32, s32))func_001C5DA0)(a, i), (void *)((s32 (*)(s32, s32))func_001C5DA0)(b, i));
+    };
+}
 
 s32 func_001CA450(s32 arg0) {
     return *(s32 *)(func_001C5200(arg0) + 0x1528);
@@ -38652,7 +38687,30 @@ s32 func_002497A0(s32 arg0, s32 arg1) {
     } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002497D8);
+void func_002497D8(u8 *a, s32 b) {
+    s32 v[4];
+    s32 w[4];
+    *(s32 *)(a + 0x1C) = 0;
+    D_0054154C = 0;
+    D_00541518 = b;
+    D_00541540 = 0;
+    func_00245AF0(0);
+    func_00245AF0(6);
+    D_0054152C = func_00248B28(0);
+    D_00541530 = 0;
+    v[0] = func_0023A1E0(0x1055);
+    v[1] = func_0023A1E0(0x1056);
+    v[2] = func_0023A1E0(0x1057);
+    w[0] = func_0023A208(0x1055);
+    w[1] = func_0023A208(0x1056);
+    w[2] = func_0023A208(0x1057);
+    func_00232D60((s32)func_002497A0, v, w, 3);
+    func_00232ED8(0);
+    func_00247A08();
+    func_0023E3B8();
+    func_0023E980();
+    func_00246830();
+}
 
 void func_002498B8(void) {
     func_00248EA0();
@@ -47357,7 +47415,30 @@ s32 func_002C0598(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002C05A0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002C0790);
+void func_002C0790(u16 *a, u8 *b) {
+    s16 *e;
+    s16 *p;
+    s32 n;
+    s32 i;
+    e = (s16 *)(b + a[0] * 64);
+    n = e[0];
+    p = e + 1;
+    for (i = 0; i < n; i++, p++) if (*p == a[10]) goto n1;
+    *p = a[10];
+    e[0] = n + 1;
+    n1: e = (s16 *)(b + a[1] * 64);
+    n = e[0];
+    p = e + 1;
+    for (i = 0; i < n; i++, p++) if (*p == a[11]) goto n2;
+    *p = a[11];
+    e[0] = n + 1;
+    n2: e = (s16 *)(b + a[2] * 64);
+    n = e[0];
+    p = e + 1;
+    for (i = 0; i < n; i++, p++) if (*p == a[12]) return;
+    *p = a[12];
+    e[0] = n + 1;
+}
 
 void func_002C0870(s32 arg0) {
     D_00588810 = 1;
@@ -53046,7 +53127,19 @@ void func_00322C80(u16 a) {
     SleepThread();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00322CC8);
+s32 func_00322CC8(s32 a, s32 *b, s32 *c) {
+    s32 r;
+    if (!D_00473BF8) return -1;
+    r = func_0034C338(D_005B4F40);
+    if (!a && r) { while (func_0034C338(D_005B4F40)) func_00322C80(0x3C);
+    r = 0;
+    } r = r == 0;
+    if (b) *b = D_00473BF8;
+    if (r) { D_00473BF8 = 0;
+    if (c) *c = *(s32 *)D_005B6500;
+    SignalSema(D_00473BFC);
+    } return r;
+}
 
 void func_00322DA8(u32 a) {
     u8 *b = (u8 *)(a | 0x20000000);
