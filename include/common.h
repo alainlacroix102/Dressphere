@@ -176,6 +176,7 @@ typedef struct { u8 p[4]; s16 a; s16 b; u8 q[0x14]; } E1C_0015B140;
 typedef struct { s32 a; u8 *p; u8 q[24]; } E20_0029D338;
 typedef struct { u8 p[3]; u8 a; u8 q[0x18]; } E1C3_0015B1D0;
 typedef struct { u8 pad[0x28B40]; u32 n; s32 x; u8 *tbl; } TD_004BBC00;
+typedef struct { u8 pad[0x27EA0]; s32 f; u8 p2[0x16C8]; s32 on; } TF_004BBC00;
 #include "include_asm.h"
 
 #endif /* COMMON_H */
