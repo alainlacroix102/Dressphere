@@ -4219,6 +4219,7 @@ s32 func_001DF560(void);
 void func_001DF570(void);
 void func_001DF580(s32);
 void func_001DF660(s32, s32, s32, s32 *);
+void func_001DF7F0(s32, u8 *p, s32, s32, s32 *t0, s32 *t1, s32 *t2, s32 *t3, u8 *base);
 void func_001DFA28(void);
 s32 *func_001DFA60(s32);
 s32 *func_001DFA90(s32);
