@@ -5768,6 +5768,7 @@ s32 func_0021F148(u8 *);
 s32 func_0021F1A8(void *);
 s32 func_0021F1B8(s8 *);
 s32 func_0021F1D8(s8 *);
+s32 func_0021F1F8(u8 *);
 s32 func_0021F260(s32);
 u8 *func_0021F298(s32);
 s32 func_0021F2D0(s32);
