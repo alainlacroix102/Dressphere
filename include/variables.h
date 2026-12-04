@@ -140,6 +140,7 @@ extern s32 D_0035F530;
 extern s32 D_0035F534;
 extern s32 D_0035F538;
 extern s32 D_0035F540;
+extern u8 *D_0035F564;
 extern s32 D_0035F578;
 extern s32 D_0035F57C;
 extern s32 D_0035F580;
