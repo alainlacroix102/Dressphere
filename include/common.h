@@ -183,6 +183,8 @@ typedef struct LN_001B14A8 { s32 pad; struct LN_001B14A8 *next; struct LN_001B14
 typedef struct { u8 a; u8 b; u8 pad[0x1A]; } E1C_004B13D0;
 /* Stores the caller's return address ($ra) into v, as the original error-report macro did. */
 #define GET_RA(v) __asm__ volatile ("daddu $15, $29, $0\n\tsw $31, 0($15)" : "=m"(v) : : "$15")
+/* Stores $ra at the address of v (the original assert/trace macros). */
+#define SAVE_RA(v) __asm__ volatile ("daddu $15, %0, $0\n\tsw $31, 0($15)" : : "r"(&(v)) : "$15", "memory")
 #include "include_asm.h"
 
 #endif /* COMMON_H */
