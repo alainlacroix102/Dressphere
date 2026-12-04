@@ -951,6 +951,7 @@ extern u8 D_00485FE0[];
 extern u8 D_00486020[];
 extern u8 D_00486148[];
 extern u8 D_00486158[];
+extern U16_00290690 D_004864F0;
 extern u8 D_00486500[];
 extern u8 D_00486728[];
 extern u8 D_004867A0[];

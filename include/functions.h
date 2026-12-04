@@ -6702,6 +6702,7 @@ void func_0028FF18(s32, void *);
 void func_0028FF30(u8 *a0);
 void func_00290280(s32, s32, s32, s32);
 void func_00290688(void);
+void func_00290690(f32 *m, s32);
 void func_00290938(u8 *, void *);
 void func_00290950(f32 *a0, s32, s32, s32);
 void func_00290BE8(u8 *, void *);
