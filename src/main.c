@@ -62926,7 +62926,19 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00336B78);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00336D60);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00336D90);
+u64 func_00336D90(float original_a) {
+    double a = original_a;
+    double b;
+    u64 v;
+    if (a < 0) return 0;
+    b = a / 4294967296.0;
+    v = (u32)b;
+    v <<= 32;
+    a -= (double)v;
+    if (a < 0) v -= (u32)(-a);
+    else v += (u32)a;
+    return v;
+}
 
 double func_00336E88(s64 u) {
     double d;
