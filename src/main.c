@@ -62975,7 +62975,19 @@ s32 func_00338BD0(s64 a, s64 b) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00338C20);
+s64 func_00338C20(s32 a) {
+    FPD in;
+    in.cls = 3;
+    in.sign = (u32)a >> 31;
+    if (!a) in.cls = 2;
+    else { in.exp = 0x3C;
+    if (in.sign) { if (a == (s32)0x80000000) return (s64)0xC1E0000000000000;
+    in.frac = -a;
+    } else in.frac = a;
+    while (in.frac < ((u64)1 << 60)) { in.frac <<= 1;
+    in.exp -= 1;
+    } } return ((s64 (*)(FPD *))func_003381D8)(&in);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00338CD8);
 
@@ -63117,7 +63129,19 @@ s32 func_00339F30(f32 a, f32 b) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00339F80);
+f32 func_00339F80(s32 a) {
+    FPF in;
+    in.cls = 3;
+    in.sign = (u32)a >> 31;
+    if (!a) in.cls = 2;
+    else { in.exp = 0x1E;
+    if (in.sign) { if (a == (s32)0x80000000) return -2147483648.0f;
+    in.frac = -a;
+    } else in.frac = a;
+    while (in.frac < ((u32)1 << 30)) { in.frac <<= 1;
+    in.exp -= 1;
+    } } return ((f32 (*)(FPF *))func_00339628)(&in);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033A038);
 
@@ -63943,7 +63967,25 @@ s32 func_00341C78(s32 arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00341CA0);
+s8 *func_00341CA0(s8 *s, s8 *delim, s8 **lasts) {
+    s8 *spanp;
+    s32 c, sc;
+    s8 *tok;
+    if (s == 0 && (s = *lasts) == 0) return 0;
+    cont: c = *s++;
+    for (spanp = delim; (sc = *spanp++) != 0;) { if (c == sc) goto cont;
+    } if (c == 0) { *lasts = 0;
+    return 0;
+    } tok = s - 1;
+    for (;;) { c = *s++;
+    spanp = delim;
+    do { if ((sc = *spanp++) == c) { if (c == 0) s = 0;
+    else s[-1] = 0;
+    *lasts = s;
+    return tok;
+    } } while (sc != 0);
+    };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00341D40);
 
@@ -64762,7 +64804,20 @@ s32 func_0034A848(s32 c) {
     return c;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034A880);
+void func_0034A880(s32 c) {
+    s32 i = D_0047849C;
+    if (i >= 0x7E) { D_0047849C = 0;
+    D_005BBF00[0x7F] = 0;
+    func_0034A300((s32)D_005BBF00);
+    i = D_0047849C;
+    } if (c == 10) { D_0047849C = 0;
+    D_005BBF00[i] = c;
+    D_005BBF00[i + 1] = 0;
+    func_0034A300((s32)D_005BBF00);
+    } else { D_0047849C = i + 1;
+    D_005BBF00[i] = c;
+    };
+}
 
 void func_0034A930(s32 arg0) {
     if (arg0 == 10) { func_0034A848(13);
