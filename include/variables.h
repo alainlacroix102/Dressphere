@@ -1947,6 +1947,7 @@ extern u8 D_005AC898[];
 extern u8 D_005AC8B0[];
 extern u8 D_005AC8C8[];
 extern u16 D_005AC9A8[];
+extern u8 D_005ACB28[];
 extern s64 D_005ACB48[];
 extern s64 D_005AD148[];
 extern s32 D_005AD4C0;
