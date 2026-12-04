@@ -2042,6 +2042,7 @@ void func_001599A8(void);
 s32 func_00159AB0(u8 **, s32);
 f32 func_00159AD0(u8 **, s32);
 s32 func_00159AF0(u8);
+s32 func_00159B20(s32, s32);
 u16 *func_00159B80(void);
 s32 func_00159BD8(s32, s32, u16 *);
 s32 func_00159C30(s32, s32, s32, s32, s32);

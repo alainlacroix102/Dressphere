@@ -12859,7 +12859,26 @@ s32 func_00159BD8(s32 a0, s32 i, u16 *p) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00159C30);
+s32 func_00159C30(s32 a, s32 b, s32 c, s32 d, s32 e) {
+    s32 r = 0;
+    s32 s;
+    u8 *q;
+    s32 o;
+    s32 x;
+    s = func_00147AB8(0);
+    q = func_00148118(b);
+    o = func_001503F0(b);
+    x = func_00159B20(o, c);
+    if (e < 0) e = func_00159BD8(o, c, *(u16 **)(q + 0x44));
+    if (x != 0xFF && e != 0xFFFF && ((q[0xAB] >> c) & 1)) { switch (d) { case 0: r = func_0014FE08(a, b, 0, x, e);
+    break;
+    case 1: r = func_0014FEB0(a, b, 0, x, e);
+    break;
+    case 2: r = func_0014FD58(a, b, 0, x, e);
+    break;
+    } } func_00147AA8(s);
+    return r;
+}
 
 s32 func_00159DA8(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = func_00159C30(arg0, arg1, arg2, 0, -1);
