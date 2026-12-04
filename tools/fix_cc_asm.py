@@ -6,6 +6,9 @@
 2. EE-GCC 2.9 in C++ mode emits DWARF2 unwind tables (`__FRAME_BEGIN__`) into
    .data. The original's tables are still part of the raw .data split from the
    game (asm/data), so the compiler's copy is dropped to avoid duplicating them.
+3. The compiler's divide-by-zero trap `break 7` was assembled by the original
+   toolchain with the code in the low field (`break 0,7`, 0x000001CD); modern gas
+   puts a single operand in the high field, so it is rewritten.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -13,6 +16,7 @@ import sys
 from pathlib import Path
 
 MOVE = re.compile(r"^(\s+)move\t(\$\w+),(\$\w+)", re.M)
+BREAK = re.compile(r"^(\s+)break\t(\d+)$", re.M)
 SECTION = re.compile(r"^\s*\.(text|data|rdata|section|bss|sdata|sbss)\b")
 
 
@@ -31,4 +35,5 @@ def drop_frame_info(lines):
 
 p = Path(sys.argv[1])
 text = MOVE.sub(r"\1daddu\t\2,\3,$0", p.read_text())
+text = BREAK.sub(r"\1break\t0,\2", text)
 p.write_text("\n".join(drop_frame_info(text.split("\n"))))
