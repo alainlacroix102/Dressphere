@@ -1705,6 +1705,7 @@ extern s32 D_0053CF58;
 extern s32 D_0053CF5C;
 extern s32 D_0053CF60[];
 extern s32 D_0053CFE4;
+extern s32 *D_0053CFE8;
 extern u8 D_0053CFF0[];
 extern s32 D_0053D040;
 extern u8 D_0053D048[];

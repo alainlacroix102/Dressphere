@@ -5585,6 +5585,7 @@ void func_00229780(void);
 void func_0022A560(s32);
 s32 func_0022A570(void);
 void func_0022A7D8(void);
+void func_0022A7F0(void);
 void func_0022A9E8(void);
 void func_0022AA00(s32);
 s32 func_0022AA10(void);
