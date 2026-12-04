@@ -1390,6 +1390,7 @@ extern s16 D_0049B0DE;
 extern s16 D_0049B0EC;
 extern u8 D_0049B0F8;
 extern s16 D_0049B0FC;
+extern u8 D_0049B108[];
 extern s16 D_0049B10C;
 extern s32 D_0049B118;
 extern s32 D_0049B120[];

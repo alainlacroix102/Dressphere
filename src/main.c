@@ -3101,7 +3101,17 @@ s32 func_00121C40(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00121C50);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00121C88);
+void func_00121C88(s32 a, s32 b, s32 c) {
+    u8 *p = D_0049B108;
+    D_0049B118 |= 0x10;
+    if (b) p[0] = c ? 4 : 2;
+    else p[0] = c ? 5 : 3;
+    *(s16 *)(p + 4) = a;
+    *(s16 *)(p + 6) = a;
+    p[3] = 0xFF;
+    p[2] = 0xFF;
+    p[1] = 0xFF;
+}
 
 void func_00121CE0(s32 arg0) {
     func_00121C88(arg0, 0, 1);
@@ -20026,9 +20036,19 @@ u32 func_001847A0(u32 i, s32 v) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001847F0);
+u32 func_001847F0(u32 i, s32 v) {
+    TD_004BBC00 *b = (TD_004BBC00 *)D_004BBC00;
+    if (i >= b->n) return 0xFFFFFFFF;
+    *(u16 *)(b->tbl + i * 0xC0 + 0x80) |= v;
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00184848);
+u32 func_00184848(u32 i, s32 v) {
+    TD_004BBC00 *b = (TD_004BBC00 *)D_004BBC00;
+    if (i >= b->n) return 0xFFFFFFFF;
+    *(u16 *)(b->tbl + i * 0xC0 + 0x80) &= ~v;
+    return 0;
+}
 
 void func_001848A8(s32 arg0, s32 arg1, s32 arg2) {
     func_00198DC0(D_004BBC00, arg0, arg1, arg2);
@@ -29480,7 +29500,14 @@ s32 func_001E28D8(s32 a, s32 b) {
     } return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E2928);
+s32 func_001E2928(s32 a, s32 v) {
+    s32 r = 0;
+    u8 *p = (u8 *)func_001E2578(a);
+    if (p && !*(s16 *)(p + 4)) { *(s16 *)(p + 4) = v;
+    r = 1;
+    *(s16 *)(p + 6) = v;
+    } return r;
+}
 
 s32 func_001E2980(s32 v) {
     s32 n = 0;
@@ -47550,7 +47577,19 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002846C0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00284A58);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00285210);
+void func_00285210(u8 *a, u8 *b) {
+    u8 *p = a + (**(s32 **)(b + 0xC) + 0xA0);
+    p[0x1F8] = 0;
+    *(s16 *)(p + 0x1F4) = 0;
+    *(s32 *)(p + 0x1F0) = 0;
+    *(s16 *)(p + 0x1F6) = func_0033F888();
+    *(s64 *)p = 0;
+    *(s64 *)(p + 8) = 0;
+    *(s64 *)(p + 0x10) = 0;
+    *(s64 *)(p + 0x18) = 0;
+    *(s64 *)(p + 0x20) = 0;
+    *(s64 *)(p + 0x28) = 0;
+}
 
 void func_00285268(u8 *a, u8 *b) {
     u8 *p = a + (**(s32 **)(b + 0xC) + 0xA0);
