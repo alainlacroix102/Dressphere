@@ -41,7 +41,7 @@ def build(src, tmp):
         if m and cur:
             funcs[cur].append([int(m.group(1), 16), m.group(2).strip(), False])
         elif "R_MIPS" in l and cur and funcs[cur]:
-            funcs[cur][-1][2] = True
+            funcs[cur][-1][2] = l.split()[-1].split("+")[0]  # relocated symbol name
     return funcs
 
 
@@ -52,6 +52,24 @@ def original(name):
     for b, txt in re.findall(r"/\* [0-9A-F]+ [0-9A-F]{8} ([0-9A-F]{8}) \*/\s+(.*)", t):
         out.append((int(b[6:8] + b[4:6] + b[2:4] + b[0:2], 16), txt.split("/*")[0].strip()))
     return out
+
+
+def osym(txt):
+    """Symbol referenced by an original instruction (%hi/%lo operand or jump target), if any."""
+    m = re.search(r"%(?:hi|lo)\((\w+)", txt) or re.match(r"j(?:al)?\s+(\w+)$", txt)
+    return m.group(1) if m else None
+
+
+def same_insn(g, o):
+    """Compare a built instruction with an original one: masked bits plus, for named
+    symbols (D_/func_), the relocation target, so swapped globals are caught too."""
+    if mask(g[0], g[2]) != mask(o[0], g[2]):
+        return False
+    s = g[2] if isinstance(g[2], str) else None
+    if s and re.match(r"(D|func)_[0-9A-F]+$", s):
+        os_ = osym(o[1])
+        return os_ is None or os_ == s
+    return True
 
 
 def mask(w, reloc):
@@ -74,14 +92,14 @@ def main():
         got, orig = funcs[n], original(n)
         while len(got) > len(orig) and got[-1][0] == 0:
             got.pop()
-        same = len(got) == len(orig) and all(mask(g[0], g[2]) == mask(o[0], g[2]) for g, o in zip(got, orig))
+        same = len(got) == len(orig) and all(same_insn(g, o) for g, o in zip(got, orig))
         ok += same
         if a.show == n or (a.show == "all" and not same):
             print(f"--- {n}")
             for k in range(max(len(got), len(orig))):
                 gs = got[k][1] if k < len(got) else ""
                 os_ = orig[k][1] if k < len(orig) else ""
-                flag = " " if k < len(got) and k < len(orig) and mask(got[k][0], got[k][2]) == mask(orig[k][0], got[k][2]) else "*"
+                flag = " " if k < len(got) and k < len(orig) and same_insn(got[k], orig[k]) else "*"
                 print(f" {flag} {gs:<40} | {os_}")
         else:
             print(f"{'MATCH' if same else 'diff '} {n}")
