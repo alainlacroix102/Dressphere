@@ -22650,7 +22650,42 @@ void func_001BEC80(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BED68);
+void func_001BED68(void) {
+    s32 i;
+    s32 n;
+    u8 *p;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 f;
+    s32 x;
+    s32 v[2];
+    for (i = 0; i < 0x1F; i++) func_001D8218(i);
+    for (i = 0; i < 0x9B; i++) { p = ((u8 *(*)(s32))func_001C5200)(i);
+    c = *(s32 *)p;
+    if (!c) continue;
+    if (*(s8 *)(p + 0x18)) continue;
+    func_0011A238((u8 *)c, -1.0f);
+    func_00121C20((u8 *)c, 1);
+    func_00121720(c, 0);
+    func_00121768(c);
+    func_00118E30(c, 0);
+    func_00118D68(c, 0);
+    } n = func_00156688();
+    for (i = 0; i < n; i++) { a = func_00156AD8(i);
+    b = func_00156B28(i);
+    c = func_00156720(i);
+    f = func_001565E8(i);
+    x = ((s32 (*)(s32))func_00148578)(i);
+    ((s32 (*)(s32))func_001485A8)(i);
+    ((s32 (*)(s32))func_001485D8)(i);
+    v[0] = 0;
+    v[1] = 0xFF;
+    if (a == 1 && c) { func_001BEB60(x, b, &v[0], &v[1]);
+    f |= 4;
+    } func_00156638(i, (u8)f);
+    };
+}
 
 s32 func_001BEF08(void) {
     return 1;
@@ -51242,7 +51277,26 @@ void func_002F33D0(void) {
     func_0033ED50(D_00489508);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F34A0);
+void func_002F34A0(void) {
+    s32 *g = (s32 *)D_005AC790;
+    s32 i;
+    if (g[0]) { switch (g[2]) { case 0: if (!g[1]) { func_002EF838(D_0046C038);
+    func_002EF838(D_0046C038 + 0x60);
+    func_002EF838(D_0046C038 + 0xC0);
+    func_00318AA0(7);
+    } if (++g[1] == 0x10) g[2] = 1;
+    break;
+    case 1: if (func_0031C620() && (func_0021E898() & 0x80)) { for (i = 0; i < 0x40; i++) func_002F8E40(((SG_002FC188 *)D_0046B3F0)->x160, ((SG_002FC188 *)D_0046B3F0)->x158, i, 1);
+    for (i = 0; i < 0x20; i++) func_002F8E90(((SG_002FC188 *)D_0046B3F0)->x160, ((SG_002FC188 *)D_0046B3F0)->x158, i, 1);
+    func_00318AA0(0xA);
+    } break;
+    case 2: if (--g[1] == 0) g[2] = 3;
+    break;
+    case 3: func_002F33D0();
+    break;
+    } func_002EFD68();
+    };
+}
 
 void func_002F3640(void) {
     if (!*(s32 *)D_005AC790) return;
