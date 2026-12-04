@@ -37189,7 +37189,29 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00228DD0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00228E78);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00229130);
+void func_00229130(P_00229130 *p, s32 id, s32 keep) {
+    s32 i;
+    p->x0 = id;
+    p->x4[0] = func_001CD9D8(id);
+    p->x4[1] = func_001CDA58(id);
+    p->x30[0] = func_001CD9F8(id);
+    p->x30[1] = func_001CDA78(id);
+    if (!keep) { for (i = 0; i < 2; i++) { p->xC[i] = p->x4[i];
+    p->x14[i] = p->x4[i];
+    p->x1C[i] = 0;
+    p->x24[i] = 0;
+    p->x38[i] = p->x30[i];
+    p->x40[i] = p->x30[i];
+    p->x48[i] = 0;
+    p->x50[i] = 0;
+    } } p->x5E = 0;
+    for (i = 0; i < 31; i++) { p->x60[i] = 0;
+    p->xA0[i] = 0;
+    } for (i = 0; i < 0x1F; i++) { if (func_00221928(id, i)) { p->x60[i] = func_00221928(id, i);
+    p->xA0[i] = func_00221990(i);
+    p->x5E++;
+    } };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002292E0);
 

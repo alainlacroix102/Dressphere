@@ -5591,6 +5591,7 @@ s32 func_00228448(s32, s32);
 void func_00228468(s32, s32, s32 *a2, s32 *a3);
 void func_00228830(s32, s32, s32, s32, s32, s32 *, s32 *);
 void func_00228E78(s32);
+void func_00229130(P_00229130 *p, s32, s32);
 void func_00229780(void);
 void func_0022A560(s32);
 s32 func_0022A570(void);
