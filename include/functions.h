@@ -4994,6 +4994,7 @@ s32 func_001E49F8(s32);
 s32 func_001E4B08(s32, s32, s32);
 s32 func_001E4C08(s32, s32, s32);
 s32 func_001E4CA0(s32, s32, s32);
+s32 func_001E4D38(s32, s32, s32);
 void func_001E4DE0(s32, s32 *, s32);
 s32 func_001E4E18(s32, s32 *);
 void func_001E4E78(s32, s32 *, s32);
