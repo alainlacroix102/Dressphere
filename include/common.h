@@ -149,6 +149,7 @@ typedef struct { u8 pad[0xB18]; s32 x[10]; BF_0013FD00 y[5]; u16 m; } S_0013FD00
 typedef struct { u16 e[257]; } T_001EFD20;
 typedef struct { s32 id; u8 pad[0xC8]; } E_001F1EF8;
 typedef struct { u8 pad[0xD]; u8 head; u8 n; u8 pad2[0x31]; E_001F1EF8 e[8]; } Q_001F1EF8;
+typedef struct { u8 b[0x400]; } B400_001A7F10;
 #include "include_asm.h"
 
 #endif /* COMMON_H */
