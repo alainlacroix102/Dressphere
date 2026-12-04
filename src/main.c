@@ -49604,7 +49604,28 @@ s32 func_002BD190(u8 *a, s32 b, s32 c) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BD218);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BD288);
+void func_002BD288(u8 *p, s32 a0, s32 b0, s32 c0, s32 d0) {
+    u16 a = a0;
+    u16 b = b0;
+    u16 c = c0;
+    u16 d = d0;
+    s32 i;
+    s32 j;
+    u8 *q;
+    u8 *r;
+    u8 *s;
+    if (p) { for (i = 0; i < *(u16 *)(p + 0x50); i++) { q = (u8 *)func_002BCFF8((s32)p, 8, i);
+    if (!q) continue;
+    for (j = 0; j < *(u16 *)(q + 8); j++) { s = func_002C0A48(q, j);
+    if (s) func_002C04D8(s, a, b, c, d);
+    } for (j = 0; j < *(u16 *)(q + 0xA); j++) { s = func_002DF350(q, j);
+    if (s) func_002DF1C0(s, a, b, c, d);
+    } } for (i = 0; i < *(u16 *)(p + 0x48); i++) { r = (u8 *)func_002BCFF8((s32)p, 4, i);
+    if (!r) continue;
+    if (*(s8 *)r == 0x46) func_002DF1C0(r, a, b, c, d);
+    else func_002C04D8(r, a, b, c, d);
+    } };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BD458);
 
