@@ -1469,8 +1469,11 @@ extern double D_0048E620[];
 extern double D_0048E640[];
 extern double D_0048E6A8;
 extern double D_0048E6B8;
+extern const double D_0048E6C0; /* HUGE_VAL; const so the pow wrapper reuses its value across calls */
 extern const s32 D_0048E6C8; /* fdlibm _LIB_VERSION; const so reads are reused across calls, as in the original */
 extern double D_0048E6D0[];
+extern const double D_0048E700; /* fdlibm tiny (1e-300) */
+extern const double D_0048E708; /* fdlibm huge (1e300) */
 extern f32 D_0048E710[];
 extern f32 D_0048E720[];
 extern f32 D_0048E730[];
@@ -1478,6 +1481,8 @@ extern u8 D_0048E780[];
 extern u8 D_0048E788[];
 extern u8 D_0048E790[];
 extern double D_0048E798;
+extern u8 D_0048E7A0[];
+extern double D_0048E7A8;
 extern u8 D_0048E7C0[];
 extern double D_0048E7C8;
 extern u8 D_0048E7D0[];

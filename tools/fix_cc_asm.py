@@ -31,6 +31,11 @@
    the compiler emits bare-symbol macro loads/stores (`lw $2,D_x`, `l.s $f0,D_x`),
    which -G0 gas would expand with %hi/%lo. The original addressed them off $gp,
    so they are rewritten to `op reg,%gp_rel(D_x)($28)`.
+10. The original assembler expanded `li.d` into a GPR inline only when the low word
+   is zero; otherwise it used a literal pool loaded through $at. Such constants are
+   loaded from the original pool entries (read, in order, from the function's
+   `lui $1,%hi(D_x)` lines in asm/nonmatchings). Multi-instruction inline expansions
+   are kept out of branch delay slots, which the old assembler never filled with them.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -193,6 +198,44 @@ text = CVTWS.sub(lambda m: "%s.word\t0x%08x\t# cvt.w.s $f%s,$f%s" % (m.group(1),
                  0x46000024 | (int(m.group(3)) << 11) | (int(m.group(2)) << 6), m.group(2), m.group(3)), text)
 text = GPREL.sub(lambda m: "%s%s\t%s,%%gp_rel(%s%s)($28)" % (m.group(1),
                  {"l.s": "lwc1", "s.s": "swc1"}.get(m.group(2), m.group(2)), m.group(3), m.group(4), m.group(5) or ""), text)
-text = LID.sub(lambda m: "%sdli\t%s,0x%016x" % (m.group(1), m.group(2),
-               struct.unpack("<Q", struct.pack("<d", float(m.group(3))))[0]), text)
-p.write_text("\n".join(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(drop_frame_info(text.split("\n"))))))))
+ASM_DIR = Path(__file__).resolve().parent.parent / "asm/nonmatchings/main"
+
+
+def literal_pool(name):
+    """Symbols the original function loads through $at (`lui $1,%hi(D_x)`), in order:
+    the old assembler's literal pool for li.d constants it could not build inline."""
+    f = ASM_DIR / f"{name}.s"
+    if not f.exists():
+        return []
+    return re.findall(r"lui\s+\$1, %hi\((D_[0-9A-F]+)\)", f.read_text())
+
+
+def expand_lid(lines):
+    """li.d into an integer register. The original assembler built constants whose low
+    word is zero inline (dli); others it put in a literal pool and loaded via $at. For
+    the latter, load the original pool entry (taken in order from the function's asm)."""
+    out, cur, pool = [], None, []
+    for l in lines:
+        m = re.match(r"\s*\.ent\s+(\w+)", l)
+        if m:
+            cur, pool = m.group(1), literal_pool(m.group(1))
+        m = LID.match(l)
+        if m:
+            bits = struct.unpack("<Q", struct.pack("<d", float(m.group(3))))[0]
+            if bits & 0xFFFFFFFF and pool:
+                sym = pool.pop(0)
+                out += ["\t.set\tnoat", "%slui\t$1,%%hi(%s)" % (m.group(1), sym),
+                        "%sld\t%s,%%lo(%s)($1)" % (m.group(1), m.group(2), sym), "\t.set\tat"]
+            elif bits >> 16 and bits != 0xFFFFFFFFFFFFFFFF and bits & ~0xFFFF:
+                # several instructions: the old assembler never moved part of a macro
+                # expansion into a following branch delay slot, so keep it out of reach
+                out += ["\t.set\tnoreorder", "%sdli\t%s,0x%016x" % (m.group(1), m.group(2), bits),
+                        "\t.set\treorder"]
+            else:
+                out.append("%sdli\t%s,0x%016x" % (m.group(1), m.group(2), bits))
+            continue
+        out.append(l)
+    return out
+
+
+p.write_text("\n".join(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_lid(drop_frame_info(text.split("\n")))))))))
