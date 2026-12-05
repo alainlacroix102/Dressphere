@@ -888,6 +888,7 @@ extern u8 D_0047BBE0[];
 extern u8 D_0047BF98[];
 extern u8 D_0047BFD0[];
 extern u8 D_0047BFD8[];
+extern u8 D_0047BFF0[];
 extern u8 D_0047C0E0[];
 extern u8 D_0047C0F0[];
 extern u8 D_0047C0F8[];
