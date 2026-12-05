@@ -1195,6 +1195,7 @@ extern u8 D_004840B0[];
 extern u8 D_004840C0[];
 extern u8 D_004840C8[];
 extern u8 D_004840D0[];
+extern u8 D_004846E8[];
 extern char D_00484828[];
 extern char D_00484848[];
 extern char D_00484868[];
