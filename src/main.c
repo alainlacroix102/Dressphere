@@ -63820,9 +63820,42 @@ double func_0032C340(double x) {
     } else return z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032C430);
+double func_0032C430(double y, double x) {
+    double z;
+    MathExc exc;
+    z = func_00326608(y, x);
+    if (D_0048E6C8 == -1 || func_0032B668(x) || func_0032B668(y)) return z;
+    if (x == 0.0 && y == 0.0) { exc.arg1 = y;
+    exc.arg2 = x;
+    exc.type = 1;
+    exc.name = D_0048E788;
+    exc.err = 0;
+    exc.retval = 0.0;
+    if (D_0048E6C8 == 2) *(s32 *)func_0033C9D0() = 33;
+    else if (!func_0032B6A0((u8 *)&exc)) { *(s32 *)func_0033C9D0() = 33;
+    } if (exc.err != 0) *(s32 *)func_0033C9D0() = exc.err;
+    return exc.retval;
+    } else return z;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032C548);
+double func_0032C548(double x, double y) {
+    double z;
+    MathExc exc;
+    z = func_00326940(x, y);
+    if (D_0048E6C8 == -1 || func_0032B668(y) || func_0032B668(x)) return z;
+    if (y == 0.0) { exc.type = 1;
+    exc.name = D_0048E790;
+    exc.arg1 = x;
+    exc.arg2 = y;
+    exc.err = 0;
+    if (D_0048E6C8 == 0) exc.retval = x;
+    else exc.retval = D_0048E798;
+    if (D_0048E6C8 == 2) *(s32 *)func_0033C9D0() = 33;
+    else if (!func_0032B6A0((u8 *)&exc)) { *(s32 *)func_0033C9D0() = 33;
+    } if (exc.err != 0) *(s32 *)func_0033C9D0() = exc.err;
+    return exc.retval;
+    } else return z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032C668);
 
@@ -63861,7 +63894,23 @@ f32 func_0032CBA8(f32 x) {
     } else return z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032CCA8);
+f32 func_0032CCA8(f32 y, f32 x) {
+    f32 z;
+    MathExc exc;
+    z = func_003286B0(y, x);
+    if (D_0048E6C8 == -1 || func_0032C040(x) || func_0032C040(y)) return z;
+    if (x == (f32)0.0 && y == (f32)0.0) { exc.arg1 = (double)y;
+    exc.arg2 = (double)x;
+    exc.type = 1;
+    exc.name = D_0048E7D8;
+    exc.err = 0;
+    exc.retval = 0.0;
+    if (D_0048E6C8 == 2) *(s32 *)func_0033C9D0() = 33;
+    else if (!func_0032B6A0((u8 *)&exc)) { *(s32 *)func_0033C9D0() = 33;
+    } if (exc.err != 0) *(s32 *)func_0033C9D0() = exc.err;
+    return (f32)exc.retval;
+    } else return z;
+}
 
 f32 func_0032CDD0(f32 x, f32 y) {
     f32 z;
