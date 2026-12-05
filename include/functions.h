@@ -9335,6 +9335,7 @@ s32 func_0033CE80(s32, s32, s32);
 s32 func_0033CF60(s32, s32);
 void func_0033CFC8(u8 *, u8 *);
 s32 func_0033D2E8(s32, u32);
+s32 func_0033D458(NewlibFILE *, s64, s32);
 s32 func_0033D8E8(s32 *, s32, u8 *);
 s32 func_0033D948(u8 *, void *);
 s32 func_0033D9E0(s32, s32);
