@@ -110,10 +110,23 @@ def no_mtc1_nop(lines):
 
 
 def no_mfc1_nop(lines):
-    """`mfc1` right after a cvt.w.s: gas adds a COP1-move hazard nop before the
-    next instruction; the original has none (the R5900 interlocks)."""
+    """`mfc1` right after a cvt.w.s, or any `mfc1` whose result the next
+    instruction reads: gas adds a COP1-move hazard nop before that instruction;
+    the original has none (the R5900 interlocks)."""
     out, i = [], 0
     while i < len(lines):
+        m = re.match(r"\s+mfc1\s+(\$\w+),", lines[i])
+        if m and not (i >= 1 and "# cvt.w.s" in lines[i - 1]):
+            # any mfc1 whose result the next instruction reads (gas adds a nop there)
+            j = i + 1
+            while j < len(lines) and lines[j].strip().startswith("#"):
+                j += 1
+            u = re.match(r"\s+([a-z][\w.]*)\s+(\S+)\s*$", lines[j]) if j < len(lines) else None
+            if (u and not re.match(r"(j|jal|jr|b\w*)$", u.group(1)) and "." not in u.group(1)
+                    and re.search(re.escape(m.group(1)) + r"\b", u.group(2))):
+                out += ["\t.set\tnoreorder", lines[i], lines[j], "\t.set\treorder"]
+                i = j + 1
+                continue
         if i >= 1 and "# cvt.w.s" in lines[i - 1] and re.match(r"\s+mfc1\s", lines[i]):
             j = i + 1
             while j < len(lines) and lines[j].strip().startswith("#"):

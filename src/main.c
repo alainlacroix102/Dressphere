@@ -63523,17 +63523,59 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0032AC40);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032AED8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032B2E8);
+double func_0032B2E8(double x, double y) {
+    u32 hx, hy;
+    GET_HIGH_WORD(hx, x);
+    GET_HIGH_WORD(hy, y);
+    SET_HIGH_WORD(x, (hx & 0x7fffffff) | (hy & 0x80000000));
+    return x;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032B330);
+double func_0032B330(double x) {
+    double y[2], z = 0.0;
+    s32 n, ix;
+    do { union { double value;
+    struct { u32 lsw;
+    u32 msw;
+    } parts;
+    } gh_u;
+    gh_u.value = (x);
+    (ix) = gh_u.parts.msw;
+    } while (0);
+    ix &= 0x7fffffff;
+    if (ix <= 0x3fe921fb) return func_00329100(x, z);
+    else if (ix >= 0x7ff00000) return x - x;
+    else { n = func_00327A58(x, y);
+    switch (n & 3) { case 0: return func_00329100(y[0], y[1]);
+    case 1: return -func_00329EB8(y[0], y[1], 1);
+    case 2: return -func_00329100(y[0], y[1]);
+    default: return func_00329EB8(y[0], y[1], 1);
+    } };
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032B438);
+double func_0032B438(double x) {
+    u32 high;
+    GET_HIGH_WORD(high, x);
+    SET_HIGH_WORD(x, high & 0x7fffffff);
+    return x;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032B470);
+s32 func_0032B470(double x) {
+    s32 hx;
+    GET_HIGH_WORD(hx, x);
+    return (s32)((u32)((hx & 0x7fffffff) - 0x7ff00000) >> 31);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032B490);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032B668);
+s32 func_0032B668(double x) {
+    s32 hx, lx;
+    EXTRACT_WORDS(hx, lx, x);
+    hx &= 0x7fffffff;
+    hx |= (u32)(lx | (-lx)) >> 31;
+    hx = 0x7ff00000 - hx;
+    return (s32)(((u32)(hx)) >> 31);
+}
 
 s32 func_0032B6A0(u8 *arg0) {
     s64 v = *(s64 *)(arg0 + 8);
@@ -63545,19 +63587,69 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0032B6C8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032B8C8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032BA80);
+double func_0032BA80(double x) {
+    double y[2], z = 0.0;
+    s32 n, ix;
+    do { union { double value;
+    struct { u32 lsw;
+    u32 msw;
+    } parts;
+    } gh_u;
+    gh_u.value = (x);
+    (ix) = gh_u.parts.msw;
+    } while (0);
+    ix &= 0x7fffffff;
+    if (ix <= 0x3fe921fb) return func_00329EB8(x, z, 0);
+    else if (ix >= 0x7ff00000) return x - x;
+    else { n = func_00327A58(x, y);
+    switch (n & 3) { case 0: return func_00329EB8(y[0], y[1], 1);
+    case 1: return func_00329100(y[0], y[1]);
+    case 2: return -func_00329EB8(y[0], y[1], 1);
+    default: return -func_00329100(y[0], y[1]);
+    } };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032BB78);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032BE20);
+f32 func_0032BE20(f32 x, f32 y) {
+    u32 ix, iy;
+    GET_FLOAT_WORD(ix, x);
+    GET_FLOAT_WORD(iy, y);
+    SET_FLOAT_WORD(x, (ix & 0x7fffffff) | (iy & 0x80000000));
+    return x;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032BE50);
+f32 func_0032BE50(f32 x) {
+    f32 y[2], z = 0.0;
+    s32 n, ix;
+    GET_FLOAT_WORD(ix, x);
+    ix &= 0x7fffffff;
+    if (ix <= 0x3f490fd8) return func_0032A090(x, z);
+    else if (!(ix < 0x7f800000)) return x - x;
+    else { n = func_00328BE8(x, y);
+    switch (n & 3) { case 0: return func_0032A090(y[0], y[1]);
+    case 1: return -func_0032AB38(y[0], y[1], 1);
+    case 2: return -func_0032A090(y[0], y[1]);
+    default: return func_0032AB38(y[0], y[1], 1);
+    } };
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032BF38);
+f32 func_0032BF38(f32 x) {
+    u32 ix;
+    GET_FLOAT_WORD(ix, x);
+    SET_FLOAT_WORD(x, ix & 0x7fffffff);
+    return x;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032BF58);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032C040);
+s32 func_0032C040(f32 x) {
+    s32 ix;
+    GET_FLOAT_WORD(ix, x);
+    ix &= 0x7fffffff;
+    ix = 0x7f800000 - ix;
+    return (s32)(((u32)(ix)) >> 31);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032C068);
 

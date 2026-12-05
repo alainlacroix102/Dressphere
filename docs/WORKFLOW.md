@@ -110,6 +110,8 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
 - newlib/libgcc code (0x00336000-0x0034A000) can usually be written straight from the
   newlib 1.9 / dlmalloc 2.6 / libgcc2 sources: `long` is 64-bit on the EE, `NewlibFILE` is in
   `common.h`, and `__udivdi3`/`__umoddi3`/`__muldi3` are aliased in `config/linker_script_extra.ld`.
+  The fdlibm math code (0x00326000-0x0032E000) uses `GET_HIGH_WORD`/`GET_FLOAT_WORD` etc. from
+  `common.h`; write them as the macros, not as plain unions, or the register use differs.
 
 ## Small data (`%gp_rel`)
 
