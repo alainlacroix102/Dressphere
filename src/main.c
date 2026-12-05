@@ -67933,4 +67933,18 @@ void func_003512A8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003512D0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00351330);
+u64 func_00351330(double a) {
+    double b;
+    u64 v;
+    if (a < 0) return 0;
+    b = a / 4294967296.0;
+    v = (u32)b;
+    v <<= 32;
+    a -= (double)v;
+    if (a < 0) v -= (u32)(-a);
+    else v += (u32)a;
+    return v;
+}
+
+/* the original object pads the end of .text to a 128-byte boundary (0x00351480) */
+__asm__(".balign 128");
