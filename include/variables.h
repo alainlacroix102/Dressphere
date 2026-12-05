@@ -1457,6 +1457,8 @@ extern u8 D_0048D8F0[];
 extern u8 D_0048D908[];
 extern u8 D_0048D920[];
 extern double D_0048DB78[];
+extern s32 D_0048DD58[];
+extern s32 D_0048DE60[];
 extern f32 D_0048E008;
 extern f32 D_0048E018[];
 extern s32 D_0048E020[];

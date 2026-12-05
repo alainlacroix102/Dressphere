@@ -63529,7 +63529,44 @@ double func_00326038(double x) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00326608);
+double func_00326608(double y, double x) {
+    const double tiny = 1.0e-300, zero = 0.0, pi_o_4 = 7.8539816339744827900E-01, pi_o_2 = 1.5707963267948965580E+00, pi = 3.1415926535897931160E+00, pi_lo = 1.2246467991473531772E-16;
+    double z;
+    s32 k, m, hx, hy, ix, iy;
+    u32 lx, ly;
+    EXTRACT_WORDS(hx, lx, x);
+    ix = hx & 0x7fffffff;
+    EXTRACT_WORDS(hy, ly, y);
+    iy = hy & 0x7fffffff;
+    if (((ix | ((lx | -lx) >> 31)) > 0x7ff00000) || ((iy | ((ly | -ly) >> 31)) > 0x7ff00000)) return x + y;
+    if (((hx - 0x3ff00000) | lx) == 0) return func_0032AED8(y);
+    m = ((hy >> 31) & 1) | ((hx >> 30) & 2);
+    if ((iy | ly) == 0) { switch (m) { case 0: case 1: return y;
+    case 2: return pi + tiny;
+    case 3: return -pi - tiny;
+    } } if ((ix | lx) == 0) return (hy < 0) ? -pi_o_2 - tiny : pi_o_2 + tiny;
+    if (ix == 0x7ff00000) { if (iy == 0x7ff00000) { switch (m) { case 0: return pi_o_4 + tiny;
+    case 1: return -pi_o_4 - tiny;
+    case 2: return 3.0 * pi_o_4 + tiny;
+    case 3: return -3.0 * pi_o_4 - tiny;
+    } } else { switch (m) { case 0: return zero;
+    case 1: return -zero;
+    case 2: return pi + tiny;
+    case 3: return -pi - tiny;
+    } } } if (iy == 0x7ff00000) return (hy < 0) ? -pi_o_2 - tiny : pi_o_2 + tiny;
+    k = (iy - ix) >> 20;
+    if (k > 60) z = pi_o_2 + 0.5 * pi_lo;
+    else if (hx < 0 && k < -60) z = 0.0;
+    else z = func_0032AED8(func_0032B438(y / x));
+    switch (m) { case 0: return z;
+    case 1: { u32 zh;
+    GET_HIGH_WORD(zh, z);
+    SET_HIGH_WORD(z, zh ^ 0x80000000);
+    } return z;
+    case 2: return pi - (z - pi_lo);
+    default: return (z - pi_lo) - pi;
+    };
+}
 
 double func_00326940(double x, double y) {
     s32 n, hx, hy, hz, ix, iy, sx, i;
@@ -63594,7 +63631,84 @@ double func_00326940(double x, double y) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00326D30);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00327A58);
+s32 func_00327A58(double x, double *y) {
+    const double zero = 0.00000000000000000000e+00, half = 5.00000000000000000000e-01, two24 = 1.67772160000000000000e+07, invpio2 = 6.36619772367581382433e-01, pio2_1 = 1.57079632673412561417e+00, pio2_1t = 6.07710050650619224932e-11, pio2_2 = 6.07710050630396597660e-11, pio2_2t = 2.02226624879595063154e-21, pio2_3 = 2.02226624871116645580e-21, pio2_3t = 8.47842766036889956997e-32;
+    double z, w, t, r, fn;
+    double tx[3];
+    s32 i, j, n, ix, hx;
+    s32 e0, nx;
+    u32 low;
+    GET_HIGH_WORD(hx, x);
+    ix = hx & 0x7fffffff;
+    if (ix <= 0x3fe921fb) { y[0] = x;
+    y[1] = 0;
+    return 0;
+    } if (ix < 0x4002d97c) { if (hx > 0) { z = x - pio2_1;
+    if (ix != 0x3ff921fb) { y[0] = z - pio2_1t;
+    y[1] = (z - y[0]) - pio2_1t;
+    } else { z -= pio2_2;
+    y[0] = z - pio2_2t;
+    y[1] = (z - y[0]) - pio2_2t;
+    } return 1;
+    } else { z = x + pio2_1;
+    if (ix != 0x3ff921fb) { y[0] = z + pio2_1t;
+    y[1] = (z - y[0]) + pio2_1t;
+    } else { z += pio2_2;
+    y[0] = z + pio2_2t;
+    y[1] = (z - y[0]) + pio2_2t;
+    } return -1;
+    } } if (ix <= 0x413921fb) { t = func_0032B438(x);
+    n = (s32)(t * invpio2 + half);
+    fn = (double)n;
+    r = t - fn * pio2_1;
+    w = fn * pio2_1t;
+    if (n < 32 && ix != D_0048DE60[n - 1]) { y[0] = r - w;
+    } else { u32 high;
+    j = ix >> 20;
+    y[0] = r - w;
+    GET_HIGH_WORD(high, y[0]);
+    i = j - ((high >> 20) & 0x7ff);
+    if (i > 16) { t = r;
+    w = fn * pio2_2;
+    r = t - w;
+    w = fn * pio2_2t - ((t - r) - w);
+    y[0] = r - w;
+    GET_HIGH_WORD(high, y[0]);
+    i = j - ((high >> 20) & 0x7ff);
+    if (i > 49) { t = r;
+    w = fn * pio2_3;
+    r = t - w;
+    w = fn * pio2_3t - ((t - r) - w);
+    y[0] = r - w;
+    } } } y[1] = (r - y[0]) - w;
+    if (hx < 0) { y[0] = -y[0];
+    y[1] = -y[1];
+    return -n;
+    } else return n;
+    } if (ix >= 0x7ff00000) { y[0] = y[1] = x - x;
+    return 0;
+    } do { ieee_double_shape_type gl_u;
+    gl_u.value = (x);
+    (low) = gl_u.parts.lsw;
+    } while (0);
+    do { ieee_double_shape_type sl_u;
+    sl_u.value = (z);
+    sl_u.parts.lsw = (low);
+    (z) = sl_u.value;
+    } while (0);
+    e0 = (s32)((ix >> 20) - 1046);
+    SET_HIGH_WORD(z, ix - ((s32)e0 << 20));
+    for (i = 0; i < 2; i++) { tx[i] = (double)((s32)(z));
+    z = (z - tx[i]) * two24;
+    } tx[2] = z;
+    nx = 3;
+    while (tx[nx - 1] == zero) nx--;
+    n = func_00329350(tx, y, e0, nx, 2, D_0048DD58);
+    if (hx < 0) { y[0] = -y[0];
+    y[1] = -y[1];
+    return -n;
+    } return n;
+}
 
 double func_00327F78(double x) {
     double z;

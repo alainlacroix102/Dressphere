@@ -224,8 +224,8 @@ def expand_lid(lines):
             bits = struct.unpack("<Q", struct.pack("<d", float(m.group(3))))[0]
             if bits & 0xFFFFFFFF and pool:
                 sym = pool.pop(0)
-                out += ["\t.set\tnoat", "%slui\t$1,%%hi(%s)" % (m.group(1), sym),
-                        "%sld\t%s,%%lo(%s)($1)" % (m.group(1), m.group(2), sym), "\t.set\tat"]
+                out += ["\t.set\tnoreorder", "\t.set\tnoat", "%slui\t$1,%%hi(%s)" % (m.group(1), sym),
+                        "%sld\t%s,%%lo(%s)($1)" % (m.group(1), m.group(2), sym), "\t.set\tat", "\t.set\treorder"]
             elif bits >> 16 and bits != 0xFFFFFFFFFFFFFFFF and bits & ~0xFFFF:
                 # several instructions: the old assembler never moved part of a macro
                 # expansion into a following branch delay slot, so keep it out of reach

@@ -9133,7 +9133,7 @@ double func_0032B490(double);
 s32 func_0032B668(double);
 s32 func_0032B6A0(u8 *);
 double func_0032B6C8(double);
-double func_0032B8C8(double x, s32 n);
+double func_0032B8C8(double, s32);
 double func_0032BA80(double);
 f32 func_0032BB78(f32);
 f32 func_0032BE20(f32, f32);
