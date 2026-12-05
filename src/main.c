@@ -39750,13 +39750,49 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00207060);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00207120);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00207280);
+s32 func_00207280(s32 p0, s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2, s32 c3, s32 c4) {
+    u64 *p = (u64 *)p0;
+    s32 q;
+    s32 x2;
+    s32 y2;
+    p[0] = 0xA1A6400000008001;
+    p[1] = 0x41414141EE;
+    q = func_0020CF20((s32)(p + 2), 0, 1, 0, 1, 0x80);
+    q = func_0020CFB8(q, 1, 7, 0, 0, 0, 0, 0, 0);
+    q = (s32)((s64 *(*)(s64 *, s32))func_0020D1F8)((s64 *)q, c1);
+    q = (s32)func_0020D260((u32 *)q, x, y);
+    q = (s32)((s64 *(*)(s64 *, s32))func_0020D1F8)((s64 *)q, c2);
+    q = (s32)func_0020D260((u32 *)q, x + w, y);
+    q = (s32)((s64 *(*)(s64 *, s32))func_0020D1F8)((s64 *)q, c3);
+    q = (s32)func_0020D260((u32 *)q, x, y + h);
+    q = (s32)((s64 *(*)(s64 *, s32))func_0020D1F8)((s64 *)q, c4);
+    q = (s32)func_0020D260((u32 *)q, x + w, y + h);
+    return q;
+}
 
 void func_002073E0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h) {
     D_0051BE74 = func_00207280(D_0051BE74, a, b, c, d, e, f, g, h);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00207448);
+s32 func_00207448(s32 p0, s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2) {
+    u64 *p = (u64 *)p0;
+    s32 q;
+    s32 x2;
+    s32 y2;
+    p[0] = 0xA1A6400000008001;
+    p[1] = 0x41414141EE;
+    q = func_0020CF20((s32)(p + 2), 0, 1, 0, 1, 0x80);
+    q = func_0020CFB8(q, 1, 7, 0, 0, 0, 0, 0, 0);
+    q = (s32)((s64 *(*)(s64 *, s32))func_0020D1F8)((s64 *)q, c1);
+    q = (s32)func_0020D260((u32 *)q, x, y);
+    q = (s32)((s64 *(*)(s64 *, s32))func_0020D1F8)((s64 *)q, c2);
+    q = (s32)func_0020D260((u32 *)q, x + w, y);
+    q = (s32)((s64 *(*)(s64 *, s32))func_0020D1F8)((s64 *)q, c1);
+    q = (s32)func_0020D260((u32 *)q, x, y + h);
+    q = (s32)((s64 *(*)(s64 *, s32))func_0020D1F8)((s64 *)q, c2);
+    q = (s32)func_0020D260((u32 *)q, x + w, y + h);
+    return q;
+}
 
 void func_00207590(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     D_0051BE74 = func_00207448(D_0051BE74, a, b, c, d, e, f);
