@@ -65944,7 +65944,24 @@ INCLUDE_ASM("asm/nonmatchings/main", func_003306E8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00330750);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003307C0);
+s32 func_003307C0(void) {
+    s64 buf[4];
+    while (1) { func_003306E8();
+    switch ((u32)func_00330580(0x20)) { case 0x1B3: func_003343B0();
+    break;
+    case 0x1B8: func_00330DB0();
+    break;
+    case 0x100: func_003308E8();
+    *(s32 *)buf = 5;
+    buf[1] = -1;
+    buf[2] = -1;
+    func_003339C8(D_004758D4, (s32 *)buf);
+    D_00476188 = buf[1];
+    D_00476190 = buf[2];
+    return D_00475A7C;
+    case 0x1B7: return 0;
+    } };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003308E8);
 
@@ -66030,7 +66047,26 @@ void func_003318F0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00331928);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00331AC0);
+void func_00331AC0(a) u8 *a; {
+    s32 s;
+    u8 *o = *(u8 **)(D_004758D4 + 0x40);
+    func_00331928(a, D_004758D4 + 0x10, D_004758D4 + 0x18, D_004758D4 + 0x20);
+    s = D_004758D4;
+    *(s32 *)(o + 0x80) = *(s32 *)(s + 0x10);
+    *(u64 *)(o + 0x88) = D_004757B0[(s32)(*(s64 *)(s + 0x20) >> 5) & 0xF];
+    *(s32 *)(o + 0xCC) = *(s32 *)(a + 0x5C);
+    *(s32 *)(o + 0xD0) = *(s32 *)(a + 0x60);
+    *(s32 *)(o + 0xB4) = *(s32 *)(a + 0x44);
+    *(s32 *)(o + 0xB8) = *(s32 *)(a + 0x48);
+    *(s32 *)(o + 0xBC) = *(s32 *)(a + 0x4C);
+    *(s32 *)(o + 0xC0) = *(s32 *)(a + 0x50);
+    *(s32 *)(o + 0xC4) = *(s32 *)(a + 0x54);
+    *(s32 *)(o + 0xC8) = *(s32 *)(a + 0x58);
+    if (func_00331660(a) != 0 && *(s32 *)(a + 0x28) == 1) { if (*(s32 *)(o + 0xB0) != 0) func_00332260(a);
+    else func_00331700(a);
+    func_003318F0();
+    };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00331BD8);
 
@@ -70075,7 +70111,25 @@ s32 func_00350C10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00350C30);
+s32 func_00350C30(s32 a, s32 b, s32 c, s32 d) {
+    u8 *q;
+    u8 *p;
+    s32 r;
+    if (func_003501F0() < 0) return 0xFFFF0000;
+    if (func_003502F0() != 0) return 0xFFFEFFFC;
+    q = D_005BEFC8;
+    p = q - 8;
+    func_00340B10(q, a, 0xFC);
+    p[0x103] = 0;
+    func_00340B10(q + 0xFC, b, 0xFC);
+    p[0x1FF] = 0;
+    if (func_0034C148(D_005BF1C0, d, 0, p, 0x200, (s32)p, 0x10, 0, 0) < 0) return 0xFFFEFFFF;
+    r = *(s32 *)(q - 8);
+    if (r == 0) return 0xFFFEFFFD;
+    ((s32 *)c)[0] = r;
+    ((s32 *)c)[1] = *(s32 *)(p + 4);
+    return 0;
+}
 
 s32 func_00350D38(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = func_00350C30(arg0, arg1, arg2, 1);
