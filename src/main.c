@@ -45187,7 +45187,15 @@ void func_0023A0C8(s32 arg0, s32 arg1) {
     func_0023A0D0(arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023A0D0);
+void func_0023A0D0(s32 a) {
+    typedef struct { s32 d[0xD3E8 / 4];
+    } Blk;
+    Blk *d;
+    func_00219F18(0x2A, a, func_002190A8());
+    d = (Blk *)D_0036C710;
+    *d = *(Blk *)((u8 *)func_002190A8() + 0x40);
+    func_001D0B18();
+}
 
 void *func_0023A1D0(void) {
     return &D_00484A30;
