@@ -65595,7 +65595,31 @@ s32 func_0033DB78(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033DB98);
+void func_0033DB98(NewlibFILE *fp) {
+    u32 size, couldbetty;
+    u8 *p;
+    s32 st[28];
+    if (fp->flags & 2) { fp->bf_base = fp->p = fp->nbuf;
+    fp->bf_size = 1;
+    return;
+    } if (fp->file < 0 || func_0033D8E8((s32 *)fp->data, fp->file, (u8 *)st) < 0) { couldbetty = 0;
+    size = 1024;
+    fp->flags |= 0x800;
+    } else { couldbetty = (st[1] & 0xF000) == 0x2000;
+    size = 1024;
+    if ((st[1] & 0xF000) == 0x8000 && fp->seek == func_003400F0) { fp->flags |= 0x400;
+    fp->blksize = 1024;
+    } else fp->flags |= 0x800;
+    } if ((p = (u8 *)func_0033E140(fp->data, size)) == 0) { fp->flags |= 2;
+    fp->bf_base = fp->p = fp->nbuf;
+    fp->bf_size = 1;
+    } else { *(void **)(fp->data + 0x3C) = func_0033CD98;
+    fp->flags |= 0x80;
+    fp->bf_base = fp->p = p;
+    fp->bf_size = size;
+    if (couldbetty && ((s32 (*)(s32))func_00349768)(fp->file)) fp->flags |= 1;
+    };
+}
 
 s32 func_0033DCE8(s32 arg0, s32 arg1) {
     s32 r = func_0033DD18(D_0047785C, arg0, arg1);
@@ -66146,7 +66170,24 @@ void func_003470E8(u8 *arg0, s32 *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00347118);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00347230);
+u8 *func_00347230(u8 *ptr, s8 *s, s32 nd0, s32 nd, s32 y9) {
+    u8 *b;
+    s32 i, k;
+    s32 x, y;
+    x = (nd + 8) / 9;
+    for (k = 0, y = 1; x > y; y <<= 1, k++);
+    b = func_00347040(ptr, k);
+    *(s32 *)(b + 0x14) = y9;
+    *(s32 *)(b + 0x10) = 1;
+    i = 9;
+    if (9 < nd0) { s += 9;
+    do b = func_00347118(ptr, b, 10, *s++ - '0');
+    while (++i < nd0);
+    s++;
+    } else s += 10;
+    for (; i < nd; i++) b = func_00347118(ptr, b, 10, *s++ - '0');
+    return b;
+}
 
 s32 func_00347378(u32 x) {
     s32 k = 0;
@@ -66208,7 +66249,31 @@ u8 *func_00347728(u8 *ptr, u8 *b, s32 k) {
     } return b;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00347828);
+u8 *func_00347828(u8 *ptr, u8 *b, s32 k) {
+    s32 i, k1, n, n1;
+    u8 *b1;
+    u32 *x, *x1, *xe, z;
+    n = k >> 5;
+    k1 = *(s32 *)(b + 4);
+    n1 = n + *(s32 *)(b + 0x10) + 1;
+    for (i = *(s32 *)(b + 8); n1 > i; i <<= 1) k1++;
+    b1 = func_00347040(ptr, k1);
+    x1 = (u32 *)(b1 + 0x14);
+    for (i = 0; i < n; i++) *x1++ = 0;
+    x = (u32 *)(b + 0x14);
+    xe = x + *(s32 *)(b + 0x10);
+    if (k &= 0x1f) { k1 = 32 - k;
+    z = 0;
+    do { *x1++ = *x << k | z;
+    z = *x++ >> k1;
+    } while (x < xe);
+    if ((*x1 = z) != 0) ++n1;
+    } else do *x1++ = *x++;
+    while (x < xe);
+    *(s32 *)(b1 + 0x10) = n1 - 1;
+    func_003470E8(ptr, (s32 *)b);
+    return b1;
+}
 
 s32 func_003479A0(u8 *a, u8 *b) {
     u32 *xa, *xa0, *xb, *xb0;
@@ -66225,7 +66290,47 @@ s32 func_003479A0(u8 *a, u8 *b) {
     } return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00347A08);
+u8 *func_00347A08(u8 *ptr, u8 *a, u8 *b) {
+    u8 *c;
+    s32 i, wa, wb;
+    s32 borrow, y;
+    u32 *xa, *xae, *xb, *xbe, *xc;
+    s32 z;
+    i = func_003479A0(a, b);
+    if (!i) { c = func_00347040(ptr, 0);
+    *(s32 *)(c + 0x10) = 1;
+    *(s32 *)(c + 0x14) = 0;
+    return c;
+    } if (i < 0) { c = a;
+    a = b;
+    b = c;
+    i = 1;
+    } else i = 0;
+    c = func_00347040(ptr, *(s32 *)(a + 4));
+    *(s32 *)(c + 0xC) = i;
+    wa = *(s32 *)(a + 0x10);
+    xa = (u32 *)(a + 0x14);
+    xae = xa + wa;
+    wb = *(s32 *)(b + 0x10);
+    xb = (u32 *)(b + 0x14);
+    xbe = xb + wb;
+    xc = (u32 *)(c + 0x14);
+    borrow = 0;
+    do { y = (*xa & 0xffff) - (*xb & 0xffff) + borrow;
+    borrow = y >> 16;
+    z = (*xa++ >> 16) - (*xb++ >> 16) + borrow;
+    borrow = z >> 16;
+    ((u16 *)xc)[1] = (u16)z, ((u16 *)xc)[0] = (u16)y, xc++;
+    } while (xb < xbe);
+    while (xa < xae) { y = (*xa & 0xffff) + borrow;
+    borrow = y >> 16;
+    z = (*xa++ >> 16) + borrow;
+    borrow = z >> 16;
+    ((u16 *)xc)[1] = (u16)z, ((u16 *)xc)[0] = (u16)y, xc++;
+    } while (!*--xc) wa--;
+    *(s32 *)(c + 0x10) = wa;
+    return c;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00347B98);
 

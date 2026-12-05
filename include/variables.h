@@ -666,6 +666,7 @@ extern s32 D_00476220;
 extern s32 D_00476814;
 extern s32 D_00476BAC;
 extern s32 D_0047785C;
+extern u8 **D_00477CBC;
 extern u8 D_00477CE4[];
 extern s32 D_00477CE8;
 extern s32 D_00478498;
