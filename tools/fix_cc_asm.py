@@ -36,6 +36,9 @@
    loaded from the original pool entries (read, in order, from the function's
    `lui $1,%hi(D_x)` lines in asm/nonmatchings). Multi-instruction inline expansions
    are kept out of branch delay slots, which the old assembler never filled with them.
+   Compiler literals (`$LCn` in .rdata, loaded with explicit %hi/%lo) are pointed at the
+   original's copy: the symbol among those the original function addresses whose bytes
+   in the ROM are equal. Their .rdata blocks are then dropped, keeping the layout.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -210,6 +213,58 @@ def literal_pool(name):
     return re.findall(r"lui\s+\$1, %hi\((D_[0-9A-F]+)\)", f.read_text())
 
 
+ROM = Path(__file__).resolve().parent.parent / "iso/SLUS_206.72.rom"
+_rom = None
+
+
+def rom_bytes(addr, n):
+    global _rom
+    if _rom is None:
+        _rom = ROM.read_bytes() if ROM.exists() else b""
+    return _rom[addr - 0x100000:addr - 0x100000 + n]
+
+
+def lc_values(lines):
+    """$LCn label -> its data bytes, from the compiler's .rdata literal entries."""
+    vals, cur, data = {}, None, b""
+    for l in lines:
+        m = re.match(r"(\$LC\d+):", l)
+        if m:
+            if cur:
+                vals[cur] = data
+            cur, data = m.group(1), b""
+            continue
+        m = re.match(r"\s+\.word\s+(0x[0-9a-f]+|-?\d+)", l)
+        if cur and m:
+            data += struct.pack("<I", int(m.group(1), 0) & 0xFFFFFFFF)
+            continue
+        if cur and not l.strip().startswith(".align"):
+            vals[cur], cur = data, None
+    if cur:
+        vals[cur] = data
+    return vals
+
+
+def map_lc_refs(lines):
+    """A compiler literal ($LCn) referenced by a function: the original's copy is one of
+    the symbols the original function addresses explicitly; pick the one whose bytes in
+    the ROM equal the literal and use it, so no new .rdata is emitted."""
+    vals = lc_values(lines)
+    out, cand = [], []
+    for l in lines:
+        m = re.match(r"\s*\.ent\s+(\w+)", l)
+        if m:
+            f = ASM_DIR / f"{m.group(1)}.s"
+            cand = sorted(set(re.findall(r"lui\s+\$(?!1,)\d+, %hi\((D_[0-9A-F]+)\)", f.read_text()))) if f.exists() else []
+        for lc in re.findall(r"\$LC\d+", l):
+            if lc in vals and not l.lstrip().startswith(lc + ":"):
+                hit = [s for s in cand if rom_bytes(int(s[2:], 16), len(vals[lc])) == vals[lc]]
+                if hit:
+                    l = re.sub(re.escape(lc) + r"\b", hit[0], l)
+        out.append(l)
+    return out
+
+
 def expand_lid(lines):
     """li.d into an integer register. The original assembler built constants whose low
     word is zero inline (dli); others it put in a literal pool and loaded via $at. For
@@ -219,6 +274,13 @@ def expand_lid(lines):
         m = re.match(r"\s*\.ent\s+(\w+)", l)
         if m:
             cur, pool = m.group(1), literal_pool(m.group(1))
+        m = re.match(r"(\s+)ld\t(\$\d+),(\$LC\d+)\s*$", l)
+        if m and pool:
+            # a compiler literal-pool entry: the original's entry is the next pool symbol
+            sym = pool.pop(0)
+            out += ["\t.set\tnoreorder", "\t.set\tnoat", "%slui\t$1,%%hi(%s)" % (m.group(1), sym),
+                    "%sld\t%s,%%lo(%s)($1)" % (m.group(1), m.group(2), sym), "\t.set\tat", "\t.set\treorder"]
+            continue
         m = LID.match(l)
         if m:
             bits = struct.unpack("<Q", struct.pack("<d", float(m.group(3))))[0]
@@ -235,7 +297,21 @@ def expand_lid(lines):
                 out.append("%sdli\t%s,0x%016x" % (m.group(1), m.group(2), bits))
             continue
         out.append(l)
-    return out
+    # drop .rdata blocks that only held $LC entries which are no longer referenced
+    text = "\n".join(out)
+    res, i = [], 0
+    while i < len(out):
+        if out[i].strip() == ".rdata":
+            j = i + 1
+            while j < len(out) and not SECTION.match(out[j]):
+                j += 1
+            labels = re.findall(r"^(\$LC\d+):", "\n".join(out[i:j]), re.M)
+            if labels and not any(re.search(re.escape(lb) + r"\b", text.replace(lb + ":", "")) for lb in labels):
+                i = j
+                continue
+        res.append(out[i])
+        i += 1
+    return res
 
 
-p.write_text("\n".join(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_lid(drop_frame_info(text.split("\n")))))))))
+p.write_text("\n".join(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_lid(map_lc_refs(drop_frame_info(text.split("\n"))))))))))
