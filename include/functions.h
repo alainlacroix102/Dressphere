@@ -9616,6 +9616,7 @@ u8 *func_0034BAD0(u8 *);
 void func_0034BB78(u8 *);
 u8 *func_0034BB98(void);
 u8 *func_0034BBC8(u8 *, s32);
+void func_0034BC08(u8 *);
 s32 func_0034BD20(u8 *, s32, s32, s32, u32);
 u8 *func_0034BE78(s32, u8 *);
 s32 func_0034BF78(u8 *, s32, u32);

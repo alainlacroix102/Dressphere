@@ -69951,7 +69951,22 @@ u8 *func_0034BBC8(u8 *p, s32 i) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034BC08);
+void func_0034BC08(u8 *req) {
+    u8 *cd;
+    switch (*(u32 *)(req + 0x20)) { case 0x8000000A: cd = *(u8 **)(req + 0x1C);
+    if (*(void (**)(s32))(cd + 0x1C) != 0) (*(void (**)(s32))(cd + 0x1C))(*(s32 *)(cd + 0x20));
+    break;
+    case 0x80000009: cd = *(u8 **)(req + 0x1C);
+    *(s32 *)(cd + 0x24) = *(s32 *)(req + 0x24);
+    *(s32 *)(cd + 0x14) = *(s32 *)(req + 0x28);
+    *(s32 *)(cd + 0x18) = *(s32 *)(req + 0x2C);
+    break;
+    case 0x8000000C: break;
+    } cd = *(u8 **)(req + 0x1C);
+    if (*(s32 *)(cd + 8) >= 0) iSignalSema(*(s32 *)(cd + 8));
+    func_0034BB78(*(u8 **)cd);
+    *(u8 **)cd = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034BCC0);
 
