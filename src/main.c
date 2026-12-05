@@ -65626,7 +65626,42 @@ s32 func_0033DCE8(s32 arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033DD18);
+s32 func_0033DD18(s32 reent, s32 al, s32 by) {
+    u32 alignment = al, bytes = by;
+    u32 nb;
+    u8 *m;
+    u8 *p;
+    u8 *brk;
+    u8 *newp;
+    u32 newsize;
+    u32 leadsize;
+    u8 *remainder;
+    s64 remainder_size;
+    if (alignment <= 16) return func_0033E140(reent, bytes);
+    if (alignment < 16) alignment = 16;
+    nb = ((s64)(bytes + 19) < (s64)31) ? 16 : ((bytes + 19) & ~15);
+    m = (u8 *)func_0033E140(reent, nb + alignment + 16);
+    if (m == 0) return 0;
+    ((void (*)(s32))func_0033ECA0)(reent);
+    p = m - 8;
+    if (((u64)m % alignment) == 0) { } else { brk = (u8 *)((((u32)(m + alignment - 1)) & -alignment) - 8);
+    if ((s64)(brk - p) < 16) brk = brk + alignment;
+    newp = brk;
+    leadsize = brk - p;
+    newsize = (*(u32 *)(p + 4) & ~3) - leadsize;
+    *(u32 *)(newp + 4) = newsize | 1;
+    *(u32 *)(newp + newsize + 4) |= 1;
+    *(u32 *)(p + 4) = (*(u32 *)(p + 4) & 1) | leadsize;
+    func_0033CFC8((u8 *)reent, p + 8);
+    p = newp;
+    } remainder_size = ((*(u32 *)(p + 4) & ~3) < nb) ? -(s64)(nb - (*(u32 *)(p + 4) & ~3)) : (s64)((*(u32 *)(p + 4) & ~3) - nb);
+    if (remainder_size >= 16) { remainder = p + nb;
+    *(u32 *)(remainder + 4) = remainder_size | 1;
+    *(u32 *)(p + 4) = (*(u32 *)(p + 4) & 1) | nb;
+    func_0033CFC8((u8 *)reent, remainder + 8);
+    } ((void (*)(s32))func_0033ECA8)(reent);
+    return (s32)(p + 8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033DEE8);
 
@@ -66016,7 +66051,29 @@ s32 func_00342E98(NewlibFILE *fp, s32 a, s32 b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00342F10);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00344428);
+s8 *func_00344428(u8 *data, double value, s32 ndigits, s32 flags, s8 *sign, s32 *decpt, s32 ch, s32 *length) {
+    s32 mode, dsgn;
+    s8 *digits, *bp, *rve;
+    union { double d;
+    struct { s32 lo, hi;
+    } w;
+    } t;
+    if (ch == 'f') { mode = 3;
+    } else { if (ch == 'e' || ch == 'E') { ndigits++;
+    } mode = 2;
+    } t.d = value;
+    if (t.w.hi < 0) { value = -value;
+    *sign = '-';
+    } else *sign = '\000';
+    digits = func_00345730(data, value, mode, ndigits, decpt, &dsgn, &rve);
+    if ((ch != 'g' && ch != 'G') || flags & 1) { bp = digits + ndigits;
+    if (ch == 'f') { if (*digits == '0' && value) *decpt = -ndigits + 1;
+    bp += *decpt;
+    } if (value == 0) rve = bp;
+    while (rve < bp) *rve++ = '0';
+    } *length = rve - digits;
+    return digits;
+}
 
 s32 func_003445D8(s8 *p0, s32 exp, s32 fmtch) {
     s8 *p, *t;
@@ -66064,7 +66121,56 @@ s32 func_003454C0(s32 *a, s32 b) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00345518);
+s32 func_00345518(u8 *b, u8 *S) {
+    s32 n;
+    s32 borrow, y;
+    u32 carry, q, ys;
+    u32 *bx, *bxe, *sx, *sxe;
+    s32 z;
+    u32 si, zs;
+    n = *(s32 *)(S + 0x10);
+    if (*(s32 *)(b + 0x10) < n) return 0;
+    sx = (u32 *)(S + 0x14);
+    sxe = sx + --n;
+    bx = (u32 *)(b + 0x14);
+    bxe = bx + n;
+    q = *bxe / (*sxe + 1);
+    if (q) { borrow = 0;
+    carry = 0;
+    do { si = *sx++;
+    ys = (si & 0xffff) * q + carry;
+    zs = (si >> 16) * q + (ys >> 16);
+    carry = zs >> 16;
+    y = (*bx & 0xffff) - (ys & 0xffff) + borrow;
+    borrow = y >> 16;
+    z = (*bx >> 16) - (zs & 0xffff) + borrow;
+    borrow = z >> 16;
+    ((u16 *)bx)[1] = (u16)z, ((u16 *)bx)[0] = (u16)y, bx++;
+    } while (sx <= sxe);
+    if (!*bxe) { bx = (u32 *)(b + 0x14);
+    while (--bxe > bx && !*bxe) --n;
+    *(s32 *)(b + 0x10) = n;
+    } } if (func_003479A0(b, S) >= 0) { q++;
+    borrow = 0;
+    carry = 0;
+    bx = (u32 *)(b + 0x14);
+    sx = (u32 *)(S + 0x14);
+    do { si = *sx++;
+    ys = (si & 0xffff) + carry;
+    zs = (si >> 16) + (ys >> 16);
+    carry = zs >> 16;
+    y = (*bx & 0xffff) - (ys & 0xffff) + borrow;
+    borrow = y >> 16;
+    z = (*bx >> 16) - (zs & 0xffff) + borrow;
+    borrow = z >> 16;
+    ((u16 *)bx)[1] = (u16)z, ((u16 *)bx)[0] = (u16)y, bx++;
+    } while (sx <= sxe);
+    bx = (u32 *)(b + 0x14);
+    bxe = bx + n;
+    if (!*bxe) { while (--bxe > bx && !*bxe) --n;
+    *(s32 *)(b + 0x10) = n;
+    } } return q;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00345730);
 

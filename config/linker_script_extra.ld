@@ -14,3 +14,4 @@ dptoli = 0x00338CD8;
 dptoul = 0x00338D70;
 dptofp = 0x00338E78;
 __floatdidf = 0x00336E88;
+__umoddi3 = 0x00337C98;
