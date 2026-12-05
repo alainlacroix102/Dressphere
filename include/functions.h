@@ -9600,7 +9600,7 @@ s32 func_0034A848(s32);
 void func_0034A880(s32);
 void func_0034A930(s32);
 s32 func_0034A968(u64);
-void func_0034A9F8(double x);
+void func_0034A9F8(double);
 void func_0034B128(u8 *, s32);
 void func_0034B160(void *, ...);
 void func_0034B1C0(u8 *, u8 *);
