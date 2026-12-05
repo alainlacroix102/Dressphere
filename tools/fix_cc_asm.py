@@ -284,7 +284,8 @@ def expand_lid(lines):
         m = LID.match(l)
         if m:
             bits = struct.unpack("<Q", struct.pack("<d", float(m.group(3))))[0]
-            if bits & 0xFFFFFFFF and pool:
+            short = bits == 0 or (bits >> ((bits & -bits).bit_length() - 1)) < 0x10000
+            if not short and pool:
                 sym = pool.pop(0)
                 out += ["\t.set\tnoreorder", "\t.set\tnoat", "%slui\t$1,%%hi(%s)" % (m.group(1), sym),
                         "%sld\t%s,%%lo(%s)($1)" % (m.group(1), m.group(2), sym), "\t.set\tat", "\t.set\treorder"]
