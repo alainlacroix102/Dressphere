@@ -221,6 +221,8 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 /* SCE libsif command packet header and DMA descriptor (sceSifCmdHdr / sceSifDmaData) */
 typedef struct { u32 psize:8; u32 dsize:24; s32 dest; s32 cid; s32 opt; } SifHdr;
 typedef struct { s32 src; s32 dest; s32 size; s32 attr; } SifDma;
+/* 16-byte entries of D_0053F420 (func_002303E0 and neighbours) */
+typedef struct { s16 unk0; s16 unk2; s32 unk4; s32 unk8; s32 unkC; } D_0053F420_t;
 typedef struct { s32 type; u8 *name; double arg1; double arg2; double retval; s32 err; } MathExc;
 
 #endif /* COMMON_H */

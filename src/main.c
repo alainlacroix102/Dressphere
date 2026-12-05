@@ -22425,7 +22425,20 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0017BEB8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0017BF30);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0017BFE8);
+void func_0017BFE8(u8 *s, u32 n) {
+    if (*(s32 *)(s + 4) == 0) { u32 room = 40 - *(u32 *)(s + 0x30);
+    u32 k = room < n ? room : n;
+    u32 x = *(u32 *)(s + 0x30) + k;
+    *(u32 *)(s + 0x30) = x;
+    if (x >= 40) { *(s32 *)(s + 4) = 1;
+    func_0033ED50(D_0047F890);
+    func_0033ED50(D_0047F8C8, *(s8 *)(s + 8), *(s8 *)(s + 9), *(s8 *)(s + 0xA), *(s8 *)(s + 0xB), *(s32 *)(s + 0xC), *(s32 *)(s + 0x10), *(s32 *)(s + 0x14), *(s32 *)(s + 0x18), *(s32 *)(s + 0x1C), *(s32 *)(s + 0x20), *(s32 *)(s + 0x24));
+    func_0033ED50(D_0047FA08, *(s8 *)(s + 0x28), *(s8 *)(s + 0x29), *(s8 *)(s + 0x2A), *(s8 *)(s + 0x2B), *(s32 *)(s + 0x2C));
+    } n -= k;
+    } *(s32 *)(s + 0x38) = (*(s32 *)(s + 0x38) + (s32)n) % *(s32 *)(s + 0x40);
+    *(s32 *)(s + 0x3C) += n;
+    *(s32 *)(s + 0x44) += n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0017C108);
 
@@ -44202,21 +44215,28 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002301B8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00230220);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002303E0);
+void func_002303E0(s32 i, s32 x, s32 y) {
+    if (D_0053F420[i].unk0 != 0) { s32 d = D_0053F420[i].unk4 - D_0053F420[i].unk8;
+    func_00206E68(x, y, 0x54, 8, 0, 0, 0, 0x80);
+    func_002079F0(x, y, 0x54, 8, 0x65, 0x40, 0x1A, 0x80);
+    if (D_0053F420[i].unk4 > 0) { if (d < 0) d = 0;
+    func_00206E68(x + 2, y + 2, d * 0x50 / D_0053F420[i].unk4, 4, 0x65, 0x40, 0x1A, 0x80);
+    } };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00230500);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002305D8);
 
 s32 func_00230618(s32 i) {
-    s16 *p = (s16 *)(D_0053F420 + i * 16);
+    s16 *p = (s16 *)((u8 *)D_0053F420 + i * 16);
     if (*p != 2) { *p = 2;
     if (!func_0031A970(0x8000004E)) return ((s32 (*)(s32))func_00319508)(0x8000004E);
     };
 }
 
 void func_00230670(s32 i) {
-    *(s16 *)(D_0053F420 + i * 16) = 1;
+    *(s16 *)((u8 *)D_0053F420 + i * 16) = 1;
     if (func_0031A970(0x8000004E)) func_003199A8(0x8000004E);
 }
 
@@ -44228,7 +44248,7 @@ void func_002306C0(void) {
 }
 
 void func_002306F8(s32 i) {
-    *(s16 *)(D_0053F420 + i * 16) = 0;
+    *(s16 *)((u8 *)D_0053F420 + i * 16) = 0;
     if (func_0031A970(0x8000004E)) func_003199A8(0x8000004E);
 }
 
