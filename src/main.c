@@ -3676,7 +3676,26 @@ s32 func_0011C0D8(void *arg0) {
     } *)((u8 *)arg0 + 0x1B0))->b & 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011C0F0);
+void func_0011C0F0(u8 *s) {
+    typedef struct { u8 lo : 3;
+    u8 hi : 5;
+    } BF8;
+    s32 n;
+    s32 m;
+    if (*(s32 *)(s + 0xC) == 0) return;
+    n = func_00125410(*(s32 *)(s + 0xC));
+    m = func_00106628(*(s32 *)s);
+    func_0012A1B8(D_0047A0E8, *(s32 *)(s + 0xC), n, s[5], s[8] & 7, (*(u64 *)(s + 8) & 0xFF) >> 3, *(s8 *)(s + 6), m, *(s16 *)(s + 2));
+    switch (*(s8 *)(s + 4)) { case 1: func_0012A1B8(D_0047A120);
+    break;
+    case 2: func_0012A1B8(D_0047A128);
+    break;
+    case 3: func_0012A1B8(D_0047A130);
+    break;
+    case 4: func_0012A1B8(D_0047A138);
+    break;
+    } func_0012A1B8(D_0047A140);
+}
 
 void func_0011C210(u8 *s) {
     s32 i;
