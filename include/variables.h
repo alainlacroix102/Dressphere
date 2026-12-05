@@ -180,6 +180,7 @@ extern s32 D_0035F8B8;
 extern s32 D_00361E50;
 extern s32 D_00361E54;
 extern s32 D_00362114;
+extern s32 D_00362158;
 extern u8 D_00362168[];
 extern s32 D_00366490;
 extern s32 D_00366498[];
