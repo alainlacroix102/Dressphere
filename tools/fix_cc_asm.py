@@ -94,12 +94,12 @@ def no_mtc1_nop(lines):
         if m and not n and i + 1 < len(lines):
             # any other FPU instruction reading the moved register (not a branch)
             j = i + 1
-            while j < len(lines) and lines[j].strip().startswith("#"):
+            while j < len(lines) and (lines[j].strip().startswith("#") or is_label(lines[j])):
                 j += 1
             u = re.match(r"\s+([a-z][\w.]*)\s+(\S+)\s*$", lines[j]) if j < len(lines) else None
             if (u and "." in u.group(1) and not u.group(1).startswith("bc1")
                     and re.search(re.escape(m.group(1)) + r"\b", u.group(2).split(",", 1)[-1] if not u.group(1).startswith("c.") else u.group(2))):
-                out += ["\t.set\tnoreorder", lines[i], lines[j], "\t.set\treorder"]
+                out += ["\t.set\tnoreorder"] + lines[i:j + 1] + ["\t.set\treorder"]
                 i = j + 1
                 continue
         if m and n and n.group(1) == m.group(1):
@@ -115,6 +115,10 @@ def no_mtc1_nop(lines):
         out.append(lines[i])
         i += 1
     return out
+
+
+def is_label(line):
+    return re.match(r"\$?\w+:\s*$", line.strip()) is not None
 
 
 def no_mfc1_nop(lines):
@@ -138,21 +142,21 @@ def no_mfc1_nop(lines):
         if m and not (i >= 1 and "# cvt.w.s" in lines[i - 1]):
             # any mfc1 whose result the next instruction reads (gas adds a nop there)
             j = i + 1
-            while j < len(lines) and lines[j].strip().startswith("#"):
+            while j < len(lines) and (lines[j].strip().startswith("#") or is_label(lines[j])):
                 j += 1
             u = re.match(r"\s+([a-z][\w.]*)\s+(\S+)\s*$", lines[j]) if j < len(lines) else None
             if (u and not re.match(r"(j|jal|jr|b\w*)$", u.group(1)) and "." not in u.group(1)
                     and re.search(re.escape(m.group(1)) + r"\b", u.group(2))):
-                out += ["\t.set\tnoreorder", lines[i], lines[j], "\t.set\treorder"]
+                out += ["\t.set\tnoreorder"] + lines[i:j + 1] + ["\t.set\treorder"]
                 i = j + 1
                 continue
         if i >= 1 and "# cvt.w.s" in lines[i - 1] and re.match(r"\s+mfc1\s", lines[i]):
             j = i + 1
-            while j < len(lines) and lines[j].strip().startswith("#"):
+            while j < len(lines) and (lines[j].strip().startswith("#") or is_label(lines[j])):
                 j += 1
             if (j < len(lines) and re.match(r"\s+([a-z]|\.word)", lines[j])
                     and not re.match(r"\s+(j|jal|jr|b\w*)\s", lines[j])):
-                out += ["\t.set\tnoreorder", lines[i], lines[j], "\t.set\treorder"]
+                out += ["\t.set\tnoreorder"] + lines[i:j + 1] + ["\t.set\treorder"]
                 i = j + 1
                 continue
         out.append(lines[i])
