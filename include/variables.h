@@ -2685,6 +2685,7 @@ extern s32 D_005BBB40[];
 extern u8 D_005BBF00[];
 extern s32 D_005BC054;
 extern u8 D_005BC058[];
+extern s32 D_005BC060;
 extern s32 D_005BC064;
 extern s32 D_005BC06C;
 extern s32 D_005BC180[];

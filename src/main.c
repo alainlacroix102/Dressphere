@@ -69748,7 +69748,32 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0034B520);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034B550);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034B578);
+s32 func_0034B578(s32 cid, u32 mode, SifHdr *pkt, u32 pktsize, s32 src, s32 dest, s32 size) {
+    s32 n;
+    SifDma d[2];
+    if (pktsize - 0x10 >= 0x61) return 0;
+    n = 0;
+    if (size > 0) { d[0].src = src;
+    pkt->dsize = size;
+    n = 1;
+    d[0].dest = dest;
+    pkt->dest = dest;
+    d[0].size = size;
+    d[0].attr = 0;
+    if (4 & mode) func_0034B858((void *)src, size);
+    } else { pkt->dsize = 0;
+    pkt->dest = 0;
+    } d[n].src = (s32)pkt;
+    d[n].dest = D_005BC060;
+    d[n].size = pktsize;
+    pkt->cid = cid;
+    pkt->psize = pktsize;
+    d[n].attr = 0x44;
+    n++;
+    func_0034B858(pkt, pktsize);
+    if (mode & 1) return isceSifSetDma(d, n);
+    return sceSifSetDma(d, n);
+}
 
 s32 func_0034B6B0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 g) {
     s32 r = func_0034B578(a, 0, b, c, d, e, g);
@@ -69806,7 +69831,32 @@ u8 *func_0034BE78(s32 key, u8 *a1) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034BEC8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034BF78);
+s32 func_0034BF78(u8 *cd, s32 req, u32 mode) {
+    s32 sema[6];
+    u8 *b;
+    *(s32 *)(cd + 0x10) = 0;
+    *(s32 *)(cd + 0x24) = 0;
+    b = func_0034BAD0(D_005BDA00);
+    if (b == 0) return -1;
+    *(u8 **)cd = b;
+    *(s32 *)(cd + 4) = *(s32 *)(b + 0x18);
+    *(u8 **)(b + 0x14) = b;
+    *(u8 **)(b + 0x1C) = cd;
+    *(s32 *)(b + 0x20) = req;
+    if (!(mode & 1)) {
+        sema[1] = 1;
+        sema[2] = 0;
+        *(s32 *)(cd + 8) = CreateSema(sema);
+        if (*(s32 *)(cd + 8) < 0) { func_0034BB78(b); return -3; }
+        if (func_0034B6B0(0x80000009, (s32)b, 0x40, 0, 0, 0) == 0) { func_0034BB78(b); DeleteSema(*(s32 *)(cd + 8)); return -2; }
+        WaitSema(*(s32 *)(cd + 8));
+        DeleteSema(*(s32 *)(cd + 8));
+        return 0;
+    }
+    *(s32 *)(cd + 8) = -1;
+    if (func_0034B6B0(0x80000009, (s32)b, 0x40, 0, 0, 0) == 0) { func_0034BB78(b); return -2; }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034C0B8);
 

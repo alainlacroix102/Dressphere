@@ -218,6 +218,9 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 #define SET_FLOAT_WORD(d, i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 
 /* fdlibm/newlib struct exception (passed to matherr by the math wrappers) */
+/* SCE libsif command packet header and DMA descriptor (sceSifCmdHdr / sceSifDmaData) */
+typedef struct { u32 psize:8; u32 dsize:24; s32 dest; s32 cid; s32 opt; } SifHdr;
+typedef struct { s32 src; s32 dest; s32 size; s32 attr; } SifDma;
 typedef struct { s32 type; u8 *name; double arg1; double arg2; double retval; s32 err; } MathExc;
 
 #endif /* COMMON_H */
