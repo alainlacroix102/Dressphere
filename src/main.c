@@ -66259,7 +66259,30 @@ s32 func_00332C40(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00332C60);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00332D58);
+s32 func_00332D58(u64 *bs, u32 *out) {
+    u32 i = 0;
+    u32 a;
+    u32 b;
+    u32 c;
+    u32 n;
+    func_003325A8(bs, 0x22);
+    a = func_003325A8(bs, 3);
+    func_003325F8(bs);
+    b = func_003325A8(bs, 15);
+    func_003325F8(bs);
+    c = func_003325A8(bs, 15);
+    func_003325F8(bs);
+    out[0] = func_003325A8(bs, 9);
+    func_003325A8(bs, 0x1E);
+    n = func_003325A8(bs, 3);
+    out[1] = (a << 30) | (b << 15) | c;
+    out[2] = (a >> 2) & 1;
+    for (i = 0; i < n; i++) func_003325A8(bs, 8);
+    if (func_003324F0(bs, 0x20) == 0x1BB) { out[3] = 1;
+    ((s32 (*)(u64 *, u32 *))func_00332EA8)(bs, out);
+    } else out[3] = 0;
+    return 1;
+}
 
 s32 func_00332EA8(u64 *p) {
     func_003325A8(p, 0x38);
@@ -69932,7 +69955,32 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0034BC08);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034BCC0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034BD20);
+s32 func_0034BD20(u8 *cd, s32 a, s32 bb, s32 c, u32 mode) {
+    s32 sema[6];
+    u8 *b;
+    b = func_0034BAD0(D_005BDA00);
+    if (b == 0) return -1;
+    *(u8 **)cd = b;
+    *(s32 *)(cd + 4) = *(s32 *)(b + 0x18);
+    *(u8 **)(b + 0x14) = b;
+    *(u8 **)(b + 0x1C) = cd;
+    *(s32 *)(b + 0x20) = a;
+    *(s32 *)(b + 0x24) = bb;
+    *(s32 *)(b + 0x28) = c;
+    if (!(mode & 1)) {
+        sema[1] = 1;
+        sema[2] = 0;
+        *(s32 *)(cd + 8) = CreateSema(sema);
+        if (*(s32 *)(cd + 8) < 0) { func_0034BB78(b); return -3; }
+        if (func_0034B6B0(0x8000000C, (s32)b, 0x40, 0, 0, 0) == 0) { func_0034BB78(b); DeleteSema(*(s32 *)(cd + 8)); return -2; }
+        WaitSema(*(s32 *)(cd + 8));
+        DeleteSema(*(s32 *)(cd + 8));
+        return 0;
+    }
+    *(s32 *)(cd + 8) = -1;
+    if (func_0034B6B0(0x8000000C, (s32)b, 0x40, 0, 0, 0) == 0) { func_0034BB78(b); return -2; }
+    return 0;
+}
 
 u8 *func_0034BE78(s32 key, u8 *a1) {
     u8 *n = *(u8 **)(a1 + 0x28);
@@ -70164,7 +70212,38 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0034E940);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034EA08);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034EB70);
+s32 func_0034EB70(s32 a, void *b) {
+    u8 *s = D_005BDA80;
+    s32 sp[6];
+    s32 res[4];
+    s32 sema;
+    s32 v;
+    s32 *p = (s32 *)func_0034C950(a);
+    ((void (*)(s32))func_0034CDD0)(0xB);
+    if (D_00478530 == 0) { func_0034CE00();
+    return -1;
+    } if (p == 0 || p[1] == 0) { func_0034CE00();
+    return -9;
+    } *(s32 *)(s + 0xC) = p[0];
+    *(void **)(s + 0x10) = b;
+    sp[1] = 1;
+    sp[2] = 0;
+    sp[5] = 0;
+    sema = CreateSema(sp);
+    *(s32 *)D_005BDA80 = sema;
+    *(s32 **)(s + 4) = res;
+    *(s32 *)(s + 8) = 4;
+    if (func_0034C148(D_005BED40, 0xB, 0, s, 0x20, (s32)D_005BE6C0, 4, 0, 0) < 0) { WaitSema(sema);
+    func_0034CE00();
+    return -11;
+    } v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
+    func_0034CE00();
+    if (v == 0) { DeleteSema(sema);
+    return -11;
+    } WaitSema(sema);
+    DeleteSema(sema);
+    return res[0];
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034ECC8);
 
