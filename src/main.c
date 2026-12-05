@@ -63505,7 +63505,39 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00328998);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00328BE8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00328FC8);
+f32 func_00328FC8(f32 x) {
+    f32 z;
+    u32 r;
+    s32 ix, s, q, m, t, i;
+    GET_FLOAT_WORD(ix, x);
+    if ((ix & 0x7f800000) == 0x7f800000) return x * x + x;
+    if (ix <= 0) { if ((ix & (~0x80000000)) == 0) return x;
+    else if (ix < 0) return (x - x) / (x - x);
+    } m = (ix >> 23);
+    if (m == 0) { for (i = 0; (ix & 0x00800000) == 0; i++) ix <<= 1;
+    m -= i - 1;
+    } m -= 127;
+    ix = (ix & 0x007fffff) | 0x00800000;
+    if (m & 1) ix += ix;
+    m >>= 1;
+    ix += ix;
+    q = s = 0;
+    r = 0x01000000;
+    while (r != 0) { t = s + r;
+    if (t <= ix) { s = t + r;
+    ix -= t;
+    q += r;
+    } ix += ix;
+    r >>= 1;
+    } if (ix != 0) { z = 1.0f - 1.0000000032e-30f;
+    if (z >= 1.0f) { z = 1.0f + 1.0000000032e-30f;
+    if (z > 1.0f) q += 2;
+    else q += (q & 1);
+    } } ix = (q >> 1) + 0x3f000000;
+    ix += (m << 23);
+    SET_FLOAT_WORD(z, ix);
+    return z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00329100);
 
@@ -63513,11 +63545,37 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00329350);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00329EB8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032A090);
+f32 func_0032A090(f32 x, f32 y) {
+    f32 a, hz, z, r, qx;
+    s32 ix;
+    GET_FLOAT_WORD(ix, x);
+    ix &= 0x7fffffff;
+    if (ix < 0x32000000) { if (((s32)x) == 0) return 1.0f;
+    } z = x * x;
+    r = z * (4.1666667908e-02f + z * (-1.3888889225e-03f + z * (2.4801587642e-05f + z * (-2.7557314297e-07f + z * (2.0875723372e-09f + z * -1.1359647598e-11f)))));
+    if (ix < 0x3e99999a) return 1.0f - ((f32)0.5 * z - (z * r - x * y));
+    else { if (ix > 0x3f480000) { qx = (f32)0.28125;
+    } else { SET_FLOAT_WORD(qx, ix - 0x01000000);
+    } hz = (f32)0.5 * z - qx;
+    a = 1.0f - qx;
+    return a - (hz - (z * r - x * y));
+    };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032A1E8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032AB38);
+f32 func_0032AB38(f32 x, f32 y, s32 iy) {
+    f32 z, r, v;
+    s32 ix;
+    GET_FLOAT_WORD(ix, x);
+    ix &= 0x7fffffff;
+    if (ix < 0x32000000) { if ((s32)x == 0) return x;
+    } z = x * x;
+    v = z * x;
+    r = 8.3333337680e-03f + z * (-1.9841270114e-04f + z * (2.7557314297e-06f + z * (-2.5050759689e-08f + z * 1.5896910177e-10f)));
+    if (iy == 0) return x + v * (-1.6666667163e-01f + z * r);
+    else return x - ((z * (5.0000000000e-01f * y - v * r) - y) - v * -1.6666667163e-01f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032AC40);
 
@@ -63566,7 +63624,31 @@ s32 func_0032B470(double x) {
     return (s32)((u32)((hx & 0x7fffffff) - 0x7ff00000) >> 31);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032B490);
+double func_0032B490(double x) {
+    s32 i0, i1, j0;
+    u32 i, j;
+    EXTRACT_WORDS(i0, i1, x);
+    j0 = ((i0 >> 20) & 0x7ff) - 0x3ff;
+    if (j0 < 20) { if (j0 < 0) { if (x + D_0048E6B8 > 0.0) { if (i0 >= 0) { i0 = i1 = 0;
+    } else if (((i0 & 0x7fffffff) | i1) != 0) { i0 = 0xbff00000;
+    i1 = 0;
+    } } } else { i = (0x000fffff) >> j0;
+    if (((i0 & i) | i1) == 0) return x;
+    if (x + D_0048E6B8 > 0.0) { if (i0 < 0) i0 += (0x00100000) >> j0;
+    i0 &= (~i);
+    i1 = 0;
+    } } } else if (j0 > 51) { if (j0 == 0x400) return x + x;
+    else return x;
+    } else { i = ((u32)(0xffffffff)) >> (j0 - 20);
+    if ((i1 & i) == 0) return x;
+    if (x + D_0048E6B8 > 0.0) { if (i0 < 0) { if (j0 == 20) i0 += 1;
+    else { j = i1 + (1 << (52 - j0));
+    if (j < i1) i0 += 1;
+    i1 = j;
+    } } i1 &= (~i);
+    } } INSERT_WORDS(x, i0, i1);
+    return x;
+}
 
 s32 func_0032B668(double x) {
     s32 hx, lx;
@@ -63641,7 +63723,22 @@ f32 func_0032BF38(f32 x) {
     return x;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032BF58);
+f32 func_0032BF58(f32 x) {
+    s32 i0, j0;
+    u32 i;
+    GET_FLOAT_WORD(i0, x);
+    j0 = ((i0 >> 23) & 0xff) - 0x7f;
+    if (j0 < 23) { if (j0 < 0) { if (1.0000000150e+30f + x > (f32)0.0) { if (i0 >= 0) { i0 = 0;
+    } else if ((i0 & 0x7fffffff) != 0) { i0 = 0xbf800000;
+    } } } else { i = (0x007fffff) >> j0;
+    if ((i0 & i) == 0) return x;
+    if (1.0000000150e+30f + x > (f32)0.0) { if (i0 < 0) i0 += (0x00800000) >> j0;
+    i0 &= (~i);
+    } } } else { if (j0 == 0x80) return x + x;
+    else return x;
+    } SET_FLOAT_WORD(x, i0);
+    return x;
+}
 
 s32 func_0032C040(f32 x) {
     s32 ix;
@@ -63651,9 +63748,41 @@ s32 func_0032C040(f32 x) {
     return (s32)(((u32)(ix)) >> 31);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032C068);
+f32 func_0032C068(f32 x, s32 n) {
+    s32 k, ix;
+    GET_FLOAT_WORD(ix, x);
+    k = (ix & 0x7f800000) >> 23;
+    if (k == 0) { if ((ix & 0x7fffffff) == 0) return x;
+    x *= 3.355443200e+07f;
+    GET_FLOAT_WORD(ix, x);
+    k = ((ix & 0x7f800000) >> 23) - 25;
+    if (n < -50000) return 1.0000000032e-30f * x;
+    } if (k == 0xff) return x + x;
+    k = k + n;
+    if (k > 0xfe) return 1.0000000150e+30f * func_0032BE20(1.0000000150e+30f, x);
+    if (k > 0) { SET_FLOAT_WORD(x, (ix & 0x807fffff) | (k << 23));
+    return x;
+    } if (k <= -25) if (n > 50000) return 1.0000000150e+30f * func_0032BE20(1.0000000150e+30f, x);
+    else return 1.0000000032e-30f * func_0032BE20(1.0000000032e-30f, x);
+    k += 25;
+    SET_FLOAT_WORD(x, (ix & 0x807fffff) | (k << 23));
+    return x * 2.9802322388e-08f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032C1C8);
+f32 func_0032C1C8(f32 x) {
+    f32 y[2], z = 0.0;
+    s32 n, ix;
+    GET_FLOAT_WORD(ix, x);
+    ix &= 0x7fffffff;
+    if (ix <= 0x3f490fd8) return func_0032AB38(x, z, 0);
+    else if (!(ix < 0x7f800000)) return x - x;
+    else { n = func_00328BE8(x, y);
+    switch (n & 3) { case 0: return func_0032AB38(y[0], y[1], 1);
+    case 1: return func_0032A090(y[0], y[1]);
+    case 2: return -func_0032AB38(y[0], y[1], 1);
+    default: return -func_0032A090(y[0], y[1]);
+    } };
+}
 
 f32 func_0032C2B8(f32 x) {
     f32 y[2];
