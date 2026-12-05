@@ -1461,6 +1461,8 @@ extern f32 D_0048E008;
 extern f32 D_0048E018[];
 extern s32 D_0048E020[];
 extern s32 D_0048E338[];
+extern s32 D_0048E450[];
+extern double D_0048E460[];
 extern f32 D_0048E5C8[];
 extern double D_0048E600[];
 extern double D_0048E620[];
