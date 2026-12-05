@@ -67895,7 +67895,18 @@ s32 func_00350D58(s32 arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00350D80);
+s32 func_00350D80(s32 a, void *out, u32 type) {
+    if (func_003501F0() < 0) return 0xFFFF0000;
+    if (type >= 3) return 0xFFFEFFFE;
+    *(s32 *)D_005BEFC0 = a;
+    *(s32 *)(D_005BEFC0 + 4) = type;
+    if (func_0034C148(D_005BF1C0, 3, 0, D_005BEFC0, 0x20, (s32)D_005BEFC0, 0x20, 0, 0) < 0) return 0xFFFEFFFF;
+    if (type == 0) *(u8 *)out = *(u8 *)D_005BEFC0;
+    else if (type == 1) *(u16 *)out = *(u16 *)D_005BEFC0;
+    else if (type == 2) *(s32 *)out = *(s32 *)D_005BEFC0;
+    else return 0xFFFEFFFE;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00350E70);
 

@@ -9569,11 +9569,12 @@ s32 func_00350C10(s32, s32, s32, s32);
 s32 func_00350C30(s32, s32, s32, s32);
 s32 func_00350D38(s32, s32, s32);
 s32 func_00350D58(s32, s32);
+s32 func_00350D80(s32, void *, u32);
 s32 func_003510B8(void);
 void func_00351200(void);
 void func_00351248(void);
 void func_00351260(void);
 void func_003512A8(void);
-u64 func_00351330(double a);
+u64 func_00351330(double);
 s32 Deci2Call(s32, s32 *);
 #endif /* FUNCTIONS_H */

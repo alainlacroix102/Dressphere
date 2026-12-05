@@ -2588,6 +2588,7 @@ extern u8 D_005BEDC0[];
 extern u8 D_005BEE00[];
 extern u8 D_005BEE40[];
 extern u8 D_005BEE80[];
+extern u8 D_005BEEC0[];
 extern u8 D_005BEFC0[];
 extern u8 D_005BF1C0[];
 extern u8 D_005BF1E8[];
