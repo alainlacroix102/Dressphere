@@ -265,6 +265,69 @@ def map_lc_refs(lines):
     return out
 
 
+DATA_DIR = Path(__file__).resolve().parent.parent / "asm/data"
+_jtbls = None
+
+
+def original_jtbls():
+    """jtbl_X -> its entry labels, from the split rodata."""
+    global _jtbls
+    if _jtbls is None:
+        _jtbls = {}
+        for f in DATA_DIR.rglob("*.s"):
+            cur = None
+            for l in f.read_text().splitlines():
+                m = re.match(r"dlabel (jtbl_[0-9A-F]+)", l)
+                if m:
+                    cur = _jtbls.setdefault(m.group(1), [])
+                    continue
+                if cur is not None:
+                    m = re.search(r"\.word (L[0-9A-F]+)", l)
+                    if m:
+                        cur.append(m.group(1))
+                    elif l.startswith("enddlabel"):
+                        cur = None
+    return _jtbls
+
+
+def map_jump_tables(lines):
+    """A switch compiled to a jump table: point it at the original table (jtbl_X in the
+    split rodata) and define that table's labels at our matching case labels, instead of
+    emitting a new table into .rdata."""
+    out, i, func, orig = [], 0, None, []
+    renames = {}
+    while i < len(lines):
+        l = lines[i]
+        m = re.match(r"\s*\.ent\s+(\w+)", l)
+        if m:
+            func = m.group(1)
+            f = ASM_DIR / f"{func}.s"
+            orig = list(dict.fromkeys(re.findall(r"%hi\((jtbl_[0-9A-F]+)\)", f.read_text()))) if f.exists() else []
+        if l.strip() == ".rdata" and orig and i + 2 < len(lines):
+            j = i + 1
+            while j < len(lines) and not SECTION.match(lines[j]):
+                j += 1
+            block = lines[i + 1:j]
+            labels = [re.match(r"(\$L\d+):", b).group(1) for b in block if re.match(r"\$L\d+:", b)]
+            words = [re.match(r"\s+\.word\s+(\$L\d+)", b).group(1) for b in block if re.match(r"\s+\.word\s+\$L\d+", b)]
+            tbl = orig[0]
+            ents = original_jtbls().get(tbl, [])
+            if len(labels) == 1 and words and len(words) == len(ents):
+                orig.pop(0)
+                renames[labels[0]] = tbl
+                out.append(lines[j])  # the section switch back (.text)
+                for ours, theirs in zip(words, ents):
+                    out += ["\t.globl\t%s" % theirs, "%s = %s" % (theirs, ours)]
+                i = j + 1
+                continue
+        out.append(l)
+        i += 1
+    if renames:
+        pat = re.compile("|".join(re.escape(k) + r"\b" for k in renames))
+        out = [pat.sub(lambda m: renames[m.group(0)], l) for l in out]
+    return out
+
+
 def expand_lid(lines):
     """li.d into an integer register. The original assembler built constants whose low
     word is zero inline (dli); others it put in a literal pool and loaded via $at. For
@@ -315,4 +378,4 @@ def expand_lid(lines):
     return res
 
 
-p.write_text("\n".join(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_lid(map_lc_refs(drop_frame_info(text.split("\n"))))))))))
+p.write_text("\n".join(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n")))))))))))

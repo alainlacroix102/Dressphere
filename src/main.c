@@ -333,7 +333,16 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00102E88);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00102F10);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00102F78);
+s32 func_00102F78(u32 a) {
+    switch (a) { case 6: return 0x6B;
+    case 0: return 0x63;
+    case 1: return 0x6D;
+    case 2: return 0x6E;
+    case 3: return 0x73;
+    case 4: return 0x77;
+    case 5: return 0x66;
+    } return 0x2D;
+}
 
 s32 func_00102FE0(s32 a0, s32 a1) {
     s32 i;

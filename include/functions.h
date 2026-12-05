@@ -85,7 +85,7 @@ void func_00101910(s32, s32);
 s32 func_00101D10(s32, s32);
 void func_00102958(u8 *, s32);
 s8 func_00102E88(s32);
-s32 func_00102F78(s32);
+s32 func_00102F78(u32);
 s32 func_00102FE0(s32, s32);
 s32 func_00103140(s32);
 s32 func_00103658(void *);
