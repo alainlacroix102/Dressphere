@@ -66230,7 +66230,52 @@ s32 func_00347400(u32 *y) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003474C0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003474F8);
+u8 *func_003474F8(u8 *ptr, u8 *a, u8 *b) {
+    u8 *c;
+    s32 k, wa, wb, wc;
+    u32 carry, y, z;
+    u32 *x, *xa, *xae, *xb, *xbe, *xc, *xc0;
+    u32 z2;
+    if (*(s32 *)(a + 0x10) < *(s32 *)(b + 0x10)) { c = a;
+    a = b;
+    b = c;
+    } k = *(s32 *)(a + 4);
+    wa = *(s32 *)(a + 0x10);
+    wb = *(s32 *)(b + 0x10);
+    wc = wa + wb;
+    if (wc > *(s32 *)(a + 8)) k++;
+    c = func_00347040(ptr, k);
+    for (x = (u32 *)(c + 0x14), xa = x + wc; x < xa; x++) *x = 0;
+    xa = (u32 *)(a + 0x14);
+    xae = xa + wa;
+    xb = (u32 *)(b + 0x14);
+    xbe = xb + wb;
+    xc0 = (u32 *)(c + 0x14);
+    for (; xb < xbe; xb++, xc0++) { if ((y = *xb & 0xffff) != 0) { x = xa;
+    xc = xc0;
+    carry = 0;
+    do { z = (*x & 0xffff) * y + (*xc & 0xffff) + carry;
+    carry = z >> 16;
+    z2 = (*x++ >> 16) * y + (*xc >> 16) + carry;
+    carry = z2 >> 16;
+    ((u16 *)xc)[1] = (u16)z2, ((u16 *)xc)[0] = (u16)z, xc++;
+    } while (x < xae);
+    *xc = carry;
+    } if ((y = *xb >> 16) != 0) { x = xa;
+    xc = xc0;
+    carry = 0;
+    z2 = *xc;
+    do { z = (*x & 0xffff) * y + (*xc >> 16) + carry;
+    carry = z >> 16;
+    ((u16 *)xc)[1] = (u16)z, ((u16 *)xc)[0] = (u16)z2, xc++;
+    z2 = (*x++ >> 16) * y + (*xc & 0xffff) + carry;
+    carry = z2 >> 16;
+    } while (x < xae);
+    *xc = z2;
+    } } for (xc0 = (u32 *)(c + 0x14), xc = xc0 + wc; wc > 0 && !*--xc; --wc);
+    *(s32 *)(c + 0x10) = wc;
+    return c;
+}
 
 u8 *func_00347728(u8 *ptr, u8 *b, s32 k) {
     u8 *b1, *p5, *p51;
@@ -66334,9 +66379,53 @@ u8 *func_00347A08(u8 *ptr, u8 *a, u8 *b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00347B98);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00347C30);
+s64 func_00347C30(u8 *a, s32 *e) {
+    u32 *xa, *xa0, w, y, z;
+    s32 k;
+    DWU d;
+    xa0 = (u32 *)(a + 0x14);
+    xa = xa0 + *(s32 *)(a + 0x10);
+    y = *--xa;
+    k = func_00347378(y);
+    *e = 32 - k;
+    if (k < 11) { d.s.high = 0x3ff00000 | y >> (11 - k);
+    w = xa > xa0 ? *--xa : 0;
+    d.s.low = y << ((32 - 11) + k) | w >> (11 - k);
+    goto ret_d;
+    } z = xa > xa0 ? *--xa : 0;
+    if (k -= 11) { d.s.high = 0x3ff00000 | y << k | z >> (32 - k);
+    y = xa > xa0 ? *--xa : 0;
+    d.s.low = z << k | y >> (32 - k);
+    } else { d.s.high = 0x3ff00000 | y;
+    d.s.low = z;
+    } ret_d: return d.ll;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00347DB0);
+u8 *func_00347DB0(u8 *ptr, s64 dd, s32 *e, s32 *bits) {
+    DWU d;
+    u8 *b;
+    s32 de, i, k;
+    u32 *x, y, z;
+    d.ll = dd;
+    b = func_00347040(ptr, 1);
+    x = (u32 *)(b + 0x14);
+    z = d.s.high & 0xfffff;
+    d.s.high &= 0x7fffffff;
+    if ((de = (s32)((u32)d.s.high >> 20)) != 0) z |= 0x100000;
+    if ((y = d.s.low) != 0) { if ((k = func_00347400(&y)) != 0) { x[0] = y | z << (32 - k);
+    z >>= k;
+    } else x[0] = y;
+    i = *(s32 *)(b + 0x10) = (x[1] = z) ? 2 : 1;
+    } else { k = func_00347400(&z);
+    x[0] = z;
+    i = *(s32 *)(b + 0x10) = 1;
+    k += 32;
+    } if (de) { *e = de - 1075 + k;
+    *bits = 53 - k;
+    } else { *e = de - 1075 + 1 + k;
+    *bits = 32 * i - func_00347378(x[i - 1]);
+    } return b;
+}
 
 s64 func_00347F30(u8 *a, u8 *b) {
     DWU da, db;
