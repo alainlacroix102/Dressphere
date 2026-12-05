@@ -63489,7 +63489,66 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00326038);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00326608);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00326940);
+double func_00326940(double x, double y) {
+    s32 n, hx, hy, hz, ix, iy, sx, i;
+    u32 lx, ly, lz;
+    EXTRACT_WORDS(hx, lx, x);
+    EXTRACT_WORDS(hy, ly, y);
+    sx = hx & 0x80000000;
+    hx ^= sx;
+    hy &= 0x7fffffff;
+    if ((hy | ly) == 0 || (hx >= 0x7ff00000) || ((hy | ((ly | -ly) >> 31)) > 0x7ff00000)) return (x * y) / (x * y);
+    if (hx <= hy) { if ((hx < hy) || (lx < ly)) return x;
+    if (lx == ly) return D_0048DB78[(u32)sx >> 31];
+    } if (hx < 0x00100000) { if (hx == 0) { for (ix = -1043, i = lx; i > 0; i <<= 1) ix -= 1;
+    } else { for (ix = -1022, i = (hx << 11); i > 0; i <<= 1) ix -= 1;
+    } } else ix = (hx >> 20) - 1023;
+    if (hy < 0x00100000) { if (hy == 0) { for (iy = -1043, i = ly; i > 0; i <<= 1) iy -= 1;
+    } else { for (iy = -1022, i = (hy << 11); i > 0; i <<= 1) iy -= 1;
+    } } else iy = (hy >> 20) - 1023;
+    if (ix >= -1022) hx = 0x00100000 | (0x000fffff & hx);
+    else { n = -1022 - ix;
+    if (n <= 31) { hx = (hx << n) | (lx >> (32 - n));
+    lx <<= n;
+    } else { hx = lx << (n - 32);
+    lx = 0;
+    } } if (iy >= -1022) hy = 0x00100000 | (0x000fffff & hy);
+    else { n = -1022 - iy;
+    if (n <= 31) { hy = (hy << n) | (ly >> (32 - n));
+    ly <<= n;
+    } else { hy = ly << (n - 32);
+    ly = 0;
+    } } n = ix - iy;
+    while (n--) { hz = hx - hy;
+    lz = lx - ly;
+    if (lx < ly) hz -= 1;
+    if (hz < 0) { hx = hx + hx + (lx >> 31);
+    lx = lx + lx;
+    } else { if ((hz | lz) == 0) return D_0048DB78[(u32)sx >> 31];
+    hx = hz + hz + (lz >> 31);
+    lx = lz + lz;
+    } } hz = hx - hy;
+    lz = lx - ly;
+    if (lx < ly) hz -= 1;
+    if (hz >= 0) { hx = hz;
+    lx = lz;
+    } if ((hx | lx) == 0) return D_0048DB78[(u32)sx >> 31];
+    while (hx < 0x00100000) { hx = hx + hx + (lx >> 31);
+    lx = lx + lx;
+    iy -= 1;
+    } if (iy >= -1022) { hx = ((hx - 0x00100000) | ((iy + 1023) << 20));
+    INSERT_WORDS(x, hx | sx, lx);
+    } else { n = -1022 - iy;
+    if (n <= 20) { lx = (lx >> n) | ((u32)hx << (32 - n));
+    hx >>= n;
+    } else if (n <= 31) { lx = (hx << (32 - n)) | (lx >> n);
+    hx = sx;
+    } else { lx = hx >> (n - 32);
+    hx = sx;
+    } INSERT_WORDS(x, hx | sx, lx);
+    x *= 1.0;
+    } return x;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00326D30);
 
@@ -63592,7 +63651,43 @@ f32 func_00328280(f32 x) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003286B0);
+f32 func_003286B0(f32 y, f32 x) {
+    const f32 tiny = 1.0e-30, zero = 0.0, pi_o_4 = 7.8539818525e-01, pi_o_2 = 1.5707963705e+00, pi = 3.1415925026e+00, pi_lo = 1.5099578832e-07;
+    f32 z;
+    s32 k, m, hx, hy, ix, iy;
+    GET_FLOAT_WORD(hx, x);
+    ix = hx & 0x7fffffff;
+    GET_FLOAT_WORD(hy, y);
+    iy = hy & 0x7fffffff;
+    if ((ix > 0x7f800000) || (iy > 0x7f800000)) return x + y;
+    if (hx == 0x3f800000) return func_0032BB78(y);
+    m = ((hy >> 31) & 1) | ((hx >> 30) & 2);
+    if (iy == 0) { switch (m) { case 0: case 1: return y;
+    case 2: return pi + tiny;
+    case 3: return -pi - tiny;
+    } } if (ix == 0) return (hy < 0) ? -pi_o_2 - tiny : pi_o_2 + tiny;
+    if (ix == 0x7f800000) { if (iy == 0x7f800000) { switch (m) { case 0: return pi_o_4 + tiny;
+    case 1: return -pi_o_4 - tiny;
+    case 2: return (f32)3.0 * pi_o_4 + tiny;
+    case 3: return (f32)-3.0 * pi_o_4 - tiny;
+    } } else { switch (m) { case 0: return zero;
+    case 1: return D_0048E008;
+    case 2: return pi + tiny;
+    case 3: return -pi - tiny;
+    } } } if (iy == 0x7f800000) return (hy < 0) ? -pi_o_2 - tiny : pi_o_2 + tiny;
+    k = (iy - ix) >> 23;
+    if (k > 60) z = pi_o_2 + (f32)0.5 * pi_lo;
+    else if (hx < 0 && k < -60) z = 0.0;
+    else z = func_0032BB78(func_0032BF38(y / x));
+    switch (m) { case 0: return z;
+    case 1: { u32 zh;
+    GET_FLOAT_WORD(zh, z);
+    SET_FLOAT_WORD(z, zh ^ 0x80000000);
+    } return z;
+    case 2: return pi - (z - pi_lo);
+    default: return (z - pi_lo) - pi;
+    };
+}
 
 f32 func_00328998(f32 x, f32 y) {
     s32 n, hx, hy, hz, ix, iy, sx, i;
@@ -63795,7 +63890,39 @@ s32 func_0032B6A0(u8 *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032B6C8);
+double func_0032B6C8(double x) {
+    s32 i0, j0, sx;
+    u32 i, i1;
+    double t;
+    double w;
+    EXTRACT_WORDS(i0, i1, x);
+    sx = (i0 >> 31) & 1;
+    j0 = ((i0 >> 20) & 0x7ff) - 0x3ff;
+    if (j0 < 20) { if (j0 < 0) { if (((i0 & 0x7fffffff) | i1) == 0) return x;
+    i1 |= (i0 & 0x0fffff);
+    i0 &= 0xfffe0000;
+    i0 |= ((i1 | -i1) >> 12) & 0x80000;
+    SET_HIGH_WORD(x, i0);
+    w = D_0048E6D0[sx] + x;
+    t = w - D_0048E6D0[sx];
+    GET_HIGH_WORD(i0, t);
+    SET_HIGH_WORD(t, (i0 & 0x7fffffff) | (sx << 31));
+    return t;
+    } else { i = (0x000fffff) >> j0;
+    if (((i0 & i) | i1) == 0) return x;
+    i >>= 1;
+    if (((i0 & i) | i1) != 0) { if (j0 == 19) i1 = 0x40000000;
+    else i0 = (i0 & (~i)) | ((0x20000) >> j0);
+    } } } else if (j0 > 51) { if (j0 == 0x400) return x + x;
+    else return x;
+    } else { i = ((u32)(0xffffffff)) >> (j0 - 20);
+    if ((i1 & i) == 0) return x;
+    i >>= 1;
+    if ((i1 & i) != 0) i1 = (i1 & (~i)) | ((0x40000000) >> (j0 - 20));
+    } INSERT_WORDS(x, i0, i1);
+    w = D_0048E6D0[sx] + x;
+    return w - D_0048E6D0[sx];
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032B8C8);
 
@@ -63821,7 +63948,35 @@ double func_0032BA80(double x) {
     } };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032BB78);
+f32 func_0032BB78(f32 x) {
+    const f32 one = 1.0, huge = 1.0e30;
+    f32 w, s1, s2, z;
+    s32 ix, hx, id;
+    GET_FLOAT_WORD(hx, x);
+    ix = hx & 0x7fffffff;
+    if (ix >= 0x50800000) { if (ix > 0x7f800000) return x + x;
+    if (hx > 0) return D_0048E710[3] + D_0048E720[3];
+    else return -D_0048E710[3] - D_0048E720[3];
+    } if (ix < 0x3ee00000) { if (ix < 0x31000000) { if (huge + x > one) return x;
+    } id = -1;
+    } else { x = func_0032BF38(x);
+    if (ix < 0x3f980000) { if (ix < 0x3f300000) { id = 0;
+    x = ((f32)2.0 * x - one) / ((f32)2.0 + x);
+    } else { id = 1;
+    x = (x - one) / (x + one);
+    } } else { if (ix < 0x401c0000) { id = 2;
+    x = (x - (f32)1.5) / (one + (f32)1.5 * x);
+    } else { id = 3;
+    x = -(f32)1.0 / x;
+    } } } z = x * x;
+    w = z * z;
+    s1 = z * (D_0048E730[0] + w * (D_0048E730[2] + w * (D_0048E730[4] + w * (D_0048E730[6] + w * (D_0048E730[8] + w * D_0048E730[10])))));
+    s2 = w * (D_0048E730[1] + w * (D_0048E730[3] + w * (D_0048E730[5] + w * (D_0048E730[7] + w * D_0048E730[9]))));
+    if (id < 0) return x - x * (s1 + s2);
+    else { z = D_0048E710[id] - ((x * (s1 + s2) - D_0048E720[id]) - x);
+    return (hx < 0) ? -z : z;
+    };
+}
 
 f32 func_0032BE20(f32 x, f32 y) {
     u32 ix, iy;
