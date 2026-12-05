@@ -65477,7 +65477,30 @@ u8 *func_0033CC48(u8 *d, s32 n) {
     return g;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033CCB8);
+NewlibFILE *func_0033CCB8(u8 *d) {
+    NewlibFILE *fp;
+    s32 n;
+    u8 *g;
+    if (!*(s32 *)(d + 0x38)) func_0033CDB8(d);
+    for (g = d + 0x1D8;; g = *(u8 **)g) { for (fp = *(NewlibFILE **)(g + 8), n = *(s32 *)(g + 4); --n >= 0; fp++) if (fp->flags == 0) goto found;
+    if (*(u8 **)g == 0 && (*(u8 **)g = func_0033CC48(d, 4)) == 0) break;
+    } *(s32 *)d = 12;
+    return 0;
+    found: fp->flags = 1;
+    fp->p = 0;
+    fp->w = 0;
+    fp->r = 0;
+    fp->bf_base = 0;
+    fp->bf_size = 0;
+    fp->lbfsize = 0;
+    fp->file = -1;
+    fp->ub_base = 0;
+    fp->ub_size = 0;
+    fp->lb_base = 0;
+    fp->lb_size = 0;
+    fp->data = d;
+    return fp;
+}
 
 void func_0033CD98(s32 arg0) {
     func_0033D948(arg0, func_0033CAE8);
@@ -65500,7 +65523,23 @@ void func_0033CDB8(u8 *s) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033CE48);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033CE80);
+s32 func_0033CE80(s32 ptr, s32 file, s32 mode) {
+    NewlibFILE *fp;
+    s32 f, flags, oflags;
+    if ((flags = func_00346910((s32 *)ptr, (s8 *)mode, &oflags)) == 0) return 0;
+    if ((fp = func_0033CCB8((u8 *)ptr)) == 0) return 0;
+    if ((f = func_0033ECB0((s32 *)fp->data, file, oflags, 0x1B6)) < 0) { fp->flags = 0;
+    return 0;
+    } fp->file = f;
+    fp->flags = flags;
+    fp->cookie = fp;
+    fp->read = func_00340008;
+    fp->write = func_00340070;
+    fp->seek = func_003400F0;
+    fp->close = func_00340158;
+    if (fp->flags & 0x100) func_0033D458(fp, 0, 2);
+    return (s32)fp;
+}
 
 s32 func_0033CF60(s32 arg0, s32 arg1) {
     s32 r = func_0033CE80(D_0047785C, arg0, arg1);
@@ -65955,7 +65994,23 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00342F10);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00344428);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003445D8);
+s32 func_003445D8(s8 *p0, s32 exp, s32 fmtch) {
+    s8 *p, *t;
+    s8 expbuf[308];
+    p = p0;
+    *p++ = fmtch;
+    if (exp < 0) { exp = -exp;
+    *p++ = '-';
+    } else *p++ = '+';
+    t = expbuf + 308;
+    if (exp > 9) { do { *--t = exp % 10 + '0';
+    } while ((exp /= 10) > 9);
+    *--t = exp + '0';
+    for (; t < expbuf + 308; *p++ = *t++);
+    } else { *p++ = '0';
+    *p++ = exp + '0';
+    } return p - p0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003446B8);
 
