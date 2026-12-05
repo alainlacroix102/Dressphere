@@ -116,6 +116,17 @@ def no_mfc1_nop(lines):
     out, i = [], 0
     while i < len(lines):
         m = re.match(r"\s+mfc1\s+(\$\w+),", lines[i])
+        if m:
+            # next instruction already opens a noreorder block (another rule): move the
+            # mfc1 inside it so gas does not put a hazard nop at the block boundary
+            j = i + 1
+            while j < len(lines) and lines[j].strip().startswith("#"):
+                j += 1
+            if j < len(lines) and lines[j].strip() == ".set\tnoreorder" and j + 1 < len(lines) \
+                    and re.search(re.escape(m.group(1)) + r"\b", lines[j + 1].split(None, 1)[-1]):
+                out += [lines[j], lines[i]]
+                i = j + 1
+                continue
         if m and not (i >= 1 and "# cvt.w.s" in lines[i - 1]):
             # any mfc1 whose result the next instruction reads (gas adds a nop there)
             j = i + 1
