@@ -103,6 +103,14 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
   `*(s32 *)(b + 0x1874)` on both sides of the call. Writing `D_0036A8D0 + 0x1874` directly folds
   into `%lo(sym+off)` and re-materialises the address.
 
+- A stray `nop` before a block that is not a loop (e.g. between `sw` and `lw 0x38($r)` in
+  newlib stdio's `CHECK_INIT`) is the EE short-loop padding applied to a `do { ... } while (0)`
+  macro body. Write the block as `do { ... } while (0);` and the compiler emits the same `nop`.
+
+- newlib/libgcc code (0x00336000-0x0034A000) can usually be written straight from the
+  newlib 1.9 / dlmalloc 2.6 / libgcc2 sources: `long` is 64-bit on the EE, `NewlibFILE` is in
+  `common.h`, and `__udivdi3`/`__umoddi3`/`__muldi3` are aliased in `config/linker_script_extra.ld`.
+
 ## Small data (`%gp_rel`)
 
 Globals the original accessed as `%gp_rel(D_x)($28)` live in `.sdata`/`.lit4`.
