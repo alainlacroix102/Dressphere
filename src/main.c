@@ -66072,7 +66072,25 @@ s32 func_00346910(s32 *r, s8 *mode, s32 *optr) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003469B8);
+u32 func_003469B8(u8 *buf, u32 size, u32 count, NewlibFILE *fp) {
+    u32 resid;
+    u8 *p;
+    s32 r;
+    u32 total;
+    if ((resid = count * size) == 0) return 0;
+    if (fp->r < 0) fp->r = 0;
+    total = resid;
+    p = buf;
+    while (resid > (r = fp->r)) { func_0033EA2C((s32)p, fp->p, r);
+    fp->p += r;
+    p += r;
+    resid -= r;
+    if (func_0033F8D8(fp)) return (total - resid) / size;
+    } func_0033EA2C((s32)p, fp->p, resid);
+    fp->r -= resid;
+    fp->p += resid;
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00346AD8);
 
@@ -66173,7 +66191,22 @@ INCLUDE_ASM("asm/nonmatchings/main", func_003474C0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003474F8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00347728);
+u8 *func_00347728(u8 *ptr, u8 *b, s32 k) {
+    u8 *b1, *p5, *p51;
+    s32 i;
+    if ((i = k & 3) != 0) b = func_00347118(ptr, b, D_004901A0[i - 1], 0);
+    if (!(k >>= 2)) return b;
+    if (!(p5 = *(u8 **)(ptr + 0x48))) { p5 = *(u8 **)(ptr + 0x48) = func_003474C0(ptr, 625);
+    *(u8 **)p5 = 0;
+    } for (;;) { if (k & 1) { b1 = func_003474F8(ptr, b, p5);
+    func_003470E8(ptr, (s32 *)b);
+    b = b1;
+    } if (!(k >>= 1)) break;
+    if (!(p51 = *(u8 **)p5)) { p51 = *(u8 **)p5 = func_003474F8(ptr, p5, p5);
+    *(u8 **)p51 = 0;
+    } p5 = p51;
+    } return b;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00347828);
 

@@ -1500,6 +1500,7 @@ extern u8 D_0048F7B0[];
 extern u8 D_00490158[];
 extern u8 D_00490188[];
 extern u8 D_00490198[];
+extern s32 D_004901A0[];
 extern s64 D_004901B0[];
 extern u8 D_00490538[];
 extern u8 D_00491380[];
