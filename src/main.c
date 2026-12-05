@@ -41121,7 +41121,35 @@ s32 func_00218750(s32 a0, s32 *a1, s32 *a2) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00218858);
+s32 func_00218858(s32 a0, u32 b, s32 c, s32 *d, s32 *e) {
+    s32 v[2];
+    s32 r;
+    if (func_00218750(a0, &v[0], &v[1]) == 0) return 0;
+    r = func_0032CA98(c * c / 2);
+    switch (b) { case 0: v[0] -= r;
+    v[1] -= r;
+    break;
+    case 1: v[0] -= c;
+    break;
+    case 2: v[0] -= r;
+    v[1] += r;
+    break;
+    case 3: v[1] += c;
+    break;
+    case 4: v[0] += r;
+    v[1] += r;
+    break;
+    case 5: v[0] += c;
+    break;
+    case 6: v[0] += r;
+    v[1] -= r;
+    break;
+    case 7: v[1] -= c;
+    break;
+    } *d = v[0];
+    *e = v[1];
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002189A0);
 
@@ -54920,7 +54948,35 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0029EE08);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0029EF38);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029F090);
+u8 *func_0029F090(u8 *a0, u8 *a1) {
+    u8 *o = *(u8 **)(a0 + 0x220);
+    s16 v = *(s16 *)(a1 + 2);
+    switch ((*(u16 *)(a0 + 0x21A) & 0x7000) >> 12) { case 0: *(u16 *)(o + 0xB0) |= v;
+    a1 += 4;
+    break;
+    case 1: { u16 m = v;
+    *(u16 *)(o + 0xB0) &= ~m;
+    a1 += 4;
+    } break;
+    case 2: if (*(u16 *)(o + 0xB0) & v) a1 += *(s16 *)(a1 + 4);
+    else a1 += 6;
+    break;
+    case 3: if ((*(u16 *)(o + 0xB0) & v) == 0) a1 += *(s16 *)(a1 + 4);
+    else a1 += 6;
+    break;
+    case 4: if (*(u16 *)(o + 0xB0) & v) a0[0x210] = 1;
+    else a1 += 4;
+    break;
+    case 5: if ((*(u16 *)(o + 0xB0) & v) == 0) a0[0x210] = 1;
+    else a1 += 4;
+    break;
+    case 6: { s32 r = func_00294C80(o);
+    u8 *q = D_00455A00 + *(u16 *)(o + 0x14) * 32;
+    if (q[8] == r + 1) *(u16 *)(o + 0xB0) |= v;
+    a1 += 4;
+    } break;
+    } return a1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0029F1D0);
 
@@ -55680,7 +55736,26 @@ u8 *func_002AE010(u8 *a0, u8 *a1) {
     } return a1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002AE0A0);
+u8 *func_002AE0A0(u8 *a0, u8 *a1) {
+    u8 *o = *(u8 **)(a0 + 0x220);
+    u8 *e = D_00453BB0 + func_00298080(D_00459A00[o[0x18]], 0, 0) * 32;
+    switch ((*(s16 *)(a0 + 0x21A) & 0xF000) >> 12) { case 0: e[0x17] |= 1;
+    a1 += 4;
+    break;
+    case 1: e[0x17] &= 0xFE;
+    a1 += 4;
+    break;
+    case 2: func_001D7FF8(o[0x18]);
+    a1 += 2;
+    break;
+    case 3: if (D_005892B0 != 0) func_0029A848(D_00459A00[o[0x18]], *(s16 *)(a1 + 2));
+    a1 += 4;
+    break;
+    case 4: if (*(u16 *)(o + 0xB0) & 8) a1 += *(s16 *)(a1 + 2);
+    else a1 += 4;
+    break;
+    } return a1;
+}
 
 s32 func_002AE1D8(s32 arg0, s32 arg1) {
     return arg1;
