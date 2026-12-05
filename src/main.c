@@ -66658,14 +66658,62 @@ s64 func_00348060(s32 *r, s32 a, s32 b, s32 c) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003480C0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00348108);
+u64 func_00348108(s32 rptr, s8 *nptr, s8 **endptr, s32 base) {
+    s8 *s = nptr;
+    u64 acc;
+    s32 c;
+    u64 cutoff;
+    s32 neg = 0, any, cutlim;
+    do { c = *s++;
+    } while (D_0048F6A1[c] & 8);
+    if (c == '-') { neg = 1;
+    c = *s++;
+    } else if (c == '+') c = *s++;
+    if ((base == 0 || base == 16) && c == '0' && (*s == 'x' || *s == 'X')) { c = s[1];
+    s += 2;
+    base = 16;
+    } if (base == 0) base = c == '0' ? 8 : 10;
+    cutoff = (u64)-1 / (u64)base;
+    cutlim = (u64)-1 % (u64)base;
+    for (acc = 0, any = 0;; c = *s++) { if (D_0048F6A1[c] & 4) c -= '0';
+    else if (D_0048F6A1[c] & 3) c -= (D_0048F6A1[c] & 1) ? 'A' - 10 : 'a' - 10;
+    else break;
+    if (c >= base) break;
+    if (any < 0 || acc > cutoff || (acc == cutoff && c > cutlim)) any = -1;
+    else { any = 1;
+    acc *= base;
+    acc += c;
+    } } if (any < 0) { acc = (u64)-1;
+    *(s32 *)rptr = 34;
+    } else if (neg) acc = -acc;
+    if (endptr != 0) *endptr = (s8 *)(any ? s - 1 : nptr);
+    return acc;
+}
 
 s32 func_00348328(s32 arg0, s32 arg1, s32 arg2) {
-    s32 r = func_00348108(D_0047785C, arg0, arg1, arg2);
+    s32 r = ((s32 (*)(s32, s32, s32, s32))func_00348108)(D_0047785C, arg0, arg1, arg2);
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00348360);
+s32 func_00348360(NewlibFILE *fp) {
+    s32 i;
+    u8 *p;
+    if (fp->ub_base == fp->ubuf) { if ((p = (u8 *)func_0033E140(fp->data, 1024)) == 0) return -1;
+    fp->ub_base = p;
+    fp->ub_size = 1024;
+    p += 1024 - sizeof(fp->ubuf);
+    for (i = sizeof(fp->ubuf); --i >= 0;) p[i] = fp->ubuf[i];
+    fp->p = p;
+    return 0;
+    } i = fp->ub_size;
+    p = func_00348698(fp->data, fp->ub_base, i << 1);
+    if (p == 0) return -1;
+    func_0033EA2C((s32)(p + i), p, i);
+    fp->p = p + i;
+    fp->ub_base = p;
+    fp->ub_size = i << 1;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00348450);
 
