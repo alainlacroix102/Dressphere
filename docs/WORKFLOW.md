@@ -115,6 +115,23 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
   The fdlibm math code (0x00326000-0x0032E000) uses `GET_HIGH_WORD`/`GET_FLOAT_WORD` etc. from
   `common.h`; write them as the macros, not as plain unions, or the register use differs.
 
+- Switch statements: `tools/fix_cc_asm.py` maps the compiler's jump tables onto the original
+  `jtbl_` symbols, so small `switch` functions now match. Case bodies are emitted in source
+  order; list cases in the order their code appears in the asm. If the original uses a jump
+  table where we get a compare tree (or a different tree), add explicit empty cases
+  (`case 2: case 3: break;`) for the default-target entries.
+- `try_c.py` cannot see code after a `jr` jump-table dispatch; check those with a real
+  `make check` and compare the ROM words (any mismatch is reported there).
+- Double constants the original loads with `lui $1 / ld` are compiler literals: write them
+  as numbers (`x < 0.1`), not as `extern const double` symbols; `fix_cc_asm` maps the
+  literal to the original's copy.
+- `apply_batch.py` skips function-pointer externs (`extern void (*D_x)(s32);`) and `#define`s;
+  add the extern with `add_var.py` and expand macros before applying.
+- Argument expressions: passing `x + w` directly can give a different argument-move order
+  than a temporary `x2 = x + w` (the inline form matched the rectangle packet builders).
+- `tools/permute.py` only handles a function written on a single line (it finds the line
+  containing `func_X(` and `{`).
+
 ## Small data (`%gp_rel`)
 
 Globals the original accessed as `%gp_rel(D_x)($28)` live in `.sdata`/`.lit4`.
