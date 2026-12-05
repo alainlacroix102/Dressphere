@@ -1457,6 +1457,15 @@ extern u8 D_0048D8F0[];
 extern u8 D_0048D908[];
 extern u8 D_0048D920[];
 extern double D_0048E6B8;
+extern const s32 D_0048E6C8; /* fdlibm _LIB_VERSION; const so reads are reused across calls, as in the original */
+extern u8 D_0048E780[];
+extern u8 D_0048E7C0[];
+extern double D_0048E7C8;
+extern u8 D_0048E7D0[];
+extern u8 D_0048E7E0[];
+extern double D_0048E7E8;
+extern u8 D_0048E7F0[];
+extern double D_0048E7F8;
 extern u8 D_0048E8C0[];
 extern u8 D_0048E8F8[];
 extern u8 D_0048E918[];

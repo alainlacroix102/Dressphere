@@ -217,4 +217,7 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 #define GET_FLOAT_WORD(i, d) do { ieee_float_shape_type gf_u; gf_u.value = (d); (i) = gf_u.word; } while (0)
 #define SET_FLOAT_WORD(d, i) do { ieee_float_shape_type sf_u; sf_u.word = (i); (d) = sf_u.value; } while (0)
 
+/* fdlibm/newlib struct exception (passed to matherr by the math wrappers) */
+typedef struct { s32 type; u8 *name; double arg1; double arg2; double retval; s32 err; } MathExc;
+
 #endif /* COMMON_H */
