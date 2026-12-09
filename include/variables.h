@@ -1335,6 +1335,7 @@ extern u8 D_00488718[];
 extern u8 D_00488730[];
 extern u8 D_00488748[];
 extern u8 D_00488878[];
+extern V16_00108FF8 D_00488D20;
 extern s32 D_00488D40;
 extern u8 D_00488D80[];
 extern u8 D_00488EF0[];
