@@ -46788,7 +46788,174 @@ void func_0023BC20(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0023BC28);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023BD30);
+void func_0023BD30(s32 *p) {
+    s32 b;
+    s32 c;
+    s32 s;
+    s32 *st;
+    func_00230D38();
+    b = func_00230D58();
+    c = func_00230D48();
+    D_00540FF4 += 0xAA;
+    if (D_00540FF4 >= 0x1000) {
+        D_00540FF4 = 0x1000;
+    }
+    if (func_00237C60() < 0x60) {
+        return;
+    }
+    st = p + 7;
+    s = *st;
+    again:
+    switch (s) {
+    case 0:
+        ((s32 (*)(s32))func_00238AC0)(-0x15);
+        *st = 1;
+        break;
+    case 2:
+    case 3:
+        *st = 4;
+        break;
+    case 4:
+        *st = 5;
+    case 5:
+        D_0037BB38 = 1;
+        if (c & 0x20) {
+            if (func_0023C3B8(D_00540FF8) != 0) {
+                ((s32 (*)(s32))func_00319508)(0x80000001);
+                func_00236C48(0x28, D_00540FF8 * D_00541134 + 0x32);
+                if (func_0023C3E0(D_00540FF8) == 0) {
+                    *st = 0xA;
+                    s = 0xA;
+                    goto again;
+                }
+                *st = 6;
+                break;
+            }
+            func_00319508(0x80000003);
+            break;
+        }
+        if (c & 0x40) {
+            ((s32 (*)(s32))func_00319508)(0x80000004);
+            *st = 0x11;
+            break;
+        }
+        if (b & 0x1000) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            if (--D_00540FF8 < 0) {
+                D_00540FF8 = func_0023C3D0() - 1;
+            }
+            func_00237198(func_0023A2D8(func_0023C3A0(D_00540FF8)));
+        }
+        if (b & 0x4000) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            D_00540FF8++;
+            if (func_0023C3D0() <= D_00540FF8) {
+                D_00540FF8 = 0;
+            }
+            func_00237198(func_0023A2D8(func_0023C3A0(D_00540FF8)));
+        }
+        break;
+    case 6:
+        D_0037CA30 = 1;
+        D_00540FFC = 0;
+        *st = 7;
+    case 7:
+        if (c & 0x20) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            D_0037CA30 = 0;
+            *st = 0xA;
+            s = 0xA;
+            goto again;
+        }
+        if (c & 0x40) {
+            D_0037CA30 = 0;
+            ((s32 (*)(s32))func_00319508)(0x80000004);
+            *st = 8;
+            break;
+        }
+        if (func_00236568() < 2) {
+            break;
+        }
+        if (b & 0x1000) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            if (--D_00540FFC < 0) {
+                D_00540FFC = func_00236568() - 1;
+            }
+        }
+        if (b & 0x4000) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            D_00540FFC++;
+            if (func_00236568() <= D_00540FFC) {
+                D_00540FFC = 0;
+            }
+        }
+        break;
+    case 8:
+        D_00540FFC = -1;
+        *st = 9;
+        goto to2;
+    case 10:
+        if (func_0023A030(0x8000) != 0) {
+            ((s32 (*)(s32))func_0023BC28)(D_00540FF8);
+            *st = 0xC;
+        }
+        break;
+    case 11:
+        *st = 0xC;
+        break;
+    case 12:
+        if (D_00541004 == 0) {
+            break;
+        }
+        func_00236EB0(0);
+        func_00236EB0(3);
+        goto to2;
+    case 13:
+        ((s32 (*)(s32))func_00235690)(10);
+        *st = 0xE;
+        break;
+    case 14:
+        *st = 0xF;
+        break;
+    case 15:
+        if (D_00541004 == 0) {
+            break;
+        }
+        func_00236EB0(0);
+        func_00236EB0(3);
+        ((s32 (*)(s32))func_00235690)(-10);
+        *st = 0x10;
+        break;
+    case 16:
+        if (func_00235670() > 0) {
+            break;
+        }
+    case 1:
+    case 9:
+    to2:
+        *st = 2;
+        break;
+    case 17:
+        ((s32 (*)(s32))func_00237C00)(1);
+        *st = 0x12;
+    case 18:
+        if (func_0023A030(0x8000) == 0) {
+            break;
+        }
+        ((s32 (*)(s32))func_00238AC0)(0x15);
+        *st = 0x13;
+        break;
+    case 19:
+        if (func_00238AD0() < 0x80) {
+            break;
+        }
+        *st = 0x14;
+        break;
+    case 20:
+        func_00237110(2);
+        break;
+    }
+}
 
 void func_0023C198(void) {
 }
