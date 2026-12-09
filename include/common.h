@@ -245,6 +245,8 @@ typedef struct { u8 pad0[0x34]; u32 lo34 : 16; u32 f16 : 1; u32 hi34 : 15; u8 pa
 /* Script value stack: count, 20 values, 20 type bytes (1 = int, else float); func_0014A470 pops */
 typedef struct { s32 sp; union { s32 i; f32 f; } v[20]; u8 type[20]; } ScrStk;
 
+/* Linked node list (D_005AA468; func_002E68D0): bit 0 of flags marks a processed node */
+typedef struct T_2E68D0 { u8 pad0[8]; struct T_2E68D0 *next; u16 flags; u8 padE[2]; f32 x10; f32 x14; u8 pad18[8]; f32 x20; f32 x24; } T_2E68D0;
 /* 18-byte table copied by value into a local (func_0012AE98) */
 typedef struct { s8 c[18]; } S18;
 /* Singly linked list with a cursor (D_00359710; func_0012E7D8, func_0012F8D8) */

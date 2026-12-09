@@ -2592,6 +2592,7 @@ extern s32 D_005AA454;
 extern s32 D_005AA458;
 extern s32 D_005AA45C;
 extern N_002E55C8 *D_005AA460;
+extern T_2E68D0 *D_005AA468;
 extern s32 D_005AA478;
 extern s8 D_005AA480;
 extern u8 D_005AA481;
