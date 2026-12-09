@@ -6936,6 +6936,7 @@ void func_00246840(void);
 void func_00246858(void);
 s32 func_00246870(void);
 void func_00246880(void);
+void func_00246888(M_002470C8 *);
 s32 func_00246D90(void);
 s32 func_00246D98(void);
 void func_00246DA0(s32, s32);
