@@ -50032,7 +50032,119 @@ s32 func_0024CE28(s32 arg0, s32 arg1) {
     return *(s8 *)(arg1 * 16 + func_0024EEA0(arg0));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0024CE58);
+void func_0024CE58(s32 *p) {
+    s32 *st;
+    s32 t;
+    void **pe;
+    func_00230D38();
+    func_00230D58();
+    func_00230D48();
+    if ((u32)(p[7] - 1) < 16) {
+        func_002FA510();
+    }
+    st = p + 7;
+    switch (*st) {
+    case 0:
+        if (func_0023A030(0x8000) != 0) {
+            func_002FA1E8(D_00541A58);
+            *st = 1;
+        }
+        break;
+    case 2:
+        D_0037D088 = 1;
+        pe = (void **)&D_005417E8;
+        *pe = (void *)func_0024DEC0(D_005417F0, D_005417F4);
+        *st = 3;
+        break;
+    case 3:
+        if (((M_0024EEE8 *)D_005417E8)->x43 == 0) {
+            *st = 4;
+        }
+        break;
+    case 4:
+        func_0024E648();
+        ((M_0024EEE8 *)D_005417E8)->x45 = 1;
+        ((M_0024EEE8 *)D_005417E8)->x1C = func_0024CE28;
+        *st = 6;
+        break;
+    case 5:
+        ((s32 (*)(void))func_0024E670)();
+        ((M_0024EEE8 *)D_005417E8)->x45 = 1;
+        *st = 6;
+        break;
+    case 6:
+        if (((M_0024EEE8 *)D_005417E8)->x48 > 0) {
+            t = ((s32 (*)(void))func_0024EEA0)();
+            if (*(s32 *)(t + (((M_0024EEE8 *)D_005417E8)->x2C[0] * 2 + ((M_0024EEE8 *)D_005417E8)->x5C[0]) * 16 + 4) == 0x300A) {
+                *st = 0xB;
+            } else {
+                *st = 7;
+            }
+        }
+        if (((M_0024EEE8 *)D_005417E8)->x48 < 0) {
+            *st = 9;
+        }
+        break;
+    case 7:
+        *st = 8;
+        break;
+    case 8:
+        *st = 5;
+        break;
+    case 9:
+        func_0024DF98();
+        D_0037D088 = 0;
+        *st = 0xA;
+        break;
+    case 10:
+        if (((M_0024EEE8 *)D_005417E8)->x43 == 0) {
+            ((s32 (*)(void))func_0024DFC8)();
+            *st = 1;
+        }
+        break;
+    case 11:
+        pe = (void **)&D_005417EC;
+        *pe = ((void *(*)(s32))func_0024F5A0)(0);
+        *st = 0xC;
+        break;
+    case 12:
+        if (((M_0024EEE8 *)D_005417EC)->x42 == 1) {
+            *st = 0xD;
+        }
+        break;
+    case 13:
+        ((M_0024EEE8 *)D_005417EC)->x45 = 1;
+        *st = 0xE;
+        break;
+    case 14:
+        if (((M_0024EEE8 *)D_005417EC)->x48 < 0) {
+            *st = 0xF;
+        }
+        break;
+    case 15:
+        ((s32 (*)(void))func_0024F668)();
+        *st = 0x10;
+        break;
+    case 16:
+        if (((M_0024EEE8 *)D_005417EC)->x43 == 0) {
+            ((s32 (*)(void))func_0024F698)();
+            *st = 5;
+        }
+        break;
+    case 17:
+        *st = 0x12;
+        break;
+    case 18:
+        *st = 0x13;
+        break;
+    case 19:
+        func_002385F8(4);
+        func_00238700(2, 0);
+        return;
+    case 1:
+        break;
+    }
+}
 
 void func_0024D168(void) {
     func_002FA668();
