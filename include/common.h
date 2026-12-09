@@ -228,6 +228,8 @@ typedef struct M_002470C8 { u8 pad0[0x1C]; s32 (*x1C)(void *, s16 *, s32); u8 pa
 typedef struct E4_01C80000 { u16 x0; u8 x2; u8 x3; } E4_01C80000;
 typedef struct M_00232388 { u8 pad0[0x1C]; s32 (*x1C)(void *, s32, s32); u8 pad20[8]; s32 x28; s16 x2C; u8 pad2E[2]; u16 x30; u8 pad32[6]; u16 x38; u8 pad3A[0xE]; s8 x48; u8 pad49; s16 x4A; s16 x4C; u8 pad4E[0xE]; s32 x5C[1]; } M_00232388;
 typedef struct M_0024B370 { u8 pad0[0x28]; s32 x28; u8 pad2C[0x1C]; s8 x48; u8 pad49[3]; s16 x4C; u8 pad4E[0x12]; s32 x60; s32 x64; s32 x68; u8 pad6C[0x18]; s32 x84; } M_0024B370;
+typedef struct M_005AC730 { u8 *x0[12]; u16 x30; u16 x32; u16 x34; u16 x36; s16 x38; u16 x3A; } M_005AC730;
+typedef struct M_0046B3F0 { u8 pad0[0x150]; s32 x150; s32 x154; u8 pad158[0x128]; s32 x280; s32 x284; u8 pad288[0x14]; s32 x29C; } M_0046B3F0;
 typedef struct M_00242218 { u8 pad0[0x1C]; s32 (*x1C)(void *, s32, s32); u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36; u8 x37; u8 pad38[2]; u16 x3A; u8 pad3C[6]; u8 x42; u8 pad43[2]; u8 x45; u8 pad46[2]; s8 x48; u8 pad49; s16 x4A; s16 x4C; } M_00242218;
 typedef struct M_0024EEE8 { u8 pad0[0x1C]; void *x1C; u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36[0xC]; u8 x42; u8 x43; u8 pad44; u8 x45; u8 pad46[2]; s8 x48; u8 pad49[3]; s16 x4C; u8 pad4E[0xE]; s32 x5C[15]; s32 x98; } M_0024EEE8;
 
