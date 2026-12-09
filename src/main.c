@@ -44886,7 +44886,113 @@ void func_00232350(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00232388);
+void func_00232388(M_00232388 *p) {
+    s32 b;
+    s32 c;
+    s32 s;
+    s32 *st;
+    s32 r;
+    func_00230D38();
+    b = func_00230D58();
+    c = func_00230D48();
+    p->x4A += p->x38;
+    if (p->x4A > 0x1000) {
+        p->x4A = 0x1000;
+    }
+    if (p->x4A < 0) {
+        p->x4A = 0;
+    }
+    st = &p->x28;
+    s = p->x28;
+    again:
+    switch (s) {
+    case 0:
+        func_00237198(p->x5C[p->x4C * 3 + 1]);
+        *st = 2;
+        break;
+    case 1:
+        func_00237198(p->x5C[p->x4C * 3 + 1]);
+        *st = 2;
+        break;
+    case 2:
+        *st = 3;
+        break;
+    case 3:
+        *st = 5;
+        break;
+    case 4:
+        *st = 5;
+        break;
+    case 5:
+        if (c & 0x20) {
+            if (p->x1C != 0) {
+                r = p->x1C(p, p->x4C, p->x48);
+            } else {
+                r = 1;
+            }
+            if (r != 0) {
+                ((s32 (*)(s32))func_00319508)(0x80000001);
+                *st = 6;
+                break;
+            }
+            func_00319508(0x80000003);
+            return;
+        }
+        if (c & 0x40) {
+            ((s32 (*)(s32))func_00319508)(0x80000004);
+            *st = 8;
+            break;
+        }
+        if (p->x30 < 2) {
+            break;
+        }
+        if (b & 0x8000) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            if (--p->x4C < 0) {
+                p->x4C = p->x30 - 1;
+            }
+            func_00237198(p->x5C[p->x4C * 3 + 1]);
+            return;
+        }
+        if (b & 0x2000) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            if (++p->x4C >= p->x30) {
+                p->x4C = 0;
+            }
+            func_00237198(p->x5C[p->x4C * 3 + 1]);
+            return;
+        }
+        break;
+    case 6:
+        p->x48 = 1;
+        p->x2C = p->x4C;
+        *st = 7;
+        break;
+    case 8:
+        p->x48 = -1;
+        *st = 9;
+    case 9:
+        s = 0xA;
+        goto again;
+    case 10:
+        *st = 0xB;
+        break;
+    case 14:
+        *st = 0xF;
+        break;
+    case 15:
+        *st = 0x10;
+        break;
+    case 16:
+        *st = 4;
+        break;
+    case 7:
+    case 11:
+    case 12:
+    case 13:
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00232660);
 

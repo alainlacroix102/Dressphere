@@ -6565,6 +6565,7 @@ s32 func_00232300(s32, s32, s32);
 s32 func_00232320(s32, s32, s32, s32);
 s32 func_00232340(void);
 void func_00232350(void);
+void func_00232388(M_00232388 *);
 void func_00232B18(void);
 s32 func_00232B20(void);
 s32 func_00232B28(void *);
