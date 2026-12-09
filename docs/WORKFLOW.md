@@ -166,3 +166,12 @@ bare-symbol access, which `tools/fix_cc_asm.py` rewrites to the `$gp`-relative f
 ### Strict aliasing decides store scheduling
 
 cc1 runs with `-O2`, which turns on `-fstrict-aliasing`. When a constant that is stored to `*st` gets scheduled *before* an earlier store of a call result (orig `li $3,N; sw $2,X; sw $3,0($st)`, mine `sw $2,X; li $2,N`), the two stores must have different alias sets. Make the other target pointer-typed: a `void *` struct field, or `*(void **)&D_xxx = (void *)f();` for a global. (Seen in func_0024C040 and func_0024D2C0.)
+
+## VU0 inline helpers (common.h)
+
+- `VU0_MUL_MATRIX(d, a, b)`: inline 4x4 matrix multiply (lqc2/vmulax.../sqc2),
+  with the macro-mode ops emitted as `.word`.
+- `vu0_rand()`: the inlined `vrnext`/`vrinit` random float. The original's
+  output register only matches if `$3` is clobbered as well as `$2`.
+- `trunc.w.s` in bigdiff output is cosmetic: `fix_cc_asm.py` turns it into
+  the original `cvt.w.s` `.word` at build time.
