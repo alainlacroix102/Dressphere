@@ -1020,6 +1020,7 @@ extern u8 D_0047D1A0[];
 extern u8 D_0047D1B0[];
 extern u8 D_0047D4A0[];
 extern u8 D_0047D818[];
+extern u8 D_0047D820[];
 extern u8 D_0047D848[];
 extern u8 D_0047D858[];
 extern u8 D_0047D868[];
