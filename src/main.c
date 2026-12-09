@@ -50120,7 +50120,16 @@ void func_0025E210(u8 *arg0, u8 *arg1) {
     *(s16 *)(p + 0x2) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025E230);
+void func_0025E230(s32 a, u8 *b, u16 c) {
+    if (*(u32 *)(b + 0xC) != 0xFFFFFFFF) { u8 *t = *(u8 **)(D_00556610 + 0x3C) + *(s32 *)(b + 0xC) * 16;
+    u8 *e;
+    if (t == 0) e = 0;
+    else { e = func_00258568(D_00556610, t);
+    if (e == 0) return;
+    *(s32 *)(e + 4) = a;
+    } *(u16 *)(*(s32 *)(b + 0x10) + 0xA0 + e) = c;
+    };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025E2C0);
 
