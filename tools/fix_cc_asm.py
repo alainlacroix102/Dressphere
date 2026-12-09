@@ -39,6 +39,9 @@
    Compiler literals (`$LCn` in .rdata, loaded with explicit %hi/%lo) are pointed at the
    original's copy: the symbol among those the original function addresses whose bytes
    in the ROM are equal. Their .rdata blocks are then dropped, keeping the layout.
+11. The compiler emits `la $r,sym` when an address goes straight into a register
+   without being split; the original assembler expanded it as `lui`/`addiu`
+   (32-bit), modern gas for the r5900 EABI as `lui`/`daddiu`. It is expanded by hand.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -51,6 +54,7 @@ BREAK = re.compile(r"^(\s+)break\t(\d+)$", re.M)
 LID = re.compile(r"^(\s+)li\.d\t(\$\d+),(\S+)$", re.M)
 CVTWS = re.compile(r"^(\s+)cvt\.w\.s\s+\$f(\d+),\$f(\d+)\s*$", re.M)
 GPREL = re.compile(r"^(\s+)(lw|sw|lh|lhu|lb|lbu|sh|sb|ld|sd|l\.s|s\.s|lwc1|swc1)\t(\$\w+),(D_[0-9A-F]+)(\+\d+)?\s*$", re.M)
+LA = re.compile(r"^(\s+)la\t(\$\w+),([A-Za-z_][\w.$]*(?:[+-]\d+)?)\s*$")
 SECTION = re.compile(r"^\s*\.(text|data|rdata|section|bss|sdata|sbss)\b")
 
 
@@ -333,6 +337,19 @@ def map_jump_tables(lines):
     return out
 
 
+def expand_la(lines):
+    out = []
+    for l in lines:
+        m = LA.match(l)
+        if m:
+            ind, r, sym = m.groups()
+            out += ["\t.set\tnoreorder", "%slui\t%s,%%hi(%s)" % (ind, r, sym),
+                    "%saddiu\t%s,%s,%%lo(%s)" % (ind, r, r, sym), "\t.set\treorder"]
+            continue
+        out.append(l)
+    return out
+
+
 def expand_lid(lines):
     """li.d into an integer register. The original assembler built constants whose low
     word is zero inline (dli); others it put in a literal pool and loaded via $at. For
@@ -383,4 +400,4 @@ def expand_lid(lines):
     return res
 
 
-p.write_text("\n".join(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n")))))))))))
+p.write_text("\n".join(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_la(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n"))))))))))))

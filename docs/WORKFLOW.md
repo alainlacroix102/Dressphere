@@ -141,6 +141,12 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
 - When the original reads every source field before writing the destination, load them into
   temporaries first, then store.
 - `0xFFFFFFFF` built with `lui/ori` in a compare means an unsigned compare (`*(u32 *)p != 0xFFFFFFFF`).
+- `x + ((0x84 - w) / 2 + 0x98)` gets reassociated to `(x + 0x98) + ...`; when the original adds
+  `x` last, compute the offset into a block-scoped temp first (`s32 t = ...; f(x + t)`).
+- A symbol address loaded straight into an argument register comes out of cc1 as `la`;
+  `fix_cc_asm.py` expands it to `lui`/`addiu` like the original assembler (gas would use `daddiu`).
+- A frame 16 bytes larger with an unused slot *after* the address-taken int slots is still
+  unexplained (func_00243890; near-match kept untracked in `wip/`).
 
 ## Small data (`%gp_rel`)
 

@@ -6819,6 +6819,7 @@ void func_0023D070(s32, s32, s32, s32);
 void func_0023D0A0(s32, s32, s32, s32);
 void func_0023D0D0(void);
 void func_0023D0E8(s32);
+void func_0023D308(void);
 void func_0023E258();
 void func_0023E2D8(void);
 void func_0023E3B8(void);
