@@ -1769,6 +1769,7 @@ extern f32 D_004996E0;
 extern f32 D_004996E4;
 extern f32 D_004996E8;
 extern s8 D_00499708;
+extern u8 D_00499710[];
 extern s8 D_004997BC;
 extern s8 D_004997BD;
 extern s8 D_004997E8;

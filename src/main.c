@@ -1882,7 +1882,38 @@ s32 func_00111250(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00111260);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001114C8);
+s32 func_001114C8(u8 *a) {
+    V16_00112B00 unused;
+    /* unused local: keeps the original stack layout */
+    f32 t[4];
+    f32 u[0x24];
+    s32 buf[4];
+    f32 d;
+    s32 r;
+    a[0x19B] &= 0xD7;
+    *(u64 *)(a + 0x1A8) &= 0xEFFFFFFFFFFFFFFF;
+    *(V16_00112B00 *)t = *(V16_00112B00 *)(a + 0x6C0);
+    func_001B9710(1, u);
+    t[0] -= u[0];
+    t[1] -= u[1];
+    t[2] -= u[2];
+    d = sqrtf(t[0] * t[0] + t[1] * t[1] + t[2] * t[2]);
+    *(f32 *)(a + 0x184) = d;
+    if (*(s8 *)(a + 0x19B)) return 1;
+    r = func_00111260(a, D_00499710);
+    func_00320CD8(buf, D_00499710, a + 0x6C0, 0);
+    *(s32 *)(a + 0x700) = buf[2];
+    if (!((*(u64 *)(a + 0x1A8) >> 43) & 1)) return 0;
+    if (r) {
+        a[0x19B] |= 8;
+        return 1;
+    }
+    if (*(f32 *)(a + 0x180) < d) {
+        a[0x19B] |= 0x20;
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00111650);
 
@@ -34113,7 +34144,20 @@ s32 func_001E3C28(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001E3C48);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E3E90);
+f32 func_001E3E90(s32 flag, f32 *a, f32 *b, f32 *c) {
+    f32 dx, dz, k, len;
+    if (flag) {
+        dz = a[2] - b[2];
+        dx = b[0] - a[0];
+    } else {
+        dz = a[0] - b[0];
+        dx = a[2] - b[2];
+    }
+    k = -dx * a[0] + dz * a[2];
+    len = sqrtf(dz * dz + dx * dx);
+    if (len != 0.0) return (dx * c[0] - dz * c[2] + k) / len;
+    return 0.0f;
+}
 
 void func_001E3F90(void) {
     u8 *p = D_0036A8D0;
@@ -62768,7 +62812,37 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002E38D0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002E39E0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E3AA0);
+s32 func_002E3AA0(f32 *a, f32 *b, f32 *c, s32 *cnt, f32 *out, f32 r) {
+    f32 z = 0.0f;
+    f32 t[4];
+    f32 L, cc, B, M, A, disc, s, inv;
+    a[3] = z;
+    a[2] = z;
+    b[3] = z;
+    b[2] = z;
+    c[3] = z;
+    c[2] = z;
+    func_00320410((s32 *)t, (s32)a, (s32)c);
+    L = sqrtf(func_00320278(t, t));
+    cc = L * L - r * r;
+    B = func_00320278(b, t);
+    M = sqrtf(func_00320278(b, b));
+    A = M * M;
+    disc = B * B - cc * A;
+    if (z < disc) {
+        *cnt = 2;
+        inv = 1.0f / A;
+        disc = sqrtf(disc);
+        out[0] = (-B - disc) * inv;
+        out[1] = (-B + disc) * inv;
+    } else if (disc < z) {
+        *cnt = 0;
+    } else {
+        *cnt = 1;
+        out[0] = -B / A;
+    }
+    return *cnt != 0;
+}
 
 void func_002E3C68(void) {
 }
