@@ -53601,17 +53601,89 @@ void func_0025EE80(void *out, s32 *arg) {
     VU0_MUL_MATRIX(out, c, d);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025EFD0);
+void func_0025EFD0(u8 *a, u8 *b, u8 *c) {
+    s32 *t = *(s32 **)(c + 0xC);
+    u8 *p;
+    u8 *r;
+    u8 *s;
+    p = a + (t[0] + 0xA0);
+    r = a + (t[1] + 0xA0);
+    s = a + (t[2] + 0xA0);
+    func_0025E7F0(a + 0x10, (s32 *)r);
+    VU0_SCALE_MATRIX(a + 0x10, s);
+    *(u64 *)(a + 0x40) = *(u64 *)p;
+    *(f32 *)(a + 0x48) = *(f32 *)(p + 8);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025F078);
+void func_0025F078(u8 *a, u8 *b, u8 *c) {
+    s32 *t = *(s32 **)(c + 0xC);
+    u8 *p;
+    u8 *r;
+    u8 *s;
+    p = a + (t[0] + 0xA0);
+    r = a + (t[1] + 0xA0);
+    s = a + (t[2] + 0xA0);
+    func_0025E940(a + 0x10, (s32 *)r);
+    VU0_SCALE_MATRIX(a + 0x10, s);
+    *(u64 *)(a + 0x40) = *(u64 *)p;
+    *(f32 *)(a + 0x48) = *(f32 *)(p + 8);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025F120);
+void func_0025F120(u8 *a, u8 *b, u8 *c) {
+    s32 *t = *(s32 **)(c + 0xC);
+    u8 *p;
+    u8 *r;
+    u8 *s;
+    p = a + (t[0] + 0xA0);
+    r = a + (t[1] + 0xA0);
+    s = a + (t[2] + 0xA0);
+    func_0025EBE0(a + 0x10, (s32 *)r);
+    VU0_SCALE_MATRIX(a + 0x10, s);
+    *(u64 *)(a + 0x40) = *(u64 *)p;
+    *(f32 *)(a + 0x48) = *(f32 *)(p + 8);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025F1C8);
+void func_0025F1C8(u8 *a, u8 *b, u8 *c) {
+    s32 *t = *(s32 **)(c + 0xC);
+    u8 *p;
+    u8 *r;
+    u8 *s;
+    p = a + (t[0] + 0xA0);
+    r = a + (t[1] + 0xA0);
+    s = a + (t[2] + 0xA0);
+    func_0025EA90(a + 0x10, (s32 *)r);
+    VU0_SCALE_MATRIX(a + 0x10, s);
+    *(u64 *)(a + 0x40) = *(u64 *)p;
+    *(f32 *)(a + 0x48) = *(f32 *)(p + 8);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025F270);
+void func_0025F270(u8 *a, u8 *b, u8 *c) {
+    s32 *t = *(s32 **)(c + 0xC);
+    u8 *p;
+    u8 *r;
+    u8 *s;
+    p = a + (t[0] + 0xA0);
+    r = a + (t[1] + 0xA0);
+    s = a + (t[2] + 0xA0);
+    func_0025ED30(a + 0x10, (s32 *)r);
+    VU0_SCALE_MATRIX(a + 0x10, s);
+    *(u64 *)(a + 0x40) = *(u64 *)p;
+    *(f32 *)(a + 0x48) = *(f32 *)(p + 8);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025F318);
+void func_0025F318(u8 *a, u8 *b, u8 *c) {
+    s32 *t = *(s32 **)(c + 0xC);
+    u8 *p;
+    u8 *r;
+    u8 *s;
+    p = a + (t[0] + 0xA0);
+    r = a + (t[1] + 0xA0);
+    s = a + (t[2] + 0xA0);
+    func_0025EE80(a + 0x10, (s32 *)r);
+    VU0_SCALE_MATRIX(a + 0x10, s);
+    *(u64 *)(a + 0x40) = *(u64 *)p;
+    *(f32 *)(a + 0x48) = *(f32 *)(p + 8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025F3C0);
 

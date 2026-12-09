@@ -171,7 +171,7 @@ cc1 runs with `-O2`, which turns on `-fstrict-aliasing`. When a constant that is
 
 - `VU0_MUL_MATRIX(d, a, b)`: inline 4x4 matrix multiply (lqc2/vmulax.../sqc2),
   with the macro-mode ops emitted as `.word`.
-- `vu0_rand()`: the inlined `vrnext`/`vrinit` random float. The original's
+- `vu0_rand()`: the inlined `vrnext`/`vrinit` random float (clobbers `$2`, `$3`, memory). The original's
   output register only matches if `$3` is clobbered as well as `$2`.
 - `trunc.w.s` in bigdiff output is cosmetic: `fix_cc_asm.py` turns it into
   the original `cvt.w.s` `.word` at build time.

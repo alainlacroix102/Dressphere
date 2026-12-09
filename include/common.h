@@ -273,4 +273,18 @@ static inline f32 vu0_rand(void) {
     return r;
 }
 
+/* VU0 scale the three rows of a matrix by v.x/v.y/v.z (vf9-12). */
+#define VU0_SCALE_MATRIX(m, v) __asm__ __volatile__( \
+    "lqc2 $vf9, 0x0(%1)\n" \
+    "lqc2 $vf10, 0x0(%0)\n" \
+    "lqc2 $vf11, 0x10(%0)\n" \
+    "lqc2 $vf12, 0x20(%0)\n" \
+    ".word 0x4BC95298\n" \
+    ".word 0x4BC95AD9\n" \
+    ".word 0x4BC9631A\n" \
+    "sqc2 $vf10, 0x0(%0)\n" \
+    "sqc2 $vf11, 0x10(%0)\n" \
+    "sqc2 $vf12, 0x20(%0)\n" \
+    : : "r"(m), "r"(v) : "memory")
+
 #endif /* COMMON_H */
