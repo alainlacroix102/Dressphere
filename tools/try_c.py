@@ -34,6 +34,9 @@ def build(src, tmp):
     for l in dis.splitlines():
         m = re.match(r"^[0-9a-f]+ <(\w+)>:", l)
         if m:
+            # Jump-table case labels (L########) are local symbols inside a function.
+            if cur and re.match(r"L[0-9A-F]{8}$", m.group(1)):
+                continue
             cur = m.group(1)
             funcs[cur] = []
             continue
