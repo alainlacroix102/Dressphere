@@ -132,6 +132,16 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
 - `tools/permute.py` only handles a function written on a single line (it finds the line
   containing `func_X(` and `{`).
 
+- Stack-local layout (vector/matrix code): put several 16-byte work buffers in one array
+  (`u128 v[3]`, or `u128 L[2]` for a vector plus a 4-pointer struct) so they land at the
+  original offsets, and access their fields directly (`((f32 *)&v[1])[0]`) instead of through
+  pointer locals, which cost extra saved registers.
+- A frame 16 bytes larger than the code needs, with the last call a `jal` instead of a tail
+  jump: add an unused local `u8 unused[16];`.
+- When the original reads every source field before writing the destination, load them into
+  temporaries first, then store.
+- `0xFFFFFFFF` built with `lui/ori` in a compare means an unsigned compare (`*(u32 *)p != 0xFFFFFFFF`).
+
 ## Small data (`%gp_rel`)
 
 Globals the original accessed as `%gp_rel(D_x)($28)` live in `.sdata`/`.lit4`.
