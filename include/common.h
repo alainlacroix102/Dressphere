@@ -255,4 +255,22 @@ typedef struct M_0024EEE8 { u8 pad0[0x1C]; void *x1C; u8 pad20[8]; s32 x28; s16 
     "sqc2 $vf27, 0x30(%0)\n" \
     : : "r"(d), "r"(a), "r"(b) : "memory")
 
+/* VU0 R-register random float in [0,1) (vrnext/vrinit); clobbers $2/$3. */
+static inline f32 vu0_rand(void) {
+    f32 r;
+    __asm__ __volatile__(
+        "lui $2, 0x3F80\n"
+        "qmtc2.ni $2, $vf2\n"
+        "lui $2, 0x3FF1\n"
+        "ori $2, $2, 0x9120\n"
+        "qmtc2.ni $2, $vf4\n"
+        ".word 0x4BE1043C\n"
+        ".word 0x4A2408C4\n"
+        ".word 0x4B02086C\n"
+        "qmfc2.ni %0, $vf1\n"
+        ".word 0x4A601C3E\n"
+        : "=r"(r) : : "$2", "$3");
+    return r;
+}
+
 #endif /* COMMON_H */
