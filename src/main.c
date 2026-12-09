@@ -49431,7 +49431,17 @@ void func_00259010(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00259018);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002594F8);
+void func_002594F8(u8 *a) {
+    s32 i;
+    for (i = 0; i < *(s32 *)(0x18 + a); i++) { u8 *e;
+    e = *(u8 **)(a + 0x3C) + 16 * i;
+    if (*(u8 **)(0x3C + a) == 0) continue;
+    if (e == 0) continue;
+    if (*(s32 *)(a + 8) < *(s32 *)(e + 8)) continue;
+    *(s32 *)(e + 8) = 0x7FFFFFFF;
+    if (func_00258568(a, e) == 0) break;
+    };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00259588);
 
