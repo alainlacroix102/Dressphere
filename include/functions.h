@@ -7455,6 +7455,7 @@ void func_0026C650(s32, void *);
 void func_0026C668(u8 *, u8 *);
 void func_0026C690(void);
 void func_0026CB18(u8 *, u8 *);
+void func_0026CB38(u8 *, u8 *, s16 *);
 void func_0026D088(u8 *, u8 *);
 void func_0026D328(u8 *, s32, u8 *);
 void func_0026D458(u8 *, u8 *);
