@@ -97,8 +97,9 @@ def no_mtc1_nop(lines):
             while j < len(lines) and (lines[j].strip().startswith("#") or is_label(lines[j])):
                 j += 1
             u = re.match(r"\s+([a-z][\w.]*)\s+(\S+)\s*$", lines[j]) if j < len(lines) else None
-            if (u and "." in u.group(1) and not u.group(1).startswith("bc1")
-                    and re.search(re.escape(m.group(1)) + r"\b", u.group(2).split(",", 1)[-1] if not u.group(1).startswith("c.") else u.group(2))):
+            if (u and (("." in u.group(1) and not u.group(1).startswith("bc1")
+                    and re.search(re.escape(m.group(1)) + r"\b", u.group(2).split(",", 1)[-1] if not u.group(1).startswith("c.") else u.group(2)))
+                    or (u.group(1) in ("swc1", "s.s") and u.group(2).split(",", 1)[0] == m.group(1)))):
                 out += ["\t.set\tnoreorder"] + lines[i:j + 1] + ["\t.set\treorder"]
                 i = j + 1
                 continue
