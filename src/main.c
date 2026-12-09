@@ -50136,7 +50136,145 @@ void func_0024EEC0(s32 arg0) {
     func_0024E808(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0024EEE8);
+void func_0024EEE8(void *arg) {
+    M_0024EEE8 *p = arg;
+    s32 b;
+    s32 c;
+    s32 s;
+    s32 *st;
+    s32 i;
+    s32 k;
+    s32 n;
+    s32 *q;
+    st = &p->x28;
+    func_00230D38();
+    b = func_00230D58();
+    c = func_00230D48();
+    s = *st;
+    again:
+    switch (s) {
+    case 0:
+        *st = 1;
+        s = 1;
+        goto again;
+    case 1:
+        *st = 2;
+        s = 2;
+        goto again;
+    case 2:
+        *st = 3;
+        break;
+    case 3:
+        p->x43 = 0;
+        p->x43 |= ((s32 (*)(void *))func_00235440)(D_00541918);
+        p->x43 |= ((s32 (*)(void *))func_00235440)(D_00541928);
+        for (i = 0; i < 16; i++) {
+            p->x43 |= ((s32 (*)(void *))func_00235440)(D_00541938 + i * 0x10);
+        }
+        if (p->x43 == 0) {
+            *st = 4;
+        }
+        break;
+    case 4:
+        p->x42 = 1;
+        ((s32 (*)(u8 *))func_0024FAB0)((u8 *)p);
+        *st = 5;
+        break;
+    case 5:
+        if (c & 0x40) {
+            ((s32 (*)(s32))func_00319508)(0x80000004);
+            *st = 6;
+            break;
+        }
+        n = p->x98;
+        if (n == 0) {
+            break;
+        }
+        if (c & 0x8000) {
+            q = p->x5C;
+            if (*(s32 *)((s32)q + (p->x48 << 2)) == 0) {
+                break;
+            }
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            *(s32 *)((s32)q + (p->x48 << 2)) = *(s32 *)((s32)q + (p->x48 << 2)) == 0;
+            func_0024FAB0((u8 *)p);
+            return;
+        }
+        if (c & 0x2000) {
+            q = p->x5C;
+            if (*(s32 *)((s32)q + (p->x48 << 2)) != 0) {
+                break;
+            }
+            if (p->x4C * 2 < n - 1) {
+                ((s32 (*)(s32))func_00319508)(0x80000001);
+                *(s32 *)((s32)q + (p->x48 << 2)) = *(s32 *)((s32)q + (p->x48 << 2)) == 0;
+                func_0024FAB0((u8 *)p);
+                return;
+            }
+            if (p->x4C == 0) {
+                break;
+            }
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            p->x4C--;
+            *(s32 *)((s32)q + (p->x48 << 2)) = *(s32 *)((s32)q + (p->x48 << 2)) == 0;
+            func_0024FAB0((u8 *)p);
+            return;
+        }
+        if ((b & 0x1000) && p->x4C > 0) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            p->x4C--;
+            func_0024FAB0((u8 *)p);
+            return;
+        }
+        if (!(b & 0x4000)) {
+            break;
+        }
+        if (p->x4C >= p->x30 - 1) {
+            break;
+        }
+        ((s32 (*)(s32))func_00319508)(0x80000001);
+        p->x4C++;
+        if (p->x4C * 2 + p->x5C[p->x48] >= p->x98) {
+            p->x5C[p->x48] = 0;
+        }
+        func_0024FAB0((u8 *)p);
+        return;
+    case 6:
+        k = --p->x48;
+        if (k < 0) {
+            *st = 7;
+            s = 7;
+            goto again;
+        }
+        p->x4C = p->x2C[k];
+        p->x34 = p->x32 = p->x5C[k + p->x45];
+        *st = 7;
+        break;
+    case 7:
+        p->x42 = 0;
+        break;
+    case 8:
+        *st = 9;
+        break;
+    case 9:
+        p->x43 = 0;
+        p->x42 = 0;
+        p->x43 |= ((s32 (*)(void *))func_00235440)(D_00541918);
+        p->x43 |= ((s32 (*)(void *))func_00235440)(D_00541928);
+        for (i = 0; i < 16; i++) {
+            p->x43 |= ((s32 (*)(void *))func_00235440)(D_00541938 + i * 0x10);
+        }
+        if (p->x43 == 0) {
+            *st = 0xA;
+        }
+        break;
+    case 10:
+        *st = 0xB;
+        break;
+    case 11:
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0024F350);
 
