@@ -8669,6 +8669,7 @@ f32 func_0030B9E8(s32);
 void func_0030BA08(s32, f32);
 s32 func_0030BAC0(s32, s8 *, s32);
 f32 func_0030BAF0(s8 *, s32);
+void func_0030BBB0(f32 *, s8 *, s32, f32);
 f32 func_0030BCA0(void);
 s32 func_0030BCB0(s32);
 s32 func_0030BE30(void);

@@ -61642,7 +61642,21 @@ f32 func_0030BAF0(s8 *s, s32 n) {
     } } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0030BBB0);
+void func_0030BBB0(f32 *out, s8 *ids, s32 n, f32 h) {
+    u128 v[1]; f32 inv = 1.0f; s32 i;
+    if (n != 0) inv = inv / n;
+    out[0] = 0;
+    out[3] = 1.0f;
+    out[1] = 0;
+    out[2] = 0;
+    for (i = 0; i < n; i++) {
+    func_001C8998(ids[i], (s32 *)v);
+    ((f32 *)v)[1] += -((f32 (*)(s32))func_001C78A0)(ids[i]) * h;
+    func_00320D70((f32 *)v, (f32 *)v, inv);
+    func_003203F8((s32)out, (s32)out, (f32 *)v);
+    }
+    out[3] = 1.0f;
+}
 
 f32 func_0030BCA0(void) {
     return D_005AD5E0;
