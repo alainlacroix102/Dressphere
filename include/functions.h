@@ -7312,6 +7312,7 @@ void func_0025D1B8(void);
 void func_0025D1C0(void);
 void func_0025D1C8(void);
 void func_0025D1D0(void);
+void func_0025D7B8(u8 *, u8 *, u8 *);
 void func_0025D8B8(u8 *, u8 *);
 void func_0025DBF8(void);
 void func_0025DC00(void);

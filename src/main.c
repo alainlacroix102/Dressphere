@@ -50116,7 +50116,29 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0025D738);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025D7A0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025D7B8);
+void func_0025D7B8(u8 *a, u8 *b, u8 *c) {
+    u128 v[1]; u8 *c10; u8 *g; u8 *p5; s16 *pt; u8 *e; u32 k; s32 idx; f32 x, y, z;
+    if (*(u32 *)(b + 4) == 0xFFFFFFFF) return;
+    idx = *(s16 *)(b + 0xC);
+    if (idx < 0) return;
+    c10 = *(u8 **)(c + 0xC);
+    g = (u8 *)D_00556614;
+    p5 = *(u8 **)(g + 0x28) + idx * 8;
+    k = *(u16 *)(*(u8 **)(p5 + 4) + *(u16 *)((u8 *)*(s32 *)c10 + (s32)a + 0xA0) * 2);
+    pt = (s16 *)(*(u8 **)(*(s16 *)p5 * 32 + *(u8 **)(g + 0x20) + 0x14) + k * 6);
+    e = a + (*(s32 *)(c10 + 4) + 0xA0);
+    ((f32 *)v)[0] = pt[0];
+    ((f32 *)v)[1] = pt[1];
+    ((f32 *)v)[2] = pt[2];
+    ((f32 *)v)[3] = 1.0f;
+    func_003201E0(v, *(u8 **)(a + 4) + 0x10, v);
+    x = ((f32 *)v)[0];
+    y = ((f32 *)v)[1];
+    z = ((f32 *)v)[2];
+    ((f32 *)e)[0] = x;
+    ((f32 *)e)[1] = y;
+    ((f32 *)e)[2] = z;
+}
 
 void func_0025D8B8(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
