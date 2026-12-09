@@ -224,5 +224,6 @@ typedef struct { s32 src; s32 dest; s32 size; s32 attr; } SifDma;
 /* 16-byte entries of D_0053F420 (func_002303E0 and neighbours) */
 typedef struct { s16 unk0; s16 unk2; s32 unk4; s32 unk8; s32 unkC; } D_0053F420_t;
 typedef struct { s32 type; u8 *name; double arg1; double arg2; double retval; s32 err; } MathExc;
+typedef struct M_002470C8 { u8 pad0[0x1C]; s32 (*x1C)(void *, s16 *, s32); u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36[4]; u16 x3A; u8 pad3C[6]; u8 x42; u8 pad43[2]; u8 x45; u8 x46; u8 pad47; s8 x48; u8 pad49; s16 x4A; s16 x4C; u8 pad4E[0xE]; s32 x5C[10]; s32 x84; u8 pad88[0x10]; s32 x98; } M_002470C8;
 
 #endif /* COMMON_H */

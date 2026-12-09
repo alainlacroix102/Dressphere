@@ -2423,6 +2423,8 @@ extern u8 D_00541548[];
 extern u16 D_0054154A;
 extern s32 D_0054154C;
 extern s32 D_00541550;
+extern u8 D_00541558[];
+extern u8 D_005416B8[];
 extern u16 D_005416D8[];
 extern s32 D_005416E0;
 extern s32 D_005416EC;
