@@ -47503,7 +47503,34 @@ void func_0023E980(void) {
     func_0023E8E0(-0x96, 0x120);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023E990);
+void func_0023E990(s32 *p) {
+    s32 s;
+    s32 *st;
+    st = p + 7;
+    func_00230D08();
+    func_00230D28();
+    func_00230D18();
+    s = p[7];
+    again:
+    switch (s) {
+    case 0:
+        if (func_0023A030(0x8000) == 0) {
+            break;
+        }
+        func_002FA670(D_0037CA68);
+        *st = 1;
+        s = 1;
+        goto again;
+    case 1:
+        func_002FAAF8();
+        if (D_005411E0 == 1) {
+            func_002385F8(7);
+            func_00238700(2, 0);
+            D_005411E0 = 0;
+        }
+        break;
+    }
+}
 
 void func_0023EA40(u8 *arg0) {
     if (*(s32 *)(arg0 + 0x1C)) func_002FADD0();
@@ -47532,7 +47559,30 @@ void func_0023EAF8(s32 arg0) {
     func_00238700(7, arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023EB28);
+void func_0023EB28(s32 *p) {
+    s32 s;
+    func_00230D08();
+    func_00230D28();
+    func_00230D18();
+    s = p[7];
+    switch (s) {
+    case 0:
+        if (func_0023A030(0x8000) == 0) {
+            break;
+        }
+        func_002F9B00(func_0023BBE8());
+        p[7] = 1;
+        break;
+    case 1:
+        func_002F9C58();
+        if (D_005411E4 == 1) {
+            func_002385F8(0x11);
+            func_00238700(2, 0);
+            D_005411E4 = 0;
+        }
+        break;
+    }
+}
 
 void func_0023EBD8(u8 *arg0) {
     if (*(s32 *)(arg0 + 0x1C)) func_002F9CE8();
@@ -47556,7 +47606,34 @@ void func_0023ECA8(void) {
     D_005411E4 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023ECB8);
+void func_0023ECB8(s32 *p) {
+    s32 s;
+    s32 *st;
+    st = p + 7;
+    func_00230D08();
+    func_00230D28();
+    func_00230D18();
+    s = p[7];
+    again:
+    switch (s) {
+    case 0:
+        if (func_0023A030(0x8000) == 0) {
+            break;
+        }
+        func_002E86A8();
+        *st = 1;
+        s = 1;
+        goto again;
+    case 1:
+        func_002E8AC8();
+        if (D_005411EC == 1) {
+            func_002385F8(6);
+            func_00238700(2, 0);
+            D_005411EC = 0;
+        }
+        break;
+    }
+}
 
 void func_0023ED68(u8 *arg0) {
     if (*(s32 *)(arg0 + 0x1C)) func_002E8C70();
