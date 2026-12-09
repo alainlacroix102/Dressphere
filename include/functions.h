@@ -8214,6 +8214,7 @@ void func_002E47E8(void *, void *);
 f32 func_002E4830(f32, f32);
 void func_002E4890(s32, s32, f32 *);
 void func_002E48D0(s32, s32, s32);
+void func_002E4928(u8 *, u8 *, s32, f32);
 void func_002E49E8(s32, f32);
 void func_002E4A40(s32, f32);
 void func_002E4A98(s32, f32);
