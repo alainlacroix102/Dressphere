@@ -2472,6 +2472,7 @@ extern s32 D_00556614;
 extern u8 D_00556620[];
 extern u8 D_00556660[];
 extern u8 D_005566A0[];
+extern u8 D_005566F0[];
 extern u8 D_00556720[];
 extern u8 D_00556760[];
 extern u8 D_005567A0[];
