@@ -44728,7 +44728,76 @@ void func_00231A28(s32 arg0) {
     func_002317B8(arg0, 0x600000);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00231A30);
+void func_00231A30(void *arg) {
+    M_00231A30 *p = arg;
+    s32 b;
+    s32 c;
+    s32 s;
+    s32 *st;
+    st = &p->x28;
+    func_00230D38();
+    b = func_00230D58();
+    c = func_00230D48();
+    s = p->x28;
+    again:
+    switch (s) {
+    case 0:
+        p->x4C = 1;
+        p->x48 = 0;
+        if (p->x5C != 0) {
+            *st = 1;
+            break;
+        }
+        if (p->x94 == 1) {
+            *st = 2;
+            break;
+        }
+        *st = 3;
+        break;
+    case 1:
+        if (c & 0x20) {
+            if (p->x37 != 0) {
+                ((s32 (*)(s32))func_00319508)(0x80000001);
+            }
+            s = 4;
+            goto again;
+        }
+        if (c & 0x40) {
+            ((s32 (*)(s32))func_00319508)(0x80000004);
+            s = 6;
+            goto again;
+        }
+        if (b & 0x5000) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            p->x4C = p->x4C == 0;
+        }
+        break;
+    case 2:
+        if (c == 0) {
+            break;
+        }
+        ((s32 (*)(s32))func_00319508)(0x80000001);
+        *st = 4;
+        break;
+    case 3:
+        *st = 4;
+        break;
+    case 4:
+        p->x48 = 1;
+        p->x2C = p->x4C;
+        *st = 5;
+        s = 5;
+        goto again;
+    case 6:
+        p->x48 = -1;
+        p->x2C = 1;
+        *st = 7;
+        s = 7;
+        goto again;
+    case 7:
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00231BC8);
 
@@ -46518,7 +46587,58 @@ s32 func_00239E20(void) {
     return D_0037C960;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00239E30);
+void func_00239E30(s32 arg) {
+    s32 r;
+    s32 buf[4];
+    func_00230D38();
+    func_00230D58();
+    func_00230D48();
+    D_00540CE4 = 0;
+    func_00235ED8();
+    func_00236820();
+    func_002377F8();
+    arg &= 0x7FFFFFFF;
+    arg &= 0xBFFFFFFF;
+    r = func_00235A68();
+    switch (r) {
+    case 1:
+        D_0053F8E4 = 0;
+        break;
+    case 2:
+        D_0053F8E4 = 6;
+        break;
+    default:
+        D_0053F8E4 = 3;
+        break;
+    }
+    if (arg & 0x7000000) {
+        if (arg & 0x1000000) {
+            func_00239818(arg & 0xFFFF);
+        }
+        if (arg & 0x2000000) {
+            func_00239B08(arg & 0xFFFF);
+        }
+        if (arg & 0x4000000) {
+            func_00239548(arg & 0xFFFF);
+        }
+    } else {
+        func_0033EBE0(0x1B00000, 0, 0x500000);
+        func_0023BC20();
+        func_00235680(0);
+        func_00235690(0);
+        func_00100398(buf);
+        D_0053F8F4 = (*(u8 *)buf ^ 1) & 1;
+        D_0037C9C0 = (buf[0] ^ 1) & 1;
+        func_00129DB8(0, 0, 0x80);
+        func_00129DA0(0);
+        func_002390C0(arg);
+        func_00129DB8(2, 1, 0x80);
+        func_00129DA0(1);
+    }
+    if (arg != 0x4000000) {
+        func_001D0B18();
+    }
+}
 
 void func_00239FD0(void) {
 }
