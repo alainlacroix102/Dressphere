@@ -1,10 +1,10 @@
 {
   "date": "2026-12-09",
   "functions_total": 12574,
-  "functions_decompiled": 8239,
-  "functions_percent": 65.524,
+  "functions_decompiled": 8246,
+  "functions_percent": 65.58,
   "bytes_total": 2399380,
-  "bytes_decompiled": 699924,
-  "bytes_percent": 29.171,
+  "bytes_decompiled": 700552,
+  "bytes_percent": 29.197,
   "functions_named": 125
 }

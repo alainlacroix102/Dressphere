@@ -8,6 +8,8 @@ dpadd = 0x003385E8;
 dpsub = 0x00338640;
 dpmul = 0x003386A8;
 dpdiv = 0x00338950;
+/* sqrtf: GCC inlines sqrt.s and calls the libm wrapper only for NaN results */
+sqrtf = 0x0032CF10;
 dpcmp = 0x00338BD0;
 litodp = 0x00338C20;
 dptoli = 0x00338CD8;

@@ -1378,9 +1378,17 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0010B9D8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0010BA48);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010BAC8);
+f32 func_0010BAC8(f32 *a, f32 *b) {
+    f32 d[4];
+    d[0] = b[0] - a[0];
+    d[1] = b[1] - a[1];
+    d[2] = b[2] - a[2];
+    return sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010BB40);
+f32 func_0010BB40(f32 *v) {
+    return sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+}
 
 void func_0010BB98(u8 *p, s32 f) {
     *(u64 *)(p + 0x1A8) = (*(u64 *)(p + 0x1A8) & ~((u64)1 << 50)) | ((u64)(f & 1) << 50);
@@ -6735,9 +6743,15 @@ f32 func_00132BD0(s32 a0, s32 a1, s32 a2) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00132C28);
+f32 func_00132C28(s32 a, s32 b, s32 c) {
+    f32 x = func_0014A538(a, c);
+    return sqrtf(x);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00132C70);
+f32 func_00132C70(s32 a, s32 b, s32 c) {
+    f32 x = func_0014A538(a, c);
+    return 1.0f / sqrtf(x);
+}
 
 s32 func_00132CC8(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = func_00315930(func_0014A470(arg0, arg2));
@@ -24531,7 +24545,9 @@ f32 func_0019E6A0(f32 *a, f32 *b) {
     return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019E6D0);
+f32 func_0019E6D0(f32 *v) {
+    return sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0019E728);
 
@@ -26061,7 +26077,7 @@ void func_001AC990(void) {
     func_001AD728((s32)b);
     func_001A1EB0();
     func_0019E728(d);
-    func_0019E6D0(d);
+    func_0019E6D0((f32 *)d);
     func_0019E8C8((s32)c);
     func_001A72F8(0);
     func_001AF3A8(e);
@@ -62824,9 +62840,15 @@ void func_002E4D28(s32 a, s32 b, s32 c, f32 x) {
     func_003203F8(a, b, m);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E4D90);
+f32 func_002E4D90(void *v) {
+    return sqrtf(func_00320278(v, v));
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E4DE8);
+f32 func_002E4DE8(s32 a, s32 b) {
+    s32 t[4];
+    func_00320410(t, b, a);
+    return sqrtf(func_00320278(t, t));
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002E4E48);
 

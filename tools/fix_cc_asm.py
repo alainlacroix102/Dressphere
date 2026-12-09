@@ -42,6 +42,9 @@
 11. The compiler emits `la $r,sym` when an address goes straight into a register
    without being split; the original assembler expanded it as `lui`/`addiu`
    (32-bit), modern gas for the r5900 EABI as `lui`/`daddiu`. It is expanded by hand.
+12. `sqrt.s fd,fs` (GCC's inline sqrtf): the R5900 encodes the source in the ft field
+   (0x46000004 | ft << 16 | fd << 6, e.g. 0x460C0004 = sqrt.s $f0,$f12), but modern gas
+   uses the standard MIPS fs field, so it is emitted as a `.word`.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import re
@@ -53,6 +56,7 @@ MOVE = re.compile(r"^(\s+)move\t(\$\w+),(\$\w+)", re.M)
 BREAK = re.compile(r"^(\s+)break\t(\d+)$", re.M)
 LID = re.compile(r"^(\s+)li\.d\t(\$\d+),(\S+)$", re.M)
 CVTWS = re.compile(r"^(\s+)cvt\.w\.s\s+\$f(\d+),\$f(\d+)\s*$", re.M)
+SQRTS = re.compile(r"^(\s+)sqrt\.s\s+\$f(\d+),\$f(\d+)\s*$", re.M)
 GPREL = re.compile(r"^(\s+)(lw|sw|lh|lhu|lb|lbu|sh|sb|ld|sd|l\.s|s\.s|lwc1|swc1)\t(\$\w+),(D_[0-9A-F]+)(\+\d+)?\s*$", re.M)
 LA = re.compile(r"^(\s+)la\t(\$\w+),([A-Za-z_][\w.$]*(?:[+-]\d+)?)\s*$")
 SECTION = re.compile(r"^\s*\.(text|data|rdata|section|bss|sdata|sbss)\b")
@@ -208,6 +212,8 @@ text = MOVE.sub(r"\1daddu\t\2,\3,$0", p.read_text())
 text = BREAK.sub(r"\1break\t0,\2", text)
 text = CVTWS.sub(lambda m: "%s.word\t0x%08x\t# cvt.w.s $f%s,$f%s" % (m.group(1),
                  0x46000024 | (int(m.group(3)) << 11) | (int(m.group(2)) << 6), m.group(2), m.group(3)), text)
+text = SQRTS.sub(lambda m: "%s.word\t0x%08x\t# sqrt.s $f%s,$f%s" % (m.group(1),
+                 0x46000004 | (int(m.group(3)) << 16) | (int(m.group(2)) << 6), m.group(2), m.group(3)), text)
 text = GPREL.sub(lambda m: "%s%s\t%s,%%gp_rel(%s%s)($28)" % (m.group(1),
                  {"l.s": "lwc1", "s.s": "swc1"}.get(m.group(2), m.group(2)), m.group(3), m.group(4), m.group(5) or ""), text)
 ASM_DIR = Path(__file__).resolve().parent.parent / "asm/nonmatchings/main"
