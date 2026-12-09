@@ -162,3 +162,7 @@ bare-symbol access, which `tools/fix_cc_asm.py` rewrites to the `$gp`-relative f
 - Jump tables the splitter cut short (a `D_` symbol starts mid-table, rest kept as raw `.word 0x002...`
   addresses) are now accepted by `map_jump_tables`: only the labelled part is aliased; the raw tail
   matches once the code does (func_00248F60, jtbl_00485010 + D_00485040).
+
+### Strict aliasing decides store scheduling
+
+cc1 runs with `-O2`, which turns on `-fstrict-aliasing`. When a constant that is stored to `*st` gets scheduled *before* an earlier store of a call result (orig `li $3,N; sw $2,X; sw $3,0($st)`, mine `sw $2,X; li $2,N`), the two stores must have different alias sets. Make the other target pointer-typed: a `void *` struct field, or `*(void **)&D_xxx = (void *)f();` for a global. (Seen in func_0024C040 and func_0024D2C0.)
