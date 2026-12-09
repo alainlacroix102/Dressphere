@@ -49507,7 +49507,114 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0024A4A8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0024A530);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0024A730);
+void func_0024A730(void *arg) {
+    M_0024B370 *p = arg;
+    s32 b;
+    s32 c;
+    s32 s;
+    s32 *st;
+    s32 n;
+    s32 d;
+    func_00230D38();
+    b = func_00230D58();
+    c = func_00230D48();
+    d = p->x64;
+    n = func_00235AD0() / d;
+    if (n + p->x68 >= 100) {
+        n = 99 - p->x68;
+    }
+    st = &p->x28;
+    s = p->x28;
+    again:
+    switch (s) {
+    case 0:
+        ((s32 (*)(void *, s32, s32, s32, s32, s32))func_00235410)(D_005417D8, 0, 0, 0, 4, 0);
+        *st = 1;
+        break;
+    case 1:
+        if (((s32 (*)(void *))func_00235440)(D_005417D8) != 0) {
+            break;
+        }
+        *st = 2;
+        s = 2;
+        goto again;
+    case 2:
+        *st = 3;
+    case 3:
+        if (c & 0x20) {
+            s = 4;
+            goto again;
+        }
+        if (c & 0x40) {
+            s = 6;
+            goto again;
+        }
+        if (b & 0x4000) {
+            if (p->x4C < 2) {
+                break;
+            }
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            if ((p->x4C -= 10) <= 0) {
+                p->x4C = 1;
+            }
+            break;
+        }
+        if (b & 0x1000) {
+            if (p->x4C >= n) {
+                break;
+            }
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            if ((p->x4C += 10) > n) {
+                p->x4C = n;
+            }
+            break;
+        }
+        if (b & 0x8000) {
+            if (p->x4C < 2) {
+                break;
+            }
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            p->x4C--;
+            break;
+        }
+        if (b & 0x2000) {
+            if (p->x4C >= n) {
+                break;
+            }
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            p->x4C++;
+        }
+        break;
+    case 4:
+        p->x84 = 1;
+        ((s32 (*)(s32))func_00319508)(0x8000000E);
+        ((void (*)(s32, s32))func_0024A480)(p->x60, p->x4C);
+        func_001D0920(p->x4C * p->x64);
+        *st = 8;
+        break;
+    case 6:
+        p->x84 = -1;
+        ((s32 (*)(s32))func_00319508)(0x80000004);
+        *st = 8;
+        break;
+    case 8:
+        ((s32 (*)(void *))func_00235600)(D_005417D8);
+        *st = 9;
+        break;
+    case 9:
+        if (((s32 (*)(void *))func_00235440)(D_005417D8) != 0) {
+            break;
+        }
+        p->x48 = p->x84;
+        *st = 0xA;
+        s = 0xA;
+        goto again;
+    case 5:
+    case 7:
+    case 10:
+        break;
+    }
+}
 
 void func_0024A9F0(u8 *p) {
     s32 v = *(s32 *)(p + 0x64);
@@ -49570,7 +49677,109 @@ void func_0024B310(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0024B340);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0024B370);
+void func_0024B370(void *arg) {
+    M_0024B370 *p = arg;
+    s32 b;
+    s32 c;
+    s32 s;
+    s32 *st;
+    s32 n;
+    st = &p->x28;
+    func_00230D38();
+    b = func_00230D58();
+    c = func_00230D48();
+    n = p->x68;
+    s = p->x28;
+    again:
+    switch (s) {
+    case 0:
+        ((s32 (*)(void *, s32, s32, s32, s32, s32))func_00235410)(D_005417D8, 0, 0, 0, 4, 0);
+        *st = 1;
+        break;
+    case 1:
+        if (((s32 (*)(void *))func_00235440)(D_005417D8) != 0) {
+            break;
+        }
+        *st = 2;
+        s = 2;
+        goto again;
+    case 2:
+        *st = 3;
+    case 3:
+        if (c & 0x20) {
+            s = 4;
+            goto again;
+        }
+        if (c & 0x40) {
+            s = 6;
+            goto again;
+        }
+        if (b & 0x4000) {
+            if (p->x4C < 2) {
+                break;
+            }
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            if ((p->x4C -= 10) <= 0) {
+                p->x4C = 1;
+            }
+            break;
+        }
+        if (b & 0x1000) {
+            if (p->x4C >= n) {
+                break;
+            }
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            if ((p->x4C += 10) > n) {
+                p->x4C = n;
+            }
+            break;
+        }
+        if (b & 0x8000) {
+            if (p->x4C < 2) {
+                break;
+            }
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            p->x4C--;
+            break;
+        }
+        if (b & 0x2000) {
+            if (p->x4C >= n) {
+                break;
+            }
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            p->x4C++;
+        }
+        break;
+    case 4:
+        p->x84 = 1;
+        ((s32 (*)(s32))func_00319508)(0x8000000E);
+        ((void (*)(s32, s32))func_0024A480)(p->x60, -p->x4C);
+        func_001D0920(p->x4C * -p->x64);
+        *st = 8;
+        break;
+    case 6:
+        p->x84 = -1;
+        ((s32 (*)(s32))func_00319508)(0x80000004);
+        *st = 8;
+        break;
+    case 8:
+        ((s32 (*)(void *))func_00235600)(D_005417D8);
+        *st = 9;
+        break;
+    case 9:
+        if (((s32 (*)(void *))func_00235440)(D_005417D8) != 0) {
+            break;
+        }
+        p->x48 = p->x84;
+        *st = 0xA;
+        s = 0xA;
+        goto again;
+    case 5:
+    case 7:
+    case 10:
+        break;
+    }
+}
 
 void func_0024B608(u8 *p) {
     s32 v = *(s32 *)(p + 0x64);
