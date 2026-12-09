@@ -2480,6 +2480,7 @@ extern s32 D_005568B4;
 extern s32 D_005568C4;
 extern s32 D_005568C8;
 extern u8 D_00556920[];
+extern u8 D_005569F0[];
 extern s32 D_00556A30;
 extern s32 D_00556A34;
 extern u8 D_00556A80[];
