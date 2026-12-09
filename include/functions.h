@@ -6896,6 +6896,7 @@ u8 *func_00242008(void);
 void func_00242068(void);
 void func_002421E0(void);
 void func_00242200(void *);
+void func_00242218(M_00242218 *);
 void func_00242E30(void *);
 s32 func_00242E38(void);
 void func_00242F20(void);

@@ -226,5 +226,6 @@ typedef struct { s16 unk0; s16 unk2; s32 unk4; s32 unk8; s32 unkC; } D_0053F420_
 typedef struct { s32 type; u8 *name; double arg1; double arg2; double retval; s32 err; } MathExc;
 typedef struct M_002470C8 { u8 pad0[0x1C]; s32 (*x1C)(void *, s16 *, s32); u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36[4]; u16 x3A; u8 pad3C[6]; u8 x42; u8 pad43[2]; u8 x45; u8 x46; u8 pad47; s8 x48; u8 pad49; s16 x4A; s16 x4C; u8 pad4E[8]; s16 x56; u8 pad58[4]; s32 x5C[10]; s32 x84; u8 pad88[0x10]; s32 x98; } M_002470C8;
 typedef struct E4_01C80000 { u16 x0; u8 x2; u8 x3; } E4_01C80000;
+typedef struct M_00242218 { u8 pad0[0x1C]; s32 (*x1C)(void *, s32, s32); u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36; u8 x37; u8 pad38[2]; u16 x3A; u8 pad3C[9]; u8 x45; u8 pad46[2]; s8 x48; u8 pad49; s16 x4A; s16 x4C; } M_00242218;
 
 #endif /* COMMON_H */

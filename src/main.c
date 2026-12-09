@@ -47552,7 +47552,208 @@ void func_00242200(void *arg0) {
     if (arg0) *(s32 *)((u8 *)arg0 + 0x28) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00242218);
+void func_00242218(M_00242218 *p) {
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 s;
+    s32 *st;
+    s32 v;
+    s32 n;
+    st = &p->x28;
+    a = func_00230D38();
+    b = func_00230D58();
+    c = func_00230D48();
+    s = *st;
+    again:
+    switch (s) {
+    case 1:
+        p->x48 = 0;
+    case 0:
+        *st = 2;
+        break;
+    case 2:
+        if (c & 0x20) {
+            if (p->x1C != 0) {
+                if (p->x1C(p, p->x4C, p->x48) != 0) {
+                    if (p->x48 == p->x45 - 1) {
+                        if (p->x37 != 0) {
+                            ((s32 (*)(s32))func_00319508)(0x80000001);
+                        }
+                    } else {
+                        ((s32 (*)(s32))func_00319508)(0x80000001);
+                    }
+                    *st = 0xB;
+                    break;
+                }
+                func_00319508(0x80000003);
+                return;
+            }
+            if (p->x48 == p->x45 - 1) {
+                if (p->x37 != 0) {
+                    ((s32 (*)(s32))func_00319508)(0x80000001);
+                }
+            } else {
+                ((s32 (*)(s32))func_00319508)(0x80000001);
+            }
+            *st = 0xB;
+            break;
+        }
+        if (c & 0x40) {
+            ((s32 (*)(s32))func_00319508)(0x80000004);
+            *st = 0xD;
+            break;
+        }
+        if ((b & 0x1000) && p->x4C > 0) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            p->x4C--;
+            if (p->x4C < p->x32) {
+                s = 3;
+                goto again;
+            }
+            break;
+        }
+        if ((b & 0x4000) && p->x4C < p->x30 - 1) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            p->x4C++;
+            if (p->x4C >= p->x32 + p->x3A) {
+                s = 7;
+                goto again;
+            }
+            break;
+        }
+        if ((b & 1) && a == 1 && p->x4C > 0) {
+            v = p->x32 - p->x3A;
+            if (v < 0) {
+                v = 0;
+            }
+            if (v != p->x32) {
+                p->x34 = v;
+                s = 4;
+                goto again;
+            }
+        }
+        if (!(b & 2)) {
+            break;
+        }
+        if (a != 2) {
+            break;
+        }
+        n = p->x30;
+        if (p->x4C >= n - 1) {
+            break;
+        }
+        v = p->x32 + p->x3A;
+        if (v >= n - p->x3A) {
+            v = n - p->x3A;
+            if (v < 0) {
+                v = 0;
+            }
+        }
+        if (v == p->x32) {
+            break;
+        }
+        p->x34 = v;
+        s = 8;
+        goto again;
+    case 3:
+        c = 0;
+        ((s32 (*)(s32))func_00319508)(0x80000001);
+        p->x4A = 0x1000;
+        *st = 5;
+        s = 5;
+        p->x34 = p->x32 = p->x32 - 1;
+        goto again;
+    case 4:
+        c = 0;
+        ((s32 (*)(s32))func_00319508)(0x80000001);
+        p->x4A = 0x1000;
+        *st = 6;
+        s = 6;
+        goto again;
+    case 5:
+        p->x4A -= 0x2AA;
+        if (p->x4A > 0) {
+            break;
+        }
+        c = 0;
+        p->x4C -= p->x32 - p->x34;
+        p->x32 = p->x34;
+        *st = 2;
+        p->x4A = 0;
+        s = 2;
+        goto again;
+    case 6:
+        p->x4A -= 0x100;
+        if (p->x4A > 0) {
+            break;
+        }
+        p->x4C -= p->x32 - p->x34;
+        p->x32 = p->x34;
+        *st = 2;
+        p->x4A = 0;
+        s = 2;
+        goto again;
+    case 7:
+        c = 0;
+        ((s32 (*)(s32))func_00319508)(0x80000001);
+        p->x4A = -0x1000;
+        *st = 9;
+        s = 9;
+        p->x34 = p->x32 = p->x32 + 1;
+        goto again;
+    case 8:
+        c = 0;
+        ((s32 (*)(s32))func_00319508)(0x80000001);
+        p->x4A = -0x1000;
+        *st = 0xA;
+        s = 0xA;
+        goto again;
+    case 9:
+        p->x4A += 0x2AA;
+        if (p->x4A < 0) {
+            break;
+        }
+        c = 0;
+        p->x4C += p->x34 - p->x32;
+        p->x32 = p->x34;
+        *st = 2;
+        p->x4A = 0;
+        s = 2;
+        goto again;
+    case 10:
+        p->x4A += 0x100;
+        if (p->x4A < 0) {
+            break;
+        }
+        p->x4C += p->x34 - p->x32;
+        p->x32 = p->x34;
+        *st = 2;
+        p->x4A = 0;
+        s = 2;
+        goto again;
+    case 11:
+        p->x2C[p->x48] = p->x4C;
+        if (++p->x48 < p->x45) {
+            *st = 2;
+            break;
+        }
+        *st = 0xC;
+        s = 0xC;
+        goto again;
+    case 13:
+        if (--p->x48 >= 0) {
+            *st = 2;
+            break;
+        }
+        *st = 0xE;
+        s = 0xE;
+        goto again;
+    case 12:
+    case 14:
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00242708);
 
