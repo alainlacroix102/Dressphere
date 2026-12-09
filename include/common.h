@@ -239,6 +239,10 @@ typedef struct M_00251E20 { u8 pad0[0x28]; s32 x28; u8 pad2C[0x16]; u8 x42; u8 p
 typedef struct M_00242218 { u8 pad0[0x1C]; s32 (*x1C)(void *, s32, s32); u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36; u8 x37; u8 pad38[2]; u16 x3A; u8 pad3C[6]; u8 x42; u8 pad43[2]; u8 x45; u8 pad46[2]; s8 x48; u8 pad49; s16 x4A; s16 x4C; } M_00242218;
 typedef struct M_0024EEE8 { u8 pad0[0x1C]; void *x1C; u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36[0xC]; u8 x42; u8 x43; u8 pad44; u8 x45; u8 pad46[2]; s8 x48; u8 pad49[3]; s16 x4C; u8 pad4E[0xE]; s32 x5C[15]; s32 x98; } M_0024EEE8;
 
+/* Singly linked list with a cursor (D_00359710; func_0012E7D8, func_0012F8D8) */
+typedef struct LNode { struct LNode *next; } LNode;
+typedef struct { LNode *head; LNode *iter; s32 x8; s32 count; } LList;
+
 /* VU0 macro-mode 4x4 matrix multiply: d = b * a (vf24-31, ACC). */
 #define VU0_MUL_MATRIX(d, a, b) __asm__ __volatile__( \
     "lqc2 $vf28, 0x0(%1)\n" \

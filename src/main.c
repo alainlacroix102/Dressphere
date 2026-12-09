@@ -6003,13 +6003,63 @@ void func_0012E7D0(void *arg0, s32 arg1) {
     *(s8 *)((u8 *)arg0 + 0x158) = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012E7D8);
+/* Cursor-list helpers (LList in common.h) */
+static inline LNode *ll_next(LList *l) {
+    LNode *p = l->iter;
+    if (p == NULL) return NULL;
+    l->iter = p->next;
+    return p;
+}
+static inline void ll_remove(LList *l, LNode *n) {
+    LNode *prev = NULL;
+    LNode *q;
+    q = l->head;
+    if (q != NULL) {
+        do {
+            if (q == n) {
+                if (prev != NULL) prev->next = n->next;
+                else l->head = n->next;
+                l->count--;
+                break;
+            }
+            prev = q;
+            q = q->next;
+        } while (q != NULL);
+    }
+}
+void func_0012E7D8(void) {
+    LList *l = (LList *)D_00359710;
+    LNode *p;
+    l->iter = l->head;
+    while ((p = ll_next(l)) != NULL) {
+        ll_remove(l, p);
+        func_0033B2E8((s32 *)p);
+        l->iter = l->head;
+    }
+    l->count = 0;
+    l->head = NULL;
+    l->iter = NULL;
+    l->x8 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0012E888);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0012EB58);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012F8D8);
+void func_0012F8D8(void) {
+    LList *l = (LList *)D_00359710;
+    LNode *p;
+    l->iter = l->head;
+    while ((p = ll_next(l)) != NULL) {
+        ll_remove(l, p);
+        func_0033B2E8((s32 *)p);
+        l->iter = l->head;
+    }
+    l->count = 0;
+    l->head = NULL;
+    l->iter = NULL;
+    l->x8 = 0;
+}
 
 void func_0012F988(void) {
     D_00359710[0] = 0;

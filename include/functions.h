@@ -872,6 +872,8 @@ void func_0012E6E0(s32);
 void func_0012E760(s32, f32, f32, f32);
 void func_0012E780(void *, f32);
 void func_0012E7D0(void *, s32);
+void func_0012E7D8(void);
+void func_0012F8D8(void);
 void func_0012F988(void);
 void func_0012F9A8(void *, f32);
 void func_0012F9B0(f32 *, f32);
