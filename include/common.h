@@ -269,7 +269,7 @@ static inline f32 vu0_rand(void) {
         ".word 0x4B02086C\n"
         "qmfc2.ni %0, $vf1\n"
         ".word 0x4A601C3E\n"
-        : "=r"(r) : : "$2", "$3");
+        : "=r"(r) : : "$2", "$3", "memory");
     return r;
 }
 
