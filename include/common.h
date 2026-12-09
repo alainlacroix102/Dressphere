@@ -235,4 +235,24 @@ typedef struct M_00251E20 { u8 pad0[0x28]; s32 x28; u8 pad2C[0x16]; u8 x42; u8 p
 typedef struct M_00242218 { u8 pad0[0x1C]; s32 (*x1C)(void *, s32, s32); u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36; u8 x37; u8 pad38[2]; u16 x3A; u8 pad3C[6]; u8 x42; u8 pad43[2]; u8 x45; u8 pad46[2]; s8 x48; u8 pad49; s16 x4A; s16 x4C; } M_00242218;
 typedef struct M_0024EEE8 { u8 pad0[0x1C]; void *x1C; u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36[0xC]; u8 x42; u8 x43; u8 pad44; u8 x45; u8 pad46[2]; s8 x48; u8 pad49[3]; s16 x4C; u8 pad4E[0xE]; s32 x5C[15]; s32 x98; } M_0024EEE8;
 
+/* VU0 macro-mode 4x4 matrix multiply: d = b * a (vf24-31, ACC). */
+#define VU0_MUL_MATRIX(d, a, b) __asm__ __volatile__( \
+    "lqc2 $vf28, 0x0(%1)\n" \
+    "lqc2 $vf29, 0x10(%1)\n" \
+    "lqc2 $vf30, 0x20(%1)\n" \
+    "lqc2 $vf31, 0x30(%1)\n" \
+    "lqc2 $vf24, 0x0(%2)\n" \
+    "lqc2 $vf25, 0x10(%2)\n" \
+    "lqc2 $vf26, 0x20(%2)\n" \
+    "lqc2 $vf27, 0x30(%2)\n" \
+    ".word 0x4BF8E1BC\n.word 0x4BF8E8BD\n.word 0x4BF8F0BE\n.word 0x4BF8FE0B\n" \
+    ".word 0x4BF9E1BC\n.word 0x4BF9E8BD\n.word 0x4BF9F0BE\n.word 0x4BF9FE4B\n" \
+    ".word 0x4BFAE1BC\n.word 0x4BFAE8BD\n.word 0x4BFAF0BE\n.word 0x4BFAFE8B\n" \
+    ".word 0x4BFBE1BC\n.word 0x4BFBE8BD\n.word 0x4BFBF0BE\n.word 0x4BFBFECB\n" \
+    "sqc2 $vf24, 0x0(%0)\n" \
+    "sqc2 $vf25, 0x10(%0)\n" \
+    "sqc2 $vf26, 0x20(%0)\n" \
+    "sqc2 $vf27, 0x30(%0)\n" \
+    : : "r"(d), "r"(a), "r"(b) : "memory")
+
 #endif /* COMMON_H */

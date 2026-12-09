@@ -53529,17 +53529,77 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0025E720);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025E788);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025E7F0);
+void func_0025E7F0(void *out, s32 *arg) {
+    f32 a[4][4];
+    f32 b[4][4];
+    f32 c[4][4];
+    f32 d[4][4];
+    func_0025E788(a, arg[2]);
+    func_0025E720(b, arg[1]);
+    VU0_MUL_MATRIX(c, a, b);
+    func_0025E6B8(d, arg[0]);
+    VU0_MUL_MATRIX(out, c, d);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025E940);
+void func_0025E940(void *out, s32 *arg) {
+    f32 a[4][4];
+    f32 b[4][4];
+    f32 c[4][4];
+    f32 d[4][4];
+    func_0025E720(a, arg[1]);
+    func_0025E788(b, arg[2]);
+    VU0_MUL_MATRIX(c, a, b);
+    func_0025E6B8(d, arg[0]);
+    VU0_MUL_MATRIX(out, c, d);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025EA90);
+void func_0025EA90(void *out, s32 *arg) {
+    f32 a[4][4];
+    f32 b[4][4];
+    f32 c[4][4];
+    f32 d[4][4];
+    func_0025E6B8(a, arg[0]);
+    func_0025E788(b, arg[2]);
+    VU0_MUL_MATRIX(c, a, b);
+    func_0025E720(d, arg[1]);
+    VU0_MUL_MATRIX(out, c, d);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025EBE0);
+void func_0025EBE0(void *out, s32 *arg) {
+    f32 a[4][4];
+    f32 b[4][4];
+    f32 c[4][4];
+    f32 d[4][4];
+    func_0025E788(a, arg[2]);
+    func_0025E6B8(b, arg[0]);
+    VU0_MUL_MATRIX(c, a, b);
+    func_0025E720(d, arg[1]);
+    VU0_MUL_MATRIX(out, c, d);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025ED30);
+void func_0025ED30(void *out, s32 *arg) {
+    f32 a[4][4];
+    f32 b[4][4];
+    f32 c[4][4];
+    f32 d[4][4];
+    func_0025E720(a, arg[1]);
+    func_0025E6B8(b, arg[0]);
+    VU0_MUL_MATRIX(c, a, b);
+    func_0025E788(d, arg[2]);
+    VU0_MUL_MATRIX(out, c, d);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025EE80);
+void func_0025EE80(void *out, s32 *arg) {
+    f32 a[4][4];
+    f32 b[4][4];
+    f32 c[4][4];
+    f32 d[4][4];
+    func_0025E6B8(a, arg[0]);
+    func_0025E720(b, arg[1]);
+    VU0_MUL_MATRIX(c, a, b);
+    func_0025E788(d, arg[2]);
+    VU0_MUL_MATRIX(out, c, d);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025EFD0);
 
