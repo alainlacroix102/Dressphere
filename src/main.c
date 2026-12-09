@@ -49793,7 +49793,232 @@ void func_0024C718(void) {
 void func_0024C720(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0024C728);
+void func_0024C728(s32 arg) {
+    M_00242218 *p = (M_00242218 *)arg;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 s;
+    s32 *st;
+    s32 v;
+    s32 n;
+    s32 i;
+    s32 m;
+    s32 r;
+    s32 w;
+    st = &p->x28;
+    a = func_00230D38();
+    b = func_00230D58();
+    c = func_00230D48();
+    s = *st;
+    again:
+    switch (s) {
+    case 0:
+        *st = 1;
+    case 1:
+        ((s32 (*)(void *, s32, s32, s32, s32, s32))func_00235410)(D_005417C8, 0, 0, 0, 4, 0);
+        for (i = 0; i < 12; i++) {
+            ((s32 (*)(void *, s32, s32, s32, s32, s32))func_00235410)(D_00541708 + i * 0x10, 0, 0, i, 4, 0);
+        }
+        *st = 2;
+        break;
+    case 2:
+        p->x42 = 0;
+        m = ((s32 (*)(void *))func_00235440)(D_005417C8);
+        for (i = 0; i < 12; i++) {
+            m |= ((s32 (*)(void *))func_00235440)(D_00541708 + i * 0x10);
+        }
+        if (m != 0) {
+            break;
+        }
+        p->x42 = 1;
+        *st = 4;
+        break;
+    case 3:
+        ((s32 (*)(s32))func_0024CDA0)((s32)p);
+        *st = 4;
+        break;
+    case 4:
+        *st = 5;
+    case 5:
+        if (c & 0x20) {
+            if (p->x1C != 0) {
+                r = p->x1C(p, p->x4C, p->x48);
+                if (r < 0) {
+                    break;
+                }
+                if (r == 0) {
+                    func_00319508(0x80000003);
+                    return;
+                }
+            }
+            if (p->x37 != 0) {
+                ((s32 (*)(s32))func_00319508)(0x80000001);
+            }
+            *st = 0xE;
+            break;
+        }
+        if (c & 0x40) {
+            ((s32 (*)(s32))func_00319508)(0x80000004);
+            *st = 0x10;
+            break;
+        }
+        if ((b & 1) && a == 1 && p->x4C > 0) {
+            v = p->x32 - p->x3A;
+            if (v < 0) {
+                v = 0;
+            }
+            if (v == p->x32) {
+                break;
+            }
+            p->x34 = v;
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            s = 8;
+            goto again;
+        }
+        if ((b & 2) && a == 2 && p->x4C < (n = p->x30) - 1) {
+            w = p->x32 + p->x3A;
+            if (w >= n - p->x3A) {
+                w = n - p->x3A;
+                if (w < 0) {
+                    w = 0;
+                }
+            }
+            if (w == p->x32) {
+                break;
+            }
+            p->x34 = w;
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            s = 0xC;
+            goto again;
+        }
+        if ((b & 0x1000) && p->x4C > 0) {
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            p->x4C--;
+            ((s32 (*)(s32))func_0024CDA0)((s32)p);
+            if (p->x4C < p->x32) {
+                p->x34 = p->x32 = p->x32 - 1;
+            }
+            break;
+        }
+        if (!(b & 0x4000)) {
+            break;
+        }
+        if (p->x4C >= p->x30 - 1) {
+            break;
+        }
+        ((s32 (*)(s32))func_00319508)(0x80000001);
+        p->x4C++;
+        ((s32 (*)(s32))func_0024CDA0)((s32)p);
+        if (p->x4C >= p->x32 + p->x3A) {
+            p->x34 = p->x32 = p->x32 + 1;
+        }
+        break;
+    case 6:
+        p->x4A = 0x1000;
+        *st = 7;
+        p->x34 = p->x32 = p->x32 - 1;
+        c = 0;
+    case 7:
+        p->x4A -= 0x333;
+        if (p->x4A > 0 && !(c & 0x1000)) {
+            break;
+        }
+        p->x4A = 0;
+        p->x4C -= p->x32 - p->x34;
+        p->x32 = p->x34;
+        c = 0;
+        ((s32 (*)(s32))func_0024CDA0)((s32)p);
+        *st = 5;
+        s = 5;
+        goto again;
+    case 8:
+        p->x4A = 0x1000;
+        *st = 9;
+    case 9:
+        p->x4A -= 0x199;
+        if (p->x4A > 0) {
+            break;
+        }
+        p->x4A = 0;
+        p->x4C -= p->x32 - p->x34;
+        p->x32 = p->x34;
+        c = 0;
+        ((s32 (*)(s32))func_0024CDA0)((s32)p);
+        *st = 5;
+        s = 5;
+        goto again;
+    case 10:
+        p->x4A = -0x1000;
+        *st = 0xB;
+        p->x34 = p->x32 = p->x32 + 1;
+        c = 0;
+    case 11:
+        p->x4A += 0x333;
+        if (p->x4A < 0 && !(c & 0x4000)) {
+            break;
+        }
+        p->x4A = 0;
+        p->x4C += p->x34 - p->x32;
+        p->x32 = p->x34;
+        ((s32 (*)(s32))func_0024CDA0)((s32)p);
+        if (p->x4C >= p->x30) {
+            p->x4C = p->x30 - 1;
+        }
+        c = 0;
+        *st = 5;
+        s = 5;
+        goto again;
+    case 12:
+        p->x4A = -0x1000;
+        *st = 0xD;
+    case 13:
+        p->x4A += 0x199;
+        if (p->x4A < 0) {
+            break;
+        }
+        p->x4A = 0;
+        p->x4C += p->x34 - p->x32;
+        p->x32 = p->x34;
+        if (p->x4C >= p->x30) {
+            p->x4C = p->x30 - 1;
+        }
+        c = 0;
+        ((s32 (*)(s32))func_0024CDA0)((s32)p);
+        *st = 5;
+        s = 5;
+        goto again;
+    case 14:
+        p->x2C[p->x48] = p->x4C;
+        p->x48++;
+        *st = 0xF;
+        break;
+    case 16:
+        *st = 0x11;
+    case 17:
+        p->x42 = 0;
+        ((s32 (*)(void *, s32, s32))func_00235618)(D_005417C8, 12, 4);
+        for (i = 0; i < 12; i++) {
+            ((s32 (*)(void *, s32, s32))func_00235618)(D_00541708 + ((p->x32 + i) % 12) * 0x10, 12 - i, 4);
+        }
+        *st = 0x12;
+    case 18:
+        m = 0;
+        for (i = 0; i < 12; i++) {
+            m |= ((s32 (*)(void *))func_00235440)(D_00541708 + i * 0x10);
+        }
+        m |= ((s32 (*)(void *))func_00235440)(D_005417C8);
+        if (m != 0) {
+            break;
+        }
+        p->x48--;
+        *st = 0x13;
+        break;
+    case 15:
+    case 19:
+        break;
+    }
+}
 
 void func_0024CD88(u8 *arg0) {
     if (arg0) { arg0[0x48] = 0;
