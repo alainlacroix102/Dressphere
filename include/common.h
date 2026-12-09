@@ -21,6 +21,8 @@ typedef struct { s32 w[5]; } S20;
 
 /* 64-byte block copied with ld/sd pairs */
 typedef struct { s64 d[8]; } S64x8;
+/* 0x68-byte record passed by value (EABI: by hidden reference, copied by the callee). */
+typedef struct { u8 x[0x68]; } S68;
 
 /* 0x20-byte entries of the table at D_00453BB0 (layout partly known) */
 typedef struct { s32 w0; s32 w4; u8 pad8[6]; u16 hE; u8 pad10[0x10]; } S20_453BB0;

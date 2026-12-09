@@ -9823,4 +9823,18 @@ void func_00351260(void);
 void func_003512A8(void);
 u64 func_00351330(double);
 s32 Deci2Call(s32, s32 *);
+void func_207C358(s32);
+void func_002BC268(s32);
+void func_207C4A8(s32);
+void func_002BC2C8(s32);
+void func_207C528(s32);
+void func_002BC328(s32);
+void func_207D8F8(s32);
+void func_002BC448(s32);
+void func_207D9E8(s32);
+void func_002BC4A8(s32);
+void func_207DAF0(s32);
+void func_002BC508(s32);
+void func_207DCC0(s32);
+void func_002BC568(s32);
 #endif /* FUNCTIONS_H */
