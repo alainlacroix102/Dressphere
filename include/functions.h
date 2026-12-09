@@ -6577,6 +6577,7 @@ void func_00232F60(void);
 void func_00232F80(void);
 void func_00232FA0(s32);
 void func_00232FB8(s32);
+void func_00232FD0(void);
 void func_00233C90(void);
 void func_00234000(void);
 void func_00234010(void);
