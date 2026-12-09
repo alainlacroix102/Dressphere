@@ -60632,7 +60632,32 @@ u8 *func_002A10A8(u8 *a, u8 *b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A1150);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A1298);
+s16 *func_002A1298(u8 *a, s16 *b) {
+    f32 h = (u16)b[3];
+    f32 r;
+    u16 fl;
+    r = h + 1.0f;
+    r = r * (h * 0.5f) / h;
+    r = r + (u16)b[2] - 1.0f;
+    r = b[1] / r;
+    fl = *(u16 *)(a + 0x21A);
+    a = *(u8 **)(a + 0x220);
+    switch (fl & 0xE00) {
+    case 0:
+        if (fl & 0x1000) *(f32 *)(a + 0x50) = r;
+        if (fl & 0x2000) *(f32 *)(a + 0x54) = r;
+        if (fl & 0x4000) *(f32 *)(a + 0x58) = r;
+        if (fl & 0x8000) *(f32 *)(a + 0x5C) = r;
+        break;
+    case 0x200:
+        if (fl & 0x1000) *(f32 *)(a + 0x60) = r;
+        if (fl & 0x2000) *(f32 *)(a + 0x64) = r;
+        if (fl & 0x4000) *(f32 *)(a + 0x68) = r;
+        if (fl & 0x8000) *(f32 *)(a + 0x6C) = r;
+        break;
+    }
+    return b + 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A1390);
 
