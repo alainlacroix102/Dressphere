@@ -154,3 +154,11 @@ Globals the original accessed as `%gp_rel(D_x)($28)` live in `.sdata`/`.lit4`.
 Declare them in `include/variables.h` as
 `extern T D_x __attribute__((section(".sdata")));` — the compiler then emits a
 bare-symbol access, which `tools/fix_cc_asm.py` rewrites to the `$gp`-relative form.
+
+- Constants loaded into `$3` instead of `$2` right after a call to a `void` function usually mean the original
+  called it as int-returning (implicit declaration): cast the call, e.g. `((s32 (*)(s32))func_00319508)(x)`
+  (func_002470C8). A u8 field compared through `andi` across blocks often means the value was read into the
+  switch variable (`s = p->x46; ... (u8)s == 4`).
+- Jump tables the splitter cut short (a `D_` symbol starts mid-table, rest kept as raw `.word 0x002...`
+  addresses) are now accepted by `map_jump_tables`: only the labelled part is aliased; the raw tail
+  matches once the code does (func_00248F60, jtbl_00485010 + D_00485040).

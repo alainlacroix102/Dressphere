@@ -278,24 +278,45 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "asm/data"
 _jtbls = None
 
 
+_jtbl_rest = {}
+
+
 def original_jtbls():
-    """jtbl_X -> its entry labels, from the split rodata."""
+    """jtbl_X -> its entry labels, from the split rodata. When the splitter cut a table
+    short (a data symbol starts inside it), the rest of the entries stay in the next block
+    as raw text addresses; _jtbl_rest[jtbl_X] counts them."""
     global _jtbls
     if _jtbls is None:
         _jtbls = {}
         for f in DATA_DIR.rglob("*.s"):
-            cur = None
+            cur, last, rest = None, None, None
             for l in f.read_text().splitlines():
                 m = re.match(r"dlabel (jtbl_[0-9A-F]+)", l)
                 if m:
                     cur = _jtbls.setdefault(m.group(1), [])
+                    rest = None
+                    continue
+                if re.match(r"dlabel ", l):
+                    rest = last
+                    last = None
                     continue
                 if cur is not None:
                     m = re.search(r"\.word (L[0-9A-F]+)", l)
                     if m:
                         cur.append(m.group(1))
                     elif l.startswith("enddlabel"):
+                        last = [k for k, v in _jtbls.items() if v is cur][0]
                         cur = None
+                    continue
+                if rest is not None:
+                    m = re.search(r"\.word 0x(00[123][0-9A-F]{5})\b", l)
+                    if m:
+                        _jtbl_rest[rest] = _jtbl_rest.get(rest, 0) + 1
+                    elif l.startswith("enddlabel"):
+                        rest = None
+                    elif re.search(r"\.word", l) and not re.search(r"\.word 0x00000000\b", l):
+                        _jtbl_rest.pop(rest, None)
+                        rest = None
     return _jtbls
 
 
@@ -321,7 +342,8 @@ def map_jump_tables(lines):
             words = [re.match(r"\s+\.word\s+(\$L\d+)", b).group(1) for b in block if re.match(r"\s+\.word\s+\$L\d+", b)]
             tbl = orig[0]
             ents = original_jtbls().get(tbl, [])
-            if len(labels) == 1 and words and len(words) == len(ents):
+            if len(labels) == 1 and words and len(words) in (len(ents), len(ents) + _jtbl_rest.get(tbl, -1)):
+                # (entries past a split are raw addresses: they match once the code does)
                 orig.pop(0)
                 renames[labels[0]] = tbl
                 out.append(lines[j])  # the section switch back (.text)

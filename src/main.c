@@ -48323,7 +48323,343 @@ void func_00248F50(s32 arg0) {
     *(s32 *)(D_00541530 + 0x84) = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00248F60);
+void func_00248F60(s32 *p) {
+    s32 v[4];
+    s32 w[4];
+    s32 b0;
+    s32 b1;
+    s32 b2;
+    s32 *st;
+    s32 s;
+    s32 k;
+    E4_01C80000 *e;
+    E4_01C80000 *e11;
+    E4_01C80000 *e8;
+    E4_01C80000 *e10;
+    s32 k8;
+    s32 k10;
+    M_002470C8 *q1;
+    M_002470C8 *q9;
+    M_002470C8 *q2;
+    M_002470C8 *q3;
+    M_002470C8 *q4;
+    M_002470C8 *q5;
+    M_002470C8 *q6;
+    M_002470C8 *q7;
+    u16 *h;
+    u8 *c;
+    s32 i;
+    s32 j;
+    st = p + 7;
+    func_00230D38();
+    func_00230D58();
+    func_00230D48();
+    s = *st;
+    again:
+    switch (s) {
+    case 0:
+        func_002479B8();
+        *st = 1;
+        break;
+    case 1:
+        if (((M_002470C8 *)D_0054152C)->x42 == 1) {
+            *st = 2;
+            s = 2;
+            goto again;
+        }
+        break;
+    case 2:
+        D_0054154C = 0;
+        func_002479E0();
+        ((M_002470C8 *)D_0054152C)->x45 = 1;
+        ((M_002470C8 *)D_0054152C)->x1C = func_00248908;
+        func_00245AF0(0);
+        func_00247A08();
+        *st = 3;
+        break;
+    case 3:
+        *st = 4;
+        break;
+    case 5:
+        D_0054154C = 0;
+        func_002479E0();
+    case 4:
+        *st = 6;
+        break;
+    case 6:
+        D_0054154C = 0;
+        if (((M_002470C8 *)D_0054152C)->x48 < 0) {
+            *st = 0xE;
+        }
+        if (((M_002470C8 *)D_0054152C)->x48 > 0) {
+            *st = 7;
+            s = 7;
+            goto again;
+        }
+        break;
+    case 7:
+        k = 1;
+        q1 = ((M_002470C8 *)D_0054152C);
+        e = ((E4_01C80000 *)0x01C80000);
+        e += q1->x4C * 2 + q1->x5C[0];
+        func_001CE6B8(e->x0, &b0);
+        func_00246690(e->x0);
+        D_0054154C = 2;
+        if (((M_002470C8 *)D_0054152C)->x5C[0] != 0) {
+            k = 2;
+        }
+        func_00236EB0(0);
+        func_00246DA0(D_0054153A, k);
+        ((M_002470C8 *)D_00541534)->x56 = 0x1000;
+        *st = 9;
+        break;
+    case 8:
+        k8 = 1;
+        q2 = ((M_002470C8 *)D_0054152C);
+        e8 = ((E4_01C80000 *)0x01C80000);
+        e8 += q2->x4C * 2 + q2->x5C[0];
+        func_001CE6B8(e8->x0, &b1);
+        func_00246690(e8->x0);
+        if (((M_002470C8 *)D_0054152C)->x5C[0] != 0) {
+            k8 = 2;
+        }
+        func_00236EB0(0);
+        func_00246DA0(D_0054153A, k8);
+        ((M_002470C8 *)D_00541534)->x56 = 0x1000;
+        *st = 9;
+        break;
+    case 9:
+        if (((M_002470C8 *)D_00541534)->x48 < 0) {
+            D_0054154C = 0;
+            goto l92c4;
+        }
+        if (((M_002470C8 *)D_00541534)->x48 > 0) {
+            *st = 0xA;
+        }
+        break;
+    case 10:
+        k10 = func_00236588(((M_002470C8 *)D_00541534)->x4C);
+        q3 = ((M_002470C8 *)D_0054152C);
+        e10 = ((E4_01C80000 *)0x01C80000);
+        e10 += q3->x4C * 2 + q3->x5C[0];
+        ((s32 (*)(s32))func_00319508)(0x80000062);
+        if (D_0054153E == 1 || (u16)D_00541540 == 1) {
+            func_00246550(0xFF, D_0054153C, e10->x0, (u16)D_00541540);
+        } else {
+            func_002464C8(k10, k10, e10->x0, 0);
+        }
+        s = 0xB;
+        goto again;
+    case 11:
+        ((void (*)(s32, s32))func_001D3510)(D_00541538, -1);
+        func_00245AF0(0);
+        q4 = ((M_002470C8 *)D_0054152C);
+        e11 = ((E4_01C80000 *)0x01C80000);
+        e11 += q4->x4C * 2 + q4->x5C[0];
+        if (e11->x3 != 0) {
+            func_00247990();
+            *st = 8;
+        } else {
+            *st = 0xD;
+        }
+        break;
+    case 13:
+        if (func_00246870() != 0) {
+            break;
+        }
+    l92c4:
+        func_00246F00();
+    case 12:
+        *st = 5;
+        break;
+    case 14:
+        *st = 0xF;
+        break;
+    case 15:
+        func_00245AF0(1);
+        *st = 0x21;
+        s = 0x21;
+        goto again;
+    case 16:
+        v[1] = func_0023A1E0(0x1058);
+        v[0] = func_0023A1E0(0x1059);
+        w[1] = func_0023A208(0x1058);
+        w[0] = func_0023A208(0x1059);
+        func_00232DE0(0, v, w, 2);
+        func_00232FA0(-0x333);
+        ((s32 (*)(s32))func_00232FB8)(0x333);
+        *st = 0x11;
+        break;
+    case 17:
+        *st = 0x12;
+        break;
+    case 19:
+        func_00232F38();
+    case 18:
+        func_00245AF0(1);
+        *st = 0x14;
+        break;
+    case 20:
+        q5 = ((M_002470C8 *)D_0037C90C);
+        if (q5->x48 < 0) {
+            *st = 0x1F;
+            break;
+        }
+        if (q5->x48 > 0) {
+            if (q5->x4C != 0) {
+                if (q5->x4C != 1) {
+                    break;
+                }
+                s = 0x17;
+                goto again;
+            }
+            s = 0x15;
+            goto again;
+        }
+        break;
+    case 21:
+        func_002479E0();
+        ((M_002470C8 *)D_0054152C)->x45 = 2;
+        ((M_002470C8 *)D_0054152C)->x1C = 0;
+        func_00245AF0(1);
+        *st = 0x16;
+    case 22:
+        q6 = ((M_002470C8 *)D_0054152C);
+        if (q6->x48 < 0) {
+            *st = 0x13;
+            break;
+        }
+        if (q6->x48 < q6->x45) {
+            break;
+        }
+        h = func_001D3490(&b2);
+        c = func_001D34F0(&b2);
+        q7 = ((M_002470C8 *)D_0054152C);
+        i = q7->x2C[1] * 2 + q7->x5C[1];
+        j = q7->x2C[0] * 2 + q7->x5C[0];
+        {
+            u16 t0 = h[i];
+            u16 t1 = h[j];
+            u8 t2 = c[j];
+            u8 t3 = c[i];
+            h[j] = t0;
+            c[j] = t3;
+            h[i] = t1;
+            c[i] = t2;
+        }
+        func_00245AF0(1);
+        ((M_002470C8 *)D_0054152C)->x5C[0] = ((M_002470C8 *)D_0054152C)->x5C[1];
+        s = 0x15;
+        goto again;
+    case 23:
+        func_00319508(0x8000007B);
+        func_00248938(0);
+        *st = 0x18;
+    case 24:
+        *st = 0x13;
+        s = 0x13;
+        goto again;
+    case 33:
+        func_00232F10();
+        ((s32 (*)(s32))func_00232FA0)(0x333);
+        *st = 0x22;
+        break;
+    case 34:
+        switch (((M_002470C8 *)D_0037C908)->x4C) {
+        case 0:
+        case 1:
+            if (D_0054152C == 0) {
+                func_00245AF0(1);
+                D_0054152C = func_00248B28(0);
+                ((M_002470C8 *)D_0054152C)->x48 = -1;
+            } else {
+                func_00248F40(0);
+            }
+            if (D_00541530 != 0) {
+                func_00248F50(1);
+            }
+            break;
+        case 2:
+            if (D_00541530 == 0) {
+                D_00541530 = func_00248B28(6);
+                ((M_002470C8 *)D_00541530)->x28 = 0x16;
+                ((M_002470C8 *)D_00541530)->x48 = -1;
+            } else {
+                func_00248F50(0);
+            }
+            if (D_0054152C != 0) {
+                func_00248F40(1);
+            }
+            break;
+        }
+        if (((M_002470C8 *)D_0037C908)->x48 < 0) {
+            *st = 0x23;
+        }
+        if (((M_002470C8 *)D_0037C908)->x48 > 0) {
+            switch (((M_002470C8 *)D_0037C908)->x4C) {
+            case 0:
+                *st = 2;
+                break;
+            case 1:
+                *st = 0x10;
+                break;
+            case 2:
+                *st = 0x19;
+                break;
+            }
+        }
+        break;
+    case 25:
+        ((M_002470C8 *)D_00541530)->x28 = 2;
+        ((M_002470C8 *)D_00541530)->x48 = 0;
+        *st = 0x1A;
+        break;
+    case 26:
+        *st = 0x1B;
+        break;
+    case 27:
+        *st = 0x1C;
+        break;
+    case 28:
+        if (((M_002470C8 *)D_00541530)->x48 != 0) {
+            *st = 0x1D;
+        }
+        break;
+    case 29:
+        q9 = ((M_002470C8 *)D_00541530);
+        q9->x28 = 0x16;
+        q9->x48 = -1;
+        *st = 0x1E;
+        break;
+    case 31:
+        func_00232FB8(-0x333);
+        func_00232FA0(0x333);
+        func_00232F80();
+        func_00245AF0(1);
+        *st = 0x20;
+    case 30:
+    case 32:
+        *st = 0x21;
+        break;
+    case 35:
+        func_00248E20();
+        func_00248E60();
+        *st = 0x24;
+    case 36:
+        if (func_00248EF0() != 0) {
+            break;
+        }
+        if (func_00248F18() != 0) {
+            break;
+        }
+        *st = 0x25;
+        break;
+    case 37:
+        func_002385F8(5);
+        func_00238700(2, 0);
+        break;
+    }
+}
 
 void func_00249780(void) {
     D_00541528++;
