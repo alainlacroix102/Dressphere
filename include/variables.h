@@ -2569,6 +2569,7 @@ extern u8 D_00589240[];
 extern u8 D_00589280[];
 extern u8 D_005892A0[];
 extern s8 D_005892B0;
+extern s8 D_005892B4;
 extern s8 D_005892B1;
 extern u8 *D_005893A0;
 extern s32 D_005AA454;
