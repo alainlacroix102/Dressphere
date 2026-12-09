@@ -9434,6 +9434,7 @@ void func_003309B8(void);
 void func_00330C98(void);
 void func_00330CD0(void);
 void func_00330DB0(void);
+void func_00330E98(void);
 void func_00330F48(void);
 s32 func_003310E8(s32);
 s32 func_00331660(u8 *);

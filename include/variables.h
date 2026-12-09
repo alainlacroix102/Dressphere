@@ -1677,6 +1677,7 @@ extern s32 D_004973B8 __attribute__((section(".sdata")));
 extern s32 D_004973BC __attribute__((section(".sdata")));
 extern s32 D_004973C0 __attribute__((section(".sdata")));
 extern s32 D_004973C4 __attribute__((section(".sdata")));
+extern s32 D_004973D8 __attribute__((section(".sdata")));
 extern s32 D_004973DC __attribute__((section(".sdata")));
 extern s32 D_004973E0 __attribute__((section(".sdata")));
 extern s32 D_004973E8 __attribute__((section(".sdata")));
