@@ -1666,6 +1666,8 @@ extern u8 D_00492E80[];
 extern u8 D_00493780[];
 extern u8 D_00493800[];
 extern f32 D_00496F00 __attribute__((section(".sdata")));
+extern f32 D_00496F88 __attribute__((section(".sdata")));
+extern f32 D_00496F8C __attribute__((section(".sdata")));
 extern f32 D_00496F90 __attribute__((section(".sdata")));
 extern f32 D_0049705C __attribute__((section(".sdata")));
 extern f32 D_0049711C __attribute__((section(".sdata")));

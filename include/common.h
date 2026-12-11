@@ -308,4 +308,7 @@ static inline f32 vu0_rand(void) {
 /* Unaligned 32-bit field read with lwl/lwr (func_0033A900) */
 typedef struct { s32 v; } __attribute__((packed)) UA32;
 
+/* 64-bit flag word at +0x1A8 of the object func_0010CE58 updates (only bits 49/52/57 known) */
+typedef struct { u64 lo:49; u64 b49:1; u64 m:2; u64 b52:1; u64 n:4; u64 b57:1; u64 hi:6; } BF1A8;
+
 #endif /* COMMON_H */
