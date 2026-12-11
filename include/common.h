@@ -314,4 +314,6 @@ typedef struct { u64 lo:49; u64 b49:1; u64 m:2; u64 b52:1; u64 n:4; u64 b57:1; u
 /* 64-byte block copied with ld/sd pairs (a 4x4 float matrix; func_00183F10) */
 typedef struct { u64 d[8]; } Q64;
 
+/* newlib mprec Bigint (func_00347118 = multadd) */
+typedef struct Bigint { struct Bigint *next; s32 k, maxwds, sign, wds; u32 x[1]; } Bigint;
 #endif /* COMMON_H */
