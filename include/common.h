@@ -318,4 +318,11 @@ typedef struct { u64 d[8]; } Q64;
 typedef struct Bigint { struct Bigint *next; s32 k, maxwds, sign, wds; u32 x[1]; } Bigint;
 /* 16-byte block copied with two ld/sd pairs (two xyzw position vectors; func_00116F48) */
 typedef struct { u64 d[2]; } Q16;
+/* Degrees to radians, wrapped into [-pi, pi]; inlined into script commands (func_00165968, func_00166318) */
+static inline f32 DegToRadWrap(f32 d) {
+    f32 r = d * 3.14159202575683594f / 180.0f;
+    while (r > 3.14159202575683594f) r -= 6.28318405151367188f;
+    while (r < -3.14159202575683594f) r += 6.28318405151367188f;
+    return r;
+}
 #endif /* COMMON_H */

@@ -111,6 +111,22 @@ def no_mtc1_nop(lines):
                 out += ["\t.set\tnoreorder"] + lines[i:j + 1] + ["\t.set\treorder"]
                 i = j + 1
                 continue
+        ls = re.match(r"\s+li\.s\s+(\$f\d+),", lines[i])
+        k = i + 1
+        while k < len(lines) and lines[k].strip().startswith(".p2align"):
+            k += 1
+        if ls and k < len(lines) and is_label(lines[k]):
+            # a loop label right after li.s: the original gas reset its hazard tracking at
+            # the label, so the loop's first FPU use of the constant got no nop (func_00165968)
+            j = k
+            while j < len(lines) and (lines[j].strip().startswith("#") or is_label(lines[j])):
+                j += 1
+            u = re.match(r"\s+([a-z][\w.]*)\s+(\S+)\s*$", lines[j]) if j < len(lines) else None
+            if u and "." in u.group(1) and not u.group(1).startswith("bc1") \
+                    and re.search(re.escape(ls.group(1)) + r"\b", u.group(2).split(",", 1)[-1]):
+                out += ["\t.set\tnoreorder"] + lines[i:j + 1] + ["\t.set\treorder"]
+                i = j + 1
+                continue
         if (m or re.match(r"\s+li\.s\s", lines[i])) and not n and i + 1 < len(lines) and "# cvt.w.s" in lines[i + 1] \
                 and lines[i + 1].strip().startswith(".word"):
             # gas puts a hazard nop before the cvt.w.s .word after any mtc1 (func_0029EBB0)
