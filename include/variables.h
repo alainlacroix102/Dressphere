@@ -1619,6 +1619,8 @@ extern u8 D_0048F230[];
 extern u8 D_0048F248[];
 extern u8 D_0048F260[];
 extern u8 D_0048F270[];
+extern char D_0048F280[];
+extern char D_0048F288[];
 extern u8 D_0048F350[];
 extern u8 D_0048F380[];
 extern u8 D_0048F3C0[];

@@ -60866,7 +60866,35 @@ u8 *func_002A3030(u8 *arg0, u8 *arg1) {
     return arg1 + 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A3048);
+u8 *func_002A3048(u8 *a, u8 *b) {
+    u8 *p = *(u8 **)(a + 0x220);
+    *(u16 *)(p + 0xA8) = *(u16 *)(b + 2);
+    switch ((*(s16 *)(a + 0x21A) & 0xF000) >> 12) {
+    case 0:
+        p[0xBB] = 4;
+        func_00294978(a + 0x300, *(s16 *)(a + 0x214));
+        break;
+    case 1: {
+        register s32 col asm("$7");
+        __asm__ volatile (".set\tnoreorder\n\tlqc2 $vf31, 0x40(%1)\n\tlui $2, 0x437F\n\tctc2.ni $2, $vi21\n\t.word 0x4BE007AC\n\t.word 0x4BE0FFDF\n\t.word 0x4BFEFFEB\n\t.word 0x4BFFF97C\n\tqmfc2.ni %0, $vf31\n\tppach %0, $0, %0\n\tppacb %0, $0, %0\n\t.set\treorder" : "=r" (col) : "r" (p) : "$2");
+        func_002BA7F8(col, b[2], b[3]);
+        break;
+    }
+    case 2:
+        func_002BA658((s32)func_002A3150, (s32)p, (s32)b, 1);
+        break;
+    case 3:
+        func_00121CE0(1);
+        break;
+    case 4:
+        func_00121CF0(1);
+        break;
+    case 5:
+        func_00121D10(1);
+        break;
+    }
+    return b + 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A3150);
 
@@ -60915,7 +60943,22 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002A4028);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A4180);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A42A0);
+void func_002A42A0(s32 a, s32 b) {
+    f32 v[256];
+    f32 *p = v;
+    u8 *e;
+    s32 id;
+    e = D_00453BB0 + func_00298080(a, 0, 0) * 32;
+    id = *(u16 *)(e + 0xE);
+    __asm__ volatile ("lw $2, 0x10(%0)\n\tpextlb $2, $0, $2\n\tpextlh $2, $0, $2\n\tqmtc2.ni $2, $vf31\n\t.word 0x4BFFF93C\n\tlw $3, 0x18(%0)\n\tpextlb $3, $0, $3\n\tpextlh $3, $0, $3\n\tqmtc2.ni $3, $vf30\n\t.word 0x4BFEF13C\n\tlui $2, 0x3880\n\tqmtc2.ni $2, $vf29\n\t.word 0x4BDFF7EA\n\t.word 0x4BDDFFD8\n\tsqc2 $vf31, 0x0(%1)" : : "r" (e), "r" (p) : "$2", "$3", "memory");
+    func_00117F28(a, v[0], v[1], v[2]);
+    if (b) {
+        a = func_001C6338(id, 0);
+        if (a) func_00117F28(a, v[0], v[1], v[2]);
+        a = func_001C6338(id, 0);
+        if (a) func_00117F28(a, v[0], v[1], v[2]);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A43A8);
 
@@ -61723,7 +61766,26 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002B4C38);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B4D88);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B4ED0);
+void func_002B4ED0(u128 *a, s32 b) {
+    f32 lo[4];
+    f32 hi[4];
+    
+    __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r" (lo), "r" (a) : "$2", "memory");
+    __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r" (hi), "r" (a) : "$2", "memory");
+    lo[0] -= 1.0f;
+    hi[0] += 1.0f;
+    func_002B4D88(lo, hi, b, 0x80000080);
+    __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r" (lo), "r" (a) : "$2", "memory");
+    __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r" (hi), "r" (a) : "$2", "memory");
+    lo[1] -= 1.0f;
+    hi[1] += 1.0f;
+    func_002B4D88(lo, hi, b, 0x80008000);
+    __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r" (lo), "r" (a) : "$2", "memory");
+    __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r" (hi), "r" (a) : "$2", "memory");
+    lo[2] -= 1.0f;
+    hi[2] += 1.0f;
+    func_002B4D88(lo, hi, b, 0x80800000);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B4FD8);
 
@@ -73394,7 +73456,30 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0033A6D8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033A818);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033A900);
+u8 *func_0033A900(u8 *a, s32 *o) {
+    s32 t;
+    u8 *q, *p;
+    o[0] = (s32)(a - *(s32 *)(a + 4) + 0xD);
+    if (func_003404E8(o[0], (s32)D_0048F280) != 0 && func_003404E8(o[0], (s32)D_0048F288) != 0) {
+        if (*(s8 *)o[0] != 'z') return 0;
+    }
+    q = (u8 *)o[0] + func_00340740(o[0]);
+    p = q + 1;
+    if (func_003404E8(o[0], (s32)D_0048F288) == 0) {
+        o[1] = ((UA32 *)p)->v;
+        p = q + 5;
+    } else {
+        o[1] = 0;
+    }
+    p = func_0033A208(p, o + 2);
+    p = func_0033A250(p, o + 3);
+    o[4] = *p++;
+    if (*(s8 *)o[0] == 'z') {
+        p = func_0033A208(p, &t);
+        p += t;
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033AA08);
 

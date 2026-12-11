@@ -305,4 +305,7 @@ static inline f32 vu0_rand(void) {
     "sqc2 $vf12, 0x20(%0)\n" \
     : : "r"(m), "r"(v) : "memory")
 
+/* Unaligned 32-bit field read with lwl/lwr (func_0033A900) */
+typedef struct { s32 v; } __attribute__((packed)) UA32;
+
 #endif /* COMMON_H */
