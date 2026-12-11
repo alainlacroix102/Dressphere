@@ -30059,7 +30059,34 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001C9200);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001C9298);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C94E0);
+s32 func_001C94E0(s32 a, s32 mask, s32 c, f32 *o) {
+    u128 *out = (u128 *)o;
+    s32 n = 0;
+    s32 i, first;
+    f32 f;
+    if (out) {
+        s32 t = a & 0x100;
+        a &= 0xFF;
+        if (t) {
+            n = func_001C2960(c, a, out);
+        } else {
+            __asm__ volatile ("sq $0, 0(%0)" : : "r" (out));
+            f = 0.0f;
+            first = 1;
+            for (i = 0; i < 31; i++) {
+                if ((mask >> i) & 1) {
+                    n += func_001C9298(i, a, c, f, out);
+                    if (first) {
+                        f = *(f32 *)out;
+                        first = 0;
+                    }
+                }
+            }
+            if (n > 0) func_001BC548(out, n);
+        }
+    }
+    return n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001C95E0);
 
