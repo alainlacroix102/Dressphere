@@ -316,4 +316,6 @@ typedef struct { u64 d[8]; } Q64;
 
 /* newlib mprec Bigint (func_00347118 = multadd) */
 typedef struct Bigint { struct Bigint *next; s32 k, maxwds, sign, wds; u32 x[1]; } Bigint;
+/* 16-byte block copied with two ld/sd pairs (two xyzw position vectors; func_00116F48) */
+typedef struct { u64 d[2]; } Q16;
 #endif /* COMMON_H */
