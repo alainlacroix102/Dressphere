@@ -311,4 +311,7 @@ typedef struct { s32 v; } __attribute__((packed)) UA32;
 /* 64-bit flag word at +0x1A8 of the object func_0010CE58 updates (only bits 49/52/57 known) */
 typedef struct { u64 lo:49; u64 b49:1; u64 m:2; u64 b52:1; u64 n:4; u64 b57:1; u64 hi:6; } BF1A8;
 
+/* 64-byte block copied with ld/sd pairs (a 4x4 float matrix; func_00183F10) */
+typedef struct { u64 d[8]; } Q64;
+
 #endif /* COMMON_H */

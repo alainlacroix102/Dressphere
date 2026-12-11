@@ -1917,6 +1917,7 @@ extern s32 D_0049B43C;
 extern s32 D_0049B440;
 extern s8 D_0049B444;
 extern s32 D_0049B448;
+extern s16 *D_0049B454;
 extern f32 D_0049B458;
 extern s32 D_0049B45C;
 extern s32 D_0049B460[];
