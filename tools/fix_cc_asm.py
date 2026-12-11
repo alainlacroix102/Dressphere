@@ -111,6 +111,12 @@ def no_mtc1_nop(lines):
                 out += ["\t.set\tnoreorder"] + lines[i:j + 1] + ["\t.set\treorder"]
                 i = j + 1
                 continue
+        if (m or re.match(r"\s+li\.s\s", lines[i])) and not n and i + 1 < len(lines) and "# cvt.w.s" in lines[i + 1] \
+                and lines[i + 1].strip().startswith(".word"):
+            # gas puts a hazard nop before the cvt.w.s .word after any mtc1 (func_0029EBB0)
+            out += ["\t.set\tnoreorder", lines[i], lines[i + 1], "\t.set\treorder"]
+            i += 2
+            continue
         if m and n and n.group(1) == m.group(1):
             nxt = lines[i + 2] if i + 2 < len(lines) else ""
             if re.match(r"\s+(j|jal|jr)\s", nxt):
