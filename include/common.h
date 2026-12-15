@@ -445,4 +445,24 @@ typedef struct { u8 b[0x88]; } S88_00228128;
 typedef struct E20_00314340 { u8 b0; u8 b1; u16 h2; u16 h4; u16 h6; u16 h8; u16 hA; u8 c[16]; u16 h1C; u16 h1E; } E20_00314340;
 /* func_00172E20 */
 typedef struct { u8 x[0x1800]; } S1800;
+/* func_001FF9B0 */
+typedef struct { s32 w[20]; } Blk50_001FF9B0;
+/* func_002911B0 */
+typedef struct { u64 d[16]; } Blk80_002911B0;
+/* func_0033AEE8 */
+typedef struct { u32 cfa; u32 eh_ptr; s64 cfa_offset; s64 args_size; s64 reg_or_offset[80]; u16 cfa_reg; u16 retaddr_column; s8 saved[80]; } FrameState;
+/* func_0033AEE8 */
+typedef struct { FrameState s; void *saved_state; } FrameStateInternal;
+/* func_0033B628 */
+typedef u8 *(*DcastFn)(u8 *, u8 *, s32, u8 *, u8 *, u8 *);
+/* func_0031D7E0 */
+typedef struct {
+    u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; u64 id : 14; u64 PRE : 1; u64 PRIM : 11; u64 FLG : 2; u64 NREG : 4;
+    u64 REGS0 : 4; u64 REGS1 : 4; u64 REGS2 : 4; u64 REGS3 : 4; u64 REGS4 : 4; u64 REGS5 : 4; u64 REGS6 : 4; u64 REGS7 : 4;
+    u64 REGS8 : 4; u64 REGS9 : 4; u64 REGS10 : 4; u64 REGS11 : 4; u64 REGS12 : 4; u64 REGS13 : 4; u64 REGS14 : 4; u64 REGS15 : 4;
+} GifTag_0031D7E0;
+/* func_0034FB48 */
+typedef struct { s32 sema; s32 *res; s32 n; s8 a[0x400]; s8 b[0x400]; } T_0034FB48;
+/* func_00173D40 */
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; s32 x10; s32 x14; s32 x18; s32 x1C; s32 x20; s32 x24; s32 x28; s32 x2C; u8 x30; s8 x31; u8 x32; u8 x33; u8 x34; u8 pad35[3]; } E_005B7EC0;
 #endif /* COMMON_H */
