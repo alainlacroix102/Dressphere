@@ -425,4 +425,16 @@ static inline void spr_tag_002EEFC8(u64 a) {
 }
 /* func_001A6E00: 13-byte rodata blocks copied to the stack */
 struct T_001A6E00 { s8 b[13]; };
+/* func_001AFCC8 */
+typedef union { u64 d[2]; u32 w[4]; } Q_001AFCC8;
+/* func_00203188 */
+typedef struct { u8 b[0xC0]; } BUF_00203188;
+/* func_001CBA68 */
+typedef struct {
+    u8 pad0[0x14];
+    u16 a14[0x94];
+    u16 a13C[2];
+    u16 a140[0x10];
+    u16 a160[8];
+} Unk620;
 #endif /* COMMON_H */
