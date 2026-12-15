@@ -10132,7 +10132,7 @@ s64 func_00345350(s32 *, s32, s32, s32);
 s32 func_003453B0(NewlibFILE *);
 s32 func_003454C0(s32 *, s32);
 s32 func_00345518(u8 *, u8 *S);
-s8 *func_00345730(u8 *, double, s32, s32, s32 *, s32 *, s8 **);
+s8 *func_00345730(u8 *ptr, double _d, s32 mode, s32 ndigits, s32 *decpt, s32 *sign, s8 **rve);
 void func_00346900(void);
 void func_00346908(void);
 s32 func_00346910(s32 *, s8 *, s32 *);

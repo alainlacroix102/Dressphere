@@ -86988,7 +86988,441 @@ s32 func_00345518(u8 *b, u8 *S) {
     } } return q;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00345730);
+extern s8 D_00490100[];
+extern s8 D_00490110[];
+extern s8 D_00490118[];
+extern const double D_00490278[];
+extern const double D_00490298;
+s8 *func_00345730(u8 *ptr, double _d, s32 mode, s32 ndigits, s32 *decpt, s32 *sign, s8 **rve) {
+    s32 bbits, b2, b5, be, dig, i, ieps, ilim, ilim0, ilim1, j, j1, k, k0, k_check, leftright, m2, m5, s2, s5, spec_case, try_quick;
+    ieee_double_shape_type d, d2, eps;
+    s32 L;
+    s32 denorm;
+    u32 x;
+    Bigint *b, *b1, *delta, *mlo, *mhi, *S;
+    double ds;
+    s8 *s, *s0;
+    
+    d.value = _d;
+    
+    if (*(Bigint **)(ptr + 0x40)) {
+        (*(Bigint **)(ptr + 0x40))->k = *(s32 *)(ptr + 0x44);
+        (*(Bigint **)(ptr + 0x40))->maxwds = 1 << *(s32 *)(ptr + 0x44);
+        func_003470E8(ptr, *(s32 **)(ptr + 0x40));
+        *(Bigint **)(ptr + 0x40) = 0;
+    }
+    
+    if (d.parts.msw & 0x80000000) {
+        *sign = 1;
+        d.parts.msw &= ~0x80000000;
+    } else
+        *sign = 0;
+    
+    if ((d.parts.msw & 0x7ff00000) == 0x7ff00000) {
+        *decpt = 9999;
+        s = !d.parts.lsw && !(d.parts.msw & 0xfffff) ? D_00490100 : D_00490110;
+        if (rve)
+            *rve = s[3] ? s + 8 : s + 3;
+        return s;
+    }
+    if (!d.value) {
+        *decpt = 1;
+        s = D_00490118;
+        if (rve)
+            *rve = s + 1;
+        return s;
+    }
+    
+    b = (Bigint *)((u8 *(*)(u8 *, double, s32 *, s32 *))func_00347DB0)(ptr, d.value, &be, &bbits);
+    if ((i = (s32)(d.parts.msw >> 20 & 0x7ff)) != 0) {
+        d2.value = d.value;
+        d2.parts.msw &= 0xfffff;
+        d2.parts.msw |= 0x3ff00000;
+        i -= 1023;
+        denorm = 0;
+    } else {
+        i = bbits + be + (1023 + 52 - 1);
+        x = i > 32 ? d.parts.msw << (64 - i) | d.parts.lsw >> (i - 32) : d.parts.lsw << (32 - i);
+        d2.value = x;
+        d2.parts.msw -= 31 * 0x100000;
+        i -= (1023 + 52 - 1) + 1;
+        denorm = 1;
+    }
+    ds = (d2.value - 1.5) * 0.289529654602168 + 0.1760912590558 + i * 0.301029995663981;
+    k = (s32)ds;
+    if (ds < 0. && ds != k)
+        k--;
+    k_check = 1;
+    if (k >= 0 && k <= 22) {
+        k_check = 0;
+        if (d.value < D_004901B0[k])
+            k--;
+    }
+    j = bbits - i - 1;
+    if (j >= 0) {
+        b2 = 0;
+        s2 = j;
+    } else {
+        b2 = -j;
+        s2 = 0;
+    }
+    if (k >= 0) {
+        b5 = 0;
+        s5 = k;
+        s2 += k;
+    } else {
+        b2 -= k;
+        b5 = -k;
+        s5 = 0;
+    }
+    if (mode < 0 || mode > 9)
+        mode = 0;
+    try_quick = 1;
+    if (mode > 5) {
+        mode -= 4;
+        try_quick = 0;
+    }
+    leftright = 1;
+    switch (mode) {
+    case 0:
+    case 1:
+        ilim = ilim1 = -1;
+        i = 18;
+        ndigits = 0;
+        break;
+    case 2:
+        leftright = 0;
+    case 4:
+        if (ndigits <= 0)
+            ndigits = 1;
+        ilim = ilim1 = i = ndigits;
+        break;
+    case 3:
+        leftright = 0;
+    case 5:
+        i = ndigits + k + 1;
+        ilim = i;
+        ilim1 = i - 1;
+        if (i <= 0)
+            i = 1;
+    }
+    j = sizeof(u32);
+    for (*(s32 *)(ptr + 0x44) = 0;
+    sizeof(Bigint) - sizeof(u32) + j <= i;
+    j <<= 1)
+        (*(s32 *)(ptr + 0x44))++;
+    *(Bigint **)(ptr + 0x40) = (Bigint *)func_00347040(ptr, *(s32 *)(ptr + 0x44));
+    s = s0 = (s8 *)*(Bigint **)(ptr + 0x40);
+    
+    if (ilim >= 0 && ilim <= 14 && try_quick) {
+        i = 0;
+        d2.value = d.value;
+        k0 = k;
+        ilim0 = ilim;
+        ieps = 2;
+        if (k > 0) {
+            ds = D_004901B0[k & 0xf];
+            j = k >> 4;
+            if (j & 0x10) {
+                j &= 0x10 - 1;
+                d.value /= D_00490298;
+                ieps++;
+            }
+            for (;
+    j;
+    j >>= 1, i++)
+                if (j & 1) {
+                    ieps++;
+                    ds *= D_00490278[i];
+                }
+            d.value /= ds;
+        } else if ((j1 = -k) != 0) {
+            d.value *= D_004901B0[j1 & 0xf];
+            for (j = j1 >> 4;
+    j;
+    j >>= 1, i++)
+                if (j & 1) {
+                    ieps++;
+                    d.value *= D_00490278[i];
+                }
+        }
+        if (k_check && d.value < 1. && ilim > 0) {
+            if (ilim1 <= 0)
+                goto fast_failed;
+            ilim = ilim1;
+            k--;
+            d.value *= 10.;
+            ieps++;
+        }
+        eps.value = ieps * d.value + 7.;
+        eps.parts.msw -= (53 - 1) * 0x100000;
+        if (ilim == 0) {
+            S = mhi = 0;
+            d.value -= 5.;
+            if (d.value > eps.value)
+                goto one_digit;
+            if (d.value < -eps.value)
+                goto no_digits;
+            goto fast_failed;
+        }
+        if (leftright) {
+            eps.value = 0.5 / D_004901B0[ilim - 1] - eps.value;
+            for (i = 0;;) {
+                L = d.value;
+                d.value -= L;
+                *s++ = '0' + (s32)L;
+                if (d.value < eps.value)
+                    goto ret1;
+                if (1. - d.value < eps.value)
+                    goto bump_up;
+                if (++i >= ilim)
+                    break;
+                eps.value *= 10.;
+                d.value *= 10.;
+            }
+        } else {
+            eps.value *= D_004901B0[ilim - 1];
+            for (i = 1;; i++, d.value *= 10.) {
+                L = d.value;
+                d.value -= L;
+                *s++ = '0' + (s32)L;
+                if (i == ilim) {
+                    if (d.value > 0.5 + eps.value)
+                        goto bump_up;
+                    else if (d.value < 0.5 - eps.value) {
+                        while (*--s == '0');
+                        s++;
+                        goto ret1;
+                    }
+                    break;
+                }
+            }
+        }
+    fast_failed:
+        s = s0;
+        d.value = d2.value;
+        k = k0;
+        ilim = ilim0;
+    }
+    
+    if (be >= 0 && k <= 14) {
+        ds = D_004901B0[k];
+        if (ndigits < 0 && ilim <= 0) {
+            S = mhi = 0;
+            if (ilim < 0 || d.value <= 5 * ds)
+                goto no_digits;
+            goto one_digit;
+        }
+        for (i = 1;; i++) {
+            L = d.value / ds;
+            d.value -= L * ds;
+            *s++ = '0' + (s32)L;
+            if (i == ilim) {
+                d.value += d.value;
+                if (d.value > ds || (d.value == ds && L & 1)) {
+                bump_up:
+                    while (*--s == '9')
+                        if (s == s0) {
+                            k++;
+                            *s = '0';
+                            break;
+                        }
+                    ++*s++;
+                }
+                break;
+            }
+            if (!(d.value *= 10.))
+                break;
+        }
+        goto ret1;
+    }
+    
+    m2 = b2;
+    m5 = b5;
+    mhi = mlo = 0;
+    if (leftright) {
+        if (mode < 2) {
+            i = denorm ? be + (1023 + (53 - 1) - 1 + 1) : 1 + 53 - bbits;
+        } else {
+            j = ilim - 1;
+            if (m5 >= j)
+                m5 -= j;
+            else {
+                s5 += j -= m5;
+                b5 += j;
+                m5 = 0;
+            }
+            if ((i = ilim) < 0) {
+                m2 -= i;
+                i = 0;
+            }
+        }
+        b2 += i;
+        s2 += i;
+        mhi = (Bigint *)func_003474C0(ptr, 1);
+    }
+    if (m2 > 0 && s2 > 0) {
+        i = m2 < s2 ? m2 : s2;
+        b2 -= i;
+        m2 -= i;
+        s2 -= i;
+    }
+    if (b5 > 0) {
+        if (leftright) {
+            if (m5 > 0) {
+                mhi = (Bigint *)func_00347728(ptr, (u8 *)mhi, m5);
+                b1 = (Bigint *)func_003474F8(ptr, (u8 *)mhi, (u8 *)b);
+                func_003470E8(ptr, (s32 *)b);
+                b = b1;
+            }
+            if ((j = b5 - m5) != 0)
+                b = (Bigint *)func_00347728(ptr, (u8 *)b, j);
+        } else
+            b = (Bigint *)func_00347728(ptr, (u8 *)b, b5);
+    }
+    S = (Bigint *)func_003474C0(ptr, 1);
+    if (s5 > 0)
+        S = (Bigint *)func_00347728(ptr, (u8 *)S, s5);
+    
+    if (mode < 2) {
+        if (!d.parts.lsw && !(d.parts.msw & 0xfffff) && d.parts.msw & 0x7ff00000) {
+            b2 += 1;
+            s2 += 1;
+            spec_case = 1;
+        } else
+            spec_case = 0;
+    }
+    
+    if ((i = ((s5 ? 32 - func_00347378(S->x[S->wds - 1]) : 1) + s2) & 0x1f) != 0)
+        i = 32 - i;
+    if (i > 4) {
+        i -= 4;
+        b2 += i;
+        m2 += i;
+        s2 += i;
+    } else if (i < 4) {
+        i += 28;
+        b2 += i;
+        m2 += i;
+        s2 += i;
+    }
+    if (b2 > 0)
+        b = (Bigint *)func_00347828(ptr, (u8 *)b, b2);
+    if (s2 > 0)
+        S = (Bigint *)func_00347828(ptr, (u8 *)S, s2);
+    if (k_check) {
+        if (func_003479A0((u8 *)b, (u8 *)S) < 0) {
+            k--;
+            b = (Bigint *)func_00347118(ptr, b, 10, 0);
+            if (leftright)
+                mhi = (Bigint *)func_00347118(ptr, mhi, 10, 0);
+            ilim = ilim1;
+        }
+    }
+    if (ilim <= 0 && mode > 2) {
+        if (ilim < 0 || func_003479A0((u8 *)b, (u8 *)(S = (Bigint *)func_00347118(ptr, S, 5, 0))) <= 0) {
+        no_digits:
+            k = -1 - ndigits;
+            goto ret;
+        }
+    one_digit:
+        *s++ = '1';
+        k++;
+        goto ret;
+    }
+    if (leftright) {
+        if (m2 > 0)
+            mhi = (Bigint *)func_00347828(ptr, (u8 *)mhi, m2);
+    
+        mlo = mhi;
+        if (spec_case) {
+            mhi = (Bigint *)func_00347040(ptr, mhi->k);
+            func_0033EA2C((s32)&mhi->sign, (u8 *)&mlo->sign, mlo->wds * sizeof(s32) + 2 * sizeof(s32));
+            mhi = (Bigint *)func_00347828(ptr, (u8 *)mhi, 1);
+        }
+    
+        for (i = 1;; i++) {
+            dig = func_00345518((u8 *)b, (u8 *)S) + '0';
+            j = func_003479A0((u8 *)b, (u8 *)mlo);
+            delta = (Bigint *)func_00347A08(ptr, (u8 *)S, (u8 *)mhi);
+            j1 = delta->sign ? 1 : func_003479A0((u8 *)b, (u8 *)delta);
+            func_003470E8(ptr, (s32 *)delta);
+            if (j1 == 0 && !mode && !(d.parts.lsw & 1)) {
+                if (dig == '9')
+                    goto round_9_up;
+                if (j > 0)
+                    dig++;
+                *s++ = dig;
+                goto ret;
+            }
+            if (j < 0 || (j == 0 && !mode && !(d.parts.lsw & 1))) {
+                if (j1 > 0) {
+                    b = (Bigint *)func_00347828(ptr, (u8 *)b, 1);
+                    j1 = func_003479A0((u8 *)b, (u8 *)S);
+                    if ((j1 > 0 || (j1 == 0 && dig & 1)) && ++dig == '9' + 1)
+                        goto round_9_up;
+                }
+                *s++ = dig;
+                goto ret;
+            }
+            if (j1 > 0) {
+                if (dig == '9') {
+                round_9_up:
+                    *s++ = '9';
+                    goto roundoff;
+                }
+                *s++ = dig + 1;
+                goto ret;
+            }
+            *s++ = dig;
+            if (i == ilim)
+                break;
+            b = (Bigint *)func_00347118(ptr, b, 10, 0);
+            if (mlo == mhi)
+                mlo = mhi = (Bigint *)func_00347118(ptr, mhi, 10, 0);
+            else {
+                mlo = (Bigint *)func_00347118(ptr, mlo, 10, 0);
+                mhi = (Bigint *)func_00347118(ptr, mhi, 10, 0);
+            }
+        }
+    } else
+        for (i = 1;; i++) {
+            *s++ = dig = func_00345518((u8 *)b, (u8 *)S) + '0';
+            if (i >= ilim)
+                break;
+            b = (Bigint *)func_00347118(ptr, b, 10, 0);
+        }
+    
+    b = (Bigint *)func_00347828(ptr, (u8 *)b, 1);
+    j = func_003479A0((u8 *)b, (u8 *)S);
+    if (j > 0 || (j == 0 && dig & 1)) {
+    roundoff:
+        while (*--s == '9')
+            if (s == s0) {
+                k++;
+                *s++ = '1';
+                goto ret;
+            }
+        ++*s++;
+    } else {
+        while (*--s == '0');
+        s++;
+    }
+    ret:
+    func_003470E8(ptr, (s32 *)S);
+    if (mhi) {
+        if (mlo && mlo != mhi)
+            func_003470E8(ptr, (s32 *)mlo);
+        func_003470E8(ptr, (s32 *)mhi);
+    }
+    ret1:
+    func_003470E8(ptr, (s32 *)b);
+    *s = 0;
+    *decpt = k + 1;
+    if (rve)
+        *rve = s;
+    return s0;
+}
 
 void func_00346900(void) {
 }
@@ -87389,7 +87823,7 @@ s64 func_00347F30(u8 *a, u8 *b) {
 
 s64 func_00347FF0(s32 dig) {
     s64 v = 0x3FF0000000000000;
-    if (dig < 24) return D_004901B0[dig];
+    if (dig < 24) return *(s64 *)&D_004901B0[dig];
     while (dig > 0) { v = func_003386A8(v, 0x4024000000000000);
     dig--;
     } return v;
