@@ -8029,7 +8029,7 @@ void func_0028A518(u8 *, u8 *);
 void func_0028A550(u8 *, u8 *);
 f32 func_0028A5B8(void);
 s8 func_0028A5F0(u8);
-void func_0028A698(s32, u8 *, u8 *, s32, u8 *, u8 *, u8 *);
+void func_0028A698(s32 a0, u8 *a1, u8 *a2, s32 a3, u8 *p, u8 *q, u8 *r);
 void func_0028B620(u8 *, u8 *, u8 *, s32, u8 *);
 void func_0028BA70(s32, u8 *, u8 *, s32);
 void func_0028BD30(u8 *, void *, u8 *, u8 *);

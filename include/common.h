@@ -476,4 +476,6 @@ typedef struct { s32 x, y, z, w; } V4i_00306040;
 /* func_00342F10 (newlib _vfprintf_r) */
 typedef struct { void *iov_base; s32 iov_len; } NewlibIov;
 typedef struct { NewlibIov *uio_iov; s32 uio_iovcnt; s32 uio_resid; } NewlibUio;
+/* func_0028A698 */
+typedef struct { s16 x, y, z; } S6_0028A698;
 #endif /* COMMON_H */
