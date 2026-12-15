@@ -36451,7 +36451,1168 @@ s32 func_001DA8E8(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x510);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DA8F0);
+s32 func_001DA8F0(u8 id, s32 kind, s32 x, s32 *out) {
+    s32 mask;
+    s32 count, sum, i;
+    u8 *p, *q, *a, *b;
+    
+    mask = func_001C95E0(id, x, 0, 1);
+    count = 0;
+    sum = 0;
+    for (i = 0; i < 31; i++) {
+        if (!((mask >> i) & 1)) continue;
+        p = ((u8 *(*)(s32))func_001C5200)(i);
+        q = ((u8 *(*)(s32))func_001F1E98)(i);
+        a = p + 0x110;
+        b = p + 0x620;
+        switch (kind) {
+        case 1:
+            count++;
+    sum += func_001CD9D8(i);
+    break;
+        case 2:
+            count++;
+    sum += func_001CD9F8(i);
+    break;
+        case 3:
+            count++;
+    sum += func_001CDA58(i);
+    break;
+        case 4:
+            count++;
+    sum += func_001CDA78(i);
+    break;
+        case 5:
+            count++;
+    sum += func_001C7B28(i);
+    break;
+        case 6:
+            if (*(s8 *)(p + 0x152C)) sum++;
+    break;
+        case 7:
+            if (func_001CDAA0(i)) sum++;
+    break;
+        case 8:
+            if (func_001CDAC0(i)) sum++;
+    break;
+        case 9:
+            if (func_001CDB20(i)) sum++;
+    break;
+        case 10:
+            if (func_001C6810(i)) sum++;
+    break;
+        case 11:
+            count++;
+    sum += *(u8 *)(a + 0x3E);
+    break;
+        case 12:
+            count++;
+    sum += *(u8 *)(a + 0x3F);
+    break;
+        case 13:
+            count++;
+    sum += *(u8 *)(a + 0x40);
+    break;
+        case 14:
+            count++;
+    sum += *(u8 *)(a + 0x41);
+    break;
+        case 15:
+            count++;
+    sum += *(u8 *)(a + 0x42);
+    break;
+        case 16:
+            count++;
+    sum += *(u8 *)(a + 0x43);
+    break;
+        case 17:
+            count++;
+    sum += *(u8 *)(a + 0x44);
+    break;
+        case 18:
+            count++;
+    sum += *(u8 *)(a + 0x45);
+    break;
+        case 19:
+            count++;
+    sum += *(s8 *)(a + 0x46);
+    break;
+        case 20:
+            count++;
+    sum += *(s8 *)(a + 0x47);
+    break;
+        case 21:
+            count++;
+    sum += *(s8 *)(a + 0x48);
+    break;
+        case 22:
+            count++;
+    sum += *(s8 *)(a + 0x49);
+    break;
+        case 23:
+            count++;
+    sum += *(s8 *)(a + 0x4A);
+    break;
+        case 24:
+            count++;
+    sum += *(s8 *)(a + 0x4B);
+    break;
+        case 25:
+            count++;
+    sum += *(s8 *)(a + 0x4C);
+    break;
+        case 26:
+            count++;
+    sum += *(s8 *)(a + 0x4D);
+    break;
+        case 27:
+            sum += (*(u8 *)(a + 0x58) & 0x1);
+    break;
+        case 28:
+            sum += ((*(u8 *)(a + 0x58) >> 1) & 0x1);
+    break;
+        case 29:
+            sum += ((*(u8 *)(a + 0x58) >> 2) & 0x1);
+    break;
+        case 30:
+            sum += ((*(u8 *)(a + 0x58) >> 3) & 0x1);
+    break;
+        case 31:
+            sum += ((*(u8 *)(a + 0x58) >> 5) & 0x1);
+    break;
+        case 32:
+            sum += ((*(u8 *)(a + 0x58) >> 4) & 0x1);
+    break;
+        case 33:
+            sum += (*(u8 *)(a + 0x59) & 0x1);
+    break;
+        case 34:
+            sum += ((*(u8 *)(a + 0x59) >> 1) & 0x1);
+    break;
+        case 35:
+            sum += ((*(u8 *)(a + 0x59) >> 2) & 0x1);
+    break;
+        case 36:
+            sum += ((*(u8 *)(a + 0x59) >> 3) & 0x1);
+    break;
+        case 37:
+            sum += ((*(u8 *)(a + 0x59) >> 5) & 0x1);
+    break;
+        case 38:
+            sum += ((*(u8 *)(a + 0x59) >> 4) & 0x1);
+    break;
+        case 39:
+            sum += (*(u8 *)(a + 0x5A) & 0x1);
+    break;
+        case 40:
+            sum += ((*(u8 *)(a + 0x5A) >> 1) & 0x1);
+    break;
+        case 41:
+            sum += ((*(u8 *)(a + 0x5A) >> 2) & 0x1);
+    break;
+        case 42:
+            sum += ((*(u8 *)(a + 0x5A) >> 3) & 0x1);
+    break;
+        case 43:
+            sum += ((*(u8 *)(a + 0x5A) >> 5) & 0x1);
+    break;
+        case 44:
+            sum += ((*(u8 *)(a + 0x5A) >> 4) & 0x1);
+    break;
+        case 45:
+            sum += (*(u8 *)(a + 0x5B) & 0x1);
+    break;
+        case 46:
+            sum += ((*(u8 *)(a + 0x5B) >> 1) & 0x1);
+    break;
+        case 47:
+            sum += ((*(u8 *)(a + 0x5B) >> 2) & 0x1);
+    break;
+        case 48:
+            sum += ((*(u8 *)(a + 0x5B) >> 3) & 0x1);
+    break;
+        case 49:
+            sum += ((*(u8 *)(a + 0x5B) >> 5) & 0x1);
+    break;
+        case 50:
+            sum += ((*(u8 *)(a + 0x5B) >> 4) & 0x1);
+    break;
+        case 51:
+            count++;
+    sum += *(s32 *)(a + 0x33C);
+    break;
+        case 52:
+            count++;
+    sum += *(s8 *)(p + 0x108);
+    break;
+        case 53:
+            count++;
+    sum += *(s8 *)(p + 0x10A);
+    break;
+        case 54:
+            count++;
+    sum += *(s8 *)(p + 0x10B);
+    break;
+        case 55:
+            if (!func_001C7948(i)) sum++;
+    break;
+        case 56:
+            if (((s32 (*)(s32))func_001C7A90)(i) == 1) sum++;
+    break;
+        case 57:
+            sum += ((*(u32 *)(a + 0xDC) >> 2) & 0x1);
+    break;
+        case 58:
+            sum += ((*(u32 *)(a + 0xDC) >> 3) & 0x1);
+    break;
+        case 59:
+            sum += ((*(u32 *)(a + 0xDC) >> 4) & 0x1);
+    break;
+        case 60:
+            if (func_001C7A48(i) == 1) sum++;
+    break;
+        case 61:
+            sum += ((*(u32 *)(a + 0xDC) >> 6) & 0x1);
+    break;
+        case 62:
+            sum += (*(u32 *)(a + 0xDC) >> 7) & 1;
+    break;
+        case 63:
+            sum += ((*(u32 *)(a + 0xDC) >> 8) & 0x1);
+    break;
+        case 64:
+            sum += ((*(u32 *)(a + 0xDC) >> 9) & 0x1);
+    break;
+        case 65:
+            sum += ((*(u32 *)(a + 0xDC) >> 10) & 0x1);
+    break;
+        case 66:
+            sum += ((*(u32 *)(a + 0xDC) >> 11) & 0x1);
+    break;
+        case 67:
+            sum += ((*(u32 *)(a + 0xDC) >> 12) & 0x1);
+    break;
+        case 68:
+            sum += ((*(u32 *)(a + 0xDC) >> 13) & 0x1);
+    break;
+        case 69:
+            sum += ((*(u32 *)(a + 0xDC) >> 14) & 0x1);
+    break;
+        case 70:
+            sum += ((*(u32 *)(a + 0xDC) >> 15) & 0x1);
+    break;
+        case 71:
+            sum += (*(u16 *)(a + 0xDE) & 0x1);
+    break;
+        case 72:
+            sum += ((*(u32 *)(a + 0xDC) >> 17) & 0x1);
+    break;
+        case 73:
+            sum += ((*(u32 *)(a + 0xDC) >> 18) & 0x1);
+    break;
+        case 74:
+            if (*(s8 *)(a + 0xE0)) sum++;
+    break;
+        case 75:
+            if (*(s8 *)(a + 0xE1)) sum++;
+    break;
+        case 76:
+            if (*(s8 *)(a + 0xE2)) sum++;
+    break;
+        case 77:
+            if (*(s8 *)(a + 0xE3)) sum++;
+    break;
+        case 78:
+            if (*(s8 *)(a + 0xE4)) sum++;
+    break;
+        case 79:
+            if (*(s8 *)(a + 0xE5)) sum++;
+    break;
+        case 80:
+            if (*(s8 *)(a + 0xE6)) sum++;
+    break;
+        case 81:
+            if (*(s8 *)(a + 0xE7)) sum++;
+    break;
+        case 82:
+            if (*(s8 *)(a + 0xE8)) sum++;
+    break;
+        case 83:
+            if (*(s8 *)(a + 0xE9)) sum++;
+    break;
+        case 84:
+            if (*(s8 *)(a + 0xEA)) sum++;
+    break;
+        case 85:
+            if (*(s8 *)(a + 0xEB)) sum++;
+    break;
+        case 86:
+            if (*(s8 *)(a + 0xED)) sum++;
+    break;
+        case 87:
+            if (*(s8 *)(a + 0xEE)) sum++;
+    break;
+        case 88: case 168:
+            if (*(s8 *)(a + 0xEF)) sum++;
+    break;
+        case 89: case 167:
+            if (*(s8 *)(a + 0xF0)) sum++;
+    break;
+        case 90: case 166:
+            if (*(s8 *)(a + 0xF1)) sum++;
+    break;
+        case 91:
+            sum += (*(u32 *)(a + 0x1DC) & 0x1);
+    break;
+        case 92:
+            sum += ((*(u32 *)(a + 0x1DC) >> 1) & 0x1);
+    break;
+        case 93:
+            sum += ((*(u32 *)(a + 0x1DC) >> 2) & 0x1);
+    break;
+        case 94:
+            sum += ((*(u32 *)(a + 0x1DC) >> 3) & 0x1);
+    break;
+        case 95:
+            sum += ((*(u32 *)(a + 0x1DC) >> 4) & 0x1);
+    break;
+        case 96:
+            sum += ((*(u32 *)(a + 0x1DC) >> 5) & 0x1);
+    break;
+        case 97:
+            sum += ((*(u32 *)(a + 0x1DC) >> 6) & 0x1);
+    break;
+        case 98:
+            sum += (*(u32 *)(a + 0x1DC) >> 7) & 1;
+    break;
+        case 99:
+            sum += ((*(u32 *)(a + 0x1DC) >> 8) & 0x1);
+    break;
+        case 100:
+            sum += ((*(u32 *)(a + 0x1DC) >> 9) & 0x1);
+    break;
+        case 101:
+            sum += ((*(u32 *)(a + 0x1DC) >> 10) & 0x1);
+    break;
+        case 102:
+            sum += ((*(u32 *)(a + 0x1DC) >> 11) & 0x1);
+    break;
+        case 103:
+            sum += ((*(u32 *)(a + 0x1DC) >> 12) & 0x1);
+    break;
+        case 104:
+            sum += ((*(u32 *)(a + 0x1DC) >> 13) & 0x1);
+    break;
+        case 105:
+            sum += ((*(u32 *)(a + 0x1DC) >> 14) & 0x1);
+    break;
+        case 106:
+            sum += ((*(u32 *)(a + 0x1DC) >> 15) & 0x1);
+    break;
+        case 107:
+            sum += (*(u16 *)(a + 0x1DE) & 0x1);
+    break;
+        case 108:
+            sum += ((*(u32 *)(a + 0x1DC) >> 17) & 0x1);
+    break;
+        case 109:
+            sum += ((*(u32 *)(a + 0x1DC) >> 18) & 0x1);
+    break;
+        case 110:
+            if (*(s8 *)(a + 0x1E0)) sum++;
+    break;
+        case 111:
+            if (*(s8 *)(a + 0x1E1)) sum++;
+    break;
+        case 112:
+            if (*(s8 *)(a + 0x1E2)) sum++;
+    break;
+        case 113:
+            if (*(s8 *)(a + 0x1E3)) sum++;
+    break;
+        case 114:
+            if (*(s8 *)(a + 0x1E4)) sum++;
+    break;
+        case 115:
+            if (*(s8 *)(a + 0x1E5)) sum++;
+    break;
+        case 116:
+            if (*(s8 *)(a + 0x1E6)) sum++;
+    break;
+        case 117:
+            if (*(s8 *)(a + 0x1E7)) sum++;
+    break;
+        case 118:
+            if (*(s8 *)(a + 0x1E8)) sum++;
+    break;
+        case 119:
+            if (*(s8 *)(a + 0x1E9)) sum++;
+    break;
+        case 120:
+            if (*(s8 *)(a + 0x1EA)) sum++;
+    break;
+        case 121:
+            if (*(s8 *)(a + 0x1EB)) sum++;
+    break;
+        case 122:
+            if (*(s8 *)(a + 0x1ED)) sum++;
+    break;
+        case 123:
+            if (*(s8 *)(a + 0x1EE)) sum++;
+    break;
+        case 124:
+            if (*(s8 *)(a + 0x1EF)) sum++;
+    break;
+        case 125:
+            if (*(s8 *)(a + 0x1F0)) sum++;
+    break;
+        case 126:
+            if (*(s8 *)(a + 0x1F1)) sum++;
+    break;
+        case 127:
+            count++;
+    sum += *(u8 *)(a + 0xAC);
+    break;
+        case 128:
+            count++;
+    sum += *(u8 *)(a + 0xAD);
+    break;
+        case 129:
+            count++;
+    sum += *(u8 *)(a + 0xAE);
+    break;
+        case 130:
+            count++;
+    sum += *(u8 *)(a + 0xAF);
+    break;
+        case 131:
+            count++;
+    sum += *(u8 *)(a + 0xB0);
+    break;
+        case 132:
+            count++;
+    sum += *(u8 *)(a + 0xB1);
+    break;
+        case 133:
+            count++;
+    sum += *(u8 *)(a + 0xB2);
+    break;
+        case 134:
+            count++;
+    sum += *(u8 *)(a + 0xB3);
+    break;
+        case 135:
+            count++;
+    sum += *(u8 *)(a + 0xB4);
+    break;
+        case 136:
+            count++;
+    sum += *(u8 *)(a + 0xB5);
+    break;
+        case 137:
+            count++;
+    sum += *(u8 *)(a + 0xB6);
+    break;
+        case 138:
+            count++;
+    sum += *(u8 *)(a + 0xB7);
+    break;
+        case 139:
+            count++;
+    sum += *(u8 *)(a + 0xB8);
+    break;
+        case 140:
+            count++;
+    sum += *(u8 *)(a + 0xB9);
+    break;
+        case 141:
+            count++;
+    sum += *(u8 *)(a + 0xBA);
+    break;
+        case 142:
+            count++;
+    sum += *(u8 *)(a + 0xBB);
+    break;
+        case 143:
+            count++;
+    sum += *(u8 *)(a + 0xBC);
+    break;
+        case 144:
+            count++;
+    sum += *(u8 *)(a + 0xBD);
+    break;
+        case 145:
+            count++;
+    sum += *(u8 *)(a + 0xBE);
+    break;
+        case 146:
+            count++;
+    sum += *(u8 *)(a + 0xC4);
+    break;
+        case 147:
+            count++;
+    sum += *(u8 *)(a + 0xC5);
+    break;
+        case 148:
+            count++;
+    sum += *(u8 *)(a + 0xC6);
+    break;
+        case 149:
+            count++;
+    sum += *(u8 *)(a + 0xC7);
+    break;
+        case 150:
+            count++;
+    sum += *(u8 *)(a + 0xC8);
+    break;
+        case 151:
+            count++;
+    sum += *(u8 *)(a + 0xC9);
+    break;
+        case 152:
+            count++;
+    sum += *(u8 *)(a + 0xCA);
+    break;
+        case 153:
+            count++;
+    sum += *(u8 *)(a + 0xCB);
+    break;
+        case 154:
+            count++;
+    sum += *(u8 *)(a + 0xCC);
+    break;
+        case 155:
+            count++;
+    sum += *(u8 *)(a + 0xCD);
+    break;
+        case 156:
+            count++;
+    sum += *(u8 *)(a + 0xCE);
+    break;
+        case 157:
+            count++;
+    sum += *(u8 *)(a + 0xCF);
+    break;
+        case 158:
+            count++;
+    sum += *(u8 *)(a + 0xD1);
+    break;
+        case 159:
+            count++;
+    sum += *(u8 *)(a + 0xD2);
+    break;
+        case 160:
+            count++;
+    sum += *(u8 *)(a + 0xD3);
+    break;
+        case 161:
+            count++;
+    sum += *(u8 *)(a + 0xD4);
+    break;
+        case 162:
+            count++;
+    sum += *(u8 *)(a + 0xD5);
+    break;
+        case 163:
+            sum += ((*(u16 *)(a + 0x4E) >> 9) & 0x1);
+    break;
+        case 164:
+            sum += ((*(u16 *)(a + 0x4E) >> 8) & 0x1);
+    break;
+        case 165:
+            sum += ((*(u16 *)(a + 0x4E) >> 7) & 0x1);
+    break;
+        case 169:
+            sum += ((*(u16 *)(a + 0x4E) >> 6) & 0x1);
+    break;
+        case 170:
+            sum += ((*(u16 *)(a + 0x4E) >> 2) & 0x1);
+    break;
+        case 171:
+            sum += (*(u16 *)(a + 0x4E) & 0x1);
+    break;
+        case 172:
+            sum += ((*(u16 *)(a + 0x4E) >> 1) & 0x1);
+    break;
+        case 173:
+            count++;
+    sum += *(s32 *)(a + 0x344);
+    break;
+        case 174:
+            count++;
+    sum += *(u16 *)(a + 0x348);
+    break;
+        case 175:
+            count++;
+    sum += *(s32 *)(a + 0x34C);
+    break;
+        case 176:
+            count++;
+    sum += *(s32 *)(a + 0x350);
+    break;
+        case 177:
+            count++;
+    sum += *(u8 *)(a + 0x354);
+    break;
+        case 178:
+            count++;
+    sum += *(u8 *)(a + 0x355);
+    break;
+        case 179:
+            count++;
+    sum += *(s32 *)(a + 0x320);
+    break;
+        case 180:
+            sum = *(u16 *)(a + 0x358);
+    break;
+        case 181:
+            sum = *(u16 *)(a + 0x35A);
+    break;
+        case 182:
+            sum = *(u16 *)(a + 0x35C);
+    break;
+        case 183:
+            sum = *(u16 *)(a + 0x35E);
+    break;
+        case 184:
+            sum = *(u16 *)(a + 0x360);
+    break;
+        case 185:
+            sum = *(u16 *)(a + 0x362);
+    break;
+        case 186:
+            sum = *(u16 *)(a + 0x364);
+    break;
+        case 187:
+            sum = *(u16 *)(a + 0x366);
+    break;
+        case 188:
+            sum = *(u16 *)(a + 0x368);
+    break;
+        case 189:
+            sum = *(u16 *)(a + 0x36A);
+    break;
+        case 190:
+            sum = *(u16 *)(a + 0x36C);
+    break;
+        case 191:
+            sum = *(u16 *)(a + 0x36E);
+    break;
+        case 192:
+            sum += *(u8 *)(p + 0xA6);
+    break;
+        case 193:
+            count++;
+    sum += *(s16 *)(p + 0x546);
+    break;
+        case 194:
+            sum += *(u8 *)(p + 0x517);
+    break;
+        case 195:
+            sum += *(u8 *)(p + 0x54C);
+    break;
+        case 196:
+            sum += *(u8 *)(p + 0x54D);
+    break;
+        case 197:
+            { s32 v = *(u16 *)(p + 0x54E); if (*(u16 *)(p + 0x9E)) v = (v << 8) / *(u16 *)(p + 0x9E); sum += v; } break;
+        case 201:
+            sum += *(s8 *)(p + 0xB9);
+    break;
+        case 202:
+            sum += *(u8 *)(p + 0x12B4);
+    break;
+        case 203:
+            sum += func_001DA8E8(p);
+    break;
+        case 205:
+            sum += *(s8 *)(p + 0x516);
+    break;
+        case 206:
+            sum += (s8)(*(u8 *)(p + 0x2A) ^ 1);
+    break;
+        case 207:
+            sum += *(u8 *)(p + 0xAE);
+    break;
+        case 208:
+            sum += *(u8 *)(p + 0xAF);
+    break;
+        case 209:
+            sum += *(s8 *)(p + 0x3B);
+    break;
+        case 210:
+            sum += *(s8 *)(p + 0x1409);
+    break;
+        case 211:
+            count++;
+    sum += *(u8 *)(p + 0x98);
+    break;
+        case 212:
+            sum += *(s8 *)(p + 0xAD);
+    break;
+        case 213:
+            sum += *(s32 *)(p + 0x13DC);
+    break;
+        case 214:
+            sum += *(s32 *)(p + 0x13E0);
+    break;
+        case 215:
+            sum += *(s32 *)(p + 0x13E4);
+    break;
+        case 216:
+            sum += *(s8 *)(p + 0x153E);
+    break;
+        case 217:
+            sum += *(s8 *)(p + 0x1542);
+    break;
+        case 218:
+            sum += *(s8 *)(p + 0x29);
+    break;
+        case 219:
+            sum += *(s8 *)(p + 0x2C);
+    break;
+        case 220:
+            sum += *(s8 *)(p + 0x2B);
+    break;
+        case 221:
+            sum += *(u8 *)(p + 0x1401);
+    break;
+        case 222:
+            if (*(s32 *)p) sum += func_0011B018(*(s32 *)p);
+    break;
+        case 223:
+            sum += *(s8 *)(p + 0xAB);
+    break;
+        case 224:
+            sum += *(s8 *)(p + 0x1530);
+    break;
+        case 225:
+            sum += func_001F2060(id, i);
+    break;
+        case 226:
+            sum += func_001F2060(id, -1);
+    break;
+        case 227:
+            count++;
+    sum += (s32)(func_001D9F00(id, i, 0) * 100.0f);
+    break;
+        case 228:
+            count++;
+    sum += (s32)(func_001D9F00(id, i, 1) * 100.0f);
+    break;
+        case 229:
+            count++;
+    sum += *(s32 *)(p + 0x790);
+    break;
+        case 230:
+            count++;
+    sum += *(s32 *)(p + 0x794);
+    break;
+        case 231:
+            count++;
+    sum += *(s32 *)(q + 0xA8);
+    break;
+        case 232:
+            count++;
+    sum += *(s32 *)(q + 0xAC);
+    break;
+        case 233:
+            if (*(u8 *)(q + 0xB) == 3 && *(s32 *)(q + 4)) sum++;
+    break;
+        case 234:
+            sum += *(s8 *)(p + 0x1531);
+    break;
+        case 235:
+            sum += *(s8 *)(p + 0x153D);
+    break;
+        case 236:
+            sum += *(s8 *)(p + 0xA7);
+    break;
+        case 237:
+            sum += *(s8 *)(p + 0x153B);
+    break;
+        case 238:
+            sum += *(s8 *)(p + 0x153A);
+    break;
+        case 239:
+            sum += *(s8 *)(p + 0xB8);
+    break;
+        case 240:
+            if (func_001C7948(i) == 1) sum++;
+    break;
+        case 241:
+            if (func_001C7948(i) == 1 || ((s32 (*)(s32))func_001C7A90)(i) == 1) sum++;
+    break;
+        case 242:
+            count++;
+    sum += (s32)((f32 (*)(s32))func_001C7858)(i) * 100;
+    break;
+        case 243:
+            count++;
+    sum += (s32)((f32 (*)(s32))func_001C7900)(i) * 100;
+    break;
+        case 244:
+            count++;
+    sum += (s32)func_001C77C8(i) * 100;
+    break;
+        case 245:
+            count++;
+    sum += (s32)((f32 (*)(s32))func_001C7810)(i) * 100;
+    break;
+        case 246:
+            sum = *(u8 *)(p + 0x592);
+    break;
+        case 247:
+            sum = *(u8 *)(p + 0x593);
+    break;
+        case 248:
+            sum = *(s32 *)(p + 0x614);
+    break;
+        case 249:
+            sum = *(s32 *)(p + 0x60C);
+    break;
+        case 250:
+            sum = *(s32 *)(p + 0x610);
+    break;
+        case 251:
+            sum += func_001D0218(i);
+    break;
+        case 252:
+            sum += *(u8 *)(p + 0xB0);
+    break;
+        case 253:
+            sum += *(u8 *)(p + 0x1398);
+    break;
+        case 254:
+            sum += *(u8 *)(p + 0x1399);
+    break;
+        case 255:
+            sum += *(u8 *)(a + 0x301);
+    break;
+        case 256:
+            sum += *(s8 *)(p + 0x152E);
+    break;
+        case 257:
+            sum += *(s8 *)(p + 0x1532);
+    break;
+        case 258:
+            sum += *(s8 *)(p + 0x1533);
+    break;
+        case 259:
+            sum += *(s8 *)(p + 0x18);
+    break;
+        case 260:
+            sum += *(u8 *)(p + 0xAA);
+    break;
+        case 261:
+            sum += *(u8 *)(p + 0xB1E);
+    break;
+        case 262:
+            sum += *(u8 *)(q + 0x28);
+    break;
+        case 264:
+            sum += *(s8 *)(func_001C5360(i, 0) + 0x1B);
+    break;
+        case 265:
+            sum += *(u16 *)(b + 0x0);
+    break;
+        case 266:
+            sum += *(u16 *)(b + 0x2);
+    break;
+        case 267:
+            sum += *(u16 *)(b + 0x8);
+    break;
+        case 268:
+            sum += *(u8 *)(a + 0x300);
+    break;
+        case 269:
+            if (func_001E1F60(i)) sum++;
+    break;
+        case 270:
+            sum += func_001E1BF8(i);
+    break;
+        case 271:
+            count++;
+    sum += func_001E1C18(func_001E1BF8(i));
+    break;
+        case 272:
+            count++;
+    sum += func_001E1D40(func_001E1BF8(i));
+    break;
+        case 273:
+            if (func_001E1D78(*(u16 *)(p + 0xE))) sum++;
+    break;
+        case 274:
+            if (*(u32 *)(a + 0x5C) >= *(u32 *)(a + 0x2C)) sum++;
+    break;
+        case 275:
+            if (*(u32 *)(a + 0x5C) < (*(u32 *)(a + 0x2C) >> 1)) sum++;
+    break;
+        case 276:
+            if (*(u32 *)(a + 0x5C) < (*(u32 *)(a + 0x2C) >> 2)) sum++;
+    break;
+        case 277:
+            if (*(u32 *)(a + 0x60) >= *(u32 *)(a + 0x30)) sum++;
+    break;
+        case 278:
+            if (!((*(u32 *)(a + 0xDC) >> 2) & 1) && *(u8 *)(a + 0x312)) sum++;
+    break;
+        case 279:
+            sum += *(s8 *)(p + 0x53);
+    break;
+        case 280:
+            sum += *(s8 *)(p + 0x54);
+    break;
+        case 281:
+            sum += *(s8 *)(p + 0x55);
+    break;
+        case 282:
+            sum += (*(u16 *)(a + 0x2F8) & 0x1);
+    break;
+        case 283:
+            sum += ((*(u16 *)(a + 0x2F8) >> 1) & 0x1);
+    break;
+        case 284:
+            sum += ((*(u16 *)(a + 0x2F8) >> 2) & 0x1);
+    break;
+        case 285:
+            sum += ((*(u16 *)(a + 0x2F8) >> 3) & 0x1);
+    break;
+        case 286:
+            sum += ((*(u16 *)(a + 0x2F8) >> 4) & 0x1);
+    break;
+        case 287:
+            sum += ((*(u16 *)(a + 0x2F8) >> 5) & 0x1);
+    break;
+        case 288:
+            sum += ((*(u16 *)(a + 0x2F8) >> 6) & 0x1);
+    break;
+        case 289:
+            sum += ((*(u16 *)(a + 0x2F8) >> 7) & 0x1);
+    break;
+        case 290:
+            sum += ((*(u16 *)(a + 0x2F8) >> 8) & 0x1);
+    break;
+        case 291:
+            sum += ((*(u16 *)(a + 0x2F8) >> 9) & 0x1);
+    break;
+        case 292:
+            sum += ((*(u16 *)(a + 0x2F8) >> 10) & 0x1);
+    break;
+        case 293:
+            sum += ((*(u16 *)(a + 0x2F8) >> 11) & 0x1);
+    break;
+        case 294:
+            sum += ((*(u16 *)(a + 0x2F8) >> 12) & 0x1);
+    break;
+        case 295:
+            sum += ((*(u16 *)(a + 0x2F8) >> 13) & 0x1);
+    break;
+        case 296:
+            sum += ((*(u16 *)(a + 0x2F8) >> 14) & 0x1);
+    break;
+        case 297:
+            sum += (*(u16 *)(a + 0x2F8) >> 15);
+    break;
+        case 298:
+            sum += (*(u16 *)(a + 0x2FA) & 0x1);
+    break;
+        case 299:
+            sum += ((*(u16 *)(a + 0x2FA) >> 1) & 0x1);
+    break;
+        case 300:
+            sum += ((*(u16 *)(a + 0x2FA) >> 2) & 0x1);
+    break;
+        case 301:
+            sum += ((*(u16 *)(a + 0x2FA) >> 3) & 0x1);
+    break;
+        case 302:
+            sum += ((*(u16 *)(a + 0x2FA) >> 4) & 0x1);
+    break;
+        case 303:
+            sum += ((*(u16 *)(a + 0x2FA) >> 5) & 0x1);
+    break;
+        case 304:
+            sum += ((*(u16 *)(a + 0x2FA) >> 6) & 0x1);
+    break;
+        case 305:
+            sum += ((*(u16 *)(a + 0x2FA) >> 7) & 0x1);
+    break;
+        case 306:
+            sum += ((*(u16 *)(a + 0x2FA) >> 8) & 0x1);
+    break;
+        case 307:
+            sum += ((*(u16 *)(a + 0x2FA) >> 9) & 0x1);
+    break;
+        case 308:
+            sum += ((*(u16 *)(a + 0x2FA) >> 10) & 0x1);
+    break;
+        case 309:
+            sum += ((*(u16 *)(a + 0x2FA) >> 11) & 0x1);
+    break;
+        case 310:
+            sum += ((*(u16 *)(a + 0x2FA) >> 12) & 0x1);
+    break;
+        case 311:
+            sum += ((*(u16 *)(a + 0x2FA) >> 13) & 0x1);
+    break;
+        case 312:
+            sum += ((*(u16 *)(a + 0x2FA) >> 14) & 0x1);
+    break;
+        case 313:
+            sum += (*(u16 *)(a + 0x2FA) >> 15);
+    break;
+        case 314:
+            sum += (*(u16 *)(a + 0x2FC) & 0x1);
+    break;
+        case 315:
+            sum += ((*(u16 *)(a + 0x2FC) >> 1) & 0x1);
+    break;
+        case 316:
+            sum += ((*(u16 *)(a + 0x2FC) >> 2) & 0x1);
+    break;
+        case 317:
+            sum += ((*(u16 *)(a + 0x2FC) >> 3) & 0x1);
+    break;
+        case 318:
+            if (!*(s8 *)(p + 0x152C)) break;
+        case 263:
+            if (!func_001C7948(i) && !((s32 (*)(s32))func_001C7A90)(i)) sum++;
+    break;
+        case 319:
+            if (*(s8 *)(p + 0x152C) && !func_001C7948(i) && !((s32 (*)(s32))func_001C7A90)(i) && !((*(u32 *)(a + 0xDC) >> 6) & 1) && !((*(u32 *)(a + 0xDC) >> 7) & 1)) sum++;
+    break;
+        case 320:
+            if (*(s8 *)(p + 0x152C) && !func_001C7948(i) && !((s32 (*)(s32))func_001C7A90)(i) && !((*(u32 *)(a + 0xDC) >> 6) & 1) && !((*(u32 *)(a + 0xDC) >> 7) & 1) && func_001FAF30(i)) sum++;
+    break;
+        case 321:
+            if (*(s8 *)(p + 0x152C) && !((s32 (*)(s32))func_001C7A90)(i) && !((*(u32 *)(a + 0xDC) >> 10) & 1)) sum++;
+    break;
+        case 322:
+            if (*(u32 *)(a + 0xE0) & 0xFF00FF) sum++;
+    break;
+        case 323:
+            if (*(u32 *)(a + 0xE0) & 0xFFFF00) sum++;
+    break;
+        case 324:
+            if (*(s8 *)(a + 0xE4)) { sum++; break; } if (!*(s8 *)(a + 0xE2)) break;
+        case 0:
+            sum++;
+    break;
+        case 325:
+            sum += *(s8 *)(p + 0x1403);
+    break;
+        case 326:
+            sum += *(u8 *)(a + 0x30B);
+    break;
+        case 327:
+            if (func_001C7AC0(i)) sum++;
+    break;
+        case 328:
+            sum += *(s8 *)(p + 0x7D9);
+    break;
+        case 329:
+            sum += *(s8 *)(p + 0x34);
+    break;
+        case 330:
+            sum += *(s8 *)(p + 0xBD);
+    break;
+        case 331:
+            sum += *(s8 *)(p + 0x26);
+    break;
+        case 332:
+            sum += *(s8 *)(p + 0x32);
+    break;
+        case 333:
+            sum += (*(u8 *)(p + 0xAC) & 0x1);
+    break;
+        case 334:
+            sum += (*(u8 *)(p + 0xAC) & 0x2);
+    break;
+        case 335:
+            sum += func_001FAF30(i);
+    break;
+        case 336:
+            sum += *(u8 *)(p + 0x12B3);
+    break;
+        case 337:
+            sum += *(u16 *)(p + 0x140A);
+    break;
+        case 338:
+            sum += *(u16 *)(p + 0x140C);
+    break;
+        case 339:
+            sum += *(u8 *)(p + 0x1536);
+    break;
+        case 340:
+            sum += *(u8 *)(p + 0x1537);
+    break;
+        case 341:
+            sum += *(u16 *)(p + 0x9E);
+    break;
+        case 342:
+            sum += *(u8 *)(p + 0xA1);
+    break;
+        case 343:
+            sum += func_001D3E38(i, 0xFF, 0, 1);
+    break;
+        case 344:
+            sum += *(u8 *)(p + 0x12B0);
+    break;
+        case 345:
+            sum += *(s32 *)(p + 0xC4);
+    break;
+        case 346:
+            sum += func_001DA8E8(p);
+    break;
+        case 347:
+            sum += func_001DA8E8(p);
+    break;
+        case 348:
+            if (func_002037A0(i, func_001CA450(i))) sum++;
+    break;
+        case 349:
+            sum += *(s8 *)(p + 0x3B);
+    break;
+        case 350:
+            sum += *(u8 *)(p + 0xBA);
+    break;
+        case 351:
+            sum += *(s8 *)(p + 0x4B);
+    break;
+        case 352:
+            sum += *(s8 *)(p + 0x153C);
+    break;
+        case 353:
+            sum += *(u8 *)(a + 0x254);
+    break;
+        case 354:
+            if (func_001CE798(*(u16 *)(b + 2), 1)) sum++;
+    break;
+        case 355:
+            sum += *(s32 *)(p + 0xC8);
+    break;
+        case 356:
+            count++;
+    sum += *(s32 *)(a + 0x28);
+    break;
+        case 357:
+            if (sum < *(s32 *)(a + 0x28)) sum = *(s32 *)(a + 0x28);
+    break;
+        case 358:
+            sum += *(u8 *)(p + 0xC27);
+    break;
+        case 359:
+            sum += *(s32 *)(p + 0x7E0);
+    break;
+        case 198: case 199: case 200: case 204: break;
+        }
+    }
+    if (count > 0) sum = sum / count;
+    else count = sum;
+    if (out) *out = sum;
+    return count;
+}
 
 s32 func_001DBCE0(s32 a, s32 b, s32 c, s32 d) {
     s32 i;
