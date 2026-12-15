@@ -437,4 +437,6 @@ typedef struct {
     u16 a140[0x10];
     u16 a160[8];
 } Unk620;
+/* func_0023AF60 */
+typedef struct { s16 x; s16 y; } P_0023AF60;
 #endif /* COMMON_H */
