@@ -401,4 +401,15 @@ typedef struct {
     s32 f44;
     u8 pad[0x28];
 } S_0023B390;
+/* func_00201508 */
+typedef struct {
+    u8 pad0[0x3A];
+    u16 fl;
+    u8 pad3C[0x20];
+    s16 h[8];
+    f32 a6C[4];
+    f32 p7C[2];
+    f32 l84[2];
+    f32 m8C[2];
+} T201508;
 #endif /* COMMON_H */
