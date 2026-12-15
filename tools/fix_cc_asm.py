@@ -266,6 +266,30 @@ text = SQRTS.sub(lambda m: "%s.word\t0x%08x\t# sqrt.s $f%s,$f%s" % (m.group(1),
                  0x46000004 | (int(m.group(3)) << 16) | (int(m.group(2)) << 6), m.group(2), m.group(3)), text)
 text = GPREL.sub(lambda m: "%s%s\t%s,%%gp_rel(%s%s)($28)" % (m.group(1),
                  {"l.s": "lwc1", "s.s": "swc1"}.get(m.group(2), m.group(2)), m.group(3), m.group(4), m.group(5) or ""), text)
+def pin_gprel_before_jump(lines):
+    """A bare-symbol load (`l.s $f12,D_x`) was a macro to the original gas, which never
+    moves a macro into a following jump's delay slot. After the %gp_rel rewrite it is a
+    plain instruction modern gas would swap into that slot: pin it (func_001059F8)."""
+    out, i, noreorder = [], 0, False
+    while i < len(lines):
+        s = lines[i].strip()
+        if s.startswith(".set") and s.endswith("noreorder"):
+            noreorder = True
+        elif s.startswith(".set") and s.endswith("reorder"):
+            noreorder = False
+        if not noreorder and re.match(r"\s+(lwc1|lw)\s+\S+,%gp_rel\(", lines[i]):
+            j = i + 1
+            while j < len(lines) and lines[j].strip().startswith("#"):
+                j += 1
+            if j < len(lines) and re.match(r"\s+(jal|j|jr|jalr)\s", lines[j]):
+                out += ["\t.set\tnoreorder", lines[i], "\t.set\treorder"]
+                i += 1
+                continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+
 ASM_DIR = Path(__file__).resolve().parent.parent / "asm/nonmatchings/main"
 
 
@@ -478,4 +502,4 @@ def expand_lid(lines):
     return res
 
 
-p.write_text("\n".join(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_la(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n"))))))))))))
+p.write_text("\n".join(pin_gprel_before_jump(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_la(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n")))))))))))))
