@@ -127,6 +127,12 @@ def no_mtc1_nop(lines):
                 out += ["\t.set\tnoreorder"] + lines[i:j + 1] + ["\t.set\treorder"]
                 i = j + 1
                 continue
+            if u and not re.match(r"(j|jal|jr|b\w*)$", u.group(1)):
+                # first loop instruction is not an FPU use: gas would still pad the
+                # aligned label with hazard nops; the original has none (func_002F2C28)
+                out += ["\t.set\tnoreorder"] + lines[i:j] + ["\t.set\treorder"]
+                i = j
+                continue
         if (m or re.match(r"\s+li\.s\s", lines[i])) and not n and i + 1 < len(lines) and "# cvt.w.s" in lines[i + 1] \
                 and lines[i + 1].strip().startswith(".word"):
             # gas puts a hazard nop before the cvt.w.s .word after any mtc1 (func_0029EBB0)
@@ -213,6 +219,18 @@ def no_fcmp_nop(lines):
             noreorder = True
         elif s.startswith(".set") and s.endswith("reorder"):
             noreorder = False
+        if noreorder and re.match(r"\s+c\.[a-z]+\.s\s", lines[i]) and i + 1 < len(lines) \
+                and lines[i + 1].strip() == ".set\treorder":
+            # compare closing another rule's noreorder block (mtc1 $0 + c.eq.s): pull the
+            # branch in too, else gas puts a hazard nop between them (func_0026B100)
+            j = i + 2
+            while j < len(lines) and lines[j].strip().startswith("#"):
+                j += 1
+            if j < len(lines) and re.match(r"\s+bc1[tf]\s", lines[j]):
+                out += [lines[i], lines[j], "\tnop", lines[i + 1]]
+                noreorder = False
+                i = j + 1
+                continue
         if not noreorder and re.match(r"\s+c\.[a-z]+\.s\s", lines[i]):
             j = i + 1
             while j < len(lines) and lines[j].strip().startswith("#"):

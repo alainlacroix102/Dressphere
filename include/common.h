@@ -328,5 +328,33 @@ static inline f32 DegToRadWrap(f32 d) {
 /* Integer clamp, inlined into the script-value writers (func_0014A758, func_0014A880) */
 static inline s32 clamp_s32(s32 v, s32 lo, s32 hi) { if (v < lo) v = lo; if (v > hi) v = hi; return v; }
 /* IOP/SIF DMA request slot table entry (D_005B4BD0; func_00320F20) */
-typedef struct { s32 x0; s32 *buf; s32 dst; s32 id; u8 pad[0xC]; } E_005B4BD0;
+typedef struct { s32 x0; s32 *buf; s32 dst; s32 id; s32 x10; u8 pad[8]; } E_005B4BD0;
+/* func_00183C88 */
+typedef struct { u8 pad[0x10]; S64x8 m; S16_001599A8 v50; S16_001599A8 v60; u8 pad70[0x16]; u16 x86; u8 pad88[0x38]; } E_00183C88;
+/* func_00207710 */
+typedef union { u64 d; s32 w[2]; } U8_00207710;
+/* func_0020E3E0 */
+typedef union { u64 d; s32 w[2]; } U8_0020E3E0;
+/* func_002752A8 */
+typedef struct {
+    s32 x0;
+    u8 **x4;
+    u8 *x8;
+    s32 xC;
+    s32 x10;
+    u64 *x14;
+    s64 x18;
+    s64 x20;
+    s32 x28;
+} S_002752A8;
+/* func_00321820 */
+typedef struct { u8 pad[0x30]; u8 e[9][4]; u8 pad2[0x40]; } P_00321550b;
+/* func_00321940 */
+typedef struct { u8 pad[0x40]; u8 e[9][4]; u8 pad2[0x40]; } P_00321550;
+/* func_002208E8 */
+typedef struct {
+    u8 pad[6];
+    u16 v[4];
+    u8 rest[6];
+} Unk0053C5F8;
 #endif /* COMMON_H */
