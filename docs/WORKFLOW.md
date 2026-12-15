@@ -145,8 +145,13 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
   `x` last, compute the offset into a block-scoped temp first (`s32 t = ...; f(x + t)`).
 - A symbol address loaded straight into an argument register comes out of cc1 as `la`;
   `fix_cc_asm.py` expands it to `lui`/`addiu` like the original assembler (gas would use `daddiu`).
-- A frame 16 bytes larger with an unused slot *after* the address-taken int slots is still
-  unexplained (func_00243890; near-match kept untracked in `wip/`).
+- A frame 16 bytes larger with an unused slot *after* the address-taken int slots: add a dead
+  address-taken local and assign its address to a pointer just before the pointer's real
+  assignment, placed after the last address-taken int in source order
+  (`s32 pad; ... e = (u8 *)&pad; e = f(...);`). The address survives until purge_addressof, so
+  the slot is allocated, then the dead store is deleted (func_00243890). An unused array or
+  `volatile` local gets the size right but puts the slot *before* the int slots; `(void)&pad`
+  and `if (0)` tests are removed too early to create a slot.
 
 ## Small data (`%gp_rel`)
 
