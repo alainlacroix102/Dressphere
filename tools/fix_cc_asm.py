@@ -50,6 +50,7 @@ Usage: tools/fix_cc_asm.py file.s   (edits in place)
 import re
 import struct
 import sys
+import subprocess
 from pathlib import Path
 
 MOVE = re.compile(r"^(\s+)move\t(\$\w+),(\$\w+)", re.M)
@@ -297,9 +298,21 @@ def literal_pool(name):
     """Symbols the original function loads through $at (`lui $1,%hi(D_x)`), in order:
     the old assembler's literal pool for li.d constants it could not build inline."""
     f = ASM_DIR / f"{name}.s"
-    if not f.exists():
-        return []
-    return re.findall(r"lui\s+\$1, %hi\((D_[0-9A-F]+)\)", f.read_text())
+    if f.exists():
+        t = f.read_text()
+    else:
+        # a function that is only an `alabel` inside another function's .s file
+        # (one INCLUDE_ASM covering several functions, e.g. func_00199F78)
+        hits = subprocess.run(["grep", "-l", "-F", f"alabel {name}", "-r", str(ASM_DIR)],
+                              capture_output=True, text=True).stdout.split()
+        if not hits:
+            return []
+        t = Path(hits[0]).read_text()
+        t = t[t.find(f"alabel {name}"):]
+        e = t.find("alabel", len("alabel"))
+        if e > 0:
+            t = t[:e]
+    return re.findall(r"lui\s+\$1, %hi\((D_[0-9A-F]+)\)", t)
 
 
 ROM = Path(__file__).resolve().parent.parent / "iso/SLUS_206.72.rom"
