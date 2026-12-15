@@ -412,4 +412,17 @@ typedef struct {
     f32 l84[2];
     f32 m8C[2];
 } T201508;
+/* func_0016E338: block copy */
+typedef struct { u8 b[0x6400]; } B6400_0016E338;
+/* func_002EE888: inlined body of func_002EEFC8 (two scratchpad GIF packets) */
+static inline void spr_tag_002EEFC8(u64 a) {
+    ((U16_00290690 *)((Spr_002F62D8 *)0x70000000)->x8)->d[0] = 0x1400000000000001;
+    ((U16_00290690 *)((Spr_002F62D8 *)0x70000000)->x8)->d[1] = 0;
+    ((Spr_002F62D8 *)0x70000000)->x8 += 0x10;
+    ((U16_00290690 *)((Spr_002F62D8 *)0x70000000)->x8)->d[0] = a;
+    ((U16_00290690 *)((Spr_002F62D8 *)0x70000000)->x8)->d[1] = 0;
+    ((Spr_002F62D8 *)0x70000000)->x8 += 0x10;
+}
+/* func_001A6E00: 13-byte rodata blocks copied to the stack */
+struct T_001A6E00 { s8 b[13]; };
 #endif /* COMMON_H */
