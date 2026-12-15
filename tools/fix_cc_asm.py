@@ -170,6 +170,16 @@ def no_mfc1_nop(lines):
                 out += [lines[j], lines[i]]
                 i = j + 1
                 continue
+            # same, but with a label in between: the original gas reset its hazard
+            # tracking at the label, so no nop there either (func_00134540)
+            k = j
+            while k < len(lines) and is_label(lines[k]):
+                k += 1
+            if k > j and k < len(lines) and lines[k].strip() == ".set\tnoreorder" and k + 1 < len(lines) \
+                    and re.search(re.escape(m.group(1)) + r"\b", lines[k + 1].split(None, 1)[-1]):
+                out += ["\t.set\tnoreorder", lines[i]] + lines[j:k]
+                i = k
+                continue
         if m and not (i >= 1 and "# cvt.w.s" in lines[i - 1]):
             # any mfc1 whose result the next instruction reads (gas adds a nop there)
             j = i + 1

@@ -325,4 +325,8 @@ static inline f32 DegToRadWrap(f32 d) {
     while (r < -3.14159202575683594f) r += 6.28318405151367188f;
     return r;
 }
+/* Integer clamp, inlined into the script-value writers (func_0014A758, func_0014A880) */
+static inline s32 clamp_s32(s32 v, s32 lo, s32 hi) { if (v < lo) v = lo; if (v > hi) v = hi; return v; }
+/* IOP/SIF DMA request slot table entry (D_005B4BD0; func_00320F20) */
+typedef struct { s32 x0; s32 *buf; s32 dst; s32 id; u8 pad[0xC]; } E_005B4BD0;
 #endif /* COMMON_H */
