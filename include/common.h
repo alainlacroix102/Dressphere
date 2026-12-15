@@ -357,4 +357,27 @@ typedef struct {
     u16 v[4];
     u8 rest[6];
 } Unk0053C5F8;
+/* func_002EC9C8 */
+typedef struct { s16 x, y; } Pt_002EC9C8;
+/* func_0033A6D8 */
+typedef struct { s32 *array; s32 count; } FdeVec_0033A6D8;
+/* func_0033A6D8 */
+typedef struct { FdeVec_0033A6D8 linear; FdeVec_0033A6D8 erratic; } FdeAccu_0033A6D8;
+/* func_0033A6D8 */
+typedef struct { u32 pc_begin; u32 pc_end; s32 *fde_begin; s32 **fde_array; s32 count; } FdeObj_0033A6D8;
+/* libgcc2 (gcc 2.95) EH region table types */
+typedef struct exception_table {
+    void *start_region;
+    void *end_region;
+    void *exception_handler;
+    void *match_info;
+} exception_table;
+typedef struct exception_lang_info { s16 language; s16 version; } exception_lang_info;
+typedef struct exception_descriptor {
+    void *runtime_id_field;
+    exception_lang_info lang;
+    exception_table table[1];
+} exception_descriptor;
+typedef void *(*__eh_matcher)(void *, void *, void *);
+typedef struct __eh_info { __eh_matcher match_function; s16 language; s16 version; } __eh_info;
 #endif /* COMMON_H */
