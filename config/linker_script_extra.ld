@@ -1,6 +1,9 @@
 /* Pass this file to the linker with the `-T linker_script_extra.ld` flag */
 ENTRY(_start);
 D_02008D8A = 0x02008D8A;
+D_02004ABC = 0x02004ABC;
+D_02004AC0 = 0x02004AC0;
+D_02004AC4 = 0x02004AC4;
 fptodp = 0x0033A1C8;
 D_02008D88 = 0x02008D88;
 /* EE-GCC soft-float double libcalls (fp-bit.c / libgcc2), used by C written with `double` */

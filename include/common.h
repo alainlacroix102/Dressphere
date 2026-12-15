@@ -439,4 +439,10 @@ typedef struct {
 } Unk620;
 /* func_0023AF60 */
 typedef struct { s16 x; s16 y; } P_0023AF60;
+/* func_00228128 */
+typedef struct { u8 b[0x88]; } S88_00228128;
+/* func_00314340 */
+typedef struct E20_00314340 { u8 b0; u8 b1; u16 h2; u16 h4; u16 h6; u16 h8; u16 hA; u8 c[16]; u16 h1C; u16 h1E; } E20_00314340;
+/* func_00172E20 */
+typedef struct { u8 x[0x1800]; } S1800;
 #endif /* COMMON_H */
