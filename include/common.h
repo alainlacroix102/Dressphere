@@ -380,4 +380,25 @@ typedef struct exception_descriptor {
 } exception_descriptor;
 typedef void *(*__eh_matcher)(void *, void *, void *);
 typedef struct __eh_info { __eh_matcher match_function; s16 language; s16 version; } __eh_info;
+/* func_0030A820: rectangle passed by value */
+typedef struct { s16 x; s16 y; s16 w; s16 h; } R_0030A820;
+/* func_0023B390: stack request block */
+typedef struct {
+    s32 f0;
+    s32 f4;
+    u8 f8;
+    u8 f9;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    u8 *f20;
+    s32 f24[4];
+    s32 f34;
+    s64 f38;
+    s32 f40;
+    s32 f44;
+    u8 pad[0x28];
+} S_0023B390;
 #endif /* COMMON_H */
