@@ -465,4 +465,12 @@ typedef struct {
 typedef struct { s32 sema; s32 *res; s32 n; s8 a[0x400]; s8 b[0x400]; } T_0034FB48;
 /* func_00173D40 */
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; s32 x10; s32 x14; s32 x18; s32 x1C; s32 x20; s32 x24; s32 x28; s32 x2C; u8 x30; s8 x31; u8 x32; u8 x33; u8 x34; u8 pad35[3]; } E_005B7EC0;
+/* func_001F1828 */
+typedef struct { s32 w[0x33]; } Blk_CC_001F1828;
+/* func_00332750 */
+typedef struct { u64 val; u64 mask; } Ent_00475808;
+/* func_00306040 */
+typedef struct { f32 x, y, z, w; } V4f_00306040;
+/* func_00306040 */
+typedef struct { s32 x, y, z, w; } V4i_00306040;
 #endif /* COMMON_H */
