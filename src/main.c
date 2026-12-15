@@ -36453,7 +36453,1114 @@ s32 func_001DA8E8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001DA8F0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DBCE0);
+s32 func_001DBCE0(s32 a, s32 b, s32 c, s32 d) {
+    s32 i;
+    s32 upd;
+    s32 mode;
+    s32 v22;
+    s32 v20;
+    s32 mask;
+    s32 count;
+    s32 flag;
+    s32 f2;
+    u8 *p;
+    u8 *q;
+    u8 *s;
+    u8 *r;
+    u8 *o;
+    
+    count = 0;
+    flag = d & 1;
+    f2 = flag;
+    i = 0;
+    v22 = func_001CAD08(d, 1, 0xFF);
+    v20 = func_001CAD08(d, 0, 0xFF);
+    func_001CAD08(d, 1, 100);
+    mask = func_001C95E0(a & 0xFF, c, 0, 1);
+    for (; i < 31; i++) {
+        mode = 0;
+        upd = 0;
+        if (!((mask >> i) & 1)) continue;
+        p = ((u8 *(*)())func_001C5200)(i);
+        q = ((u8 *(*)())func_001F1E98)(i);
+        s = p + 0x110;
+        r = p + 0x620;
+        o = *(u8 **)p;
+        switch (b) {
+    case 0x1:
+        *(s32 *)(s + 0x5C) = d; mode = 1; if (*(s32 *)(s + 0xF8) & 1) { if (d > 0) { upd = 1; *(u32 *)(s + 0xF8) &= ~1u; } } break;
+    case 0x2:
+        *(s32 *)(s + 0x60) = d;
+    break;
+    case 0x3:
+        *(s32 *)(s + 0x34) = d;
+    upd = 1;
+    break;
+    case 0x4:
+        *(s32 *)(s + 0x38) = d;
+    upd = 1;
+    break;
+    case 0x5:
+        *(u8 *)(s + 0x315) = d;
+    break;
+    case 0x6:
+        *(u8 *)(p + 0x152C) = flag;
+    break;
+    case 0xA:
+        ((s32 (*)())func_001C6860)(i, flag);
+    break;
+    case 0xB:
+        *(u8 *)(s + 0x3E) = v22;
+    func_001FC140(i);
+    break;
+    case 0xC:
+        *(u8 *)(s + 0x3F) = v22;
+    break;
+    case 0xD:
+        *(u8 *)(s + 0x40) = v22;
+    break;
+    case 0xE:
+        *(u8 *)(s + 0x41) = v22;
+    break;
+    case 0xF:
+        *(u8 *)(s + 0x42) = v22;
+    break;
+    case 0x10:
+        *(u8 *)(s + 0x43) = v22;
+    break;
+    case 0x11:
+        *(u8 *)(s + 0x44) = v20;
+    break;
+    case 0x12:
+        *(u8 *)(s + 0x45) = v22;
+    break;
+    case 0x13:
+        *(u8 *)(s + 0x46) = d;
+    break;
+    case 0x14:
+        *(u8 *)(s + 0x47) = d;
+    break;
+    case 0x15:
+        *(u8 *)(s + 0x48) = d;
+    break;
+    case 0x16:
+        *(u8 *)(s + 0x49) = d;
+    break;
+    case 0x17:
+        *(u8 *)(s + 0x4A) = d;
+    break;
+    case 0x18:
+        *(u8 *)(s + 0x4B) = d;
+    break;
+    case 0x19:
+        *(u8 *)(s + 0x4C) = d;
+    break;
+    case 0x1A:
+        *(u8 *)(s + 0x4D) = d;
+    break;
+    case 0x1B:
+        *(u8 *)(s + 0x58) = (*(u8 *)(s + 0x58) & ~(1 << 0)) | (flag << 0);
+    break;
+    case 0x1C:
+        *(u8 *)(s + 0x58) = (*(u8 *)(s + 0x58) & ~(1 << 1)) | (flag << 1);
+    break;
+    case 0x1D:
+        *(u8 *)(s + 0x58) = (*(u8 *)(s + 0x58) & ~(1 << 2)) | (flag << 2);
+    break;
+    case 0x1E:
+        *(u8 *)(s + 0x58) = (*(u8 *)(s + 0x58) & ~(1 << 3)) | (flag << 3);
+    break;
+    case 0x1F:
+        *(u8 *)(s + 0x58) = (*(u8 *)(s + 0x58) & ~(1 << 5)) | (flag << 5);
+    break;
+    case 0x20:
+        *(u8 *)(s + 0x58) = (*(u8 *)(s + 0x58) & ~(1 << 4)) | (flag << 4);
+    break;
+    case 0x21:
+        *(u8 *)(s + 0x59) = (*(u8 *)(s + 0x59) & ~(1 << 0)) | (flag << 0);
+    break;
+    case 0x22:
+        *(u8 *)(s + 0x59) = (*(u8 *)(s + 0x59) & ~(1 << 1)) | (flag << 1);
+    break;
+    case 0x23:
+        *(u8 *)(s + 0x59) = (*(u8 *)(s + 0x59) & ~(1 << 2)) | (flag << 2);
+    break;
+    case 0x24:
+        *(u8 *)(s + 0x59) = (*(u8 *)(s + 0x59) & ~(1 << 3)) | (flag << 3);
+    break;
+    case 0x25:
+        *(u8 *)(s + 0x59) = (*(u8 *)(s + 0x59) & ~(1 << 5)) | (flag << 5);
+    break;
+    case 0x26:
+        *(u8 *)(s + 0x59) = (*(u8 *)(s + 0x59) & ~(1 << 4)) | (flag << 4);
+    break;
+    case 0x27:
+        *(u8 *)(s + 0x5A) = (*(u8 *)(s + 0x5A) & ~(1 << 0)) | (flag << 0);
+    break;
+    case 0x28:
+        *(u8 *)(s + 0x5A) = (*(u8 *)(s + 0x5A) & ~(1 << 1)) | (flag << 1);
+    break;
+    case 0x29:
+        *(u8 *)(s + 0x5A) = (*(u8 *)(s + 0x5A) & ~(1 << 2)) | (flag << 2);
+    break;
+    case 0x2A:
+        *(u8 *)(s + 0x5A) = (*(u8 *)(s + 0x5A) & ~(1 << 3)) | (flag << 3);
+    break;
+    case 0x2B:
+        *(u8 *)(s + 0x5A) = (*(u8 *)(s + 0x5A) & ~(1 << 5)) | (flag << 5);
+    break;
+    case 0x2C:
+        *(u8 *)(s + 0x5A) = (*(u8 *)(s + 0x5A) & ~(1 << 4)) | (flag << 4);
+    break;
+    case 0x2D:
+        *(u8 *)(s + 0x5B) = (*(u8 *)(s + 0x5B) & ~(1 << 0)) | (flag << 0);
+    break;
+    case 0x2E:
+        *(u8 *)(s + 0x5B) = (*(u8 *)(s + 0x5B) & ~(1 << 1)) | (flag << 1);
+    break;
+    case 0x2F:
+        *(u8 *)(s + 0x5B) = (*(u8 *)(s + 0x5B) & ~(1 << 2)) | (flag << 2);
+    break;
+    case 0x30:
+        *(u8 *)(s + 0x5B) = (*(u8 *)(s + 0x5B) & ~(1 << 3)) | (flag << 3);
+    break;
+    case 0x31:
+        *(u8 *)(s + 0x5B) = (*(u8 *)(s + 0x5B) & ~(1 << 5)) | (flag << 5);
+    break;
+    case 0x32:
+        *(u8 *)(s + 0x5B) = (*(u8 *)(s + 0x5B) & ~(1 << 4)) | (flag << 4);
+    break;
+    case 0x33:
+        *(s32 *)(s + 0x33C) = d;
+    break;
+    case 0x34:
+        *(u8 *)(p + 0x108) = d;
+    break;
+    case 0x35:
+        *(u8 *)(p + 0x10A) = d;
+    break;
+    case 0x36:
+        *(u8 *)(p + 0x10B) = d & 7;
+    break;
+    case 0x37:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 0)) | (flag << 0);
+    upd = 1;
+    break;
+    case 0x38:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 1)) | (flag << 1);
+    upd = 1;
+    break;
+    case 0x39:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 2)) | (flag << 2);
+    upd = 1;
+    break;
+    case 0x3A:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 3)) | (flag << 3);
+    upd = 1;
+    break;
+    case 0x3B:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 4)) | (flag << 4);
+    upd = 1;
+    break;
+    case 0x3C:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 5)) | (flag << 5);
+    upd = 1;
+    break;
+    case 0x3D:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 6)) | (flag << 6);
+    upd = 1;
+    break;
+    case 0x3E:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 7)) | (flag << 7);
+    upd = 1;
+    break;
+    case 0x3F:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 8)) | (flag << 8);
+    upd = 1;
+    break;
+    case 0x40:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 9)) | (flag << 9);
+    upd = 1;
+    break;
+    case 0x41:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 10)) | (flag << 10);
+    upd = 1;
+    break;
+    case 0x42:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 11)) | (flag << 11);
+    upd = 1;
+    break;
+    case 0x43:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 12)) | (flag << 12);
+    upd = 1;
+    break;
+    case 0x44:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 13)) | (flag << 13);
+    upd = 1;
+    break;
+    case 0x45:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 14)) | (flag << 14);
+    upd = 1;
+    break;
+    case 0x46:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 15)) | (flag << 15);
+    upd = 1;
+    break;
+    case 0x47:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 16)) | (flag << 16);
+    upd = 1;
+    break;
+    case 0x48:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 17)) | (flag << 17);
+    upd = 1;
+    break;
+    case 0x49:
+        *(s32 *)(s + 0xF8) = (*(u32 *)(s + 0xF8) & ~(1u << 18)) | (flag << 18);
+    upd = 1;
+    break;
+    case 0x4A:
+        *(u8 *)(s + 0x15C) = d;
+    upd = 1;
+    break;
+    case 0x4B:
+        *(u8 *)(s + 0x15D) = d;
+    upd = 1;
+    break;
+    case 0x4C:
+        *(u8 *)(s + 0x15E) = d;
+    upd = 1;
+    break;
+    case 0x4D:
+        *(u8 *)(s + 0x15F) = d;
+    upd = 1;
+    break;
+    case 0x4E:
+        *(u8 *)(s + 0x160) = d;
+    upd = 1;
+    break;
+    case 0x4F:
+        *(u8 *)(s + 0x161) = d;
+    upd = 1;
+    break;
+    case 0x50:
+        *(u8 *)(s + 0x162) = d;
+    upd = 1;
+    break;
+    case 0x51:
+        *(u8 *)(s + 0x163) = d;
+    upd = 1;
+    break;
+    case 0x52:
+        *(u8 *)(s + 0x164) = d;
+    upd = 1;
+    break;
+    case 0x53:
+        *(u8 *)(s + 0x165) = d;
+    upd = 1;
+    break;
+    case 0x54:
+        *(u8 *)(s + 0x166) = d;
+    upd = 1;
+    break;
+    case 0x55:
+        *(u8 *)(s + 0x167) = d;
+    upd = 1;
+    break;
+    case 0x56:
+        *(u8 *)(s + 0x169) = d;
+    upd = 1;
+    break;
+    case 0x57:
+        *(u8 *)(s + 0x16A) = d;
+    upd = 1;
+    break;
+    case 0x58:
+        *(u8 *)(s + 0x16B) = d;
+    upd = 1;
+    break;
+    case 0x59:
+        *(u8 *)(s + 0x16C) = d;
+    upd = 1;
+    break;
+    case 0x5A:
+        *(u8 *)(s + 0x16D) = d;
+    upd = 1;
+    break;
+    case 0x5B:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 0)) | (flag << 0);
+    upd = 1;
+    break;
+    case 0x5C:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 1)) | (flag << 1);
+    upd = 1;
+    break;
+    case 0x5D:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 2)) | (flag << 2);
+    upd = 1;
+    break;
+    case 0x5E:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 3)) | (flag << 3);
+    upd = 1;
+    break;
+    case 0x5F:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 4)) | (flag << 4);
+    upd = 1;
+    break;
+    case 0x60:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 5)) | (flag << 5);
+    upd = 1;
+    break;
+    case 0x61:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 6)) | (flag << 6);
+    upd = 1;
+    break;
+    case 0x62:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 7)) | (flag << 7);
+    upd = 1;
+    break;
+    case 0x63:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 8)) | (flag << 8);
+    upd = 1;
+    break;
+    case 0x64:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 9)) | (flag << 9);
+    upd = 1;
+    break;
+    case 0x65:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 10)) | (flag << 10);
+    upd = 1;
+    break;
+    case 0x66:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 11)) | (flag << 11);
+    upd = 1;
+    break;
+    case 0x67:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 12)) | (flag << 12);
+    upd = 1;
+    break;
+    case 0x68:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 13)) | (flag << 13);
+    upd = 1;
+    break;
+    case 0x69:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 14)) | (flag << 14);
+    upd = 1;
+    break;
+    case 0x6A:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 15)) | (flag << 15);
+    upd = 1;
+    break;
+    case 0x6B:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 16)) | (flag << 16);
+    upd = 1;
+    break;
+    case 0x6C:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 17)) | (flag << 17);
+    upd = 1;
+    break;
+    case 0x6D:
+        *(s32 *)(s + 0x1DC) = (*(u32 *)(s + 0x1DC) & ~(1u << 18)) | (flag << 18);
+    upd = 1;
+    break;
+    case 0x6E:
+        *(u8 *)(s + 0x1E0) = d;
+    upd = 1;
+    break;
+    case 0x6F:
+        *(u8 *)(s + 0x1E1) = d;
+    upd = 1;
+    break;
+    case 0x70:
+        *(u8 *)(s + 0x1E2) = d;
+    upd = 1;
+    break;
+    case 0x71:
+        *(u8 *)(s + 0x1E3) = d;
+    upd = 1;
+    break;
+    case 0x72:
+        *(u8 *)(s + 0x1E4) = d;
+    upd = 1;
+    break;
+    case 0x73:
+        *(u8 *)(s + 0x1E5) = d;
+    upd = 1;
+    break;
+    case 0x74:
+        *(u8 *)(s + 0x1E6) = d;
+    upd = 1;
+    break;
+    case 0x75:
+        *(u8 *)(s + 0x1E7) = d;
+    upd = 1;
+    break;
+    case 0x76:
+        *(u8 *)(s + 0x1E8) = d;
+    upd = 1;
+    break;
+    case 0x77:
+        *(u8 *)(s + 0x1E9) = d;
+    upd = 1;
+    break;
+    case 0x78:
+        *(u8 *)(s + 0x1EA) = d;
+    upd = 1;
+    break;
+    case 0x79:
+        *(u8 *)(s + 0x1EB) = d;
+    upd = 1;
+    break;
+    case 0x7A:
+        *(u8 *)(s + 0x1ED) = d;
+    upd = 1;
+    break;
+    case 0x7B:
+        *(u8 *)(s + 0x1EE) = d;
+    upd = 1;
+    break;
+    case 0x7C: case 0xA8:
+        *(u8 *)(s + 0x1EF) = d;
+    upd = 1;
+    break;
+    case 0x7D: case 0xA7:
+        *(u8 *)(s + 0x1F0) = d;
+    upd = 1;
+    break;
+    case 0x7E: case 0xA6:
+        *(u8 *)(s + 0x1F1) = d;
+    upd = 1;
+    break;
+    case 0x7F:
+        *(u8 *)(s + 0xAC) = v20;
+    break;
+    case 0x80:
+        *(u8 *)(s + 0xAD) = v20;
+    break;
+    case 0x81:
+        *(u8 *)(s + 0xAE) = v20;
+    break;
+    case 0x82:
+        *(u8 *)(s + 0xAF) = v20;
+    break;
+    case 0x83:
+        *(u8 *)(s + 0xB0) = v20;
+    break;
+    case 0x84:
+        *(u8 *)(s + 0xB1) = v20;
+    break;
+    case 0x85:
+        *(u8 *)(s + 0xB2) = v20;
+    break;
+    case 0x86:
+        *(u8 *)(s + 0xB3) = v20;
+    break;
+    case 0x87:
+        *(u8 *)(s + 0xB4) = v20;
+    break;
+    case 0x88:
+        *(u8 *)(s + 0xB5) = v20;
+    break;
+    case 0x89:
+        *(u8 *)(s + 0xB6) = v20;
+    break;
+    case 0x8A:
+        *(u8 *)(s + 0xB7) = v20;
+    break;
+    case 0x8B:
+        *(u8 *)(s + 0xB8) = v20;
+    break;
+    case 0x8C:
+        *(u8 *)(s + 0xB9) = v20;
+    break;
+    case 0x8D:
+        *(u8 *)(s + 0xBA) = v20;
+    break;
+    case 0x8E:
+        *(u8 *)(s + 0xBB) = v20;
+    break;
+    case 0x8F:
+        *(u8 *)(s + 0xBC) = v20;
+    break;
+    case 0x90:
+        *(u8 *)(s + 0xBD) = v20;
+    break;
+    case 0x91:
+        *(u8 *)(s + 0xBE) = v20;
+    break;
+    case 0x92:
+        *(u8 *)(s + 0xC4) = v20;
+    break;
+    case 0x93:
+        *(u8 *)(s + 0xC5) = v20;
+    break;
+    case 0x94:
+        *(u8 *)(s + 0xC6) = v20;
+    break;
+    case 0x95:
+        *(u8 *)(s + 0xC7) = v20;
+    break;
+    case 0x96:
+        *(u8 *)(s + 0xC8) = v20;
+    break;
+    case 0x97:
+        *(u8 *)(s + 0xC9) = v20;
+    break;
+    case 0x98:
+        *(u8 *)(s + 0xCA) = v20;
+    break;
+    case 0x99:
+        *(u8 *)(s + 0xCB) = v20;
+    break;
+    case 0x9A:
+        *(u8 *)(s + 0xCC) = v20;
+    break;
+    case 0x9B:
+        *(u8 *)(s + 0xCD) = v20;
+    break;
+    case 0x9C:
+        *(u8 *)(s + 0xCE) = v20;
+    break;
+    case 0x9D:
+        *(u8 *)(s + 0xCF) = v20;
+    break;
+    case 0x9E:
+        *(u8 *)(s + 0xD1) = v20;
+    break;
+    case 0x9F:
+        *(u8 *)(s + 0xD2) = v20;
+    break;
+    case 0xA0:
+        *(u8 *)(s + 0xD3) = v20;
+    break;
+    case 0xA1:
+        *(u8 *)(s + 0xD4) = v20;
+    break;
+    case 0xA2:
+        *(u8 *)(s + 0xD5) = v20;
+    break;
+    case 0xA3:
+        *(u16 *)(s + 0x4E) = (*(u16 *)(s + 0x4E) & ~(1 << 9)) | (flag << 9);
+    break;
+    case 0xA4:
+        *(u16 *)(s + 0x4E) = (*(u16 *)(s + 0x4E) & ~(1 << 8)) | (flag << 8);
+    break;
+    case 0xA5:
+        *(u16 *)(s + 0x4E) = (*(u16 *)(s + 0x4E) & ~(1 << 7)) | (flag << 7);
+    break;
+    case 0xA9:
+        *(u16 *)(s + 0x4E) = (*(u16 *)(s + 0x4E) & ~(1 << 6)) | (f2 << 6);
+    break;
+    case 0xAA:
+        *(u16 *)(s + 0x4E) = (*(u16 *)(s + 0x4E) & ~(1 << 2)) | (flag << 2);
+    break;
+    case 0xAB:
+        *(u16 *)(s + 0x4E) = (*(u16 *)(s + 0x4E) & ~(1 << 0)) | (flag << 0);
+    break;
+    case 0xAC:
+        *(u16 *)(s + 0x4E) = (*(u16 *)(s + 0x4E) & ~(1 << 1)) | (flag << 1);
+    break;
+    case 0xAD:
+        *(s32 *)(s + 0x344) = d;
+    break;
+    case 0xAE:
+        *(u16 *)(s + 0x348) = d;
+    break;
+    case 0xAF:
+        *(s32 *)(s + 0x34C) = d;
+    break;
+    case 0xB0:
+        *(s32 *)(s + 0x350) = d;
+    break;
+    case 0xB1:
+        *(u8 *)(s + 0x354) = d;
+    break;
+    case 0xB2:
+        *(u8 *)(s + 0x355) = d;
+    break;
+    case 0xB3:
+        *(s32 *)(s + 0x320) = d;
+    break;
+    case 0xB4:
+        *(u16 *)(s + 0x358) = d;
+    break;
+    case 0xB5:
+        *(u16 *)(s + 0x35A) = d;
+    break;
+    case 0xB6:
+        *(u16 *)(s + 0x35C) = d;
+    break;
+    case 0xB7:
+        *(u16 *)(s + 0x35E) = d;
+    break;
+    case 0xB8:
+        *(u16 *)(s + 0x360) = d;
+    break;
+    case 0xB9:
+        *(u16 *)(s + 0x362) = d;
+    break;
+    case 0xBA:
+        *(u16 *)(s + 0x364) = d;
+    break;
+    case 0xBB:
+        *(u16 *)(s + 0x366) = d;
+    break;
+    case 0xBC:
+        *(u16 *)(s + 0x368) = d;
+    break;
+    case 0xBD:
+        *(u16 *)(s + 0x36A) = d;
+    break;
+    case 0xBE:
+        *(u16 *)(s + 0x36C) = d;
+    break;
+    case 0xBF:
+        *(u16 *)(s + 0x36E) = d;
+    break;
+    case 0xC0:
+        *(u8 *)(p + 0xA6) = d;
+    break;
+    case 0xC1:
+        *(u16 *)(p + 0x546) = d;
+    break;
+    case 0xC2:
+        *(u8 *)(p + 0x517) = d;
+    break;
+    case 0xC3:
+        *(u8 *)(p + 0x54C) = d;
+    break;
+    case 0xC4:
+        *(u8 *)(p + 0x54D) = d;
+    break;
+    case 0xC5:
+        *(u16 *)(p + 0x54E) = d;
+    break;
+    case 0xC9:
+        *(u8 *)(p + 0xB9) = d;
+    break;
+    case 0xCA:
+        *(u8 *)(p + 0x12B4) = d;
+    break;
+    case 0xCB:
+        *(s32 *)(p + 0x510) = d;
+    break;
+    case 0xCC:
+        func_001EFB08(i, d);
+    break;
+    case 0xCD:
+        *(u8 *)(p + 0x516) = d;
+    break;
+    case 0xCE:
+        func_001C6C10(i, flag ^ 1);
+    break;
+    case 0xCF:
+        *(u8 *)(p + 0xAE) = flag;
+    break;
+    case 0xD0:
+        *(u8 *)(p + 0xAF) = flag;
+    break;
+    case 0xD1:
+        func_001C75A0(p, 0, flag);
+    break;
+    case 0xD2:
+        *(u8 *)(p + 0x1409) = flag;
+    break;
+    case 0xD3:
+        *(u8 *)(p + 0x98) = d;
+    *(u8 *)(p + 0x99) = d;
+    break;
+    case 0xD4:
+        *(u8 *)(p + 0xAD) = func_001C9B48(i, d, 0, 1);
+    break;
+    case 0xD5:
+        *(s32 *)(p + 0x13DC) = d;
+    break;
+    case 0xD6:
+        *(s32 *)(p + 0x13E0) = d;
+    break;
+    case 0xD7:
+        *(s32 *)(p + 0x13E4) = d;
+    break;
+    case 0xD8:
+        *(u8 *)(p + 0x153E) = flag;
+    break;
+    case 0xD9:
+        *(u8 *)(p + 0x1542) = d;
+    break;
+    case 0xDA:
+        func_001C6BF0(i, flag);
+    break;
+    case 0xDB:
+        func_001C6C50(i, flag);
+    break;
+    case 0xDC:
+        func_001C6C30(i, flag);
+    break;
+    case 0xDD:
+        *(u8 *)(p + 0x1401) = d;
+    break;
+    case 0xDE:
+        *(s32 *)(p + 0x141C) = d;
+    if (o) func_0011B0C8(o, d);
+    break;
+    case 0xDF:
+        *(u8 *)(p + 0xAB) = d;
+    break;
+    case 0xE0:
+        *(u8 *)(p + 0x1530) = flag;
+    break;
+    case 0xE5:
+        *(s32 *)(p + 0x790) = d;
+    break;
+    case 0xE6:
+        *(s32 *)(p + 0x794) = d;
+    break;
+    case 0xE7:
+        *(s32 *)(q + 0xA8) = d;
+    break;
+    case 0xE8:
+        *(s32 *)(q + 0xAC) = d;
+    break;
+    case 0xEA:
+        *(u8 *)(p + 0x1531) = flag;
+    break;
+    case 0xEB:
+        *(u8 *)(p + 0x153D) = flag;
+    break;
+    case 0xEC:
+        *(u8 *)(p + 0xA7) = d;
+    break;
+    case 0xED:
+        *(u8 *)(p + 0x153B) = flag;
+    break;
+    case 0xEE:
+        *(u8 *)(p + 0x153A) = flag;
+    break;
+    case 0xEF:
+        *(u8 *)(p + 0xB8) = d;
+    break;
+    case 0xF0:
+        if (flag) { *(s32 *)(s + 0x5C) = 0; mode = 2; } break;
+    case 0xF2:
+        if (o) func_0011A3C8(o, (f32)d / 100.0f / *(f32 *)(p + 0x88));
+    break;
+    case 0xF3:
+        if (o) func_0011A550(o, (f32)d / 100.0f / *(f32 *)(p + 0x84));
+    break;
+    case 0xF4:
+        if (o) func_0011A238(o, (f32)d / 100.0f / *(f32 *)(p + 0x88));
+    break;
+    case 0xF5:
+        if (o) func_0011A6D8(o, (f32)d / 100.0f / *(f32 *)(p + 0x84));
+    break;
+    case 0xF6:
+        *(u8 *)(p + 0x592) = d;
+    break;
+    case 0xF7:
+        *(u8 *)(p + 0x593) = d;
+    break;
+    case 0xF8:
+        *(s32 *)(p + 0x614) = d;
+    break;
+    case 0xF9:
+        *(s32 *)(p + 0x60C) = d;
+    break;
+    case 0xFA:
+        *(s32 *)(p + 0x610) = d;
+    break;
+    case 0xFB:
+        func_001D02E0(i, flag);
+    break;
+    case 0xFC:
+        *(u8 *)(p + 0xB0) = flag;
+    break;
+    case 0xFD:
+        *(u8 *)(p + 0x1398) = d;
+    break;
+    case 0xFE:
+        *(u8 *)(p + 0x1399) = d;
+    break;
+    case 0xFF:
+        *(u8 *)(s + 0x301) = d;
+    break;
+    case 0x100:
+        *(u8 *)(p + 0x152E) = flag;
+    break;
+    case 0x101:
+        *(u8 *)(p + 0x1532) = flag;
+    break;
+    case 0x102:
+        *(u8 *)(p + 0x1533) = flag;
+    break;
+    case 0x103:
+        *(u8 *)(p + 0x18) = flag;
+    break;
+    case 0x104:
+        *(u8 *)(p + 0xAA) = flag;
+    break;
+    case 0x105:
+        *(u8 *)(p + 0xB1E) = flag;
+    break;
+    case 0x106:
+        *(u8 *)(q + 0x28) = d;
+    break;
+    case 0x108:
+        ((u8 *(*)())func_001C5360)(i, 0)[0x1B] = flag;
+    break;
+    case 0x109:
+        *(u16 *)(r + 0x0) = d;
+    break;
+    case 0x10A:
+        *(u16 *)(r + 0x2) = d;
+    break;
+    case 0x10B:
+        *(u16 *)(r + 0x8) = d;
+    break;
+    case 0x10C:
+        *(u8 *)(s + 0x300) = d;
+    break;
+    case 0x10D:
+        func_001E1EB0(i, flag);
+    break;
+    case 0x10E:
+        *(u16 *)(s + 0x52) = d;
+    break;
+    case 0x10F:
+        func_001E1C50(func_001E1BF8(i), d);
+    break;
+    case 0x111:
+        func_001E1D60(*(u16 *)(p + 0xE), flag);
+    break;
+    case 0x116:
+        *(u8 *)(s + 0x312) = flag;
+    break;
+    case 0x117:
+        *(u8 *)(p + 0x53) = flag;
+    break;
+    case 0x118:
+        *(u8 *)(p + 0x54) = flag;
+    break;
+    case 0x119:
+        *(u8 *)(p + 0x55) = flag;
+    break;
+    case 0x11A:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 0)) | (flag << 0);
+    break;
+    case 0x11B:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 1)) | (flag << 1);
+    break;
+    case 0x11C:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 2)) | (flag << 2);
+    break;
+    case 0x11D:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 3)) | (flag << 3);
+    break;
+    case 0x11E:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 4)) | (flag << 4);
+    break;
+    case 0x11F:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 5)) | (flag << 5);
+    break;
+    case 0x120:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 6)) | (flag << 6);
+    break;
+    case 0x121:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 7)) | (flag << 7);
+    break;
+    case 0x122:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 8)) | (flag << 8);
+    break;
+    case 0x123:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 9)) | (flag << 9);
+    break;
+    case 0x124:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 10)) | (flag << 10);
+    break;
+    case 0x125:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 11)) | (flag << 11);
+    break;
+    case 0x126:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 12)) | (flag << 12);
+    break;
+    case 0x127:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 13)) | (flag << 13);
+    break;
+    case 0x128:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 14)) | (flag << 14);
+    break;
+    case 0x129:
+        *(u16 *)(s + 0x2F8) = (*(u16 *)(s + 0x2F8) & ~(1 << 15)) | (flag << 15);
+    break;
+    case 0x12A:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 0)) | (flag << 0);
+    break;
+    case 0x12B:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 1)) | (flag << 1);
+    break;
+    case 0x12C:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 2)) | (flag << 2);
+    break;
+    case 0x12D:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 3)) | (flag << 3);
+    break;
+    case 0x12E:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 4)) | (flag << 4);
+    break;
+    case 0x12F:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 5)) | (flag << 5);
+    break;
+    case 0x130:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 6)) | (flag << 6);
+    break;
+    case 0x131:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 7)) | (flag << 7);
+    break;
+    case 0x132:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 8)) | (flag << 8);
+    break;
+    case 0x133:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 9)) | (flag << 9);
+    break;
+    case 0x134:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 10)) | (flag << 10);
+    break;
+    case 0x135:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 11)) | (flag << 11);
+    break;
+    case 0x136:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 12)) | (flag << 12);
+    break;
+    case 0x137:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 13)) | (flag << 13);
+    break;
+    case 0x138:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 14)) | (flag << 14);
+    break;
+    case 0x139:
+        *(u16 *)(s + 0x2FA) = (*(u16 *)(s + 0x2FA) & ~(1 << 15)) | (flag << 15);
+    break;
+    case 0x13A:
+        *(u16 *)(s + 0x2FC) = (*(u16 *)(s + 0x2FC) & ~(1 << 0)) | (flag << 0);
+    break;
+    case 0x13B:
+        *(u16 *)(s + 0x2FC) = (*(u16 *)(s + 0x2FC) & ~(1 << 1)) | (flag << 1);
+    break;
+    case 0x13C:
+        *(u16 *)(s + 0x2FC) = (*(u16 *)(s + 0x2FC) & ~(1 << 2)) | (flag << 2);
+    break;
+    case 0x13D:
+        *(u16 *)(s + 0x2FC) = (*(u16 *)(s + 0x2FC) & ~(1 << 3)) | (flag << 3);
+    break;
+    case 0x145:
+        *(u8 *)(p + 0x1403) = flag;
+    break;
+    case 0x146:
+        *(u8 *)(s + 0x30B) = flag;
+    break;
+    case 0x148:
+        ((s32 (*)())func_001F0A40)(i, d);
+    break;
+    case 0x149:
+        func_001C7638(i, 0, d);
+    break;
+    case 0x14A:
+        *(u8 *)(p + 0xBD) = d;
+    break;
+    case 0x14B:
+        *(u8 *)(p + 0x26) = d;
+    break;
+    case 0x14C:
+        *(u8 *)(p + 0x32) = flag;
+    break;
+    case 0x14D:
+        if (flag) *(u8 *)(p + 0xAC) |= 1;
+    else *(u8 *)(p + 0xAC) &= ~1;
+    break;
+    case 0x14E:
+        if (flag) *(u8 *)(p + 0xAC) |= 2;
+    else *(u8 *)(p + 0xAC) &= ~2;
+    break;
+    case 0x150:
+        *(u8 *)(p + 0x12B3) = d;
+    break;
+    case 0x151:
+        *(u16 *)(p + 0x140A) = d;
+    break;
+    case 0x152:
+        *(u16 *)(p + 0x140C) = d;
+    break;
+    case 0x153:
+        *(u8 *)(p + 0x1536) = d;
+    break;
+    case 0x154:
+        *(u8 *)(p + 0x1537) = d;
+    break;
+    case 0x155:
+        if (flag) func_001DA8C0(p);
+    else func_001DA8D8(p);
+    break;
+    case 0x156:
+        *(u8 *)(p + 0xA1) = flag;
+    break;
+    case 0x158:
+        *(u8 *)(p + 0x12B0) = d;
+    break;
+    case 0x159:
+        *(s32 *)(p + 0xC4) = d;
+    break;
+    case 0x15A:
+        *(s32 *)(p + 0x510) &= ~d;
+    break;
+    case 0x15B:
+        *(s32 *)(p + 0x510) |= d;
+    break;
+    case 0x15D:
+        if (!flag) flag = *(s8 *)(p + 0x152F) == 0;
+    func_001C75A0(p, 4, flag);
+    break;
+    case 0x15E:
+        *(u8 *)(p + 0xBA) = d;
+    break;
+    case 0x15F:
+        *(u8 *)(p + 0x4B) = d;
+    break;
+    case 0x160:
+        *(u8 *)(p + 0x153C) = flag;
+    break;
+    case 0x161:
+        *(u8 *)(s + 0x254) = d;
+    break;
+    case 0x163:
+        *(s32 *)(p + 0xC8) = d;
+    break;
+    case 0x164: case 0x165:
+        *(s32 *)(s + 0x28) = d;
+    break;
+    case 0x166:
+        *(u8 *)(p + 0xC27) = d;
+    break;
+    case 0x167:
+        *(s32 *)(p + 0x7E0) = d;
+    break;
+    case 0x0: case 0x7: case 0x8: case 0x9: case 0xC6: case 0xC7: case 0xC8: case 0xE1: case 0xE2: case 0xE3: case 0xE4: case 0xE9: case 0xF1: case 0x107: case 0x110: case 0x112: case 0x113: case 0x114: case 0x115: case 0x13E: case 0x13F: case 0x140: case 0x141: case 0x142: case 0x143: case 0x144: case 0x147: case 0x14F: case 0x157: case 0x15C: case 0x162:
+    default:
+        break;
+    
+        }
+        count++;
+        if (upd) {
+            func_001DED28(p, 1);
+            func_001DE838(i, 0xFF, 1, 1);
+            func_001D7EE0(i);
+            func_001FAE38(i, -1);
+        }
+        if (mode) {
+            func_001DE250(i, p, 1);
+            if (mode == 2) func_001F9958(i, i, 1);
+            func_001FAE38(i, -1);
+        }
+    }
+    return count;
+}
 
 f32 func_001DD060(u8 a, u32 b) {
     u8 *p = func_001C5200(a);
