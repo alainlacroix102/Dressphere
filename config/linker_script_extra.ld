@@ -13,6 +13,8 @@ dpmul = 0x003386A8;
 dpdiv = 0x00338950;
 /* sqrtf: GCC inlines sqrt.s and calls the libm wrapper only for NaN results */
 sqrtf = 0x0032CF10;
+/* sqrt: the double builtin is only emitted under this name (func_0029ADC0) */
+sqrt = 0x0032CA98;
 dpcmp = 0x00338BD0;
 litodp = 0x00338C20;
 dptoli = 0x00338CD8;

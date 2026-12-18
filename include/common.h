@@ -25,6 +25,8 @@ typedef struct { s64 d[8]; } S64x8;
 typedef struct { u8 x[0x68]; } S68;
 /* libm sqrtf (func_0032CF10, aliased in linker_script_extra.ld): keeps GCC's inline sqrt.s. */
 f32 sqrtf(f32);
+/* libm sqrt (func_0032CA98, aliased in linker_script_extra.ld): GCC's builtin sqrt, called on doubles. */
+double sqrt(double);
 
 /* 0x20-byte entries of the table at D_00453BB0 (layout partly known) */
 typedef struct { s32 w0; s32 w4; u8 pad8[6]; u16 hE; u8 pad10[0x10]; } S20_453BB0;
@@ -544,4 +546,11 @@ typedef struct {
     s32 cnt;
     RsdPoly_001ADE70 *polys;
 } RsdObj_001ADE70;
+/* func_0029ADC0 */
+typedef struct DbgCam_0029ADC0 {
+    s8 x0; s8 x1; u8 pad2[4]; s16 x6; s16 x8; s16 xA; s8 xC; u8 padD; s8 xE; u8 padF;
+    s8 x10; u8 pad11[4]; s8 x15; u8 pad16[2]; s32 x18; u8 pad1C[0x18]; s32 x34; u8 pad38[6];
+    s8 x3E; s8 x3F; s32 x40; u8 pad44; s8 x45; u8 pad46[4]; s8 x4A; s8 x4B; s8 x4C; s8 x4D; s8 x4E;
+} DbgCam_0029ADC0;
+typedef struct CamObj_0029ADC0 { u8 pad0[0x10]; s16 *tbl[4]; u8 *x20; } CamObj_0029ADC0;
 #endif /* COMMON_H */
