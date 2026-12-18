@@ -78242,7 +78242,126 @@ s32 func_00300368(s8 *a, s8 *b, s32 x, s32 y, s32 v) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00300478);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003008F0);
+static inline void func_003008F0_addcost(s32 mid, s32 n) {
+    ((Dun_003008F0 *)D_0046C7B0)->cost[mid] += n / 4 * 3;
+    ((Dun_003008F0 *)D_0046C7B0)->cost[mid] += n % 4 / 3 * 2;
+    ((Dun_003008F0 *)D_0046C7B0)->cost[mid] += n % 4 % 3 / 2;
+}
+
+void func_003008F0(s8 *grid, s32 a, s32 b) {
+    RoomExits_003008F0 e1;
+    RoomExits_003008F0 e2;
+    s32 ax, bx, len2, len1, m, p, q, ay, by, mid;
+    s32 i, j;
+    s32 x1, y1, x2, y2;
+    
+    if (grid[a] == ' ') return;
+    if (grid[b] == ' ') return;
+    ax = (a % 5) / 2;
+    ay = a / 10;
+    bx = (b % 5) / 2;
+    by = b / 10;
+    mid = (a + b) / 2;
+    func_003015B0(((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].unkC, &e1, ((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].unkA);
+    func_003015B0(((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].unkC, &e2, ((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].unkA);
+    if (ax == bx) {
+        for (i = 0; i < e1.n; i++) {
+            if (e1.dir[i] == 2) { p = i; break; }
+        }
+        if (i == e1.n) func_0033ED50(D_0048A1E0, 0x784);
+        for (i = 0; i < e2.n; i++) {
+            if (e2.dir[i] == 0) { q = i; break; }
+        }
+        if (i == e2.n) func_0033ED50(D_0048A200, 0x78C);
+        x1 = ((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].x + e1.x[p];
+        x2 = ((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].x + e2.x[q];
+        y1 = ((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].y + e1.y[p] + 1;
+        y2 = ((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].y + e2.y[q] - 1;
+        len1 = y2 - y1 + 1;
+        m = func_0033F888() % (y2 - y1 - 1) + y1 + 1;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].x1 = x1;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].y1 = y1;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].x2 = x2;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].y2 = y2;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].m = m;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].dir = 0;
+        if (x2 == x1) {
+            i = len1;
+            func_003008F0_addcost(mid, i);
+        } else {
+            i = m - y1;
+            func_003008F0_addcost(mid, i);
+            i = y2 - m;
+            func_003008F0_addcost(mid, i);
+            i = __builtin_abs(x2 - x1) - 1;
+            func_003008F0_addcost(mid, i);
+        }
+        j = x1;
+        for (i = y1; i < y1 + len1; i++) {
+            func_003014E0(j, i, mid);
+            if (m == i) {
+                if (x1 <= x2) {
+                    for (j = x1;
+    j <= x2;
+    j++) func_003014E0(j, i, mid);
+                } else {
+                    for (j = x2;
+    j <= x1;
+    j++) func_003014E0(j, i, mid);
+                }
+                j = x2;
+            }
+        }
+    } else {
+        for (i = 0; i < e1.n; i++) {
+            if (e1.dir[i] == 1) { p = i; break; }
+        }
+        if (i == e1.n) func_0033ED50(D_0048A220, 0x7CB);
+        for (i = 0; i < e2.n; i++) {
+            if (e2.dir[i] == 3) { q = i; break; }
+        }
+        if (i == e2.n) func_0033ED50(D_0048A240, 0x7D3);
+        y1 = ((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].y + e1.y[p];
+        y2 = ((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].y + e2.y[q];
+        x1 = ((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].x + e1.x[p] + 1;
+        x2 = ((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].x + e2.x[q] - 1;
+        len2 = x2 - x1 + 1;
+        m = func_0033F888() % (x2 - x1 - 1) + x1 + 1;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].x1 = x1;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].y1 = y1;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].x2 = x2;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].y2 = y2;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].m = m;
+        ((Dun_003008F0 *)D_0046C7B0)->corr[mid].dir = 1;
+        if (y2 == y1) {
+            i = len2;
+            func_003008F0_addcost(mid, i);
+        } else {
+            i = m - x1;
+            func_003008F0_addcost(mid, i);
+            i = x2 - m;
+            func_003008F0_addcost(mid, i);
+            i = __builtin_abs(y2 - y1) - 1;
+            func_003008F0_addcost(mid, i);
+        }
+        j = y1;
+        for (i = x1; i < x1 + len2; i++) {
+            func_003014E0(i, j, mid);
+            if (m == i) {
+                if (y1 <= y2) {
+                    for (j = y1;
+    j <= y2;
+    j++) func_003014E0(i, j, mid);
+                } else {
+                    for (j = y2;
+    j <= y1;
+    j++) func_003014E0(i, j, mid);
+                }
+                j = y2;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003014E0);
 

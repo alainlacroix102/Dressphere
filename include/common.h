@@ -481,4 +481,36 @@ typedef struct { s16 x, y, z; } S6_0028A698;
 /* func_00287368 */
 typedef struct { s16 x, y, z; } Key6_00287368;
 typedef struct { s16 id; s16 n; u16 *idx; } KeyEnt_00287368;
+/* func_003008F0 */
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 unk4[3];
+    s16 unkA;
+    s32 unkC;
+} DunRoom_003008F0;
+typedef struct {
+    s16 x1;
+    s16 y1;
+    s16 x2;
+    s16 y2;
+    s16 m;
+    s16 dir;
+    s16 pad[2];
+} DunCorr_003008F0;
+typedef struct {
+    u8 pad[0x4030];
+    u8 cost[28];
+    DunRoom_003008F0 rooms[3][3];
+    DunCorr_003008F0 corr[25];
+} Dun_003008F0;
+typedef struct {
+    u8 unk0;
+    u8 n;
+    u8 pad2[0xE];
+    s16 x[8];
+    s16 y[4];
+    s16 dir[4];
+    u8 rest[0x100];
+} RoomExits_003008F0;
 #endif /* COMMON_H */
