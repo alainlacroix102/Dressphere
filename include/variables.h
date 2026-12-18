@@ -111,6 +111,7 @@ extern u8 D_0035C720[];
 extern s32 D_0035CD88;
 extern u8 D_0035CD90[];
 extern s32 D_0035CD94;
+extern s32 D_0035CD98[];
 extern u8 D_0035CDD0[];
 extern u8 D_0035CE90[];
 extern u16 D_0035D080[];

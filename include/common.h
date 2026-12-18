@@ -513,4 +513,17 @@ typedef struct {
     s16 dir[4];
     u8 rest[0x100];
 } RoomExits_003008F0;
+/* func_0014E370 */
+typedef struct {
+    u32 b0 : 1;
+    u32 b1 : 1;
+    u32 b2 : 1;
+    u32 b3 : 1;
+    u32 b4 : 6;
+    u32 state : 3;
+    u32 b13 : 9;
+    u32 b22 : 1;
+    u32 b23 : 8;
+    u32 b31 : 1;
+} ScrFlags_0014E370;
 #endif /* COMMON_H */

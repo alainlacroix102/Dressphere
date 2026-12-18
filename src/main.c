@@ -15135,7 +15135,618 @@ void func_0014E228(s32 op, s32 b, u8 *ctx, s32 d) {
     func_0014A438((s32)ctx, d, r);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0014E370);
+s32 func_0014E370(u8 *p, s32 a1, s32 a2) {
+    u8 *ctx;
+    s32 st;
+    s32 run;
+    f32 t;
+    s32 adv;
+    s32 c;
+    s32 f10;
+    s32 ret;
+    s32 cnt;
+    u32 arg;
+    u32 op;
+    s32 a, b;
+    u8 *q;
+    f32 fa;
+    
+    if (!(*(s32 *)(p + 0x34) & 2)) return 0;
+    if (!(*(s32 *)(p + 0x34) & 4)) {
+        if (!(*(s32 *)(p + 0x34) & 0x400000) && func_001460B0()) return 0;
+    }
+    switch (*(u8 *)(*(u8 **)&D_004B0D18 + 3) & 3) {
+    case 1:
+        return 0;
+    case 2:
+        if (*(s32 *)(p + 0x34) >= 0) return 0;
+        break;
+    }
+    st = (s32)(p + 0xC4);
+    ctx = func_00149F60(p, p[0x32]);
+    t = *(f32 *)(p + 0x98);
+    t += func_0014ADB0(p);
+    if (func_0014ADB0(p) >= 1.0f) {
+        run = 1;
+        t -= 1.0f;
+    } else {
+        run = 0;
+    }
+    ret = 0;
+    *(f32 *)(p + 0x98) = t;
+    if (t >= 1.0f) ret = 1;
+    f10 = 1;
+    c = -1;
+    if (a2) ((void (*)(u8 *, u8 *))*(s32 *)(*(u8 **)&D_004B0D18 + 0x58))(p, ctx);
+    loop:
+    switch (ctx[0x1F]) {
+    case 2:
+        if (func_0014FF70(*(u16 *)(ctx + 0x2E), *(u16 *)(ctx + 0x2C))) goto end;
+        ctx[0x1F] = 0;
+        goto loop;
+    case 1: {
+        s32 k = func_0014AD40(p, ctx);
+        if (k == 0) goto end;
+        func_0014FA98(*(u16 *)(p + 0x2E), k);
+        ctx[0x1F] = 0;
+    }
+    case 0:
+        break;
+    default:
+        goto end;
+    }
+    ((ScrFlags_0014E370 *)(p + 0x34))->state = 1;
+    cnt = 0;
+    while (1) {
+        if (++cnt > 0x10000) {
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 5;
+            run = 0;
+            func_00148040((s32)p, 6);
+        }
+        if (a1 == 1) {
+            if (!run) {
+                if (func_0014AD28((void *)st)) f10 = 0;
+                break;
+            }
+        } else if (!run && !func_0014AD28((void *)st)) {
+            break;
+        }
+        op = func_0014A2B0(p, ctx);
+        adv = 1;
+        f10 = 1;
+        arg = op & 0xFFFFFF;
+        op >>= 24;
+    dispatch:
+        switch (op) {
+        case 64: {
+            s32 i;
+            q = *(u8 **)&D_004B0D18 + 0x64;
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 0;
+            adv = 0;
+            run = 0;
+            for (i = 0; i < 4; i++, q += 0x10) {
+                s32 v = func_0014A190(p, ctx);
+                c = q[0xE];
+                if (*(s32 *)q >= 0 && *(s32 *)(q + 8) == v) {
+                    if (q[0xF] != 0 || a1 == 1) {
+                        q[0xF] = 0;
+                        adv = 1;
+                        run = 1;
+                        b = ((s32 (*)(u8))func_0014A238)(c);
+                        arg = func_0014A240(b, (u8 *)func_0014A190(p, ctx)) & 0xFFFFFF;
+                        op = c & 0xFFFFFF7F;
+                        op = (u8)op;
+                        goto dispatch;
+                    }
+                    q[0xF] = 1;
+                    ret |= 0x8000;
+                    a1 = 1;
+                    goto brk;
+                }
+            }
+            break;
+        }
+        case 1:
+            a = func_0014A470((s32)p, st);
+            b = func_0014A470((s32)p, st);
+            if (b || a) b = 1;
+            func_0014A438((s32)p, st, b);
+            break;
+        case 2:
+            a = func_0014A470((s32)p, st);
+            if (!func_0014A470((s32)p, st) || !a) b = 0;
+            else b = 1;
+            func_0014A438((s32)p, st, b);
+            break;
+        case 5:
+            a = func_0014A470((s32)p, st);
+            func_0014A438((s32)p, st, func_0014A470((s32)p, st) & a);
+            break;
+        case 3:
+            a = func_0014A470((s32)p, st);
+            func_0014A438((s32)p, st, func_0014A470((s32)p, st) | a);
+            break;
+        case 4:
+            a = func_0014A470((s32)p, st);
+            func_0014A438((s32)p, st, func_0014A470((s32)p, st) ^ a);
+            break;
+        case 6:
+        case 7:
+            b = 0;
+            if (func_0014A408((s32)p, st)) {
+                a = func_0014A470((s32)p, st);
+                b = func_0014A470((s32)p, st) == a;
+            } else {
+                fa = func_0014A538((s32)p, st);
+                if (fa == func_0014A538((s32)p, st)) b = 1;
+            }
+            func_0014A438((s32)p, st, op == 7 ? !b : b);
+            break;
+        case 8:
+        case 13:
+            b = 0;
+            if (func_0014A408((s32)p, st)) {
+                b = func_0014A470((s32)p, st);
+                b = (u32)b < (u32)func_0014A470((s32)p, st);
+            } else {
+                fa = func_0014A538((s32)p, st);
+                if (fa < func_0014A538((s32)p, st)) b = 1;
+            }
+            func_0014A438((s32)p, st, op == 13 ? !b : b);
+            break;
+        case 9:
+        case 12:
+            b = 0;
+            if (func_0014A408((s32)p, st)) {
+                b = func_0014A470((s32)p, st);
+                b = (u32)b <= (u32)func_0014A470((s32)p, st);
+            } else {
+                fa = func_0014A538((s32)p, st);
+                if (fa <= func_0014A538((s32)p, st)) b = 1;
+            }
+            func_0014A438((s32)p, st, op == 9 ? !b : b);
+            break;
+        case 10:
+        case 15:
+            b = 0;
+            if (func_0014A408((s32)p, st)) {
+                a = func_0014A470((s32)p, st);
+                b = a < func_0014A470((s32)p, st);
+            } else {
+                fa = func_0014A538((s32)p, st);
+                if (fa < func_0014A538((s32)p, st)) b = 1;
+            }
+            func_0014A438((s32)p, st, op == 15 ? !b : b);
+            break;
+        case 11:
+        case 14:
+            b = 0;
+            if (func_0014A408((s32)p, st)) {
+                a = func_0014A470((s32)p, st);
+                b = a <= func_0014A470((s32)p, st);
+            } else {
+                fa = func_0014A538((s32)p, st);
+                if (fa <= func_0014A538((s32)p, st)) b = 1;
+            }
+            func_0014A438((s32)p, st, op == 11 ? !b : b);
+            break;
+        case 16:
+            a = func_0014A470((s32)p, st);
+            func_0014A438((s32)p, st, (func_0014A470((s32)p, st) >> a) & 1);
+            break;
+        case 17:
+            a = func_0014A470((s32)p, st);
+            func_0014A438((s32)p, st, ((func_0014A470((s32)p, st) >> a) & 1) ^ 1);
+            break;
+        case 18:
+            a = func_0014A470((s32)p, st);
+            func_0014A438((s32)p, st, func_0014A470((s32)p, st) << a);
+            break;
+        case 19:
+            a = func_0014A470((s32)p, st);
+            func_0014A438((s32)p, st, func_0014A470((s32)p, st) >> a);
+            break;
+        case 20:
+            if (func_0014A408((s32)p, st)) {
+                a = func_0014A470((s32)p, st);
+                func_0014A438((s32)p, st, func_0014A470((s32)p, st) + a);
+            } else {
+                fa = func_0014A538((s32)p, st);
+                func_0014A3A8((s32)p, st, func_0014A538((s32)p, st) + fa);
+            }
+            break;
+        case 21:
+            if (func_0014A408((s32)p, st)) {
+                a = func_0014A470((s32)p, st);
+                func_0014A438((s32)p, st, func_0014A470((s32)p, st) - a);
+            } else {
+                fa = func_0014A538((s32)p, st);
+                func_0014A3A8((s32)p, st, func_0014A538((s32)p, st) - fa);
+            }
+            break;
+        case 22:
+            if (func_0014A408((s32)p, st)) {
+                a = func_0014A470((s32)p, st);
+                func_0014A438((s32)p, st, func_0014A470((s32)p, st) * a);
+            } else {
+                fa = func_0014A538((s32)p, st);
+                func_0014A3A8((s32)p, st, func_0014A538((s32)p, st) * fa);
+            }
+            break;
+        case 23:
+            if (func_0014A408((s32)p, st)) {
+                a = func_0014A470((s32)p, st);
+                func_0014A438((s32)p, st, func_0014A470((s32)p, st) / a);
+            } else {
+                fa = func_0014A538((s32)p, st);
+                func_0014A3A8((s32)p, st, func_0014A538((s32)p, st) / fa);
+            }
+            break;
+        case 24:
+            a = func_0014A470((s32)p, st);
+            func_0014A438((s32)p, st, func_0014A470((s32)p, st) % a);
+            break;
+        case 25:
+            b = func_0014A470((s32)p, st);
+            if (b) b = 0;
+            else b = 1;
+            func_0014A438((s32)p, st, b);
+            break;
+        case 28:
+            func_0014A438((s32)p, st, ~func_0014A470((s32)p, st));
+            break;
+        case 26:
+            func_0014A3A8((s32)p, st, -func_0014A538((s32)p, st));
+            break;
+        case 34:
+            func_0014AC20((s32)p, st, arg);
+            break;
+        case 39:
+            func_0014AC70((u8 **)p, st, arg);
+            break;
+        case 35:
+            b = func_0014A218((u8 **)p, arg);
+            a = (u32)b >> 28;
+            func_0014A1D8((u8 **)p, arg);
+            func_001482A8((u8 **)p, b);
+            if (a != 6) {
+                b = func_0014A470((s32)p, st);
+                func_0014A758((s32)p, arg, func_0014A470((s32)p, st), b, 0);
+            } else {
+                fa = func_0014A538((s32)p, st);
+                func_0014A880((s32)p, arg, func_0014A470((s32)p, st), fa, 0);
+            }
+            break;
+        case 36:
+            b = func_0014A218((u8 **)p, arg);
+            a = (u32)b >> 28;
+            func_0014A1D8((u8 **)p, arg);
+            func_001482A8((u8 **)p, b);
+            if (a != 6) {
+                b = func_0014A470((s32)p, st);
+                func_0014A758((s32)p, arg, func_0014A470((s32)p, st), b, 1);
+            } else {
+                fa = func_0014A538((s32)p, st);
+                func_0014A880((s32)p, arg, func_0014A470((s32)p, st), fa, 1);
+            }
+            break;
+        case 31:
+            func_0014AC18((s32)p, st, arg);
+            break;
+        case 32:
+            b = func_0014A218((u8 **)p, arg);
+            a = (u32)b >> 28;
+            func_0014A1D8((u8 **)p, arg);
+            func_001482A8((u8 **)p, b);
+            if (a != 6) {
+                func_0014A758((s32)p, arg, 0, func_0014A470((s32)p, st), 0);
+            } else {
+                func_0014A880((s32)p, arg, 0, func_0014A538((s32)p, st), 0);
+            }
+            break;
+        case 33:
+            b = func_0014A218((u8 **)p, arg);
+            a = (u32)b >> 28;
+            func_0014A1D8((u8 **)p, arg);
+            func_001482A8((u8 **)p, b);
+            if (a != 6) {
+                func_0014A758((s32)p, arg, 0, func_0014A470((s32)p, st), 1);
+            } else {
+                func_0014A880((s32)p, arg, 0, func_0014A538((s32)p, st), 1);
+            }
+            break;
+        case 38:
+            func_0014A3A8((s32)p, st, *(f32 *)(ctx + 0x28));
+            break;
+        case 103: case 104: case 105: case 106: {
+            s32 i = (op - 0x67) * 4;
+            func_0014A438((s32)p, st, *(s32 *)(p + i + 0x48));
+            break;
+        }
+        case 107: case 108: case 109: case 110: case 111:
+        case 112: case 113: case 114: case 115: case 116: {
+            s32 i = (op - 0x6B) * 4;
+            func_0014A3A8((s32)p, st, *(f32 *)(p + i + 0x58));
+            break;
+        }
+        case 89: case 90: case 91: case 92: {
+            s32 v = func_0014A470((s32)p, st);
+            s32 i = (op - 0x59) * 4;
+            *(s32 *)(p + i + 0x48) = v;
+            break;
+        }
+        case 93: case 94: case 95: case 96: case 97:
+        case 98: case 99: case 100: case 101: case 102: {
+            f32 v = func_0014A538((s32)p, st);
+            s32 i = (op - 0x5D) * 4;
+            *(f32 *)(p + i + 0x58) = v;
+            break;
+        }
+        case 117:
+            func_0014A438((s32)p, st, D_0035CD98[arg]);
+            break;
+        case 40:
+            func_0014A438((s32)p, st, *(s32 *)(ctx + 0x20));
+            break;
+        case 41:
+            func_0014A438((s32)p, st, *(s32 *)(ctx + 0x24));
+            break;
+        case 42:
+            *(s32 *)(ctx + 0x20) = func_0014A470((s32)p, st);
+            break;
+        case 44:
+            *(s32 *)(ctx + 0x24) = func_0014A470((s32)p, st);
+            break;
+        case 43:
+            func_0014A438((s32)p, st, func_0014A4D8((s32)p, st));
+            break;
+        case 45: {
+            u8 **pp = (u8 **)p;
+            func_0014A438((s32)p, st, ((s32 *)(pp[1] + *(s32 *)(pp[0] + 0x18)))[arg]);
+            break;
+        }
+        case 46:
+            func_0014A438((s32)p, st, (s16)arg);
+            break;
+        case 47: {
+            u8 **pp = (u8 **)p;
+            func_0014A3A8((s32)p, st, ((f32 *)(pp[1] + *(s32 *)(pp[0] + 0x1C)))[arg]);
+            break;
+        }
+        case 85:
+            *(s32 *)(ctx + 0x20) = func_0014A470((s32)p, st);
+            goto case48;
+        case 86:
+            *(s32 *)(ctx + 0x20) = func_0014A470((s32)p, st);
+        case 49:
+            b = *(s32 *)(ctx + 0x20);
+            if (b != 0) {
+                adv = 0;
+                func_0014A0F8(p, ctx, arg);
+            }
+            break;
+        case 87:
+            *(s32 *)(ctx + 0x20) = func_0014A470((s32)p, st);
+        case 50:
+            b = *(s32 *)(ctx + 0x20);
+            if (b != 0) break;
+        case 48:
+        case48:
+            adv = 0;
+            func_0014A0F8(p, ctx, arg);
+            break;
+        case 51:
+            b = *(s8 *)(ctx + 0x1D);
+            if (b >= 3) {
+                func_00148040((s32)p, 4);
+                break;
+            }
+            {
+                s32 r = func_0014A0E0(p, ctx) + 3;
+                adv = 0;
+                *(s32 *)(ctx + (b << 2)) = r;
+            }
+            *(s16 *)(ctx + (b << 1) + 0x10) = arg;
+            *(s8 *)(ctx + 0x1D) = ++b;
+            func_0014A068(p, ctx, func_00149FC8((u8 **)func_00148118(arg), 0));
+            break;
+        case 52:
+            b = *(s8 *)(ctx + 0x1D);
+            if (b <= 0) {
+                func_00148040((s32)p, 5);
+                break;
+            }
+            b--;
+            adv = 0;
+            func_0014A068(p, ctx, *(s32 *)(ctx + (b << 2)));
+            *(s8 *)(ctx + 0x1D) = b;
+            break;
+        case 53:
+        case 88: {
+            s32 r = 1;
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 1;
+            adv = 0;
+            run = 0;
+            switch (ctx[0x1E]) {
+            case 0:
+                ctx[0x1E] = 1;
+                q = ctx + 0x2C;
+                func_0015A0B8(arg, p, q, st);
+            case 1:
+                q = ctx + 0x2C;
+                r = func_0015A068(arg, (s32)p, (s32)q);
+                if (r & 2) f10 = 0;
+                if (r & 4) run = 1;
+                else run = 0;
+                if (r & 1) {
+                    func_00159FA8(arg, (s32)p, (s32)q, st);
+                    adv = 1;
+                    ctx[0x1E] = 0;
+                    if (op == 0x58) goto case37;
+                }
+                break;
+            }
+            break;
+        }
+        case 37:
+        case37:
+            *(f32 *)(ctx + 0x28) = func_0014A538((s32)p, st);
+            break;
+        case 57: {
+            s32 x = func_0014A470((s32)p, st);
+            b = func_0014A470((s32)p, st);
+            a = func_0014A470((s32)p, st);
+            b = func_00148510(b);
+            if (x != 0 && b >= 0) b = func_0014FE08(*(u16 *)(p + 0x2E), b, 0, a, x);
+            else b = 0;
+            func_0014A438((s32)p, st, b);
+            break;
+        }
+        case 54: case 69: case 70: case 71: case 72: case 73:
+            ((void (*)(u8, u8 *, u8 *, s32))func_0014E228)(op, ctx, p, st);
+            break;
+        case 58: {
+            s32 x = func_0014A470((s32)p, st);
+            s32 y;
+            a = func_0014A470((s32)p, st);
+            y = func_0014A470((s32)p, st);
+            a = func_00148510(a);
+            if (x != 0 && a >= 0) b = func_0014FE08(*(u16 *)(p + 0x2E), a, 1, y, x);
+            else b = 0;
+            func_0014A438((s32)p, st, b);
+            if (b) {
+                q = ctx + 0x2C;
+                ((s16 *)q)[0] = x;
+                ((s16 *)q)[1] = a;
+                ((s16 *)q)[2] = y;
+                ctx[0x1F] = 1;
+            }
+            run = 0;
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 2;
+            break;
+        }
+        case 55: case 74: case 75: case 76: case 77: case 78:
+            run = ((s32 (*)(u8, u8 *, u8 *, s32, s32))func_0014DF18)(op, p, ctx, st, run);
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 2;
+            break;
+        case 59: {
+            s32 x = func_0014A470((s32)p, st);
+            s32 y;
+            a = func_0014A470((s32)p, st);
+            y = func_0014A470((s32)p, st);
+            a = func_00148510(a);
+            if (x != 0 && a >= 0) b = func_0014FE08(*(u16 *)(p + 0x2E), a, 2, y, x);
+            else b = 0;
+            func_0014A438((s32)p, st, b);
+            if (b) {
+                q = ctx + 0x2C;
+                ((s16 *)q)[0] = x;
+                ((s16 *)q)[1] = a;
+                ((s16 *)q)[2] = y;
+                ctx[0x1F] = 1;
+            }
+            run = 0;
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 2;
+            break;
+        }
+        case 56: case 79: case 80: case 81: case 82: case 83:
+            run = ((s32 (*)(u8, u8 *, u8 *, s32, s32))func_0014E0A0)(op, p, ctx, st, run);
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 2;
+            break;
+        case 120:
+            a = func_0014A470((s32)p, st);
+            b = func_00148510(func_0014A470((s32)p, st));
+            if (func_0014FF70(b, a) == 0) break;
+            if (b < 0) break;
+            *(u16 *)(ctx + 0x2E) = b;
+            *(u16 *)(ctx + 0x2C) = a;
+            run = 0;
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 1;
+            ctx[0x1F] = 2;
+            break;
+        case 119:
+            a = func_0014A470((s32)p, st);
+            b = func_0014A470((s32)p, st);
+            if (func_0014FF70(b, a) == 0) break;
+            *(u16 *)(ctx + 0x2E) = b;
+            *(u16 *)(ctx + 0x2C) = a;
+            run = 0;
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 1;
+            ctx[0x1F] = 2;
+            break;
+        case 121:
+            a = func_0014A470((s32)p, st);
+            b = func_0014A470((s32)p, st);
+            func_001478C0(p, func_0014A470((s32)p, st), b, a);
+            break;
+        case 122:
+            b = func_0014A470((s32)p, st);
+            func_0014A438((s32)p, st, func_001518B0(p, func_0014A470((s32)p, st), b));
+            break;
+        case 84:
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 4;
+            run = 0;
+            adv = 0;
+            func_00150658(*(u16 *)(p + 0x2E), 0, 0);
+            break;
+        case 60: {
+            u8 *d = *(u8 **)&D_004B0D18;
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 3;
+            adv = 0;
+            run = 0;
+            if (*(s32 *)(d + 0x28)) ((void (*)(s32, s32))*(s32 *)(d + 0x28))(*(u16 *)(p + 0x2E), op);
+            else func_00150658(*(u16 *)(p + 0x2E), -1, 0);
+            break;
+        }
+        case 61: {
+            s32 v;
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 3;
+            adv = 0;
+            run = 0;
+            v = func_0014A470((s32)p, st);
+            func_00150658(*(u16 *)(p + 0x2E), v, 0);
+            break;
+        }
+        case 62: {
+            u8 *d = *(u8 **)&D_004B0D18;
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 3;
+            adv = 0;
+            run = 0;
+            if (*(s32 *)(d + 0x28)) ((void (*)(s32, s32))*(s32 *)(d + 0x28))(*(u16 *)(p + 0x2E), op);
+            else func_00150658(*(u16 *)(p + 0x2E), -1, 1);
+            break;
+        }
+        case 63: {
+            s32 v;
+            ((ScrFlags_0014E370 *)(p + 0x34))->state = 3;
+            adv = 0;
+            run = 0;
+            v = func_0014A470((s32)p, st);
+            func_00150658(*(u16 *)(p + 0x2E), v, 1);
+            break;
+        }
+        default:
+            func_00148040((s32)p, 7);
+            adv = 0;
+            break;
+        case 0: case 29: case 30: case 118:
+            break;
+        }
+    brk:
+        if (adv) func_0014A2D8(p, ctx, c);
+        c = -1;
+        if (a1 == 1) {
+            if (run) ret |= 0x4000;
+            run = 0;
+            ret &= 0xC000;
+        }
+    }
+    end:
+    ctx = func_00149F60(p, p[0x32]);
+    if (a2) ((void (*)(u8 *, u8 *))*(s32 *)(*(u8 **)&D_004B0D18 + 0x5C))(p, ctx);
+    *(s32 *)(p + 0x34) = (*(s32 *)(p + 0x34) & ~8) | ((f10 & 1) << 3);
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0014F818);
 
