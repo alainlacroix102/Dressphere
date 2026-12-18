@@ -88920,7 +88920,401 @@ s32 func_003445D8(s8 *p0, s32 exp, s32 fmtch) {
     } return p - p0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003446B8);
+extern const s16 D_0048FC90[];
+s32 func_003446B8(NewlibFILE *fp, char *fmt0, char *ap) {
+    char *fmt = fmt0;
+    s32 c;
+    u32 width;
+    char *p;
+    s32 n;
+    s32 flags;
+    char *p0;
+    s32 nassigned;
+    s32 nread;
+    s32 base = 0;
+    s32 nbytes = 1;
+    s32 wc;
+    char *lptr;
+    u64 (*ccfn)() = 0;
+    char ccltab[256];
+    char buf[350];
+    s16 *sp;
+    s32 *ip;
+    f32 *flp;
+    double *ldp;
+    double *dp;
+    s64 *lp;
+    
+    nassigned = 0;
+    nread = 0;
+    while (1) {
+        wc = *fmt;
+        fmt += nbytes;
+        if (wc == 0) return nassigned;
+        if (nbytes == 1 && (D_0048F6A1[wc] & 8)) {
+            while (1) {
+                if (fp->r <= 0 && func_0033F8D8(fp)) return nassigned;
+                if (!(D_0048F6A1[*fp->p] & 8)) break;
+                nread++, fp->r--, fp->p++;
+            }
+            continue;
+        }
+        if (wc != '%') goto literal;
+        width = 0;
+        flags = 0;
+    again:
+        c = *fmt++;
+        switch (c) {
+        case '%':
+        literal:
+            lptr = fmt - nbytes;
+            for (n = 0; n < nbytes; ++n) {
+                if (fp->r <= 0 && func_0033F8D8(fp)) goto input_failure;
+                if (*fp->p != *lptr) goto match_failure;
+                fp->r--, fp->p++;
+                nread++;
+                ++lptr;
+            }
+            continue;
+        case '*':
+            flags |= 8;
+            goto again;
+        case 'l':
+            flags |= 1;
+            goto again;
+        case 'L':
+            flags |= 2;
+            goto again;
+        case 'h':
+            flags |= 4;
+            goto again;
+        case '0': case '1': case '2': case '3': case '4':
+        case '5': case '6': case '7': case '8': case '9':
+            width = width * 10 + c - '0';
+            goto again;
+        case 'D':
+            flags |= 1;
+        case 'd':
+            c = 3;
+            ccfn = (u64 (*)())func_00341F78;
+            base = 10;
+            break;
+        case 'i':
+            c = 3;
+            ccfn = (u64 (*)())func_00341F78;
+            base = 0;
+            break;
+        case 'O':
+            flags |= 1;
+        case 'o':
+            c = 3;
+            ccfn = (u64 (*)())func_00348328;
+            base = 8;
+            break;
+        case 'u':
+            c = 3;
+            ccfn = (u64 (*)())func_00348328;
+            base = 10;
+            break;
+        case 'X':
+        case 'x':
+            flags |= 0x100;
+            c = 3;
+            ccfn = (u64 (*)())func_00348328;
+            base = 16;
+            break;
+        case 'E':
+        case 'G':
+        case 'e':
+        case 'f':
+        case 'g':
+            c = 4;
+            break;
+        case 's':
+            c = 2;
+            break;
+        case '[':
+            fmt = (char *)func_003451C0(ccltab, (u8 *)fmt);
+            flags |= 0x20;
+            c = 1;
+            break;
+        case 'c':
+            flags |= 0x20;
+            c = 0;
+            break;
+        case 'p':
+            flags |= 0x110;
+            c = 3;
+            ccfn = (u64 (*)())func_00348328;
+            base = 16;
+            break;
+        case 'n':
+            if (flags & 8) continue;
+            if (flags & 4) {
+                sp = (ap += 8, *(s16 **)(ap - 8));
+                *sp = nread;
+            } else if (flags & 1) {
+                lp = (ap += 8, *(s64 **)(ap - 8));
+                *lp = nread;
+            } else {
+                ip = (ap += 8, *(s32 **)(ap - 8));
+                *ip = nread;
+            }
+            continue;
+        case '\0':
+            return -1;
+        default:
+            if (D_0048F6A1[c] & 1) flags |= 1;
+            c = 3;
+            ccfn = (u64 (*)())func_00341F78;
+            base = 10;
+            break;
+        }
+    
+        if (fp->r <= 0 && func_0033F8D8(fp)) goto input_failure;
+    
+        if ((flags & 0x20) == 0) {
+            while (D_0048F6A1[*fp->p] & 8) {
+                nread++;
+                if (--fp->r > 0) fp->p++;
+                else if (func_0033F8D8(fp)) goto input_failure;
+            }
+        }
+    
+        switch (c) {
+        case 0:
+            if (width == 0) width = 1;
+            if (flags & 8) {
+                u32 sum = 0;
+                while (1) {
+                    if ((n = fp->r) < width) {
+                        sum += n;
+                        width -= n;
+                        fp->p += n;
+                        if (func_0033F8D8(fp)) {
+                            if (sum == 0) goto input_failure;
+                            break;
+                        }
+                    } else {
+                        sum += width;
+                        fp->r -= width;
+                        fp->p += width;
+                        break;
+                    }
+                }
+                nread += sum;
+            } else {
+                u32 r = func_003469B8((ap += 8, *(u8 **)(ap - 8)), 1, width, fp);
+                if (r == 0) goto input_failure;
+                nread += r;
+                nassigned++;
+            }
+            break;
+        case 1:
+            if (width == 0) width = ~0;
+            if (flags & 8) {
+                n = 0;
+                while (ccltab[*fp->p]) {
+                    n++, fp->r--, fp->p++;
+                    if (--width == 0) break;
+                    if (fp->r <= 0 && func_0033F8D8(fp)) {
+                        if (n == 0) goto input_failure;
+                        break;
+                    }
+                }
+                if (n == 0) goto match_failure;
+            } else {
+                p0 = p = (ap += 8, *(char **)(ap - 8));
+                while (ccltab[*fp->p]) {
+                    fp->r--;
+                    *p++ = *fp->p++;
+                    if (--width == 0) break;
+                    if (fp->r <= 0 && func_0033F8D8(fp)) {
+                        if (p == p0) goto input_failure;
+                        break;
+                    }
+                }
+                n = p - p0;
+                if (n == 0) goto match_failure;
+                *p = 0;
+                nassigned++;
+            }
+            nread += n;
+            break;
+        case 2:
+            if (width == 0) width = ~0;
+            if (flags & 8) {
+                n = 0;
+                while (!(D_0048F6A1[*fp->p] & 8)) {
+                    n++, fp->r--, fp->p++;
+                    if (--width == 0) break;
+                    if (fp->r <= 0 && func_0033F8D8(fp)) break;
+                }
+                nread += n;
+            } else {
+                p0 = p = (ap += 8, *(char **)(ap - 8));
+                while (!(D_0048F6A1[*fp->p] & 8)) {
+                    fp->r--;
+                    *p++ = *fp->p++;
+                    if (--width == 0) break;
+                    if (fp->r <= 0 && func_0033F8D8(fp)) break;
+                }
+                *p = 0;
+                nread += p - p0;
+                nassigned++;
+            }
+            continue;
+        case 3:
+            if (--width > sizeof(buf) - 2) width = sizeof(buf) - 2;
+            width++;
+            flags |= 0x2C0;
+            for (p = buf; width; width--) {
+                c = *fp->p;
+                switch (c) {
+                case '0':
+                    if (base == 0) {
+                        base = 8;
+                        flags |= 0x100;
+                    }
+                    if (flags & 0x200) flags &= ~0x2C0;
+                    else flags &= ~0x1C0;
+                    goto ok;
+                case '1': case '2': case '3': case '4': case '5': case '6': case '7':
+                    base = D_0048FC90[base];
+                    flags &= ~0x1C0;
+                    goto ok;
+                case '8': case '9':
+                    base = D_0048FC90[base];
+                    if (base <= 8) break;
+                    flags &= ~0x1C0;
+                    goto ok;
+                case 'A': case 'B': case 'C': case 'D': case 'E': case 'F':
+                case 'a': case 'b': case 'c': case 'd': case 'e': case 'f':
+                    if (base <= 10) break;
+                    flags &= ~0x1C0;
+                    goto ok;
+                case '+': case '-':
+                    if (flags & 0x40) {
+                        flags &= ~0x40;
+                        goto ok;
+                    }
+                    break;
+                case 'x': case 'X':
+                    if (flags & 0x100 && p == buf + 1) {
+                        base = 16;
+                        flags &= ~0x100;
+                        goto ok;
+                    }
+                    break;
+                }
+                break;
+            ok:
+                *p++ = c;
+                if (--fp->r > 0) fp->p++;
+                else if (func_0033F8D8(fp)) break;
+            }
+            if (flags & 0x80) {
+                if (p > buf) func_00348450(*--p, fp);
+                goto match_failure;
+            }
+            c = p[-1];
+            if (c == 'x' || c == 'X') {
+                --p;
+                func_00348450(c, fp);
+            }
+            if ((flags & 8) == 0) {
+                u64 res;
+                *p = 0;
+                res = (*ccfn)(buf, 0, base);
+                if (flags & 0x10) {
+                    *(ap += 8, *(void ***)(ap - 8)) = (void *)(u32)res;
+                } else if (flags & 4) {
+                    sp = (ap += 8, *(s16 **)(ap - 8));
+                    *sp = res;
+                } else if (flags & 1) {
+                    lp = (ap += 8, *(s64 **)(ap - 8));
+                    *lp = res;
+                } else {
+                    ip = (ap += 8, *(s32 **)(ap - 8));
+                    *ip = res;
+                }
+                nassigned++;
+            }
+            nread += p - buf;
+            break;
+        case 4:
+            if (--width > sizeof(buf) - 2) width = sizeof(buf) - 2;
+            width++;
+            flags |= 0x3C0;
+            for (p = buf; width; width--) {
+                c = *fp->p;
+                switch (c) {
+                case '0': case '1': case '2': case '3': case '4':
+                case '5': case '6': case '7': case '8': case '9':
+                    flags &= ~0xC0;
+                    goto fok;
+                case '+': case '-':
+                    if (flags & 0x40) {
+                        flags &= ~0x40;
+                        goto fok;
+                    }
+                    break;
+                case '.':
+                    if (flags & 0x100) {
+                        flags &= ~0x140;
+                        goto fok;
+                    }
+                    break;
+                case 'e': case 'E':
+                    if ((flags & 0x280) == 0x200) {
+                        flags = (flags & ~0x300) | 0xC0;
+                        goto fok;
+                    }
+                    break;
+                }
+                break;
+            fok:
+                *p++ = c;
+                if (--fp->r > 0) fp->p++;
+                else if (func_0033F8D8(fp)) break;
+            }
+            if (flags & 0x80) {
+                if (flags & 0x200) {
+                    while (p > buf) func_00348450(*--p, fp);
+                    goto match_failure;
+                }
+                c = *--p;
+                if (c != 'e' && c != 'E') {
+                    func_00348450(c, fp);
+                    c = *--p;
+                }
+                func_00348450(c, fp);
+            }
+            if ((flags & 8) == 0) {
+                double res;
+                *p = 0;
+                res = ((double (*)(char *))func_0033C930)(buf);
+                if (flags & 1) {
+                    dp = (ap += 8, *(double **)(ap - 8));
+                    *dp = res;
+                } else if (flags & 2) {
+                    ldp = (ap += 8, *(double **)(ap - 8));
+                    *ldp = res;
+                } else {
+                    flp = (ap += 8, *(f32 **)(ap - 8));
+                    *flp = res;
+                }
+                nassigned++;
+            }
+            nread += p - buf;
+            break;
+        }
+    }
+    input_failure:
+    return nassigned ? nassigned : -1;
+    match_failure:
+    return nassigned;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003451C0);
 
