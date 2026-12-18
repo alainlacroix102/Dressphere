@@ -30124,7 +30124,197 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001AD728);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001ADB18);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001ADE70);
+extern char D_00481690[];
+extern char D_00481710[];
+extern char D_00481718[];
+extern char D_00481720[];
+extern char D_00481750[];
+extern char D_00481778[];
+extern char D_004817E8[];
+extern char D_00481818[];
+s32 func_001AD280(s32 *);
+
+
+
+void func_001ADF28(RsdObj_001ADE70 *a, char *name);
+void func_001AE478(RsdObj_001ADE70 *a, char *name);
+
+void func_001ADE70(RsdObj_001ADE70 *a, char *name) {
+    s8 *ext = (s8 *)func_00340CD0((u8 *)name, '.');
+    if (ext == 0) return;
+    ext++;
+    if (func_00340178(ext, (s8 *)D_00481710) == 0) {
+        func_001ADF28(a, name);
+        return;
+    }
+    if (func_00340178(ext, (s8 *)D_00481718) != 0) return;
+    func_001AE478(a, name);
+}
+
+void func_001ADF28(RsdObj_001ADE70 *a, char *name) {
+    s8 c;
+    s32 h;
+    s32 *r;
+    s32 n;
+    s32 i;
+    s32 j;
+    RsdPoly_001ADE70 *p;
+
+    h = func_001ACA20();
+    if (func_001ACAF8(h, (s32)name) == 0) {
+        if (h) func_001ACA60(h);
+        ((void (*)(char *, ...))func_0019EBA0)(D_00481690, D_00481630, 0x12D);
+        func_0019EBA0(D_00481720);
+        return;
+    }
+    r = (s32 *)func_001ACC10();
+    func_001ACC98(r, h);
+    func_001AD6A0(r, 1);
+    while (*(u8 *)r[1] == '@' || *(u8 *)r[1] == '#') func_001ACEF0(r);
+    n = func_001AD280(r);
+    if (n != a->cnt) ((void (*)(char *, ...))func_0019EBA0)(D_00481750, D_00481778, D_00481630, 0x13C);
+    p = a->polys;
+    for (i = 0; i < n; p++, i++) {
+        func_001AD280(r);
+        func_001AD280(r);
+        func_001AD280(r);
+        func_001AD440((s32)r, (u8 *)&c, 1);
+        func_001ACE80(r);
+        switch (c) {
+        case 'C':
+            p->col[0][0] = func_001AD280(r);
+            p->col[0][1] = func_001AD280(r);
+            p->col[0][2] = func_001AD280(r);
+            p->col[0][3] = 0x80;
+            for (j = 1; j < 4; j++) {
+                p->col[j][0] = p->col[0][0];
+                p->col[j][1] = p->col[0][1];
+                p->col[j][2] = p->col[0][2];
+                p->col[j][3] = p->col[0][3];
+            }
+            break;
+        case 'G':
+            for (j = 0; j < 4; j++) {
+                p->col[j][0] = func_001AD280(r);
+                p->col[j][1] = func_001AD280(r);
+                p->col[j][2] = func_001AD280(r);
+                p->col[j][3] = 0x80;
+            }
+            break;
+        case 'T':
+            p->flags |= 2;
+            p->x24 = func_001AD280(r);
+            for (j = 0; j < 4; j++) {
+                ((s32 *)p)[j * 2 + 12] = func_001AD280(r);
+                ((s32 *)p)[j * 2 + 13] = func_001AD280(r);
+                p->col[j][3] = 0x80;
+                p->col[j][2] = 0x80;
+                p->col[j][1] = 0x80;
+                p->col[j][0] = 0x80;
+            }
+            break;
+        case 'D':
+            p->flags |= 2;
+            p->x24 = func_001AD280(r);
+            for (j = 0; j < 4; j++) {
+                ((s32 *)p)[j * 2 + 12] = func_001AD280(r);
+                ((s32 *)p)[j * 2 + 13] = func_001AD280(r);
+            }
+            p->col[0][0] = func_001AD280(r);
+            p->col[0][1] = func_001AD280(r);
+            p->col[0][2] = func_001AD280(r);
+            p->col[0][3] = 0x80;
+            for (j = 1; j < 4; j++) {
+                p->col[j][0] = p->col[0][0];
+                p->col[j][1] = p->col[0][1];
+                p->col[j][2] = p->col[0][2];
+                p->col[j][3] = p->col[0][3];
+            }
+            break;
+        case 'H':
+            p->flags |= 2;
+            p->x24 = func_001AD280(r);
+            for (j = 0; j < 4; j++) {
+                ((s32 *)p)[j * 2 + 12] = func_001AD280(r);
+                ((s32 *)p)[j * 2 + 13] = func_001AD280(r);
+            }
+            for (j = 0; j < 4; j++) {
+                p->col[j][0] = func_001AD280(r);
+                p->col[j][1] = func_001AD280(r);
+                p->col[j][2] = func_001AD280(r);
+                p->col[j][3] = 0x80;
+            }
+            break;
+        }
+    }
+    if (r) func_001ACC50((s32)r);
+    if (h) func_001ACA60(h);
+}
+
+void func_001AE478(RsdObj_001ADE70 *a, char *name) {
+    s8 c;
+    s32 h;
+    s32 *r;
+    s32 n;
+    s32 i;
+    s32 j;
+    RsdPoly_001ADE70 *p;
+
+    h = func_001ACA20();
+    if (func_001ACAF8(h, (s32)name) == 0) {
+        if (h) func_001ACA60(h);
+        ((void (*)(char *, ...))func_0019EBA0)(D_00481690, D_00481630, 0x1B4);
+        func_0019EBA0(D_004817E8);
+        return;
+    }
+    r = (s32 *)func_001ACC10();
+    func_001ACC98(r, h);
+    func_001AD6A0(r, 1);
+    while (*(u8 *)r[1] == '@' || *(u8 *)r[1] == '#') func_001ACEF0(r);
+    n = func_001AD280(r);
+    if (n != a->cnt) ((void (*)(char *, ...))func_0019EBA0)(D_00481750, D_00481778, D_00481630, 0x1C2);
+    p = a->polys;
+    for (i = 0; i < n; p++, i++) {
+        func_001AD280(r);
+        func_001AD280(r);
+        func_001AD280(r);
+        func_001AD280(r);
+        func_001AD280(r);
+        func_001AD280(r);
+        func_001AD280(r);
+        func_001AD280(r);
+        func_001AD440((s32)r, (u8 *)&c, 1);
+        func_001ACE80(r);
+        if (c == 'H') {
+            p->x24 = func_001AD280(r);
+            for (j = 0; j < 4; j++) {
+                ((s32 *)p)[j * 2 + 12] = func_001AD280(r);
+                ((s32 *)p)[j * 2 + 13] = func_001AD280(r);
+            }
+        } else {
+            p->x24 = -1;
+        }
+        for (j = 0; j < 4; j++) {
+            p->col[j][0] = func_001AD280(r);
+            p->col[j][1] = func_001AD280(r);
+            p->col[j][2] = func_001AD280(r);
+            p->col[j][3] = func_001AD280(r);
+        }
+    }
+    if (r) func_001ACC50((s32)r);
+    if (h) func_001ACA60(h);
+}
+
+s32 func_001AE758(void) {
+    s32 r = func_0019F180(0x50, (s32)D_00481818, 0x1B);
+    func_001AE7C0(r);
+    return r;
+}
+
+void func_001AE790(s32 p) {
+    func_001AE7D0((u8 *)p);
+    func_0019F1F8(p);
+}
 
 void func_001AE7C0(s32 arg0) {
     func_0033EBE0(arg0, 0, 0x50);

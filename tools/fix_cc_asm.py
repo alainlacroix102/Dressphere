@@ -413,6 +413,29 @@ def original_jtbls():
     return _jtbls
 
 
+def func_asm_text(name):
+    """The original asm of one function: its own .s, or, for a function inside a
+    multi-function block (one INCLUDE_ASM covering several functions), the part of the
+    containing block's .s from that function's address on."""
+    f = ASM_DIR / f"{name}.s"
+    if f.exists():
+        return f.read_text()
+    m = re.fullmatch(r"func_([0-9A-F]{8})", name)
+    if not m:
+        return ""
+    addr = int(m.group(1), 16)
+    best = None
+    for g in ASM_DIR.glob("func_*.s"):
+        a = int(g.stem[5:], 16) if re.fullmatch(r"func_[0-9A-F]{8}", g.stem) else -1
+        if a < addr and (best is None or a > best[0]):
+            best = (a, g)
+    if best is None:
+        return ""
+    t = best[1].read_text()
+    k = t.find(" %08X " % addr)
+    return t[k:] if k >= 0 else ""
+
+
 def map_jump_tables(lines):
     """A switch compiled to a jump table: point it at the original table (jtbl_X in the
     split rodata) and define that table's labels at our matching case labels, instead of
@@ -424,8 +447,7 @@ def map_jump_tables(lines):
         m = re.match(r"\s*\.ent\s+(\w+)", l)
         if m:
             func = m.group(1)
-            f = ASM_DIR / f"{func}.s"
-            orig = list(dict.fromkeys(re.findall(r"%hi\((jtbl_[0-9A-F]+)\)", f.read_text()))) if f.exists() else []
+            orig = list(dict.fromkeys(re.findall(r"%hi\((jtbl_[0-9A-F]+)\)", func_asm_text(func))))
         if l.strip() == ".rdata" and orig and i + 2 < len(lines):
             j = i + 1
             while j < len(lines) and not SECTION.match(lines[j]):

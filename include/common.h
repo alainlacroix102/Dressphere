@@ -530,4 +530,18 @@ typedef struct {
 typedef union { u64 d[2]; s32 w[4]; } GifTag_00211C10;
 /* func_001741B8 */
 typedef struct W_001741B8 { u8 pad0[0x28]; s32 x28; s32 x2C; } W_001741B8;
+/* func_001ADE70 */
+typedef struct {
+    s32 flags;
+    u8 pad04[0x20];
+    s32 x24;
+    u8 pad28[8];
+    s32 uv[8];
+    u8 col[4][4];
+} RsdPoly_001ADE70;
+typedef struct {
+    u8 pad00[0x10];
+    s32 cnt;
+    RsdPoly_001ADE70 *polys;
+} RsdObj_001ADE70;
 #endif /* COMMON_H */
