@@ -10120,7 +10120,7 @@ s32 func_00342030(s32);
 s32 func_00342050(s32, s32 *);
 s32 func_00342098(NewlibFILE *, s32, s32);
 s32 func_00342150(NewlibFILE *, s32, s32);
-s32 func_003421C8();
+s32 func_003421C8(u8 *data, NewlibFILE *fp, char *fmt0, u8 *ap);
 s32 func_00342D98(s32, s32 *);
 s32 func_00342DE0(NewlibFILE *, s32, s32);
 s32 func_00342E98(NewlibFILE *, s32, s32);

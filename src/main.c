@@ -87508,7 +87508,426 @@ s32 func_00342150(NewlibFILE *fp, s32 a, s32 b) {
     return func_003421C8(fp->data, fp, a, b);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003421C8);
+s32 func_003421C8(u8 *data, NewlibFILE *fp, char *fmt0, u8 *ap) {
+    char *fmt;
+    s32 ch;
+    s32 n, m;
+    char *cp;
+    NewlibIov *iovp;
+    s32 flags;
+    s32 ret;
+    s32 width;
+    s32 prec;
+    char sign;
+    s32 wc;
+    u64 _uquad;
+    u32 base;
+    s32 dprec;
+    s32 realsz;
+    s32 size;
+    char *xdigs;
+    NewlibUio uio;
+    NewlibIov iov[8];
+    char buf[40];
+    char ox[2];
+    s32 state = 0;
+    
+    if (((fp->flags & 8) == 0 || fp->bf_base == 0) && func_003453B0(fp))
+        return -1;
+    
+    if ((fp->flags & 0x1A) == 0xA && fp->file >= 0)
+        return func_00342098(fp, (s32)fmt0, (s32)ap);
+    
+    fmt = fmt0;
+    uio.uio_iov = iovp = iov;
+    uio.uio_resid = 0;
+    uio.uio_iovcnt = 0;
+    ret = 0;
+    
+    while (1) {
+        cp = fmt;
+        while ((n = func_00347000(D_0047785C, &wc, fmt, D_00477CC0, &state)) > 0) {
+            fmt += n;
+            if (wc == '%') {
+                fmt--;
+                break;
+            }
+        }
+        if ((m = fmt - cp) != 0) {
+            {
+                iovp->iov_base = cp;
+                iovp->iov_len = m;
+                uio.uio_resid += m;
+                iovp++;
+                if (++uio.uio_iovcnt >= 8) {
+                    if (func_00342050((s32)fp, (s32 *)&uio))
+                        goto error;
+                    iovp = iov;
+                }
+            }
+            ret += m;
+        }
+        if (n <= 0)
+            goto done;
+        fmt++;
+    
+        flags = 0;
+        dprec = 0;
+        width = 0;
+        prec = -1;
+        sign = '\0';
+    
+    rflag:  ch = *fmt++;
+    reswitch:
+        switch (ch) {
+        case ' ':
+            if (!sign)
+                sign = ' ';
+            goto rflag;
+        case '#':
+            flags |= 1;
+            goto rflag;
+        case '*':
+            if ((width = (ap += 8, *(s32 *)(ap - 8))) >= 0)
+                goto rflag;
+            width = -width;
+        case '-':
+            flags |= 4;
+            goto rflag;
+        case '+':
+            sign = '+';
+            goto rflag;
+        case '.':
+            if ((ch = *fmt++) == '*') {
+                n = (ap += 8, *(s32 *)(ap - 8));
+                prec = n < 0 ? -1 : n;
+                goto rflag;
+            }
+            n = 0;
+            while ((u32)(ch - '0') <= 9) {
+                n = 10 * n + (ch - '0');
+                ch = *fmt++;
+            }
+            prec = n < 0 ? -1 : n;
+            goto reswitch;
+        case '0':
+            flags |= 0x80;
+            goto rflag;
+        case '1': case '2': case '3': case '4':
+        case '5': case '6': case '7': case '8': case '9':
+            n = 0;
+            do {
+                n = 10 * n + (ch - '0');
+                ch = *fmt++;
+            } while ((u32)(ch - '0') <= 9);
+            width = n;
+            goto reswitch;
+        case 'h':
+            flags |= 0x40;
+            goto rflag;
+        case 'l':
+            if (*fmt == 'l') {
+                fmt++;
+                flags |= 0x20;
+            } else {
+                flags |= 0x10;
+            }
+            goto rflag;
+        case 'q':
+            flags |= 0x20;
+            goto rflag;
+        case 'c':
+            *(cp = buf) = (ap += 8, *(s32 *)(ap - 8));
+            size = 1;
+            sign = '\0';
+            break;
+        case 'D':
+            flags |= 0x10;
+        case 'd':
+        case 'i':
+            _uquad = (flags & 0x10 ? (ap += 8, *(s64 *)(ap - 8)) :
+                      flags & 0x40 ? (s64)(s16)(ap += 8, *(s32 *)(ap - 8)) :
+                      (s64)(ap += 8, *(s32 *)(ap - 8)));
+            if ((s64)_uquad < 0) {
+                _uquad = -_uquad;
+                sign = '-';
+            }
+            base = 1;
+            goto number;
+        case 'n':
+            if (flags & 0x10)
+                *(ap += 8, *(s64 **)(ap - 8)) = ret;
+            else if (flags & 0x40)
+                *(ap += 8, *(s16 **)(ap - 8)) = ret;
+            else
+                *(ap += 8, *(s32 **)(ap - 8)) = ret;
+            continue;
+        case 'O':
+            flags |= 0x10;
+        case 'o':
+            _uquad = (flags & 0x10 ? (ap += 8, *(u64 *)(ap - 8)) :
+                      flags & 0x40 ? (u64)(u16)(ap += 8, *(s32 *)(ap - 8)) :
+                      (u64)(ap += 8, *(u32 *)(ap - 8)));
+            base = 0;
+            goto nosign;
+        case 'p':
+            _uquad = (u64)(s64)(s32)(ap += 8, *(void **)(ap - 8));
+            base = 2;
+            xdigs = D_0048F8B0;
+            flags |= 2;
+            ch = 'x';
+            goto nosign;
+        case 's':
+            if ((cp = (ap += 8, *(char **)(ap - 8))) == 0)
+                cp = D_0048F8C8;
+            if (prec >= 0) {
+                char *p = func_0033E8B8(cp, 0, prec);
+                if (p != 0) {
+                    size = p - cp;
+                    if (size > prec)
+                        size = prec;
+                } else
+                    size = prec;
+            } else
+                size = func_00340740((s32)cp);
+            sign = '\0';
+            break;
+        case 'U':
+            flags |= 0x10;
+        case 'u':
+            _uquad = (flags & 0x10 ? (ap += 8, *(u64 *)(ap - 8)) :
+                      flags & 0x40 ? (u64)(u16)(ap += 8, *(s32 *)(ap - 8)) :
+                      (u64)(ap += 8, *(u32 *)(ap - 8)));
+            base = 1;
+            goto nosign;
+        case 'X':
+            xdigs = D_0048F8D0;
+            goto hex;
+        case 'x':
+            xdigs = D_0048F8B0;
+    hex:        _uquad = (flags & 0x10 ? (ap += 8, *(u64 *)(ap - 8)) :
+                      flags & 0x40 ? (u64)(u16)(ap += 8, *(s32 *)(ap - 8)) :
+                      (u64)(ap += 8, *(u32 *)(ap - 8)));
+            base = 2;
+            if (flags & 1 && _uquad != 0)
+                flags |= 2;
+    nosign:     sign = '\0';
+    number:     if ((dprec = prec) >= 0)
+                flags &= ~0x80;
+            cp = buf + 40;
+            if (_uquad != 0 || prec != 0) {
+                switch (base) {
+                case 0:
+                    do {
+                        *--cp = (_uquad & 7) + '0';
+                        _uquad >>= 3;
+                    } while (_uquad);
+                    if (flags & 1 && *cp != '0')
+                        *--cp = '0';
+                    break;
+                case 1:
+                    while (_uquad >= 10) {
+                        *--cp = (_uquad % 10) + '0';
+                        _uquad /= 10;
+                    }
+                    *--cp = _uquad + '0';
+                    break;
+                case 2:
+                    do {
+                        *--cp = xdigs[_uquad & 15];
+                        _uquad >>= 4;
+                    } while (_uquad);
+                    break;
+                default:
+                    cp = D_0048F8E8;
+                    size = func_00340740((s32)cp);
+                    goto skipsize;
+                }
+            }
+            size = buf + 40 - cp;
+    skipsize:
+            break;
+        default:
+            if (ch == '\0')
+                goto done;
+            cp = buf;
+            *cp = ch;
+            size = 1;
+            sign = '\0';
+            break;
+        }
+    
+        realsz = dprec > size ? dprec : size;
+        if (sign)
+            realsz++;
+        else if (flags & 2)
+            realsz += 2;
+    
+        if ((flags & (4 | 0x80)) == 0)
+            {
+                if ((n = width - realsz) > 0) {
+                    while (n > 16) {
+                        iovp->iov_base = D_0048F890;
+                        iovp->iov_len = 16;
+                        uio.uio_resid += 16;
+                        iovp++;
+                        if (++uio.uio_iovcnt >= 8) {
+                            if (func_00342050((s32)fp, (s32 *)&uio))
+                                goto error;
+                            iovp = iov;
+                        }
+                        n -= 16;
+                    }
+                    iovp->iov_base = D_0048F890;
+                    iovp->iov_len = n;
+                    uio.uio_resid += n;
+                    iovp++;
+                    if (++uio.uio_iovcnt >= 8) {
+                        if (func_00342050((s32)fp, (s32 *)&uio))
+                            goto error;
+                        iovp = iov;
+                    }
+                }
+            }
+    
+        if (sign) {
+            {
+                iovp->iov_base = &sign;
+                iovp->iov_len = 1;
+                uio.uio_resid += 1;
+                iovp++;
+                if (++uio.uio_iovcnt >= 8) {
+                    if (func_00342050((s32)fp, (s32 *)&uio))
+                        goto error;
+                    iovp = iov;
+                }
+            }
+        } else if (flags & 2) {
+            ox[0] = '0';
+            ox[1] = ch;
+            {
+                iovp->iov_base = ox;
+                iovp->iov_len = 2;
+                uio.uio_resid += 2;
+                iovp++;
+                if (++uio.uio_iovcnt >= 8) {
+                    if (func_00342050((s32)fp, (s32 *)&uio))
+                        goto error;
+                    iovp = iov;
+                }
+            }
+        }
+    
+        if ((flags & (4 | 0x80)) == 0x80)
+            {
+                if ((n = width - realsz) > 0) {
+                    while (n > 16) {
+                        iovp->iov_base = D_0048F8A0;
+                        iovp->iov_len = 16;
+                        uio.uio_resid += 16;
+                        iovp++;
+                        if (++uio.uio_iovcnt >= 8) {
+                            if (func_00342050((s32)fp, (s32 *)&uio))
+                                goto error;
+                            iovp = iov;
+                        }
+                        n -= 16;
+                    }
+                    iovp->iov_base = D_0048F8A0;
+                    iovp->iov_len = n;
+                    uio.uio_resid += n;
+                    iovp++;
+                    if (++uio.uio_iovcnt >= 8) {
+                        if (func_00342050((s32)fp, (s32 *)&uio))
+                            goto error;
+                        iovp = iov;
+                    }
+                }
+            }
+    
+        {
+            if ((n = dprec - size) > 0) {
+                while (n > 16) {
+                    iovp->iov_base = D_0048F8A0;
+                    iovp->iov_len = 16;
+                    uio.uio_resid += 16;
+                    iovp++;
+                    if (++uio.uio_iovcnt >= 8) {
+                        if (func_00342050((s32)fp, (s32 *)&uio))
+                            goto error;
+                        iovp = iov;
+                    }
+                    n -= 16;
+                }
+                iovp->iov_base = D_0048F8A0;
+                iovp->iov_len = n;
+                uio.uio_resid += n;
+                iovp++;
+                if (++uio.uio_iovcnt >= 8) {
+                    if (func_00342050((s32)fp, (s32 *)&uio))
+                        goto error;
+                    iovp = iov;
+                }
+            }
+        }
+    
+        {
+            iovp->iov_base = cp;
+            iovp->iov_len = size;
+            uio.uio_resid += size;
+            iovp++;
+            if (++uio.uio_iovcnt >= 8) {
+                if (func_00342050((s32)fp, (s32 *)&uio))
+                    goto error;
+                iovp = iov;
+            }
+        }
+        if (flags & 4)
+            {
+                if ((n = width - realsz) > 0) {
+                    while (n > 16) {
+                        iovp->iov_base = D_0048F890;
+                        iovp->iov_len = 16;
+                        uio.uio_resid += 16;
+                        iovp++;
+                        if (++uio.uio_iovcnt >= 8) {
+                            if (func_00342050((s32)fp, (s32 *)&uio))
+                                goto error;
+                            iovp = iov;
+                        }
+                        n -= 16;
+                    }
+                    iovp->iov_base = D_0048F890;
+                    iovp->iov_len = n;
+                    uio.uio_resid += n;
+                    iovp++;
+                    if (++uio.uio_iovcnt >= 8) {
+                        if (func_00342050((s32)fp, (s32 *)&uio))
+                            goto error;
+                        iovp = iov;
+                    }
+                }
+            }
+    
+        ret += width > realsz ? width : realsz;
+    
+        {
+            if (uio.uio_resid && func_00342050((s32)fp, (s32 *)&uio))
+                goto error;
+            uio.uio_iovcnt = 0;
+            iovp = iov;
+        }
+    }
+    done:
+    {
+        if (uio.uio_resid && func_00342050((s32)fp, (s32 *)&uio))
+            goto error;
+        uio.uio_iovcnt = 0;
+        iovp = iov;
+    }
+    error:
+    return (fp->flags & 0x40) ? -1 : ret;
+}
 
 s32 func_00342D98(s32 a, s32 *p) {
     s32 r;
