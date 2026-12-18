@@ -6190,7 +6190,7 @@ s32 func_002115A0(s32, s32, s32, s32, s32, s32, s32, s32);
 void func_00211728(s32, s32, s32, s32, s32, s32, s32);
 void func_00211788(s32, s32, s32, s32, s32);
 void func_002117D8(s32, s32, s32, s32, s32);
-s32 func_00211C10(s32, s32, s32, s32, s32, s32, s32);
+s32 func_00211C10(s32 p, s32 x, s32 y, s32 z, s32 w, s32 h, s32 mode);
 s32 func_002126C0(s32, s32, s32, s32, s32, s32);
 void func_002126F0(s32, s32, s32, s32, s32);
 void func_00212740(void);

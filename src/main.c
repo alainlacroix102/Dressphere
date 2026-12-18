@@ -48682,7 +48682,217 @@ void func_002117D8(s32 a, s32 b, s32 c, s32 d, s32 e) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00211828);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00211C10);
+s32 func_00211C10(s32 p, s32 x, s32 y, s32 z, s32 w, s32 h, s32 mode) {
+    s32 r[4];
+    s32 g[4];
+    s32 b[4];
+    s32 a;
+    s32 nine;
+    s32 n;
+    u8 *t;
+    s32 w2;
+    s32 i;
+    s32 q;
+    
+    switch (mode) {
+    case 1:
+        func_0021F9B8(0x13B6, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x13B7, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x13B8, &r[2], &g[2], &b[2], &a);
+        n = 1;
+        break;
+    case 2:
+        func_0021F9B8(0x13C1, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x13C2, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x13C3, &r[2], &g[2], &b[2], &a);
+        n = 1;
+        break;
+    case 3:
+        func_0021F9B8(0x1398, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x1399, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x139A, &r[2], &g[2], &b[2], &a);
+        n = 2;
+        break;
+    case 5:
+        func_0021F9B8(0x1398, &r[0], &g[0], &b[0], &a);
+        nine = 1;
+        func_0021F9B8(0x1399, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x139A, &r[2], &g[2], &b[2], &a);
+        n = 2;
+        break;
+    case 10:
+        func_0021F9B8(0x139B, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x139C, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x139D, &r[2], &g[2], &b[2], &a);
+        n = 3;
+        break;
+    case 11:
+        func_0021F9B8(0x139E, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x139F, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x13A0, &r[2], &g[2], &b[2], &a);
+        n = 3;
+        break;
+    case 12:
+        func_0021F9B8(0x13A4, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x13A5, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x13A6, &r[2], &g[2], &b[2], &a);
+        n = 3;
+        break;
+    case 13:
+        func_0021F9B8(0x13A1, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x13A2, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x13A3, &r[2], &g[2], &b[2], &a);
+        n = 3;
+        break;
+    case 14:
+        func_0021F9B8(0x13A7, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x13A8, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x13A9, &r[2], &g[2], &b[2], &a);
+        n = 3;
+        break;
+    case 20:
+        func_0021F9B8(0x13C4, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x13C5, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x13C6, &r[2], &g[2], &b[2], &a);
+        n = 3;
+        break;
+    case 15:
+        func_0021F9B8(0x13CA, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x13CB, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x13CC, &r[2], &g[2], &b[2], &a);
+        n = 3;
+        break;
+    case 16:
+        func_0021F9B8(0x13CE, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x13CF, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x13D0, &r[2], &g[2], &b[2], &a);
+        n = 3;
+        break;
+    case 17:
+        func_0021F9B8(0x13CD, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x13D1, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x13D2, &r[2], &g[2], &b[2], &a);
+        n = 3;
+        break;
+    case 0: case 4: case 6: case 7: case 8: case 9: case 18: case 19:
+    default:
+        func_0021F9B8(0x1391, &r[0], &g[0], &b[0], &a);
+        nine = 0;
+        func_0021F9B8(0x1392, &r[1], &g[1], &b[1], &a);
+        func_0021F9B8(0x1393, &r[2], &g[2], &b[2], &a);
+        n = 1;
+        break;
+    }
+    t = func_00212858(n);
+    if (nine == 0) {
+        for (i = 0; i < 3; i++) {
+            ((u64 *)p)[0] = 0x81AB400000008001;
+            ((u64 *)p)[1] = 0x43431EEE;
+            p += 0x10;
+            ((u64 *)p)[0] = *(u64 *)(t + i * 0x10 + 0x30);
+            ((u64 *)p)[1] = *(u64 *)(t + i * 0x10 + 0x38);
+            p = func_0020D0F8(p + 0x10, 0, 0, 0, 0, 0, 0);
+            p = func_0020CF20(p, 0, 1, 0, 1, 0x80);
+            p = (s32)func_0020D1E0((s32 *)p, r[i], g[i], b[i], (s16)((u16 *)(t + 6))[i] >> 4);
+            switch (i) {
+            case 0:
+                p = (s32)func_0020D188((s32 *)p, t[0], t[3] + y);
+                p = (s32)func_0020D290((u32 *)p, x, y, z);
+                p = (s32)func_0020D188((s32 *)p, t[0] + w, t[3] + h + y);
+                p = (s32)func_0020D290((u32 *)p, x + w, y + h, z);
+                break;
+            case 1:
+                p = (s32)func_0020D188((s32 *)p, t[1], t[4] + h + y);
+                p = (s32)func_0020D290((u32 *)p, x, y, z);
+                p = (s32)func_0020D188((s32 *)p, t[1] + w, t[4] + y);
+                p = (s32)func_0020D290((u32 *)p, x + w, y + h, z);
+                break;
+            case 2:
+                p = (s32)func_0020D188((s32 *)p, t[2] + w, t[5] + y);
+                p = (s32)func_0020D290((u32 *)p, x, y, z);
+                p = (s32)func_0020D188((s32 *)p, t[2], t[5] + h + y);
+                p = (s32)func_0020D290((u32 *)p, x + w, y + h, z);
+                break;
+            }
+        }
+    } else {
+        q = w / 3;
+        {
+            s32 v1;
+            s32 yh;
+            s32 x1;
+            s32 x2;
+            s32 u3;
+            s32 x3;
+            u8 *t3;
+            u16 *t6;
+            u8 *row;
+            s32 u0, v0, u1, u2;
+            x1 = x + q;
+            t3 = t + 3;
+            yh = y + h;
+            t6 = (u16 *)(t + 6);
+            w2 = w - q * 2;
+            x2 = x1 + w2;
+            x3 = x2 + q;
+            for (i = 0, row = t; i < 3; i++) {
+                u0 = t[i];
+                v0 = t3[i] + y;
+                ((u64 *)p)[0] = 0x3100400000000001;
+                ((u64 *)p)[1] = 0xEEE;
+                p += 0x10;
+                ((u64 *)p)[0] = *(u64 *)(row + 0x30);
+                v1 = v0 + h;
+                ((u64 *)p)[1] = *(u64 *)(row + 0x38);
+                u1 = u0 + q;
+                u2 = u1 + w2;
+                u3 = u2 + q;
+                p = func_0020D0F8(p + 0x10, 0, 0, 0, 0, 0, 0);
+                row += 0x10;
+                p = func_0020CF20(p, 0, 1, 0, 1, 0x80);
+                ((GifTag_00211C10 *)p)->d[0] = 0x31AE400000008008;
+                ((GifTag_00211C10 *)p)->d[1] = 0x431;
+                p = (s32)func_0020D1E0((s32 *)(p + 0x10), r[i], g[i], b[i], 0);
+                p = (s32)func_0020D188((s32 *)p, u0, v0);
+                p = (s32)func_0020D290((u32 *)p, x, y, z);
+                p = (s32)func_0020D1E0((s32 *)p, r[i], g[i], b[i], 0);
+                p = (s32)func_0020D188((s32 *)p, u0, v1);
+                p = (s32)func_0020D290((u32 *)p, x, yh, z);
+                p = (s32)func_0020D1E0((s32 *)p, r[i], g[i], b[i], (s16)*t6 >> 4);
+                p = (s32)func_0020D188((s32 *)p, u1, v0);
+                p = (s32)func_0020D290((u32 *)p, x1, y, z);
+                p = (s32)func_0020D1E0((s32 *)p, r[i], g[i], b[i], (s16)*t6 >> 4);
+                p = (s32)func_0020D188((s32 *)p, u1, v1);
+                p = (s32)func_0020D290((u32 *)p, x1, yh, z);
+                p = (s32)func_0020D1E0((s32 *)p, r[i], g[i], b[i], (s16)*t6 >> 4);
+                p = (s32)func_0020D188((s32 *)p, u2, v0);
+                p = (s32)func_0020D290((u32 *)p, x2, y, z);
+                p = (s32)func_0020D1E0((s32 *)p, r[i], g[i], b[i], (s16)*t6++ >> 4);
+                p = (s32)func_0020D188((s32 *)p, u2, v1);
+                p = (s32)func_0020D290((u32 *)p, x2, yh, z);
+                p = (s32)func_0020D1E0((s32 *)p, r[i], g[i], b[i], 0);
+                p = (s32)func_0020D188((s32 *)p, u3, v0);
+                p = (s32)func_0020D290((u32 *)p, x3, y, z);
+                p = (s32)func_0020D1E0((s32 *)p, r[i], g[i], b[i], 0);
+                p = (s32)func_0020D188((s32 *)p, u3, v1);
+                p = (s32)func_0020D290((u32 *)p, x3, yh, z);
+            }
+        }
+    }
+    return p;
+}
 
 s32 func_002126C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 r = func_00211C10(arg0, arg1, arg2, 1, arg3, arg4, arg5);
