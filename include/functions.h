@@ -9747,7 +9747,7 @@ void func_00325D98(s32);
 double func_00326038(double);
 double func_00326608(double, double);
 double func_00326940(double, double);
-double func_00326D30(double, double);
+double func_00326D30(double x, double y);
 s32 func_00327A58(double, double *);
 double func_00327F78(double);
 f32 func_00328280(f32);
