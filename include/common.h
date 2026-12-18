@@ -478,4 +478,7 @@ typedef struct { void *iov_base; s32 iov_len; } NewlibIov;
 typedef struct { NewlibIov *uio_iov; s32 uio_iovcnt; s32 uio_resid; } NewlibUio;
 /* func_0028A698 */
 typedef struct { s16 x, y, z; } S6_0028A698;
+/* func_00287368 */
+typedef struct { s16 x, y, z; } Key6_00287368;
+typedef struct { s16 id; s16 n; u16 *idx; } KeyEnt_00287368;
 #endif /* COMMON_H */

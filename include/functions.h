@@ -8019,6 +8019,7 @@ void func_00287278(void);
 void func_00287280(void);
 f32 func_00287288(void);
 s8 func_002872C0(u8);
+void func_00287368(u8 *a0, u8 *a1, u8 *d, u8 *a3, u8 *o, u8 *m, u8 *n);
 void func_00288738(u8 *, u8 *, u8 *, u8 *);
 void func_00289078(u8 *, u8 *);
 f32 func_002890F8(void);
