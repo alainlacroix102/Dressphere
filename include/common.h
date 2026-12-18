@@ -528,4 +528,6 @@ typedef struct {
 } ScrFlags_0014E370;
 /* func_00211C10 */
 typedef union { u64 d[2]; s32 w[4]; } GifTag_00211C10;
+/* func_001741B8 */
+typedef struct W_001741B8 { u8 pad0[0x28]; s32 x28; s32 x2C; } W_001741B8;
 #endif /* COMMON_H */
