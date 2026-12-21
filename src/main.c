@@ -28774,7 +28774,176 @@ s32 func_0019B9F0(void) {
     return D_005185A8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019BA00);
+extern u32 D_00366310[];
+extern u32 D_00366320[];
+typedef struct { u8 pad0[0x60]; u8 data[0x400]; } E_0019BCF0;
+typedef struct { u8 pad0[0x10]; E_0019BCF0 e[1]; } P_0019BCF0;
+
+s32 func_0019BA00(s32 mode) {
+    u32 *tbl;
+    s32 addr;
+    if ((u32)D_005185A8 >= 0x48) {
+        __asm__ volatile("break 0");
+        return -1;
+    }
+    switch (mode) {
+    case 2:
+        tbl = D_00366310;
+        break;
+    case 3:
+    case 4:
+        tbl = D_00366320;
+        break;
+    }
+    if (D_005185A8 == D_005185A4) D_005185A0 = 0xB8000;
+    if ((u32)D_005185A8 < (u32)D_005185A4) {
+        addr = D_005185A0 + tbl[D_005185AC++];
+        if ((u32)D_005185AC >= 4) {
+            D_005185AC = 0;
+            D_005185A0 += 0x800;
+        }
+    } else {
+        addr = D_005185A0;
+        D_005185A0 = addr + 0x100;
+    }
+    D_005185A8++;
+    return addr / 64;
+}
+
+void func_0019BAE0(u8 *data, s32 count, s32 mode) {
+    u8 buf[0x70];
+    s32 addr;
+    u32 *tbl;
+    s32 i;
+    s32 j;
+    switch (mode) {
+    case 2:
+        addr = 0xB4000;
+        tbl = D_00366310;
+        D_005185A4 = 0x20;
+        break;
+    case 3:
+        addr = 0x18000;
+        tbl = D_00366320;
+        D_005185A4 = 0x20;
+        break;
+    case 4:
+        D_005185A4 = 0x10;
+        addr = 0x82000;
+        tbl = D_00366320;
+        break;
+    }
+    j = 0;
+    for (i = 0; i < count; i++, data += 0x400) {
+        if (i == D_005185A4) addr = 0xB8000;
+        if ((u32)i < (u32)D_005185A4) {
+            func_0031D9C8(buf, (s16)(addr / 64 + (tbl[j++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
+            FlushCache(0);
+            func_0031D4C8(0, 0);
+            ((s32 (*)(u8 *, s32))func_0031DC88)(buf, (s32)data);
+            if (j >= 4) {
+                j = 0;
+                addr += 0x800;
+            }
+        } else {
+            func_0031D9C8(buf, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
+            addr += 0x100;
+            FlushCache(0);
+            func_0031D4C8(0, 0);
+            ((s32 (*)(u8 *, s32))func_0031DC88)(buf, (s32)data);
+        }
+    }
+}
+
+s32 func_0019BCF0(P_0019BCF0 *p, s32 count, s32 mode) {
+    u8 buf[0x70];
+    s32 addr;
+    u32 *tbl;
+    s32 i;
+    s32 j;
+    switch (mode) {
+    case 2:
+        addr = 0xB4000;
+        tbl = D_00366310;
+        D_005185A4 = 0x20;
+        break;
+    case 3:
+        addr = 0x18000;
+        tbl = D_00366320;
+        D_005185A4 = 0x20;
+        break;
+    case 4:
+        D_005185A4 = 0x10;
+        addr = 0x82000;
+        tbl = D_00366320;
+        break;
+    }
+    j = 0;
+    for (i = 0; i < count; i++) {
+        if (i == D_005185A4) addr = 0xB8000;
+        if ((u32)i < (u32)D_005185A4) {
+            func_0031D9C8(buf, (s16)(addr / 64 + (tbl[j++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
+            FlushCache(0);
+            func_0031D4C8(0, 0);
+            ((s32 (*)(u8 *, s32))func_0031DC88)(buf, (s32)p->e[i].data);
+            if (j >= 4) {
+                j = 0;
+                addr += 0x800;
+            }
+        } else {
+            func_0031D9C8(buf, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
+            addr += 0x100;
+            FlushCache(0);
+            func_0031D4C8(0, 0);
+            ((s32 (*)(u8 *, s32))func_0031DC88)(buf, (s32)p->e[i].data);
+        }
+    }
+}
+
+void func_0019BF20(u8 *data, s32 count, s32 mode) {
+    u8 buf[0x60];
+    s32 addr;
+    u32 *tbl;
+    s32 i;
+    s32 j;
+    switch (mode) {
+    case 2:
+        addr = 0xB4000;
+        tbl = D_00366310;
+        D_005185A4 = 0x20;
+        break;
+    case 3:
+        addr = 0x18000;
+        tbl = D_00366320;
+        D_005185A4 = 0x20;
+        break;
+    case 4:
+        D_005185A4 = 0x10;
+        addr = 0x82000;
+        tbl = D_00366320;
+        break;
+    }
+    j = 0;
+    for (i = 0; i < count; i++, data += 0x400) {
+        if (i == D_005185A4) addr = 0xB8000;
+        if ((u32)i < (u32)D_005185A4) {
+            func_0031D7E0(buf, (s16)(addr / 64 + (tbl[j++] >> 6)), 1, 0, 0, 0, 0x10, 0x10);
+            FlushCache(0);
+            func_0031D4C8(0, 0);
+            func_0031DB08(buf, (u32)data);
+            if (j >= 4) {
+                j = 0;
+                addr += 0x800;
+            }
+        } else {
+            func_0031D7E0(buf, (s16)(addr / 64), 1, 0, 0, 0, 0x10, 0x10);
+            addr += 0x100;
+            FlushCache(0);
+            func_0031D4C8(0, 0);
+            func_0031DB08(buf, (u32)data);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0019C130);
 
