@@ -102926,7 +102926,205 @@ void func_0034A9F8(double x) {
     else func_0034B128(D_00490370, e);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034AB60);
+void func_0034AB60(s8 *s, u8 *ap) {
+    s8 buf[32];
+    s8 *p;
+    s8 *pad;
+    s8 *t;
+    s32 len;
+    s32 width;
+    s64 val;
+    u64 uval;
+    f32 f;
+    s8 c;
+    s8 c1;
+    s8 c2;
+
+    while (*s) {
+        c = *s;
+        pad = 0;
+        len = 0;
+        if (c == '%') {
+        top:
+            p = s + 1;
+        again:
+            s = p;
+            switch ((s8)(*s - '0')) {
+            case '0' - '0':
+                c1 = p[1];
+                c2 = p[2];
+                width = c1 - '0';
+                if ((u8)width < 10) {
+                    if ((u32)(c2 - '0') < 10) {
+                        s32 t10 = width * 10;
+                        t10 -= '0';
+                        width = t10 + c2;
+                        if (width >= 32) width = 31;
+                        s = p + 2;
+                    } else {
+                        s = p + 1;
+                    }
+                    pad = &buf[31 - width];
+                    if (width > 0) {
+                        p = s + 1;
+                    loop:
+                        buf[31 - width] = '0';
+                        width--;
+                        if (width > 0) goto loop;
+                        goto again;
+                    }
+                    goto top;
+                }
+                p++;
+                goto again;
+            case 'l' - '0':
+                len = 'l';
+                p++;
+                goto again;
+            case 'h' - '0':
+                len = 'h';
+                p++;
+                goto again;
+            case 'o' - '0':
+                if (len == 'l') uval = *(u64 *)((ap += 8) - 8);
+                else if (len == 'h') uval = *(u16 *)((ap += 8) - 8);
+                else uval = *(u32 *)((ap += 8) - 8);
+                s = &buf[31];
+                *s = 0;
+                if (uval == 0) {
+                    *--s = '0';
+                    p++;
+                } else {
+                    p++;
+                    while (uval != 0) {
+                        *--s = (u8)((uval & 7) + '0');
+                        uval = (u64)uval >> 3;
+                    }
+                }
+                if (pad != 0 && pad < s) s = pad;
+                while (*s) D_004784A0(*s++);
+                break;
+            case 'x' - '0':
+                if (len == 'l') uval = *(u64 *)((ap += 8) - 8);
+                else if (len == 'h') uval = *(u16 *)((ap += 8) - 8);
+                else uval = *(u32 *)((ap += 8) - 8);
+                s = &buf[31];
+                *s = 0;
+                if (uval == 0) {
+                    *--s = '0';
+                    p++;
+                } else {
+                    p++;
+                    while (uval != 0) {
+                        u64 n = uval & 0xF;
+                        if (n < 10) *--s = (u8)(n + '0'); else *--s = (u8)(n + 'a' - 10);
+                        uval = uval >> 4;
+                    }
+                }
+                if (pad != 0 && pad < s) s = pad;
+                while (*s) D_004784A0(*s++);
+                break;
+            case 'd' - '0':
+                if (len == 'l') val = *(s64 *)((ap += 8) - 8);
+                else if (len == 'h') val = *(s16 *)((ap += 8) - 8);
+                else val = *(s32 *)((ap += 8) - 8);
+                s = &buf[31];
+                *s = 0;
+                if (val == 0) {
+                    *--s = '0';
+                    p++;
+                } else {
+                    if (val < 0) {
+                        val = -val;
+                        D_004784A0('-');
+                    }
+                    if (val != 0) {
+                        p++;
+                        while (val != 0) {
+                            *--s = (u8)(val % 10 + '0');
+                            val = val / 10;
+                        }
+                    } else {
+                        p++;
+                    }
+                }
+                if (pad != 0 && pad < s) s = pad;
+                while (*s) D_004784A0(*s++);
+                break;
+            case 'u' - '0':
+                if (len == 'l') uval = *(u64 *)((ap += 8) - 8);
+                else if (len == 'h') uval = *(u16 *)((ap += 8) - 8);
+                else uval = *(u32 *)((ap += 8) - 8);
+                s = &buf[31];
+                *s = 0;
+                if (uval == 0) {
+                    *--s = '0';
+                    p++;
+                } else {
+                    p++;
+                    while (uval != 0) {
+                        *--s = (u8)((u64)uval % 10 + '0');
+                        uval = (u64)uval / 10;
+                    }
+                }
+                if (pad != 0 && pad < s) s = pad;
+                while (*s) D_004784A0(*s++);
+                break;
+            case 'e' - '0':
+            case 'f' - '0':
+                f = *(f32 *)((ap += 8) - 8);
+                if (f == 0.0f) {
+                    D_004784A0('0');
+                    p++;
+                } else {
+                    p++;
+                    func_0034A9F8(f);
+                }
+                break;
+            case 's' - '0':
+                t = *(s8 **)((ap += 8) - 8);
+                if (*t == 0) {
+                    p++;
+                    D_004784A0('(');
+                    D_004784A0('n');
+                    D_004784A0('u');
+                    D_004784A0('l');
+                    D_004784A0('l');
+                    D_004784A0(')');
+                } else {
+                    u8 *q = (u8 *)t; p++; s = t; do { D_004784A0((s8)*q); q++; } while (*q);
+                }
+                break;
+            case 'c' - '0':
+                val = *(s8 *)((ap += 8) - 8);
+                p++;
+                D_004784A0(val);
+                break;
+            case 1 ... 50:
+            case 55:
+            case 57 ... 59:
+            case 61 ... 62:
+            case 64 ... 66:
+            case 68:
+            case 70 ... 71:
+                goto skip;
+            default:
+                goto bad;
+            }
+        } else {
+            p = s + 1;
+            D_004784A0(c);
+            goto next;
+        bad:
+            p = s + 1;
+            goto next;
+        skip:
+            p++;
+        }
+    next:
+        s = p;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034B128);
 

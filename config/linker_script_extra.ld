@@ -26,3 +26,5 @@ __umoddi3 = 0x00337C98;
 __udivdi3 = 0x003376C8;
 __muldi3 = 0x00337668;
 __fixunssfdi = 0x00336D90;
+__moddi3 = 0x00337000;
+__divdi3 = 0x00335700;
