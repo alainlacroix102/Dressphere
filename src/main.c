@@ -27771,7 +27771,201 @@ s32 func_001905B8(s32 a0, u8 *a1, u8 *a2) {
     return func_001903D0(a1, *(u8 **)(a1 + 0x1C), a2) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00190718);
+typedef struct { s32 name; s32 id; } E_00362098;
+typedef struct { u32 total; u32 clutSize; u32 imageSize; u16 headerSize; u16 clutColors; u8 format; u8 mipCount; u8 clutType; u8 imageType; u16 width; u16 height; u8 rest[0x18]; } Tim2Pic;
+typedef struct { u8 id[4]; u8 ver; u8 fmt; u16 pictures; u8 pad[8]; } Tim2Head;
+typedef struct { u32 flags; u8 pad4[0x108]; u16 psm; u8 pad10E[0x22]; u16 cpsm; u16 cld; u8 pad134[8]; s32 w; s32 h; u8 *pixels; u8 *clut; } Img_00190718;
+typedef struct { u8 r; u8 g; u8 b; u8 a; } RGBA8;
+typedef struct { s32 id; u32 pmode : 3; u32 cf : 1; u32 pad : 28; } TimHead;
+typedef struct { s32 bnum; u16 x; u16 y; u16 w; u16 h; } TimBlock;
+
+extern E_00362098 D_00362098[];
+extern s32 D_00362078[];
+extern s32 D_00362060[];
+extern RGBA8 D_00518090[];
+extern u8 D_004805E8[];
+extern u8 D_00480600[];
+extern u8 D_00480618[];
+extern u8 D_00480648[];
+extern u8 D_00480670[];
+extern u8 D_00480688[];
+extern u8 D_00480698[];
+extern u8 D_004806A8[];
+void func_0018F9B0(u8 *);
+s32 func_0019E080(u8 *, s32);
+
+static inline u8 *area_00190718(u8 *p, s32 i) { return p + i * 0x28; }
+static inline u32 size_00190718(u8 *e) { return *(s32 *)(e + 0x28B78) * *(s32 *)(e + 0x28B7C); }
+
+s32 func_00190718(u8 *p) {
+    u32 i;
+    s32 j;
+    u32 total;
+    f32 f;
+    u8 *q;
+    for (i = 0; i < *(u32 *)(p + 0x28B60); i++) {
+        for (j = 0; D_00362098[j].name != 0; j++) {
+            if (*(s32 *)(area_00190718(p, i) + 0x28B74) == D_00362098[j].id) break;
+        }
+        total = 0;
+        func_0033ED50(D_004805E8, D_00362098[j].name, *(s32 *)(area_00190718(p, i) + 0x28B6C) << 6);
+        for (q = *(u8 **)(area_00190718(p, i) + 0x28B84); q != 0; q = *(u8 **)(q + 0x170)) {
+            func_0033ED50(D_00480600, q + 4);
+            func_0033ED50(D_00480618, *(s32 *)(q + 0x11C), *(s32 *)(q + 0x120), *(s32 *)(q + 0x13C), *(s32 *)(q + 0x140));
+            func_0033ED50(D_00480648, *(s32 *)(q + 0x12C) << 6, *(u16 *)(q + 0x134));
+            total += *(s32 *)(q + 0x13C) * *(s32 *)(q + 0x140);
+        }
+        f = (f32)total / (f32)size_00190718(area_00190718(p, i)) * 100.0f;
+        func_0033ED50(D_00480670, func_0033A1C8(f));
+    }
+}
+
+u32 func_00190998(s32 unused, s32 name, Img_00190718 *e) {
+    Tim2Head h1;
+    Tim2Pic h2;
+    u8 gap[0x10];
+    u8 path[0x560];
+    s32 fd;
+    s32 i;
+    u8 *clut;
+    u8 *img;
+    func_0018F9B0((u8 *)e);
+    func_0033FF08(path, (s32)D_00480688, name);
+    fd = func_0019E080(path, 1);
+    if (fd < 0) {
+        e->flags |= 2;
+        func_00189D78(0, D_00480698, D_004806A8, path);
+        return 0xFFFFFFFF;
+    }
+    ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, (s32)&h1, 0x10);
+    do {
+        if (h1.pictures != 0) {
+            ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, (s32)&h2, 0x30);
+            img = (u8 *)func_0018EB38(h2.imageSize);
+            e->pixels = img;
+            if (h2.imageSize != 0) {
+                do {
+                    ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, (s32)img, h2.imageSize);
+                } while (0);
+            }
+            e->w = h2.width;
+            e->h = h2.height;
+            e->psm = D_00362078[h2.imageType & 0x7F];
+            if (h2.clutType & 0x1F) {
+                e->cld = 1;
+                e->cpsm = D_00362060[h2.clutType & 0x1F];
+                if (h2.clutSize != 0) {
+                    e->clut = (u8 *)func_0018EB38(h2.clutSize);
+                    clut = e->clut;
+                    ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, (s32)clut, h2.clutSize);
+                }
+                switch (e->psm) {
+                case 0x14:
+                    for (i = 0; i < 0x10; i++) {
+                        if (clut[i * 4 + 3] == 0) {
+                            e->flags |= 1;
+                            break;
+                        }
+                    }
+                    break;
+                case 0x13:
+                    for (i = 0; i < 0x100; i++) {
+                        if (clut[i * 4 + 3] == 0) {
+                            e->flags |= 1;
+                            break;
+                        }
+                    }
+                    break;
+                default:
+                    return 0xFFFFFFFF;
+                }
+            }
+        }
+    } while (0);
+    func_0034D3E8(fd);
+    return 0;
+}
+
+u32 func_00190BB0(s32 unused, s32 name, Img_00190718 *e) {
+    TimHead head;
+    TimBlock cb;
+    TimBlock ib;
+    u8 path[0x100];
+    u16 pal[0x100];
+    RGBA8 tmp[8];
+    s32 fd;
+    s32 i;
+    s32 k;
+    s32 len;
+    s32 n;
+    u8 *clut;
+    u8 *img;
+    func_0018F9B0((u8 *)e);
+    func_0033FF08(path, (s32)D_00480688, name);
+    fd = func_0019E080(path, 1);
+    if (fd < 0) {
+        e->flags |= 2;
+        func_00189D78(0, D_00480698, D_004806A8, path);
+        return 0xFFFFFFFF;
+    }
+    ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, (s32)&head, 8);
+    if (head.id == 0x324D4954) {
+        func_0034D3E8(fd);
+        return 0xFFFFFFFF;
+    }
+    if (head.cf == 1) {
+        ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, (s32)&cb, 0xC);
+        FlushCache(0);
+        len = cb.bnum - 0xC;
+        ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, (s32)pal, len);
+        FlushCache(0);
+        for (i = 0; i < len / 2; i++) {
+            D_00518090[i].r = pal[i] << 3;
+            D_00518090[i].g = (pal[i] >> 2) & 0xF8;
+            D_00518090[i].b = (pal[i] >> 7) & 0xF8;
+            if ((pal[i] >> 15) == 1) {
+                D_00518090[i].a = 0;
+                e->flags |= 1;
+            } else {
+                D_00518090[i].a = 0x80;
+            }
+        }
+        for (i = 0; i < len / 64; i++) {
+            for (k = 0; k < 8; k++) tmp[k] = D_00518090[i * 32 + 8 + k];
+            for (k = 0; k < 8; k++) D_00518090[i * 32 + 8 + k] = D_00518090[i * 32 + 16 + k];
+            for (k = 0; k < 8; k++) D_00518090[i * 32 + 16 + k] = tmp[k];
+        }
+    }
+    clut = (u8 *)func_0018EB38(len * 2);
+    e->clut = clut;
+    func_0033EA2C((s32)clut, (u8 *)D_00518090, len * 2);
+    ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, (s32)&ib, 0xC);
+    n = ib.bnum - 0xC;
+    img = (u8 *)func_0018EB38(n);
+    e->pixels = img;
+    ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, (s32)img, n);
+    func_0034D3E8(fd);
+    e->w = ib.w;
+    e->h = ib.h;
+    switch (head.pmode) {
+    case 0:
+        e->psm = 0x14;
+        e->w = ib.w * 4;
+        break;
+    case 1:
+        e->psm = 0x13;
+        e->w = ib.w * 2;
+        break;
+    case 2:
+        e->psm = 2;
+        break;
+    case 3:
+        e->psm = 1;
+        e->w = (u32)ib.w / 3 * 2;
+        break;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00190FE0);
 
