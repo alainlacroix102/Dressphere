@@ -91581,7 +91581,130 @@ void func_00317DB8(s32 arg0) {
     D_005B4988 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00317DC8);
+extern s32 D_005B4808[];
+extern s32 D_005B4848[];
+extern s32 D_005B4908[];
+extern s32 D_005B4888[];
+extern s32 D_005B48C8[];
+extern s32 D_005B3D08[][4];
+extern s32 D_005B3C08[][4];
+extern s32 D_005B3B08[][4];
+extern s32 D_005B3E08[][4];
+extern s32 D_005B3F08[][4];
+extern s32 D_005B4008[][4];
+extern s32 D_005B4108[][4];
+extern s32 D_005B4208[][4];
+extern s32 D_005B4308[][4];
+extern s32 D_005B4408[][4];
+extern s32 D_005B4508[][4];
+extern s32 D_005B4608[][4];
+extern s32 D_005B4708[][4];
+extern s32 D_005B39C8[];
+extern s32 D_005B3A08[];
+extern s32 D_005B3AC8[];
+extern s32 D_005B3A48[];
+extern s32 D_005B3A88[];
+extern s32 D_005B2EC8[][4];
+extern s32 D_005B2DC8[][4];
+extern s32 D_005B2CC8[][4];
+extern s32 D_005B2FC8[][4];
+extern s32 D_005B30C8[][4];
+extern s32 D_005B31C8[][4];
+extern s32 D_005B32C8[][4];
+extern s32 D_005B33C8[][4];
+extern s32 D_005B34C8[][4];
+extern s32 D_005B35C8[][4];
+extern s32 D_005B36C8[][4];
+extern s32 D_005B37C8[][4];
+extern s32 D_005B38C8[][4];
+
+static inline s32 clampC_00317DC8(s32 x) {
+    return x < 0 ? 0 : (x < 4 ? x : 3);
+}
+
+s32 *func_00317DC8(u32 kind, s32 b, s32 c) {
+    s32 *p;
+    b = b < 0 ? 0 : (b < 16 ? b : 15);
+    switch (kind) {
+    case 20: p = &D_005B4808[b];
+        break;
+    case 21: p = &D_005B4848[b];
+        break;
+    case 22: p = &D_005B4908[b];
+        break;
+    case 24: p = &D_005B4888[b];
+        break;
+    case 25: p = &D_005B48C8[b];
+        break;
+    case 23: p = &D_005B3D08[b][clampC_00317DC8(c)];
+        break;
+    case 19: p = &D_005B3C08[b][clampC_00317DC8(c)];
+        break;
+    case 18: p = &D_005B3B08[b][clampC_00317DC8(c)];
+        break;
+    case 26: p = &D_005B3E08[b][clampC_00317DC8(c)];
+        break;
+    case 27: p = &D_005B3F08[b][clampC_00317DC8(c)];
+        break;
+    case 28: p = &D_005B4008[b][clampC_00317DC8(c)];
+        break;
+    case 29: p = &D_005B4108[b][clampC_00317DC8(c)];
+        break;
+    case 30: p = &D_005B4208[b][clampC_00317DC8(c)];
+        break;
+    case 31: p = &D_005B4308[b][clampC_00317DC8(c)];
+        break;
+    case 32: p = &D_005B4408[b][clampC_00317DC8(c)];
+        break;
+    case 33: p = &D_005B4508[b][clampC_00317DC8(c)];
+        break;
+    case 34: p = &D_005B4608[b][clampC_00317DC8(c)];
+        break;
+    case 35: p = &D_005B4708[b][clampC_00317DC8(c)];
+        break;
+    case 2: p = &D_005B39C8[b];
+        break;
+    case 3: p = &D_005B3A08[b];
+        break;
+    case 4: p = &D_005B3AC8[b];
+        break;
+    case 6: p = &D_005B3A48[b];
+        break;
+    case 7: p = &D_005B3A88[b];
+        break;
+    case 5: p = &D_005B2EC8[b][clampC_00317DC8(c)];
+        break;
+    case 1: p = &D_005B2DC8[b][clampC_00317DC8(c)];
+        break;
+    case 0: p = &D_005B2CC8[b][clampC_00317DC8(c)];
+        break;
+    case 8: p = &D_005B2FC8[b][clampC_00317DC8(c)];
+        break;
+    case 9: p = &D_005B30C8[b][clampC_00317DC8(c)];
+        break;
+    case 10: p = &D_005B31C8[b][clampC_00317DC8(c)];
+        break;
+    case 11: p = &D_005B32C8[b][clampC_00317DC8(c)];
+        break;
+    case 12: p = &D_005B33C8[b][clampC_00317DC8(c)];
+        break;
+    case 13: p = &D_005B34C8[b][clampC_00317DC8(c)];
+        break;
+    case 14: p = &D_005B35C8[b][clampC_00317DC8(c)];
+        break;
+    case 15: p = &D_005B36C8[b][clampC_00317DC8(c)];
+        break;
+    case 16: p = &D_005B37C8[b][clampC_00317DC8(c)];
+        break;
+    case 17: p = &D_005B38C8[b][clampC_00317DC8(c)];
+        break;
+    default:
+        c = clampC_00317DC8(c);
+        p = &D_005B2CC8[b][c];
+        break;
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00318320);
 
