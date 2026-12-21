@@ -35554,7 +35554,228 @@ void func_001CF890(s32 arg0) {
     D_00373EE0 = (D_00373EE0 & (u32)0xFFFFFFBF) | ((arg0 & 1) << 6);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CF8B8);
+extern u8 D_0036C6B0[];
+extern u8 D_0036C6D0[];
+extern u8 D_0036C6F0[];
+s32 func_00204550();
+s32 func_002046F0();
+s32 func_002048B0();
+s32 func_002050E0();
+extern u8 D_0036BF9C[];
+
+/* Character-list scratch buffers inside D_0036A8D0. */
+typedef struct {
+    u8 pad0[0x1900];
+    u16 a1900[3];
+    u16 a1906[3];
+    u16 a190C[3];
+    u16 a1912[1];
+    u16 a1914[0xC0];
+    u16 a1A94[0x20];
+    u8 pad1AD4[0x1B12 - 0x1AD4];
+    u8 party[3];
+} CharLists;
+
+s16 *func_001CF8B8(s32 a, s32 b, s32 *out) {
+    s32 cnt;
+    s32 n = a & 0xFF;
+    u16 *r;
+    s32 id;
+    s32 j;
+    s32 k;
+    s32 found;
+    u8 *p;
+
+    if (!func_001C5188(n)) n = 0;
+    r = (u16 *)(D_0036C5E8 + n * 0x138);
+    cnt = 0x10;
+    id = func_001D1CD8(n);
+    switch (b) {
+    case 1:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0x28);
+        cnt = 0xE;
+        break;
+    case 2:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0x44);
+        cnt = 0x10;
+        break;
+    case 3:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0x64);
+        cnt = 0x10;
+        break;
+    case 4:
+    case 5:
+        r = (u16 *)D_00374040;
+        cnt = 0x44;
+        break;
+    case 6:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0x84);
+        cnt = 0xC;
+        break;
+    case 7:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0x9C);
+        cnt = 0x10;
+        break;
+    case 8:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0xBC);
+        cnt = 0xC;
+        break;
+    case 9:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0xD4);
+        cnt = 0xC;
+        break;
+    case 10:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0xEC);
+        cnt = 0x8;
+        break;
+    case 11:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0xFC);
+        cnt = func_001D0128(n, id, D_0036C6B0);
+        break;
+    case 12:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0x110);
+        cnt = func_001D0128(n, id, D_0036C6D0);
+        break;
+    case 13:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0x124);
+        cnt = func_001D0128(n, id, D_0036C6F0);
+        break;
+    case 16:
+        r = ((CharLists *)D_0036A8D0)->a1A94;
+        cnt = 0x20;
+        for (n = 0; n < 0x20; n++) ((CharLists *)D_0036A8D0)->a1A94[n] = 0x5000 + n;
+        break;
+    case 22:
+        r = (u16 *)(D_0036C5E8 + n * 0x138 + 0x20);
+        cnt = 0x4;
+        break;
+    case 17:
+        r = ((CharLists *)D_0036A8D0)->a1900;
+        cnt = 0x1F;
+        n = 0;
+        j = 0;
+        for (; n < 9; n++) {
+            if (((s8 *(*)(s32))func_001C5200)(n)[0x13]) r[j++] = n;
+        }
+        for (; j < 0x1F; j++) r[j] = 0xFF;
+        break;
+    case 18:
+        r = ((CharLists *)D_0036A8D0)->a1906;
+        cnt = 0x1F;
+        j = 0;
+        for (n = 0; n < 3; n++) {
+            s32 k = ((CharLists *)D_0036A8D0)->party[n];
+            p = func_001C5200(k);
+            if (k != 0xFF && *(s8 *)(p + 0x13) && !*(s8 *)(p + 0x153A) && (*(u32 *)(p + 0x152C) & 0xFF00FF)) r[j++] = k;
+        }
+        for (n = 0; n < 9; n++) {
+            p = ((u8 *(*)(s32))func_001C5200)(n);
+            if (*(s8 *)(p + 0x13) && !*(s8 *)(p + 0x153A) && (*(u32 *)(p + 0x152C) & 0xFF00FF)) {
+                found = 1;
+                for (k = 0; k < j; k++) {
+                    if (r[k] == n) {
+                        found = 0;
+                        break;
+                    }
+                }
+                if (found) r[j++] = n;
+            }
+        }
+        for (; j < 0x1F; j++) r[j] = 0xFF;
+        break;
+    case 24:
+        r = ((CharLists *)D_0036A8D0)->a190C;
+        cnt = 0x1F;
+        j = 0;
+        for (n = 0; n < 3; n++) {
+            s32 k = ((CharLists *)D_0036A8D0)->party[n];
+            p = func_001C5200(k);
+            if (k != 0xFF && *(s8 *)(p + 0x153D) && *(s8 *)(p + 0x13) && !*(s8 *)(p + 0x153A) && (*(u32 *)(p + 0x152C) & 0xFF00FF)) r[j++] = k;
+        }
+        for (n = 0; n < 9; n++) {
+            p = ((u8 *(*)(s32))func_001C5200)(n);
+            if (*(s8 *)(p + 0x153D) && *(s8 *)(p + 0x13) && !*(s8 *)(p + 0x153A) && (*(u32 *)(p + 0x152C) & 0xFF00FF)) {
+                found = 1;
+                for (k = 0; k < j; k++) {
+                    if (r[k] == n) {
+                        found = 0;
+                        break;
+                    }
+                }
+                if (found) r[j++] = n;
+            }
+        }
+        for (; j < 0x1F; j++) r[j] = 0xFF;
+        break;
+    case 20:
+        r = ((CharLists *)D_0036A8D0)->a1914;
+        cnt = 0x10;
+        n = 0xF;
+        j = 0;
+        for (; n < 0x1F; n++) {
+            p = ((u8 *(*)(s32))func_001C5200)(n);
+            if (*(s8 *)(p + 0x13) && !*(s8 *)(p + 0x153A) && (*(u32 *)(p + 0x152C) & 0xFF00FF) && *(s8 *)(p + 0x153E) && !func_001C7948(n)) ((CharLists *)D_0036A8D0)->a1914[j++] = n;
+        }
+        for (; j < 0x10; j++) ((CharLists *)D_0036A8D0)->a1914[j] = 0xFF;
+        break;
+    case 14:
+    case 15:
+        r = ((CharLists *)D_0036A8D0)->a1912;
+        cnt = 1;
+        break;
+    case 25:
+        r = (u16 *)func_00204398(n, id, &cnt, 0);
+        break;
+    case 26:
+        r = (u16 *)func_00204398(n, id, &cnt, 1);
+        break;
+    case 27:
+        r = (u16 *)((u16 *(*)(s32, s32 *, s32))func_00204550)(n, &cnt, 0);
+        break;
+    case 28:
+        r = (u16 *)((u16 *(*)(s32, s32 *, s32))func_00204550)(n, &cnt, 1);
+        break;
+    case 29:
+        r = (u16 *)((u16 *(*)(s32, s32 *, s32))func_002046F0)(n, &cnt, 0);
+        break;
+    case 30:
+        r = (u16 *)((u16 *(*)(s32, s32 *, s32))func_002046F0)(n, &cnt, 1);
+        break;
+    case 31:
+        r = (u16 *)func_00204C50(n, &cnt);
+        break;
+    case 32:
+        r = (u16 *)((u16 *(*)(s32, s32 *, s32))func_00204A30)(n, &cnt, 8);
+        break;
+    case 33:
+        r = (u16 *)((u16 *(*)(s32, s32 *, s32))func_00204A30)(n, &cnt, 3);
+        break;
+    case 34:
+        r = (u16 *)func_00204E90(n, &cnt);
+        break;
+    case 35:
+        if (func_001C5198(n)) {
+            r = (u16 *)(D_0036BF9C + n * 16);
+            cnt = 8;
+        }
+        break;
+    case 36:
+        r = (u16 *)((u16 *(*)(s32, s32, s32 *))func_002050E0)(n, 1, &cnt);
+        break;
+    case 39:
+        r = (u16 *)((u16 *(*)(s32, s32 *, s32))func_00204C10)(n, &cnt, 8);
+        break;
+    case 40:
+        r = (u16 *)((u16 *(*)(s32, s32 *, s32))func_00204C10)(n, &cnt, 3);
+        break;
+    case 41:
+        r = (u16 *)((u16 *(*)(s32, s32 *, s32))func_002048B0)(n, &cnt, 1);
+        if (out) *out = cnt;
+        return (s16 *)r;
+    }
+    if (out) *out = cnt;
+    return (s16 *)r;
+}
 
 s32 func_001D0128(s32 arg0, s32 arg1, u8 *arg2) {
     s32 r = 0;
