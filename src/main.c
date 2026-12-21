@@ -87339,7 +87339,72 @@ void func_003008F0(s8 *grid, s32 a, s32 b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003014E0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003015B0);
+typedef struct {
+    u8 unk0;
+    u8 n;
+    s16 w;
+    s16 unk4;
+    s16 h;
+    s16 unk8[4];
+    s16 x[8];
+    s16 y[4];
+    s16 dir[4];
+    s8 cells[16][16];
+} Room_003015B0;
+extern s32 D_00489E88[];
+extern s32 D_00489E98[];
+extern s32 D_0048A280[];
+extern s32 D_0048A290[];
+
+void func_003015B0(s32 a, void *b, s32 rot) {
+    Room_003015B0 *src = (Room_003015B0 *)a;
+    Room_003015B0 *dst = b;
+    s32 i, j;
+
+    *dst = *src;
+    {
+    s32 c = D_00489E98[rot];
+    s32 s = D_00489E88[rot];
+    i = src->unk0 << rot;
+    dst->unk0 = (i & 0xF) | ((i & 0xF0) >> 4);
+    dst->w = __builtin_abs(src->w * c - src->h * s);
+    dst->h = __builtin_abs(src->w * s + src->h * c);
+    }
+    for (i = 0; i < src->n; i++) {
+        s32 c = D_00489E98[rot];
+        s32 s = D_00489E88[rot];
+        dst->x[i] = src->x[i] * c - src->y[i] * s;
+        dst->y[i] = src->x[i] * s + src->y[i] * c;
+        dst->x[i] += (dst->w - 1) * D_0048A280[rot];
+        dst->y[i] += (dst->h - 1) * D_0048A290[rot];
+        dst->dir[i] = (src->dir[i] + rot) & 3;
+    }
+    for (i = 0; i < 16; i++) {
+        for (j = 0; j < 16; j++) dst->cells[i][j] = -1;
+    }
+    switch (rot) {
+    case 0:
+        for (i = 0; i < src->h; i++) {
+            for (j = 0; j < src->w; j++) dst->cells[j][i] = src->cells[j][i];
+        }
+        break;
+    case 1:
+        for (i = 0; i < src->h; i++) {
+            for (j = 0; j < src->w; j++) dst->cells[dst->w - i - 1][j] = src->cells[j][i];
+        }
+        break;
+    case 2:
+        for (i = 0; i < src->h; i++) {
+            for (j = 0; j < src->w; j++) dst->cells[dst->w - j - 1][dst->h - i - 1] = src->cells[j][i];
+        }
+        break;
+    case 3:
+        for (i = 0; i < src->h; i++) {
+            for (j = 0; j < src->w; j++) dst->cells[i][dst->h - j - 1] = src->cells[j][i];
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00301B48);
 
