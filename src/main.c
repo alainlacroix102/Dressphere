@@ -27879,7 +27879,119 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001963F0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001964C0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001965A8);
+typedef struct { u64 FBP : 9; u64 p0 : 7; u64 FBW : 6; u64 p1 : 2; u64 PSM : 6; u64 p2 : 2; u64 FBMSK : 32; } Frame_001965A8;
+typedef struct { u64 x0 : 11; u64 p0 : 5; u64 x1 : 11; u64 p1 : 5; u64 y0 : 11; u64 p2 : 5; u64 y1 : 11; u64 p3 : 5; } Sci_001965A8;
+typedef struct { u8 pad0[8]; s32 x8; u8 padC[4]; s16 x10; u8 pad12[0xE]; } Hdr_001965A8;
+typedef struct { u8 x0; s8 type; s16 n; u8 pad4[4]; s32 x8; s32 xC; s32 x10; s32 x14; u64 x18; } Prim_001965A8;
+typedef struct { u8 r0, g0, b0, a0, r1, g1, b1, a1, r2, g2, b2, a2; u16 idx[3]; u16 x12; s16 uv[6]; } Tri_001965A8;
+typedef struct { f32 s, t, q, r; } ST_001965A8;
+
+static inline s32 log2_001965A8(s32 v) {
+    s32 r = -1;
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        if ((v >> i) & 1) r = i;
+    }
+    return r;
+}
+
+void func_001965A8(u8 *data, f32 *min, f32 *max, s32 height, u64 frame, u64 scissor) {
+    ST_001965A8 st[3];
+    f32 size[4];
+    u64 clamp;
+    u64 tex0;
+    s32 tw, th, w, h;
+    f32 uofs, vofs, uscale, vscale, du, dv;
+    s32 i, j, k;
+    f32 (*vtx)[4];
+    Hdr_001965A8 *hdr;
+    u8 *ptr;
+    Prim_001965A8 *prim;
+    Frame_001965A8 *fr = (Frame_001965A8 *)&frame;
+
+    if (scissor == 0) {
+        tw = 256;
+        th = 256;
+        clamp = (u64)2 | ((u64)2 << 2) | ((u64)0 << 4) | ((u64)255 << 14) | ((u64)0 << 24) | ((u64)255 << 34);
+        uofs = vofs = 0.0f;
+        uscale = vscale = 1.0f;
+    } else {
+        Sci_001965A8 *sc = (Sci_001965A8 *)&scissor;
+        w = (f32)sc->x1 - (f32)sc->x0 + 1.0f;
+        h = (f32)sc->y1 - (f32)sc->y0 + 1.0f;
+        tw = (s32)fr->FBW << 6;
+        th = height;
+        clamp = (u64)2 | ((u64)2 << 2) | ((u64)(s32)sc->x0 << 4) | ((u64)(s32)sc->x1 << 14) | ((u64)(s32)sc->y0 << 24) | ((u64)(s32)sc->y1 << 34);
+        uofs = (f32)sc->x0 / (f32)tw;
+        vofs = (f32)sc->y0 / (f32)height;
+        uscale = (f32)w / (f32)tw;
+        vscale = (f32)h / (f32)height;
+    }
+    du = 0.5f / (f32)tw;
+    dv = 0.5f / (f32)th;
+
+    if (frame == 0) {
+        tex0 = (u64)0x1A00 | ((u64)8 << 14) | ((u64)2 << 20) | ((u64)log2_001965A8(tw) << 26) | ((u64)log2_001965A8(th) << 30) | ((u64)1 << 34) | ((u64)0 << 35) | ((u64)0 << 37) | ((u64)2 << 51) | ((u64)0 << 55) | ((u64)0 << 56) | ((u64)3 << 61);
+    } else {
+        tex0 = (u64)(((s32)fr->FBP << 5) | ((s32)fr->FBW << 14) | ((s32)fr->PSM << 20)) | ((u64)log2_001965A8(tw) << 26) | ((u64)log2_001965A8(th) << 30) | ((u64)1 << 34) | ((u64)2 << 51) | ((u64)3 << 61);
+    }
+
+    for (k = 0; k < 3; k++) {
+        size[k] = max[k] - min[k];
+    }
+    vtx = (f32 (*)[4])(data + ((Hdr_001965A8 *)data)->x8);
+
+    ptr = data;
+    hdr = (Hdr_001965A8 *)ptr;
+    ptr += 0x20;
+    i = 0;
+    while (i < hdr->x10) {
+        prim = (Prim_001965A8 *)ptr;
+        i++;
+        ptr += 0x20;
+        if (prim->type == -1) break;
+        prim->x14 = prim->xC = (s32)(tex0 >> 32);
+        prim->x10 = prim->x8 = (s32)(tex0 & 0xFFFFFFFF);
+        prim->x18 = clamp;
+        for (j = 0; j < prim->n; j++) {
+            switch (prim->type) {
+            case 0x20: {
+                Tri_001965A8 *t = (Tri_001965A8 *)ptr;
+                t->r0 = t->g0 = t->b0 = t->a0 = t->r1 = t->g1 = t->b1 = t->a1 = t->r2 = t->g2 = t->b2 = t->a2 = 0x80;
+                ptr += 0x14;
+                i++;
+                break;
+            }
+            case 0x22: {
+                Tri_001965A8 *t = (Tri_001965A8 *)ptr;
+                ptr += 0x20;
+                t->r0 = t->g0 = t->b0 = t->a0 = t->r1 = t->g1 = t->b1 = t->a1 = t->r2 = t->g2 = t->b2 = t->a2 = 0x80;
+                st[0].s = (vtx[t->idx[0]][0] - min[0]) / size[0];
+                st[0].t = (-vtx[t->idx[0]][2] - min[2]) / size[2];
+                st[1].s = (vtx[t->idx[1]][0] - min[0]) / size[0];
+                st[1].t = (-vtx[t->idx[1]][2] - min[2]) / size[2];
+                st[2].s = (vtx[t->idx[2]][0] - min[0]) / size[0];
+                st[2].t = (-vtx[t->idx[2]][2] - min[2]) / size[2];
+                {
+                    ST_001965A8 *q = st;
+                    for (k = 0; k < 3; k++, q++) {
+                        q->s = q->s * uscale + uofs + du;
+                        q->t = q->t * vscale + vofs + dv;
+                    }
+                }
+                t->uv[0] = st[0].s * 4096.0f;
+                t->uv[1] = st[0].t * 4096.0f;
+                t->uv[2] = st[1].s * 4096.0f;
+                t->uv[3] = st[1].t * 4096.0f;
+                t->uv[4] = st[2].s * 4096.0f;
+                t->uv[5] = st[2].t * 4096.0f;
+                i++;
+                break;
+            }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00196DB0);
 
