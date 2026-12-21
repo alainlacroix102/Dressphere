@@ -16021,7 +16021,162 @@ void func_0014AFA0(u8 *a) {
     } };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0014B0D0);
+f32 func_003156E0(f32);
+
+void func_0014B0D0(u8 *a, s32 b) {
+    f32 v[4];
+    f32 w[4];
+    f32 o0;
+    f32 o1;
+    f32 *p;
+    u8 *q;
+    s32 flags;
+    f32 scale;
+
+    p = (f32 *)func_00147BA0(a);
+    q = *(u8 **)((u8 *)b + 0x44);
+    flags = *(u16 *)(q + 2);
+    if ((flags & 0xA000) == 0xA000) func_0014C318(a, *(u16 *)q);
+    scale = 1.0f;
+    flags &= 0xFFFF007F;
+    if (*(s16 *)(q + 4) > 0 || flags == 9 || flags == 7) {
+        if (*(s16 *)(q + 6) < 0x7FFE) (*(s16 *)(q + 6))++;
+        if (*(s16 *)(q + 4) < *(s16 *)(q + 6)) {
+            scale = (f32)*(s16 *)(q + 6) / (f32)*(s16 *)(q + 4);
+            if (scale > 8.0f) scale = 8.0f;
+        }
+    }
+    switch (flags) {
+    case 1:
+        *(f32 *)(q + 0x2C) = p[1];
+    case 2: {
+        f32 spd;
+        f32 d;
+        f32 k;
+        if (*(u16 *)(q + 2) & 0x8000) {
+            f32 x = *(f32 *)(q + 0x28);
+            f32 y = *(f32 *)(q + 0x2C);
+            f32 z = *(f32 *)(q + 0x30);
+            if (x == p[0] && z == p[2]) {
+                if (y < p[1]) p[9] = -3.1415927f;
+                else p[9] = 3.1415927f;
+            } else {
+                f32 r0;
+                f32 r1;
+                func_00315A10(&o0, &o1, p[0], p[1], p[2], x, y, z);
+                r0 = *(f32 *)(q + 0x3C);
+                r1 = *(f32 *)(q + 0x40);
+                if (*(u16 *)(q + 2) & 0x200) {
+                    r1 = 6.2831855f;
+                    r0 = r1;
+                }
+                r0 *= scale;
+                r1 *= scale;
+                p[8] = ((f32 (*)(f32, f32, f32))func_00315B00)(p[8], o0, r0);
+                p[9] = ((f32 (*)(f32, f32, f32))func_00315B00)(p[9], o1, r1);
+            }
+        }
+        v[0] = *(f32 *)(q + 0x28) - p[0];
+        v[1] = *(f32 *)(q + 0x2C) - p[1];
+        v[2] = *(f32 *)(q + 0x30) - p[2];
+        spd = *(f32 *)(q + 0x10);
+        d = func_003156E0(func_003156C8(v[0], v[1], v[2]));
+        k = 10.0f;
+        if (a[0xAA] == 4 || a[0xAA] == 5) k = 1.0f;
+        if (d <= spd / k) {
+            *(u16 *)(q + 2) |= 0x1000;
+            spd = d * k;
+        }
+        p[3] = spd;
+        break;
+    }
+    case 3:
+        *(f32 *)(q + 0x2C) = p[1];
+    case 4: {
+        f32 d;
+        f32 s;
+        f32 max;
+        f32 lim;
+        v[0] = *(f32 *)(q + 0x28) - p[0];
+        v[1] = *(f32 *)(q + 0x2C) - p[1];
+        v[2] = *(f32 *)(q + 0x30) - p[2];
+        d = func_003156E0(func_003156C8(v[0], v[1], v[2]));
+        s = p[3];
+        s += *(f32 *)(q + 0x34);
+        max = *(f32 *)(q + 0x10);
+        lim = func_003156E0((*(f32 *)(q + 0x34) + *(f32 *)(q + 0x34)) * d);
+        if (lim < max) s = s < 0.001f ? 0.001f : (lim < s ? lim : s);
+        s = s < 0.001f ? 0.001f : (max < s ? max : s);
+        p[3] = s;
+        if (d <= s / 10.0f) *(u16 *)(q + 2) |= 0x1000;
+        break;
+    }
+    case 7: {
+        f32 t;
+        f32 u;
+        t = *(f32 *)(q + 8) / *(f32 *)(q + 0xC);
+        *(f32 *)(q + 8) += 1.0f;
+        if (t < 0.0f) t = 0.0f;
+        if (t > 1.0f) t = 1.0f;
+        u = 1.0f - t;
+        p[0] = *(f32 *)(q + 0x1C) * u + *(f32 *)(q + 0x28) * t;
+        p[1] = *(f32 *)(q + 0x20) * u + *(f32 *)(q + 0x2C) * t;
+        p[2] = *(f32 *)(q + 0x24) * u + *(f32 *)(q + 0x30) * t;
+        p[3] = 0.0f;
+        break;
+    }
+    case 5:
+    case 6: {
+        f32 t;
+        s32 *path;
+        t = *(f32 *)(q + 8) / *(f32 *)(q + 0xC);
+        *(f32 *)(q + 8) += 1.0f;
+        if (t < 0.0f) t = 0.0f;
+        if (t > 1.0f) t = 1.0f;
+        path = *(s32 **)(q + 0x14);
+        if (path) {
+            if (flags == 5) func_0014AEC0((s32)w, path, t);
+            else func_0014AF68((s32)w, path, t);
+            func_00315A10(&p[8], &p[9], p[0], p[1], p[2], w[0], w[1], w[2]);
+            p[3] = func_003156E0(func_003156C8(w[0] - p[0], w[1] - p[1], w[2] - p[2]));
+        } else {
+            *(f32 *)(q + 8) = *(f32 *)(q + 0xC) + 1.0f;
+            p[3] = 0.0f;
+        }
+        break;
+    }
+    case 9: {
+        f32 t;
+        if (*(s16 *)(q + 6) >= *(u16 *)(a + 0xB56)) {
+            *(f32 *)(q + 8) += 1.0f;
+            t = *(f32 *)(q + 8) / *(f32 *)(q + 0xC);
+            if (*(f32 *)(q + 0xC) <= *(f32 *)(q + 8)) {
+                t = 1.0f;
+                *(u16 *)(q + 2) |= 0x1000;
+            }
+        } else {
+            t = 0.0f;
+        }
+        {
+        f32 x = *(f32 *)(q + 0x28) * t + *(f32 *)(q + 0x1C) * (1.0f - t);
+        f32 z = *(f32 *)(q + 0x30) * t + *(f32 *)(q + 0x24) * (1.0f - t);
+        f32 y = (*(f32 *)(q + 0x18) + *(f32 *)(q + 0x34) * 0.5f * t) * t + *(f32 *)(q + 0x20);
+        p[3] = 0.0f;
+        p[0] = x;
+        p[1] = y;
+        p[2] = z;
+        }
+        break;
+    }
+    case 0:
+    case 8:
+    case 10:
+    case 11:
+    default:
+        p[3] = 0.0f;
+        break;
+    }
+}
 
 f32 func_00315BE8(s32, f32, f32, f32);
 

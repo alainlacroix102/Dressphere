@@ -21,6 +21,7 @@ s32 SignalSema(s32);
 s32 WaitSema(s32);
 s32 iSignalSema(s32);
 
+f32 func_003156E0(f32);
 void func_001000B8(void);
 s32 func_00100108(void);
 void func_00100118(void);
