@@ -89825,7 +89825,223 @@ s32 func_0031DB08(u8 *a, u32 b) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031DC88);
+s32 GsGetIMR(void);
+s32 GsPutIMR(s32);
+extern u8 D_0048D200[];
+extern u8 D_0048D238[];
+extern u8 D_0048D268[];
+extern u8 D_0048D2A8[];
+extern u128 D_00473AA0[];
+
+s32 func_0031DC88(u8 *p, s32 dst) {
+    s32 qb;
+    s32 qa;
+    s32 q;
+    s32 rest;
+    s32 frac;
+    u32 cnt;
+    u64 reg;
+    s32 w;
+    s32 h;
+    s32 psm;
+    s32 h2;
+    s32 n;
+    u64 old;
+    s32 i;
+    union { u128 q; u8 b[16]; } tmp;
+
+    rest = 0;
+    frac = 0;
+    qa = 0;
+    qb = 0;
+    cnt = 0;
+    reg = *(u64 *)(p + 0x40);
+    w = reg & 0xFFF;
+    h = (reg >> 32) & 0xFFF;
+    psm = (*(u64 *)(p + 0x20) >> 24) & 0x3F;
+    h2 = 0;
+    switch (psm) {
+    case 0: case 0x30:
+        n = w * h * 4;
+        frac = n & 0xF;
+        qa = (n >> 4) & 0xFFFFFFF8;
+        qb = (n >> 4) & 7;
+        if (!frac) {
+            h2 = h;
+            rest = 0;
+        } else {
+            h2 = (h + 3) & 0x1FFC;
+            q = w * h2;
+            rest = (q >> 2) - qa - qb - 1;
+        }
+        break;
+    case 1: case 0x31:
+        n = w * h * 3;
+        frac = n & 0xF;
+        qa = (n >> 4) & 0xFFFFFFF8;
+        qb = (n >> 4) & 7;
+        if (!frac) {
+            h2 = h;
+            rest = 0;
+        } else {
+            h2 = (h + 0xF) & 0x1FF0;
+            q = w * h2;
+            q = (q * 3 >> 4) - qa;
+            rest = q - qb - 1;
+        }
+        break;
+    case 2: case 0xA: case 0x32: case 0x3A:
+        n = w * h * 2;
+        frac = n & 0xF;
+        qb = (n >> 4) & 7;
+        qa = (n >> 4) & 0xFFFFFFF8;
+        if (!frac) {
+            h2 = h;
+            rest = 0;
+        } else {
+            h2 = (h + 7) & 0xFFFFFFF8;
+            q = w * h2;
+            rest = (q >> 3) - qa - qb - 1;
+        }
+        break;
+    case 0x13: case 0x1B:
+        n = w * h;
+        frac = n & 0xF;
+        qb = (n >> 4) & 7;
+        qa = (n >> 4) & 0xFFFFFFF8;
+        if (!frac) {
+            h2 = h;
+            rest = 0;
+        } else {
+            h2 = (h + 7) & 0xFFFFFFF8;
+            q = w * h2;
+            rest = (q >> 4) - qa - qb - 1;
+        }
+        break;
+    case 0x14: case 0x24: case 0x2C:
+        n = w * h >> 1;
+        frac = n & 0xF;
+        qb = (n >> 4) & 7;
+        qa = (n >> 4) & 0xFFFFFFF8;
+        if (!frac) {
+            h2 = h;
+            rest = 0;
+        } else {
+            h2 = (h + 7) & 0xFFFFFFF8;
+            q = w * h2;
+            rest = (q >> 5) - qa - qb - 1;
+        }
+        break;
+    }
+
+    if (frac) {
+        *(u64 *)((u32)(p + 0x40) | 0x20000000) = (u64)(s32)(*(u64 *)(p + 0x40) & 0xFFF) | ((u64)h2 << 32);
+    }
+
+    while (*(volatile u32 *)0x10009000 & 0x100) {
+        if (cnt++ > 0x1000000) {
+            func_0033ED50(D_0048D200);
+            return -1;
+        }
+    }
+
+    old = ((u64 (*)(u64))GsPutIMR)(((u64 (*)(void))GsGetIMR)() | 0x200);
+
+    *(volatile u64 *)0x12001000 = 2;
+    *(volatile u32 *)0x10009020 = 7;
+    if (((u32)p & 0x70000000) == 0x70000000) {
+        *(volatile u32 *)0x10009010 = ((u32)p & 0x0FFFFFFF) | 0x80000000;
+    } else {
+        *(volatile u32 *)0x10009010 = (u32)p & 0x0FFFFFFF;
+    }
+    *(volatile u32 *)0x10009000 = 0x101;
+    while (*(volatile u32 *)0x10009000 & 0x100) {
+        if (cnt++ > 0x1000000) {
+            func_0033ED50(D_0048D200);
+            return -1;
+        }
+    }
+    while (!(*(volatile u64 *)0x12001000 & 2)) {
+        if (cnt++ > 0x1000000) {
+            func_0033ED50(D_0048D238);
+            *(volatile u128 *)0x10005000 = D_00473AA0[0];
+            return -1;
+        }
+    }
+    *(volatile u32 *)0x10003C00 = 0x800000;
+    *(volatile u64 *)0x12001040 = 1;
+
+    if (qa) {
+        *(volatile u32 *)0x10009020 = qa;
+        if (((u32)dst & 0x70000000) == 0x70000000) {
+            *(volatile u32 *)0x10009010 = ((u32)dst & 0x0FFFFFFF) | 0x80000000;
+        } else {
+            *(volatile u32 *)0x10009010 = (u32)dst & 0x0FFFFFFF;
+        }
+        *(volatile u32 *)0x10009000 = 0x100;
+        while (*(volatile u32 *)0x10009000 & 0x100) {
+            if (cnt++ > 0x1000000) {
+                func_0033ED50(D_0048D268);
+                *(volatile u64 *)0x12001000 = 0x100;
+                *(volatile u64 *)0x12001040 = 0;
+                *(volatile u32 *)0x10003000 = 1;
+                *(volatile u32 *)0x10003C10 = 1;
+                return -1;
+            }
+        }
+    }
+
+    for (i = 0; i < qb; i++) {
+        while (!(*(volatile u32 *)0x10003C00 & 0x1F000000)) {
+            if (cnt++ > 0x1000000) {
+                func_0033ED50(D_0048D2A8);
+                *(volatile u64 *)0x12001000 = 0x100;
+                *(volatile u64 *)0x12001040 = 0;
+                *(volatile u32 *)0x10003000 = 1;
+                *(volatile u32 *)0x10003C10 = 1;
+                return -1;
+            }
+        }
+        ((u128 *)dst)[qa + i] = *(volatile u128 *)0x10005000;
+    }
+
+    if (frac) {
+        while (!(*(volatile u32 *)0x10003C00 & 0x1F000000)) {
+            if (cnt++ > 0x1000000) {
+                func_0033ED50(D_0048D2A8);
+                *(volatile u64 *)0x12001000 = 0x100;
+                *(volatile u64 *)0x12001040 = 0;
+                *(volatile u32 *)0x10003000 = 1;
+                *(volatile u32 *)0x10003C10 = 1;
+                return -1;
+            }
+        }
+        tmp.q = *(volatile u128 *)0x10005000;
+        for (i = 0; i < frac; i++) {
+            ((u8 *)&((u128 *)dst)[qa + qb])[i] = tmp.b[i];
+        }
+        for (i = 0; i < rest; i++) {
+            while (!(*(volatile u32 *)0x10003C00 & 0x1F000000)) {
+                if (cnt++ > 0x1000000) {
+                    func_0033ED50(D_0048D2A8);
+                    *(volatile u64 *)0x12001000 = 0x100;
+                    *(volatile u64 *)0x12001040 = 0;
+                    *(volatile u32 *)0x10003000 = 1;
+                    *(volatile u32 *)0x10003C10 = 1;
+                    return -1;
+                }
+            }
+            tmp.q = *(volatile u128 *)0x10005000;
+        }
+    }
+
+    *(volatile u32 *)0x10003C00 = 0;
+    *(volatile u64 *)0x12001040 = 0;
+    ((u64 (*)(u64))GsPutIMR)(old);
+    *(volatile u64 *)0x12001000 = 2;
+    *(volatile u128 *)0x10005000 = D_00473AA0[0];
+    return 0;
+}
 
 s32 func_0031E318(s32 a) {
     s32 r = GsGetIMR();

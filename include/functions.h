@@ -9640,7 +9640,7 @@ s32 func_0031D4C8(s32, s32);
 s32 func_0031D7E0(u8 *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_0031D9C8(u8 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_0031DB08(u8 *a, u32 b);
-void func_0031DC88(u8 *, s32);
+s32 func_0031DC88(u8 *, s32);
 s32 func_0031E318(s32);
 s32 func_0031E358(u8 *d, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm);
 s32 func_0031E538(u8 *, s32);
