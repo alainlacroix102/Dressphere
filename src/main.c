@@ -57324,7 +57324,139 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0022D6B8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0022D710);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0022D768);
+extern u8 D_004845B0[];
+extern u8 D_004845F0[];
+s32 func_001DF370(s32, s32);
+
+typedef struct { u8 v[30][2]; } Tbl22D768A;
+typedef struct { u8 v[24][2]; } Tbl22D768B;
+typedef struct { u8 id; u8 pad1; s16 count; s32 val; } Ent22D768;
+typedef struct {
+    u8 unk0[4];
+    s16 chr;
+    u8 unk6[2];
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    u8 unk18[6];
+    u8 unk1E[6];
+    u8 first;
+    s8 n;
+    u8 unk26[2];
+    Ent22D768 ent[24];
+    s8 n2;
+    u8 first2;
+    u8 unkEA[2];
+    Ent22D768 ent2[24];
+    s32 unk1AC;
+    s32 unk1B0;
+} Menu22D768;
+
+void func_0022D768(s32 a) {
+    Tbl22D768A t = *(Tbl22D768A *)D_004845B0;
+    Tbl22D768B t2;
+    u8 v[4];
+    s32 i;
+    s32 j;
+    s32 found;
+
+    ((Menu22D768 *)&D_0053F0B0)->chr = a;
+    t2 = *(Tbl22D768B *)D_004845F0;
+    ((Menu22D768 *)&D_0053F0B0)->unk8 = func_001CD9D8(((Menu22D768 *)&D_0053F0B0)->chr);
+    ((Menu22D768 *)&D_0053F0B0)->unkC = func_001CDA58(((Menu22D768 *)&D_0053F0B0)->chr);
+    ((Menu22D768 *)&D_0053F0B0)->unk10 = func_001CD9F8(((Menu22D768 *)&D_0053F0B0)->chr);
+    ((Menu22D768 *)&D_0053F0B0)->unk14 = func_001CDA78(((Menu22D768 *)&D_0053F0B0)->chr);
+    v[0] = func_001DF260(((Menu22D768 *)&D_0053F0B0)->chr);
+    v[1] = func_001DF240(((Menu22D768 *)&D_0053F0B0)->chr);
+    v[2] = func_001DF220(((Menu22D768 *)&D_0053F0B0)->chr);
+    v[3] = func_001DF200(((Menu22D768 *)&D_0053F0B0)->chr);
+    for (i = 0; i < 6; i++) ((Menu22D768 *)&D_0053F0B0)->unk18[i] = 0xFF;
+    for (i = 0; i < 4; i++) {
+        if (v[i] & 1) ((Menu22D768 *)&D_0053F0B0)->unk18[0] = i;
+        if ((v[i] >> 1) & 1) ((Menu22D768 *)&D_0053F0B0)->unk18[1] = i;
+        if ((v[i] >> 2) & 1) ((Menu22D768 *)&D_0053F0B0)->unk18[2] = i;
+        if ((v[i] >> 3) & 1) ((Menu22D768 *)&D_0053F0B0)->unk18[3] = i;
+        if ((v[i] >> 4) & 1) ((Menu22D768 *)&D_0053F0B0)->unk18[4] = i;
+        if ((v[i] >> 5) & 1) ((Menu22D768 *)&D_0053F0B0)->unk18[5] = i;
+    }
+    ((Menu22D768 *)&D_0053F0B0)->n = 0;
+    ((Menu22D768 *)&D_0053F0B0)->first = 0;
+    for (i = 0; i < 24; i++) {
+        ((Menu22D768 *)&D_0053F0B0)->ent[i].id = 0xFF;
+        ((Menu22D768 *)&D_0053F0B0)->ent[i].count = 0;
+        ((Menu22D768 *)&D_0053F0B0)->ent[i].val = 0;
+    }
+    for (i = 0; i < 27; i++) {
+        if (func_00221928(((Menu22D768 *)&D_0053F0B0)->chr, t.v[i][0])) {
+            ((Menu22D768 *)&D_0053F0B0)->ent[t.v[i][1]].count = func_00221928(((Menu22D768 *)&D_0053F0B0)->chr, t.v[i][0]);
+            ((Menu22D768 *)&D_0053F0B0)->ent[t.v[i][1]].id = t.v[i][0];
+            if ((u8)(t.v[i][0] - 0x14) < 7) {
+                if (((Menu22D768 *)&D_0053F0B0)->ent[t.v[i][1]].count <= 0) ((Menu22D768 *)&D_0053F0B0)->ent[t.v[i][1]].val = func_002219C8(t.v[i][0]);
+                else ((Menu22D768 *)&D_0053F0B0)->ent[t.v[i][1]].val = func_00221990(t.v[i][0]);
+            } else ((Menu22D768 *)&D_0053F0B0)->ent[t.v[i][1]].val = func_00221990(t.v[i][0]);
+            ((Menu22D768 *)&D_0053F0B0)->n++;
+        }
+    }
+    found = 0;
+    for (i = 27; i < 30; i++) {
+        if (func_00221928(((Menu22D768 *)&D_0053F0B0)->chr, t.v[i][0])) {
+            if (!found) {
+                found = 1;
+                ((Menu22D768 *)&D_0053F0B0)->ent[t.v[i][1]].id = t.v[i][0];
+                ((Menu22D768 *)&D_0053F0B0)->ent[t.v[i][1]].count = func_00221928(((Menu22D768 *)&D_0053F0B0)->chr, t.v[i][0]);
+                ((Menu22D768 *)&D_0053F0B0)->ent[t.v[i][1]].val = func_00221990(t.v[i][0]);
+                ((Menu22D768 *)&D_0053F0B0)->n++;
+            } else {
+                for (j = 0; j < 24; j++) {
+                    if (((Menu22D768 *)&D_0053F0B0)->ent[j].count == 0) {
+                        ((Menu22D768 *)&D_0053F0B0)->ent[j].id = t.v[i][0];
+                        ((Menu22D768 *)&D_0053F0B0)->ent[j].count = func_00221928(((Menu22D768 *)&D_0053F0B0)->chr, t.v[i][0]);
+                        ((Menu22D768 *)&D_0053F0B0)->ent[j].val = func_00221990(t.v[i][0]);
+                        ((Menu22D768 *)&D_0053F0B0)->n++;
+                    }
+                }
+            }
+        }
+    }
+    if (((Menu22D768 *)&D_0053F0B0)->n > 0) {
+        for (i = 0; i < 24; i++) {
+            if (((Menu22D768 *)&D_0053F0B0)->ent[i].id != 0xFF) {
+                ((Menu22D768 *)&D_0053F0B0)->first = i;
+                break;
+            }
+        }
+    }
+    ((Menu22D768 *)&D_0053F0B0)->n2 = 0;
+    ((Menu22D768 *)&D_0053F0B0)->first2 = 0;
+    for (i = 0; i < 24; i++) {
+        ((Menu22D768 *)&D_0053F0B0)->ent2[i].id = 0xFF;
+        ((Menu22D768 *)&D_0053F0B0)->ent2[i].count = 0;
+        ((Menu22D768 *)&D_0053F0B0)->ent2[i].val = 0;
+    }
+    for (i = 0; i < 21; i++) {
+        s32 c = func_00221958(((Menu22D768 *)&D_0053F0B0)->chr, t2.v[i][0]);
+        if (c == 1) {
+            ((Menu22D768 *)&D_0053F0B0)->ent2[t2.v[i][1]].id = t2.v[i][0];
+            ((Menu22D768 *)&D_0053F0B0)->ent2[t2.v[i][1]].count = c;
+            if ((u8)(t2.v[i][0] - 0x14) < 7)
+                ((Menu22D768 *)&D_0053F0B0)->ent2[t2.v[i][1]].val = func_002219C8(t2.v[i][0]);
+            else
+                ((Menu22D768 *)&D_0053F0B0)->ent2[t2.v[i][1]].val = func_00221990(t2.v[i][0]);
+            ((Menu22D768 *)&D_0053F0B0)->n2++;
+        }
+    }
+    if (((Menu22D768 *)&D_0053F0B0)->n2 > 0) {
+        for (i = 0; i < 24; i++) {
+            if (((Menu22D768 *)&D_0053F0B0)->ent2[i].id != 0xFF) {
+                ((Menu22D768 *)&D_0053F0B0)->first2 = i;
+                break;
+            }
+        }
+    }
+    ((Menu22D768 *)&D_0053F0B0)->unk1AC = func_001DF370(((Menu22D768 *)&D_0053F0B0)->chr, 2);
+    ((Menu22D768 *)&D_0053F0B0)->unk1B0 = func_001E1BF8(((Menu22D768 *)&D_0053F0B0)->chr);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0022DDA0);
 

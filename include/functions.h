@@ -6675,7 +6675,7 @@ void func_0022D510(void);
 void func_0022D688(void);
 s32 func_0022D698(void);
 s32 func_0022D6A8(void);
-void func_0022D768(void);
+void func_0022D768(s32);
 void func_0022DDA0(s32, s32, s32, s32, s32);
 void func_0022EBD0(u8 *);
 void func_0022EBE8(u8 *);
