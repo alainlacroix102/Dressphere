@@ -9781,7 +9781,7 @@ double func_00329100(double, double);
 s32 func_00329350(double *, double *, s32, s32, s32, s32 *);
 double func_00329EB8(double, double, s32);
 f32 func_0032A090(f32, f32);
-s32 func_0032A1E8(f32 *, f32 *, s32, s32, s32, s32 *);
+s32 func_0032A1E8(f32 *x, f32 *y, s32 e0, s32 nx, s32 prec, s32 *ipio2);
 f32 func_0032AB38(f32, f32, s32);
 f32 func_0032AC40(f32, f32, s32);
 double func_0032AED8(double);
