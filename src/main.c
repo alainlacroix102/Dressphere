@@ -91776,7 +91776,201 @@ void func_0033DEE8(s32 reent, u32 nb) {
     if ((u64)D_00477C90 > D_00477C88) D_00477C88 = D_00477C90;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033E140);
+extern void newlib_malloc_lock(u8 *) __asm__("func_0033ECA0");
+extern void newlib_malloc_unlock(u8 *) __asm__("func_0033ECA8");
+typedef struct MChunk { u32 prev_size; u32 size; struct MChunk *fd; struct MChunk *bk; } MChunk;
+
+s32 func_0033E140(u8 *reent, u32 bytes) {
+    MChunk *victim;
+    u32 victim_size;
+    s32 idx;
+    MChunk *bin;
+    MChunk *remainder;
+    s64 remainder_size;
+    s32 remainder_index;
+    u64 block;
+    s32 startidx;
+    MChunk *fwd;
+    MChunk *bck;
+    MChunk *q;
+    u32 nb;
+
+    nb = ((u64)(bytes + 4 + 15) < 16 + 15) ? 16 : ((bytes + 4 + 15) & ~15);
+    newlib_malloc_lock(reent);
+    if (nb < 512 - 8) {
+        idx = nb >> 3;
+        q = (MChunk *)((u8 *)D_00477860 + nb);
+        victim = q->bk;
+        if (victim != q) {
+            victim_size = victim->size & ~3;
+            bck = victim->bk;
+            fwd = victim->fd;
+            fwd->bk = bck;
+            bck->fd = fwd;
+            ((MChunk *)((u8 *)victim + victim_size))->size |= 1;
+            newlib_malloc_unlock(reent);
+            return (s32)((u8 *)victim + 8);
+        }
+        idx += 2;
+    } else {
+        idx = ((nb >> 9) == 0) ? (nb >> 3) :
+            ((nb >> 9) <= 4) ? 56 + (nb >> 6) :
+            ((nb >> 9) <= 20) ? 91 + (nb >> 9) :
+            ((nb >> 9) <= 84) ? 110 + (nb >> 12) :
+            ((nb >> 9) <= 340) ? 119 + (nb >> 15) :
+            ((nb >> 9) <= 1364) ? 124 + (nb >> 18) : 126;
+        bin = (MChunk *)((u8 *)D_00477860 + idx * 8);
+        for (victim = bin->bk; victim != bin; victim = victim->bk) {
+            victim_size = victim->size & ~3;
+            remainder_size = victim_size < nb ? -(s64)(nb - victim_size) : (s64)(victim_size - nb);
+            if (remainder_size >= 16) {
+                --idx;
+                break;
+            } else if (remainder_size >= 0) {
+                bck = victim->bk;
+                fwd = victim->fd;
+                fwd->bk = bck;
+                bck->fd = fwd;
+                ((MChunk *)((u8 *)victim + victim_size))->size |= 1;
+                newlib_malloc_unlock(reent);
+                return (s32)((u8 *)victim + 8);
+            }
+        }
+        ++idx;
+    }
+
+    if ((victim = ((MChunk *)((u8 *)D_00477860 + 8))->fd) != (MChunk *)((u8 *)D_00477860 + 8)) {
+        victim_size = victim->size & ~3;
+        remainder_size = victim_size < nb ? -(s64)(nb - victim_size) : (s64)(victim_size - nb);
+        if (remainder_size >= 16) {
+            remainder = (MChunk *)((u8 *)victim + nb);
+            victim->size = nb | 1;
+            ((MChunk *)((u8 *)D_00477860 + 8))->fd = ((MChunk *)((u8 *)D_00477860 + 8))->bk = remainder;
+            remainder->fd = remainder->bk = (MChunk *)((u8 *)D_00477860 + 8);
+            remainder->size = remainder_size | 1;
+            ((MChunk *)((u8 *)remainder + remainder_size))->prev_size = remainder_size;
+            newlib_malloc_unlock(reent);
+            return (s32)((u8 *)victim + 8);
+        }
+        ((MChunk *)((u8 *)D_00477860 + 8))->fd = ((MChunk *)((u8 *)D_00477860 + 8))->bk = (MChunk *)((u8 *)D_00477860 + 8);
+        if (remainder_size >= 0) {
+            ((MChunk *)((u8 *)victim + victim_size))->size |= 1;
+            newlib_malloc_unlock(reent);
+            return (s32)((u8 *)victim + 8);
+        }
+        if (victim_size < 512) {
+            remainder_index = victim_size >> 3;
+            ((MChunk *)D_00477860)->size |= (u64)1 << (remainder_index / 4);
+            bck = (MChunk *)((u8 *)D_00477860 + remainder_index * 8);
+            fwd = bck->fd;
+            victim->bk = bck;
+            victim->fd = fwd;
+            fwd->bk = bck->fd = victim;
+        } else {
+            remainder_index = ((victim_size >> 9) == 0) ? (victim_size >> 3) :
+            ((victim_size >> 9) <= 4) ? 56 + (victim_size >> 6) :
+            ((victim_size >> 9) <= 20) ? 91 + (victim_size >> 9) :
+            ((victim_size >> 9) <= 84) ? 110 + (victim_size >> 12) :
+            ((victim_size >> 9) <= 340) ? 119 + (victim_size >> 15) :
+            ((victim_size >> 9) <= 1364) ? 124 + (victim_size >> 18) : 126;
+            bck = (MChunk *)((u8 *)D_00477860 + remainder_index * 8);
+            fwd = bck->fd;
+            if (fwd == bck) {
+                ((MChunk *)D_00477860)->size |= (u64)1 << (remainder_index / 4);
+            } else {
+                while (fwd != bck && victim_size < (fwd->size & ~3)) fwd = fwd->fd;
+                bck = fwd->bk;
+            }
+            victim->bk = bck;
+            victim->fd = fwd;
+            fwd->bk = bck->fd = victim;
+        }
+    }
+
+    if ((block = (u64)1 << (idx / 4)) <= ((MChunk *)D_00477860)->size) {
+        if ((block & ((MChunk *)D_00477860)->size) == 0) {
+            idx = (idx & ~3) + 4;
+            block <<= 1;
+            while ((block & ((MChunk *)D_00477860)->size) == 0) {
+                idx += 4;
+                block <<= 1;
+            }
+        }
+        for (;;) {
+            startidx = idx;
+            q = bin = (MChunk *)((u8 *)D_00477860 + idx * 8);
+            do {
+                for (victim = bin->bk; victim != bin; victim = victim->bk) {
+                    victim_size = victim->size & ~3;
+                    remainder_size = victim_size < nb ? -(s64)(nb - victim_size) : (s64)(victim_size - nb);
+                    if (remainder_size >= 16) {
+                        remainder = (MChunk *)((u8 *)victim + nb);
+                        victim->size = nb | 1;
+                        bck = victim->bk;
+                        fwd = victim->fd;
+                        fwd->bk = bck;
+                        bck->fd = fwd;
+                        ((MChunk *)((u8 *)D_00477860 + 8))->fd = ((MChunk *)((u8 *)D_00477860 + 8))->bk = remainder;
+                        remainder->fd = remainder->bk = (MChunk *)((u8 *)D_00477860 + 8);
+                        remainder->size = remainder_size | 1;
+                        ((MChunk *)((u8 *)remainder + remainder_size))->prev_size = remainder_size;
+                        newlib_malloc_unlock(reent);
+                        return (s32)((u8 *)victim + 8);
+                    } else if (remainder_size >= 0) {
+                        ((MChunk *)((u8 *)victim + victim_size))->size |= 1;
+                        bck = victim->bk;
+                        fwd = victim->fd;
+                        fwd->bk = bck;
+                        bck->fd = fwd;
+                        newlib_malloc_unlock(reent);
+                        return (s32)((u8 *)victim + 8);
+                    }
+                }
+                bin = (MChunk *)((u8 *)bin + 8);
+                if (idx < 63) {
+                    bin = (MChunk *)((u8 *)bin + 8);
+                    ++idx;
+                }
+            } while ((++idx & 3) != 0);
+
+            do {
+                if ((startidx & 3) == 0) {
+                    ((MChunk *)D_00477860)->size &= ~block;
+                    break;
+                }
+                --startidx;
+                q = (MChunk *)((u8 *)q - 8);
+            } while (q->fd == q);
+
+            if ((block <<= 1) <= ((MChunk *)D_00477860)->size && block != 0) {
+                while ((block & ((MChunk *)D_00477860)->size) == 0) {
+                    idx += 4;
+                    block <<= 1;
+                }
+            } else {
+                break;
+            }
+        }
+    }
+
+    remainder_size = (((MChunk *)D_00477860)->fd->size & ~3) < nb ? -(s64)(nb - (((MChunk *)D_00477860)->fd->size & ~3)) : (s64)((((MChunk *)D_00477860)->fd->size & ~3) - nb);
+    if (((((MChunk *)D_00477860)->fd)->size & ~3) < nb || remainder_size < 16) {
+        func_0033DEE8((s32)reent, nb);
+        remainder_size = ((((MChunk *)D_00477860)->fd)->size & ~3) < nb
+            ? -(s64)(nb - ((((MChunk *)D_00477860)->fd)->size & ~3))
+            : (s64)(((((MChunk *)D_00477860)->fd)->size & ~3) - nb);
+        if (((((MChunk *)D_00477860)->fd)->size & ~3) < nb || remainder_size < 16) {
+            newlib_malloc_unlock(reent);
+            return 0;
+        }
+    }
+    victim = ((MChunk *)D_00477860)->fd;
+    victim->size = nb | 1;
+    ((MChunk *)D_00477860)->fd = (MChunk *)((u8 *)victim + nb);
+    (((MChunk *)D_00477860)->fd)->size = remainder_size | 1;
+    newlib_malloc_unlock(reent);
+    return (s32)((u8 *)victim + 8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033E8B8);
 
