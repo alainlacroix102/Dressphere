@@ -1572,7 +1572,100 @@ void func_001095B8(s32 a) {
     else ((void (*)(s32, f32 *, s32, s32))func_00299618)(a, b1, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00109640);
+typedef struct { u32 a:2; u32 b:1; u32 c:2; u64 rest:59; } BF858_00109640;
+extern u8 D_00479630[];
+extern u8 D_00479668[];
+s32 func_001E1110(s32, s32);
+void func_00109640(u8 *a, s32 b) {
+    s32 kind = b & 0xFF;
+    u32 o;
+    s32 mode = (b >> 8) & 0xFF;
+    s32 n = 0;
+    s32 r = func_0033F888() % 3;
+    if (mode == 0) {
+    switch (kind) {
+    case 6:
+        func_001E1110(*(s32 *)(a + 0x1A4), kind);
+        func_001095B8((s32)a);
+        break;
+    case 1:
+        func_00318768(1, *(s8 *)(a + 0x19F), func_0012BBC0(a), (o = *(u32 *)(a + 0x858), o &= 3, ((BF858_00109640 *)(a + 0x858))->a = o + 1, o));
+        func_001095B8((s32)a);
+        break;
+    case 2:
+        func_00318768(0, *(s8 *)(a + 0x19F), func_0012BBC0(a), (o = *(u32 *)(a + 0x858), o &= 3, ((BF858_00109640 *)(a + 0x858))->a = o + 1, o));
+        func_001095B8((s32)a);
+        break;
+    case 20:
+        func_00318768(8, *(s8 *)(a + 0x19F), func_0012BBC0(a), (o = *(u32 *)(a + 0x858), o &= 3, ((BF858_00109640 *)(a + 0x858))->a = o + 1, o));
+        break;
+    case 21:
+        func_00318768(9, *(s8 *)(a + 0x19F), func_0012BBC0(a), (o = *(u32 *)(a + 0x858), o &= 3, ((BF858_00109640 *)(a + 0x858))->a = o + 1, o));
+        break;
+    case 22:
+        func_00318768(10, *(s8 *)(a + 0x19F), func_0012BBC0(a), 0);
+        break;
+    case 23:
+        func_00318768(12, *(s8 *)(a + 0x19F), func_0012BBC0(a), 0);
+        break;
+    case 24:
+        func_00318768(13, *(s8 *)(a + 0x19F), func_0012BBC0(a), (o = *(u32 *)(a + 0x858), o &= 3, ((BF858_00109640 *)(a + 0x858))->a = o + 1, o));
+        break;
+    case 25:
+        func_00318768(11, *(s8 *)(a + 0x19F), func_0012BBC0(a), (o = *(u32 *)(a + 0x858), o &= 3, ((BF858_00109640 *)(a + 0x858))->a = o + 1, o));
+        break;
+    case 26:
+        if (r != 0) func_00318768(14, *(s8 *)(a + 0x19F), func_0012BBC0(a), r - 1);
+        break;
+    case 27:
+        if (r != 0) func_00318768(15, *(s8 *)(a + 0x19F), func_0012BBC0(a), r - 1);
+        break;
+    case 28:
+        if (r != 0) func_00318768(16, *(s8 *)(a + 0x19F), func_0012BBC0(a), r - 1);
+        break;
+    case 29:
+        if (r != 0) func_00318768(17, *(s8 *)(a + 0x19F), func_0012BBC0(a), r - 1);
+        break;
+    case 10:
+    case 11:
+        func_00318768(0, *(s8 *)(a + 0x19F), func_0012BBC0(a), (o = *(u32 *)(a + 0x858), o &= 3, ((BF858_00109640 *)(a + 0x858))->a = o + 1, o));
+        break;
+    case 3:
+        func_00318768(4, *(s8 *)(a + 0x19F), func_0012BBC0(a), (o = *(u64 *)(a + 0x858) >> 2, o &= 1, ((BF858_00109640 *)(a + 0x858))->b = o + 1, o));
+        break;
+    case 4:
+        if (func_0010BD50()) {
+            func_0012A1B8(D_00479630, *(s32 *)(a + 4), D_003514A8, ((*(u64 *)(a + 0x1A8) >> 61) & 1) ? 0x32 : 0x31, *(s8 *)(a + 0x19F), func_0012BBC0(a), (u32)(*(u64 *)(a + 0x858) >> 3) & 3);
+        }
+        if ((s32)(*(u64 *)(a + 0x1A8) >> 61) & 1) func_00318768(3, *(s8 *)(a + 0x19F), func_0012BBC0(a), (o = *(u64 *)(a + 0x858) >> 3, o &= 3, ((BF858_00109640 *)(a + 0x858))->c = o + 1, o));
+        else func_00318768(2, *(s8 *)(a + 0x19F), func_0012BBC0(a), (o = *(u64 *)(a + 0x858) >> 3, o &= 3, ((BF858_00109640 *)(a + 0x858))->c = o + 1, o));
+        break;
+    case 5:
+        func_00318768(5, *(s8 *)(a + 0x19F), func_0012BBC0(a), 0);
+        break;
+    case 17:
+        n++;
+    case 16:
+        n++;
+    case 15:
+        n++;
+    case 14:
+        n++;
+    case 13:
+        n++;
+    case 12:
+        n += 2;
+        if (func_0010BD50()) {
+            func_0012A1B8(D_00479668, *(s32 *)(a + 4), D_003514A8, *(s8 *)(a + 0x19F), n);
+        }
+        func_00318768(0xFF, *(s8 *)(a + 0x19F), 0, n);
+        break;
+    }
+    } else if (mode == 1) {
+        func_001E1110(*(s32 *)(a + 0x1A4), kind);
+        if (kind == 6) func_001095B8((s32)a);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00109DB0);
 
