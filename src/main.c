@@ -95562,7 +95562,118 @@ s32 func_00332EA8(u64 *p) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00332F18);
+extern u8 D_004758A8[];
+extern u8 D_0048EAB0[];
+void func_00332640(u64 *, s32);
+
+static inline u64 readTs(u64 *p) {
+    u32 a;
+    u32 b;
+    u32 c;
+    u32 lo;
+    a = func_003325A8(p, 3);
+    func_003325F8(p);
+    b = func_003325A8(p, 15);
+    func_003325F8(p);
+    c = func_003325A8(p, 15);
+    func_003325F8(p);
+    lo = (a << 30) | (b << 15) | c;
+    return ((u64)((a >> 2) & 1) << 32) | lo;
+}
+
+static inline s32 consumed(u64 *p, s64 start) {
+    return (p[3] - start) >> 3;
+}
+
+s32 func_00332F18(u64 *p, u64 *out) {
+    u32 flags;
+    s32 escr;
+    u32 trick;
+    u32 ext;
+    s32 hlen;
+    s32 start;
+    s32 n;
+    s32 skip;
+    u32 priv;
+    u32 pack;
+    u32 seq;
+    u32 pstd;
+    u32 ext2;
+    u32 i;
+    u32 count;
+    ((s32 *)out)[10] = p[3];
+    func_003325A8(p, 0x18);
+    out[0] = (u64)func_003325A8(p, 8) << 32;
+    ((s32 *)out)[2] = func_003325A8(p, 0x10);
+    out[3] = -1;
+    out[2] = -1;
+    if (out[0] != 0xBC00000000ULL && out[0] != 0xBE00000000ULL && out[0] != 0xBF00000000ULL && out[0] != 0xF000000000ULL && out[0] != 0xF100000000ULL && out[0] != 0xFF00000000ULL && out[0] != 0xF200000000ULL && out[0] != 0xF800000000ULL) {
+        func_003325A8(p, 2);
+        ((s32 *)out)[3] = func_003325A8(p, 2);
+        func_003325A8(p, 4);
+        flags = func_003325A8(p, 2);
+        escr = func_003325A8(p, 1);
+        trick = func_003325A8(p, 4);
+        ext = func_003325A8(p, 1);
+        hlen = func_003325A8(p, 8);
+        start = p[3];
+        if (flags & 2) {
+            func_003325A8(p, 4);
+            out[2] = readTs(p);
+        }
+        if (flags == 3) {
+            func_003325A8(p, 4);
+            out[3] = readTs(p);
+        }
+        if (escr == 1) func_003325A8(p, 0x30);
+        if (trick != 0) func_003325A8(p, D_004758A8[trick]);
+        if (ext == 1) {
+            priv = func_003325A8(p, 1);
+            pack = func_003325A8(p, 1);
+            seq = func_003325A8(p, 1);
+            pstd = func_003325A8(p, 1);
+            func_003325A8(p, 3);
+            ext2 = func_003325A8(p, 1);
+            if (priv == 1) {
+                func_003325A8(p, 0x30);
+                func_003325A8(p, 0x30);
+                func_003325A8(p, 0x20);
+            }
+            if (pack == 1) {
+                func_00334260((s32)D_0048EAB0);
+                return 0;
+            }
+            if (seq == 1) func_003325A8(p, 0x10);
+            if (pstd == 1) func_003325A8(p, 0x10);
+            if (ext2 == 1) {
+                func_003325F8(p);
+                count = func_003325A8(p, 7);
+                for (i = 0; i < count; i++) func_003325A8(p, 8);
+            }
+        }
+        skip = hlen - consumed(p, start);
+        if (skip != 0) func_00332640(p, skip);
+        n = ((s32 *)out)[2] - hlen;
+        skip = n - 3;
+        ((s32 *)out)[9] = skip;
+        ((s32 *)out)[8] = p[3];
+        if (out[0] == 0xBD00000000ULL) {
+            out[0] |= (u32)func_003325A8(p, 0x20);
+            skip = n - 7;
+        }
+        if (skip != 0) func_00332640(p, skip);
+    } else if (out[0] == 0xBC00000000ULL || out[0] == 0xBF00000000ULL || out[0] == 0xF000000000ULL || out[0] == 0xF100000000ULL || out[0] == 0xFF00000000ULL || out[0] == 0xF200000000ULL || out[0] == 0xF800000000ULL) {
+        n = ((s32 *)out)[2];
+        if (out[0] == 0xBF00000000ULL) {
+            n -= 4;
+            out[0] |= (u32)func_003325A8(p, 0x20);
+        }
+        if (n != 0) func_00332640(p, n);
+    } else if (out[0] == 0xBE00000000ULL) {
+        if (((s32 *)out)[2] != 0) func_00332640(p, ((s32 *)out)[2]);
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003334A0);
 
