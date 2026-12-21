@@ -487,6 +487,25 @@ def expand_la(lines):
     return out
 
 
+def expand_lis(lines):
+    """li.s whose low half is nonzero: the original assembler (-G8) put it in .lit4 and
+    loaded it off $gp; use the original's entries, in order of the function's gp_rel lwc1."""
+    out, pool = [], []
+    for l in lines:
+        m = re.match(r"\s*\.ent\s+(\w+)", l)
+        if m:
+            f = ASM_DIR / f"{m.group(1)}.s"
+            pool = re.findall(r"lwc1\s+\$f\d+, %gp_rel\((D_[0-9A-F]+)\)", f.read_text()) if f.exists() else []
+        m = re.match(r"(\s+)li\.s\t(\$f\d+),(\S+)\s*$", l)
+        if m and pool:
+            bits = struct.unpack("<I", struct.pack("<f", float(m.group(3))))[0]
+            if bits & 0xFFFF:
+                out.append("%slwc1\t%s,%%gp_rel(%s)($28)" % (m.group(1), m.group(2), pool.pop(0)))
+                continue
+        out.append(l)
+    return out
+
+
 def expand_lid(lines):
     """li.d into an integer register. The original assembler built constants whose low
     word is zero inline (dli); others it put in a literal pool and loaded via $at. For
@@ -537,4 +556,4 @@ def expand_lid(lines):
     return res
 
 
-p.write_text("\n".join(pin_gprel_before_jump(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_la(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n")))))))))))))
+p.write_text("\n".join(pin_gprel_before_jump(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_la(expand_lis(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n"))))))))))))))
