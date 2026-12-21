@@ -27840,7 +27840,146 @@ s32 func_0018EC10(s32 a, s32 b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0018EC30);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0018EDE8);
+extern u32 D_00362110;
+extern u32 D_00362118;
+extern u32 D_00362128;
+extern u32 D_0036212C;
+extern u32 D_00362130;
+extern u32 D_00362134;
+extern u32 D_00362138;
+extern u32 D_0036213C;
+extern u32 D_00362140;
+extern u32 D_00362144;
+extern u32 D_00362148;
+extern u32 D_0036214C;
+extern u32 D_00362150;
+extern u32 D_00362154;
+extern u32 D_0036215C;
+extern u32 D_00362160;
+extern u32 D_00362164;
+extern u8 D_00480190[];
+extern u8 D_004801D0[];
+extern u8 D_00480210[];
+extern u8 D_00480250[];
+extern u8 D_00480290[];
+extern u8 D_004802D0[];
+
+u32 func_0018EDE8(s32 size, s32 mode) {
+    s32 n = (size + 0x3F) / 64;
+    size = n * 64;
+    if (D_00362140 + size <= D_00362150) {
+        u32 r = D_00362140;
+        D_00362140 = r + size;
+        return r >> 6;
+    }
+    if (D_00362144 + size <= D_00362154) {
+        u32 r = D_00362144;
+        D_00362144 = r + size;
+        return r >> 6;
+    }
+    switch (mode) {
+    case 0x14:
+        size = n << 9;
+        break;
+    case 0x13:
+        size = n << 8;
+        break;
+    default:
+        return 0xFFFFFFFF;
+    }
+    if (D_0036213C + size <= D_0036214C) {
+        u32 r = D_0036213C;
+        D_0036213C = r + size;
+        return r >> 6;
+    }
+    if (D_00362138 + size <= D_00362148) {
+        u32 r = D_00362138;
+        D_00362138 = r + size;
+        return r >> 6;
+    }
+    return 0xFFFFFFFF;
+}
+
+s32 func_0018EEE8(void) {
+    if (D_00362144 != D_00362154) {
+        if (D_00362144 != 0xF0000) return 1;
+    }
+    return 0;
+}
+
+void func_0018EF18(s32 a) {
+    D_00362150 = 0xE0000 - a * 0x4000;
+}
+
+void func_0018EF30(u8 *a) {
+    f32 total;
+    f32 used;
+    f32 ratio;
+
+    total = D_00362150 - D_00362130;
+    used = D_00362140 - D_00362130;
+    func_0033ED50(D_00480190, func_0033A1C8(used / total * 100.0f), func_0033A1C8(used * (1.0f / 16384.0f)), func_0033A1C8(total * (1.0f / 16384.0f)));
+    total = D_00362154 - D_00362134;
+    used = D_00362144 - D_00362134;
+    func_0033ED50(D_004801D0, func_0033A1C8(used / total * 100.0f), func_0033A1C8(used * (1.0f / 16384.0f)), func_0033A1C8(total * (1.0f / 16384.0f)));
+    if (D_0036214C != D_0036212C) {
+        total = D_0036214C - D_0036212C;
+        used = D_0036213C - D_0036212C;
+        total *= 0.25f;
+        used *= 0.25f;
+        func_0033ED50(D_00480210, func_0033A1C8(used / total * 100.0f), func_0033A1C8(used * (1.0f / 16384.0f)), func_0033A1C8(total * (1.0f / 16384.0f)));
+    }
+    total = D_00362148 - D_00362128;
+    used = D_00362138 - D_00362128;
+    total *= 0.25f;
+    used *= 0.25f;
+    ratio = used / total;
+    func_0033ED50(D_00480250, func_0033A1C8(ratio * 100.0f), func_0033A1C8(used * (1.0f / 16384.0f)), func_0033A1C8(total * (1.0f / 16384.0f)));
+    if (D_00362164 != D_0036215C) {
+        total = D_00362164 - D_0036215C;
+        used = D_00362160 - D_0036215C;
+        total *= 0.25f;
+        used *= 0.25f;
+        ratio = used / total;
+        func_0033ED50(D_00480290, func_0033A1C8(ratio * 100.0f), func_0033A1C8(used * (1.0f / 16384.0f)), func_0033A1C8(total * (1.0f / 16384.0f)));
+    }
+    switch (*(u32 *)(a + 0x27EB8)) {
+    case 0:
+    case 1:
+        total = D_00362118 - D_00362110;
+        used = (u32)D_00362114 - D_00362110;
+        total *= 0.25f;
+        used *= 0.25f;
+        ratio = used / total;
+        break;
+    case 2:
+        total = 72.0f;
+        used = func_0019B9F0();
+        ratio = used / total;
+        break;
+    case 3:
+        total = 72.0f;
+        used = func_0019B9F0();
+        ratio = used / total;
+        break;
+    case 4:
+        total = 72.0f;
+        used = func_0019B9F0();
+        ratio = used / total;
+        break;
+    }
+    func_0033ED50(D_004802D0, func_0033A1C8(ratio * 100.0f), func_0033A1C8(used), func_0033A1C8(total));
+}
+
+s32 func_0018F508(s32 size) {
+    s32 bytes = (size + 0x3F) / 64 * 64;
+    if (D_00362140 + bytes <= D_00362150) {
+        u32 r = D_00362140;
+        D_00362140 = r + bytes;
+        return r >> 6;
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0018F558);
 
