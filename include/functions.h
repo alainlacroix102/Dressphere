@@ -2211,7 +2211,7 @@ void func_00154960(void);
 void func_00154978(void);
 s32 func_00154990(s32 *a0);
 void func_00154AE8(s32);
-void func_00154DC0(void);
+s32 func_00154DC0(s32 *a);
 void func_001554C8(void);
 void func_001554E0(void);
 s32 func_001554F0(void);

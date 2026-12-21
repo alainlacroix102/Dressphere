@@ -17149,7 +17149,234 @@ void func_00154AE8(s32 a0) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00154B78);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00154DC0);
+typedef struct {
+    u8 pad0[0x2E];
+    u16 x2E;
+    u8 pad30[3];
+    u8 x33;
+    u32 b0 : 2;
+    u32 b2 : 1;
+    u32 b3 : 19;
+    u32 b22 : 1;
+    u32 b23 : 6;
+    u32 top : 3;
+    s32 x38;
+    u8 pad3C[0x9C - 0x3C];
+    s32 x9C;
+    u8 padA0[8];
+    u16 xA8;
+    u8 xAA;
+    u8 padAB[0xB18 - 0xAB];
+    s32 h[4];
+    s32 xB28[4];
+    u16 xB38[4];
+    u32 xB40[4];
+    u32 xB50;
+    u16 xB54;
+} ChrReg;
+
+extern s32 D_004AFD74;
+extern s32 D_004AFD78;
+extern void func_001537A0();
+extern void func_00154B78();
+
+s32 func_00154DC0(s32 *a) {
+    s32 r = 0;
+    s32 s = func_00147AB8(0);
+    s32 state = *a;
+
+top:
+    switch (state) {
+    case 0:
+        D_004AFD74 = 0;
+        D_004AFD78 = func_001480D0((void *)func_00147A80());
+        if (func_00152A90(0) == 0) r = 1;
+        *a = 1;
+    case 1: {
+        ChrReg *e = (ChrReg *)func_00148118(D_004AFD74);
+        if (e->xAA == 1) {
+            state = 2;
+        } else {
+            ((void (*)(ChrReg *))func_001537A0)(e);
+            state = 0x12;
+        }
+        goto top;
+    }
+    case 2: {
+        ChrReg *e = (ChrReg *)func_00148118(D_004AFD74);
+        if (e->x9C == 0 || (e->x33 & 4)) {
+            func_0011FB80(e->xA8);
+            *a = 3;
+            state = 3;
+        } else {
+            state = 4;
+        }
+        goto top;
+    }
+    case 3:
+        if (func_0011FD08(((ChrReg *)func_00148118(D_004AFD74))->xA8) == 1) break;
+        state = 4;
+        goto top;
+    case 4: {
+        ChrReg *e = (ChrReg *)func_00148118(D_004AFD74);
+        if (e->x38 & 0x200) {
+            func_00158E70((s32)e, 0);
+            e->x38 &= ~0x200;
+        }
+        if (e->h[0] == 0 && (e->xB54 & 1) && e->xB38[0] != 0) {
+            func_0011FB80(e->xB38[0]);
+            *a = 5;
+            state = 5;
+        } else {
+            state = 6;
+        }
+        goto top;
+    }
+    case 5:
+        if (func_0011FD08(((ChrReg *)func_00148118(D_004AFD74))->xB38[0]) == 1) break;
+        state = 6;
+        goto top;
+    case 6: {
+        ChrReg *e = (ChrReg *)func_00148118(D_004AFD74);
+        if (e->x38 & 0x400) {
+            func_00158E70((s32)e, 1);
+            e->x38 &= ~0x400;
+        }
+        if (e->h[1] == 0 && (e->xB54 & 2) && e->xB38[1] != 0) {
+            func_0011FB80(e->xB38[1]);
+            *a = 7;
+            state = 7;
+        } else {
+            state = 8;
+        }
+        goto top;
+    }
+    case 7:
+        if (func_0011FD08(((ChrReg *)func_00148118(D_004AFD74))->xB38[1]) == 1) break;
+        state = 8;
+        goto top;
+    case 8: {
+        ChrReg *e = (ChrReg *)func_00148118(D_004AFD74);
+        if (e->x38 & 0x800) {
+            func_00158E70((s32)e, 2);
+            e->x38 &= ~0x800;
+        }
+        if (e->h[2] == 0 && (e->xB54 & 4)) {
+            func_0011FB80(e->xB38[2]);
+            *a = 9;
+            state = 9;
+        } else {
+            state = 10;
+        }
+        goto top;
+    }
+    case 9:
+        if (func_0011FD08(((ChrReg *)func_00148118(D_004AFD74))->xB38[2]) == 1) break;
+        state = 10;
+        goto top;
+    case 10: {
+        ChrReg *e = (ChrReg *)func_00148118(D_004AFD74);
+        if (e->x38 & 0x1000) {
+            func_00158E70((s32)e, 3);
+            e->x38 &= ~0x1000;
+        }
+        if (e->h[3] == 0 && (e->xB54 & 8)) {
+            func_0011FB80(e->xB38[3]);
+            *a = 11;
+            state = 11;
+        } else {
+            state = 12;
+        }
+        goto top;
+    }
+    case 11:
+        if (func_0011FD08(((ChrReg *)func_00148118(D_004AFD74))->xB38[3]) == 1) break;
+        state = 12;
+        goto top;
+    case 12: {
+        ChrReg *e = (ChrReg *)func_00148118(D_004AFD74);
+        if (e->top & 1) {
+            ((void (*)(s32, s32))func_00107358)(e->xA8, 0);
+            *a = 13;
+            state = 13;
+        } else {
+            state = 14;
+        }
+        goto top;
+    }
+    case 13:
+        if (func_00107360(((ChrReg *)func_00148118(D_004AFD74))->xA8, 0) == 1) break;
+        state = 14;
+        goto top;
+    case 14: {
+        ChrReg *e = (ChrReg *)func_00148118(D_004AFD74);
+        if (e->top & 2) {
+            ((void (*)(s32, s32))func_00107358)(e->xA8, 2);
+            *a = 15;
+            state = 15;
+        } else {
+            state = 16;
+        }
+        goto top;
+    }
+    case 15:
+        if (func_00107360(((ChrReg *)func_00148118(D_004AFD74))->xA8, 2) != 1) *a = 16;
+        break;
+    case 16: {
+        ChrReg *e = (ChrReg *)func_00148118(D_004AFD74);
+        s32 i;
+        if (e->x9C == 0 || (e->x33 & 4)) {
+            e->x9C = ((s32 (*)(s32, s32))func_001586B8)(e->xA8, e->x2E);
+            func_00158630((u8 *)e);
+            if (e->x38 & 0x10) {
+                func_00298CF0(e->x9C);
+                func_00299270(e->x9C);
+            }
+            if (e->x38 & 0x20) func_00145C80((u8 *)e, 0);
+            if (e->x38 & 0x40) func_00145C80((u8 *)e, 1);
+            if (e->x38 & 0x80) func_00145C80((u8 *)e, 2);
+        }
+        e->x33 &= ~4;
+        for (i = 0; i < 4; i++) {
+            if (e->h[i] == 0 && ((e->xB54 >> i) & 1) && e->xB38[i] != 0) {
+                e->h[i] = func_00158658(e->xB38[i]);
+                func_001095B0((void *)e->h[i], 0xF);
+                ((void (*)(s32, s32, s32, s32, s32))func_00158718)(e->xA8, e->h[i], e->x9C, *(s32 *)((u8 *)e + i * 4 + 0xB28), i);
+            }
+            if (e->h[i] != 0) {
+                func_00118910((u8 *)e->h[i], *(u32 *)((u8 *)e + i * 4 + 0xB40) & 1);
+                func_0011BC38((u8 *)e->h[i], (*(u32 *)((u8 *)e + i * 4 + 0xB40) >> 1) & 1);
+            }
+        }
+        if (!(*(u32 *)((u8 *)e + 0x34) & 0x400000) && e->x9C != 0 && !(e->xB50 & 1)) {
+            ((void (*)(ChrReg *, s32))func_00154B78)(e, 1);
+        }
+        *a = 0x11;
+        break;
+    }
+    case 17:
+        *a = 0x12;
+    case 18:
+        if (++D_004AFD74 >= D_004AFD78) {
+            *a = 0x13;
+            state = 0x13;
+        } else {
+            *a = 1;
+            state = 1;
+        }
+        goto top;
+    case 19: {
+        s32 i;
+        for (i = 0; i < D_004AFD78; i++) ((ChrReg *)func_00148118(i))->b2 = 1;
+        *(u8 *)(D_004B0D18 + 0x1EA) = 3;
+        r = 1;
+        break;
+    }
+    }
+
+    func_00147AA8(s);
+    return r;
+}
 
 void func_001554C8(void) {
     func_00142DD0(0, (s32)func_00154DC0, D_0047CC10);
