@@ -86308,7 +86308,111 @@ void func_002F1848(W_002F1848 *p) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F20D8);
+/* diff 0 (MATCH) */
+
+extern u16 D_0046BBE0[];
+extern u16 D_0046BC00[];
+
+typedef struct E_002F20D8 {
+    s16 x0;
+    s16 x2;
+    u8 pad4[8];
+    s16 xC;
+    u8 padE[2];
+} E_002F20D8;
+
+typedef struct W_002F20D8 {
+    u8 pad0[0xC];
+    s16 xC;
+    u8 padE[2];
+    s16 x10;
+    u8 pad12[6];
+    s16 x18;
+    u8 pad1A[2];
+    s16 x1C;
+    u8 pad1E[2];
+    s16 x20;
+    s16 x22;
+    s16 x24;
+    s16 x26;
+    u8 pad28[4];
+    E_002F20D8 *x2C;
+} W_002F20D8;
+
+void func_002F20D8(W_002F20D8 *p) {
+    s32 i;
+    switch (p->x18) {
+    case 0:
+        for (i = 0; i < p->x1C + 1; i++) {
+            
+            s32 d = i - p->x1C + p->xC;
+            if (d >= 16) d = 15;
+            if (d < 0) d = 0;
+            p->x2C[i].x0 = p->x20 - D_0046BBE0[d];
+            p->x2C[i].xC = D_0046BC00[15 - d];
+        }
+        p->xC++;
+        if (p->xC > p->x1C + 15) func_002EFCE0((u8 *)p);
+        break;
+    case 1:
+        p->x2C->x0 = p->x20 + D_0046BBE0[p->xC];
+        p->xC++;
+        if (p->xC >= 16) func_002EFCE0((u8 *)p);
+        break;
+    case 2:
+        if (p->x20 + p->x24 / 2 > 0x100) p->x2C->x0 = p->x20 + D_0046BBE0[p->xC];
+        else p->x2C->x0 = p->x20 - D_0046BBE0[p->xC];
+        p->xC++;
+        if (p->xC >= 16) func_002EFCE0((u8 *)p);
+        break;
+    case 3:
+        if (p->x10) {
+            p->x2C->x0 = p->x20 + D_0046BBE0[p->xC];
+            p->x2C->xC = -D_0046BC00[15 - p->xC] & 0xFFF;
+        } else {
+            p->x2C->x0 = p->x20 - D_0046BBE0[p->xC];
+            p->x2C->xC = D_0046BC00[15 - p->xC];
+        }
+        p->xC++;
+        if (p->xC >= 16) func_002EFCE0((u8 *)p);
+        break;
+    case 4:
+        for (i = 0; i < p->x1C; i++) {
+            s32 n = i + 1;
+            s32 d = n - p->x1C + p->xC;
+            if (d >= 16) d = 15;
+            if (d < 0) d = 0;
+            p->x2C[i].x0 = p->x20 - D_0046BBE0[d];
+            p->x2C[i].xC = D_0046BC00[15 - d];
+        }
+        p->xC++;
+        if (p->xC > p->x1C + 14) func_002EFCE0((u8 *)p);
+        break;
+    case 5:
+        for (i = 0; i < p->x1C; i++) {
+            s32 n = i + 1;
+            s32 d = n - p->x1C + p->xC;
+            if (d >= 16) d = 15;
+            if (d < 0) d = 0;
+            p->x2C[i].x0 = p->x20 + D_0046BBE0[d];
+        }
+        p->xC++;
+        if (p->xC > p->x1C + 14) func_002EFCE0((u8 *)p);
+        break;
+    case 7:
+        p->x2C->x2 = p->x22 + D_0046BBE0[p->xC];
+        p->xC++;
+        if (p->xC >= 16) func_002EFCE0((u8 *)p);
+        break;
+    case 6:
+        p->x2C[0].x2 = p->x22 + D_0046BBE0[p->xC];
+        { s32 k = D_0046BBE0[p->xC] - 0x30; p->x2C[1].x2 = p->x22 + p->x26 + k; }
+        { s32 k = D_0046BBE0[p->xC] - 0x18; p->x2C[2].x2 = p->x22 + p->x26 + k; }
+        p->xC++;
+        if (p->xC >= 16) func_002EFCE0((u8 *)p);
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002F2628);
 
