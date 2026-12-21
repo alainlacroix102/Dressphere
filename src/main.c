@@ -48248,7 +48248,164 @@ s32 func_001FD3D0(s32 a0, s32 a1, s32 a2, u8 *a3, u8 *a4, u8 *a5, s32 *a6, s32 a
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001FD500);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FD570);
+extern s32 func_001D86E0(s32);
+
+typedef struct { u8 pad0[0x10]; u8 x10; u8 pad11[0x23]; u32 x34; u8 x38[0x18]; u32 x50; } T_001FD570;
+
+static inline s32 dbg_flag(s32 off) {
+    u8 *g = D_0036A8D0;
+    return *(s8 *)(g + off);
+}
+
+s32 func_001FD570(s32 a0, u8 *a1, s32 a2, s32 a3, u8 *a4, s32 a5, s32 a6, s32 a7, u8 *a8, u8 *a9, s32 *a10, s32 *a11, s32 a12, s32 a13) {
+    s32 i;
+    s32 f16 = *(u16 *)(a8 + 0x16) & 1;
+    u8 *src = a8 + 0x2F;
+
+    for (i = 0; i < 0x18; i++) {
+        u8 val = src[i];
+        if (f16 && a1 && val < a1[i]) val = a1[i];
+        if (val) {
+            s32 ok = 0;
+            s32 sub = 0;
+            s32 bits;
+            s32 hit;
+            s32 miss;
+            s32 immune;
+            s32 flag1;
+            s32 flag2;
+            s32 mask;
+            if (a4) sub = a4[i];
+            if ((*(u32 *)(a8 + 0x1C) >> 5) & 1) {
+                ok = 1;
+            } else {
+                s32 r = func_001BCDA0(func_001FC0D8(a0, 2)) % 101;
+                if (val == 0xFF) {
+                    ok = 1;
+                } else if (sub != 0xFF) {
+                    if (val == 0xFE || r < val + a2 * 5 - sub - a5 * 5 || dbg_flag(0x3E)) ok = 1;
+                }
+            }
+            hit = 0;
+            miss = 0;
+            immune = 0;
+            flag1 = 1;
+            flag2 = 1;
+            bits = func_001D86E0(i);
+            if (ok && !dbg_flag(0x3F)) {
+                mask = 1 << i;
+                if ((*(u32 *)(a8 + 0x1C) >> 5) & 1) {
+                    if (a9[0x10]) {
+                        if (*(s32 *)(a9 + 0x50) & mask) {
+                            *(s32 *)(a9 + 0x50) &= ~mask;
+                            miss = 1;
+                        }
+                    } else if (!(((u32)a6 >> 1) & 1) || ((mask >> 1) & 1)) {
+                        if (a6 & mask) {
+                            *(s32 *)(a9 + 0x34) &= ~mask;
+                            if (!(a7 & mask)) {
+                                miss = 1;
+                                if (mask & 1) a11[3]++;
+                            }
+                        }
+                    }
+                } else if (a9[0x10]) {
+                    if (!(*(s32 *)(a9 + 0x50) & mask)) {
+                        *(s32 *)(a9 + 0x50) |= mask;
+                        hit = 1;
+                    }
+                } else if (!(((u32)a6 >> 1) & 1) && !((*(u32 *)(a9 + 0x34) >> 1) & 1) && !(a13 && (bits & 0x100)) && !(a6 & mask)) {
+                    if (((a7 >> 6) & 1) || ((a7 >> 7) & 1) || ((a7 >> 17) & 1)) flag1 = 0;
+                    if ((a7 >> 8) & 1) flag2 = 0;
+                    if (mask & 1) {
+                        *(s32 *)(a9 + 0x34) |= mask;
+                        hit = 1;
+                    } else if ((mask >> 6) & 1) {
+                        if (flag1) {
+                            u32 f = *(u32 *)(a9 + 0x34) | mask;
+                            f &= ~0x80;
+                            f &= 0xFFFDFFFF;
+                            *(u32 *)(a9 + 0x34) = f;
+                            hit = 1;
+                        }
+                    } else if ((mask >> 7) & 1) {
+                        if (flag1) {
+                            u32 f = *(u32 *)(a9 + 0x34) | mask;
+                            f &= ~0x40;
+                            f &= 0xFFFDFFFF;
+                            *(u32 *)(a9 + 0x34) = f;
+                            hit = 1;
+                        }
+                    } else if ((mask >> 17) & 1) {
+                        if (flag1 && flag2) {
+                            u32 f = *(u32 *)(a9 + 0x34) | mask;
+                            f &= ~0x80;
+                            f &= ~0x40;
+                            f &= ~0x100;
+                            *(u32 *)(a9 + 0x34) = f;
+                            hit = 1;
+                        }
+                    } else if ((mask >> 8) & 1) {
+                        if (flag1 && flag2) {
+                            u32 f = *(u32 *)(a9 + 0x34) | mask;
+                            f &= 0xFFFDFFFF;
+                            *(u32 *)(a9 + 0x34) = f;
+                            hit = 1;
+                        }
+                    } else if ((mask >> 10) & 1) {
+                        u32 f = *(u32 *)(a9 + 0x34) | mask;
+                        f &= ~2;
+                        *(u32 *)(a9 + 0x34) = f;
+                        hit = 1;
+                    } else if ((mask >> 1) & 1) {
+                        if (!(((u32)a6 >> 10) & 1) && !((*(u32 *)(a9 + 0x34) >> 10) & 1)) {
+                            s32 k;
+                            *(s32 *)(a9 + 0x34) = mask;
+                            hit = 1;
+                            for (k = 0; k < 0x18; k++) ((T_001FD570 *)a9)->x38[k] = 0;
+                            if (func_001CDB20(a3)) *(s32 *)(a9 + 0x34) |= 0x400;
+                        }
+                    } else {
+                        *(s32 *)(a9 + 0x34) |= mask;
+                        hit = 1;
+                    }
+                }
+            } else if (sub == 0xFF) {
+                immune = 1;
+                mask = 1 << i;
+                if ((mask >> 1) & 1) a12 |= 0x4000;
+                else if ((mask >> 2) & 1) a12 |= 0x200;
+                else if ((mask >> 3) & 1) a12 |= 0x400;
+                else if ((mask >> 4) & 1) a12 |= 0x800;
+            }
+            if (!hit && !miss) {
+                if (immune) a10[5]++;
+                else a10[6]++;
+            } else {
+                a10[4]++;
+            }
+            if (bits & 0x10) {
+                a10[1] += hit;
+                a11[1] += miss;
+            } else {
+                a10[0] += hit;
+                a11[0] += miss;
+            }
+            if (bits & 2) {
+                a10[2] += hit;
+                a11[2] += miss;
+            }
+            if (bits & 0x20) {
+                a10[8] += hit;
+                a11[8] += miss;
+            } else {
+                a10[7] += hit;
+                a11[7] += miss;
+            }
+        }
+    }
+    return a12;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001FDC60);
 
