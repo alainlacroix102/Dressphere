@@ -72,14 +72,19 @@ def align_jumps(lines):
     names = set()
     if ALIGN_LIST.exists():
         names = {l.split()[0] for l in ALIGN_LIST.read_text().splitlines() if l.strip() and not l.startswith("#")}
-    targets, cur = set(), None
+    targets, cond, cur = {}, {}, None
     for l in lines:
         m = re.match(r"\s*\.ent\s+(\w+)", l)
         if m:
             cur = m.group(1)
         m = re.match(r"\s+(?:b|j)\s+(\$?\w+)\s*$", l)
         if cur in names and m:
-            targets.add(m.group(1))
+            targets[m.group(1)] = targets.get(m.group(1), 0) + 1
+        m = re.match(r"\s+b(?:eq|ne|eqz|nez|lez|gez|ltz|gtz)l?\s+.*,(\$L\d+)\s*$", l)
+        if cur in names and m:
+            cond[m.group(1)] = cond.get(m.group(1), 0) + 1
+    # A label reached mostly by conditional branches is not aligned.
+    targets = {t for t, n in targets.items() if cond.get(t, 0) <= n}
     out, cur = [], None
     for l in lines:
         m = re.match(r"\s*\.ent\s+(\w+)", l)

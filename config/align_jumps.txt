@@ -3,3 +3,4 @@
 # tools/fix_cc_asm.py adds `.p2align 3` before those labels in these functions only.
 func_003376C8
 func_00335700
+func_00337000
