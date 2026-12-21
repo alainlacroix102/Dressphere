@@ -32191,7 +32191,166 @@ void func_001BAFB0(s32 i, s32 mask, s32 c0, s32 c20, s32 h, f32 fa, s32 n, f32 f
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BB110);
+typedef struct { u8 type; u8 rnd; u16 amp; s16 time; s16 dur; f32 x8; s32 xC; f32 x10; f32 x14; f32 x18; s32 x1C; u8 count; u8 mode; } E_001BB110;
+
+void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
+    s32 r;
+    s32 flag;
+    s32 i;
+    f32 v;
+
+    if (p->type == 0) return;
+    r = 0;
+    if (p->rnd != 0) {
+        r = func_001BCDA0(9) % p->rnd;
+        r = (p->rnd >> 1) - r;
+    }
+    switch (p->type) {
+    case 1:
+        v = func_0032C1C8(t) * p->amp * (r + 0x20) * 0.03125f;
+        if (p->dur != 0) {
+            *out = v * p->time / p->dur;
+            if (--p->time < 0) {
+                p->type = 0;
+                *out = 0;
+            }
+        }
+        break;
+    case 2:
+        v = func_0032C1C8(t) * p->amp * (r + 0x20) * 0.03125f;
+        if (p->dur != 0) {
+            *out = v * (p->dur - p->time) / p->dur;
+            if (--p->time < 0) {
+                p->type = 0;
+                *out = 0;
+            }
+        }
+        break;
+    case 3:
+        v = func_0032C1C8(t);
+        v += func_0032BE50((f32)(t + 0.3));
+        v *= 0.5f;
+        v *= p->amp;
+        v *= r + 0x20;
+        v *= 0.03125f;
+        if (p->dur != 0) {
+            *out = v * p->time / p->dur;
+            if (--p->time < 0) {
+                p->type = 0;
+                *out = 0;
+            }
+        }
+        break;
+    case 4:
+        v = func_0032C1C8(t);
+        v += func_0032BE50((f32)(t + 0.3));
+        v *= 0.5f;
+        v *= p->amp;
+        v *= r + 0x20;
+        v *= 0.03125f;
+        if (p->dur != 0) {
+            *out = v * (p->dur - p->time) / p->dur;
+            if (--p->time < 0) {
+                p->type = 0;
+                *out = 0;
+            }
+        }
+        break;
+    case 5:
+        flag = func_001BCDA0(9) & 0xF;
+        v = func_0032C1C8(t);
+        v += func_0032BE50((f32)(t + 0.1));
+        v *= 0.5f;
+        v *= p->amp;
+        v *= r + 0x20;
+        v *= 0.03125f;
+        if (p->dur != 0) {
+            if ((p->time & 1) || flag == 0) v = p->x8 * 0.5f;
+            *out = v * p->time / p->dur;
+            p->x8 = v;
+            if (--p->time < 0) {
+                p->type = 0;
+                *out = 0;
+            }
+        }
+        break;
+    case 6:
+        flag = func_001BCDA0(9) & 0xF;
+        v = func_0032C1C8(t);
+        v += func_0032BE50((f32)(t + 0.1));
+        v *= 0.5f;
+        v *= p->amp;
+        v *= r + 0x20;
+        v *= 0.03125f;
+        if (p->dur != 0) {
+            if ((p->time & 1) || flag == 0) v = p->x8 * 0.5f;
+            *out = v * (p->dur - p->time) / p->dur;
+            p->x8 = v;
+            if (--p->time < 0) {
+                p->type = 0;
+                *out = 0;
+            }
+        }
+        break;
+    case 7:
+        v = func_0032C1C8(t) * p->amp * (r + 0x20) * 0.03125f;
+        if (p->dur != 0) {
+            *out = v;
+            if (--p->time < 0) {
+                if (p->dur > 0) {
+                    p->type = 0;
+                    *out = 0;
+                }
+            }
+        }
+        break;
+    case 8:
+        {
+            double a = func_0032C1C8(t);
+            v = (f32)((a + func_0032B330(t + 0.1)) * 0.5 * p->amp * (r + 0x20) * 0.03125);
+        }
+        if (p->dur != 0) {
+            *out = v;
+            if (--p->time < 0) {
+                if (p->dur > 0) {
+                    p->type = 0;
+                    *out = 0;
+                }
+            }
+        }
+        break;
+    case 9:
+        if (p->dur != 0) {
+            for (i = 0; i < p->count; i++) {
+                f32 a;
+                p->x10 += p->x14;
+                a = p->x18;
+                if ((double)p->x10 > 0) a = -a;
+                p->x14 += a;
+            }
+            v = p->x10;
+            switch (p->mode) {
+            case 1:
+                v *= func_0032C1C8(p->time * 3.14159265f / p->dur);
+                break;
+            case 2:
+                v = v * p->time / p->dur;
+                break;
+            case 3:
+                v = v * (p->dur - p->time) / p->dur;
+                break;
+            }
+            *out = v;
+            if (--p->time < 0) {
+                if (p->dur > 0) {
+                    p->type = 0;
+                    *out = 0;
+                }
+            }
+        }
+        break;
+    }
+}
 
 void func_001BB918(void) {
     s32 i, j;
