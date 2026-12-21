@@ -38167,7 +38167,127 @@ s32 func_001C94E0(s32 a, s32 mask, s32 c, f32 *o) {
     return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C95E0);
+s32 func_001C95E0(s32 id, s32 x, s32 flag, s32 unused) {
+    s32 mask = 0;
+    s32 i;
+    u8 *e;
+
+    if ((x >> 12) == 1) {
+        for (i = 0; i < 0x1F; i++) {
+            e = ((u8 *(*)(s32))func_001C5200)(i);
+            if (*(s8 *)(e + 0x152C) && !*(s8 *)(e + 0x153A) && *(u16 *)(e + 0xE) == x) mask |= 1 << i;
+        }
+    } else {
+        switch (x) {
+        case -5:
+        for (i = 0; i < 0x1F; i++) {
+            e = ((u8 *(*)(s32))func_001C5200)(i);
+            if ((*(s8 *)(e + 0x152C) && !*(s8 *)(e + 0x153A)) || flag) mask |= 1 << i;
+        }
+        break;
+        case -21:
+        for (i = 0; i < 0x1F; i++) {
+            mask |= 1 << i;
+        }
+        break;
+        case -29:
+        for (i = 0; i < 0x1F; i++) {
+            e = ((u8 *(*)(s32))func_001C5200)(i);
+            if ((*(s8 *)(e + 0x152C) && !*(s8 *)(e + 0x153A)) || flag) mask |= 1 << i;
+        }
+        mask &= ~(1 << id);
+        break;
+        case -22:
+        e = ((u8 *(*)(s32))func_001C5200)(id);
+        if (func_001C5188(e[0x15])) mask = 1 << e[0x15];
+        break;
+        case -2:
+        mask = 1 << D_0036C455;
+        break;
+        case -3:
+        mask = D_0036C3EC;
+        break;
+        case -4:
+        mask = func_001CA450(D_0036C455);
+        break;
+        case -14:
+        for (i = 0; i < 0x1F; i++) {
+            e = ((u8 *(*)(s32))func_001C5200)(i);
+            if (*(s8 *)(e + 0x152C) && !*(s8 *)(e + 0x153A) && !func_001CDB20(i)) mask |= 1 << i;
+        }
+        break;
+        case -19:
+        for (i = 0; i < 0x1F; i++) {
+            e = ((u8 *(*)(s32))func_001C5200)(i);
+            if (*(s8 *)(e + 0x152C) && !*(s8 *)(e + 0x153A) && !func_001CDB20(i)) mask |= 1 << i;
+        }
+        break;
+        case -25:
+        for (i = 0; i < 0x1F; i++) {
+            e = ((u8 *(*)(s32))func_001C5200)(i);
+            if (*(s8 *)(e + 0x152C) && !*(s8 *)(e + 0x153A) && !func_001CDB20(i) && !func_001C7948(i) && !((s32 (*)(s32))func_001C7A90)(i)) mask |= 1 << i;
+        }
+        break;
+        case -23:
+        for (i = 0; i < 0x1F; i++) {
+            ((u8 *(*)(s32))func_001C5200)(i);
+            if (!func_001CDB20(i)) mask |= 1 << i;
+        }
+        break;
+        case -24:
+        for (i = 0; i < 0x1F; i++) {
+            ((u8 *(*)(s32))func_001C5200)(i);
+            if (!func_001CDB20(i)) mask |= 1 << i;
+        }
+        break;
+        case -20:
+        for (i = 0; i < 0x1F; i++) {
+            e = ((u8 *(*)(s32))func_001C5200)(i);
+            if (*(s8 *)(e + 0x152C) && !*(s8 *)(e + 0x153A)) mask |= 1 << i;
+        }
+        break;
+        case -15:
+        for (i = 0; i < 0x1F; i++) {
+            e = ((u8 *(*)(s32))func_001C5200)(i);
+            if (*(s8 *)(e + 0x152C) && !*(s8 *)(e + 0x153A) && func_001CDB20(i) == 1) mask |= 1 << i;
+        }
+        break;
+        case -8:
+        case -7:
+        case -6:
+        i = ((struct { u8 pad[0x1B12]; u8 a[4]; } *)D_0036A8D0)->a[-6 - x];
+        if (func_001C5188(i)) mask = 1 << i;
+        break;
+        case -26:
+        case -16:
+        mask = func_001CA450(id);
+        break;
+        case -27:
+        mask = *(s32 *)(((u8 *(*)(s32))func_001C5200)(id) + 0x13D4);
+        break;
+        case -17:
+        mask = 1 << ((u8 *(*)(s32))func_001C5200)(id)[0x62A];
+        break;
+        case -28:
+        for (i = 0; i < 3; i++) {
+            s32 v = (&D_0036C3E2)[i];
+            if (v != 0xFF) {
+                e = func_001C5200(v);
+                if (*(s8 *)(e + 0x152C) && !*(s8 *)(e + 0x153A)) mask |= 1 << v;
+            }
+        }
+        break;
+        case -18:
+        break;
+        case -13:
+            x = id;
+        default:
+            if (func_001C5188(x)) mask = 1 << x;
+            break;
+        }
+    }
+    return mask;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001C9B48);
 
