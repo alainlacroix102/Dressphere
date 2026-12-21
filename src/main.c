@@ -50029,7 +50029,141 @@ void func_00214128(s32 a, u8 *p) {
     D_0051BE74 = ((s32 (*)(s32, u8 *))func_002DC4F0)(a, p);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00214160);
+typedef union { u64 d; u32 w[2]; } UT_00214160;
+typedef struct { s16 off; s16 len; s16 pad[2]; } R_00214160;
+typedef struct { u8 pad0[6]; s16 n; u8 pad8[8]; R_00214160 r[1]; } A_00214160;
+typedef struct { UT_00214160 tex; s8 r; s8 g; s8 b; s8 a; u8 f; u8 d; u8 pad[2]; s16 x0; s16 y0; s16 x1; s16 y1; s16 u; s16 v; s16 w; s16 h; } E20_00214160;
+typedef struct { UT_00214160 tex; s8 r; s8 g; s8 b; s8 a; u8 f; u8 d; u8 pad[2]; s16 x0; s16 y0; s16 x1; s16 y1; s16 x2; s16 y2; s16 x3; s16 y3; s16 u; s16 v; s16 w; s16 h; } E28_00214160;
+typedef struct { u16 flags; s16 n; u8 pad[0xC]; E20_00214160 e[1]; } H_00214160;
+typedef struct { E20_00214160 e[1]; } W_00214160;
+s32 func_00214160(s32 p, s32 x, s32 y, s32 z, s32 a, s32 b, s32 time, s32 clut, s32 ofs, s32 wide, s32 cr, s32 cg, s32 cb, s32 ca) {
+    u8 unused[16];
+    H_00214160 *t;
+    s32 x0;
+    s32 y0;
+    s32 x1;
+    s32 y1;
+    s32 x2;
+    s32 y2;
+    s32 x3;
+    s32 y3;
+    s32 last = 0;
+    s32 j = 0;
+    f32 sx;
+    f32 sy;
+    A_00214160 *an;
+    R_00214160 *r;
+    u16 n;
+    u16 cnt;
+    s32 total;
+    E28_00214160 *e;
+    s32 u0;
+    s32 v0;
+    s32 uw;
+    s32 vh;
+    s32 th;
+    s32 tw;
+
+    an = (A_00214160 *)func_002BCFF8(a, 4, b);
+    sx = 1.0f;
+    sy = 1.0f;
+    total = 0;
+    r = an->r;
+    n = an->n;
+    if ((s16)n > 0) {
+        do {
+            r = &an->r[j++];
+            total += r->len;
+        } while (j < (s16)n);
+    }
+    time = (time << 9) % total;
+    cnt = an->n;
+    for (j = 0; j < (s16)cnt; j++) {
+        r = &an->r[j];
+        if (time < r->len) break;
+        time -= r->len;
+    }
+    t = (H_00214160 *)((u8 *)an + r->off);
+    if (wide == 1) {
+        sx = 1.0f;
+        sy = 1.0833f;
+    }
+    if (t->flags & 8) {
+        e = (E28_00214160 *)t->e;
+        for (j = 0; j < t->n; j++) {
+            ((u64 *)p)[1] = 0x434343431EEE;
+            if (j == t->n - 1) last = 1;
+            ((u64 *)p)[0] = ((u64)last << 15) | 0xC1AA400000000001;
+            p += 0x10;
+            ((UT_00214160 *)p)->w[0] = e->tex.w[0];
+            ((UT_00214160 *)p)->w[1] = e->tex.w[1];
+            ((u64 *)p)[1] = 7;
+            ((UT_00214160 *)p)->w[0] = (((UT_00214160 *)p)->w[0] & 0xFFFFC000) | clut;
+            ((UT_00214160 *)p)->w[1] = (((UT_00214160 *)p)->w[1] & 0xFFF8001F) | (ofs << 5);
+            tw = 0x1000 / (1 << (s32)((((UT_00214160 *)p)->d >> 26) & 0xF));
+            th = 0x1000 / (1 << (s32)((((UT_00214160 *)p)->d >> 30) & 0xF));
+            p = func_0020D088(p + 0x10, 0, 0, 1, 1, 0, 0, 0);
+            p = func_0020CF20(p, e->f & 3, (e->f >> 2) & 3, (e->f >> 4) & 3, e->f >> 6, e->d);
+            p = (s32)func_0020D1E0((s32 *)p, cr == -1 ? e->r : cr, cg == -1 ? e->g : cg, cb == -1 ? e->b : cb, ca == -1 ? e->a : ca);
+            u0 = e->u / tw;
+            v0 = e->v / th;
+            uw = e->w / tw;
+            vh = e->h / th;
+            x0 = e->x0 * sx * 0.0625f + x;
+            y0 = e->y0 * sy * 0.0625f + y;
+            x1 = e->x1 * sx * 0.0625f + x;
+            y1 = e->y1 * sy * 0.0625f + y;
+            x2 = e->x2 * sx * 0.0625f + x;
+            y2 = e->y2 * sy * 0.0625f + y;
+            x3 = e->x3 * sx * 0.0625f + x;
+            y3 = e->y3 * sy * 0.0625f + y;
+            e++;
+            p = (s32)func_0020D1A8((s32 *)p, u0, 0, v0, 0);
+            p = (s32)func_0020D290((u32 *)p, x0, y0, z);
+            p = (s32)func_0020D1A8((s32 *)p, u0 + uw, 0, v0, 0);
+            p = (s32)func_0020D290((u32 *)p, x1, y1, z);
+            p = (s32)func_0020D1A8((s32 *)p, u0, 0, v0 + vh, 0);
+            p = (s32)func_0020D290((u32 *)p, x2, y2, z);
+            p = (s32)func_0020D1A8((s32 *)p, u0 + uw, 0, v0 + vh, 0);
+            p = (s32)func_0020D290((u32 *)p, x3, y3, z);
+        }
+    } else {
+        for (j = 0; j < t->n; j++) {
+            ((u64 *)p)[1] = 0x43431EEE;
+            if (j == t->n - 1) last = 1;
+            ((u64 *)p)[0] = ((u64)last << 15) | 0x81AB400000000001;
+            p += 0x10;
+            {
+                W_00214160 *h0 = (W_00214160 *)t->e;
+                W_00214160 *h1 = (W_00214160 *)((u8 *)t->e + 4);
+
+                ((UT_00214160 *)p)->w[0] = h0->e[j].tex.w[0];
+                ((UT_00214160 *)p)->w[1] = h1->e[j].tex.w[0];
+            }
+            ((u64 *)p)[1] = 7;
+            ((UT_00214160 *)p)->w[0] = (((UT_00214160 *)p)->w[0] & 0xFFFFC000) | clut;
+            ((UT_00214160 *)p)->w[1] = (((UT_00214160 *)p)->w[1] & 0xFFF8001F) | (ofs << 5);
+            tw = 0x1000 / (1 << (s32)((((UT_00214160 *)p)->d >> 26) & 0xF));
+            th = 0x1000 / (1 << (s32)((((UT_00214160 *)p)->d >> 30) & 0xF));
+            p = func_0020D088(p + 0x10, 0, 0, 0, 0, 0, 0, 0);
+            p = func_0020CF20(p, t->e[j].f & 3, (t->e[j].f >> 2) & 3, (t->e[j].f >> 4) & 3, t->e[j].f >> 6, t->e[j].d);
+            p = (s32)func_0020D1E0((s32 *)p, cr == -1 ? t->e[j].r : cr, cg == -1 ? t->e[j].g : cg, cb == -1 ? t->e[j].b : cb, ca == -1 ? t->e[j].a : ca);
+            u0 = t->e[j].u / tw;
+            v0 = t->e[j].v / th;
+            uw = t->e[j].w / tw;
+            vh = t->e[j].h / th;
+            x0 = t->e[j].x0 * sx * 0.0625f + x;
+            y0 = t->e[j].y0 * sy * 0.0625f + y;
+            x3 = t->e[j].x1 * sx * 0.0625f + x;
+            y3 = t->e[j].y1 * sy * 0.0625f + y;
+            p = (s32)func_0020D1A8((s32 *)p, u0, 0, v0, 0);
+            p = (s32)func_0020D290((u32 *)p, x0, y0, z);
+            p = (s32)func_0020D1A8((s32 *)p, u0 + uw, 0, v0 + vh, 0);
+            p = (s32)func_0020D290((u32 *)p, x3, y3, z);
+        }
+    }
+    return p;
+}
 
 void func_00214A90(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 s0, s32 s1) {
     func_00214160(a0, a1, a2, a3, a4, a5, a6, a7, s0, s1, -1, -1, -1, -1);
