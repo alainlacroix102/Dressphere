@@ -91812,7 +91812,89 @@ __asm__(".balign 16");
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032D030);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032D368);
+extern u8 D_0048E828[];
+extern u8 D_0048E848[];
+extern u8 D_0048E868[];
+void func_0032DA18(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+void func_0032D368(s32 a, s32 b, s32 flags, s32 mode, s32 *rect, s32 *sel, s32 *in) {
+    s32 o[4];
+    u8 *p;
+    s32 v = 1;
+    s32 n = 0;
+    s32 k;
+    p = D_00475EF8;
+    *(s32 *)(p + *(s32 *)(p + 0x280) * 0x140 + 0x12C) = 0;
+    if ((flags & 8) || D_00475A7C == 2) {
+        if (D_00475AAC == 3) {
+            if (mode == 2 || !(flags & 8)) {
+                func_0032DA18(D_00475900, 0, 0, 0, 0x10, a, b, rect[0], rect[1], 0, 0);
+            } else if (mode == v) {
+                func_0032DA18(D_00475900, sel[0], 0, 0, 8, a, b, rect[0], rect[1] >> 1, v, 0);
+                func_0032DA18(D_00475900, sel[2], 1, 0, 8, a, b, rect[4], rect[5] >> 1, v, 0);
+            } else if (mode == 3) {
+                func_0032EFC8(o, in, rect[0], rect[1] >> 1);
+                func_0032DA18(D_00475900, 0, 0, 0, 8, a, b, rect[0], rect[1] >> 1, v, 0);
+                func_0032DA18(D_00475900, 1, 0, 0, 8, a, b, o[0], o[1], v, v);
+                func_0032DA18(D_00475900, 1, 1, 0, 8, a, b, rect[0], rect[1] >> 1, v, 0);
+                func_0032DA18(D_00475900, 0, 1, 0, 8, a, b, o[2], o[3], v, v);
+            } else {
+                func_00334230(D_0048E828, mode);
+            }
+        } else {
+            u8 *tbl[2][2];
+            s32 i;
+            s32 e;
+            tbl[0][0] = D_0047590C;
+            tbl[0][1] = D_00475918;
+            tbl[1][0] = D_00475910;
+            tbl[1][1] = D_0047591C;
+            e = D_00475AAC == 2;
+            k = 2;
+            i = 0;
+            if (D_00475A7C == k && D_00475A1C != 0) i = e != sel[0];
+            if (mode == 1 || !(flags & 8)) {
+                func_0032DA18(tbl[i][sel[0]], 0, 0, 0, 0x10, a, b, rect[0], rect[1], 0, 0);
+            } else if (mode == 2) {
+                func_0032DA18(tbl[i][sel[0]], 0, 0, 0, 8, a, b, rect[0], rect[1], 0, 0);
+                i = 0;
+                if (D_00475A7C == mode) {
+                    if (D_00475A1C != 0) {
+                        if (e != sel[2]) i = 1;
+                    }
+                }
+                func_0032DA18(tbl[i][sel[2]], 0, 0, 8, 8, a, b, rect[4], rect[5], 0, 0);
+            } else if (mode == 3) {
+                if (D_00475A1C) i = 1;
+                else i = 0;
+                func_0032EFC8(o, in, rect[0], rect[1]);
+                func_0032DA18(tbl[0][e], 0, 0, 0, 0x10, a, b, rect[0], rect[1], 0, 0);
+                func_0032DA18(tbl[i][!e], 0, 0, 0, 0x10, a, b, o[0], o[1], 0, 1);
+            } else {
+                func_00334230(D_0048E848, mode);
+            }
+        }
+        n = 1;
+    }
+    if (flags & 4) {
+        if (D_00475AAC == 3) {
+            v = 1;
+            if (mode == 2) {
+                func_0032DA18(D_00475904, 0, 0, 0, 0x10, a, b, rect[2], rect[3], 0, n);
+            } else {
+                func_0032DA18(D_00475904, sel[1], 0, 0, 8, a, b, rect[2], rect[3] >> 1, v, n);
+                func_0032DA18(D_00475904, sel[3], 1, 0, 8, a, b, rect[6], rect[7] >> 1, v, n);
+            }
+        } else if (mode == 1) {
+            func_0032DA18(sel[1] ? D_0047591C : D_00475910, 0, 0, 0, 0x10, a, b, rect[2], rect[3], 0, n);
+        } else if (mode == 2) {
+            func_0032DA18(sel[1] ? D_0047591C : D_00475910, 0, 0, 0, 8, a, b, rect[2], rect[3], 0, n);
+            func_0032DA18(sel[3] ? D_0047591C : D_00475910, 0, 0, 8, 8, a, b, rect[6], rect[7], 0, n);
+        } else {
+            func_00334230(D_0048E868, mode);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0032DA18);
 
