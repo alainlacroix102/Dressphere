@@ -49368,7 +49368,173 @@ s32 func_001FD570(s32 a0, u8 *a1, s32 a2, s32 a3, u8 *a4, s32 a5, s32 a6, s32 a7
     return a12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FDC60);
+static inline s32 free_fdc60(s8 *p, s8 *q) {
+    if (p[4] || p[5] || p[6]) return 0;
+    if (q[4] || q[5] || q[6]) return 0;
+    return 1;
+}
+
+typedef struct { u8 pad0[0x10]; u8 x10; u8 pad11[0x23]; u32 x34; s8 x38[0x18]; u32 x50; s8 x54[0x18]; } T_001FDC60;
+
+typedef struct { u8 pad0[0x1D4]; u8 x1D4[0x18]; } S_001FDC60;
+
+
+s32 func_001FDC60(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4, u8 *a5, s32 *a6, s32 *a7, s32 a8, s32 a9, u8 *a10) {
+    s32 i;
+    s32 fail;
+    s32 bits;
+    s32 hit;
+    s32 miss;
+    s32 immune;
+    s32 f16 = *(u16 *)(a4 + 0x16) & 1;
+    s8 *x1F0 = (s8 *)(a3 + 0x1F0);
+    s8 *x2B8 = (s8 *)(a3 + 0x2B8);
+    s8 *x32C = (s8 *)(a3 + 0x32C);
+    u8 *src = a4 + 0x47;
+    s8 *x1A4 = (s8 *)(a1 + 0x1A4);
+    s8 *x5F = (s8 *)(a4 + 0x5F);
+    u8 *lo = a1 + 0x18C;
+
+    for (i = 0; i < 0x18; i++) {
+        u8 val = src[i];
+        fail = 0;
+        if (f16 && val < lo[i]) val = lo[i];
+        if (val) {
+            s32 ok = 0;
+            s32 sub = ((S_001FDC60 *)a3)->x1D4[i];
+            if ((*(u32 *)(a4 + 0x1C) >> 5) & 1) {
+                ok = 1;
+            } else {
+                s32 r = func_001BCDA0(func_001FC0D8(a0, 2)) % 101;
+                if (val == 0xFF) {
+                    ok = 1;
+                } else if (sub != 0xFF) {
+                    if (val == 0xFE || r < val + *(s32 *)(a1 + 0x138) * 5 - sub - *(s32 *)(a3 + 0x138) * 5 || dbg_flag(0x3E)) ok = 1;
+                }
+            }
+            bits = 0;
+            hit = 0;
+            miss = 0;
+            immune = 0;
+            if (ok && !dbg_flag(0x3F)) {
+                s32 mask = 1 << i;
+                s32 pow = x5F[i];
+                s32 old;
+                if (f16) {
+                    s32 v = x1A4[i];
+                    if (__builtin_abs(pow) < __builtin_abs(v)) pow = v;
+                }
+                bits = func_001D8700(i);
+                old = ((T_001FDC60 *)a5)->x38[i];
+                if (a5[0x10]) {
+                    if ((*(u32 *)(a4 + 0x1C) >> 5) & 1) {
+                        if (((T_001FDC60 *)a5)->x54[i]) {
+                            ((T_001FDC60 *)a5)->x54[i] = 0;
+                            miss = 1;
+                        }
+                    } else if (!((T_001FDC60 *)a5)->x54[i]) {
+                        ((T_001FDC60 *)a5)->x54[i] = pow;
+                        hit = 1;
+                    }
+                } else if (!((*(u32 *)(a3 + 0x1EC) >> 1) & 1) && !((*(u32 *)(a5 + 0x34) >> 1) & 1)) {
+                    if (bits & 0xC) {
+                        if ((*(u32 *)(a4 + 0x1C) >> 5) & 1) {
+                            if ((u32)(old - 1) < 0x7E && !x2B8[i] && !x32C[i]) {
+                                miss = 1;
+                                ((T_001FDC60 *)a5)->x38[i] = func_001CAD08(old - pow, 0, 0x7D);
+                            } else {
+                                fail = mask;
+                            }
+                        } else if (!x1F0[i] && !(a9 && (bits & 0x100))) {
+                            s32 flag = free_fdc60(x2B8, x32C);
+                            if ((mask >> 4) & 1) {
+                                if (flag) {
+                                    hit = 1;
+                                    ((T_001FDC60 *)a5)->x38[i] = func_001CAD08(old + pow, 0, 0x7D);
+                                    a5[0x3D] = 0;
+                                    a5[0x3E] = 0;
+                                } else {
+                                    fail = mask;
+                                }
+                            } else if ((mask >> 5) & 1) {
+                                if (flag) {
+                                    hit = 1;
+                                    ((T_001FDC60 *)a5)->x38[i] = func_001CAD08(old + pow, 0, 0x7D);
+                                    a5[0x3C] = 0;
+                                    a5[0x3E] = 0;
+                                } else {
+                                    fail = mask;
+                                }
+                            } else if ((mask >> 6) & 1) {
+                                if (flag) {
+                                    hit = 1;
+                                    ((T_001FDC60 *)a5)->x38[i] = func_001CAD08(old + pow, 0, 0x7D);
+                                    a5[0x3C] = 0;
+                                    a5[0x3D] = 0;
+                                } else {
+                                    fail = mask;
+                                }
+                            } else {
+                                hit = 1;
+                                ((T_001FDC60 *)a5)->x38[i] = func_001CAD08(old + pow, 0, 0x7D);
+                            }
+                        } else {
+                            fail = mask;
+                        }
+                    } else if ((*(u32 *)(a4 + 0x1C) >> 5) & 1) {
+                        if (old) {
+                            ((T_001FDC60 *)a5)->x38[i] = 0;
+                            miss = 1;
+                        } else {
+                            fail = mask;
+                        }
+                    } else {
+                        s32 n = func_001CAD08(old + pow, -10, 10);
+                        ((T_001FDC60 *)a5)->x38[i] = n;
+                        if ((s8)n != old) {
+                            if (pow > 0) hit = 1;
+                            else miss = 1;
+                        } else {
+                            fail = mask;
+                        }
+                    }
+                } else {
+                    fail = mask;
+                }
+            } else {
+                if (sub == 0xFF) immune = 1;
+                else immune = 0;
+                fail = 1 << i;
+            }
+            if (!hit && !miss) {
+                if (immune) a6[5]++;
+                else a6[6]++;
+            } else {
+                a6[4]++;
+            }
+            if (bits & 0x10) {
+                a6[1] += hit;
+                a7[1] += miss;
+            } else {
+                a6[0] += hit;
+                a7[0] += miss;
+            }
+            if (bits & 2) {
+                a6[2] += hit;
+                a7[2] += miss;
+            }
+            if (bits & 0x20) {
+                a6[8] += hit;
+                a7[8] += miss;
+            } else {
+                a6[7] += hit;
+                a7[7] += miss;
+            }
+            if (((fail >> 4) & 1) || ((fail >> 5) & 1)) *(s32 *)(a10 + 8) = 0;
+        }
+    }
+    return a8;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001FE2D0);
 
