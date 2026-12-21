@@ -11975,7 +11975,363 @@ s32 func_0013EE88(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0013EEA8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0013EF50);
+extern s32 D_004AF840;
+extern s32 D_004AF844;
+extern s32 D_004AF848;
+extern s32 D_004AF84C;
+extern s32 D_004AF880;
+extern void func_0031C000(s32, s32, s32);
+
+typedef struct {
+    s32 state;
+    u32 flags;
+    u16 idx;
+    u8 padA;
+    u8 kind;
+    u8 result;
+    u8 skip;
+    s8 retry;
+    u8 done;
+} McWork13EF50;
+
+s32 func_0013EF50(s32 a0, McWork13EF50 *p) {
+    s32 res0;
+    s32 res1;
+    s32 res2;
+    s32 res3;
+    s32 res4;
+    s32 res5;
+    s32 ret;
+    s32 code;
+    s32 s;
+    ret = 0;
+    s = p->state;
+    again:
+    switch (s) {
+    case 0:
+        p->state = 1;
+    case 1:
+        if (func_0031B0F8(1, 0, 0)) {
+            p->state = 3;
+            s = 3;
+            goto again;
+        }
+        break;
+    case 2:
+        p->retry = 4;
+        p->state = 3;
+    case 3:
+        D_004AF840 = 0;
+        D_004AF844 = 0;
+        D_004AF848 = 0;
+        if (func_0031B680(func_0031B670(), &D_004AF840, (s32)&D_004AF844, (s32)&D_004AF848) != 0) {
+            p->state = 1;
+            break;
+        }
+        p->state = 4;
+    case 4: {
+        s32 n;
+        n = func_0031B0F8(1, 0, &res0);
+        if (n == 0) {
+            break;
+        }
+        if (n < 0) {
+            if (--p->retry < 0) {
+                if (p->idx) {
+                    code = 5;
+                    goto set_code;
+                }
+                p->result = 0;
+                goto finish;
+            }
+            p->state = 2;
+        }
+        switch (res0) {
+        case -2:
+            if (p->kind == 1) {
+                p->result = 4;
+            } else {
+                p->result = 2;
+            }
+            if (D_004AF840 != 2) {
+                p->result = 0;
+            }
+            break;
+        case -1:
+            if (p->skip == 0) {
+                p->result = 5;
+                if (D_004AF840 != 2) {
+                    p->result = 0;
+                }
+                break;
+            }
+        case 0:
+            p->skip = 0;
+            if (D_004AF848 == 0) {
+                if (p->kind == 1) {
+                    if (D_004AF840 == 2) {
+                        code = 4;
+                        goto set_code;
+                    }
+                    p->result = 0;
+                } else {
+                    if (D_004AF840 != 2) {
+                        p->result = 0;
+                    } else {
+                        p->result = 2;
+                    }
+                }
+            } else {
+                if (D_004AF840 == 2) {
+                    if (p->kind != 1 || D_004AF844 < func_0015E7D0()) {
+                        p->idx = 0;
+                        p->state = 5;
+                        s = 5;
+                        goto again;
+                    }
+                    p->result = 4;
+                    s = 0x12;
+                    goto again;
+                } else {
+                    p->result = 0;
+                }
+            }
+            break;
+        default:
+            if (p->idx) {
+                code = 5;
+            set_code:
+                p->result = code;
+            } else {
+                p->result = 0;
+            }
+            break;
+        }
+        finish:
+        s = 0x12;
+        goto again;
+    }
+    case 5: {
+        s32 i;
+        for (i = 0; i < 2; i++) {
+            D_0035C5D0[i] = 0;
+        }
+        func_0031C070((s32)D_0035C5D8, (s32)D_0037CBC8);
+        if (func_0031B470((s32)D_0035C5D8, 0, 1, (s32)D_0035C700) == 0) {
+            p->state = 6;
+            s = 6;
+            goto again;
+        }
+        p->state = 2;
+        break;
+    }
+    case 7:
+        if (func_0031B470((s32)D_0035C5D8, 1, 1, (s32)D_0035C700) == 0) {
+            p->state = 6;
+            s = 6;
+            goto again;
+        }
+        p->state = 2;
+        break;
+    case 6: {
+        s32 n;
+        s32 v;
+        s32 k;
+        n = func_0031B0F8(1, 0, &res1);
+        if (n == 0) {
+            break;
+        }
+        if (n < 0) {
+            p->state = 2;
+            break;
+        }
+        v = res1;
+        if (v == 1) {
+            k = func_0031C0D8((s32)D_0035C720);
+            D_0035C5D0[k / 32] |= v << k;
+            p->state = 7;
+            s = 7;
+            goto again;
+        }
+        if (v == 0) {
+            p->state = 8;
+            s = 8;
+            goto again;
+        }
+        p->state = 2;
+        break;
+    }
+    case 8: {
+        s32 i;
+        if (p->idx >= 0x2A) {
+            p->result = 6;
+            s = 0x12;
+            goto again;
+        }
+        i = p->idx;
+        if (!((D_0035C5D0[i / 32] >> i) & 1)) {
+            p->idx = i + 1;
+            s = 8;
+            goto again;
+        }
+        func_0031C000((s32)D_0035C5D8, (s32)D_0037CBC8, i);
+        if (func_0031B470((s32)D_0035C5D8, 0, 1, (s32)D_0035C700) == 0) {
+            p->state = 9;
+            s = 9;
+            goto again;
+        }
+        p->state = 2;
+        break;
+    }
+    case 9: {
+        s32 n;
+        n = func_0031B0F8(1, 0, &res2);
+        if (n == 0) {
+            break;
+        }
+        if (n < 0) {
+            p->state = 2;
+        }
+        s = res2;
+        if (s != 0) {
+        if (s == 1) {
+            u8 *b = D_0035C700;
+            if (*(u32 *)(b + 0x10) == 0xD428) {
+                if (p->kind == 1) {
+                    p->result = 4;
+                    s = 0x12;
+                    goto again;
+                }
+                p->state = 0xA;
+                s = 0xA;
+                goto again;
+            }
+            if (p->kind == 1) {
+                s32 m = func_00240ED0();
+                if (!(D_004AF844 + (s32)((*(u32 *)(b + 0x10) + 0x3FF) >> 10) < m)) {
+                    p->result = 4;
+                    s = 0x12;
+                    goto again;
+                }
+            }
+        } else if (s != -4) {
+            p->state = 2;
+            break;
+        }
+        }
+        (p->idx)++;
+        p->state = 8;
+        break;
+    }
+    case 10:
+        if (func_0031B358((s32)D_0035C5D8, 1) == 0) {
+            p->state = 0xB;
+            s = 0xB;
+            goto again;
+        }
+        p->state = 2;
+        break;
+    case 11: {
+        s32 n;
+        n = func_0031B0F8(1, 0, &D_004AF84C);
+        if (n == 0) {
+            break;
+        }
+        if (n < 0) {
+            p->state = 2;
+        }
+        if (D_004AF84C < 0) {
+            p->state = 8;
+            (p->idx)++;
+        }
+        p->state = 0xC;
+        s = 0xC;
+        goto again;
+    }
+    case 12:
+        if (func_0031B1E8(D_004AF84C, 0x7814, 0) == 0) {
+            p->state = 0xD;
+            s = 0xD;
+            goto again;
+        }
+        p->state = 2;
+        break;
+    case 13: {
+        s32 n;
+        n = func_0031B0F8(1, 0, &res3);
+        if (n == 0) {
+            break;
+        }
+        if (n < 0) {
+            p->state = 2;
+        }
+        if (res3 == 0x7814) {
+            p->state = 0xE;
+            s = 0xE;
+            goto again;
+        }
+        p->state = 2;
+        break;
+    }
+    case 14:
+        if (func_0031B300(D_004AF84C, (s32)&D_004AF880, 4) == 0) {
+            p->state = 0xF;
+            s = 0xF;
+            goto again;
+        }
+        p->state = 2;
+        break;
+    case 15: {
+        s32 n;
+        n = func_0031B0F8(1, 0, &res4);
+        if (n == 0) {
+            break;
+        }
+        if (n < 0) {
+            p->state = 2;
+            break;
+        }
+        if (res4 == 4) {
+            p->state = 0x10;
+            s = 0x10;
+            goto again;
+        }
+        p->state = 2;
+        break;
+    }
+    case 16:
+        if (func_0031B5D0(D_004AF84C) == 0) {
+            p->state = 0x11;
+            s = 0x11;
+            goto again;
+        }
+        p->state = 2;
+        break;
+    case 17: {
+        s32 n;
+        n = func_0031B0F8(1, 0, &res5);
+        if (n == 0) {
+            break;
+        }
+        if (n < 0) {
+            p->state = 2;
+        }
+        if (res5 == 0) {
+            p->idx++;
+            p->flags |= D_004AF880;
+            p->done = 1;
+            p->state = 8;
+            break;
+        }
+        p->state = 2;
+        break;
+    }
+    case 18:
+        ret = 5;
+        break;
+    }
+    return ret;
+}
 
 s32 func_0013F690(s32 a0, u8 *a1) {
     u8 *r = (u8 *)((s32 (*)(s32))func_00147A80)(a0);
