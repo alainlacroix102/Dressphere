@@ -555,4 +555,5 @@ typedef struct DbgCam_0029ADC0 {
 typedef struct CamObj_0029ADC0 { u8 pad0[0x10]; s16 *tbl[4]; u8 *x20; } CamObj_0029ADC0;
 /* func_0028C638 */
 typedef struct { u64 x0 : 8; u64 x8 : 1; u64 x9 : 1; u64 rest : 54; } Bf_0028C638;
+typedef struct { u8 type; u8 rnd; u16 amp; s16 time; s16 dur; f32 x8; s32 xC; f32 x10; f32 x14; f32 x18; s32 x1C; u8 count; u8 mode; } E_001BB110;
 #endif /* COMMON_H */
