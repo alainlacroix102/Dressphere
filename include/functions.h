@@ -10093,7 +10093,7 @@ s32 func_0033ECB0(s32 *, s32, s32, s32);
 s32 func_0033ED50(void *, ...);
 s32 func_0033EDA0(u8 *, u8 *);
 s32 func_0033EE28(s32);
-void func_0033EE50(void *, s32, s32, void *);
+void func_0033EE50(void *, u32, u32, int (*)());
 void func_0033F878(s32);
 s32 func_0033F888(void);
 s32 func_0033F8B8(void);
