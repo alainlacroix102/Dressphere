@@ -3784,7 +3784,7 @@ void func_0019E870(u8 *, f32 *);
 s32 func_0019E880(void);
 void func_0019E8C0(s32);
 void func_0019E8C8(s32);
-void func_0019EBA0(char *);
+void func_0019EBA0(char *, ...);
 s32 func_0019F180(s32, s32, s32);
 s32 func_0019F1A8(s32, s32, s32, s32);
 void func_0019F1F8(s32);
