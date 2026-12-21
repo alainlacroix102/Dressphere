@@ -1625,6 +1625,7 @@ extern u8 D_0048A038[];
 extern u8 D_0048A058[];
 extern s32 D_0048A0A8[];
 extern f32 D_0048A0C8[];
+extern s32 D_0048A0E8[];
 extern char D_0048A1E0[];
 extern char D_0048A200[];
 extern char D_0048A220[];

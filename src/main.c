@@ -80047,7 +80047,150 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002FECB8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002FECE8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FEDD8);
+extern const s16 D_00489EC8[];
+void func_002FEDD8(s32 a) {
+    s8 grid[25];
+    s8 reach[25];
+    s8 sum[25];
+    s32 i;
+    s32 n;
+    s32 v;
+    s32 p;
+    s32 y;
+    s32 start;
+    s32 goal;
+    
+    for (i = 0;
+    i < 25;
+    i++) grid[i] = ' ';
+    if (a == 9999) {
+        grid[0] = '#';
+        grid[2] = '#';
+    } else {
+        v = func_0033F888() % 7 + 2;
+        for (i = 0;
+    i < v;
+    i++) grid[D_00489EC8[i]] = '#';
+        for (i = 0; i < 50; i++) {
+            v = func_0033F888() % 9;
+            y = func_0033F888() % 9;
+            if (v != y) {
+                s8 t = grid[D_00489EC8[v]];
+                grid[D_00489EC8[v]] = grid[D_00489EC8[y]];
+                grid[D_00489EC8[y]] = t;
+            }
+        }
+    }
+    do {
+        for (i = 0; i < 9; i++) {
+            switch (D_0048A0E8[i]) {
+            case 0: func_00300140(grid, 2, 0, 2, 0xA);
+    break;
+            case 4: func_00300140(grid, 2, 4, 2, 0xE);
+    break;
+            case 0x14: func_00300140(grid, 2, 0x14, 0xA, 0x16);
+    break;
+            case 0x18: func_00300140(grid, 2, 0x18, 0xE, 0x16);
+    break;
+            case 2: func_00300140(grid, 3, 2, 0, 4, 0xC);
+    break;
+            case 0xA: func_00300140(grid, 3, 0xA, 0, 0x14, 0xC);
+    break;
+            case 0xE: func_00300140(grid, 3, 0xE, 4, 0x18, 0xC);
+    break;
+            case 0x16: func_00300140(grid, 3, 0x16, 0x14, 0x18, 0xC);
+    break;
+            case 0xC: func_00300140(grid, 4, 0xC, 2, 0xA, 0xE, 0x16);
+    break;
+            }
+            for (n = 0;
+    n < 25;
+    n++) reach[n] = 0;
+            v = 1;
+            for (n = 0; n < 25; n++) {
+                if (func_00300368(grid, reach, n % 5, n / 5, v)) v++;
+            }
+            v = v < 3;
+            if (v && func_0033F888() % 100 < 80) break;
+        }
+    } while (!v);
+    
+    for (i = 0; i < 9; i++) {
+        if (grid[D_00489EC8[i]] == '#') func_00300478(grid, D_00489EC8[i], 1);
+        else if (grid[D_00489EC8[i]] == '*') func_00300478(grid, D_00489EC8[i], 0);
+    }
+    
+    for (y = 0; y < 5; y += 2) {
+        for (v = 0; v < 5; v += 2) {
+            if (v + 1 < 5 && grid[y * 5 + v + 1] == '*') func_003008F0(grid, y * 5 + v, y * 5 + v + 2);
+            if (y + 1 < 5 && grid[(y + 1) * 5 + v] == '*') func_003008F0(grid, y * 5 + v, (y + 2) * 5 + v);
+        }
+    }
+    
+    for (i = 0; i < 25; i++) {
+        reach[i] = 0;
+        sum[i] = 0;
+    }
+    
+    for (i = 0; i < 9; i++) {
+        if (grid[D_00489EC8[i]] != ' ') {
+            start = D_00489EC8[i];
+            if (func_0033F888() % 3 == 0) break;
+        }
+    }
+    func_002FFD68(start, (u8 *)reach, grid);
+    
+    do {
+        n = 0;
+        for (i = 0; i < 9; i++) {
+            p = D_00489EC8[i];
+            if (grid[p] != ' ') n += func_002FFFD8(p, reach, grid);
+        }
+        if (n > 0) {
+            for (i = 0;
+    i < 9;
+    i++) reach[D_00489EC8[i]] /= 2;
+        }
+    } while (n != 0);
+    
+    for (i = 0; i < 9; i++) {
+        if (reach[D_00489EC8[i]] >= n) {
+            n = reach[D_00489EC8[i]];
+            goal = D_00489EC8[i];
+            if (func_0033F888() % 10 == 0) break;
+        }
+    }
+    
+    for (y = 0; y < 5; y += 2) {
+        for (v = 0; v < 5; v += 2) {
+            s32 k = y * 5 + v;
+            if (v + 1 < 5) {
+                reach[k + 1] = reach[k + 2] - reach[k];
+                sum[k + 1] = reach[k];
+            }
+            if (y + 1 < 5) {
+                reach[k + 5] = reach[k + 10] - reach[k];
+                sum[k + 5] = reach[k];
+            }
+        }
+    }
+    
+    for (i = 0; i < 9; i++) {
+        if (((Dun_003008F0 *)D_0046C7B0)->rooms[i % 3][i / 3].unk4[2] != -1) {
+            (*(u8 **)(D_0046C7B0 + 0x4278))[*(s32 *)(D_0046C7B0 + 8) * 16 + 0] = 1;
+            (*(u8 **)(D_0046C7B0 + 0x4278))[*(s32 *)(D_0046C7B0 + 8) * 16 + 1] = ((Dun_003008F0 *)D_0046C7B0)->rooms[i % 3][i / 3].unk4[2];
+            (*(u8 **)(D_0046C7B0 + 0x4278))[*(s32 *)(D_0046C7B0 + 8) * 16 + 2] = ((Dun_003008F0 *)D_0046C7B0)->rooms[i % 3][i / 3].x;
+            (*(u8 **)(D_0046C7B0 + 0x4278))[*(s32 *)(D_0046C7B0 + 8) * 16 + 3] = reach[D_00489EC8[i]];
+            (*(u8 **)(D_0046C7B0 + 0x4278))[*(s32 *)(D_0046C7B0 + 8) * 16 + 4] = ((Dun_003008F0 *)D_0046C7B0)->rooms[i % 3][i / 3].y;
+            (*(u8 **)(D_0046C7B0 + 0x4278))[*(s32 *)(D_0046C7B0 + 8) * 16 + 5] = ((Dun_003008F0 *)D_0046C7B0)->rooms[i % 3][i / 3].unkA;
+            *(s32 *)(D_0046C7B0 + 8) += 1;
+        }
+    }
+    func_00301B48(reach, sum);
+    func_00303200();
+    func_002FF660(start, 0x23, D_0046C7B0 + 0x42B8);
+    func_002FF660(goal, 0x23, D_0046C7B0 + 0x42BC);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002FF660);
 
