@@ -60076,7 +60076,225 @@ s32 func_002459D0(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00245AF0);
+typedef struct { u16 id; u8 flag; u8 cnt; } Item_00245AF0;
+
+void func_00245AF0(s32 mode) {
+    s32 a;
+    u8 *b;
+    Item_00245AF0 *items;
+    u8 (*tbl)[2];
+    u16 *ids;
+    u8 *cnts;
+    u8 *p;
+    u8 *q;
+    s32 i;
+    s32 j;
+    s32 r;
+    s32 v;
+    s32 id;
+    s32 idx;
+    s32 n;
+    s32 flag;
+
+    switch (mode) {
+    case 0:
+    case 1:
+    case 8:
+        items = (Item_00245AF0 *)0x1C80000;
+        tbl = (u8 (*)[2])0x1C80400;
+        for (i = 0; i < 0x100; i++) {
+            items[i].flag = 0;
+            items[i].id = 0xFF;
+            items[i].cnt = 0;
+            tbl[i][0] = 0;
+            tbl[i][1] = 0;
+        }
+        D_0037CFC8 = 0;
+        *(s16 *)&D_0054154A = -1;
+        D_0037CFD8 = 0;
+        break;
+    case 2:
+    case 3:
+    case 9:
+        items = (Item_00245AF0 *)0x1C80600;
+        tbl = (u8 (*)[2])0x1C80A00;
+        for (i = 0; i < 0x100; i++) {
+            items[i].flag = 0;
+            items[i].id = 0xFF;
+            items[i].cnt = 0;
+            tbl[i][0] = 0;
+            tbl[i][1] = 0;
+        }
+        D_0037CFCC = 0;
+        D_0037CFDC = 0;
+        break;
+    case 4:
+    case 5:
+        items = (Item_00245AF0 *)0x1C80C00;
+        for (i = 0; i < 0x100; i++) {
+            items[i].flag = 0;
+            items[i].id = 0xFF;
+            items[i].cnt = 0;
+        }
+        D_0037CFD0 = 0;
+        *(s16 *)&D_0054154A = -1;
+        D_0037CFE0 = 0;
+        break;
+    case 6:
+    case 7:
+        items = (Item_00245AF0 *)0x1C81000;
+        for (i = 0; i < 0x100; i++) {
+            items[i].flag = 0;
+            items[i].id = 0xFF;
+            items[i].cnt = 0;
+        }
+        D_0037CFD4 = 0;
+        D_0037CFE4 = 0;
+        break;
+    }
+
+    switch (mode) {
+    case 0:
+    case 1:
+        ids = (u16 *)func_001D3490(&D_0037CFC8);
+        cnts = (u8 *)func_001D34F0(&D_0037CFC8);
+        for (i = 0; i < D_0037CFC8; i++) {
+            id = *ids++;
+            n = *cnts++;
+            idx = id & 0xFF;
+            if (id != 0xFF) {
+                p = (u8 *)func_001CE6B8(id, &a);
+                if (*(s32 *)(p + 0x14) & 1) flag = 1; else flag = 0;
+                if (!n) flag = 0;
+                if (mode == 1) flag = 1;
+                if (flag && *(s16 *)&D_0054154A < 0) D_0054154A = i;
+                items[i].id = id;
+                items[i].flag = flag;
+                items[i].cnt = n;
+                tbl[idx][0] = n;
+                D_0037CFD8++;
+            }
+        }
+        break;
+    case 2:
+    case 3:
+        ids = (u16 *)func_001D3910(&D_0037CFCC);
+        cnts = (u8 *)func_001D3970(&D_0037CFCC);
+        for (i = 0; i < func_00236568(); i++) {
+            for (j = 0; j < 2; j++) {
+                r = func_001D3BD0(i, j);
+                if (r) {
+                    tbl[r & 0xFF][1]++;
+                }
+            }
+        }
+        for (i = 0; i < D_0037CFCC; i++) {
+            id = *ids++;
+            n = *cnts++;
+            idx = id & 0xFF;
+            if (id != 0xFF) {
+                func_001CE858(id, &a);
+                flag = 0;
+                if (mode == 3) flag = 1;
+                items[i].id = id;
+                items[i].flag = flag;
+                items[i].cnt = n;
+                tbl[idx][0] = n;
+                D_0037CFDC++;
+            }
+        }
+        break;
+    case 4:
+    case 5:
+        tbl = (u8 (*)[2])func_001D0A70((u16)D_00541518);
+        ids = (u16 *)func_001CF8B8((u16)D_00541518, 0x22, &D_0037CFD0);
+        for (i = 0; i < D_0037CFD0; i++) {
+            id = *ids++;
+            if (id != 0xFF) {
+                flag = 1;
+                q = (u8 *)func_001CE618(id, &b);
+                v = *(s32 *)((u8 *)tbl + 0x4C);
+                if (!(*(s32 *)(q + 0x14) & 1)) flag = 0;
+                if (v & 1) flag = 0;
+                if ((v >> 1) & 1) flag = 0;
+                if ((v >> 3) & 1) flag = 0;
+                n = q[0x26];
+                if (((s32 (*)(s32))func_00235B58)((u16)D_00541518) < n) flag = 0;
+                if (mode == 5) flag = 1;
+                if (flag && *(s16 *)&D_0054154A < 0) D_0054154A = i;
+                items[i].id = id;
+                items[i].flag = flag;
+                items[i].cnt = n;
+                D_0037CFE0++;
+            }
+        }
+        D_0037CFD0 = (D_0037CFE0 + 0x15) / 0x16 * 0x16;
+        break;
+    case 6:
+    case 7:
+        D_0037CFD4 = (func_001DFDB8() + 1) / 2 * 2;
+        for (i = 0; i < D_0037CFD4; i++) {
+            j = 0x7000 + i;
+            p = (u8 *)func_001DFE98(j, &b);
+            if (func_001DFEF8(j)) {
+                items[p[0xB]].flag = 1;
+                items[p[0xB]].id = j;
+                items[p[0xB]].cnt = 1;
+                D_0037CFE4++;
+            }
+            if (p[8] == 0xFF) break;
+        }
+        break;
+    case 8:
+        ids = (u16 *)func_001D3490(&D_0037CFC8);
+        cnts = (u8 *)func_001D34F0(&D_0037CFC8);
+        for (i = 0; i < D_0037CFC8; i++) {
+            id = *ids++;
+            n = *cnts++;
+            idx = id & 0xFF;
+            if (id != 0xFF) {
+                func_001CE6B8(id, &a);
+                if (n) {
+                    flag = 1;
+                    items[D_0037CFD8].flag = flag;
+                    items[D_0037CFD8].id = id;
+                    items[D_0037CFD8].cnt = n;
+                    tbl[idx][0] = n;
+                    D_0037CFD8++;
+                }
+            }
+        }
+        break;
+    case 9:
+        ids = (u16 *)func_001D3910(&D_0037CFCC);
+        cnts = (u8 *)func_001D3970(&D_0037CFCC);
+        for (i = 0; i < func_00236568(); i++) {
+            for (j = 0; j < 2; j++) {
+                r = func_001D3BD0(i, j);
+                if (r) {
+                    tbl[r & 0xFF][1]++;
+                }
+            }
+        }
+        for (i = 0; i < D_0037CFCC; i++) {
+            id = *ids++;
+            n = *cnts++;
+            idx = id & 0xFF;
+            if (id != 0xFF) {
+                func_001CE858(id, &a);
+                if (n) {
+                    flag = 1;
+                    items[D_0037CFDC].flag = flag;
+                    items[D_0037CFDC].id = id;
+                    items[D_0037CFDC].cnt = n;
+                    tbl[idx][0] = n;
+                    D_0037CFDC++;
+                }
+            }
+        }
+        break;
+    }
+}
 
 void func_00246308(void) {
     func_00245AF0(1);
