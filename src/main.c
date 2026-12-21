@@ -56063,7 +56063,157 @@ void func_002235C8(void) {
     p[5] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00223610);
+typedef struct M_00223610 { s32 x0; s32 x4; s32 x8; s16 xC; s16 xE; u8 *x10; s32 x14; s32 x18; s32 x1C; s32 x20; s32 x24; s16 x28; s16 x2A; s32 x2C; s32 x30; } M_00223610;
+typedef struct P_00223610 { u8 pad[0x14]; u16 x14; u16 x16; } P_00223610;
+s32 func_00228060(s32, s32);
+s32 func_00222F40(s32);
+
+void func_00223610(u8 *a) {
+    M_00223610 *m = (M_00223610 *)D_0053D988;
+    s32 *st;
+    s32 s;
+    s32 x, y;
+    s32 d, r, top, row;
+    u16 pad;
+    if (((M_00223610 *)D_0053D988)->x0 != 1) return;
+    func_00223470(*(u16 *)(m->x10 + (m->x28 + m->x2A) * 2), 0);
+    st = &m->x8;
+    m->x10 = (u8 *)((s32 (*)(s32, s32, s32 *))func_00227DA8)(D_0037C8F2, 0, &m->x14);
+    m->x2C = func_00228BE8(D_0037C8F2, 0);
+    m->x30 = func_00228DD0(D_0037C8F2, 0);
+    s = *st;
+again:
+        switch (s) {
+        case 0:
+            *st = 1;
+            s = 1;
+            goto again;
+        case 1:
+            ((M_00223610 *)D_0053D988)->xC = 0;
+            func_0022BFA0(1, 0x1E, 0x1F, -1);
+            func_0021F808(0xBC5, &x, &y);
+            func_0022C3F0(1, x, y);
+            func_0022BFA0(2, 0x21, 0x22, -1);
+            func_0021F808(0xBC5, &x, &y);
+            func_0022C3F0(2, x, y);
+            func_0022BFB8(3, 0, 0x2A, 0x2B, -1);
+            func_0021F808(0xBC3, &x, &y);
+            func_0022C3F0(3, x, y);
+            func_0022BFB8(4, 0, 0x2D, 0x2E, -1);
+            func_0021F808(0xBC3, &x, &y);
+            func_0022C3F0(4, x, y);
+            ((s32 (*)(s32))func_00318AA0)(2);
+            *st = 2;
+            s = 2;
+            goto again;
+        case 2: {
+            M_00223610 *g = (M_00223610 *)D_0053D988;
+            g->x4 = 1;
+            if (g->xC == 0x1000) *st = 3;
+            d = 0x1000 - g->xC;
+            g->xC += 0x400;
+            g->x18 = d * 10 / 4096;
+            g->x1C = d * 20 / 4096;
+            g->x20 = d * 40 / 4096;
+            g->x24 = d * 80 / 4096;
+            if (g->xC >= 0x1000) g->xC = 0x1000;
+            break;
+        }
+        case 3:
+            a[0x20] = 2;
+            if (D_0037C35C != 0xFF) {
+                u8 *p = D_0053CFF0;
+                D_0053CFF0[0] = D_0037C8F2;
+                p[1] = 1;
+                *(u16 *)(p + 0x10) = D_0037C35C;
+                *(s32 *)(p + 0x14) = 1 << D_0037C8F2;
+                func_00227368();
+                return;
+            }
+            if ((((P_00223610 *)D_0037BAF0)->x16 & 0x10) && D_0053D10C >= 2 && func_001DF300(D_0037C8F2) == 1) {
+                func_00222338();
+                return;
+            }
+            if ((((P_00223610 *)D_0037BAF0)->x14 & 4) && D_0037C8F2 < 0xF) {
+                r = ((s32 (*)(s32))func_001DF320)(D_0037C8F2);
+                if (r == 1 && ((s32 (*)(s32))func_001CE390)(D_0037C8F2) != r) {
+                    if (D_0037C354 == 0) {
+                        D_0037C358 = r;
+                        func_002F2F58();
+                    }
+                    return;
+                }
+                func_00318AA0(3);
+                return;
+            }
+            if (((P_00223610 *)D_0037BAF0)->x14 & 0x2000) {
+                if (func_00228108(D_0037C8F2, 0x16) > 0) func_00223190(0x16);
+                return;
+            }
+            pad = ((P_00223610 *)D_0037BAF0)->x16;
+            if (pad & 0x20) {
+                M_00223610 *g = (M_00223610 *)D_0053D988;
+                if (func_00228060(D_0037C8F2, *(u16 *)(g->x10 + (g->x28 + g->x2A) * 2)) == 1) {
+                    func_00223470(*(u16 *)(g->x10 + (g->x28 + g->x2A) * 2), 0);
+                    ((s32 (*)(s32))func_00318AA0)(1);
+                    func_00222F40(*(u16 *)(g->x10 + (g->x28 + g->x2A) * 2));
+                    return;
+                }
+                func_00318AA0(3);
+                return;
+            }
+            {
+                M_00223610 *g = (M_00223610 *)D_0053D988;
+                row = g->x2A;
+                top = g->x28;
+                if (pad & 0x1000) g->x2A--;
+                if (pad & 0x4000) g->x2A++;
+                if (g->x2A < 0) {
+                    g->x2A++;
+                    if (g->x28 > 0) g->x28--;
+                }
+            }
+            {
+                M_00223610 *g = (M_00223610 *)D_0053D988;
+                if (g->x14 >= 5) {
+                    if (g->x2A >= 4) {
+                        g->x2A--;
+                        if (g->x28 < g->x14 - 4) g->x28++;
+                    }
+                } else {
+                    if (g->x2A >= g->x14) g->x2A--;
+                }
+            }
+            {
+                M_00223610 *g = (M_00223610 *)D_0053D988;
+                if (g->x2A != row || g->x28 != top) func_00318AA0(1);
+            }
+            {
+                M_00223610 *g = (M_00223610 *)D_0053D988;
+                func_0022BE40(*(u16 *)(g->x10 + (g->x28 + g->x2A) * 2));
+                func_0022AAC0(0, 0, 0, 0);
+                if (func_00228108(D_0037C8F2, 0x16) > 0) func_0022AAC0(-1, -1, -1, 1);
+                if (g->x28 > 0) func_0022AAC0(1, -1, -1, -1);
+                if (g->x28 < g->x14 - 4) func_0022AAC0(-1, 1, -1, -1);
+            }
+            break;
+        case 4:
+            *st = 5;
+            s = 5;
+            goto again;
+        case 5:
+            *st = 6;
+            s = 6;
+            goto again;
+        case 6:
+            a[0x20] = 4;
+            ((M_00223610 *)D_0053D988)->x4 = 0;
+            break;
+        case 7:
+            ((M_00223610 *)D_0053D988)->x0 = 0;
+            break;
+        }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00223C68);
 
