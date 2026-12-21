@@ -58850,7 +58850,265 @@ void func_0023F110(void) {
     D_0037CEAC = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023F120);
+extern s16 D_0037BB58;
+extern s16 D_0037BB5A;
+
+typedef struct {
+    u64 dx : 12;
+    u64 dy : 11;
+    u64 rest : 41;
+} DispPos;
+
+typedef struct {
+    u8 pad[6];
+    s16 ids[3];
+    s16 sel;
+} MenuItem;
+
+static inline void set_disp(u8 *env, s16 x, s16 y) {
+    ((DispPos *)(env + 0x40))->dx = ((DispPos *)(env + 0x18))->dx = x;
+    ((DispPos *)(env + 0x40))->dy = ((DispPos *)(env + 0x18))->dy = y;
+}
+
+void func_0023F120(u8 *a0) {
+    s32 trig;
+    s32 held;
+    s32 rep;
+    u8 *env;
+    u8 *cam;
+    s32 *st;
+    s32 s;
+    s32 i;
+    s32 n;
+    s32 r;
+    u8 *item;
+    u8 *itemL;
+    u8 *itemR;
+    u8 *itemNow;
+    u8 *itemSel;
+    s16 prev;
+    trig = func_00230D38();
+    held = func_00230D58();
+    rep = func_00230D48();
+    env = (u8 *)func_00100398(0);
+    cam = (u8 *)func_001D1578();
+    if (func_0023A030(0x8000) == 0) {
+        return;
+    }
+    st = (s32 *)(a0 + 0x28);
+    s = *st;
+again:
+    switch (s) {
+        case 0:
+            func_002405D8();
+            s = 1;
+            *st = s;
+            break;
+        case 1:
+            r = 0;
+            for (i = 0; i < 10; i++) {
+                r |= func_00235440((u8 *)D_00541200 + i * 16);
+                r |= func_00235440((u8 *)D_005412A0 + i * 16);
+                r |= func_00235440((u8 *)D_00541340 + i * 16);
+            }
+            if (r == 0) {
+                a0[0x42] = 1;
+                *st = 3;
+            }
+            break;
+        case 3:
+            item = D_005411F0[D_0037CEAC];
+            prev = *(s16 *)(item + 0xC);
+            if (*(s32 *)(item + 0x1C) == 1) {
+                if (trig & 0x80) {
+                    if (prev == 0) {
+                        D_0037BB5C = D_0037BB58;
+                        D_0037BB5E = D_0037BB5A;
+                        set_disp(env, D_0037BB5C, D_0037BB5E);
+                        return;
+                    }
+                    if (held & 0x8000) D_0037BB5C -= 4;
+                    if (held & 0x2000) D_0037BB5C += 4;
+                    if (held & 0x1000) D_0037BB5E -= 1;
+                    if (held & 0x4000) D_0037BB5E += 1;
+                    if (D_0037BB58 + 0xF0 < (s16)D_0037BB5C) D_0037BB5C = D_0037BB58 + 0xF0;
+                    if ((s16)D_0037BB5C < D_0037BB58 - 0xF0) D_0037BB5C = D_0037BB58 - 0xF0;
+                    if (D_0037BB5A + 0x3C < (s16)D_0037BB5E) D_0037BB5E = D_0037BB5A + 0x3C;
+                    if ((s16)D_0037BB5E < D_0037BB5A - 0x3C) D_0037BB5E = D_0037BB5A - 0x3C;
+                    {
+                        s16 x = D_0037BB5C;
+                        ((DispPos *)(env + 0x18))->dx = x;
+                        ((DispPos *)(env + 0x40))->dx = x;
+                        ((DispPos *)(env + 0x18))->dy = (s16)D_0037BB5E;
+                        ((DispPos *)(env + 0x40))->dy = (s16)D_0037BB5E;
+                    }
+                    return;
+                }
+                {
+                    u16 a = D_0037BB5C;
+                    u16 b = D_0037BB5E;
+                    *(u16 *)(cam + 0x5C) = a;
+                    *(u16 *)(cam + 0x5E) = b;
+                }
+            }
+            if ((held & 0x1000) && D_0037CEAC > 0) {
+                ((s32 (*)(s32))func_00319508)(0x80000001);
+                if (--D_0037CEAC < D_0037CEA4) {
+                    s = 4;
+                    goto again;
+                }
+                return;
+            }
+            if ((held & 0x4000) && D_0037CEAC < D_005411F8 - 1) {
+                ((s32 (*)(s32))func_00319508)(0x80000001);
+                if (++D_0037CEAC >= D_0037CEA4 + 8) {
+                    s = 6;
+                    goto again;
+                }
+                return;
+            }
+            if (held & 0x8000) {
+                itemL = D_005411F0[D_0037CEAC];
+                if (*(s16 *)(itemL + 0xC) > 0) *(u16 *)(itemL + 0xC) -= 1;
+            }
+            if (held & 0x2000) {
+                itemR = D_005411F0[D_0037CEAC];
+                if (*(s16 *)(itemR + 0xC) < *(s16 *)(itemR + 4) - 1) *(u16 *)(itemR + 0xC) += 1;
+            }
+            if ((held & 1) && trig == 1 && D_0037CEAC > 0) {
+                n = D_0037CEA4 - 8;
+                if (n < 0) n = 0;
+                if (n != D_0037CEA4) {
+                    D_0037CEA8 = n;
+                    s = 8;
+                    goto again;
+                }
+                return;
+            }
+            if ((held & 2) && trig == 2 && D_0037CEAC < D_005411F8 - 1) {
+                n = D_0037CEA4 + 8;
+                if (n >= D_005411F8 - 8) {
+                    n = D_005411F8 - 8;
+                    if (n < 0) n = 0;
+                }
+                if (n != D_0037CEA4) {
+                    D_0037CEA8 = n;
+                    s = 10;
+                    goto again;
+                }
+                return;
+            }
+            itemNow = D_005411F0[D_0037CEAC];
+            if (prev != *(s16 *)(itemNow + 0xC)) {
+                func_00318AA0(1);
+            }
+            itemSel = D_005411F0[D_0037CEAC];
+            func_002371E0(func_0023A208(((MenuItem *)itemSel)->ids[((MenuItem *)itemSel)->sel]));
+            if (rep & 0x40) {
+                func_00318AA0(4);
+                s = 0xC;
+                *st = s;
+            }
+            break;
+        case 4:
+            rep = 0;
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            D_0037CEA8 = D_0037CEA4 = D_0037CEA4 - 1;
+            D_0037CEB0 = 0x1000;
+            *st = 5;
+            s = 5;
+            goto again;
+        case 5:
+            D_0037CEB0 -= 0x2AA;
+            if (D_0037CEB0 <= 0 || (rep & 0x1000)) {
+                D_0037CEB0 = 0;
+                D_0037CEAC -= D_0037CEA4 - D_0037CEA8;
+                D_0037CEA4 = D_0037CEA8;
+                *st = 3;
+                rep = 0;
+                s = 3;
+                goto again;
+            }
+            break;
+        case 6:
+            rep = 0;
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            D_0037CEA8 = D_0037CEA4 = D_0037CEA4 + 1;
+            D_0037CEB0 = -0x1000;
+            *st = 7;
+            s = 7;
+            goto again;
+        case 7:
+            D_0037CEB0 += 0x2AA;
+            if (D_0037CEB0 >= 0 || (rep & 0x4000)) {
+                D_0037CEAC += D_0037CEA8 - D_0037CEA4;
+                D_0037CEA4 = D_0037CEA8;
+                D_0037CEB0 = 0;
+                *st = 3;
+                rep = 0;
+                s = 3;
+                goto again;
+            }
+            break;
+        case 8:
+            rep = 0;
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            D_0037CEB0 = 0x1000;
+            *st = 9;
+            s = 9;
+            goto again;
+        case 9:
+            D_0037CEB0 -= 0x100;
+            if (D_0037CEB0 <= 0) {
+                rep = 0;
+                D_0037CEB0 = 0;
+                D_0037CEAC -= D_0037CEA4 - D_0037CEA8;
+                D_0037CEA4 = D_0037CEA8;
+                *st = 3;
+                s = 3;
+                goto again;
+            }
+            break;
+        case 10:
+            rep = 0;
+            ((s32 (*)(s32))func_00319508)(0x80000001);
+            D_0037CEB0 = -0x1000;
+            *st = 11;
+            s = 11;
+            goto again;
+        case 11:
+            D_0037CEB0 += 0x100;
+            if (D_0037CEB0 >= 0) {
+                rep = 0;
+                D_0037CEB0 = 0;
+                D_0037CEAC += D_0037CEA8 - D_0037CEA4;
+                D_0037CEA4 = D_0037CEA8;
+                *st = 3;
+                s = 3;
+                goto again;
+            }
+            break;
+        case 12:
+            func_00240710();
+            a0[0x42] = 0;
+            *st = 0xD;
+            break;
+        case 13:
+            r = 0;
+            for (i = 0; i < 10; i++) {
+                r |= func_00235440((u8 *)D_00541200 + i * 16);
+                r |= func_00235440((u8 *)D_005412A0 + i * 16);
+                r |= func_00235440((u8 *)D_00541340 + i * 16);
+            }
+            if (r == 0) {
+                *st = 0xE;
+            }
+            break;
+        case 14:
+            *(s32 *)(a0 + 0x98) = 1;
+            break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0023F930);
 
