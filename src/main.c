@@ -25246,7 +25246,165 @@ void func_00170E90(s32 i, s32 j, s32 v) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00170EF0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001711C0);
+typedef union { f32 f; s16 h[2]; } Fl_1711C0;
+typedef struct { s16 x0; u8 b2; u8 b3; } Key_1711C0;
+typedef struct { s32 off; s16 num; s16 pad6; } Ent_1711C0;
+typedef struct { u8 pad0[8]; s16 x8; s16 xA; s16 xC; s16 padE; Ent_1711C0 e[16]; } Rec_1711C0;
+typedef union { s32 o; s16 h[2]; } Off_1711C0;
+typedef struct { s16 x0; s16 x2; s16 w; s16 h; Off_1711C0 data; } Frm_1711C0;
+typedef union { u8 *p; s16 h[2]; } Ptr_1711C0;
+typedef struct { Ptr_1711C0 data; s32 frame; s16 x8; s16 xA; s16 xC; s16 xE; s16 x10; s16 x12; s16 x14; s16 x16; s16 x18; s16 x1A; s16 x1C; s16 x1E; s16 x20; s16 x22; f32 x24; f32 x28; Fl_1711C0 x2C; Fl_1711C0 x30; } Slot_1711C0;
+typedef struct { u8 pad0[0x400]; s32 count; s32 x404; u8 slots[0x1A0]; s8 map[0x10]; u8 *dst[4]; s16 w[4]; } Obj_1711C0;
+
+void func_001711C0(s32 a) {
+    u8 *e = D_005B7228 + a * 0x30;
+    u8 *d;
+    u8 *obj;
+    Frm_1711C0 *tp;
+    s32 idx;
+    s32 j;
+    s32 k;
+    s32 num;
+    Slot_1711C0 *slot;
+    Rec_1711C0 *r;
+    u8 *tbl;
+    Key_1711C0 *f;
+    Frm_1711C0 *fr;
+    s8 *map;
+
+    d = *(u8 **)e;
+    if (d == 0) return;
+    if (*(s8 *)d == 1) return;
+    if (*(s8 *)d != 2) return;
+    obj = *(u8 **)(e + 4);
+    tp = (Frm_1711C0 *)(d + *(s32 *)(d + 4));
+    idx = *(s32 *)(e + 8);
+    for (j = 0; j < ((Obj_1711C0 *)obj)->count; j++) {
+        map = ((Obj_1711C0 *)obj)->map;
+        k = map[j];
+        if (k != -1) {
+            slot = (Slot_1711C0 *)(obj + (j * 0x34 + 0x408));
+            r = (Rec_1711C0 *)(d + *(s32 *)(d + 8));
+            r = &r[j];
+            switch (slot->x1C) {
+            case 0:
+            case 5:
+            default:
+                num = r->e[idx].num;
+                if (num != 0) {
+                    tbl = d + r->e[idx].off;
+                    f = (Key_1711C0 *)tbl + slot->frame;
+                    if (f->x0 >= 0) {
+                        *(u16 *)&slot->x14 += 1;
+                        if (slot->x14 > f->x0 + slot->x16) {
+                            slot->x14 = 0;
+                            if (++slot->frame >= num) {
+                                slot->frame = 0;
+                                f = (Key_1711C0 *)tbl;
+                            }
+                            slot->x16 = (func_0033F888() & 0xFF) * f->b3 / 256;
+                        }
+                    }
+                }
+                break;
+            case 1:
+            case 4:
+                num = r->e[idx].num;
+                if (num != 0) {
+                    tbl = d + r->e[idx].off;
+                    f = (Key_1711C0 *)tbl + slot->frame;
+                }
+                break;
+            case 2:
+                num = r->e[idx].num;
+                if (num != 0) {
+                    tbl = d + r->e[idx].off;
+                    switch (slot->x1A) {
+                    case 0:
+                        slot->x18 = func_0033F888() % 0x5A + 0x3C;
+                        slot->x1A = 1;
+                        slot->frame = 0;
+                        break;
+                    case 1:
+                        *(u16 *)&slot->x18 -= 1;
+                        if (slot->x18 < 0) {
+                            slot->x1A = 2;
+                            slot->x18 = 4;
+                        }
+                        break;
+                    case 2:
+                        *(u16 *)&slot->x18 -= 1;
+                        if (slot->x18 < 0) {
+                            if (++slot->frame < num) {
+                                slot->x18 = 1;
+                            } else {
+                                --slot->frame;
+                                slot->x18 = 0;
+                                slot->x1A = 0;
+                            }
+                        }
+                        break;
+                    }
+                    f = (Key_1711C0 *)tbl + slot->frame;
+                }
+                break;
+            case 3:
+                num = r->e[idx].num;
+                if (num != 0) {
+                    tbl = d + r->e[idx].off;
+                    f = (Key_1711C0 *)tbl + slot->frame;
+                    if (f->x0 >= 0) {
+                        *(u16 *)&slot->x14 += 1;
+                        if (slot->x14 > f->x0 + slot->x16) {
+                            slot->x14 = 0;
+                            if (++slot->frame >= num) {
+                                slot->frame = 0;
+                                f = (Key_1711C0 *)tbl;
+                            }
+                            slot->x16 = (func_0033F888() & 0xFF) * f->b3 / 256;
+                        }
+                    }
+                    slot->x2C.f += slot->x24;
+                    slot->x30.f += slot->x28;
+                    fr = &tp[f->b2];
+                    if (slot->x2C.f < 0.0f) slot->x2C.f += fr->w;
+                    if (slot->x30.f < 0.0f) slot->x30.f += fr->h;
+                    if (fr->w <= slot->x2C.f) slot->x2C.f -= fr->w;
+                    if (fr->h <= slot->x30.f) slot->x30.f -= fr->h;
+                }
+                break;
+            }
+            if (num != 0) {
+                slot->x1E = 0;
+                fr = &tp[f->b2];
+                { u8 *p = d + fr->data.o;
+                slot->x8 = r->x8;
+                slot->xA = r->xA;
+                slot->x20 = r->xC;
+                slot->xC = fr->w;
+                slot->xE = fr->h;
+                slot->x10 = fr->x0;
+                slot->x12 = fr->x2;
+                slot->data.p = p; }
+                if (slot->x1C == 3) {
+                    s32 c = r->xC;
+                    u8 *src = slot->data.p + 0x20;
+                    u8 *dst = ((Obj_1711C0 *)obj)->dst[c];
+                    s32 yoff = slot->x30.f;
+                    s32 w = ((Obj_1711C0 *)obj)->w[c];
+                    dst += slot->x8;
+                    for (k = 0; k < fr->h; k++) {
+                        s32 m = (k + yoff) % slot->xE;
+                        ((s32 (*)(s32, u8 *, s32))func_0033EA2C)((s32)(dst + w * (k + slot->xA)),
+                            src + slot->xC * m, slot->xC);
+                    }
+                }
+            } else {
+                ((Ptr_1711C0 *)&slot->x1E)->h[0] = 1;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00171790);
 
