@@ -48170,7 +48170,130 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001FC200);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001FC3F8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FC828);
+extern s32 D_0036BEE0;
+extern s32 D_0036BEE4;
+
+static inline s32 muldiv_fc828(s32 v, s32 m, s32 d) {
+    return v * m / d;
+}
+
+s32 func_001FC828(s32 a, s32 b, u8 *c, s32 type, s32 pow, s32 n, s32 randomize, s32 a8, s32 s9, s32 s10, s32 s11, s32 s12, s32 s13, s32 s14, s32 s15, s32 s16, s32 s17, s32 s18, s32 s19, s32 s20, s32 s21, s32 s22) {
+    s32 r = 0;
+    s32 seed = func_001FC0D8(a, 0);
+    u8 *q;
+    s32 rate = randomize;
+    u8 *p;
+    f32 f;
+    f32 root;
+    s32 v;
+    if (rate) rate = 0x100;
+    else rate = (func_001BCDA0(seed) & 0x1F) + 0xF0;
+    p = (u8 *)func_001D0A70(a);
+    q = (u8 *)func_001D0A70(b);
+    switch (type) {
+    case 0:
+    case 21:
+    case 22:
+    case 23:
+        v = muldiv_fc828(muldiv_fc828(muldiv_fc828(s14 * s18 * (s14 + s18) / 1024 + s14, 0x10E - s19, 0xFF), s15 + 0xC, 12), 0xC - s20, 12);
+        r = v * pow / 16 * rate / 256;
+        break;
+    case 1:
+        v = muldiv_fc828(muldiv_fc828(muldiv_fc828(s14 * s18 * (s14 + s18) / 1024 + s14, 0x10E, 0xFF), s15 + 0xC, 12), 0xC - s20, 12);
+        r = v * pow / 16 * rate / 256;
+        break;
+    case 2:
+        v = muldiv_fc828(muldiv_fc828(muldiv_fc828((s16 + s18 + s18) * pow * pow / 64, 0x10E - s21, 0xFF), s17 + 0xC, 12), 0xC - s22, 12);
+        r = v * rate / 256;
+        break;
+    case 3:
+        v = muldiv_fc828(muldiv_fc828(muldiv_fc828((s16 + s18 + s18) * pow * pow / 64, 0x10E, 0xFF), s17 + 0xC, 12), 0xC - s22, 12);
+        r = v * rate / 256;
+        break;
+    case 4:
+        r = s12 * pow / 16;
+        break;
+    case 5:
+        r = pow * 50;
+        break;
+    case 6:
+        v = muldiv_fc828((s16 + s18 + s18) * pow * pow / 128, s17 + 0xC, 12);
+        r = v * rate / 256;
+        break;
+    case 7:
+        r = s13 * pow / 16;
+        break;
+    case 8:
+        v = rate * 50;
+        r = pow * v / 256;
+        break;
+    case 9:
+        v = muldiv_fc828(muldiv_fc828(muldiv_fc828(s16 * s18 * (s16 + s18) / 1024 + s16, 0x10E - s21, 0xFF), s17 + 0xC, 12), 0xC - s22, 12);
+        r = v * pow / 16 * rate / 256;
+        break;
+    case 10:
+        { s32 one = 1;
+        r = s12 - one;
+        if (s12 < one) r = 0; }
+        break;
+    case 11:
+        r = s9 * pow / 16;
+        break;
+    case 12:
+        r = 0;
+        if (n > 0) {
+            f = n;
+            root = sqrtf(f);
+            r = (s32)(f * 22.0f * root / (f + root * 20.0f));
+        }
+        break;
+    case 13:
+        if (q) r = *(s32 *)(q + 0x44) * pow;
+        break;
+    case 14:
+        r = pow * 9999;
+        break;
+    case 15:
+        r = pow;
+        break;
+    case 16:
+        r = pow * rate / 256;
+        break;
+    case 17:
+        r = (s9 - a8) * pow / 16;
+        break;
+    case 18:
+        r = s18 * pow;
+        break;
+    case 19:
+        r = a8 * pow / 16;
+        break;
+    case 20:
+        v = muldiv_fc828(muldiv_fc828(muldiv_fc828(s14 * s18 * (s14 + s18) / 1024 + s14, s19 + 0xF, 0xFF), s15 + 0xC, 12), s20 + 0xC, 12);
+        r = v * pow / 16 * rate / 256;
+        break;
+    case 24: {
+        u32 fl = *(u32 *)(c + 0x14);
+        r = 0;
+        if ((fl >> 12) & 1) r = D_0036BEE0;
+        if ((fl >> 13) & 1) r += D_0036BEE4;
+        break;
+    }
+    }
+    switch (type) {
+    case 0x15:
+        r = muldiv_fc828(r, (s11 - s10) * 4, s11);
+        break;
+    case 0x16:
+        if (p) r += *(s32 *)(p + 0x44);
+        break;
+    case 0x17:
+        if (p && *(s32 *)(p + 0x40) == 0) r += 99999;
+        break;
+    }
+    if (c && ((*(u32 *)(c + 0x1C) >> 4) & 1)) r = -r;
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001FCEF8);
 
