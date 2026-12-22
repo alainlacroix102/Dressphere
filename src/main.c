@@ -122710,7 +122710,47 @@ void func_0028EAD0(u8 *arg0, u8 *arg1) {
     *(f32 *)(p + 0x10) = 1.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0028EB00);
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+} S_0028EB00_src;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+} S_0028EB00_dst;
+
+typedef struct {
+    u8 pad0[0x14];
+    S_0028EB00_src *verts;
+    u8 pad18[8];
+} S_0028EB00_ent;
+
+typedef struct {
+    s16 model;
+    s16 count;
+    s16 *list;
+} S_0028EB00_arg;
+
+void func_0028EB00(S_0028EB00_dst *out, S_0028EB00_arg *a) {
+    S_0028EB00_src *verts = (*(S_0028EB00_ent **)(D_00556614 + 0x20))[a->model].verts;
+    s16 *list = a->list;
+    S_0028EB00_dst *dst = out + a->count;
+    s32 i;
+
+    for (i = 0; i < a->count; i++) {
+        S_0028EB00_src *s = &verts[*list++];
+
+        dst->x = s->x;
+        dst->y = s->y;
+        dst->z = s->z;
+        dst++;
+    }
+    func_002BE460((u8 *)out, (u8 *)(out + a->count), a->count);
+}
 
 void func_0028EBA8(s32 a, u8 *b, s32 c) {
     f32 v[20];
