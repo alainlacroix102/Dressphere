@@ -151464,7 +151464,27 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0031C968);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031CBD8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031CC98);
+void *func_0031C8F0(void);
+
+s16 func_0031CC98(s32 a, s32 b, s32 c) {
+    s16 psm = a;
+    s16 w = b;
+    s16 h = c;
+    u64 *gp = (u64 *)func_0031C8F0();
+    s16 bw;
+    s16 bh;
+
+    bw = (w + 63) / 64;
+    if (psm & 2) {
+        bh = (h + 63) / 64;
+    } else {
+        bh = (h + 31) / 32;
+    }
+    if ((*gp & 0x0000FFFF0000FFFFULL) == 1) {
+        return bw * bh;
+    }
+    return bw * bh * 2;
+}
 
 s32 func_0031CD60(u8 *d, s16 psm, s16 w, s16 h, s16 ztest, s16 zpsm) {
     *(u64 *)(d + 0x8) = 0x4C;
