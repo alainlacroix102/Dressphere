@@ -9187,7 +9187,42 @@ void func_0011F990(void) {
     ((V_0011F990 *)D_005B7E28)->f8(0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011FA80);
+extern s32 D_0049A350[];
+extern s16 D_00354758[];
+extern s32 (*D_005B7E38)(s32);
+extern s8 D_00354768[];
+
+s32 func_0011FA80(s32 a0) {
+    s32 id = a0 & 0xFFF;
+    s32 bank = (a0 >> 12) & 0xF;
+    s32 sum = 0;
+    s32 found = 0;
+    s16 *tbl;
+    s32 i;
+    s32 ret;
+
+    if (bank >= 8) {
+        return -1;
+    }
+    tbl = (s16 *)D_0049A350[bank];
+    i = 0;
+    if (tbl[0] > 0) {
+        do {
+            if (tbl[i + 1] == id) {
+                found = 1;
+                break;
+            }
+            sum += D_00354768[0xF];
+            i++;
+        } while (i < tbl[0]);
+    }
+    ret = -1;
+    if (found) {
+        D_005B7E38(D_00354758[bank]);
+        ret = sum;
+    }
+    return ret;
+}
 
 void func_0011FB48(void *arg0) {
     func_0011CCA0(*(s32 *)((u8 *)arg0 + 0x14), *(s32 *)((u8 *)arg0 + 0xC), 0);
