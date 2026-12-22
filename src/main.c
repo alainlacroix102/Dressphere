@@ -18569,7 +18569,156 @@ void func_00153EB0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00153EF0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00154110);
+extern char D_0047CB50[];
+s32 func_001AC530(void);
+
+typedef struct {
+    u8 pad0[0x33];
+    u8 x33;
+    union {
+        s32 w;
+        struct { u32 lo : 29; u32 mode : 2; u32 hi : 1; } b;
+    } x34;
+    s32 x38;
+    u8 pad3C[0x9C - 0x3C];
+    u8 *x9C;
+    s32 xA0;
+    u8 padA4[4];
+    u16 xA8;
+    u8 xAA;
+    u8 padAB[0xB18 - 0xAB];
+    s32 xB18[8];
+    u16 xB38[4];
+    u8 padB40[0x10];
+    s32 xB50;
+} Chr154110;
+
+void func_00154110(s32 unused) {
+    s32 s;
+    s32 h;
+    s32 n;
+    s32 i;
+    s32 j;
+    Chr154110 *p;
+
+    func_00317168(0);
+    s = func_001BEF08();
+    func_001AC948();
+    func_001AC3C8(0);
+    D_004B0D68 = func_00183628();
+    func_0033EBE0((s32)D_004B0E20, 0, 0x100);
+    func_0025C1A8(D_004B0E20);
+    func_001456F8();
+    func_00145928();
+    D_004B0D58 = func_001AC530();
+    if (func_00152A90(0)) {
+        h = func_00147AB8(0);
+        n = func_001480D0((void *)func_00147A80());
+        func_00319490();
+        for (i = 0; i < n; i++) {
+            p = (Chr154110 *)func_00148118(i);
+            p->x34.w &= ~4;
+            if (p->xAA == 1) {
+                func_0033ED50(D_0047CB50, i, p->x33);
+                if (p->x9C && !(p->x34.w & 0x400000)) {
+                    func_00117160(p->x9C, 0.0f);
+                }
+                p->x33 &= ~4;
+                p->x34.b.mode = 0;
+                p->xB50 &= ~1;
+                p->xA0 = 0;
+                if (p->x9C) {
+                    if (func_00107240(p->xA8, 0)) {
+                        p->x34.b.mode |= 1;
+                    }
+                    if (func_00107240(p->xA8, 2)) {
+                        p->x34.b.mode |= 2;
+                    }
+                    p->xA0 = func_00118FA8(p->x9C);
+                    if (p->x38 & 0x4000) {
+                        p->xA0 = 0;
+                    }
+                    if (!(p->x38 & 0x2000)) {
+                        func_0011A0C0(p->x9C, 0);
+                    }
+                    p->x38 &= ~0x2000;
+                    func_00153738((u8 *)p);
+                }
+                if (p->x9C && (p->x33 & 2)) {
+                    if (!(p->x34.w & 0x400000)) {
+                        if (func_00107240(p->xA8, 0)) {
+                            func_00107230(p->xA8, 0);
+                        }
+                        if (func_00107240(p->xA8, 2)) {
+                            func_00107230(p->xA8, 2);
+                        }
+                    }
+                    p->x33 &= ~2;
+                }
+                if (p->x9C && (p->x33 & 0x10)) {
+                    if (!(p->x34.w & 0x400000)) {
+                        if (p->xB18[0]) {
+                            func_00158C80(p->xB18[0]);
+                            if (s) {
+                                func_001037F0(p->xB38[0], 0);
+                            }
+                            p->xB18[0] = 0;
+                        }
+                    }
+                    p->x33 &= ~0x10;
+                }
+                if (p->x9C && (p->x33 & 0x20)) {
+                    if (!(p->x34.w & 0x400000)) {
+                        if (p->xB18[1]) {
+                            func_00158C80(p->xB18[1]);
+                            if (s) {
+                                func_001037F0(p->xB38[1], 0);
+                            }
+                            p->xB18[1] = 0;
+                        }
+                    }
+                    p->x33 &= ~0x20;
+                }
+                if (p->x9C) {
+                    /* never true for a u8: emits no code, but keeps the x9C test */
+                    if (p->x33 & 0x100) {
+                        if (!(p->x34.w & 0x400000)) {
+                            func_00107230(p->xA8, 0);
+                        }
+                        p->x33 &= ~0x100;
+                    }
+                }
+                if (p->x9C) {
+                    /* never true for a u8: emits no code, but keeps the x9C test */
+                    if (p->x33 & 0x200) {
+                        if (!(p->x34.w & 0x400000)) {
+                            func_00107230(p->xA8, 0);
+                        }
+                        p->x33 &= ~0x200;
+                    }
+                }
+                if (p->x9C && (p->x33 & 1) && !(p->x34.w & 0x400000)) {
+                    p->x33 &= ~1;
+                    for (j = 0; j < 4; j++) {
+                        if (p->xB18[j]) {
+                            func_00158C80(p->xB18[j]);
+                            if (s) {
+                                func_001037F0(p->xB38[j], 0);
+                            }
+                            p->xB18[j] = 0;
+                        }
+                    }
+                    func_00158C80((s32)p->x9C);
+                    if (s) {
+                        func_001037F0(p->xA8, 0);
+                    }
+                    p->x9C = 0;
+                }
+            }
+        }
+        func_00147AA8(h);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00154598);
 
