@@ -530,7 +530,7 @@ s32 func_0011B018(s32);
 void func_0011B0C8(u8 *, s32);
 u64 func_0011B188(u8 *);
 void func_0011B240(u8 *, s32);
-void func_0011B328(s32, s32, s32);
+s32 func_0011B328(s32, s32, s32);
 s32 func_0011B490(s32, s32);
 s32 func_0011B5A8(u8 *a, s32 i);
 s32 func_0011B6F8(u8 *a, s32 i);
