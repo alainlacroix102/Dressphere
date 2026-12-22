@@ -18939,7 +18939,69 @@ void func_00148108(void) {
     D_004B1384 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00148118);
+typedef struct {
+    u8 pad0[0xC];
+    u16 total;
+    u8 padE[2];
+    u16 count;
+    u8 pad12[2];
+    u16 n14;
+    u16 n16;
+    u16 n18;
+    u16 x1A;
+    u8 *base;
+} Hdr148118;
+
+extern s16 D_004B1380;
+extern s16 D_004B1382;
+
+u8 *func_00148118(id)
+    s32 id;
+{
+    s32 n;
+    u8 *p;
+    u8 *base;
+    if (D_004B1384 != 0 && ((Hdr148118 *)D_004B0D18)->x1A == D_004B1380 && id == D_004B1382) return (u8 *)D_004B1384;
+    base = ((Hdr148118 *)D_004B0D18)->base;
+    D_004B1380 = ((Hdr148118 *)D_004B0D18)->x1A;
+    D_004B1382 = id;
+    if (id < 0) {
+        id = 0;
+        func_00148040(0, 9);
+    }
+    if (id >= ((Hdr148118 *)D_004B0D18)->count) {
+        id = 0;
+        func_00148040(0, 10);
+    }
+    n = ((Hdr148118 *)D_004B0D18)->total - (((Hdr148118 *)D_004B0D18)->n14 + ((Hdr148118 *)D_004B0D18)->n18 + ((Hdr148118 *)D_004B0D18)->n16);
+    if (id < n) {
+        p = base + id * 0xB98;
+    } else {
+        id -= n;
+        p = base + n * 0xB98;
+        if (id < ((Hdr148118 *)D_004B0D18)->n16) {
+            p += id * 0x558;
+        } else {
+            id -= ((Hdr148118 *)D_004B0D18)->n16;
+            p += ((Hdr148118 *)D_004B0D18)->n16 * 0x558;
+            if (id < ((Hdr148118 *)D_004B0D18)->n14) {
+                p += id * 0x5B8;
+            } else {
+                id -= ((Hdr148118 *)D_004B0D18)->n14;
+                p += ((Hdr148118 *)D_004B0D18)->n14 * 0x5B8;
+                if (id < ((Hdr148118 *)D_004B0D18)->n18) {
+                    p += id * 0x2E8;
+                } else {
+                    id -= ((Hdr148118 *)D_004B0D18)->n18;
+                    p += ((Hdr148118 *)D_004B0D18)->n18 * 0x2E8;
+                    p += id * 0x30;
+                }
+            }
+        }
+    }
+    D_004B1384 = (s32)p;
+    return p;
+}
 
 s32 func_001482A8(u8 **a, u32 x) {
     u32 r = 0;
