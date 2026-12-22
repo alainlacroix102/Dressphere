@@ -5858,7 +5858,7 @@ void func_001FF9B0(s32 a0, s32 a1, u16 *a2, s32 a3, Blk50_001FF9B0 *a4);
 s32 func_001FFCF0(s32, s32, s32 *, u8 *, u8 *);
 s32 func_001FFE58(void);
 s32 func_001FFFB8(u8);
-void func_001FFFF8(s32);
+s32 func_001FFFF8(s32);
 void func_00200098(s32);
 s32 func_002000E8(void);
 s32 func_00200138(s32);
