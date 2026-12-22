@@ -6134,7 +6134,7 @@ void func_0020E238(s32, s32, s32);
 s32 func_0020E278(s32, s32, s32, s32);
 s32 func_0020E2B8(s32, s32, s32, s32, s32);
 void func_0020E3E0(void);
-s32 func_0020E500(s32, s32);
+s32 func_0020E500();
 s32 func_0020E748(s32, s32, s32, s32);
 void func_0020E770(s32, s32, s32);
 void func_0020E7B0(s32, s32, s32, s32, s32, s32, s32);
