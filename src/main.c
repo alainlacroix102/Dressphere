@@ -27522,7 +27522,33 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001582C0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00158328);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00158388);
+typedef struct S_00158388 { u8 pad[0xB58]; u16 flags; u16 val; } S_00158388;
+
+void func_00158388(u8 *p, s32 a, s32 b) {
+    s32 i;
+    if (**(u8 **)p == 1) {
+        for (i = 0; i < 4; i++) {
+            if (!(((S_00158388 *)(p + i * 0x10))->flags & ~0x8000)) {
+                ((S_00158388 *)(p + i * 0x10))->flags |= a;
+                ((S_00158388 *)(p + i * 0x10))->val = b;
+                switch (p[0xAA]) {
+                case 1:
+                    if (*(s32 *)(p + 0x9C) != 0) {
+                        func_0025BD80(a, *(s32 *)(p + 0x9C), b);
+                    }
+                    break;
+                case 5:
+                    func_0025BE98(a, b);
+                    break;
+                case 4:
+                    func_0025BE28(a, b);
+                    break;
+                }
+                return;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00158478);
 
