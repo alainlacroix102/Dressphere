@@ -18143,7 +18143,67 @@ void func_0014BEC0(u8 *p) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0014BF20);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0014BFC0);
+void func_0014BFC0(u8 *a, s32 b) {
+    u8 *q = func_00147BA0(a);
+    u8 *s = *(u8 **)((u8 *)b + 0x48);
+    f32 ang = *(f32 *)(q + 0x34);
+    s32 flags = *(s32 *)(s + 4);
+    if (a[0xAA] == 1 && *(s32 *)(a + 0x9C) && !(flags & 0x10000)) {
+        if (func_00117518(*(s32 *)(a + 0x9C)) != ang) func_001176E8(*(s32 *)(a + 0x9C), ang);
+    }
+    if (flags & 0x10000) {
+        f32 cur;
+        f32 tgt;
+        f32 hi;
+        f32 lo;
+        if (!*(s32 *)(a + 0x9C)) return;
+        cur = func_0032C548((double)func_00117518(*(s32 *)(a + 0x9C)) + 6.283185307179586, 6.283185307179586);
+        tgt = func_0032C548((double)*(f32 *)(s + 0x24) + 6.283185307179586, 6.283185307179586);
+        lo = tgt - 0.0031415927f;
+        hi = tgt + 0.0031415927f;
+        if (hi > 6.283185307179586) {
+            if ((lo <= cur && cur <= 6.283185307179586) || (0.0f <= cur && cur <= hi - 6.283185307179586)) {
+                f32 v = func_00117518(*(s32 *)(a + 0x9C));
+                *(f32 *)(q + 0x34) = v;
+                *(f32 *)(q + 0x20) = v;
+                func_00149360(a, -1);
+            }
+        } else if (lo <= cur && cur <= hi) {
+            f32 v = func_00117518(*(s32 *)(a + 0x9C));
+            *(f32 *)(q + 0x34) = v;
+            *(f32 *)(q + 0x20) = v;
+            func_00149360(a, -1);
+        }
+        if (*(f32 *)(s + 0x30) == func_00117518(*(s32 *)(a + 0x9C))) {
+            func_001179C8(*(u8 **)(a + 0x9C), 1);
+            func_00117838(*(u8 **)(a + 0x9C), *(f32 *)(s + 0x24));
+        }
+        *(f32 *)(s + 0x30) = func_00117518(*(s32 *)(a + 0x9C));
+    } else {
+        switch ((s32)(flags & 0xFFFE001F)) {
+        case 5:
+            return;
+        case 3:
+        case 4:
+            if (*(f32 *)(s + 0xC) > *(f32 *)(s + 0x10)) {
+                s32 f = *(s32 *)(s + 4);
+                if (!(f & 0x4000)) {
+                    *(s32 *)(s + 4) = f & 0x5000;
+                    func_00149360(a, -1);
+                }
+            }
+            break;
+        }
+        if (*(f32 *)(q + 0x34) == *(f32 *)(s + 0x24)) {
+            s32 f = *(s32 *)(s + 4);
+            if ((!(f & 0x80) || *(f32 *)(q + 0x30) == *(f32 *)(s + 0x28)) &&
+                (!(f & 0x40) || *(f32 *)(q + 0x38) == *(f32 *)(s + 0x2C)) && !(f & 0x4000)) {
+                *(s32 *)(s + 4) = f & 0x5000;
+                func_00149360(a, -1);
+            }
+        }
+    }
+}
 
 void func_0014C318(u8 *p, s32 b) {
     u8 *e = (u8 *)func_00149F60(p, p[0x32]);
@@ -81379,7 +81439,55 @@ void func_00264440(u8 *a, u8 *b) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002644C0);
+void func_002647B8();
+void func_002648A0();
+void func_002654D8();
+
+void func_002644C0(u8 *a, u8 *b, u8 *c) {
+    u8 *y = **(u8 ***)(a + 8);
+    u8 *e = a + (**(s32 **)(c + 0xC) + 0xA0);
+    u8 *tex;
+    s32 t;
+    s32 q;
+
+    if (*(s32 *)(b + 4) == 0xFFFF)
+        return;
+    tex = *(u8 **)(*(u8 **)(D_00556614 + 0x24) + *(s32 *)(b + 4) * 4);
+    if (tex == 0)
+        return;
+    if (*(s32 *)(e + 0x40) == 0) {
+        if (func_002642D8(a, b, c) == 0)
+            return;
+    }
+    t = *(s32 *)(a + 0xC);
+    q = t / 4096;
+    if (*(s32 *)(e + 0x58) == 0 && (u32)q < *(u32 *)(e + 0x54)) {
+        u16 *dst = (u16 *)(q * 8 + *(s32 *)(e + 0x50));
+        u16 *src = (u16 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 4) + 0xA0));
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[2] = src[2];
+        dst[3] = src[3];
+    }
+    if (t >= *(s32 *)(y + 0x14) - 0x1000) {
+        s32 i;
+        u8 *p;
+        q = *(s32 *)(b + 8);
+        p = *(u8 **)(e + 0x40);
+        for (i = 0; i < q; i++, p += 0xA0) {
+            if (*(s32 *)p & 1)
+                break;
+        }
+        if (i < q)
+            *(s32 *)(a + 0xC) = t - 0x1000;
+        *(s32 *)(e + 0x58) = 1;
+    }
+    if (D_005568B4 == 0 && D_00556610[0x1D] == 0)
+        func_002647B8(a, b, c);
+    ((s32 (*)(u8 *, u8 *, u8 *, u8 *))func_002648A0)(a, b, c, e);
+    if (D_005568B4 == 0)
+        func_002654D8(b, e);
+}
 
 void func_002646A0(void) {
     func_00263B90();
@@ -97694,7 +97802,65 @@ void func_002F4A88(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F4B88);
+void func_002F7DA0(s32);
+s32 func_002F8C18(s32, s32, s32 *);
+
+void func_002F4B88(s32 a, s32 b) {
+    s32 flags[4];
+    s32 base;
+    u16 *p;
+    s32 x, y;
+    u8 *h;
+    s32 i = 0;
+    func_002F7DA0(b);
+    h = (u8 *)func_001CE830(a, &base);
+    x = func_002F8D20(b, a);
+    p = (u16 *)(h + 0x28);
+    y = func_002F8C18(b, a, flags);
+    for (; i < 8; i++, p += 2) {
+        u16 code = p[0];
+        u16 val = p[1];
+        switch (code) {
+        case 0:
+            break;
+        case 1:
+            if (flags[0]) if (func_002F7CB0(b, code, val, i)) func_0033ED50("ky: Gate1 Clear(1)\n");
+            break;
+        case 2:
+            if (flags[1]) if (func_002F7CB0(b, code, val, i)) func_0033ED50("ky: Gate2 Clear(2)\n");
+            break;
+        case 3:
+            if (flags[2]) if (func_002F7CB0(b, code, val, i)) func_0033ED50("ky: Gate3 Clear(3)\n");
+            break;
+        case 4:
+            if (flags[3]) if (func_002F7CB0(b, code, val, i)) func_0033ED50("ky: Gate4 Clear(4)\n");
+            break;
+        case 5:
+            if (flags[0] && flags[1]) if (func_002F7CB0(b, code, val, i)) func_0033ED50("ky: Gate1 and Gate2 Clear(5)\n");
+            break;
+        case 6:
+            if (flags[2] && flags[3]) if (func_002F7CB0(b, code, val, i)) func_0033ED50("ky: Gate3 and Gate4 Clear(6)\n");
+            break;
+        case 7:
+            if (flags[0] && flags[1] && flags[2]) if (func_002F7CB0(b, code, val, i)) func_0033ED50("ky: Gate1 and Gate2 and Gate3 Clear(7)\n");
+            break;
+        case 100:
+            if (y) if (func_002F7CB0(b, code, val, i)) func_0033ED50("ky: All Gate Clear(100)\n");
+            break;
+        case 101:
+            if (x) if (func_002F7CB0(b, code, val, i)) func_0033ED50("ky: All Job Clear(101)\n");
+            break;
+        case 102:
+            if (x && y) if (func_002F7CB0(b, code, val, i)) func_0033ED50("ky: All Job and Gate Clear(102)\n");
+            break;
+        case 255:
+            break;
+        default:
+            func_0033ED50("ky: unknown type skill[0]\n");
+            break;
+        }
+    }
+}
 
 void func_002F4EF8(void) {
     D_005AC7C8 = 0;
