@@ -111771,7 +111771,54 @@ u8 *func_002A6D98(u8 *a0, u8 *a1) {
     return a1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A7010);
+s32 func_002A7010(u8 *a, u8 *s) {
+    s16 id = *(s16 *)(s + 0xB8);
+    u8 *g = a + 0x300;
+    s16 *p;
+    s32 v;
+    if (id == 0) return (s32)(a + 0x280);
+    if (id >= 0) {
+search:
+        p = *(s16 **)(g + 0x14);
+        while ((v = *p) >= 0) {
+            s = *(u8 **)(g + 0x20) + (v << 8);
+            if (*(u16 *)(s + 0x1A) == id) goto found;
+            p++;
+        }
+        p = *(s16 **)(g + 0x10);
+        while ((v = *p) >= 0) {
+            s = *(u8 **)(g + 0x20) + (v << 8);
+            if (*(u16 *)(s + 0x1A) == id) goto found;
+            p++;
+        }
+        p = *(s16 **)(g + 0x18);
+        while ((v = *p) >= 0) {
+            s = *(u8 **)(g + 0x20) + (v << 8);
+            if (*(u16 *)(s + 0x1A) == id) goto found;
+            p++;
+        }
+        return (s32)(*(u8 **)(g + 0x20) + 0xC0);
+    }
+    if (id == -0x100) {
+found:
+        return (s32)(s + 0xC0);
+    }
+    if (id == -1) {
+        s = *(u8 **)(g + 0x20) + (*(u16 *)(s + 0x1C) << 8);
+        goto found;
+    }
+    if ((id & 0xFF00) == 0xFE00) {
+        u8 *e = D_00455A00 + *(u16 *)(s + 0x14) * 32;
+        s = *(u8 **)(e + 4);
+        id = (*(u16 *)(s + 0x1A) & 0x7FF0) | (id & 0xF);
+        goto search;
+    }
+    while (id < 0) {
+        s = *(u8 **)(g + 0x20) + (*(u16 *)(s + 0x1C) << 8);
+        id++;
+    }
+    return (s32)(s + 0xC0);
+}
 
 void func_002A7170(void) {
     func_003209E8(512.0f, 0.800000012f, 0.872850001f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
