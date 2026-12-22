@@ -104924,7 +104924,43 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00280040);
 void func_00280088(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00280090);
+void func_00280090(u8 *a, u8 *b, u8 *c) {
+    u8 *p = a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0);
+    s32 *t;
+    u8 *s;
+    u8 *g;
+    u8 *m;
+    u8 *n;
+    u8 *x;
+    u8 *d;
+    u32 idx;
+    if (p[0] & 2) return;
+    if (*(s32 *)(a + 0xC) == *(s32 *)b) {
+        if (b[0xC] != 0) p[0] |= 1;
+        else p[0] &= 0xFE;
+    }
+    if (D_005568B4 != 0) return;
+    t = *(s32 **)(c + 0xC);
+    s = a + (t[1] + 0xA0);
+    if (!(s[0x10] & 1)) return;
+    idx = *(u32 *)(b + 4);
+    if (idx == 0xFFFFFFFF) return;
+    g = D_00556610;
+    m = *(u8 **)(g + 0x3C) + idx * 16;
+    if (m != 0) {
+        n = func_00258568(g, m);
+        if (n == 0) return;
+        *(s32 *)(n + 4) = (s32)a;
+    } else n = 0;
+    x = a + ((*(s32 **)(c + 0xC))[0] + 0xA0);
+    d = n + (*(s32 *)(b + 8) + 0xA0);
+    if (!(p[0] & 1)) {
+        p[0] |= 2;
+        func_002756E8(d, s);
+    } else {
+        func_002756E8(d, x);
+    }
+}
 
 void func_002801D8(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 0x8) + arg0;
@@ -124757,7 +124793,37 @@ s32 func_002F8488(s32 arg0) {
     return D_005AC898[arg0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F84A0);
+s32 func_002F84A0(void) {
+    s32 h[6];
+    s32 count;
+    u16 *p;
+    s32 i;
+    s32 n;
+
+    for (i = 0; i < 6; i++) {
+        h[i] = func_001D3BD0(i / 2, i % 2);
+    }
+    for (i = 0; i < 6; i++) {
+        if (h[i] != 0) {
+            ((void (*)(s32, s32))func_001D3990)(h[i], 1);
+        }
+    }
+    p = (u16 *)func_001D3910(&count);
+    n = 0;
+    for (i = 0; i < count; i++) {
+        if (p[i] != 0xFF) {
+            if (func_001D3B30(p[i]) > 0) {
+                D_005AC8C8[n++] = p[i];
+            }
+        }
+    }
+    for (i = 0; i < 6; i++) {
+        if (h[i] != 0) {
+            ((void (*)(s32, s32))func_001D3990)(h[i], -1);
+        }
+    }
+    return n;
+}
 
 s32 func_002F85E8(s32 arg0) {
     return D_005AC8C8[arg0];
