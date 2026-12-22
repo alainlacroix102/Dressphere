@@ -102359,7 +102359,112 @@ u32 func_0033BB58(s32 *arg0, s32 *arg1) {
     return (u32)func_003404E8(*arg0, *arg1) >> 31;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033BB80);
+/* libgcc tinfo2.cc __throw_type_match_rtti, written in C */
+typedef struct VE_0033BB80 { s16 delta; s16 pad; void *fn; } VE_0033BB80;
+typedef struct TI_0033BB80 { const char *name; VE_0033BB80 *vt; struct TI_0033BB80 *type; s32 attr; } TI_0033BB80;
+typedef TI_0033BB80 *(*DynCast_0033BB80)(void *, void *, s32, void *, void *, void *);
+typedef s32 (*DCast_0033BB80)(void *, TI_0033BB80 *, s32, s32, s32, s32);
+typedef s32 (*TiEq_0033BB80)(TI_0033BB80 *, TI_0033BB80 *);
+void *func_0033C210(void);
+
+s32 func_0033BB80(TI_0033BB80 *catch_type, TI_0033BB80 *throw_type, s32 objptr) {
+    s32 new_objptr;
+    s32 *result = &new_objptr;
+    TI_0033BB80 *user;
+    TI_0033BB80 *tp;
+    TI_0033BB80 *cp;
+
+    if (((TiEq_0033BB80)func_0033B4B8)(catch_type, throw_type)) return objptr;
+    new_objptr = 0;
+    if (throw_type == 0) user = 0; else user = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033B938, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+    if (user) {
+        new_objptr = ((DCast_0033BB80)user->vt[2].fn)((u8 *)user + user->vt[2].delta, catch_type, 1, objptr, 0, 0);
+    } else {
+        if (throw_type == 0) tp = 0; else tp = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C868, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+        if (tp) {
+            TI_0033BB80 *catch_ptr;
+            if (catch_type == 0) catch_ptr = 0; else catch_ptr = ((DynCast_0033BB80)func_0033C160)(catch_type->vt[0].fn, func_0033C868, 1, (u8 *)catch_type + catch_type->vt[0].delta, func_0033BB18, catch_type);
+            if (catch_ptr) {
+                TI_0033BB80 *a;
+                s32 tq;
+                s32 cq;
+                s32 x;
+                s32 constp;
+
+                throw_type = tp->type;
+                /* the do/while (0) and x are needed to match (register priority and order) */
+                do {
+                    catch_type = catch_ptr->type;
+                    if (throw_type == 0) a = 0; else a = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C7F8, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+                    tq = 0;
+                    if (a) {
+                        tq = a->attr;
+                        throw_type = a->type;
+                    }
+                    if (catch_type == 0) a = 0; else a = ((DynCast_0033BB80)func_0033C160)(catch_type->vt[0].fn, func_0033C7F8, 1, (u8 *)catch_type + catch_type->vt[0].delta, func_0033BB18, catch_type);
+                    cq = 0;
+                    if (a) {
+                        cq = a->attr;
+                        catch_type = a->type;
+                    }
+                    x = tq & 1;
+                    constp = cq & 1;
+                } while (0);
+                if (x > constp) goto out;
+                if ((tq & 2) > (cq & 2)) goto out;
+                if (((TiEq_0033BB80)func_0033B4B8)(catch_type, throw_type)) {
+                    new_objptr = objptr;
+                } else if (((TiEq_0033BB80)func_0033B4B8)(catch_type, (TI_0033BB80 *)func_0033C210()) && !(throw_type ? ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C718, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type) : 0)) {
+                    new_objptr = objptr;
+                } else {
+                    if (throw_type == 0) user = 0; else user = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033B938, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+                    if (user) {
+                        new_objptr = ((DCast_0033BB80)user->vt[2].fn)((u8 *)user + user->vt[2].delta, catch_type, 1, objptr, 0, 0);
+                    } else {
+                        if (throw_type == 0) tp = 0; else tp = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C868, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+                        if (tp) {
+                            if (catch_type == 0) cp = 0; else cp = ((DynCast_0033BB80)func_0033C160)(catch_type->vt[0].fn, func_0033C868, 1, (u8 *)catch_type + catch_type->vt[0].delta, func_0033BB18, catch_type);
+                            if (cp) {
+                                catch_type = cp->type;
+                                throw_type = tp->type;
+                                for (;;) {
+                                    if (throw_type == 0) a = 0; else a = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C7F8, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+                                    tq = 0;
+                                    if (a) {
+                                        tq = a->attr;
+                                        throw_type = a->type;
+                                    }
+                                    if (catch_type == 0) a = 0; else a = ((DynCast_0033BB80)func_0033C160)(catch_type->vt[0].fn, func_0033C7F8, 1, (u8 *)catch_type + catch_type->vt[0].delta, func_0033BB18, catch_type);
+                                    cq = 0;
+                                    if (a) {
+                                        cq = a->attr;
+                                        catch_type = a->type;
+                                    }
+                                    if ((tq & 1) > (cq & 1)) goto done;
+                                    if ((tq & 2) > (cq & 2)) goto done;
+                                    if (!constp && ((cq & 1) > (tq & 1) || (cq & 2) > (tq & 2))) goto done;
+                                    if (((TiEq_0033BB80)func_0033B4B8)(catch_type, throw_type)) {
+                                        new_objptr = objptr;
+                                        break;
+                                    }
+                                    if (catch_type == 0) cp = 0; else cp = ((DynCast_0033BB80)func_0033C160)(catch_type->vt[0].fn, func_0033C868, 1, (u8 *)catch_type + catch_type->vt[0].delta, func_0033BB18, catch_type);
+                                    if (throw_type == 0) tp = 0; else tp = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C868, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+                                    if (!cp || !tp) goto done;
+                                    catch_type = cp->type;
+                                    throw_type = tp->type;
+                                    if ((cq ^ 1) & 1) constp = 0;
+                                }
+                            done:;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+out:
+    return new_objptr;
+}
 
 s32 func_0033C048(u8 *p) {
     s32 r = 0;
