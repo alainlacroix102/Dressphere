@@ -72495,7 +72495,18 @@ void func_001E1618(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001E1630);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E1668);
+extern u8 D_00482FC8[];
+extern u8 D_00482FD0[];
+s32 func_00126F68(s32 size, s32 b, s32 name, s32 line);
+
+void func_001E1668(s32 a) {
+    if (a - D_0051BA6C - 0x10 > 0) {
+        *(volatile s32 *)&D_0051BA70 = func_00126F68((a - D_0051BA6C - 0x10) / 0x40 * 0x40, 4, (s32)D_00482FC8, -1);
+    }
+    if (a < D_0051BA6C) {
+        ((void (*)(u8 *))func_001D5A50)(D_00482FD0);
+    }
+}
 
 void func_001E1700(void) {
     if (D_0051BA70) { func_00127188(D_0051BA70, 4);
@@ -77774,7 +77785,39 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001F0B00);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001F0B78);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F0C08);
+typedef struct {
+    u8 pad0[0xB];
+    u8 state;
+    u8 padC[0x10];
+    u8 flag;
+    u8 pad1D[0xAF];
+} Ent1F0C08;
+
+typedef struct {
+    u8 pad0[0xD];
+    u8 head;
+    u8 count;
+    u8 padF[0x31];
+    Ent1F0C08 ent[8];
+} Ring1F0C08;
+
+s32 func_001F0C08(s32 unused, u8 *arg1) {
+    Ring1F0C08 *r = (Ring1F0C08 *)arg1;
+    s32 ret = 0;
+    s32 i;
+
+    if (r != NULL) {
+        for (i = 0; i < r->count; i++) {
+            Ent1F0C08 *e = &r->ent[(r->head + i) & 7];
+
+            if ((u32)(e->state - 1) < 2 && e->flag == 0) {
+                ret = 1;
+                break;
+            }
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001F0CA0);
 
