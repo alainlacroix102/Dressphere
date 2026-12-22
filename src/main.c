@@ -112240,7 +112240,79 @@ void func_00323FC8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00324008);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00324070);
+/* 1 differing region with stock tools (lw moved into PollSema delay slot); MATCH with fix_cc_asm_local.py (try_c_local.py) */
+
+typedef struct {
+    u8 file[0x24];
+    char name[0x100];
+    void *self;
+} SearchPkt_324070;
+
+typedef struct {
+    u8 b[0x24];
+} CdFile_324070;
+
+void func_00323E40(void);
+extern s32 D_00473C1C;
+extern s32 D_00473C40;
+extern s32 D_005B6550;
+extern u8 D_005B6558[];
+extern SearchPkt_324070 D_005B65C0;
+extern u8 D_005B6700[];
+extern u8 D_005B6740[];
+extern u8 D_0048D610[];
+extern u8 D_0048D630[];
+extern u8 D_0048D648[];
+extern u8 D_0048D658[];
+extern u8 D_0048D668[];
+
+s32 func_00324070(s32 *fp, s32 name) {
+    s32 i;
+    s32 r;
+    s32 n;
+    func_00323E40();
+    r = PollSema(*(volatile s32 *)&D_00473C28);
+    if (*(volatile s32 *)&D_00473C28 != r) return 0;
+    D_00473C1C = 1;
+    ReferThreadStatus(D_005B6550, (s32 *)D_005B6558);
+    if (func_00324578(1)) { SignalSema(*(volatile s32 *)&D_00473C28);
+    return 0;
+    }
+    func_0034B908(0);
+    if (D_00473C40 < 0) {
+        while (1) {
+            if (func_0034BF78(D_005B6740, 0x80000597, 0) < 0) {
+                if (D_00473C10 > 0) func_0034B160(D_0048D610);
+                n = 0x100000;
+                while (--n != -1);
+                continue;
+            }
+            if (*(s32 *)(D_005B6740 + 0x24) != 0) { D_00473C40 = 0;
+            break;
+            }
+            n = 0x100000;
+            while (--n != -1);
+        }
+    }
+    for (i = 0; i < 0x100; i++) {
+        D_005B65C0.name[i] = ((char *)name)[i];
+        if (D_005B65C0.name[i] == 0) break;
+    }
+    if (i == 0x100) D_005B65C0.name[0xFF] = 0;
+    D_005B65C0.self = &D_005B65C0;
+    if (D_00473C10 > 0) func_0034B160(D_0048D630, D_005B65C0.name);
+    func_0034B858(&D_005B65C0, 0x128);
+    if (func_0034C148(D_005B6740, 0, 0, (u8 *)&D_005B65C0, 0x128, (s32)D_005B6700, 4, 0, 0) < 0) { SignalSema(*(volatile s32 *)&D_00473C28);
+    return 0;
+    }
+    *(CdFile_324070 *)fp = *(CdFile_324070 *)((u32)&D_005B65C0 | 0x20000000);
+    if (D_00473C10 > 0) func_0034B160(D_0048D648, (u8 *)fp + 8);
+    if (D_00473C10 > 0) func_0034B160(D_0048D658, fp[1]);
+    if (D_00473C10 > 0) func_0034B160(D_0048D668, fp[0]);
+    r = *(s32 *)((u32)D_005B6700 | 0x20000000);
+    SignalSema(*(volatile s32 *)&D_00473C28);
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00324370);
 

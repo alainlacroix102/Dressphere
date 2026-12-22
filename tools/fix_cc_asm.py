@@ -606,3 +606,27 @@ def expand_lid(lines):
 
 
 p.write_text("\n".join(no_volatile_in_slot(pin_gprel_before_jump(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_la(expand_lis(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n")))))))))))))))
+
+
+# Functions whose original keeps the volatile `lw $4` ahead of `jal PollSema` (nop in the slot);
+# modern gas moves it into the slot.
+LW_BEFORE_POLLSEMA = {"func_00324070", "func_00324370", "func_00324688"}
+
+
+def lw_before_pollsema(lines):
+    out, cur, i = [], None, 0
+    while i < len(lines):
+        m = re.match(r"\s*\.ent\s+(\w+)", lines[i])
+        if m:
+            cur = m.group(1)
+        if (cur in LW_BEFORE_POLLSEMA and re.match(r"\tlw\t\$4,%lo\(\w+\)\(\$\d+\)$", lines[i])
+                and lines[i + 1:i + 3] == ["\t#.set\tnovolatile", "\tjal\tPollSema"]):
+            out += ["\t.set\tnoreorder", lines[i], lines[i + 1], "\t.set\treorder"]
+            i += 2
+            continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+
+p.write_text("\n".join(lw_before_pollsema(p.read_text().split("\n"))))
