@@ -144840,7 +144840,41 @@ void func_00303928(u8 *a0, u8 *a1) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00303A38);
+typedef struct {
+    s16 v[3];
+    s16 adj[3];
+    u8 pad[4];
+} Face_00303A38;
+
+typedef struct {
+    u8 pad0[0x10];
+    s32 nf;
+    u8 pad14[0x4260];
+    Face_00303A38 *faces;
+} Work_00303A38;
+
+s32 func_00303A38(s32 a, s32 b, s32 skip) {
+    s32 i;
+
+    for (i = 0; i < ((Work_00303A38 *)D_0046C7B0)->nf; i++) {
+        if (i != skip) {
+            Face_00303A38 *f = &((Work_00303A38 *)D_0046C7B0)->faces[i];
+            s32 x = f->v[0];
+            s32 y = f->v[1];
+            s32 z = f->v[2];
+            s32 flags = 0;
+
+            if (x == a) flags |= 1;
+            if (y == a) flags |= 1;
+            if (z == a) flags |= 1;
+            if (x == b) flags |= 2;
+            if (y == b) flags |= 2;
+            if (z == b) flags |= 2;
+            if (flags == 3) return i;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00303AF8);
 
@@ -152631,7 +152665,31 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0031C900);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031C968);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031CBD8);
+typedef struct {
+    u64 pmode;
+    u64 smode2;
+    u64 dispfb;
+    u64 display;
+    u64 bgcolor;
+} DispEnv_31CBD8;
+
+void *func_0031C8F0(void);
+
+void func_0031CBD8(u8 *p) {
+    DispEnv_31CBD8 *env = (DispEnv_31CBD8 *)p;
+    if (((s16 *)func_0031C8F0())[3] == 1) {
+        *(volatile u64 *)0x12000000 = env->pmode;
+        *(volatile u64 *)0x12000070 = env->dispfb;
+        *(volatile u64 *)0x12000080 = env->display;
+        *(volatile u64 *)0x120000C0 = env->bgcolor;
+    } else {
+        *(volatile u64 *)0x12000000 = env->pmode;
+        *(volatile u64 *)0x12000020 = env->smode2;
+        *(volatile u64 *)0x12000090 = env->dispfb;
+        *(volatile u64 *)0x120000A0 = env->display;
+        *(volatile u64 *)0x120000E0 = env->bgcolor;
+    }
+}
 
 void *func_0031C8F0(void);
 
@@ -154857,7 +154915,27 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00323B10);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00323B68);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00323C08);
+extern void (*D_005B6540)(s32);
+extern s32 D_00473C58;
+extern s32 D_005B654C;
+extern u8 D_0048D5E8[];
+void ExitDeleteThread(void);
+
+void func_00323C08(void) {
+    while (1) {
+        WaitSema(*(volatile s32 *)&D_00473C20);
+        if (*(volatile s32 *)&D_00473C54 == -1) {
+            D_00473C30 = 0;
+            D_00473C54 = 0;
+            D_00473C14 = 0;
+            D_005B654C = 0;
+            ExitDeleteThread();
+        }
+        if (D_00473C10 > 0) func_0034B160(D_0048D5E8, D_005B6540, D_00473C58);
+        if (D_005B6540 && *(volatile s32 *)&D_00473C58) D_005B6540(*(volatile s32 *)&D_00473C58);
+        *(volatile s32 *)&D_00473C30 = 0;
+    }
+}
 
 extern s32 D_005B6550;
 extern u8 D_005B6558[];
