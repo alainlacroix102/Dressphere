@@ -171128,7 +171128,27 @@ u8 *func_00347A08(u8 *ptr, u8 *a, u8 *b) {
     return c;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00347B98);
+double func_00347B98(double x) {
+    ieee_double_shape_type v, a;
+    s32 L;
+    v.value = x;
+    L = (v.parts.msw & 0x7FF00000) - 0x3400000;
+    if (L > 0) {
+        a.parts.msw = L;
+        a.parts.lsw = 0;
+    } else {
+        L = -L >> 20;
+        if (L < 20) {
+            a.parts.msw = 0x80000 >> L;
+            a.parts.lsw = 0;
+        } else {
+            a.parts.msw = 0;
+            L -= 20;
+            a.parts.lsw = L >= 31 ? 1 : 1 << (31 - L);
+        }
+    }
+    return a.value;
+}
 
 s64 func_00347C30(u8 *a, s32 *e) {
     u32 *xa, *xa0, w, y, z;
