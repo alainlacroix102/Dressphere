@@ -29138,7 +29138,26 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0015B830);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0015B888);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0015B8D8);
+typedef struct { u8 *ptr; s16 cur; s16 len; u8 from; u8 to; u8 pad[6]; } Fade15B8D8;
+
+s32 func_0015B8D8(u8 *o, Fade15B8D8 *e, s32 t) {
+    if (t >= 0) {
+        if (++e->cur >= t) {
+            switch (o[0x22]) {
+            case 1:
+                if (e->ptr != 0) func_0015B7A0((u8 *)e, e->ptr);
+                break;
+            case 2:
+                e->len = -2;
+                e->from = e->to;
+                break;
+            }
+        }
+        if (e->from != e->to && e->len > 0) return (e->to * e->cur + e->from * (e->len - e->cur)) / e->len;
+        return e->from;
+    }
+    return e->from;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0015B9B8);
 
