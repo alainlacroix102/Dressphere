@@ -74106,7 +74106,15 @@ s32 func_001F25B8(u8 *arg0) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F2848);
+typedef struct {
+    s32 w[20];
+} Cfg1F2848;
+
+s32 func_001F2848(u8 *a) {
+    u8 *d = D_0036A8D0;
+    *(Cfg1F2848 *)(d + 0x167C) = *(Cfg1F2848 *)a;
+    return 0;
+}
 
 s32 func_001F2920(s32 a0, s32 b, s32 c, s32 d) {
     u8 a = a0;
@@ -82338,7 +82346,15 @@ void func_0020FCC0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     D_0051BE74 = func_0020FB50(D_0051BE74, a, 0, b - (u32)(func_00340740((s32)buf) * 11) / 2, c - 7, d, e, f, g);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0020FD88);
+void func_0020FD88(s32 a, s32 b, s32 c, u32 col) {
+    char buf[0x10];
+    u8 r = col;
+    u8 g = col >> 8;
+    u8 bl = col >> 16;
+    u8 al = col >> 24;
+    func_0033FF08((s32)buf, D_00483878, a);
+    D_0051BE74 = func_0020FB50(D_0051BE74, a, 0, b - (u32)(func_00340740((s32)buf) * 11) / 2, c - 7, r, g, bl, al);
+}
 
 s32 func_0020FE60(s32 code) {
     switch (code) {
@@ -84490,7 +84506,22 @@ void func_00217D50(void) {
     func_00220868();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00217EB0);
+void func_00217EB0(void) {
+    s32 i;
+
+    func_002065B8();
+    for (i = 0; i < 8; i++) {
+        if (*(s8 *)D_0053A630[i] == 0) continue;
+        if (D_0037BB3C == 1) {
+            if (D_0037BB40 == 0) continue;
+            if ((*(s32 *)(D_0053A630[i] + 0x6C) & 8) == 0) continue;
+        }
+        if (((*(s32 *)func_001D1578() >> 9) & 1) || *(s8 *)(D_0053A630[i] + 3) != 1) {
+            (*(s32 (**)(u8 *))(D_0053A630[i] + 0x128))(D_0053A630[i]);
+        }
+    }
+    func_002066A8();
+}
 
 void func_00217F88(s32 arg0) {
     u8 **pp = &D_0053A630[arg0];
@@ -90016,7 +90047,7 @@ typedef struct E_00228E78 { u16 id; u8 flag; u8 pad; s32 val; } E_00228E78;
 typedef struct S_00228E78 { u8 x0; u8 x1; u8 x2; u8 x3; s32 x4; s32 x8; u16 xC; u16 xE; E_00228E78 e[8]; } S_00228E78;
 typedef struct M_00228E78 { u8 pad0[0x10]; u16 *x10; u8 pad14[0x1C]; s16 x30; s16 x32; s16 x34[2]; s16 x38[2]; } M_00228E78;
 
-void func_001F2848(u8 *);
+s32 func_001F2848(u8 *);
 extern u8 D_0053D147;
 
 void func_00228E78(s32 mode) {
