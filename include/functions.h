@@ -9365,7 +9365,7 @@ s32 func_00315248(void);
 void func_00315290(void);
 void func_003152C8(void);
 void func_00315380(s32, s32);
-void func_00315440(s32);
+s32 func_00315440(s32);
 void func_00315598(void);
 void func_003155F8(s32, u16, s32);
 void func_00315628(void);
