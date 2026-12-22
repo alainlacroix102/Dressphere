@@ -87466,7 +87466,52 @@ f32 func_00255E50(s32 a, f32 x, f32 y, f32 z, f32 *px, f32 *py, f32 *pz, s32 fla
     return D_0037D370;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00256180);
+extern f32 D_0037D370;
+extern f32 D_0037D374;
+extern char D_004856E0[];
+extern f32 func_00255E50(s32, f32, f32, f32, f32 *, f32 *, f32 *, s32);
+
+void func_00256180(s32 node, f32 x, f32 y, f32 z, s32 flag) {
+    f32 cur[3];
+    f32 prev[3];
+    f32 dx, dy, dz;
+    s32 pts;
+    s32 n;
+    f32 t;
+    f32 step;
+    f32 best;
+
+    *(s32 *)&D_0037D374 = 0;
+    pts = node + 0x10;
+    n = *(s32 *)node;
+    t = D_0037D374;
+    step = 1.0f / (f32)(n * 10);
+    best = 999999.0f;
+    D_0037D370 = t;
+    if (!flag) func_003165D0((s32)prev, pts, n, t);
+    else func_00316898((s32)prev, pts, n, t);
+    do {
+        if (!flag) func_003165D0((s32)cur, pts, n, t);
+        else func_00316898((s32)cur, pts, n, t);
+        dx = cur[0] - prev[0];
+        dy = cur[1] - prev[1];
+        dz = cur[2] - prev[2];
+        D_0037D374 += sqrtf(dx * dx + dy * dy + dz * dz);
+        dx = cur[0] - x;
+        dy = cur[1] - y;
+        dz = cur[2] - z;
+        if (dx * dx + dy * dy + dz * dz < best) {
+            D_0037D370 = t;
+            best = dx * dx + dy * dy + dz * dz;
+        }
+        t += step;
+        prev[0] = cur[0];
+        prev[1] = cur[1];
+        prev[2] = cur[2];
+    } while (!(1.0f < t));
+    func_00255E50(node, x, y, z, &dx, &dy, &dz, flag);
+    func_0033ED50(D_004856E0, func_0033A1C8(D_0037D374));
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00256410);
 
