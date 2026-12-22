@@ -5685,7 +5685,7 @@ u8 *func_001F1E98(u8);
 s32 func_001F1ED8(s32);
 s32 func_001F1EF8(s32, s32);
 u8 func_001F1FA0(u8);
-s32 func_001F2060(u8, s32);
+s32 func_001F2060(s32, s32);
 void func_001F2108(s32, s32, s32, s32);
 s32 func_001F2198(void);
 u8 func_001F2210(u8, s32);

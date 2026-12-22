@@ -76805,7 +76805,35 @@ u8 func_001F1FA0(u8 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001F1FC8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F2060);
+typedef struct {
+    u8 pad0[0xE];
+    u8 type;
+    u8 padF[0xB8 - 0xF];
+    s32 mask;
+    u8 padBC[0xCC - 0xBC];
+} E_001F2060;
+
+typedef struct {
+    u8 pad0[0xD];
+    u8 head;
+    u8 count;
+    u8 padF[0x40 - 0xF];
+    E_001F2060 e[8];
+} Q_001F2060;
+
+s32 func_001F2060(s32 a, s32 b) {
+    s32 n = 0;
+    Q_001F2060 *q = (Q_001F2060 *)(((u8 *(*)(s32))func_001C5200)(a) + 0xC10);
+    s32 i;
+
+    for (i = 0; i < q->count; i++) {
+        E_001F2060 *e = &q->e[(q->head + i) & 7];
+        if (e->type == 2) {
+            if (b < 0 || ((e->mask >> b) & 1)) n++;
+        }
+    }
+    return n;
+}
 
 void func_001F2108(s32 a, s32 b, s32 c, s32 d) {
     u8 buf[0xD0];
