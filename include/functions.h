@@ -9293,7 +9293,7 @@ void func_003120A8(s32);
 void func_00312108(u32);
 void func_003121C8(u32);
 s32 func_00312280(void);
-void func_00312288(s32, s32, s32);
+s32 func_00312288(s32, s32, s32);
 void func_00312658(s32);
 s32 *func_003126A8(s32);
 void func_003126E0(u8 *);
