@@ -25825,7 +25825,19 @@ void func_00151040(s32 a, s32 b, f32 *x, f32 *y, f32 *z) {
     } func_00147AA8(s);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00151148);
+void func_00151148(s32 a, s32 b, f32 x, f32 y, f32 z) {
+    s32 s = func_00147AB8(0);
+    u8 *p;
+    if (a < 0 || a >= func_001480D0((void *)D_004B0D18)) a = D_004B0D1C;
+    p = func_00147BA0(func_00148118(a));
+    if (b) { *(f32 *)(p + 0x30) = x;
+    *(f32 *)(p + 0x34) = y;
+    *(f32 *)(p + 0x38) = z;
+    } else { *(f32 *)(p + 0) = x;
+    *(f32 *)(p + 4) = y;
+    *(f32 *)(p + 8) = z;
+    } func_00147AA8(s);
+}
 
 s32 func_00151208(s32 a, s32 b, s32 c) {
     s32 i;
@@ -42534,7 +42546,22 @@ void func_00180E18(u8 *p, u32 color) {
     func_0031D4C8(0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00180F10);
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
+} Rect180F10;
+
+s32 func_00181288(s32 p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+
+s32 func_00180F10(s32 p, Rect180F10 *a, Rect180F10 *b) {
+    p = func_00181288(p, 6, 0, 1, 0, 0, 0, 1, 0, 0);
+    p = func_00181310(p, b->x, b->y);
+    p = func_00181390(p, a->x, a->y, 0);
+    p = func_00181310(p, b->x + b->w, b->y + b->h);
+    return func_00181390(p, a->x + a->w, a->y + a->h, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00180FD0);
 
@@ -43907,7 +43934,20 @@ s32 func_001852B8(u32 a, s32 *b, s32 *c) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00185380);
+s32 func_00185380(u32 a, s32 *b, s32 *c) {
+    u8 *d = D_004BBC00;
+    u8 *base = d + 0x28000;
+    if (a >= *(u32 *)(base + 0xB40)) return -1;
+    b[0] = *(u8 *)(*(s32 *)(base + 0xB48) + a * 0xC0 + 0xA4);
+    b[1] = *(u8 *)(*(s32 *)(base + 0xB48) + a * 0xC0 + 0xA5);
+    b[2] = *(u8 *)(*(s32 *)(base + 0xB48) + a * 0xC0 + 0xA6);
+    b[3] = *(u8 *)(*(s32 *)(base + 0xB48) + a * 0xC0 + 0xA7);
+    c[0] = *(u8 *)(*(s32 *)(base + 0xB48) + a * 0xC0 + 0xA8);
+    c[1] = *(u8 *)(*(s32 *)(base + 0xB48) + a * 0xC0 + 0xA9);
+    c[2] = *(u8 *)(*(s32 *)(base + 0xB48) + a * 0xC0 + 0xAA);
+    c[3] = *(u8 *)(*(s32 *)(base + 0xB48) + a * 0xC0 + 0xAB);
+    return 0;
+}
 
 s32 func_00185440(s32 arg0) {
     s32 r = func_001892E8(D_004BBC00, arg0);
