@@ -4439,7 +4439,7 @@ s32 func_001C27E8(s32, s32);
 void func_001C2878(u8, s32, f32 *);
 s32 func_001C2960(s32 id, s32 a1, u128 *out);
 void func_001C2AD0(void);
-void func_001C2B58(s32, s32, s32, s32, s32, s32, s32, s32 *);
+s32 func_001C2B58(s32, s32, s32, s32, s32, s32, s32, s32 *);
 s32 func_001C2CF8(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_001C2F58(s32, u8 *, s32, s32);
 s32 func_001C2FA0(void);
