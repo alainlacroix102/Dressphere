@@ -53741,7 +53741,93 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001F9778);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001F9958);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F9BF0);
+void func_001FA360(s32, u8 *, s32, u8 *, s32, s32, u8 *, u8 *, s32, s32, s32);
+s32 func_001F1BB8(u8 *);
+void func_001F1A88(s32, u8 *, s32, s32, s32);
+
+typedef struct { u8 pad[0x50]; u8 a[0x1F]; u8 b[0x1F]; } T_001F9BF0;
+
+s32 func_001F9BF0(s32 a0, s32 a1, s32 a2, s32 a3, s32 t0) {
+    u8 buf[0x80];
+    u8 a = a0;
+    s32 i = 0;
+    if (func_001C5188(a)) {
+        s32 d = -1;
+        s32 mask;
+        s32 e = 0;
+        u8 *base = func_001C5200(a);
+        u32 m;
+        u8 *p;
+        mask = 0;
+        m = func_001C95E0(a, a1, 1, 1);
+        p = func_001F1E98(a);
+        if (p[0xB] == 3) {
+            u32 bits;
+            d = *(u16 *)(p + 0xA4);
+            bits = *(u32 *)(p + 0xB8);
+            buf[0x13] = p[0xE];
+            e = func_001CE088(d, 0);
+            for (i = 0; i < 31; i++) {
+                if (((bits >> i) & 1) && ((m >> i) & 1)) {
+                    u8 *q = ((u8 *(*)(s32))func_001C5200)(i);
+                    if (((T_001F9BF0 *)p)->a[i] < ((T_001F9BF0 *)p)->b[i]) {
+                        mask |= 1 << i;
+                        switch (p[0x28]) {
+                            case 1: case 5: case 6: case 7: case 8: case 9: case 10: case 11:
+                            func_001FA360(a, base, i, q, d, e, p, buf, 0, t0, a2);
+                            break;
+                            case 2: case 3: case 4:
+                            func_001FA360(a, base, i, q, d, e, p, buf, 1, t0, a2);
+                            break;
+                        }
+                    }
+                }
+            }
+            if (a3 == 1 && p[0x2A] >= p[0x2B]) {
+                i = *(s32 *)(p + 0xB8);
+                switch (p[0x28]) {
+                    case 1: case 5: case 6: case 7: case 9: case 11: {
+                        s32 t = func_001F1BB8(p);
+                        switch (t) {
+                            case 4: i = func_00203880(a, 1, p, 1, 0, 1, 1, 1);
+                            case 3: p[0xA6]++;
+                            if (i) {
+                                if (func_001EF0D0(a, 0, *(s32 *)(base + 0xC08)) && (*(s32 *)(base + 0x510) & 8)) func_001EED48(a, 8, 2, 0, 0, 1, 1);
+                                func_001F1A88(a, base + 0xC10, 3, 1, 1);
+                                break;
+                            }
+                            default:
+                            func_001F3698(a, p);
+                            func_001F1418(a, base + 0xC10, 1, *(s32 *)p, 0);
+                            break;
+                        }
+                        break;
+                    }
+                    case 8: {
+                        s32 t = func_001F1BB8(p);
+                        switch (t) {
+                            case 4: i = func_00203880(a, 1, p, 1, 0, 1, 1, 1);
+                            case 3: p[0xA6]++;
+                            if (i) {
+                                func_001F8398(a, p, 0);
+                                func_001EEF00(a, -1, -1, 2);
+                                break;
+                            }
+                            default:
+                            func_001F3698(a, p);
+                            func_001F1418(a, base + 0xC10, 1, *(s32 *)p, 0);
+                            break;
+                        }
+                        break;
+                    }
+                }
+            }
+            { s32 n = p[0x2B] - p[0x2A]; s32 z = 0; if (n > 0) i = n; else i = z; }
+        }
+        if (!t0) i += ((s32 (*)(s32, s32, s32, s32, s32, u8 *, s32))func_001F9FF8)(a, m, mask, d, e, p, 0);
+    }
+    return i;
+}
 
 s32 func_001F9FF8(s32 a, s32 m1, s32 m2, s32 d, s32 e, s32 g) {
     s32 i, n = 0, r;
