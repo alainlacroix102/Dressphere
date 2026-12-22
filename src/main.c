@@ -72703,7 +72703,101 @@ s32 func_00239538(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00239548);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00239818);
+void func_00239010();
+void func_00219B68();
+void func_00220868();
+
+void func_00239818(s32 arg) {
+    s32 h;
+    s32 done;
+    s32 step;
+    s32 mask;
+    s32 saved;
+    void *p;
+    s32 pos;
+    s32 count;
+    s32 wait;
+    s32 trig;
+    s32 held;
+    s32 flag;
+
+    mask = 0x800;
+    saved = func_00147AB8(0);
+    flag = (*(u32 *)(func_00147A80() + 0x210) >> 4) & 1;
+    if (arg) {
+        mask = 0xFFFF;
+    }
+    if (flag) {
+        p = func_00100398(&h);
+        done = 0;
+        step = 4;
+        pos = 0;
+        wait = 1;
+        D_0053F8F4 = (*(u8 *)&h ^ 1) & 1;
+        func_00239010(p, D_0053F8F4);
+        func_0031AD20(6, 1);
+        func_00231A08(h);
+        func_00315440(0);
+        func_0015BC40(1);
+        count = 0;
+        while (1) {
+            D_0053F8F4++;
+            p = func_00100398(0);
+            func_00239010(p, D_0053F8F4);
+            func_00230E48();
+            func_0020D3A0();
+            func_00206E68(0, 0, 0x200, 0x1A0, 0, 0, 0, 0x80);
+            func_00230E68();
+            func_00219B68();
+            func_002318E0(0x80);
+            func_00230E48();
+            func_00206E68(0, 0, 0x200, 0x1A0, 0, 0, 0, pos);
+            if (pos == 0x40) {
+                func_00214D80(0x100, 0xD0, 0x32, count++);
+                count++;
+            }
+            func_00230E68();
+            func_0015DC38(D_0053F8F4);
+            if (D_0053F8F4 & 1) {
+                func_00317BE0();
+            }
+            func_0021E670();
+            trig = func_00230D18();
+            held = func_00230D08();
+            ((s32 (*)(void))func_00174FC0)();
+            if ((trig & mask) && !wait && pos == 0x40) {
+                step = -4;
+                done = 1;
+            }
+            if (!(held & 0x800)) {
+                wait = 0;
+            }
+            if (done && pos == 0) {
+                break;
+            }
+            pos += step;
+            if (pos > 0x40) {
+                pos = 0x40;
+            }
+            if (pos < 0) {
+                pos = 0;
+            }
+            func_00220868();
+            func_00315440(2);
+        }
+        func_00315440(0);
+        func_00239010(p, D_0053F8F4 + 1);
+        func_002318E0(0x80);
+        func_00315440(0);
+        func_00239010(p, D_0053F8F4);
+        func_00315440(0);
+        func_0031AD20(6, 0);
+        func_00317BE0();
+        func_00315440(0);
+        func_0015BC40(0);
+    }
+    func_00147AA8(saved);
+}
 
 void func_00239010();
 void func_00219B68();
