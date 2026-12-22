@@ -104,6 +104,7 @@ def align_jumps(lines):
 # Functions where gas's delay-slot filling also has to be imitated for a following `b`
 # (applying that everywhere changes other functions).
 CVT_IN_B_SLOT = {"func_001CAE78"}
+MTC1_ZERO_LOOP = {"func_0012A808"}
 
 
 def no_mtc1_nop(lines):
@@ -126,7 +127,7 @@ def no_mtc1_nop(lines):
                 out += ["\t.set\tnoreorder"] + lines[i:j + 1] + ["\t.set\treorder"]
                 i = j + 1
                 continue
-        ls = re.match(r"\s+li\.s\s+(\$f\d+),", lines[i])
+        ls = re.match(r"\s+li\.s\s+(\$f\d+),", lines[i]) or (cur in MTC1_ZERO_LOOP and re.match(r"\s+mtc1\s+\$0,(\$f\d+)\s*$", lines[i]))
         k = i + 1
         while k < len(lines) and lines[k].strip().startswith(".p2align"):
             k += 1
