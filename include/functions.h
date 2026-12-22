@@ -7378,7 +7378,7 @@ void func_00251DF0(void);
 s32 func_00251DF8(void);
 void func_00251E18(void);
 void func_00251E20(void *);
-void func_00252408(void);
+void func_00252408(u8 *p);
 void func_00252AF8(void);
 void func_00252B68(void);
 void func_00252BD8(void);
