@@ -7271,7 +7271,7 @@ s32 func_0024ABB0(s32);
 void func_0024AC10(s32, s32, s32, s32, s32, s32);
 void func_0024AEC8(s32, s32, s32, s32, s32, s32);
 s32 func_0024B200(void);
-void func_0024B208(void);
+u8 *func_0024B208(void);
 void func_0024B310(void);
 void func_0024B340(void);
 void func_0024B370(void *);
