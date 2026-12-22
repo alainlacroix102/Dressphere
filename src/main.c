@@ -19845,7 +19845,46 @@ s32 func_00147038(s32 a) {
     return a;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00147078);
+void func_00147078(s32 a, s32 b) {
+    s32 n;
+    s32 i;
+    s32 k;
+    s32 f;
+    s32 ok;
+    s32 vol;
+    s32 v;
+    s32 j;
+    s32 t;
+    n = func_00146398((u8 *)a);
+    if (b) func_00145BF8();
+    for (i = 0; i < n; i++) {
+        k = func_001463E0((u8 *)a, i);
+        f = func_00146438((u8 *)a, i);
+        if (!(f & 2)) continue;
+        if (b) { s32 x = f & 0x80; ok = x == 0; }
+        else { s32 x = f & 4; ok = x != 0; }
+        if (f & 0x300) ok = 0;
+        if (!ok) continue;
+        vol = 0;
+        if (!(f & 0x30)) vol = func_00147038(0x7F);
+        v = (f & 0x1C00) ? 0 : vol;
+        for (j = 0; j < D_0035CD94; j++) {
+            if (D_004B12D0[j].b & 0x8000) {
+                ok = 1;
+                if (k == D_004B12D0[j].a) {
+                    ok = 0;
+                    break;
+                }
+            }
+        }
+        if (!ok) continue;
+        ((s32 (*)(s32, s32, s32))func_00319558)(k, 0x3F, v);
+        t = (f & 0x400) ? 0xF0 : 0;
+        if (f & 0x800) t = 0x78;
+        if (f & 0x1000) t = 0x168;
+        if (t) func_00319738(k, t, vol);
+    }
+}
 
 void func_00147250(s32 a, s32 b, s32 c) {
     u8 *t = (u8 *)func_00130A40();
@@ -71558,7 +71597,40 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001FC0D8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001FC140);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FC200);
+extern s32 func_001FC828();
+
+s32 func_001FC200(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 mode, s32 h, s32 *out1, s32 *out2, s32 last) {
+    u8 *p = ((u8 *(*)(s32))func_001C5200)(a);
+    u8 *q = ((u8 *(*)(s32))func_001C5200)(b);
+    s32 v16C = *(s32 *)(p + 0x16C);
+    s32 q14F = q[0x14F];
+    s32 q151 = q[0x151];
+    s32 v13C = *(s32 *)(p + 0x13C);
+    s32 v170 = *(s32 *)(p + 0x170);
+    s32 v140 = *(s32 *)(p + 0x140);
+    s32 x;
+    s32 y;
+    y = 1;
+    x = 1;
+    switch (mode) {
+    case 1:
+        y = *(s32 *)(q + 0x16C);
+        x = *(s32 *)(q + 0x13C);
+        break;
+    case 2:
+        y = *(s32 *)(q + 0x170);
+        x = *(s32 *)(q + 0x140);
+        break;
+    case 4:
+        y = func_001F73D8(b, &x);
+        if (!x) y = ((s32 (*)(s32, s32 *))func_001F7390)(b, &x);
+        break;
+    }
+    last = func_001FC828(a, b, c, d, e, f, h, v16C, v13C, v170, v140, y, x, p[0x14E], *(s8 *)(p + 0x1F7), p[0x150], *(s8 *)(p + 0x1F8), *(s32 *)(p + 0x138), q14F, *(s8 *)(q + 0x1F9), q151, *(s8 *)(q + 0x1FA), *(s32 *)(q + 0x138), last);
+    if (out1) *out1 = q14F;
+    if (out2) *out2 = q151;
+    return last;
+}
 
 extern s32 func_001FC828();
 extern void func_001FF3F8();
