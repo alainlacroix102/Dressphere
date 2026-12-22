@@ -13841,7 +13841,32 @@ s32 func_001314A8(s32 a, s32 b) {
     return (s32)p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00131548);
+extern u8 D_0047B5C0[];
+extern u8 D_0047B5D0[];
+extern u8 D_0047B5E8[];
+extern u8 D_0047B5F8[];
+
+u8 *func_00131548(s32 a, s32 b) {
+    u8 *t = func_00172340();
+    u8 *p;
+    s32 r;
+    (*(s32 (**)(s32))(t + 0x10))(a);
+    r = (*(s32 (**)(s32))(t + 0x14))(b);
+    ((void (*)(u8 *))func_0015C090)(D_0047B5C0);
+    p = (u8 *)func_001308C8(r);
+    ((void (*)(u8 *))func_0015C090)(D_0047B5D0);
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    FlushCache(0);
+    ((void (*)(u8 *))func_0015C090)(D_0047B5E8);
+    (*(s32 (**)(s32, u8 *, s32, s32))(t + 0))(b, p, 0, 0);
+    ((void (*)(u8 *))func_0015C090)(D_0047B5F8);
+    (*(s32 (**)(s32))(t + 8))(0);
+    FlushCache(0);
+    return p;
+}
 
 void func_00131628(s32 a, s32 b, void *c) {
     u8 *t = func_00172340();
@@ -74104,7 +74129,25 @@ s32 func_001F4CE8(u8 *a) {
     } return cnt;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F4D78);
+s32 func_001F4D78(s32 n, u8 *a1, u8 *c, u8 *q, s32 p) {
+    s32 ok = 1;
+    s32 i;
+    u32 mask = *(u32 *)(c + 0xB8);
+
+    for (i = 0; i < 0x1F; i++) {
+        if (((mask >> i) & 1) && i != n) {
+            u8 *o = ((u8 *(*)(s32))func_001C5200)(i);
+            if (q[0x17] == 1) {
+                s32 b = o[0x1A];
+                if (b != 0xFF) mask |= 1 << b;
+            }
+            if (((s32 (*)(s32, s32, s32))func_001F4E58)(n, i, p)) {
+                ok = 0;
+            }
+        }
+    }
+    return ok;
+}
 
 s32 func_001F4E58(s32 a0, s32 a1) {
     s32 r = 0;
@@ -106622,7 +106665,26 @@ void func_00255730(s32 a, s32 b) {
     else D_0037D320 &= ~(1 << a);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00255778);
+extern u8 D_0054F020[];
+
+s32 func_00255778(s32 *a) {
+    s32 i;
+
+    FlushCache(0);
+    while (func_0034C338(D_0054F020) != 0) {
+        i = 0x10000;
+        do {
+            i--;
+        } while (i != -1);
+    }
+    while (func_0034C148(D_0054F020, 0x1A, 0, (u8 *)D_0037D330, 0, (s32)a, 0x840, 0, 0) < 0) {
+        i = 0x10000;
+        do {
+            i--;
+        } while (i != -1);
+    }
+    return *a;
+}
 
 s32 func_00255858(s32 arg0) {
     *(s32 *)D_0037D330 = arg0;
