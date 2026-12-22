@@ -36652,7 +36652,44 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0017DF70);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0017E0E0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0017E1D0);
+typedef struct { s64 a; s64 b; s32 start; s32 len; } Ent_0017E1D0;
+typedef struct { u32 base; u32 pad04; u32 n; u8 pad0C[0x2C]; s32 bp; u32 pad3C; s32 sema; s32 pad44; s64 pad48; Ent_0017E1D0 *ents; s32 nents; s32 cnt; s32 head; } S_0017E1D0;
+s32 func_0017E1D0(u8 *a, s64 *out) {
+    S_0017E1D0 *p = (S_0017E1D0 *)a;
+    s32 first;
+    s32 found = 0;
+    s32 bp = p->bp & 0x7F;
+    u32 addr = *(volatile u32 *)0x1000B410;
+    s32 size = p->n << 11;
+    s32 i;
+    s32 n;
+    s32 pos;
+    u32 ipu = *(volatile u32 *)0x10002020;
+    addr -= (((ipu >> 16) & 3) + ((ipu >> 8) & 0xF)) << 4;
+    WaitSema(p->sema);
+    addr += bp >> 3;
+    out[0] = -1;
+    addr += size;
+    out[1] = -1;
+    pos = (addr - p->base) % (u32)size;
+    i = 0;
+    n = p->cnt;
+    first = p->head;
+    while (i < n && !found) {
+        Ent_0017E1D0 *e = &p->ents[(first - n + p->nents + i) % p->nents];
+        if ((pos + size - e->start) % size < e->len) {
+            out[0] = e->a;
+            out[1] = e->b;
+            found = 1;
+            e->a = -1;
+            e->b = -1;
+            p->cnt -= p->cnt < 2 ? p->cnt : 1;
+        }
+        i++;
+    }
+    SignalSema(p->sema);
+    return 1;
+}
 
 s32 func_0017E360(u8 *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     func_00333540(p);
@@ -101665,7 +101702,43 @@ void func_00278368(u8 *arg0, u8 *arg1) {
     *(s8 *)(p + 0x2) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00278388);
+void func_00278388(u8 *a0, u8 *a1, s16 *a2, u8 **a3) {
+    u8 *g = D_00556610;
+    u8 *t = *(u8 **)(g + 0x3C) + *(s32 *)(a1 + 0x10) * 16;
+    f32 v[4];
+    f32 w[4];
+    u8 *r;
+    u8 *p;
+    u8 *q;
+    if (t == 0) {
+        *a3 = 0;
+    } else {
+        r = func_00258568(g, t);
+        *a3 = r;
+        if (r == 0) {
+            return;
+        }
+        *(u8 **)(r + 4) = a0;
+    }
+    v[0] = a2[0];
+    v[1] = a2[1];
+    v[2] = a2[2];
+    v[3] = 1.0f;
+    p = *a3 + (*(s32 *)(a1 + 0x14) + 0xA0);
+    q = *a3 + (*(s32 *)(a1 + 0x1C) + 0xA0);
+    func_0028DFC8(v, (s32)a0, (s32)v, 2);
+    ((f32 *)p)[0] = v[0];
+    ((f32 *)p)[1] = v[1];
+    ((f32 *)p)[2] = v[2];
+    __asm__("sq $0, 0(%0)" : : "r"(w) : "memory");
+    func_0028DFC8(w, (s32)a0, (s32)w, 2);
+    func_00320410((s32 *)v, (s32)v, (s32)w);
+    func_003202A0((s32)v, (s32)v);
+    func_00320440(v, v, *(f32 *)(a1 + 8));
+    ((f32 *)q)[0] = v[0];
+    ((f32 *)q)[1] = v[1];
+    ((f32 *)q)[2] = v[2];
+}
 
 void func_002784F0(u8 *a, u8 *b, u8 *c) {
     u8 *p;
