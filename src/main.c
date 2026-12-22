@@ -35083,7 +35083,20 @@ s32 func_0016ADE0(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0016AE50);
+s32 func_0030C538(f32 *out, f32 t);
+
+s32 func_0016AE50(s32 a, s32 b, s32 c) {
+    f32 v[4];
+    f32 f = func_0014A538(a, c);
+    f32 *z = (f32 *)((s32 (*)(s32, s32))func_001482A8)(a, func_0014A470(a, c));
+    f32 *y = (f32 *)((s32 (*)(s32, s32))func_001482A8)(a, func_0014A470(a, c));
+    f32 *x = (f32 *)((s32 (*)(s32, s32))func_001482A8)(a, func_0014A470(a, c));
+    s32 r = func_0030C538(v, f);
+    *x = v[0];
+    *y = v[1];
+    *z = v[2];
+    return r;
+}
 
 s32 func_0016AF18(s32 a, s32 b, s32 c) {
     f32 v[4];
@@ -42804,7 +42817,26 @@ void func_00182810(u8 *a) {
     for (i = 6; i >= 0; i--);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00182AC8);
+s32 func_001822C8(u8 *p, s32 i);
+
+void func_00182AC8(u8 *a) {
+    u8 *h = *(u8 **)(a + 0x10);
+    u8 *p;
+    s32 m;
+    func_001822C8(h, 0);
+    m = func_001822C8(h, 1);
+    if (m) {
+        if (((s32 (*)(u8 *, s32))func_0018C108)(D_004BBC00, m) < 0) return;
+    }
+    m = func_001822C8(h, 2);
+    if (m) func_0025A758((u8 *)m);
+    func_0018EC08((s32)h);
+    p = D_004BBC00;
+    p += 0x20000;
+    *(u32 *)(p + 0x7EA0) &= ~0x40;
+    *(u32 *)(p + 0x7EA0) &= ~0x80;
+    *(s32 *)(p + 0x7ECC) = *(s32 *)(a + 0x18);
+}
 
 typedef struct { s32 unk0[3]; s32 unkC; u8 *unk10; s32 unk14; s32 unk18; } Args_00182B90;
 
@@ -47675,7 +47707,23 @@ void func_0019F1F8(s32 arg0) {
     func_00127188(arg0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019F200);
+s32 func_0019F200(s32 p, s32 size, u8 *file, s32 line) {
+    s32 r;
+    if (p != 0) {
+        s32 old = func_00125410((u8 *)p);
+        if (size != old) {
+            s32 n = size < old ? size : old;
+            r = func_00126F68(size, 0, (s32)file, line);
+            func_0033EA2C(r, (u8 *)p, n);
+            func_00127188(p, 0);
+            return r;
+        }
+        r = p;
+    } else {
+        r = func_0019F180(size, (s32)file, line);
+    }
+    return r;
+}
 
 void func_0019F2C8(s32 *arg0) {
     arg0[1] = 0;
