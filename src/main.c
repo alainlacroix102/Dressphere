@@ -53379,7 +53379,45 @@ void func_001B3B28(u8 *a, s32 b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001B3BC8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B3D98);
+typedef struct F1B3D98Node {
+    u8 pad0[0x10];
+    void (*cb)(struct F1B3D98Node *, void *);
+} F1B3D98Node;
+
+typedef struct F1B3D98Vec {
+    f32 x, y, z, w;
+} F1B3D98Vec;
+
+typedef struct F1B3D98Obj {
+    u8 pad0[0x10];
+    s32 num;
+    u8 pad14[0xC];
+    F1B3D98Vec *vecs;
+    u8 pad24[4];
+    s32 count;
+    F1B3D98Node **nodes;
+} F1B3D98Obj;
+
+void func_001B3E10(F1B3D98Obj *p);
+
+void func_001B3D98(s32 a) {
+    F1B3D98Obj *p = (F1B3D98Obj *)a;
+    s32 i;
+    for (i = 0; i < p->count; i++) {
+        F1B3D98Node *n = p->nodes[i];
+        if (n->cb) {
+            n->cb(n, p);
+        }
+    }
+    func_001B3E10(p);
+}
+
+void func_001B3E10(F1B3D98Obj *p) {
+    s32 i;
+    for (i = 0; i < p->num; i++) {
+        p->vecs[i].x = p->vecs[i].y = p->vecs[i].z = p->vecs[i].w = 0.0f;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001B3E58);
 
