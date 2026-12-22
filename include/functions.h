@@ -6591,7 +6591,7 @@ void func_00227368(void);
 void func_002273C8(void);
 void func_00227D00(void);
 void func_00227D40(s32);
-void func_00227DA8(s32, s32, s32 *);
+s16 *func_00227DA8(s32, s32, s32 *);
 s32 func_00227E58(s32);
 s32 func_00227E80(s32);
 s32 func_00227EA8(s32, s32, s32);
