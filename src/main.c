@@ -60820,7 +60820,40 @@ s32 func_001E5F40(s32 a, s32 b, s32 c) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E5FD8);
+s32 func_001E5FD8(s32 a, s32 b, s32 c) {
+    u8 id = *(u8 *)func_00151A50(a);
+    u8 *q = func_001C5200(id);
+    s32 x = func_001C9B48(id, func_0014A470(a, c), 0, 1);
+    f32 rest = func_001DA080(x, 14);
+    u8 *p = ((u8 *(*)(s32))func_001C5200)(x);
+    s32 flags = func_001DA8E8(p);
+    s32 n = func_001EF4F8(id, 0x58);
+
+    if (*(u16 *)(p + 0x9E) > *(u16 *)(p + 0x9C)) {
+        n = n * *(u16 *)(p + 0x9C) / *(u16 *)(p + 0x9E);
+    }
+    if (flags & 3) {
+        f32 s;
+        f32 step;
+        f32 max;
+        f32 inc;
+
+        rest -= func_001DD060(id, 0);
+        s = func_002034F8(q);
+        step = func_001DD060(id, 5) * s;
+        max = func_001DD060(id, 4) * s;
+        inc = func_001DD060(id, 6) * s;
+        while (rest > 0.0) {
+            step += inc;
+            if (max < step) {
+                step = max;
+            }
+            rest -= step;
+            n++;
+        }
+    }
+    return n;
+}
 
 s32 func_001E6170(s32 a, s32 b, s32 c) {
     u8 id = *(u8 *)func_00151A50(a);
@@ -128130,7 +128163,41 @@ void func_00319BC0(void) {
     func_00253A30();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00319BF0);
+extern u8 D_0048C518[];
+extern u8 D_0048C588[];
+extern u8 D_0048C5B0[];
+extern u8 D_0048C610[];
+
+void func_00319BF0(s32 a, s32 b) {
+    s32 shown;
+
+    D_005B495C = 1;
+    D_005B4958 = 1;
+    if (a & 0xF) {
+        func_0033ED50(D_0048C518);
+    }
+    if (b > 0x2FFFF) {
+        func_0033ED50(D_0048C550);
+        func_0033ED50(D_0048C568, b, 0x30000);
+        return;
+    }
+    func_0033ED50(D_0048C588, a, b);
+    shown = 0;
+    while (D_005B4950 | D_005B494C) {
+        if (!shown) {
+            shown = 1;
+            func_0033ED50(D_0048C5B0);
+        }
+        func_00317B80();
+        ((s32 (*)(s32))func_00315440)(0);
+    }
+    func_0033ED50(D_0048C5E0);
+    func_00253A70(a, b);
+    func_00317208();
+    func_0033ED50(D_0048C5F8);
+    func_00319B00(1);
+    func_0033ED50(D_0048C610);
+}
 
 void func_00319D88(s32 a, s32 size) {
     s32 i;
