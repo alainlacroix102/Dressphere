@@ -4287,7 +4287,63 @@ void func_00114A98(void) {
     while (*(volatile s32 *)0x1000D000 & 0x100);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00114AC8);
+extern u8 D_00479C30[];
+extern u8 D_00479C68[];
+extern u8 D_00479C98[];
+extern u8 D_00479CC0[];
+extern u8 D_00479CE8[];
+extern u8 D_00479D10[];
+extern u8 D_00479D38[];
+extern u8 D_00479D60[];
+extern u8 D_00479D88[];
+extern u8 D_00479DB0[];
+extern u8 D_00479DD8[];
+extern u8 D_00479E00[];
+extern u8 D_00479E28[];
+extern u8 D_00479E50[];
+extern u8 D_00479E78[];
+extern u8 D_00479EA0[];
+extern u8 D_00479EC8[];
+extern u8 D_00479EF0[];
+
+typedef struct { u32 lo:8; u32 str:1; u32 hi:23; } Chcr_00114AC8;
+
+void func_00114AC8(void) {
+    volatile s32 count = 0x1234;
+    volatile s32 i;
+
+    while ((*(volatile s32 *)0x10009000 & 0x100) && count) {
+        i = 0x4D2;
+        do {
+            i--;
+        } while (i != -1);
+        count--;
+    }
+    if (!count) {
+        func_0012A1B8(D_00479C30);
+        func_0012A1B8(D_00479C68, *(volatile s32 *)0x10009000);
+        func_0012A1B8(D_00479C98, *(volatile s32 *)0x10003C00, *(volatile s32 *)0x10009000);
+        func_0012A1B8(D_00479CC0, *(volatile s32 *)0x10003C10, *(volatile s32 *)0x10009010);
+        func_0012A1B8(D_00479CE8, *(volatile s32 *)0x10003C20, *(volatile s32 *)0x10009020);
+        func_0012A1B8(D_00479D10, *(volatile s32 *)0x10003C30, *(volatile s32 *)0x10009030);
+        func_0012A1B8(D_00479D38, *(volatile s32 *)0x10003C40, *(volatile s32 *)0x10009040);
+        func_0012A1B8(D_00479D60, *(volatile s32 *)0x10003C50, *(volatile s32 *)0x10009050);
+        func_0012A1B8(D_00479D88, *(volatile s32 *)0x10003C60, *(volatile s32 *)0x1000E000);
+        func_0012A1B8(D_00479DB0, *(volatile s32 *)0x10003C70, *(volatile s32 *)0x1000E010);
+        func_0012A1B8(D_00479DD8, *(volatile s32 *)0x10003C80, *(volatile s32 *)0x1000E020);
+        func_0012A1B8(D_00479E00, *(volatile s32 *)0x10003C90, *(volatile s32 *)0x1000E030);
+        func_0012A1B8(D_00479E28, *(volatile s32 *)0x10003CA0, *(volatile s32 *)0x1000E040);
+        func_0012A1B8(D_00479E50, *(volatile s32 *)0x10003CB0, *(volatile s32 *)0x1000E050);
+        func_0012A1B8(D_00479E78, *(volatile s32 *)0x10003CC0, *(volatile s32 *)0x1000E060);
+        func_0012A1B8(D_00479EA0, *(volatile s32 *)0x10003CD0, *(volatile s32 *)0x1000F520);
+        func_0012A1B8(D_00479EC8, *(volatile s32 *)0x10003CE0, *(volatile s32 *)0x1000F590);
+        func_0012A1B8(D_00479C30);
+        *(volatile s32 *)0x10003C10 = 9;
+        ((Chcr_00114AC8 *)0x10009000)->str = 0;
+        func_0012A1B8(D_00479EF0, D_003514A8);
+    }
+    *(volatile s32 *)0x1000E000 &= ~0xC;
+}
 
 void func_00114E10(u16 *p) {
     if (p == NULL) {
