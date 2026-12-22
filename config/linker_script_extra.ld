@@ -28,3 +28,4 @@ __muldi3 = 0x00337668;
 __fixunssfdi = 0x00336D90;
 __moddi3 = 0x00337000;
 __divdi3 = 0x00335700;
+fptoui = 0x0033A0C8;
