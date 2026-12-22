@@ -35396,7 +35396,101 @@ void func_001BA690(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001BA6D0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BA940);
+typedef struct { f32 x, y, z, w; } V4_001BA940;
+
+s32 func_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h) {
+    f32 v[4];
+    V4_001BA940 o[2];
+    f32 t[4];
+    f32 w;
+    s32 n;
+    s32 flag;
+    s32 i;
+    s32 r;
+    f32 sum;
+    f32 sum2;
+    f32 *prev;
+    f32 *pos;
+    s16 *ids;
+    s32 *masks;
+    if (*(s8 *)h == 1) func_001BC150(e + 0x50, *(s32 *)(e + 0x8C), *(f32 *)(e + 0x60), *(f32 *)(e + 0x64), *(f32 *)(e + 0x68));
+    flag = 0x100;
+    if ((((u32)flags >> 16) & 0xF) == 5) flag = 0;
+    sum = 0.0f;
+    n = 0;
+    w = sum;
+    sum2 = sum;
+    ids = (s16 *)(s + 0x10);
+    masks = (s32 *)(s + 0x14);
+    pos = (f32 *)(b + 0x50);
+    prev = (f32 *)(s + 0x30);
+    for (i = 3; i >= 0; i--) v[i] = 0.0f;
+    for (i = 0; i < 2; i++) {
+        s32 c = ids[i];
+        s32 m = masks[i];
+        if (c != -1 && func_001C94E0(flag | 0xB, m, c, (f32 *)&o[i]) > 0) {
+            V4_001BA940 *p = &o[i];
+            v[0] += p->x;
+            v[1] += p->y;
+            v[2] += p->z;
+            n++;
+            func_001C94E0(flag | 0xC, m, c, t);
+            sum2 += t[0];
+            func_001C94E0(flag | 7, m, c, t);
+            w += t[0];
+            func_001C94E0(flag | 0xD, m, c, t);
+            sum += t[0];
+        }
+    }
+    if (n > 0) {
+        for (i = 0; i < 3; i++) v[i] /= (f32)n;
+        sum /= (f32)n;
+        sum2 /= (f32)n;
+        w /= (f32)n;
+        for (i = 0; i < 3; i++) pos[i] = v[i];
+        *(f32 *)(b + 0x54) -= sum2 * *(f32 *)(s + 0x5C);
+        if (mode) {
+            r = -1;
+            if (n > 1 && *(s32 *)(s + 0x14) != *(s32 *)(s + 0x18)) {
+                func_001BC208((u8 *)&o[0], (u8 *)&o[1], (s32)&w, 0, 0);
+                r = 0;
+            }
+            if (r < 0 && h[2] == 0xC) {
+                if ((*(s32 *)(s + 0x14) | *(s32 *)(s + 0x18)) == (*(s32 *)(h + 0x14) | *(s32 *)(h + 0x18))) r = 1;
+            }
+            if (flag && r < 0 && *(s8 *)b) {
+                if (*(f32 *)(b + 0x50) != *(f32 *)(e + 0x50) || *(f32 *)(b + 0x58) != *(f32 *)(e + 0x58)) {
+                    func_001BC208(b + 0x50, e + 0x50, (s32)&w, 0, 0);
+                    r = 0;
+                }
+            }
+            if (r && flag) {
+                if (*(s8 *)(s + 6)) {
+                    *(s8 *)(s + 6) = 0;
+                    *(f32 *)(s + 0x64) = w;
+                } else {
+                    w = *(f32 *)(s + 0x64);
+                }
+            }
+            if (mode == 2 || mode == 4) sum += *(f32 *)(s + 0x60) * 10.0f;
+            else sum *= *(f32 *)(s + 0x60);
+            if (*(s8 *)s == 0) {
+                func_001BC150((u8 *)v, 0, *(f32 *)(s + 0x40) + w, *(f32 *)(s + 0x44), sum);
+                for (i = 0; i < 3; i++) pos[i] += v[i];
+            } else {
+                *(f32 *)(b + 0x60) = *(f32 *)(s + 0x40) + w;
+                *(f32 *)(b + 0x64) = *(f32 *)(s + 0x44);
+                *(f32 *)(b + 0x68) = sum;
+                func_001BC150(b + 0x50, *(s32 *)(b + 0x8C), *(f32 *)(b + 0x60), *(f32 *)(b + 0x64), *(f32 *)(b + 0x68));
+            }
+        }
+        for (i = 0; i < 3; i++) prev[i] = pos[i];
+    } else {
+        for (i = 0; i < 3; i++) pos[i] = prev[i];
+    }
+    *(s32 *)(b + 0x6C) = 0;
+    return n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001BAE40);
 
