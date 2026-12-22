@@ -101235,7 +101235,106 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00258AF0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00258C98);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00258DB8);
+extern u8 D_00485840[];
+extern u8 D_0037D4E8[];
+void func_00258C98(s32, u8 *);
+
+typedef struct {
+    s32 pad0[5];
+    s32 a;
+    s32 b;
+    s32 c;
+} Ent00258DB8;
+
+typedef struct {
+    u8 type;
+    u8 pad1[2];
+    u8 flags;
+    u16 pad4;
+    u16 n6;
+    u16 n8;
+    u16 nA;
+    u16 nC;
+    u16 padE;
+    s32 x10;
+    s32 x14;
+    s32 x18;
+    s32 x1C;
+    s32 x20;
+} Hdr00258DB8;
+
+void func_00258DB8(u8 *arg) {
+    Hdr00258DB8 *h = (Hdr00258DB8 *)arg;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 l;
+    s32 *p;
+    Ent00258DB8 *e;
+    s32 *q;
+    s32 *r;
+    s32 nA;
+    s32 nC;
+    s32 *q0;
+    s32 *r0;
+    if (h->flags & 1) return;
+    h->flags |= 1;
+    h->x10 += (s32)h;
+    h->x14 += (s32)h;
+    h->x18 += (s32)h;
+    h->x1C += (s32)h;
+    if (h->type < 0x33) goto err;
+    h->x20 += (s32)h;
+    p = (s32 *)h->x10;
+    i = h->n6;
+    if (--i != -1) {
+    goto body;
+err:
+        func_0033ED50(D_00485840, h->type - 0x30);
+        for (;;) *(volatile s32 *)0x70003F00 = 0;
+body:
+    do {
+        *p += (s32)h;
+        func_00258C98(*p, D_0037D4E8);
+        p++;
+    } while (--i != -1);
+    }
+    e = (Ent00258DB8 *)h->x14;
+    j = h->n8;
+    if (--j != -1) {
+    do {
+    q0 = (s32 *)h->x18;
+    r0 = (s32 *)h->x1C;
+    } while (0);
+    nA = h->nA;
+    nC = h->nC;
+    loop:
+        e->a += (s32)h;
+        e->b += (s32)h;
+        e->c += (s32)h;
+        e++;
+    if (--j != -1) goto loop;
+    } else {
+    q0 = (s32 *)h->x18;
+    r0 = (s32 *)h->x1C;
+    nA = h->nA;
+    nC = h->nC;
+    }
+    q = q0;
+    if (nA != 0) {
+        k = nA - 1;
+        do {
+            *q += (s32)h;
+            q++;
+        } while (--k != -1);
+    }
+    r = r0;
+    l = nC;
+    while (--l != -1) {
+        r[1] += (s32)h;
+        r += 2;
+    }
+}
 
 void func_00258FA8(u8 *a, u8 *b, s32 c, s32 d) {
     D_00556614 = (s32)a;
