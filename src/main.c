@@ -46333,7 +46333,50 @@ void func_001B0520(u8 *a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001B0590);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B0800);
+typedef struct Node_1B0800 {
+    u8 pad0[0xC0];
+    struct Node_1B0800 *parent;
+    struct Node_1B0800 *child;
+    struct Node_1B0800 *prev;
+    struct Node_1B0800 *next;
+} Node_1B0800;
+
+void func_001B0800(Node_1B0800 *a, Node_1B0800 *b) {
+    while (a->next) a = a->next;
+    a->next = b;
+    b->prev = a;
+}
+
+void func_001B0838(Node_1B0800 *n) {
+    Node_1B0800 *p;
+    Node_1B0800 *q;
+
+    p = n->child;
+    if (p) {
+        if (n->parent) {
+            if (n->parent->child == n) n->parent->child = p;
+            for (q = p; q; q = q->next) q->parent = n->parent;
+        }
+        if (n->prev) {
+            n->prev->next = n->child;
+            n->child->prev = n->prev;
+        }
+        if (n->next) {
+            q = n->child;
+            while (q->next) q = q->next;
+            n->next->prev = q;
+            q->next = n->next;
+        }
+    } else {
+        if (n->parent && n->parent->child == n) n->parent->child = n->next;
+        if (n->prev) n->prev->next = n->next;
+        if (n->next) n->next->prev = n->prev;
+    }
+    n->prev = 0;
+    n->next = 0;
+    n->child = 0;
+    n->parent = 0;
+}
 
 void func_001B0940(u8 *p, s32 a, s32 b) {
     *(s32 *)(p + 0x274) = b;
