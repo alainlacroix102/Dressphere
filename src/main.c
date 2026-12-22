@@ -71984,7 +71984,36 @@ void func_001E3F90(void) {
     *(s32 *)(p + 0xF00) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E3FA8);
+typedef struct {
+    u8 p0[0xF00];
+    s32 flags;
+    s32 queue[31];
+    s8 count;
+} S_001E3FA8;
+
+s32 func_001E3FA8(s32 id, s32 st) {
+    s32 r = 0;
+    if (st < 2) if (st >= 0) {
+        s32 ok = 1;
+        s32 i;
+        for (i = 0; i < ((S_001E3FA8 *)D_0036A8D0)->count; i++) {
+            if (((S_001E3FA8 *)D_0036A8D0)->queue[i] == id) {
+                ok = 0;
+                break;
+            }
+        }
+        if ((((S_001E3FA8 *)D_0036A8D0)->flags >> id) & 1) ok = 0;
+        if (ok) {
+            S_001E3FA8 *g = (S_001E3FA8 *)D_0036A8D0;
+            if (g->count < 31) {
+                r = 1;
+                g->queue[g->count] = id;
+                g->count++;
+            }
+        }
+    }
+    return r;
+}
 
 typedef struct {
     u8 p0[0xF00];
@@ -73910,7 +73939,14 @@ s32 func_001EA078(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001EA0F8);
+s32 func_001EA0F8(s32 a, s32 b, s32 c) {
+    s32 id = *(u8 *)func_00151A50(a);
+    s32 z = func_0014A470(a, c);
+    f32 f = func_0014A538(a, c);
+    s32 y = func_0014A470(a, c);
+    ((void (*)(s32, s32, s32, f32, s32))func_001DA810)(func_0014A470(a, c), id, y, f, z);
+    return 0;
+}
 
 s32 func_001EA1A8(s32 a, s32 b, s32 c) {
     s32 id = *(u8 *)func_00151A50(a);
