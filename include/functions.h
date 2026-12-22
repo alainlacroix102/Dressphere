@@ -6256,7 +6256,7 @@ void func_00216A90(s32, s32, s32, s32, s32, s32, s32, s32);
 void func_00216AF8(s32, s32, s32, s32, s32, s32);
 s32 func_00216B50(u64 *p, s32 x, s32 y, s32 r, s32 g, s32 b, s32 a);
 void func_00216D20(s32, s32, s32, s32, s32, s32);
-s32 func_00216D78(s32, s32, s32, s32, s32, s32, s32);
+s32 func_00216D78(u64 *, s32, s32, s32, s32, s32, s32);
 void func_00216FB0(u8 *, u8 *);
 u8 *func_00217110(s32, u8 *, s32);
 void func_002171C0(s32);
