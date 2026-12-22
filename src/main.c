@@ -35340,7 +35340,87 @@ s32 func_0017C2E8(Obj0017C2E8 *o, s32 x) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0017C500);
+void func_0017C6F0();
+void func_0017CFB8(u8 *, u8 *, u8 *, s32, s32, s32);
+
+typedef struct {
+    s32 x0;
+    s32 x4;
+    u8 pad8[0x58];
+    s32 x60;
+    u8 pad64[0x2C];
+    u8 *x90;
+    s32 x94;
+    s32 x98;
+    s32 x9C;
+    s32 xA0;
+    u8 padA4[4];
+    s32 xA8;
+    u8 *xAC;
+    u8 *xB0;
+    s32 xB4;
+    s32 xB8;
+    s32 xBC;
+    u8 padC0[4];
+    s32 xC4;
+} Obj0017C500;
+
+s32 func_0017C500(Obj0017C500 *o, s32 x) {
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 ret = 0;
+    s32 rem;
+    s32 size;
+    s32 len;
+    s32 rest;
+    s32 src;
+    s32 base;
+
+    if (o->x0 != 0) {
+        return 0;
+    }
+    switch (o->x60) {
+    case 0:
+        return 0;
+    case 1:
+        a = o->xB4 + o->xC4 % o->xB8;
+        o->x60 = 4;
+        b = o->xB8 - o->xC4;
+        c = 0;
+        d = 0;
+        break;
+    case 2:
+        func_0017C6F0(&a, &b, &c, &d, o, x, 0);
+        break;
+    case 3:
+        return 0;
+    case 4:
+        return 0;
+    }
+    rem = (o->x98 - o->x9C + o->xA0) % o->xA0;
+    size = o->x9C / 1024 * 1024;
+    len = o->xA0 - rem;
+    if (size < len) {
+        len = size;
+    }
+    rest = size - len;
+    base = o->x94;
+    src = base + rem;
+    if (o->xA8 != D_004973DC) {
+        D_004973DC = o->xA8;
+        ret = func_0017C8F8(a, b, c, d, src, len, base, rest, (s32)o->x90, (s32)o->xAC, (s32)o->xB0, o->xB4, o->xB8);
+    }
+    func_0017CFB8(o->x90, o->xAC, o->xB0, o->xB4, o->xB8, x * 2);
+    o->x9C -= ret;
+    o->xC4 += ret;
+    o->xBC = (o->xBC + ret) % o->xB8;
+    if (o->x4 == 4 && o->x60 == 4 && D_004973EC == 0) {
+        D_004973EC = 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0017C6F0);
 
