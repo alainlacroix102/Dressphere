@@ -47,6 +47,7 @@
    uses the standard MIPS fs field, so it is emitted as a `.word`.
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
+import codecs
 import re
 import struct
 import sys
@@ -353,6 +354,10 @@ def lc_values(lines):
         m = re.match(r"\s+\.word\s+(0x[0-9a-f]+|-?\d+)", l)
         if cur and m:
             data += struct.pack("<I", int(m.group(1), 0) & 0xFFFFFFFF)
+            continue
+        m = re.match(r'\s+\.ascii\s+"(.*)"\s*$', l)
+        if cur and m:
+            data += codecs.escape_decode(m.group(1).encode())[0]
             continue
         if cur and not l.strip().startswith(".align"):
             vals[cur], cur = data, None
