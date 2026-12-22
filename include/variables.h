@@ -2603,7 +2603,17 @@ extern f32 D_0053D270[];
 extern f32 D_0053D280[];
 extern f32 D_0053D290[];
 extern f32 D_0053D2A0[];
-extern u8 D_0053D500[];
+typedef struct {
+    s16 x;
+    s16 y;
+    u32 id;
+    u8 pad8[4];
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} Ent222AF0;
+extern Ent222AF0 D_0053D500[];
 extern u8 D_0053D900[];
 extern s16 D_0053D980;
 extern s32 D_0053D988[];
