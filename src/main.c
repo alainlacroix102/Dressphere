@@ -82559,7 +82559,17 @@ void func_0020FF98(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     D_0051BE74 = func_0020FB50(D_0051BE74, a, 0, b - func_00340740((s32)buf) * 11, c, d, e, f, g);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00210060);
+void func_00210060(s32 a, s32 b, s32 c, s32 d) {
+    u8 buf[16];
+    u32 col = d;
+    u32 r = col & 0xFF;
+    u32 g = (col >> 8) & 0xFF;
+    u32 bl = (col >> 16) & 0xFF;
+    u32 al = col >> 24;
+
+    func_0033FF08(buf, (s32)D_00483878, a);
+    D_0051BE74 = func_0020FB50(D_0051BE74, a, 0, b - func_00340740((s32)buf) * 11, c, r, g, bl, al);
+}
 
 void func_00210130(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h) {
     D_0051BE74 = func_0020FB50(D_0051BE74, a, b, c, d, e, f, g, h);
@@ -92004,7 +92014,25 @@ void func_0022EC18(u8 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0022EC30);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0022ECC8);
+extern u8 D_00484648[];
+
+void func_0022ECC8(char *out, s32 width, s32 len, s32 a3) {
+    char buf[0x20];
+    char tmp[0x10];
+    s32 n;
+    s32 i;
+
+    buf[0] = 0;
+    tmp[0] = 0;
+    ((void (*)(char *, s32, s32))func_0033EBE0)(buf, 0, 0x20);
+    n = width - len;
+    for (i = 0; i < n; i++) {
+        buf[i] = ' ';
+    }
+    ((void (*)(char *, u8 *, s32))func_0033FF08)(tmp, D_00484648, len);
+    ((void (*)(char *, char *))func_0034022C)(buf, tmp);
+    ((void (*)(char *, char *, s32))func_0033FF08)(out, buf, a3);
+}
 
 extern u8 D_0037C820[];
 extern u8 D_0037C830[];
