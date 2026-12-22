@@ -2200,7 +2200,7 @@ void func_001538F0(u8 *);
 void func_00153958(u8 *, s32);
 void func_00153A10(u8 *, s32, s32);
 void func_00153B78(void);
-void func_00153C18(void);
+s32 func_00153C18(s32 *p);
 void func_00153EB0(void);
 void func_00153EF0(s32);
 void func_00154110(s32);
@@ -5797,7 +5797,7 @@ s32 func_001F8D40(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, u8 *a7
 void func_001F8EA8(s32, u8 *, s32, u8 *, s32, s32, s32);
 s32 func_001F8F20(s32, u8 *, s32, u8 *, s32 *, s32, s32, s32, s32, s32);
 void func_001F9778(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_001F9958(s32, s32, s32);
+s32 func_001F9958(s32, s32, s32);
 s32 func_001F9BF0(s32, s32, s32, s32, s32);
 s32 func_001F9FF8(s32, s32, s32, s32, s32, s32);
 s32 func_001FA0F0(s32, s32, u8 *);
