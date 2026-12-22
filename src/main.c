@@ -35691,7 +35691,47 @@ s32 func_0016BFD0(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0016BFD8);
+extern u8 D_00197C00[];
+
+void func_0016BFD8(s32 a0, s32 a1) {
+    u8 *dst;
+    s32 n;
+    u8 *src;
+    s32 i;
+    s32 j;
+    u8 bits;
+    u8 mask;
+    src = D_00197C00 + (a1 - 0x20) * 16;
+    dst = (u8 *)a0;
+    n = 0;
+    for (i = 0; i < 16; i++) {
+        bits = *src++;
+        mask = 0x80;
+        for (j = 0; j < 8; j++) {
+            if (mask & bits) {
+                dst[n + 0] = 0xFF;
+                dst[n + 1] = 0xFF;
+                dst[n + 2] = 0xFF;
+                dst[n + 3] = 0x80;
+                dst[n + 4] = 0xFF;
+                dst[n + 5] = 0xFF;
+                dst[n + 6] = 0xFF;
+                dst[n + 7] = 0x80;
+            } else {
+                dst[n + 0] = 0;
+                dst[n + 1] = 0;
+                dst[n + 2] = 0;
+                dst[n + 3] = 0;
+                dst[n + 4] = 0;
+                dst[n + 5] = 0;
+                dst[n + 6] = 0;
+                dst[n + 7] = 0;
+            }
+            n += 8;
+            mask >>= 1;
+        }
+    }
+}
 
 void func_0016C098(void) {
     ((void (*)(void))D_0035F540)();
