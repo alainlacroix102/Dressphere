@@ -160464,7 +160464,28 @@ void func_00323DA0(s32 a) {
     func_00323B68(&D_00473C54);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00323E40);
+typedef struct {
+    s32 count;
+    s32 maxCount;
+    s32 initCount;
+    s32 waitThreads;
+    u32 attr;
+    u32 option;
+} SemaParam_323E40;
+
+void func_00323E40(void) {
+    SemaParam_323E40 sema;
+    if (D_00473C28 == -1 || D_00473C2C == -1) {
+        sema.initCount = 1;
+        sema.maxCount = 1;
+        sema.option = 0;
+        *(volatile s32 *)&D_00473C28 = CreateSema((s32 *)&sema);
+        *(volatile s32 *)&D_00473C2C = CreateSema((s32 *)&sema);
+        sema.initCount = 0;
+        *(volatile s32 *)&D_00473C20 = CreateSema((s32 *)&sema);
+        *(volatile s32 *)&D_00473C30 = 0;
+    }
+}
 
 void func_00323ED8(void) {
     if (D_00473C14) { *(volatile s32 *)&D_00473C54 = -1;
@@ -172569,7 +172590,44 @@ s32 func_00349EC0(void) {
     return D_00478498;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349F98);
+typedef struct {
+    u8 type;
+    u8 id;
+} Cmd_00349F98;
+
+typedef struct {
+    s32 head;
+    s32 tail;
+    Cmd_00349F98 cmd[512];
+} Queue_00349F98;
+
+s32 _iWakeupThread(s32);
+
+static inline s32 getTid_00349F98(void) {
+    register s32 ret __asm__("$2");
+    __asm__ volatile("addiu $3, $0, -0x2F\n\tsyscall" : "=r"(ret) : : "$3");
+    return ret;
+}
+
+s32 func_00349F98(s32 tid) {
+    s32 cur = getTid_00349F98();
+    Queue_00349F98 *q;
+    s32 i;
+
+    if (cur != tid) {
+        return _iWakeupThread(tid);
+    }
+    if ((u32)cur >= 0x100 || D_00478498 == 0) {
+        return -1;
+    }
+    q = (Queue_00349F98 *)D_005BB6D8;
+    i = q->tail & 0x1FF;
+    q->tail = i + 1;
+    q->cmd[i].type = 0;
+    q->cmd[i].id = cur;
+    iSignalSema(D_005BB6D0);
+    return cur;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034A030);
 
