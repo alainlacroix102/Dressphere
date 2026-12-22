@@ -9547,7 +9547,7 @@ void func_0031A438(s32);
 void func_0031A4A8(s32, s32);
 void func_0031A520(s32, s32);
 void func_0031A578(s32, s32, s32);
-void func_0031A5D8(s32, s32);
+s32 func_0031A5D8(s32, s32);
 void func_0031A6A0(s32);
 void func_0031A6A8(s32, s32);
 void func_0031A6B0(s32, s32);
