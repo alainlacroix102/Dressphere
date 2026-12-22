@@ -11568,7 +11568,22 @@ void func_00126550(u8 *a, s32 b) {
     } func_0012A1B8(D_0047AC28);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001266C0);
+extern u8 D_0047AC30[];
+extern u8 D_0047AC68[];
+
+void func_001266C0(u8 *a) {
+    u8 *p = *(u8 **)(a + 0xC);
+    s32 i;
+    if (*(s8 *)a) func_00125480(a);
+    i = 0;
+    func_0012A1B8(D_0047AC30);
+    while (p) {
+        if ((u32)(*(u8 **)p - p - 0x10) >= 0x40 || (*(u32 *)(p + 0xC) & 0xF)) func_00126550(p, i);
+        p = *(u8 **)p;
+        i++;
+    }
+    func_0012A1B8(D_0047AC68);
+}
 
 void func_00126768(s32 a) {
     switch (a) { case 1: func_001266C0(D_0049B200);
@@ -170047,7 +170062,41 @@ void func_0034BAA8(void) {
     D_004784A8 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034BAD0);
+typedef struct F34BAD0Pkt {
+    u8 pad0[0x10]; u32 rec; struct F34BAD0Pkt *self; s32 rpcid; u8 pad1C[0x24];
+} F34BAD0Pkt;
+
+typedef struct F34BAD0Pool {
+    s32 pid; F34BAD0Pkt *pkts; s32 count;
+} F34BAD0Pool;
+
+u8 *func_0034BAD0(u8 *a) {
+    F34BAD0Pool *q = (F34BAD0Pool *)a;
+    F34BAD0Pkt *p;
+    s32 i;
+    s32 n;
+    s32 id;
+    func_00351200();
+    n = q->count;
+    p = q->pkts;
+    for (i = 0; i < n; i++, p++) {
+        if (!(p->rec & 1)) {
+            p->rec = (i << 16) | 5;
+            if (++q->pid == 1) {
+                q->pid++;
+                id = 1;
+            } else {
+                id = q->pid;
+            }
+            p->self = p;
+            p->rpcid = id;
+            func_00351248();
+            return (u8 *)p;
+        }
+    }
+    func_00351248();
+    return 0;
+}
 
 void func_0034BB78(u8 *arg0) {
     *(s32 *)(arg0 + 0x18) = 0;
