@@ -17062,7 +17062,108 @@ void func_0014CA80(u8 *a, s32 b, u8 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0014CED0);
+void func_0014CED0(u8 *a, s32 b) {
+    f32 pz, ang, y, px, h, w, r;
+    f32 x2, c, s;
+    u8 *e;
+    s32 hit = 0;
+    f32 bx, bz, ay, ax, by, az;
+    s32 inside;
+    s32 c1, c2;
+    s32 old;
+
+    inside = 0;
+    e = func_00147BA0(a);
+    ang = -*(f32 *)(e + 0x34);
+    y = *(f32 *)(e + 4);
+    px = *(f32 *)(e + 0);
+    pz = *(f32 *)(e + 8);
+    h = *(f32 *)(e + 0x38);
+    w = *(f32 *)(e + 0x30);
+    r = *(f32 *)(e + 0x1C);
+
+    if (*(u16 *)(e + 0x28) == 0xFFFF) {
+        u8 *g = *(u8 **)&D_004B0D18;
+        bx = *(f32 *)(g + 0x228);
+        by = *(f32 *)(g + 0x22C);
+        bz = *(f32 *)(g + 0x230);
+        ax = *(f32 *)(g + 0x218);
+        ay = *(f32 *)(g + 0x21C);
+        az = *(f32 *)(g + 0x220);
+    } else {
+        f32 *q = (f32 *)func_00147BA0(func_00148118(*(u16 *)(e + 0x28)));
+        bx = q[4];
+        by = q[5];
+        bz = q[6];
+        ax = q[0];
+        ay = q[1];
+        az = q[2];
+    }
+    s = func_0032C1C8(ang);
+    bx -= px;
+    c = func_0032BE50(ang);
+    bz -= pz;
+    *(s32 *)(a + 0x34) &= ~0x10000;
+    ax -= px;
+    by -= y;
+    ay -= y;
+    az -= pz;
+    x2 = c * bx + -s * bz;
+    px = c * ax + -s * az;
+    bz = s * bx + c * bz;
+    bx = x2;
+    pz = s * ax + c * az;
+    c1 = 0;
+    c2 = 0;
+    if (w <= bx) c1 = 1;
+    if (bx <= -w) c1 |= 2;
+    if (h <= bz) c1 |= 4;
+    if (bz <= -h) c1 |= 8;
+    if (0.0f < r) {
+        if (r <= by) c1 |= 0x10;
+        if (by <= -r) c1 |= 0x20;
+    }
+    bx = px;
+    bz = pz;
+    if (w <= px) {
+        bx = w;
+        c2 = 1;
+    }
+    if (px <= -w) {
+        bx = -w;
+        c2 |= 2;
+    }
+    if (h <= pz) {
+        bz = h;
+        c2 |= 4;
+    }
+    if (pz <= -h) {
+        bz = -h;
+        c2 |= 8;
+    }
+    if (0.0f < r) {
+        if (r <= ay) c2 |= 0x10;
+        if (ay <= -r) c2 |= 0x20;
+    }
+    if (!(c1 & c2) && (c1 | c2)) hit = 1;
+    old = ((u32)*(s32 *)(a + 0x34) >> 6) & 1;
+    if (c2 == 0) {
+        *(s32 *)(a + 0x34) |= 0x100;
+        inside = 1;
+    } else {
+        *(s32 *)(a + 0x34) &= ~0x100;
+        if (r <= 0.0f || (by <= r && -r <= by)) {
+            if (func_003156C8(px - bx, 0.0f, pz - bz) <= *(f32 *)(e + 0x48) * *(f32 *)(e + 0x48)) inside = 1;
+        }
+    }
+    *(s32 *)(a + 0x34) = (*(s32 *)(a + 0x34) & ~0x40) | (inside << 6);
+    if (inside) {
+        if (!old) func_00159DC8(0xFFFF, *(u16 *)(a + 0x2E), 5);
+    } else {
+        if (hit && !old) func_00159DC8(0xFFFF, *(u16 *)(a + 0x2E), 5);
+        if (old == 1 || hit) func_00159DC8(0xFFFF, *(u16 *)(a + 0x2E), 6);
+    }
+}
 
 void func_0014D338(u8 *a, s32 b, u8 *c) {
     s32 hit = 0;
