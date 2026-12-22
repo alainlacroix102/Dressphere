@@ -9764,7 +9764,7 @@ s32 func_00325048(void);
 s32 func_003250F8(void);
 s32 func_00325190(s32);
 s32 func_00325228(void);
-void func_003252E0(void);
+s32 func_003252E0(void);
 s32 func_00325398(s32 *);
 s32 func_00325450(u8 *);
 s32 func_00325548(s32, s32, s32);

@@ -154732,7 +154732,26 @@ s32 func_00321230(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003212B0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00321498);
+static inline s32 addr_00321498(u8 *t) { return (s32)(t + 0x10); }
+
+s32 func_00321498(s32 a, s32 b) {
+    s32 *q;
+    s32 *p;
+    q = (s32 *)(b * 0x1C + a * 0x70 + addr_00321498((u8 *)D_005B4BD0));
+    if (*q == 0) {
+        return 0;
+    }
+    p = (s32 *)D_005B4EC0;
+    p[0] = 0xE;
+    p[1] = a;
+    p[2] = b;
+    p[4] = 1;
+    if (func_0034C148(D_005B4B80, 1, 0, (u8 *)p, 0x80, (s32)p, 0x80, 0, 0) < 0) {
+        return 0;
+    }
+    *q = 0;
+    return p[3];
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00321550);
 
@@ -156066,7 +156085,20 @@ s32 func_00325228(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003252E0);
+s32 func_003252E0(void) {
+    s32 r;
+    u8 *b;
+    if (func_00324688(0x1E) == 0) return 0;
+    b = D_00474E00;
+    *(volatile s32 *)&D_00473C54 = 8;
+    if (func_0034C148(D_00475648, 0x16, 0, 0, 0, (s32)b, 4, 0, 0) < 0) { SignalSema(*(volatile s32 *)&D_00473C2C);
+    *(volatile s32 *)&D_00473C54 = 0;
+    return 0;
+    } *(volatile s32 *)&D_00473C54 = 0;
+    r = *(s32 *)((u32)b | 0x20000000);
+    SignalSema(*(volatile s32 *)&D_00473C2C);
+    return r;
+}
 
 s32 func_00325398(s32 *out) {
     u8 *b;
