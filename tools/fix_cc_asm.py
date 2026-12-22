@@ -100,9 +100,17 @@ def align_jumps(lines):
     return out
 
 
+# Functions where gas's delay-slot filling also has to be imitated for a following `b`
+# (applying that everywhere changes other functions).
+CVT_IN_B_SLOT = {"func_001CAE78"}
+
+
 def no_mtc1_nop(lines):
-    out, i = [], 0
+    out, i, cur = [], 0, None
     while i < len(lines):
+        e = re.match(r"\s*\.ent\s+(\w+)", lines[i])
+        if e:
+            cur = e.group(1)
         m = re.match(r"\s+mtc1\s+\$\w+,(\$f\d+)\s*$", lines[i])
         n = re.match(r"\s+cvt\.s\.w\s+\$f\d+,(\$f\d+)\s*$", lines[i + 1]) if m and i + 1 < len(lines) else None
         if m and not n and i + 1 < len(lines):
@@ -147,7 +155,8 @@ def no_mtc1_nop(lines):
             continue
         if m and n and n.group(1) == m.group(1):
             nxt = lines[i + 2] if i + 2 < len(lines) else ""
-            if re.match(r"\s+(j|jal|jr)\s", nxt):
+            jumps = r"\s+(j|jal|jr|b)\s" if cur in CVT_IN_B_SLOT else r"\s+(j|jal|jr)\s"
+            if re.match(jumps, nxt):
                 # gas would have moved the cvt into this jump's delay slot
                 out += ["\t.set\tnoreorder", lines[i], nxt, lines[i + 1], "\t.set\treorder"]
                 i += 3

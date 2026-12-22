@@ -6659,7 +6659,103 @@ void func_00122220(s32 a) {
     func_00127ED0(0x1FE, 0x19E, a);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00122388);
+typedef struct { u8 type; u8 r; u8 g; u8 b; s16 timer; s16 dur; s16 target; s16 step; u8 padC[4]; } Fade;
+extern Fade D_0049B0C8[];
+extern u8 D_0049A4C0[];
+void func_00122090(s32);
+
+void func_00122388(void) {
+    s32 i;
+    s32 v;
+    Fade *p;
+    s16 cur;
+
+    if (D_0049B118 == 0 && D_0049B130 == 0) return;
+    func_00127348((s32)D_0049A4C0);
+    func_00127390();
+    if (D_0049B134 && D_0049B130) {
+        func_00127BF8(1, 1, 0, 0, 0, 0, 1, 2);
+        if (D_0049B120[0]) func_00122220(D_0049B120[0]);
+        if (D_0049B120[1]) func_00122220(D_0049B120[1]);
+    }
+    func_00127BF8(1, 1, 0, 0, 0, 0, 1, 1);
+    func_00127B00(0);
+    func_00127B30(1);
+    func_00127B60(1);
+    for (i = 0; i < 5; i++) {
+        p = &D_0049B0C8[i];
+        if (p->timer == 0) {
+            D_0049B118 &= ~(1 << i);
+            continue;
+        }
+        switch (p->type) {
+        case 6:
+            v = p->timer * 127 / p->dur;
+            func_00127CC8(0, 1, 2, 1, v);
+            func_00121EE0((u8 *)p, v);
+            p->timer--;
+            break;
+        case 4:
+            v = p->timer * 255 / p->dur;
+            func_00127CC8(0, 1, 2, 1, v);
+            func_00121EE0((u8 *)p, v);
+            p->timer--;
+            break;
+        case 5:
+            if (--p->timer == 0) {
+                p->timer = 1;
+                v = 255;
+            } else {
+                v = 255 - p->timer * 255 / p->dur;
+            }
+            func_00127CC8(0, 1, 2, 1, v);
+            func_00121EE0((u8 *)p, v);
+            break;
+        case 2:
+            p->timer--;
+            v = 127 - p->timer * 127 / p->dur;
+            func_00127CC8(1, 2, 2, 2, v);
+            func_00121EE0((u8 *)p, v);
+            break;
+        case 3:
+            if (--p->timer == 0) {
+                p->timer = 1;
+                v = 0;
+            } else {
+                v = p->timer * 127 / p->dur;
+            }
+            func_00127CC8(1, 2, 2, 2, v);
+            func_00121EE0((u8 *)p, v);
+            break;
+        case 1:
+            if (D_003514BC == 0x200) func_00122090(p->dur);
+            break;
+        case 0:
+            p->timer--;
+            if (p->target != p->dur) {
+                if (p->dur < p->target) {
+                    p->dur += p->step;
+                    if (p->target < p->dur) p->dur = p->target;
+                } else {
+                    p->dur -= p->step;
+                    if (p->dur < p->target) p->dur = p->target;
+                }
+            }
+            if (p->dur != 0 && p->timer == 0) p->timer = 1;
+            if (D_00358CAC == 0 && D_003514BC == 0x200) func_001229B0(p->dur);
+            break;
+        case 7:
+            func_00127CC8(0, 1, 2, 1, p->dur);
+            func_00121EE0((u8 *)p, 0);
+            break;
+        case 8:
+            func_00127CC8(1, 0, 2, 2, p->dur);
+            func_00121EE0((u8 *)p, 0);
+            break;
+        }
+    }
+    func_00127498();
+}
 
 void func_001227E8(s32 f) {
     func_00127348(0);
