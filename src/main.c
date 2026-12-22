@@ -41639,7 +41639,57 @@ void func_001816E0(void) {
     *(u64 *)a |= 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00181700);
+extern s32 D_00497398 __attribute__((section(".sdata")));
+extern s32 D_00497408 __attribute__((section(".sdata")));
+extern s32 D_0049740C __attribute__((section(".sdata")));
+extern s32 D_00497410 __attribute__((section(".sdata")));
+extern u8 D_005B8EA8[];
+void func_00180E18();
+s32 *func_00180A38();
+void func_00180DE0();
+void func_0017EC10();
+
+s32 func_00181700(void) {
+    u32 csr = 0x12001000;
+    s32 *tag;
+
+    *(volatile s32 *)&D_0049740C = (*(volatile u64 *)csr >> 13) & 1;
+    if (*(volatile s32 *)&D_004973FC) {
+        if (D_004973B8) ((void (*)(void))D_004973B8)();
+        *(volatile s32 *)&D_00497400 += 1;
+        *(volatile s32 *)&D_00497410 = func_0031D4C8(1, 0);
+        if (!*(volatile s32 *)&D_00497410) {
+            if (!*(volatile s32 *)&D_00497408) {
+                *(volatile s32 *)&D_00497408 = 1;
+                func_00180E18(D_005B8CE8, 0x80000000);
+            }
+            tag = func_00180A38(D_005B8CC0);
+            if (!tag) {
+                D_004974D4++;
+                __asm__ volatile ("sync\n\tei");
+                return 0;
+            }
+            if (*(volatile s32 *)&D_0049740C && tag[0] == 2) {
+                func_00180DE0(D_005B8CE8, 1);
+                func_0017EC10(D_005B8EA8, D_00497398, 0, 0, 0);
+                func_0017EC60(tag[0x10]);
+                tag[0] = 1;
+                D_00497414 = 0;
+            } else if (!*(volatile s32 *)&D_0049740C && tag[0] == 1) {
+                u8 *m = D_005B8CE8;
+                func_00180DE0(m, 0);
+                func_0017EC10(D_005B8EA8, D_00497398, 1, 0, (*(s32 *)(m + 0x34) + 0x1F) / 32 << 9);
+                func_0017EC60(tag[0x10]);
+                tag[0] = 0;
+                D_00497404 = 1;
+                D_00497414 = 1;
+            }
+        }
+    }
+    if (D_004973BC) ((void (*)(void))D_004973BC)();
+    __asm__ volatile ("sync\n\tei");
+    return 0;
+}
 
 s32 func_001818E0(void) {
     return D_00497414;
@@ -146659,7 +146709,43 @@ s32 func_003168A8(f32 *a, f32 *b, f32 *c, f32 *d) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00316990);
+f32 func_00316990(f32 *a, f32 *b, f32 *c, f32 *d) {
+    f32 ax = a[0];
+    f32 az = a[2];
+    f32 cx = c[0];
+    f32 cz = c[2];
+    f32 bx = b[0];
+    f32 bz = b[2];
+    f32 dx = d[0];
+    f32 dz = d[2];
+    f32 den;
+    f32 ret;
+    f32 t;
+    f32 s;
+
+    /* in-place edge vectors; den is reused as the parameter along c-d */
+    dz -= cz;
+    dx -= cx;
+    bz -= az;
+    bx -= ax;
+    den = bx * dz - dx * bz;
+    cx -= ax;
+    cz -= az;
+
+    if (den != 0.0f) {
+        den = (cx * bz - bx * cz) / den;
+        if (bx != 0.0f) {
+            s = (dx * den + cx) / bx;
+        } else {
+            s = (dz * den + cz) / bz;
+        }
+        ret = (d[1] - c[1]) * den + c[1];
+        ret = __builtin_fabsf(ret - ((b[1] - a[1]) * s + a[1]));
+    } else {
+        ret = -1.0f;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00316A78);
 
