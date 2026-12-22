@@ -39805,7 +39805,63 @@ void func_00186680(Ctx186680 *ctx, u32 addr, u32 *data, u32 count) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001867B0);
+typedef struct {
+    u32 w[4];
+} Qw_001867B0;
+
+typedef struct {
+    u8 pad0[0x46EAC];
+    u32 cur;
+    u32 end;
+    u8 pad46EB4[8];
+    u32 *tag;
+    u8 pad46EC0[4];
+    u32 count;
+    u32 max;
+} Ctx_001867B0;
+
+static inline void two_001867B0(u32 *d, u32 *s) {
+    d[0] = s[0];
+    d[1] = s[1];
+}
+
+void func_001867B0(Ctx_001867B0 *ctx, Qw_001867B0 *src, u32 n) {
+    u32 *tag = ctx->tag;
+    u32 *pkt;
+    u32 i;
+    u32 size;
+    Qw_001867B0 *s;
+
+    if (ctx->cur & 0x3F) {
+        ctx->cur += ((0x40 - (ctx->cur & 0x3F)) >> 4) << 4;
+    }
+    pkt = (u32 *)ctx->cur;
+    size = (n << 4) + 0x10;
+    ctx->cur = (u32)pkt + size;
+    if (ctx->end < ctx->cur) {
+        __asm__ volatile("break 0");
+    }
+    if (ctx->count >= ctx->max) {
+        __asm__ volatile("break 0");
+    }
+    tag[1] = (u32)pkt;
+    tag[2] = 0;
+    tag[0] = ((n + 1) & 0xFFFF) | 0x30000000;
+    tag[3] = 0;
+    ctx->tag = tag + 4;
+    ctx->count++;
+    pkt[0] = 0x11000000;
+    pkt[1] = 0x5000000;
+    pkt[2] = 0x1000404;
+    pkt[3] = n | 0x51000000;
+    pkt += 4;
+    for (s = src, i = 0; i < n; i++, s++) {
+        pkt[0] = s->w[0];
+        two_001867B0(&pkt[1], &src[i].w[1]);
+        pkt[3] = s->w[3];
+        pkt += 4;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001868D8);
 
