@@ -139486,7 +139486,21 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002EB5A8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002EB618);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EB680);
+extern u8 D_0046B9D8[];
+extern u8 D_0046B9E0[];
+void func_002EBF88(void *, void *, u64, s32);
+
+void func_002EB680(s32 arg0) {
+    func_0031D4C8(0, 0);
+    arg0 = ~arg0;
+    func_002EA838();
+    func_002ECC38(arg0 & 1);
+    func_002EBCC0(0x47, 0x2001D);
+    func_002EBCC0(0x14, 0xFFF00000021);
+    func_002EBF88(D_0046B9D8, D_0046B9E0, func_002ECDE8(5), 0x30);
+    func_002EA878();
+    func_0031D4C8(0, 0);
+}
 
 void func_002EB728(s32 a, s32 b, s32 c, s32 d, s32 e) {
     s32 buf[28];
