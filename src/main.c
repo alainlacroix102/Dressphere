@@ -158240,7 +158240,24 @@ void func_00334080(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00334108);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00334158);
+s32 func_00325D30(s32, s32);
+
+void func_00334158(void) {
+    D_00475B3C = 0;
+    D_00475924 = 1;
+    func_00351200();
+    *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 | 0x10000;
+    *(volatile u32 *)0x1000B000 = 0;
+    *(volatile u32 *)0x1000B400 = 0;
+    *(volatile u32 *)0x1000D400 = 0;
+    *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 & 0xFFFEFFFF;
+    ((s32 (*)(void))func_00351248)();
+    *(volatile u32 *)0x1000B020 = 0;
+    *(volatile u32 *)0x1000B420 = 0;
+    *(volatile u32 *)0x1000D420 = 0;
+    *(volatile u32 *)0x10002010 = 0x40000000;
+    func_00325D30(0, 0);
+}
 
 void func_00334220(s32 arg0) {
     func_0033ED50(D_0048EBA8, arg0);
