@@ -46060,7 +46060,98 @@ s32 func_001E2F58(s32 arg0) {
 void func_001E2F78(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E2F80);
+extern u8 D_0036C3A4[];
+extern u8 D_0036C3C3[];
+
+typedef struct { u8 pad[0xF04]; s32 ids[31]; s8 count; } T_001E2F80;
+s8 *func_001E2F80(s32 type, s32 *count) {
+    u8 *list = D_0036C3A4;
+    s32 n = 0;
+    s32 i;
+    s32 j;
+    s32 ok;
+    u8 *p;
+    s32 total;
+    s32 id;
+
+    switch (type) {
+    case 0x11:
+        for (i = 0; i < 9; i++) {
+            p = ((u8 *(*)())func_001C5200)(i);
+            if (*(s8 *)(p + 0x13)) list[n++] = i;
+        }
+        break;
+    case 0x12:
+    case 0x17:
+        for (i = 0; i < 3; i++) {
+            id = (&D_0036C3E2)[i];
+            p = ((u8 *(*)())func_001C5200)(id);
+            if (id != 0xFF && *(s8 *)(p + 0x13) && !*(s8 *)(p + 0x153A) && (*(u32 *)(p + 0x152C) & 0xFF00FF)) list[n++] = id;
+        }
+        for (i = 0; i < 9; i++) {
+            p = ((u8 *(*)())func_001C5200)(i);
+            if (*(s8 *)(p + 0x13) && !*(s8 *)(p + 0x153A) && (*(u32 *)(p + 0x152C) & 0xFF00FF)) {
+                ok = 1;
+                for (j = 0; j < n; j++) {
+                    if (list[j] == i) {
+                        ok = 0;
+                        break;
+                    }
+                }
+                if (ok) list[n++] = i;
+            }
+        }
+        if (type == 0x12) break;
+    case 0x14:
+        for (i = 0; i < 0x10; i++) {
+            p = ((u8 *(*)())func_001C5250)(i);
+            if (*(s8 *)(p + 0x13) && !*(s8 *)(p + 0x153A) && (*(u32 *)(p + 0x152C) & 0xFF00FF)) list[n++] = i + 0xF;
+        }
+        break;
+    case 0x26:
+        for (i = 0; i < 9; i++) {
+            p = ((u8 *(*)())func_001C5200)(i);
+            if (*(s8 *)(p + 0x13) && !*(s8 *)(p + 0x153A) && ((*(u32 *)(p + 0x152C) & 0xFF00FF) || p[0x98] == 1)) list[n++] = i;
+        }
+        for (i = 0; i < 0x10; i++) {
+            p = ((u8 *(*)())func_001C5250)(i);
+            if (*(s8 *)(p + 0x13) && !*(s8 *)(p + 0x153A) && ((*(u32 *)(p + 0x152C) & 0xFF00FF) || p[0x98] == 1)) list[n++] = i + 0xF;
+        }
+for (i = 0; i < ((T_001E2F80 *)D_0036A8D0)->count; i++) {
+ id = ((T_001E2F80 *)D_0036A8D0)->ids[i];
+                ok = 1;
+                for (j = 0; j < n; j++) {
+                    if (list[j] == id) {
+                        ok = 0;
+                        break;
+                    }
+                }
+                if (ok) list[n++] = id;
+}
+        break;
+    case 0x15:
+        for (i = 0; i < 0x10; i++) {
+            p = ((u8 *(*)())func_001C5250)(i);
+            if (*(u16 *)(p + 0xE) != 0xFFFF && *(s8 *)(p + 0x153E)) list[n++] = i + 0xF;
+        }
+        break;
+    case 0x25:
+        list = D_0036C3C3;
+        for (i = 0; i < 3; i++) {
+            p = ((u8 *(*)())func_001C5200)(i);
+            if (*(s8 *)(p + 0x13) && *(s8 *)(p + 0x152C)) list[n++] = i;
+        }
+        for (i = 0xF; i < 0x1F; i++) {
+            p = ((u8 *(*)())func_001C5200)(i);
+            if (*(s8 *)(p + 0x13) && !*(s8 *)(p + 0x153A)) list[n++] = i;
+        }
+        break;
+    }
+    total = n;
+    while (n < 0x1F) list[n++] = 0xFF;
+    if (count) *count = total;
+    return list;
+}
 
 s32 func_001E3480(void) {
     return D_0036C455;
