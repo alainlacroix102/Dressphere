@@ -4460,7 +4460,7 @@ s32 func_001C3AF0(void);
 s32 func_001C3B00(void);
 void func_001C3C58(s8);
 s32 func_001C45F0(s32 a0, s32 a1, f32 s);
-void func_001C4720(f32, s32, u8 *, void *);
+s32 func_001C4720(f32, s32, u8 *, void *);
 void func_001C47D0(s32, u8 *);
 void func_001C4810(void);
 void func_001C4860(s32, s32);
