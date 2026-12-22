@@ -20511,7 +20511,44 @@ u8 *func_001467D0(s32 a) {
     } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00146810);
+typedef struct {
+    u16 a;
+    u16 b;
+    s32 unk4;
+} Entry146810;
+
+typedef struct {
+    s32 count;
+    Entry146810 e[1];
+} Table146810;
+
+void func_00146810(s32 unused, s32 a, s32 b) {
+    s32 s;
+    Table146810 *t;
+    s32 h;
+    s32 i;
+    if (func_001460B0()) return;
+    t = 0;
+    s = func_00147AB8(0);
+    h = *(s32 *)(D_004B0D18 + 0x48);
+    if (h) t = (Table146810 *)func_001467D0(h);
+    if (t) {
+        s32 n;
+        i = ((s32 (*)(Table146810 *, s32, s32))func_001467A0)(t, a, b);
+        n = t->count;
+        while (i >= 0) {
+            s32 j = i + 1;
+            if (j >= n) {
+                i = -1;
+            } else {
+                u16 *e = (u16 *)&t->e[j];
+                i = -1;
+                if (e[0] == a && e[1] == b) i = j;
+            }
+        }
+    }
+    func_00147AA8(s);
+}
 
 u8 *func_00146908(u8 *a) {
     u8 *p = func_00146268(a);
@@ -73602,7 +73639,7 @@ void func_001FF5D0(s32, u8 *, s32);
 void *func_00203E38(s32, void *);
 s32 func_001FA7D0(u8, u8, u8 *, s32);
 s32 func_001F9598(s32, s32, s32);
-void func_001F9680(s32, u8 *, s32, u8 *);
+s32 func_001F9680(s32, u8 *, s32, u8 *);
 void func_0022CAD0(u8 *);
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u16 h4; u16 h6; s32 w[3]; } Pkt1F8F20;
 typedef struct { s32 w[0x20]; } Dmg1F8F20;
@@ -73758,7 +73795,24 @@ s32 func_001F8F20(s32 a0, u8 *a1, s32 a2, u8 *a3, s32 *a4, s32 a5, s32 a6, s32 a
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001F9598);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F9680);
+s32 func_001F9680(s32 a0, u8 *a1, s32 a2, u8 *a3) {
+    u8 *c = a3 + 0x110;
+    s32 f = 0;
+    u8 r = 0;
+    s32 bits = *(s32 *)(c + 0xDC);
+    if (((bits >> 6) & 1) || ((bits >> 7) & 1)) r = 2;
+    if ((bits >> 2) & 1) r |= 3;
+    if (*(s32 *)(c + 0x5C) <= 0 || (bits & 1) || ((bits >> 1) & 1) || ((bits >> 10) & 1) || *(s8 *)(c + 0xE6)) {
+        r |= 3;
+        f = 1;
+    }
+    if (r) {
+        func_001F7458(a2, r);
+        func_001D64B8(a3);
+    }
+    if (f) func_001F23E8(a2, 0, 1);
+    return r;
+}
 
 s32 func_001D94E8(u8 *, s32);
 
@@ -83893,7 +83947,18 @@ s32 func_0021ED70(u8 *a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0021EFD0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0021F050);
+s32 func_0021E540(u8 *a);
+
+s32 func_0021F050(u8 *p) {
+    if (*(s16 *)(p + 0x88) == 1) { if (p[0x87] + *(s16 *)(p + 0x8A) > 0x80) p[0x87] = 0x80;
+    else p[0x87] += *(s16 *)(p + 0x8A);
+    } *(s32 *)(p + 0x108) = *(s32 *)(p + 0x10C) < *(s32 *)(p + 0x108) ? *(s32 *)(p + 0x10C) : (*(s32 *)(p + 0x108) < 0 ? 0 : *(s32 *)(p + 0x108));
+    if (*(s32 *)(p + 0x108) >= *(s32 *)(p + 0x10C)) { if (p[0x87] == 0x80 && *(s32 *)(p + 0x11C) == 0) { *(s32 *)(p + 0x70) = 2;
+    if (**(u8 **)(p + 0xF4) == 0) *(s32 *)(p + 0x70) = 3;
+    } } func_0021E540(p);
+    *(s32 *)(p + 0x108) = *(s32 *)(p + 0x10C) < *(s32 *)(p + 0x108) ? *(s32 *)(p + 0x10C) : (*(s32 *)(p + 0x108) < 0 ? 0 : *(s32 *)(p + 0x108));
+    return 0;
+}
 
 s32 func_0021F148(u8 *p) {
     if (*(s32 *)(p + 0x70) == 5) return 0;
@@ -106296,7 +106361,31 @@ void func_0025D8B8(u8 *arg0, u8 *arg1) {
     *(s16 *)(p + 0x2) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025D8D8);
+void func_0025D8D8(u8 *a, u8 *b, s16 *c) {
+    u128 v[1];
+    u8 *e;
+    u8 *t;
+    f32 *p;
+    if (*(u32 *)(b + 0xC) != 0xFFFFFFFF) {
+        t = *(u8 **)(D_00556610 + 0x3C) + *(s32 *)(b + 0xC) * 16;
+        if (t == 0) {
+            e = 0;
+        } else {
+            e = func_00258568(D_00556610, t);
+            if (e == 0) return;
+            *(u8 **)(e + 4) = a;
+        }
+        ((f32 *)v)[0] = c[0];
+        ((f32 *)v)[1] = c[1];
+        ((f32 *)v)[2] = c[2];
+        ((f32 *)v)[3] = 1.0f;
+        func_003201E0(v, a + 0x10, v);
+        p = (f32 *)(e + (*(s32 *)(b + 0x10) + 0xA0));
+        p[0] = ((f32 *)v)[0];
+        p[1] = ((f32 *)v)[1];
+        p[2] = ((f32 *)v)[2];
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025D9D0);
 
