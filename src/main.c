@@ -19373,7 +19373,66 @@ s32 func_00145E58(void) {
     return D_004B0D64;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00145E68);
+typedef struct S_00145E68 { u8 pad0[0xBC]; s32 xBC; u8 padC0[0x6C]; s32 x12C; s32 x130; s32 x134; } S_00145E68;
+extern s32 D_004B131C;
+
+void func_00145E68(void) {
+    S_00145E68 *p = (S_00145E68 *)func_00130A40();
+    u32 n;
+    s32 t;
+    switch (func_0031C720()) {
+    case 0:
+        n = 60;
+        break;
+    case 1:
+        n = 50;
+        break;
+    }
+    if (!((*(u32 *)((u8 *)D_004B0D18 + 0x210) >> 2) & 1)) {
+        D_004B131C++;
+        if (D_004B131C >= n) {
+            t = p->xBC;
+            if (t < 0) {
+                p->xBC = 0;
+            } else if (t < 0x36EE7F) {
+                t++;
+                p->xBC = t;
+            } else {
+                p->xBC = 0x36EE7F;
+            }
+            D_004B131C = 0;
+        }
+    }
+    if (p->x134 & 4) {
+        if (func_001460B0()) return;
+    }
+    if (p->x134 & 4) {
+        if (!func_00230CF8()) return;
+    }
+    switch (p->x134 & 3) {
+    case 1:
+        p->x130 += func_0011D4C8();
+        while (p->x130 >= n) {
+            p->x130 -= n;
+            p->x12C++;
+        }
+        break;
+    case 2:
+        if (p->x12C >= 0 && p->x130 >= 0) {
+            p->x130 -= func_0011D4C8();
+            while (p->x130 < 0) {
+                if (p->x12C > 0) {
+                    p->x12C--;
+                    p->x130 += n;
+                } else {
+                    p->x130 = 0;
+                    p->x12C = 0;
+                }
+            }
+        }
+        break;
+    }
+}
 
 void func_00146048(s32 arg0, s32 arg1) {
     D_004B1314 = arg0;
@@ -63223,7 +63282,48 @@ void func_001E0C18(s32 a, s32 b) {
     func_0031A858(func_00317880(), b, a);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E0C58);
+typedef struct { u8 pad[0x11D4]; s32 x[210]; } S_1E0C58;
+typedef struct { u8 pad[0x490]; s32 x[30]; } E_1E0C58;
+
+s32 func_001E0C58(s32 a, s32 b) {
+    s32 r = 0;
+    u8 *c = ((u8 *(*)(s32))func_001C5200)(a);
+    u8 *t = *(u8 **)(c + 0x70);
+    s32 ok = 1;
+    if (b == 6) { if (!((s8 *)c)[0xA8] || ((s8 *)c)[0x152F]) ok = 0; }
+    if (ok) { if (t && (u32)b < 0x32) {
+        s8 n;
+        c = func_001C5360(a, 0);
+        b = ((u16 *)t)[b];
+        n = 0;
+        if (b & 0x100) c[0xA9] = (n = ((s8 *)c)[0xA9] % 4) + 1;
+        if (b & 0x200) c[0xA9] = (n = ((s8 *)c)[0xA9] % 2) + 1;
+        switch (b & 0xF000) {
+        case 0x1000: {
+            u8 *g = D_0036A8D0;
+            b &= 0xFF;
+            b = (u16)(b + n);
+            if (g[0x15D4]) { if ((u32)b < 7) { if (func_001C51C8(a)) r = ((S_1E0C58 *)g)->x[b + (((s8 *)c)[0x2E] + a * 10) * 7]; } }
+            break;
+        }
+        case 0x2000: {
+            b &= 0xFF;
+            b = (u16)(b + n);
+            r = b | 0x80000000;
+            break;
+        }
+        default: {
+            u8 *e;
+            b &= 0xFF;
+            b = (u16)(b + n);
+            e = func_001C5200(c[0x15]);
+            if (e[0x50C]) { if ((u32)b < 0x1E) r = ((E_1E0C58 *)e)->x[b]; }
+            break;
+        }
+        }
+    } }
+    return r;
+}
 
 void func_001E0E40(void) {
     s32 i;
@@ -63279,7 +63379,7 @@ s32 func_001E10A0(s32 a0, s32 b) {
 INCLUDE_ASM("asm/nonmatchings/main", func_001E1110);
 
 s32 func_001E1178(u8 a, s32 b, s32 c) {
-    s32 v = func_001E0C58(a);
+    s32 v = func_001E0C58(a, b);
     if (v) { func_001E28D8(v, c);
     return -1;
     } return 0;
