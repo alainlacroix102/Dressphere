@@ -104360,7 +104360,56 @@ next:
     return p + off;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002940C0);
+typedef struct E_002940C0 { s32 w0; u8 pad4[4]; u8 b8; u8 pad9[0x17]; } E_002940C0;
+
+u8 *func_002940C0(u8 *a, u8 *p) {
+    u8 *g = *(u8 **)(a + 0x220);
+    s32 op = *(s16 *)(a + 0x21A) & 0xF000;
+    E_002940C0 *e = &((E_002940C0 *)D_00455A00)[*(u16 *)(g + 0x14)];
+    f32 v;
+    s32 k = p[2];
+    f32 *f = (f32 *)(g + k);
+    switch (op) {
+    case 0:
+        k = e->b8;
+        p += 4;
+        *f = k;
+        break;
+    case 0x1000:
+        v = *(s16 *)(p + 4);
+        *f += func_002BBBA0(v * (1.0f / 256.0f));
+        p += 6;
+        break;
+    case 0x2000:
+        *f = ((s32 (*)(s32, s32, s32, s32, s32))func_001CDCC8)(e->w0, g[0x18], 0, 0, 0);
+        p += 4;
+        break;
+    case 0x3000: {
+        s16 *t = (s16 *)(p + *(s16 *)(p + 4));
+        s32 n = *t;
+        s32 r = (s16)func_002BBB58(n);
+        s32 i;
+        if (r >= n) r = (s16)(n - 1);
+        i = r + 1;
+        p += 6;
+        t += i;
+        i = *t;
+        *f = i;
+        break;
+    }
+    case 0x4000: {
+        f32 lo = *(s16 *)(p + 4);
+        f32 x = *f;
+        v = *(s16 *)(p + 6);
+        if (x < lo) x = lo;
+        if (v < x) x = v;
+        *f = x;
+        p += 8;
+        break;
+    }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00294270);
 
