@@ -124205,7 +124205,41 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00295878);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00295AB8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00295ED0);
+typedef struct S_00295ED0 {
+    u8 pad0[0x20];
+    s32 *x20;
+    u8 pad24[4];
+    s32 x28;
+    s32 x2C;
+    u8 pad30[8];
+    u16 x38;
+    u8 pad3A[0x1E];
+    s32 x58;
+    u8 pad5C[0x4C];
+    s32 xA8;
+} S_00295ED0;
+
+extern u8 D_003830F0;
+extern u8 D_00383100[];
+extern u8 D_00383100_b[] __asm__("D_00383100");
+extern s32 D_00404BE8;
+extern S_00295ED0 *func_00295878(s32, u8 *, u8 *, u8 *, s32, s32, s32);
+s32 func_00291B70(s32, s32);
+
+void func_00295ED0(void) {
+    S_00295ED0 *s;
+    D_003830F0 = 1;
+    s = (S_00295ED0 *)D_00589350;
+    func_0029A210();
+    s = func_00295878(0, D_00383100, D_00383100_b, (u8 *)s, 0x200, 0, -1);
+    s->xA8 = func_00291B70(D_00404BE8, 0x60000);
+    s->x58 = 0;
+    s->x2C = s->x28 = D_003543C8;
+    D_003830F0 = 0;
+    func_00294828((u8 *)s, 0);
+    s->x38 = 0;
+    *s->x20 = 0;
+}
 
 s32 func_00295F80(s32 arg0) {
     s32 r = func_00295AB8(arg0 + 0x10);
