@@ -103562,7 +103562,25 @@ void func_00242218(M_00242218 *p) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00242708);
+u8 *func_00242708(s32 kind, u8 *p) {
+    u8 *r;
+    switch (kind) {
+    case 1:
+        r = func_00156498(*(u16 *)(p + 0x18), func_001CF6E8());
+        break;
+    case 2:
+        r = (u8 *)func_0023A380(0x2019);
+        break;
+    case 0:
+    case 4:
+        r = (u8 *)func_0023A380(0x2014);
+        break;
+    default:
+        r = (u8 *)func_0023A380(0x202A);
+        break;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002427A8);
 
