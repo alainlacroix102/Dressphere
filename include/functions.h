@@ -10344,4 +10344,5 @@ void func_00351248(void);
 void func_00351260(void);
 void func_003512A8(void);
 u64 func_00351330(double);
+void func_00302E88(s32, s32, s32, s32, s32, s32);
 #endif /* FUNCTIONS_H */

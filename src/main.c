@@ -113813,9 +113813,94 @@ s32 func_00302E48(s32 a, s32 b) {
     return *(s8 *)((u8 *)D_0046C7B0 + (b + (a << 6)) + 0x30);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00302E88);
+typedef struct {
+    u8 type;
+    u8 id;
+    u8 x;
+    u8 y;
+    u8 z;
+    u8 rot;
+    u8 unk6[10];
+} Room_00302E88;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003030FC);
+typedef struct {
+    u8 unk0[8];
+    s32 n;
+    u8 unkC[0x4260];
+    s32 tbl;
+    u8 unk4270[8];
+    Room_00302E88 *rooms;
+} Dun_00302E88;
+
+extern int abs(int);
+extern u8 D_0048A2A0[];
+extern u8 D_0048A2C0[];
+
+void func_00302E88(s32 x, s32 z, s32 y, s32 mask, s32 len, s32 dy) {
+    s32 sides[4];
+    s8 list[180];
+    s32 cnt = 0;
+    s32 num = 0;
+    s32 i, j;
+    u8 *e;
+
+    for (i = 0; i < 4; i++) {
+        j = mask << i;
+        sides[i] = (j & 0xF) | ((j & 0xF0) >> 4);
+        cnt += (mask >> i) & 1;
+    }
+    for (i = 0; i < 45; i++) {
+        e = (u8 *)func_002BCFF8(((Dun_00302E88 *)D_0046C7B0)->tbl, 9, i) + 0x20;
+        if (e[1] == cnt) {
+            for (j = 0; j < 4; j++) {
+                if (e[0] == sides[j]) {
+                    if (((*(s16 *)(e + 2) == len && *(s16 *)(e + 6) == 1) || (*(s16 *)(e + 2) == 1 && *(s16 *)(e + 6) == len)) && *(s16 *)(e + 4) == abs(dy) + 1) {
+                        list[num++] = i;
+                    }
+                }
+            }
+        }
+    }
+    if (num == 0) {
+        func_0033ED50(D_0048A2A0, 0xA55);
+        num = 1;
+        func_0033ED50(D_0048A2C0, x, z, mask, len, cnt);
+        list[0] = 4;
+    }
+    i = list[func_0033F888() % num];
+    ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].type = 1;
+    ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].id = i;
+    e = (u8 *)func_002BCFF8(((Dun_00302E88 *)D_0046C7B0)->tbl, 9, i) + 0x20;
+    ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].x = x;
+    if (dy < 0) {
+        ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].y = y + dy;
+    } else {
+        ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].y = y;
+    }
+    ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].z = z;
+    if (dy == 0) {
+        for (j = 0; j < 4; j++) {
+            if (e[0] == sides[j]) {
+                ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].rot = -j & 3;
+                break;
+            }
+        }
+    } else if (mask == 5) {
+        if (dy > 0) {
+            ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].rot = 1;
+        } else {
+            ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].rot = 3;
+        }
+    } else {
+        if (dy > 0) {
+            ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].rot = 0;
+        } else {
+            ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].rot = 2;
+        }
+    }
+    ((Dun_00302E88 *)D_0046C7B0)->n++;
+}
+
 
 typedef struct { u8 used; u8 type; u8 pad2[10]; s16 y; s16 x; } Ent_00303200;
 typedef struct { u8 pad0[8]; s32 count; s32 totalY; s32 totalX; u8 pad14[0x4258]; s32 res; s32 bufY; s32 bufX; Ent_00303200 *list; } Work_00303200;
