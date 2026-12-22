@@ -3930,7 +3930,105 @@ void func_00110D90(u8 * a, f32 fb) {
     } *(f32 *)((u8 *)a + 0x188) = fb;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00110E50);
+extern f32 D_00499750[];
+extern f32 D_00499788[];
+extern u64 *D_0049970C;
+
+typedef struct {
+    f32 x, y, z, w;
+} Vec00110E50;
+
+typedef union {
+    u64 d;
+    u32 w;
+} Reg00110E50;
+
+typedef struct {
+    u8 r, g, b, a;
+    f32 q;
+    Reg00110E50 reg;
+} Rgbaq00110E50;
+
+static inline void set00110E50(Vec00110E50 *v, f32 x, f32 y, f32 z, f32 w) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+    v->w = w;
+}
+
+u8 *func_00110E50(void *m, u8 *p, f32 w, f32 h, f32 y) {
+    f32 org[4];
+    f32 pad[40];
+    Vec00110E50 vec[16];
+    u8 *start = p;
+    Rgbaq00110E50 *c;
+    s32 *v;
+    s32 i;
+    s32 flag;
+    Vec00110E50 *vp = vec;
+
+    for (i = 0; i < 13; i++) {
+        set00110E50(&vp[i], D_00499750[i] * w, y, D_00499788[i] * w, 1.0f);
+    }
+    *(volatile u64 *)p = 0;
+    *(u64 * volatile *)&D_0049970C = (u64 *)p;
+    *(u64 *)p = 0x0126C00000008001;
+    *(volatile u64 *)(p + 8) = 0x4444444444444E4E;
+    p += 0x10;
+    c = (Rgbaq00110E50 *)p;
+    c->b = 0;
+    c->a = (s32)(h * 104.0f);
+    ((volatile Reg00110E50 *)&c->reg)->w = 0;
+    c->g = 0;
+    c->r = 0;
+    *(volatile u64 *)&c->reg = 1;
+    p += 0x10;
+    org[0] = 0.0f;
+    org[1] = y;
+    org[2] = 0.0f;
+    org[3] = 1.0f;
+    func_00320CD8(p, m, org, 0);
+    v = (s32 *)p;
+    if (v[0] < 0x6E70) return start;
+    if (v[0] > 0x9190) return start;
+    if (v[1] < 0x71C0) return start;
+    if (v[1] > 0x8E40) return start;
+    if ((u32)v[2] > 0x7FFFFFF) return start;
+    p += 0x10;
+    c = (Rgbaq00110E50 *)p;
+    c->b = 0;
+    ((volatile Reg00110E50 *)&c->reg)->w = 0;
+    c->g = 0;
+    c->r = 0;
+    *(u64 *)&c->reg = 1;
+    c->a = 0;
+    p += 0x10;
+    flag = 0;
+    for (i = 0; i < 13; i++) {
+        func_00320CD8(p, m, &vp[i], 0);
+        v = (s32 *)p;
+        v[3] = 0;
+        if (v[0] < 0x6E70) {
+            v[0] = 0x6E70;
+        } else if (v[0] > 0x9190) {
+            v[0] = 0x9190;
+        }
+        if (v[1] < 0x71C0) {
+            v[1] = 0x71C0;
+        } else if (v[1] > 0x8E40) {
+            v[1] = 0x8E40;
+        }
+        if ((u32)v[2] > 0x7FFFFFF) {
+            v[3] |= 0x8000;
+            flag = 1;
+        } else if (flag) {
+            v[3] |= 0x8000;
+            flag = 0;
+        }
+        p += 0x10;
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001110F0);
 
