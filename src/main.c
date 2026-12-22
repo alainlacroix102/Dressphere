@@ -138552,7 +138552,41 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002EA9F8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002EAA60);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EAAE0);
+/* union member access aliases s32, forcing the reload of idx between the two stores */
+typedef union {
+    u64 d;
+    u32 w[2];
+} Tag2EAAE0;
+
+typedef struct {
+    u8 data[0x1F00];
+} Buf2EAAE0;
+
+typedef struct {
+    s32 x0;
+    s32 x4;
+    s32 cur;
+    s32 xC;
+    s32 idx;
+    s32 pad[3];
+    Buf2EAAE0 buf[2];
+} Spr2EAAE0;
+
+typedef struct {
+    u8 head[0x20];
+    Tag2EAAE0 tag;
+    Tag2EAAE0 code;
+} Ent2EAAE0;
+
+s32 func_002EAAE0(void) {
+    s32 n = ((((Spr2EAAE0 *)0x70000000)->cur - (s32)&((Spr2EAAE0 *)0x70000000)->buf[((Spr2EAAE0 *)0x70000000)->idx]) >> 4) - 1;
+    if (n != 0) {
+        func_002EAC60();
+        ((Ent2EAAE0 *)(((Spr2EAAE0 *)0x70000000)->idx * 0x1F00 + 0x70000000))->tag.d = (u32)(n | 0x70000000) | ((u64)0x8000 << 48);
+        ((Ent2EAAE0 *)(((Spr2EAAE0 *)0x70000000)->idx * 0x1F00 + 0x70000000))->code.d = 0;
+    }
+    return n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002EAB90);
 
