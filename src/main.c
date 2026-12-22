@@ -98912,7 +98912,29 @@ void func_00238F68(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00238FD8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00239010);
+typedef struct {
+    u64 pmode;
+    u64 smode2;
+    u64 dispfb;
+    u64 display;
+    u64 bgcolor;
+} Func239010DispEnv;
+
+void func_00239010(Func239010DispEnv *env, s32 frame) {
+    FlushCache(0);
+    func_0031E538((u8 *)env, frame);
+    {
+        Func239010DispEnv *cur = &env[frame & 1];
+        u64 display = cur->display;
+        *(volatile u64 *)0x12000000 = cur->pmode | 0x8021;
+        *(volatile u64 *)0x12000070 = cur->dispfb;
+        *(volatile u64 *)0x12000090 = cur->dispfb;
+        *(volatile u64 *)0x120000A0 = display;
+        display -= 0x1000;
+        *(volatile u64 *)0x12000080 = display;
+    }
+    func_0031D4C8(0, 0);
+}
 
 typedef struct { s64 a; s64 b; } Pair64_2390C0;
 extern const Pair64_2390C0 D_00484A10;
@@ -101654,7 +101676,20 @@ s32 func_00240ED0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00240EF8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00240F78);
+typedef struct {
+    s8 c[2];
+} Str_240F78;
+
+void func_00240F78(u8 *dst, s32 a, s32 b) {
+    u8 buf[0x40];
+
+    func_0033FF08(buf, (s32)D_0037CBC8, a);
+    *(Str_240F78 *)dst = *(Str_240F78 *)D_00484BA0;
+    func_0034022C(dst, buf);
+    func_0034022C(dst, D_00484BA0);
+    func_0033FF08(buf, (s32)D_0037CB60, a, b);
+    func_0034022C(dst, buf);
+}
 
 void func_00241028(s32 a, s32 b, s32 c) {
     u8 buf[64];
