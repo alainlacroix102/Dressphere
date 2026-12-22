@@ -79538,7 +79538,164 @@ void func_00295300(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00295308);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002953A0);
+extern u8 D_004869B8[];
+extern u8 D_004869D8[];
+extern u8 D_004869F0[];
+extern u8 D_00486A08[];
+extern u8 D_00486A28[];
+extern u8 D_00486A40[];
+extern u8 D_00486A58[];
+extern u8 D_00486A78[];
+extern u8 D_00486AA0[];
+extern u8 D_00486B08[];
+extern u8 D_00486B20[];
+extern u8 D_00486B38[];
+extern u8 D_00486B58[];
+extern u8 D_00486B70[];
+extern u8 D_00486B88[];
+extern u8 D_00486BA8[];
+extern u8 D_00486BC8[];
+extern u8 D_00486BE8[];
+extern u8 D_00486C00[];
+extern u8 D_00486C18[];
+extern u8 D_00486C30[];
+extern u8 D_00486C90[];
+extern u8 D_00486CA8[];
+extern u8 D_00486CC0[];
+extern u8 D_00486CE0[];
+extern u8 D_00486D00[];
+extern u8 D_00486D20[];
+extern u8 D_00486D38[];
+
+void func_002953A0(u8 *a, s32 b) {
+    u8 *g = D_2008D88;
+    u16 v;
+    s32 n, m;
+    s16 t;
+
+    if (D_005892B0 == 0 || *(s8 *)(g + 0xA) == 0 || *(s8 *)(a + 0x211) != 0) return;
+    v = *(u16 *)b;
+    m = v & 0xE00;
+    n = v & 0x1FF;
+    t = v & 0xF000;
+    switch (n) {
+    case 0x5F:
+        switch (t) {
+        case 0x1000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_004869B8);
+            return;
+        case 0x2000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_004869D8);
+            return;
+        case 0x3000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_004869F0);
+            return;
+        case 0x5000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486A08);
+            return;
+        }
+    case 0x48:
+        switch (t) {
+        case 0x3000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486A28);
+            return;
+        case 0x4000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486A40);
+            return;
+        case 0x5000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486A58);
+            return;
+        case 0x6000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486A78);
+            return;
+        case 0x7000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486AA0);
+            return;
+        }
+    case 0x72:
+        switch (t) {
+        case 0x3000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486B08);
+            return;
+        case 0x4000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486B20);
+            return;
+        case 0x6000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486B38);
+            return;
+        }
+    case 0x8C:
+        switch (t) {
+        case 0:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486B58);
+            return;
+        case 0x4000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486B70);
+            return;
+        case 0x6000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486B88);
+            return;
+        }
+    case 0x8E:
+        switch (t) {
+        case 0:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486BA8);
+            return;
+        case 0x1000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486BC8);
+            return;
+        }
+    case 0xA1:
+        switch (t) {
+        case 0x1000:
+        case 0x2000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486BE8);
+            return;
+        case 0x3000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486C00);
+            return;
+        case 0x4000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486C18);
+            return;
+        }
+    case 0x1E:
+        if (m == 0x200) {
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486C30);
+            return;
+        }
+    case 0x97:
+    case 0x22:
+        ((s32 (*)(void *, ...))func_0034B160)(D_00486C90);
+        return;
+    case 0x35:
+        ((s32 (*)(void *, ...))func_0034B160)(D_00486CA8);
+        return;
+    case 0x4F:
+        switch (t) {
+        case 0:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486CC0);
+            return;
+        case 0x1000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486CE0);
+            return;
+        }
+    case 0xDC:
+        switch (t) {
+        case 0x1000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486D00);
+            return;
+        }
+    case 0x41:
+        switch (t) {
+        case 0x1000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486D20);
+            return;
+        case 0x2000:
+            ((s32 (*)(void *, ...))func_0034B160)(D_00486D38);
+            return;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00295878);
 
