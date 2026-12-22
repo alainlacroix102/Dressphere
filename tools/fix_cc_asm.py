@@ -277,6 +277,7 @@ def drop_frame_info(lines):
 # Functions whose original never has a volatile access in a call's delay slot (gas ignores
 # cc1's `#.set volatile`, so it moves one there).
 NO_VOLATILE_IN_SLOT = {"func_0018D968"}
+NO_VOLATILE_IN_BRANCH_SLOT = {"func_00114798"}
 
 
 def no_volatile_in_slot(lines):
@@ -291,8 +292,8 @@ def no_volatile_in_slot(lines):
         elif s == ".set\treorder":
             noreorder = False
         if s == "#.set\tnovolatile":
-            pending = cur in NO_VOLATILE_IN_SLOT
-        elif pending and not noreorder and re.match(r"jal\s", s):
+            pending = cur in NO_VOLATILE_IN_SLOT | NO_VOLATILE_IN_BRANCH_SLOT
+        elif pending and not noreorder and (re.match(r"jal\s", s) or cur in NO_VOLATILE_IN_BRANCH_SLOT and re.match(r"beq\s", s)):
             out += ["\t.set\tnoreorder", l, "\tnop", "\t.set\treorder"]
             pending = False
             continue
