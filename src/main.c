@@ -146349,7 +146349,27 @@ s32 func_002F80B8(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F80D8);
+s32 func_002F96A0(s32);
+
+typedef struct {
+    u8 pad0[0x168];
+    s32 x168;
+} S_002F80D8;
+
+s32 func_002F80D8(void) {
+    s32 i;
+    s32 n = 0;
+    s32 count = 0;
+    for (i = 0; i < 0x40; i++) {
+        if (func_001D1BA8(i) > 0) {
+            if (func_002F96A0(i) > 0) count++;
+            D_005AC858[n] = i;
+            n++;
+        }
+    }
+    ((S_002F80D8 *)D_0046B3F0)->x168 = count;
+    return n;
+}
 
 s32 func_002F8170(s32 arg0) {
     return D_005AC858[arg0];
@@ -152142,7 +152162,16 @@ void func_0030BA08(s32 arg0, f32 arg1) {
     else D_0046E958 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0030BA28);
+s32 func_0030BA28(s32 id, s8 *out) {
+    s32 n = 0;
+    s32 mask = func_001E3490();
+    s32 i;
+    for (i = 0; i < 31; i++) {
+        if ((mask >> i) & 1) out[n++] = i;
+    }
+    for (i = n; i < 31; i++) out[i] = -1;
+    return n;
+}
 
 s32 func_0030BAC0(s32 arg0, s8 *arg1, s32 arg2) {
     s32 i;
@@ -153422,7 +153451,19 @@ void func_0030FB08(u8 *a, u8 *b) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0030FDE0);
+extern u8 D_0048B028[];
+extern u8 D_0048B040[];
+
+void func_0030FDE0(void) {
+    s32 i;
+    s32 *p = D_005AD618;
+
+    for (i = 0; i < 13; i++, p++) {
+        *p = func_0030E330(i + 1, (s32)D_0048B028);
+        ((s32 (*)(s32))*(s32 *)((u8 *)func_00172340() + 8))(0);
+        func_0033ED50(D_0048B040, i, *p);
+    }
+}
 
 void func_0030FE78(void) {
     s32 i;
@@ -158106,7 +158147,34 @@ s32 func_0031D3D0(u8 *p, s32 b) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031D430);
+typedef struct {
+    s16 inter;
+    s16 pad2;
+    s32 pad4;
+    s32 unk8;
+} GParam_0031D430;
+
+void *func_0031C8F0(void);
+void func_003494E0(void);
+s64 func_00349520(void);
+
+s32 func_0031D430(s32 arg0) {
+    GParam_0031D430 *gp = (GParam_0031D430 *)func_0031C8F0();
+    s64 field;
+
+    if (gp->unk8 == 0) {
+        func_003494E0();
+        if (gp->inter == 1) {
+            return (*(volatile u64 *)0x12001000 >> 13) & 1;
+        }
+    } else {
+        field = (func_00349520() >> 13) & 1;
+        if (gp->inter == 1) {
+            return field;
+        }
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031D4C8);
 
