@@ -74616,7 +74616,56 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00204398);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00204550);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002046F0);
+extern u16 D_0036C204[];
+s32 func_002041D8();
+
+typedef struct {
+    u16 flag_002046F0;
+    u16 id;
+} Ent002046F0;
+
+static inline Ent002046F0 *get002046F0(s32 x, s32 v) {
+    u8 *p = (u8 *)func_001CE858(v, 0);
+    Ent002046F0 *e = 0;
+    if (p) {
+        e = (Ent002046F0 *)(p + 0x18);
+        if (func_001C51B8(x)) e = (Ent002046F0 *)(p + 0x28);
+    }
+    return e;
+}
+
+s32 func_002046F0(s32 n, s32 *out, s32 check) {
+    s32 x;
+    s32 y;
+    s32 cnt = 0;
+    u16 *list = D_0036C204;
+    s32 i;
+    s32 num = 2;
+    s32 j;
+    Ent002046F0 *e;
+    x = func_001D0968();
+    y = -1;
+    if (check) y = func_001FF750(x);
+    for (i = 0; i < 2; i++) {
+        e = get002046F0(x, func_001D3BD0(x, i));
+        if (e) {
+            for (j = 0; j < num; j++) {
+                s32 id = e[j].id;
+                s32 flag = e[j].flag_002046F0;
+                if (id) {
+                    s32 r = func_002041D8(x, flag, y);
+                    s32 ok = func_002042E0(id, list, cnt);
+                    if (r && ok && cnt < 0x10) {
+                        list[cnt++] = id;
+                    }
+                }
+            }
+        }
+    }
+    for (; cnt < 0x10; cnt++) list[cnt] = 0xFF;
+    if (out) *out = 0x10;
+    return (s32)list;
+}
 
 extern u16 D_0036C204[];
 s32 func_002041D8();
