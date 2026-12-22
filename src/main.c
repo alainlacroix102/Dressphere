@@ -97193,7 +97193,102 @@ void func_00312950(f32 *d, s32 *s) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00312990);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00312B10);
+extern void func_00320D40(f32 *, f32 *, f32 *, f32);
+
+void func_00312B10(f32 *out, f32 *from, f32 *to) {
+    f32 dir[4];
+    f32 cur[4];
+    s32 ip[4];
+    s32 last[4];
+    f32 a[4];
+    f32 b[4];
+    f32 c[4];
+    f32 da[4];
+    f32 db[4];
+    f32 kx = 0.0f;
+    f32 kz = 0.0f;
+    f32 zero = 0.0f;
+    f32 dx;
+    f32 dz;
+    f32 step;
+    f32 len;
+    f32 t;
+    f32 d0;
+    f32 d1;
+    f32 d2;
+    f32 dotA;
+    f32 dotB;
+
+    out[3] = 0.0f;
+    dx = to[0] - from[0];
+    dz = to[2] - from[2];
+    last[2] = -1;
+    last[1] = -1;
+    last[0] = -1;
+    if (dx != 0.0f) kz = dz / dx;
+    if (dz != 0.0f) kx = dx / dz;
+    len = func_0030D410((u8 *)to, (u8 *)from) + (step = 15.0f);
+    func_00320410((s32 *)dir, (s32)to, (s32)from);
+    dir[1] = zero;
+    t = zero;
+    func_003202A0((s32)dir, (s32)dir);
+    for (; t < len; t += step) {
+        func_00320440(cur, dir, t);
+        func_003203F8((s32)cur, (s32)cur, from);
+        func_003128F8(ip, cur);
+        if (func_002FE0F8(ip[0], ip[2]) <= 0 || cur[0] < 0.0f || cur[2] < 0.0f) {
+            last[0] = last[0] < ip[0] ? ip[0] : last[0];
+            last[2] = last[2] < ip[2] ? ip[2] : last[2];
+            func_00312950(out, last);
+            if (dx != 0.0f && dz != 0.0f) {
+                a[2] = kz * (out[0] - from[0]) + from[2];
+                b[0] = kx * (out[2] - from[2]) + from[0];
+                a[1] = 0.0f;
+                a[3] = 1.0f;
+                a[0] = out[0];
+                b[1] = 0.0f;
+                b[2] = out[2];
+                b[3] = 1.0f;
+                d0 = func_0030D410((u8 *)cur, (u8 *)from);
+                d1 = func_0030D410((u8 *)a, (u8 *)from);
+                d2 = func_0030D410((u8 *)b, (u8 *)from);
+                func_00320410((s32 *)da, (s32)a, (s32)from);
+                func_00320410((s32 *)db, (s32)b, (s32)from);
+                db[1] = 0.0f;
+                da[1] = 0.0f;
+                dotA = func_00320278(da, dir);
+                dotB = func_00320278(db, dir);
+                if (d0 < d1 || dotA < 0.0f) {
+                    func_00320488(out, b);
+                } else if (d0 < d2 || dotB < 0.0f) {
+                    func_00320488(out, a);
+                } else {
+                    if (d2 < d1) {
+                        func_00320488(c, a);
+                        func_00320488(a, b);
+                        func_00320488(b, c);
+                    }
+                    func_00320D40(c, a, b, 0.5f);
+                    func_003128F8(last, c);
+                    if (func_002FE0F8(last[0], last[2]) <= 0 || c[0] < 0.0f || c[2] < 0.0f) {
+                        func_00320488(out, a);
+                    } else {
+                        func_00320488(out, b);
+                    }
+                }
+            } else if (dx == 0.0f) {
+                out[0] = from[0];
+            } else if (dz == 0.0f) {
+                out[2] = from[2];
+            }
+            out[3] = 1.0f;
+            break;
+        }
+        last[0] = ip[0];
+        last[1] = ip[1];
+        last[2] = ip[2];
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00312F30);
 
