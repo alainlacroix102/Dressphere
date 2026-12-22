@@ -4644,7 +4644,7 @@ s32 func_001CA928(s32, s32, s32, u32);
 s16 *func_001CAA80(s32, s32);
 s32 func_001CAB08(s32, s32);
 s32 func_001CAD08(s32, s32, s32);
-void func_001CAD68(s32);
+s32 func_001CAD68(s32);
 void func_001CAE78(void);
 void func_001CB628(void);
 s32 func_001CB840(s32);

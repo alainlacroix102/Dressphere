@@ -56567,7 +56567,46 @@ s32 func_001CAD08(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001CAD20);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CAD68);
+typedef struct {
+    u8 pad0[0xAC];
+    u8 unkAC[0x18];
+    u8 unkC4[0x18];
+    u8 padDC[0x1C];
+    s32 unkF8;
+    u8 padFC[0x60];
+    u8 unk15C[0x18];
+} T_001CAD68;
+
+extern s32 func_001D86E0(s32);
+
+s32 func_001CAD68(s32 id) {
+    T_001CAD68 *p = (T_001CAD68 *)(func_001C5200(id) + 0x110);
+    s32 mask = p->unkF8;
+    s32 n = 0;
+    u8 *c = p->unk15C;
+    s32 i;
+    s32 x;
+
+    for (i = 0; i < 0x18; i++) {
+        x = func_001D86E0(i);
+        if (!(x & 0x200)) {
+            x = p->unkAC[i];
+            if (x == 0xFF) {
+                n++;
+                mask &= ~(1 << i);
+            }
+        }
+    }
+    p->unkF8 = mask;
+    for (i = 0; i < 0x18; i++) {
+        x = p->unkC4[i];
+        if (x == 0xFF) {
+            n++;
+            c[i] = 0;
+        }
+    }
+    return n;
+}
 
 // MATCH (needs tools/fix_cc_asm.py treating b like j/jal/jr)
 extern u8 D_0051B870[];
