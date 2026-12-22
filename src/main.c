@@ -5820,7 +5820,30 @@ void func_00113DA8(void) {
     func_00113D70();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00113DB0);
+typedef struct {
+    u8 pad0[0xC];
+    f32 unkC;
+    u8 pad10[0xC];
+    f32 unk1C;
+    u8 pad20[8];
+    u8 unk28;
+    u8 pad29[7];
+} E_00113DB0;
+
+extern E_00113DB0 *D_004997FC_00113DB0 __asm__("D_004997FC");
+
+void func_00113DB0(s32 n) {
+    s32 i;
+
+    func_00113DA8();
+    D_004997FC_00113DB0 = (E_00113DB0 *)func_00126F68(n * 0x30, 5, (s32)D_00479A30, 0x5BD);
+    D_00499800 = n;
+    for (i = 0; i < n; i++) {
+        D_004997FC_00113DB0[i].unk28 = 0;
+        D_004997FC_00113DB0[i].unkC = 1.0f;
+        D_004997FC_00113DB0[i].unk1C = 1.0f;
+    }
+}
 
 void func_00113E50(s32 i, s32 fl, f32 x, f32 y, f32 z) {
     f32 *p = (f32 *)(*(u8 **)D_004997FC + i * 0x30);
@@ -8691,7 +8714,20 @@ f32 func_0011D748(s32 i) {
     } return 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011D7C0);
+extern u8 D_0049A330;
+extern f32 D_0049A334;
+
+void func_0011D7C0(s32 arg0, f32 arg1) {
+    D_0049A330 = arg0;
+    arg1 = arg1 * 3.141592f / 180.0f;
+    while (3.141592f < arg1) {
+        arg1 -= 6.283184f;
+    }
+    while (arg1 < -3.141592f) {
+        arg1 += 6.283184f;
+    }
+    D_0049A334 = arg1;
+}
 
 void func_0011D860(void) {
     D_0049A2FC = func_00123798();
@@ -12628,7 +12664,27 @@ s32 func_00129928(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00129950);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001299E8);
+extern u8 D_02004A1C;
+extern u8 D_02004A20;
+extern u8 D_02004A24;
+extern u8 D_02004A28;
+extern u8 D_02004A2C;
+
+void func_001299E8(s32 a, s32 b) {
+    if (b != 0) {
+        D_00358D98 = a;
+        D_00358D90 = b;
+        D_0049B428 = 1;
+        D_00358D94 = 3;
+        D_00358D9C = 0;
+        D_00358DA0 = 0;
+        D_0049B430[0] = D_02004A28;
+        D_0049B430[1] = D_02004A2C;
+        D_0049B430[2] = D_02004A1C;
+        D_0049B430[3] = D_02004A20;
+        D_0049B430[4] = D_02004A24;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00129A88);
 
