@@ -64183,7 +64183,138 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00238FD8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00239010);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002390C0);
+typedef struct { s64 a; s64 b; } Pair64_2390C0;
+extern const Pair64_2390C0 D_00484A10;
+extern u8 D_00484A20[];
+extern u8 D_00484A28[];
+extern s32 D_0037C9B4;
+extern s32 D_0037C9B8;
+extern s32 D_0037C9BC;
+extern u32 D_0037C948;
+
+void func_00235BE0();
+void func_001563A0();
+void func_00238AE0();
+s32 func_00238A50();
+void func_00239010();
+void func_00291388();
+void func_002180A0();
+void func_00238878();
+void func_00217D50();
+void func_00220868();
+void func_002B9D50();
+void func_00291470();
+void func_002390C0(s32 arg0) {
+    Pair64_2390C0 name;
+    u8 unused[0x80];
+    s32 h;
+    s32 mode;
+    s32 sub;
+    name = D_00484A10;
+    D_0053F958 = arg0;
+    mode = arg0 & 0xFFFF0000;
+    D_0037C9B4 = 0;
+    D_0037C9B8 = 0;
+    sub = arg0 & 0xFFFF;
+    D_0037C9BC = 0;
+    func_00100398(&h);
+    if (mode != 0x10000) {
+        func_00231A08(h);
+        func_00238D80();
+        func_00219758(0x1B00000, 0x2100, 0x1B, 0, 0, 0x200, 0x1A0);
+    }
+    D_00540FD8 = 0;
+    func_00238AC0(0);
+    func_00237C40(0);
+    func_00237C50(0);
+    func_002373C8(0);
+    func_002373D8(0);
+    func_00230C60();
+    ((void (*)(void))func_00235BE0)();
+    ((void (*)(s32))func_001563A0)(arg0);
+    ((void (*)(s32, s32))func_00238A10)(mode, sub);
+    ((void (*)(s32, s32))func_00238AE0)(mode, sub);
+    *(volatile s32 *)0x10000010 = 0x83;
+    *(volatile s32 *)0x10000000 = 0;
+    D_0037C948 = 0;
+    while (((s32 (*)(void))func_00238A50)()) {
+        D_0037C9C0++;
+        D_0053F8F4++;
+        if (*(u8 *)&D_0037C94C == 0) {
+            func_00315440(0);
+            *(volatile s32 *)0x10000000 = 0;
+            func_0015DC38(D_0053F8F4);
+        } else {
+            if (func_0023A0B8() == 1) {
+                func_00220608(0x190, 5);
+                if (D_0037C948 < *(volatile u32 *)0x10000000) D_0037C948 = *(volatile u32 *)0x10000000;
+                ((void (*)(u8 *, ...))func_002207C0)(D_00484A20, *(volatile s32 *)0x10000000);
+                func_002206D8(2);
+                ((void (*)(u8 *, ...))func_002207C0)(D_00484A28, D_0037C948);
+                func_002206D8(0);
+            }
+            func_00315440(2);
+            *(volatile s32 *)0x10000000 = 0;
+            func_0015DC38(D_0053F8F4);
+            func_0015DC38(1);
+        }
+        {
+            void *p = func_00100398(&h);
+            ((void (*)(void *, s32))func_00239010)(p, D_0053F8F4);
+        }
+        ((void (*)(void))func_00291388)();
+        func_0021E670();
+        func_00230D38();
+        func_00230D48();
+        func_00174FC0();
+        func_0015DD18();
+        func_00235D28();
+        func_00212740();
+        func_002387B8();
+        D_0053F8EC += D_0053F8F0;
+        if (D_0053F8EC < 0) D_0053F8EC = 0;
+        if (D_0053F8EC > 0x80) D_0053F8EC = 0x80;
+        func_00231538();
+        ((void (*)(void))func_002180A0)();
+        func_00219C48();
+        if (mode != 0x10000) {
+            func_00219D60();
+            func_0031D4C8(0, 0);
+            func_002318E0(0x80);
+            func_0031D4C8(0, 0);
+        }
+        if (func_0023A030(2)) func_002EB2B8();
+        ((void (*)(void))func_00238878)();
+        if (func_0023A030(2)) {
+            func_00236AE0();
+            func_00236B28(3);
+        }
+        func_002315A0();
+        ((void (*)(void))func_00217D50)();
+        ((void (*)(void))func_00220868)();
+        if (D_00540FD8 != 0 && mode != 0x10000) {
+            func_0031D4C8(0, 0);
+            func_002318E0(D_00540FD8);
+            func_0031D4C8(0, 0);
+        }
+        D_00540FD8 += D_00540FD4;
+        if (D_00540FD8 < 0) D_00540FD8 = 0;
+        if (D_00540FD8 > 0x80) D_00540FD8 = 0x80;
+        ((void (*)(void))func_002B9D50)();
+        ((void (*)(void))func_00291470)();
+    }
+    func_00237750();
+    func_00238968();
+    func_00156368();
+    func_0031D4C8(0, 0);
+    if (mode != 0x10000) {
+        func_00238EF8();
+        func_00219730(0x1B00000, 0x2100, 0x1B, 0, 0, 0x200, 0x1A0);
+    }
+    func_0031D4C8(0, 0);
+    func_0031D4C8(0, 0);
+    func_00315440(0);
+}
 
 s32 func_00239538(void) {
     return D_0053F8F4;
