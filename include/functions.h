@@ -9697,7 +9697,7 @@ void func_00320798(s32, s32, f32 *);
 void func_00320810(void *, void *, void *, void *);
 void func_003208C0(void *, void *, void *, void *);
 void func_00320980(u8 *, s32, s32, s32, s32);
-void func_003209E8(f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_003209E8(f32 *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_00320AF0(s32, f32 *, s32, f32, f32, f32);
 void func_00320CD8(void *, void *, void *, s32);
 void func_00320D20(f32 *, f32 *);
