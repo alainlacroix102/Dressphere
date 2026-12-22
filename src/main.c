@@ -22037,7 +22037,18 @@ s32 func_00147AB8(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00147AE0);
+s32 func_00147AE0(u8 *ev) {
+    s32 total = func_00148780(ev);
+    s32 a = func_00148788(ev);
+    s32 b = func_00148790(ev);
+    s32 c = func_00148798(ev);
+    s32 end = func_001487C0(ev);
+    s32 extra = end - total;
+    total = total - (b + a + c);
+    extra *= 0x30;
+    c *= 0x558;
+    return total * 0xB98 + a * 0x5B8 + b * 0x2E8 + c + extra;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00147BA0);
 
@@ -111843,7 +111854,22 @@ void func_0025DF08(u8 *arg0, u8 *arg1) {
     *(s16 *)(p + 0x2) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025DF28);
+void func_0025DF28(u8 *a, u8 *b, s32 c) {
+    f32 v[4];
+    if (*(u32 *)(b + 0xC) != 0xFFFFFFFF) { u8 *t = *(u8 **)(D_00556610 + 0x3C) + *(s32 *)(b + 0xC) * 16;
+    u8 *e;
+    f32 *d;
+    if (t == 0) e = 0;
+    else { e = func_00258568(D_00556610, t);
+    if (e == 0) return;
+    *(u8 **)(e + 4) = a;
+    } ((s32 (*)(f32 *, s32, s32, s32))func_0028E060)(v, (s32)a, c, 2);
+    d = (f32 *)(e + (*(s32 *)(b + 0x10) + 0xA0));
+    d[0] = v[0];
+    d[1] = v[1];
+    d[2] = v[2];
+    };
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025DFE8);
 
@@ -123595,7 +123621,36 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00297FD8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00298080);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00298268);
+typedef struct {
+    s32 w0;
+    u8 pad4[0xA];
+    u16 hE;
+    u8 pad10[0x10];
+} Ent_00298268;
+
+s32 func_00298268(s32 id) {
+    s32 i;
+    s32 top;
+    Ent_00298268 *e;
+
+    top = id & 0xF0000000;
+    if (!top) {
+        for (e = (Ent_00298268 *)D_00453BB0, i = 0; i < 0xF0; i++, e++) {
+            if (e->hE == (id & 0xFF)) return i;
+        }
+        for (e = (Ent_00298268 *)D_00453BB0, i = 0; i < 0xF0; i++, e++) {
+            if (e->w0) return i;
+        }
+        return -1;
+    }
+    i = (u32)top >> 28;
+    if (i == 7) {
+        i = func_00298080(D_00459A00[id & 0xFF], 0, 0);
+    } else {
+        i = id & 0xFF;
+    }
+    return i;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00298328);
 
