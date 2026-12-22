@@ -47358,7 +47358,60 @@ void func_001B8AD0(u8 *a, u8 *b, s8 *c) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B8C10);
+typedef struct {
+    s16 mode;
+    s16 x2;
+    s16 x4;
+    s16 x6;
+    s16 x8;
+    s16 xA;
+    s16 xC;
+    s16 xE;
+} S_001B8C10;
+
+typedef struct {
+    u8 pad[0x6B0];
+    S_001B8C10 q[3];
+} C_001B8C10;
+
+typedef struct {
+    u8 pad[0x1028];
+    S_001B8C10 q[2];
+} E_001B8C10;
+
+void func_001B8C10(s32 a, s32 b, s32 c, s32 d, s32 e) {
+    s32 r = func_001B5D68(a);
+    u8 *ent;
+    u8 *ch;
+    u8 *s;
+    s32 i;
+    if (r != a) return;
+    b &= 1;
+    ent = D_00367600 + (r & 0xFF) * 0x1050;
+    ch = ent + (b * 0x750 + 0x40);
+    ch[1] = c;
+    s = ch + (((r & 0xFF00) >> 8) * 0x130 + 0xC0);
+    if (!b) {
+        ent = 0;
+    } else {
+        for (i = 0; i < 2; i++) {
+            if (!(((s8)s[7] >> (i + 3)) & 1)) {
+                ((E_001B8C10 *)ent)->q[i].mode = e;
+                ((E_001B8C10 *)ent)->q[i].xC = d;
+                ((E_001B8C10 *)ent)->q[i].xE = 0;
+            }
+        }
+    }
+    for (i = 0; i < 3; i++) {
+        if (!(((s8)s[7] >> i) & 1)) {
+            ((C_001B8C10 *)ch)->q[i].mode = e;
+            ((C_001B8C10 *)ch)->q[i].xC = d;
+            ((C_001B8C10 *)ch)->q[i].xE = 0;
+        }
+    }
+    func_001B8AD0(ent, ch, (s8 *)s);
+    s[7] = 0;
+}
 
 typedef struct {
     s16 mode;
@@ -66517,7 +66570,35 @@ s32 func_001F3C70(s32 a, s32 b, s32 c, u8 *d, s32 e) {
     } } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F3D60);
+typedef struct {
+    u8 pad0[0x42];
+    u8 def;
+    u8 pad43[0x257 - 0x43];
+    u8 n;
+    u16 id[4];
+    s8 v[4];
+} S_001F3D60;
+
+static inline s32 scale_001F3D60(s32 a, s32 b, s32 c) { return a * b / c; }
+
+s32 func_001F3D60(s32 unit, s32 id, u8 *cmd) {
+    S_001F3D60 *p = (S_001F3D60 *)(unit + 0x110);
+    s32 total = 0;
+    s32 i;
+    s32 r = *(u16 *)(cmd + 0x24) * 10000 / (p->def + 1);
+    for (i = 0; i < p->n; i++) {
+        u16 a = p->id[i];
+        s32 v = p->v[i];
+        if (id == a) {
+            total += v;
+        } else {
+            u8 *q = (u8 *)func_001CE088(a, 0);
+            if ((q[0xD] & 0xF8) && !(cmd[0xD] & 7) && cmd[0xF] == q[0xE]) total += v;
+        }
+    }
+    if (total) r = scale_001F3D60(r, 100 - func_001CAD08(total, -100, 100), 100);
+    return r;
+}
 
 s32 func_001F3EB8(s32 a) {
     if (a) { func_001F3F10((u8 *)a);
