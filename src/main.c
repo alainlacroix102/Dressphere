@@ -54759,7 +54759,26 @@ void func_001B1260(void) {
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B1268);
+typedef struct S_001B1268 {
+    u32 flags;
+    u8 pad4[8];
+    void (*tbl[40])(struct S_001B1268 *);
+    s32 idx;
+    void (*cb)(struct S_001B1268 *);
+} S_001B1268;
+
+void func_001B1268(u8 *a) {
+    S_001B1268 *p = (S_001B1268 *)a;
+    u32 flags = p->flags;
+    u32 f;
+    do {
+        p->flags = flags & 0xFFFFFFFD;
+        if (p->tbl[p->idx] != 0) p->tbl[p->idx](p);
+        f = p->flags;
+        flags = f;
+    } while (f & 2);
+    if (p->cb != 0 && !(f & 4)) p->cb(p);
+}
 
 void func_001B1300(u8 *arg0) {
     void (*fp)(void) = *(void (**)(void))(arg0 + 0xB4);
@@ -56729,7 +56748,23 @@ f32 func_001B9760(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001B9770);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B97E0);
+extern s32 D_003670A0;
+extern f32 D_00518640;
+extern u8 D_00518650[];
+
+void func_001B97E0(s32 flag, s32 m1, s32 m2, s32 v1, s32 v2, f32 z) {
+    D_003670A0 = flag & 1;
+    if (flag & 1) {
+        u8 *d;
+        func_00320498((s32)D_00367020, (void *)m1);
+        func_00320498((s32)D_00367060, (void *)m2);
+        d = D_00518650;
+        __asm__ volatile ("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r" (d), "r" (v1) : "$8", "memory");
+        d += 0x10;
+        __asm__ volatile ("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r" (d), "r" (v2) : "$8", "memory");
+        D_00518640 = z;
+    }
+}
 
 void func_001B9878(s32 a, s32 b) {
     if (func_001B5D68(a) == a) func_00121D30(b);
@@ -126313,7 +126348,42 @@ void func_002952F8(void) {
 void func_00295300(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00295308);
+typedef struct { u32 id; u8 pad4[0x17]; u8 b1B; u8 pad1C[2]; u8 b1E; u8 pad1F; } Ent_00295308;
+
+void func_00295308(s32 a) {
+    s32 k = func_0029A170(a);
+    Ent_00295308 *e;
+    s32 i;
+    u32 none;
+    u32 mask;
+    u32 type;
+    if (k < 0) return;
+    k = ((Ent_00295308 *)D_00455A00)[k].b1B;
+    e = (Ent_00295308 *)D_00455A00;
+    none = 0xFFFFFFFF;
+    do {
+        mask = 0xF0000000;
+        type = 0x10000000;
+    } while (0);
+    /* The nested do-while(0) levels weight i for register allocation. */
+    do { do { do { i = 0x1FF; } while (0); } while (0); } while (0);
+    /* goto loop: a for/while loop turns the last call into jal instead of j. */
+next:
+    do {
+        if (e->id == none) goto skip;
+        if ((e->id & mask) != type) goto skip;
+        do {
+            if (e->b1B != k) goto skip;
+        } while (0);
+    } while (0);
+    if (!(e->b1E & 0x80)) goto skip;
+    func_0029C278(e->id);
+    return;
+skip:
+    i--;
+    e++;
+    if (i >= 0) goto next;
+}
 
 extern u8 D_004869B8[];
 extern u8 D_004869D8[];
