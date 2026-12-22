@@ -47836,7 +47836,30 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00199020);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001991F8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00199CD0);
+typedef struct {
+    u8 dir : 1;
+    u8 p0 : 1;
+    u8 mod : 2;
+    u8 asp : 2;
+    u8 tte : 1;
+    u8 tie : 1;
+} Chcr_00199CD0;
+
+extern s32 func_0031EA18(s32 ch, u32 *tag, s32 qwc);
+
+void func_00199CD0(u32 *tag, s32 qwc) {
+    volatile Chcr_00199CD0 *ch;
+    func_00114AC8();
+    func_0031D4C8(0, 0);
+    ch = (volatile Chcr_00199CD0 *)func_0031E5F0(2);
+    ((void (*)(void *, s32, s32))func_0031EE90)(ch, 0, 0x100);
+    ch->dir = 1;
+    ch->tte = 1;
+    ch->tie = 0;
+    ch->mod = 0;
+    FlushCache(0);
+    func_0031EA18((s32)ch, tag, qwc);
+}
 
 void func_00199D78(u8 *p) {
     if (func_001003D8()) *(s32 *)(p + 0x55990) = 0;
@@ -50038,7 +50061,30 @@ void func_001A4C00(u8 *arg0, f32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001A4C20);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A4C48);
+void func_001A4C48(u8 *a, s32 b) {
+    u8 c = b;
+    u8 *t = *(u8 **)(a + 0x14);
+    s32 n = *(s16 *)(t + 0x10);
+    u8 *q = t + 0x20;
+    u8 *p;
+    s32 i;
+
+    while (n > 0) {
+        p = q + 0x10;
+        for (i = 0; i < *(s16 *)(q + 2); i++) {
+            p[3] = c;
+            p[7] = c;
+            p[0xB] = c;
+            if ((s8)q[1] >= 4) p[0xF] = c;
+            p += D_003664D0[(s8)q[1]];
+        }
+        n -= *(s16 *)(q + 2);
+        q = p;
+    }
+}
+
+void D_001A4CE8(void) {
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001A4CF0);
 
@@ -60527,7 +60573,22 @@ void func_001C8D10(s32 a0, s32 *x, s32 *y) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C8D80);
+void func_001C8D80(s32 a0, s32 num, f32 *out) {
+    f32 pos[4];
+    s32 id = (u8)a0;
+    s32 count = 0;
+    s32 i;
+
+    __asm__ volatile ("sq $0, 0(%0)" : : "r" (out));
+    for (i = 0; i < num; i++, id++) {
+        if (*(s8 *)(((u8 *(*)(s32))func_001C5200)(id) + 0x152C)) {
+            func_001C8998(id, (s32 *)pos);
+            count++;
+            func_001BBDD0(out, out, pos);
+        }
+    }
+    if (count > 0) func_001BC548((u128 *)out, count);
+}
 
 void func_001C8E28(s32 id, s32 i, s32 num, u128 *out) {
     u128 base[1];
