@@ -3926,7 +3926,86 @@ void func_00114E10(u16 *p) {
     D_0049982C++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00114FC8);
+void func_001200E0(void);
+
+static inline void decodeVtx(u16 *d, u16 *p) {
+    d[0] = (p[0] & 0x8000) ? p[-((p[0] & 0x7FFF) * 4) / 3] : p[0];
+    d[1] = (p[1] & 0x8000) ? p[-((p[1] & 0x7FFF) * 4) / 3 - 1] : p[1];
+    d[2] = p[2];
+    d[3] = p[3];
+}
+
+void func_00114FC8(u8 *q) {
+    u8 cur[3];
+    u16 v3[3][4];
+    u8 *h = *(u8 **)q;
+    s32 blend;
+    s32 last;
+    u8 *s = *(u8 **)(h + 0x10);
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 m;
+    u16 *p;
+    last = -1;
+    blend = 0;
+    cur[1] = 0xFF;
+    cur[2] = 0xFF;
+    cur[0] = 0xFF;
+    ((s32 (*)(s32, s32))func_0012FA08)(*(s32 *)(q + 8), *(s32 *)(q + 4));
+    for (i = 0; i < *(u16 *)(h + 6); i++, s += 0xC) {
+        if (cur[1] != s[1]) {
+            cur[1] = s[1];
+            last = -1;
+            func_001200B0(s[1]);
+        }
+        if (cur[2] != s[2]) {
+            cur[2] = s[2];
+            last = -1;
+            func_001200A0(s[2]);
+        }
+        if (cur[0] != s[0]) {
+            cur[0] = s[0];
+            func_001200D0(s[0]);
+            blend = (s[0] >> 2) & 1;
+        }
+        if (last != blend) {
+            func_001200C0(blend);
+            do { last = blend; } while (0);
+        }
+        j = 0;
+        if (s[0] & 1) {
+            u8 *e = *(u8 **)(s + 8);
+            for (; j < *(u16 *)(s + 4); j++) {
+                u8 *t;
+                p = (u16 *)(e + e[1]);
+                t = e + 4;
+                for (k = 0; k < e[2]; k++) {
+                    u8 *n;
+                    func_00114E10(NULL);
+                    n = t + k;
+                    for (m = 0; m < *n; m++) {
+                        func_00114E10(p);
+                        p += 4;
+                    }
+                }
+                e += e[0] * 16;
+            }
+        } else {
+            p = *(u16 **)(s + 8);
+            for (; j < *(u16 *)(s + 4) / 3; j++) {
+                decodeVtx(v3[0], p);
+                p += 4;
+                decodeVtx(v3[1], p);
+                p += 4;
+                decodeVtx(v3[2], p);
+                p += 4;
+                ((s32 (*)(u16 *, u16 *, u16 *))func_00120128)(v3[0], v3[1], v3[2]);
+            }
+        }
+    }
+    func_001200E0();
+}
 
 void func_00115430(s32 arg0) {
     D_00499858 = arg0;
