@@ -8120,7 +8120,27 @@ s32 func_0011C2D0(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011C460);
+extern u8 D_0047A1D0[];
+extern u8 D_0047A1D8[];
+extern u8 D_0047A1E8[];
+
+s32 func_0011C460(s32 a, s32 b, s32 c) {
+    s32 i;
+    for (i = 0; i < 0x64; i++) {
+        u8 *e = D_00499FC0[i];
+        if (*(s32 *)(e + 0xC) && *(s32 *)e == b && *(s8 *)(e + 4) == a) {
+            if (e[5]) {
+                s32 ra;
+                if (c) return -1;
+                GET_RA(ra);
+                func_0012A130(1, D_0047A1D0, D_0047A1D8, 0x9A, D_0047A1E8, ra);
+            }
+            func_0011C298((s32 *)e);
+            return 0;
+        }
+    }
+    return 1;
+}
 
 extern u8 D_0047A1D0[];
 extern u8 D_0047A1D8[];
@@ -8290,7 +8310,38 @@ void func_0011CCA0(s32 a, s32 b, s32 c) {
     func_00189D78(0, D_0047A218, D_0047A288, c, func_00106628(b), b >> 16, a == 1 ? D_0047A2C0 : a == 2 ? D_0047A2B0 : D_0047A2B8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011CDB8);
+typedef struct Slot11CDB8 {
+    s32 x0;
+    s8 x4;
+    s8 x5;
+    s8 x6;
+    s8 x7;
+    u32 x8_0 : 3;
+    u32 x8_3 : 5;
+    u32 x8_8 : 24;
+    s32 xC;
+} Slot11CDB8;
+
+void func_0011CDB8(s32 a, s32 b, s32 c) {
+    s32 i;
+retry:
+    for (i = 0; i < 100; i++) {
+        Slot11CDB8 *e = (Slot11CDB8 *)D_00499FC0[i];
+        if (!e->xC) {
+            e->x4 = a;
+            e->x7 = 0;
+            e->xC = c;
+            e->x8_0 = 4;
+            e->x8_3 = 0;
+            e->x5 = 0;
+            e->x6 = 0;
+            e->x0 = b;
+            func_00126BB8((u8 *)c, 4);
+            return;
+        }
+    }
+    if (!func_0011C2D0()) goto retry;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0011CE70);
 
@@ -11473,7 +11524,26 @@ void func_00126768(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001267C8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00126828);
+u8 *func_00126828(u8 *a) {
+    u8 *h = *(u8 **)(a - 0x10);
+    u8 *b = a - 0x10;
+    s32 n;
+    u8 *p;
+    u8 *q;
+    if (*(u32 *)(h + 0xC) & 0xF) return a;
+    n = h - b;
+    h = *(u8 **)h;
+    p = h - (n - 0x10);
+    q = p - 0x10;
+    func_0033EADC(q, b, n);
+    *(u8 **)(p - 0x10) = h;
+    *(u8 **)(q + 4) = b;
+    *(u8 **)(a - 0x10) = q;
+    *(u8 **)(h + 4) = q;
+    if ((*(u32 *)(*(u8 **)(b + 4) + 0xC) & 0xF) == 0) *(u8 **)*(u8 **)(b + 4) = *(u8 **)(a - 0x10);
+    else func_00126048(b);
+    return q + 0x10;
+}
 
 u8 *func_001268E0(u8 *a, u8 *b) {
     u8 *h = a - 0x10;

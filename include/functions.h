@@ -558,7 +558,7 @@ void func_0011C210(u8 *);
 void func_0011C288(s32);
 void func_0011C298(s32 *);
 s32 func_0011C2D0(void);
-void func_0011C460(s32, s32, s32);
+s32 func_0011C460(s32, s32, s32);
 void func_0011C5F8(void);
 void func_0011C658(void);
 void func_0011C6E8(s32, s32);
