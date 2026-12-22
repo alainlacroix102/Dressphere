@@ -612,7 +612,7 @@ p.write_text("\n".join(no_volatile_in_slot(pin_gprel_before_jump(no_fcmp_nop(no_
 
 # Functions whose original keeps the volatile `lw $4` ahead of `jal PollSema` (nop in the slot);
 # modern gas moves it into the slot.
-LW_BEFORE_POLLSEMA = {"func_00324070", "func_00324370", "func_00324688"}
+LW_BEFORE_POLLSEMA = {"func_00324AD8", "func_00324070", "func_00324370", "func_00324688"}
 
 
 def lw_before_pollsema(lines):
