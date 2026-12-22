@@ -74970,7 +74970,44 @@ s32 func_002037A0(s32 a, u32 b) {
     return bb == 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00203880);
+s32 func_00203880(s32 id, s32 kind, u8 *p, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    s32 h;
+    u8 *chr;
+    u8 *first = p;
+    s32 ret = 0;
+    s32 n = 0;
+    chr = func_001C5360(id, &h);
+    kind &= 0x3F;
+    while (p) {
+        s32 v = *(s32 *)(p + 0xB8);
+        if (kind == 1) {
+            if (!a4 || !*(s32 *)(p + 4)) {
+                u16 c = *(u16 *)(p + 0xA4);
+                s32 r = func_00203A28(v, (s32)p, func_001CE088(c, 0), c);
+                if (r == v || (r && a7)) {
+                    p[0x19] = kind;
+                    if (p[0xE] == kind) {
+                        s32 x = func_001D5318(h, c, 4);
+                        v = ((s32 (*)(s32, s32, s32, s32))func_001D5570)(h, c, x & ~r, p[0x27]);
+                        if (a6 && v) {
+                            *(s32 *)(p + 0xB8) = v;
+                            n++;
+                        }
+                    } else if (a5) {
+                        v = 0;
+                    }
+                }
+            }
+        }
+        p = (u8 *)((s32 (*)(s32, u8 *))func_001F2580)(id, p);
+        ret |= v;
+    }
+    if (n) {
+        *(s32 *)(chr + 0x1528) = ret;
+        if (a3) func_001F8398(h, first, 0);
+    }
+    return ret;
+}
 
 s32 func_00203A28(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v = 0;
@@ -107066,7 +107103,65 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0026F908);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0026F9F0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00270628);
+typedef struct {
+    u32 flags;
+    u16 time;
+    u16 frame;
+    u32 age;
+    u8 padC[4];
+    u8 vec[0x20];
+    f32 pos[4];
+    f32 vel[4];
+    u8 pad50[0x50];
+} Part270628;
+
+typedef struct {
+    s32 unk0;
+    s32 index;
+    s32 count;
+    s32 step;
+    u8 pad10[0x80];
+    f32 acc[3];
+} Emit270628;
+
+void func_00270628(u8 *a, u8 *b) {
+    Emit270628 *e = (Emit270628 *)a;
+    Part270628 *q = *(Part270628 **)(b + 0x40);
+    u8 *anim = *(u8 **)(*(u8 **)((u8 *)D_00556614 + 0x24) + e->index * 4);
+    s32 i;
+    s32 n;
+    u16 fr;
+    n = e->count;
+    for (i = 0; i < n; i++, q++) {
+        if (q->flags & 1) {
+            u8 *f = anim + (q->frame * 8 + 0x10);
+            func_003203F8((s32)q->vec, (s32)q->vec, (f32 *)(*(u8 **)(b + 0x54) + q->age * 16));
+            q->vel[0] += e->acc[0];
+            q->vel[1] += e->acc[1];
+            q->vel[2] += e->acc[2];
+            q->pos[0] += q->vel[0];
+            q->pos[1] += q->vel[1];
+            q->pos[2] += q->vel[2];
+            q->time += e->step;
+            if (q->time >= *(s16 *)(f + 2)) {
+                q->time -= *(u16 *)(f + 2);
+                fr = q->frame;
+                if ((q->frame = fr + 1) >= *(s16 *)(anim + 6)) {
+                    if (*(s8 *)(f + 4) & 0x80) {
+                        q->frame = 0;
+                    } else {
+                        q->frame = fr;
+                    }
+                    q->time = 0;
+                }
+            }
+            q->age++;
+            if (q->age >= *(u32 *)(b + 0x58)) {
+                q->flags &= 0xFFFFFFFE;
+            }
+        }
+    }
+}
 
 void func_002707D0(u8 *a0, u8 *a1, u8 *a2) {
     f32 m[4][4];
