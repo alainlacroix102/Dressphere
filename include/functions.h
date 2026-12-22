@@ -3542,7 +3542,7 @@ s32 func_0017DE38(u8 *);
 s32 func_0017DE90(u8 *);
 s32 func_0017DED0(u8 *);
 void func_0017DF20(u8 *);
-void func_0017E0E0(u8 *, void *);
+s32 func_0017E0E0(u8 *, void *);
 s32 func_0017E1D0(u8 *, s64 *);
 s32 func_0017E360(u8 *, s32, s32, s32, s32, s32, s32, s32);
 void func_0017E468(u8 *, s32, s32, s32);
