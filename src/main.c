@@ -58573,7 +58573,110 @@ u8 func_001EFEE0(u8 arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001EFF08);
+s32 func_001F0C08(s32, u8 *);
+void func_001F0438(s32, u8 *);
+
+s32 func_001EFF08(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    s32 ret = 0xFF;
+    s32 done = 0;
+    if (a2 != 0x12) {
+        s32 cmd = -1;
+        s32 kind = 0;
+        s32 arg = 0;
+        u8 *p;
+        s32 tid;
+        u8 *q;
+        s32 st;
+        s32 st2;
+        a1 &= 0xFF;
+        p = ((u8 *(*)(s32))func_001C5200)(a1);
+        if (a6) {
+            tid = *(s8 *)(p + 0xAD);
+            q = ((u8 *(*)(s32))func_001C5200)(tid);
+        } else {
+            tid = a1;
+            q = p;
+        }
+        st = func_001EFDC8(tid, 0, 0);
+        st2 = func_001EFDC8(a1, 0, 0);
+        if (p[0xC29]) st2 = 0;
+        if (!(st2 & 0xFFFFFFFB) && !func_001F0C08(a1, p + 0xC10)) {
+            done = ((s32 (*)(s32, u8 *, s32, s32))func_001F0210)(a1, p, a3, a4);
+            if (tid != a1) done = 0;
+            if (done) ret = a1;
+        }
+        if (!done) {
+            s32 mode = 0;
+            s32 bits = a5 & 8;
+            s32 flag = bits != 0;
+            s32 anim = *(s32 *)(q + 0xAE8);
+            switch (a2) {
+            case 1:
+                cmd = 0x1E;
+                kind = 3;
+                arg = 0x100;
+                break;
+            case 2: case 7: case 10: case 17:
+                if (anim == 2 && !q[0x41B]) {
+                    cmd = 2;
+                    kind = q[0xAF8];
+                    arg = 0x100;
+                }
+                break;
+            case 3:
+                mode = 2;
+                cmd = 0x17;
+                kind = 4;
+                arg = 0x100;
+                break;
+            case 4:
+                mode = 2;
+                cmd = 0x18;
+                kind = 4;
+                arg = 0x100;
+                break;
+            case 11:
+                cmd = 0x3F;
+                kind = 4;
+                arg = 0x100;
+                break;
+            case 12:
+                if (anim == 0x3F) {
+                    cmd = 3;
+                    kind = 4;
+                    arg = 0x100;
+                }
+                break;
+            case 5: case 8: case 13: case 14:
+                mode = 2;
+                if (flag) {
+                    cmd = 0x19;
+                } else {
+                    cmd = !(a4 & 8) ? 0x1A : 0x1B;
+                }
+                kind = 4;
+                arg = 0x100;
+                break;
+            case 6: case 15: case 16:
+                cmd = flag ? 0x19 : 0x1B;
+                mode = 2;
+                kind = 4;
+                arg = 0x100;
+                break;
+            }
+            if (!(st & 0xFFFFFFFD)) {
+                if (cmd >= 0 && !(a4 & 1)) {
+                    func_001F0438(tid, q);
+                    done = func_001EED48(tid, cmd, kind, arg, 0, 1, a3);
+                }
+            } else {
+                *(s32 *)(q + 0xB10) = mode;
+            }
+            if (done) ret = tid;
+        }
+    }
+    return ret;
+}
 
 s32 func_001F01A0(s32 a0, s32 b) {
     u8 a = a0;
@@ -70352,7 +70455,95 @@ void func_00228560(s32 a, s32 b, s32 c, s32 d, s32 e) {
     func_00228830(a, b, 1, c, d, 0, &x);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00228598);
+typedef union { s32 w; struct { u8 arg; u8 type; u8 pad[2]; } b; } Ent_00228598;
+
+s32 func_00228598(s32 x, s32 y, s32 a, s32 unused, s32 b, s32 pw) {
+    s32 info[8];
+    Ent_00228598 cmd[4];
+    s32 xr;
+    s32 yr;
+    u32 color;
+    u8 *e;
+    s32 n;
+    s32 flag;
+    s32 i;
+    s32 arg;
+    if (b == 0xFF) return 0;
+    xr = x + pw;
+    func_00228300(a, b, info);
+    yr = y + 3;
+    if (info[5] == 0) {
+        color = 0x80808080;
+        flag = 0;
+    } else {
+        color = 0x804B4B4B;
+        flag = 1;
+    }
+    switch (info[3]) {
+    case 1:
+    case 2:
+    case 3:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+        cmd[0].w = 0x100;
+        cmd[1].w = 0x1000;
+        cmd[2].w = 0x402;
+        n = 3;
+        break;
+    case 4:
+    case 5:
+        cmd[0].w = 0x100;
+        cmd[1].w = 0x1000;
+        cmd[2].w = 0x202;
+        n = 3;
+        break;
+    default:
+        cmd[0].w = 0x100;
+        cmd[1].w = 0x1000;
+        n = 2;
+        break;
+    }
+    e = (u8 *)func_00228040(b);
+    for (i = 0; i < n; i++) {
+        arg = cmd[i].b.arg;
+        switch (cmd[i].b.type) {
+        case 1:
+            func_0020E8A8(b, x, y, 0x80, 0x80, 0x80, 0x80);
+            x += 0x18;
+            break;
+        case 2:
+            x += 0x10;
+            func_00210060(func_001D36B0(b), xr, yr, color);
+            x += arg * 0xB;
+            break;
+        case 4:
+            if (e[0x26]) {
+                x += 0x10;
+                func_00210060(func_001FBE70(a, b), xr, yr, color);
+                x += arg * 0xB;
+            }
+            break;
+        case 5:
+            func_00210060(func_001CD9D8(a), xr, yr, color);
+            x += arg * 0xB;
+            break;
+        case 6:
+            func_00210060(func_001CD9F8(a), xr, yr, color);
+            x += arg * 0xB;
+            break;
+        case 16:
+            func_0020AAA0(func_00227E58(b), x, y, flag);
+            break;
+        }
+    }
+    return 1;
+}
 
 typedef union { s32 w; struct { u8 arg; u8 type; u8 pad[2]; } b; } CmdEnt;
 
