@@ -273,6 +273,34 @@ def drop_frame_info(lines):
     return out
 
 
+# Functions whose original never has a volatile access in a call's delay slot (gas ignores
+# cc1's `#.set volatile`, so it moves one there).
+NO_VOLATILE_IN_SLOT = {"func_0018D968"}
+
+
+def no_volatile_in_slot(lines):
+    out, noreorder, pending, cur = [], False, False, None
+    for l in lines:
+        s = l.strip()
+        m = re.match(r"\.ent\s+(\w+)", s)
+        if m:
+            cur = m.group(1)
+        if s == ".set\tnoreorder":
+            noreorder = True
+        elif s == ".set\treorder":
+            noreorder = False
+        if s == "#.set\tnovolatile":
+            pending = cur in NO_VOLATILE_IN_SLOT
+        elif pending and not noreorder and re.match(r"jal\s", s):
+            out += ["\t.set\tnoreorder", l, "\tnop", "\t.set\treorder"]
+            pending = False
+            continue
+        elif s and not s.startswith("#"):
+            pending = False
+        out.append(l)
+    return out
+
+
 p = Path(sys.argv[1])
 text = MOVE.sub(r"\1daddu\t\2,\3,$0", p.read_text())
 text = BREAK.sub(r"\1break\t0,\2", text)
@@ -401,15 +429,15 @@ def original_jtbls():
     if _jtbls is None:
         _jtbls = {}
         for f in DATA_DIR.rglob("*.s"):
-            cur, last, rest = None, None, None
+            cur, last, rest, carry = None, None, None, None
             for l in f.read_text().splitlines():
                 m = re.match(r"dlabel (jtbl_[0-9A-F]+)", l)
                 if m:
                     cur = _jtbls.setdefault(m.group(1), [])
-                    rest = None
+                    rest = carry = None
                     continue
                 if re.match(r"dlabel ", l):
-                    rest = last
+                    rest, carry = last or carry, None
                     last = None
                     continue
                 if cur is not None:
@@ -425,6 +453,8 @@ def original_jtbls():
                     if m:
                         _jtbl_rest[rest] = _jtbl_rest.get(rest, 0) + 1
                     elif l.startswith("enddlabel"):
+                        rest, carry = None, rest
+                    elif ".word" in l:
                         rest = None
                     elif re.search(r"\.word", l) and not re.search(r"\.word 0x00000000\b", l):
                         _jtbl_rest.pop(rest, None)
@@ -476,7 +506,7 @@ def map_jump_tables(lines):
             words = [re.match(r"\s+\.word\s+(\$L\d+)", b).group(1) for b in block if re.match(r"\s+\.word\s+\$L\d+", b)]
             tbl = orig[0]
             ents = original_jtbls().get(tbl, [])
-            if len(labels) == 1 and words and len(words) in (len(ents), len(ents) + _jtbl_rest.get(tbl, -1)):
+            if len(labels) == 1 and words and (len(words) == len(ents) or len(ents) < len(words) <= len(ents) + _jtbl_rest.get(tbl, 0)):
                 # (entries past a split are raw addresses: they match once the code does)
                 orig.pop(0)
                 renames[labels[0]] = tbl
@@ -575,4 +605,4 @@ def expand_lid(lines):
     return res
 
 
-p.write_text("\n".join(pin_gprel_before_jump(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_la(expand_lis(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n"))))))))))))))
+p.write_text("\n".join(no_volatile_in_slot(pin_gprel_before_jump(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_la(expand_lis(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n")))))))))))))))
