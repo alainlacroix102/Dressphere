@@ -169295,7 +169295,26 @@ u8 *func_0034BE78(s32 key, u8 *a1) {
     } return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034BEC8);
+void func_0034BEC8(u8 *bind, u8 *srv) {
+    u8 *pkt = ((u8 *(*)(u8 *))func_0034BB98)(srv);
+    s32 b = *(s32 *)(bind + 0x14);
+    s32 a = *(s32 *)(bind + 0x1C);
+    s32 s;
+    *(s32 *)(pkt + 0x1C) = a;
+    *(s32 *)(pkt + 0x14) = b;
+    *(s32 *)(pkt + 0x20) = 0x80000009;
+    s = (s32)func_0034BE78(*(s32 *)(bind + 0x20), srv);
+    if (s == 0) {
+        *(s32 *)(pkt + 0x24) = 0;
+        *(s32 *)(pkt + 0x28) = 0;
+        *(s32 *)(pkt + 0x2C) = 0;
+    } else {
+        *(s32 *)(pkt + 0x24) = s;
+        *(s32 *)(pkt + 0x28) = *(s32 *)((u8 *)s + 8);
+        *(s32 *)(pkt + 0x2C) = *(s32 *)((u8 *)s + 0x14);
+    }
+    func_0034B6F0(0x80000008, (s32)pkt, 0x40, 0, 0, 0);
+}
 
 s32 func_0034BF78(u8 *cd, s32 req, u32 mode) {
     s32 sema[6];
