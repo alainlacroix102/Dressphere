@@ -10506,7 +10506,37 @@ void func_00125268(s32 arg0) {
     D_0049B235 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00125278);
+typedef struct Blk_00125278 { struct Blk_00125278 *next; struct Blk_00125278 *prev; s32 x8; u32 f0 : 4; u32 f4 : 23; u32 f27 : 2; u32 f29 : 3; } Blk_00125278;
+typedef struct Heap_00125278 { u8 x0; u8 x1; u8 pad2[2]; s32 id; s32 size; Blk_00125278 *first; Blk_00125278 *last; Blk_00125278 *x14; } Heap_00125278;
+extern u8 D_0047A698[];
+
+void func_00125278(s32 id, u32 top, u32 end) {
+    Heap_00125278 *h = &((Heap_00125278 *)D_0049B1E8)[id];
+    Blk_00125278 *first;
+    Blk_00125278 *last;
+    func_0012A1B8(D_0047A698, top, end);
+    h->id = id;
+    top &= 0xFFFFFFFC;
+    end &= 0xFFFFFFFC;
+    first = (Blk_00125278 *)top;
+    h->first = first;
+    *(u128 *)first = 0;
+    h->last = (Blk_00125278 *)(end - 0x10);
+    first->next = h->last;
+    first->prev = 0;
+    h->size = end - top;
+    first->f0 = 0;
+    first->f27 = id;
+    last = h->last;
+    *(u128 *)last = 0;
+    last->prev = first;
+    last->next = 0;
+    last->f0 = 0xF;
+    last->f27 = id;
+    h->x1 = 1;
+    h->x0 = 0;
+    h->x14 = h->first;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00125378);
 
@@ -134841,7 +134871,63 @@ s32 func_002F8708(s32 a) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F8830);
+typedef struct {
+    s16 x0;
+    u8 pad2[6];
+    s8 ids[8];
+    s8 vals[8];
+    u8 pad18[8];
+} Row_002F8830;
+
+/* Byte-offset view of one column of a Row_002F8830 (row + column index). */
+typedef struct {
+    u8 pad0[8];
+    s8 id;
+    u8 pad9[7];
+    s8 val;
+} Col_002F8830;
+
+s32 func_002F8830(s32 a, s32 x, s32 y, s32 *out, s16 *out2) {
+    u8 *base;
+    Row_002F8830 *p;
+    Row_002F8830 *q;
+    Row_002F8830 *r;
+    Col_002F8830 *e;
+    s32 i;
+    s32 j;
+    base = (u8 *)func_002BCFF8(func_002EA780(a), 9, 0) + 4;
+    for (i = 0; i < 3; i++) out[i] = -1;
+    for (i = 0; i < 2; i++) out2[i] = -1;
+    p = (Row_002F8830 *)base;
+    r = p;
+    out[0] = x;
+    q = &p[x];
+    r += y;
+    for (i = 0; i < 8; i++) {
+        Col_002F8830 *c = (Col_002F8830 *)((u8 *)q + i);
+        if (c->id >= 0 && c->id == y) {
+            out[1] = y;
+            out2[0] = c->val;
+            return 1;
+        }
+    }
+    for (i = 0; i < 8; i++) {
+        e = (Col_002F8830 *)((u8 *)q + i);
+        if (e->id >= 0 && ((Row_002F8830 *)((s32)p + (e->id << 5)))->x0 != 0) {
+            for (j = 0; j < 8; j++) {
+                Col_002F8830 *d = (Col_002F8830 *)((u8 *)r + j);
+                if (d->id >= 0 && ((Col_002F8830 *)((u8 *)q + i))->id == d->id) {
+                    out[1] = ((Col_002F8830 *)((u8 *)q + i))->id;
+                    out2[0] = e->val;
+                    out[2] = y;
+                    out2[1] = d->val;
+                    return 2;
+                }
+            }
+        }
+    }
+    return 0;
+}
 
 s32 func_002F89E0(s32 a, s32 b) {
     ((void (*)(s32, s32))func_002F86A0)(a, b);
