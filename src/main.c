@@ -8302,7 +8302,33 @@ void func_00121768(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001217E0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00121910);
+extern u8 D_0047A510[];
+extern u8 D_0047A530[];
+void func_001217E0();
+
+void func_00121910(s32 a0) {
+    u8 *a = (u8 *)a0;
+    u8 *p = *(u8 **)(*(u8 **)(a + 0x1E0) + 0x14);
+    char buf[0x20];
+    func_0012A1B8(D_0047A510, *(s32 *)(a + 4), func_0029AAF8((s32)a));
+    if (!func_0029AAF8((s32)a)) {
+        s32 size;
+        s32 i;
+        func_00121768((s32)a);
+        size = *(s16 *)(a + 0x714) * 16;
+        for (i = 0; i < *(s16 *)(a + 0x714); i++) {
+            s32 end;
+            while ((end = size + 0x20) & 0x7F) size++;
+            size = end + (((*(s32 *)(*(u8 **)(*(u8 **)(p + 0x18) + i * 8 + 4) - 0x10) & 0x7FFF) + 2) << 4);
+        }
+        func_00125AA8(0x40);
+        *(s32 *)(a + 0x730) = func_00126F68(size, 5, (s32)D_0047A450, 0x1C8);
+        func_0033FF08(buf, (s32)D_0047A530, *(s32 *)(a + 4));
+        func_00124FF0(*(s32 *)(a + 0x730), buf, -1);
+        ((void (*)(u8 *, s32))func_001217E0)(a, 1);
+        func_00121720((s32)a, 1);
+    }
+}
 
 s32 func_00121A80(void *arg0) {
     return *(s16 *)((u8 *)arg0 + 0x714);
@@ -129434,7 +129460,42 @@ INCLUDE_ASM("asm/nonmatchings/main", func_003175B0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00317618);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00317688);
+typedef struct {
+    s16 id;
+    s16 timer;
+    s32 handle;
+} Entry317688;
+
+void func_00317688(s32 a, s32 b) {
+    s32 i;
+    s32 n;
+    Entry317688 *e;
+
+    e = (Entry317688 *)D_005B4A20;
+    for (i = 0; i < D_005B4AA8; i++, e++) {
+        if (a == 0 && e->id == b) e->timer = 0;
+        if (a == -1 && e->handle == b) e->timer = 0;
+        if (e->timer > 0) {
+            if (--e->timer <= 0) {
+                if (e->id < 0) func_003199A8(e->handle);
+                else func_0031A788(e->id);
+            }
+        }
+    }
+    e = (Entry317688 *)D_005B4A20;
+    n = D_005B4AA8;
+    for (i = 0; i < n; i++) {
+        if (e->timer <= 0) {
+            Entry317688 *d = e;
+            Entry317688 *s = e + 1;
+            s32 j;
+            for (j = i + 1; j < n; j++, d++, s++) *d = *s;
+            D_005B4AA8--;
+        } else {
+            e++;
+        }
+    }
+}
 
 void func_003177F8(s32 arg0) {
     func_00317688(0, arg0);
