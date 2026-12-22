@@ -141645,7 +141645,33 @@ void func_002FBE58(u8 *a) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FBFE0);
+typedef struct {
+    u8 pad0[8];
+    s32 count;
+} S_002FBFE0_list;
+
+typedef struct {
+    u8 pad0[0x158];
+    s32 x158;
+} S_002FBFE0_menu;
+
+s32 func_002F96A0(s32);
+
+s32 func_002FBFE0(void) {
+    s32 i;
+
+    for (i = 0; i < ((S_002FBFE0_list *)&D_005AD4F0)->count; i++) {
+        if (((S_002FBFE0_menu *)D_0046B3F0)->x158 == func_002F8170(i)) {
+            return i;
+        }
+    }
+    for (i = 0; i < ((S_002FBFE0_list *)&D_005AD4F0)->count; i++) {
+        if (func_002F96A0(func_002F8170(i)) > 0) {
+            return i;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002FC0A8);
 
@@ -150022,7 +150048,34 @@ void func_00318AA0(s32 a) {
     func_00254540(0, a & 0x7FFFFFFF, 0x3F, 0x7F);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00318AC0);
+void func_00318AC0(s32 id, void *out) {
+    u8 *buf = out;
+    s32 lo = id & 0x1F;
+    s32 mid = ((u32)id >> 6) & 0x1F;
+    u32 hi = (u32)id >> 12;
+    s32 lang = func_0031C688();
+    mid += 0x60;
+    lo += 0x60;
+    switch (lang) {
+    case 1:
+        func_0033FF08(buf, (s32)D_0048C370, hi);
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+        func_0033FF08(buf, (s32)D_0048C370, hi);
+        break;
+    case 0:
+        func_0033FF08(buf, (s32)D_0048C378, hi);
+        break;
+    }
+    buf[8] = mid;
+    buf[9] = lo;
+    buf[10] = 0;
+    func_0034022C(buf, D_0048C380);
+}
 
 u32 func_00318B88(s32 arg) {
     u32 a = arg;
