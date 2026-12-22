@@ -9654,7 +9654,7 @@ s32 func_0031E6F8(s32);
 void func_0031E708(u8 *);
 S20 *func_0031E8E0(S20 *);
 void func_0031E940(s32, s32);
-void func_0031EE90(s32, s32, s32);
+s32 func_0031EE90(s32, s32, s32);
 s32 func_0031F070(u32 *, u32);
 s32 func_0031F498();
 void func_0031F4C8(u16, u128 *);

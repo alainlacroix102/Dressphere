@@ -147249,9 +147249,104 @@ s32 func_0031EA18(s32 a0, u32 *a1, s32 size) {
     chan->chcr.STR = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031EB00);
+typedef struct {
+    u32 DIR : 1;
+    u32 p0 : 1;
+    u32 MOD : 2;
+    u32 ASP : 2;
+    u32 TTE : 1;
+    u32 TIE : 1;
+    u32 STR : 1;
+    u32 p1 : 7;
+    u32 TAG : 16;
+} Chcr31EB00;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031EBE8);
+typedef struct {
+    Chcr31EB00 chcr;
+    u32 pad04[3];
+    u32 addr;
+    u32 pad[3];
+    u32 qwc;
+} Chan31EB00;
+
+extern u8 D_0048D3D0[];
+
+s32 func_0031EB00(s32 a0, s32 a1, s32 size) {
+    Chan31EB00 *chan = (Chan31EB00 *)a0;
+    s32 timeout = 0x1000000;
+
+    while (*(volatile u32 *)&chan->chcr & 0x100) {
+        if (--timeout < 0) {
+            Chcr31EB00 c;
+            func_0033ED50(D_0048D3D0);
+            c = chan->chcr;
+            if (c.STR) {
+                Chcr31EB00 d;
+                do {
+                    d = c;
+                    d.STR = 0;
+                    c = d;
+                } while (c.STR);
+                chan->chcr = d;
+            }
+        }
+    }
+    if (chan->addr != 0xFFFFFFFF) {
+        chan->addr = a1;
+    }
+    chan->qwc = size;
+    chan->chcr.MOD = 2;
+    chan->chcr.DIR = 1;
+    chan->chcr.STR = 1;
+}
+
+typedef struct {
+    u32 DIR : 1;
+    u32 p0 : 1;
+    u32 MOD : 2;
+    u32 ASP : 2;
+    u32 TTE : 1;
+    u32 TIE : 1;
+    u32 STR : 1;
+    u32 p1 : 7;
+    u32 TAG : 16;
+} Chcr31EBE8;
+
+typedef struct {
+    Chcr31EBE8 chcr;
+    u32 pad04[3];
+    u32 addr;
+    u32 pad[3];
+    u32 qwc;
+} Chan31EBE8;
+
+extern u8 D_0048D3D0[];
+
+void func_0031EBE8(s32 a0) {
+    Chan31EBE8 *chan = (Chan31EBE8 *)a0;
+    s32 timeout = 0x1000000;
+
+    while (*(volatile u32 *)&chan->chcr & 0x100) {
+        if (--timeout < 0) {
+            Chcr31EBE8 c;
+            func_0033ED50(D_0048D3D0);
+            c = chan->chcr;
+            if (c.STR) {
+                Chcr31EBE8 d;
+                do {
+                    d = c;
+                    d.STR = 0;
+                    c = d;
+                } while (c.STR);
+                chan->chcr = d;
+            }
+        }
+    }
+    chan->qwc = 0;
+    chan->chcr.MOD = 1;
+    chan->chcr.DIR = 0;
+    chan->chcr.STR = 1;
+}
 
 typedef struct {
     u32 DIR : 1;
@@ -147327,7 +147422,51 @@ void func_0031EDA0(S_0031EDA0 *p, u32 a, s32 b) {
     p->b8 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031EE90);
+typedef struct {
+    u32 DIR : 1;
+    u32 p0 : 1;
+    u32 MOD : 2;
+    u32 ASP : 2;
+    u32 TTE : 1;
+    u32 TIE : 1;
+    u32 STR : 1;
+    u32 p1 : 7;
+    u32 TAG : 16;
+} Chcr31EE90;
+
+typedef struct {
+    Chcr31EE90 chcr;
+} Chan31EE90;
+
+extern u8 D_0048D3D0[];
+
+s32 func_0031EE90(s32 a0, s32 mode, s32 timeout) {
+    Chan31EE90 *chan = (Chan31EE90 *)a0;
+
+    if (mode == 1) {
+        return chan->chcr.STR;
+    }
+    if (timeout == 0) {
+        timeout = 0x1000000;
+    }
+    while (*(volatile u32 *)&chan->chcr & 0x100) {
+        if (--timeout < 0) {
+            Chcr31EE90 c;
+            func_0033ED50(D_0048D3D0);
+            c = chan->chcr;
+            if (c.STR) {
+                Chcr31EE90 d;
+                do {
+                    d = c;
+                    d.STR = 0;
+                    c = d;
+                } while (c.STR);
+                chan->chcr = d;
+            }
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031EF58);
 
