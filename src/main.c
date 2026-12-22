@@ -70374,7 +70374,46 @@ void func_0020EFE0(s32 a, s32 b, s32 c) {
     D_0051BE74 = func_0020EDA8(D_0051BE74, a, b, c, 0, 0x80, 0x80, 0x80, 0x80);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0020F038);
+static inline void tag_0020F038(u64 *q, u64 tag, u64 regs) {
+    q[0] = tag;
+    q[1] = regs;
+}
+
+s32 func_0020F038(s32 p, s32 mode, s32 x, s32 y) {
+    s32 q;
+    s32 u;
+    s32 v;
+
+    switch (mode) {
+    case 1:
+        u = 0xD3;
+        goto wide;
+    case 2:
+        u = 0xD3;
+        v = 0x4B;
+        break;
+    case 3:
+        u = 0xE8;
+        v = 0x4B;
+        break;
+    case 0:
+    default:
+        u = 0xE8;
+    wide:
+        v = 0x60;
+        break;
+    }
+    tag_0020F038((u64 *)p, 0x91AF400000008001, 0x43431EEEE);
+    q = func_0020D008(p + 0x10, 0x3F00, 4, 0x13, 8, 8, 1, 0, 0x2ECC, 0, 0, 0, 1);
+    q = func_0020CFB8(q, 1, 7, 0, 0, 0, 0, 0, 0);
+    q = func_0020D0F8(q, 0, 0, 0, 0, 0, 0);
+    q = func_0020CF20(q, 0, 1, 0, 1, 0x80);
+    q = (s32)func_0020D1E0((s32 *)q, 0x80, 0x80, 0x80, 0x80);
+    q = (s32)func_0020D188((s32 *)q, u, v);
+    q = (s32)func_0020D260((u32 *)q, x, y);
+    q = (s32)func_0020D188((s32 *)q, u + 0x14, v + 0x14);
+    return (s32)func_0020D260((u32 *)q, x + 0x14, y + 0x14);
+}
 
 void func_0020F1E8(s32 a, s32 b, s32 c) {
     D_0051BE74 = func_0020F038(D_0051BE74, a, b, c);
