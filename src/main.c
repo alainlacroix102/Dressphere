@@ -92989,7 +92989,20 @@ s32 func_00228040(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00228060);
+typedef struct { u8 pad[0xD]; u8 xD; u8 xE; } E_00228060;
+
+static inline s32 check_00228060(s32 a, E_00228060 *p) {
+    s32 cnt;
+    if (!((p->xD & 0xF8) == 0x10 || (p->xD & 0xF8) == 0x20 || (p->xD & 0xF8) == 8)) return 1;
+    func_00227DA8(a, p->xE, &cnt);
+    return cnt > 0;
+}
+
+s32 func_00228060(s32 a, s32 b) {
+    if (b == 0xFF) return 0;
+    if (func_001FBCA8(a, b, 0, 1) == -1) return 0;
+    return check_00228060(a, (E_00228060 *)func_00228040(b));
+}
 
 s32 func_00228108(s32 arg0, s32 arg1) {
     s32 buf[4];
