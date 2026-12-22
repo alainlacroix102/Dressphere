@@ -123787,7 +123787,52 @@ s32 func_00304A90(s32 a, s32 b) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00304AF0);
+typedef struct {
+    u8 pad0[0x28];
+    s32 unk28;
+    u8 pad2C[4];
+    u8 ch[0x40][0x40];
+    s8 attr1[0x40][0x40];
+    s8 attr2[0x40][0x40];
+} Screen_00304AF0;
+
+extern u8 D_0048A438[];
+
+s32 func_00304AF0(s32 id) {
+    u8 *src[3];
+    s32 *p;
+    s32 w;
+    s32 h;
+    s32 x;
+    s32 y;
+
+    if (D_0046C7B0 == 0) {
+        func_0033ED50(D_0048A438, 0xD4A);
+        return -1;
+    }
+    p = func_002BCFF8(*(s32 *)(D_0046C7B0 + 0x426C), 9, id + 0x2D);
+    w = p[0];
+    h = p[1];
+    src[0] = (u8 *)(p + 2);
+    src[1] = src[0] + w * h;
+    src[2] = src[1] + w * h;
+    for (y = 0; y < 0x40; y++) {
+        for (x = 0; x < 0x40; x++) {
+            (*(Screen_00304AF0 **)&D_0046C7B0)->ch[x][y] = 0x20;
+            (*(Screen_00304AF0 **)&D_0046C7B0)->attr2[x][y] = -1;
+            (*(Screen_00304AF0 **)&D_0046C7B0)->attr1[x][y] = -1;
+        }
+    }
+    for (y = 0; y < h; y++) {
+        for (x = 0; x < w; x++) {
+            (*(Screen_00304AF0 **)&D_0046C7B0)->ch[x][y] = *src[0]++;
+            (*(Screen_00304AF0 **)&D_0046C7B0)->attr2[x][y] = *src[1]++;
+            (*(Screen_00304AF0 **)&D_0046C7B0)->attr1[x][y] = *src[2]++;
+        }
+    }
+    (*(Screen_00304AF0 **)&D_0046C7B0)->unk28 = 1;
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00304C80);
 
