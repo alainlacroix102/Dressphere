@@ -65668,7 +65668,75 @@ void func_0022C450(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0022C470);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0022C4D8);
+typedef struct { s8 state; u8 kind; u8 timer; u8 timer2; u16 x; u16 y; } Ent22C4D8;
+typedef struct { Ent22C4D8 e[128]; } Tbl22C4D8;
+typedef struct { s8 v; } St22C4D8;
+extern Ent22C4D8 D_0053ECA8[];
+extern s32 D_0053F0A8;
+extern s8 D_0037C7A0[];
+extern s8 D_0037C7E0[];
+
+void func_0022C4D8(void) {
+    Tbl22C4D8 buf;
+    s32 i;
+    St22C4D8 st;
+    s32 s;
+    s32 raw;
+    func_0033EBE0((s32)&buf, 0, 0x400);
+    for (i = 0; i < 128; i++) buf.e[i].state = -10;
+    D_0053F0A8 = 0;
+    for (i = 0; i < 128; i++) {
+        raw = D_0053ECA8[i].state;
+        st.v = raw;
+        if (raw >= -9) {
+            if (raw == -2) {
+                D_0053ECA8[i].state = -1;
+                st.v = -1;
+            }
+            s = (s8)st.v;
+            if (s >= -1) {
+                if (D_0053ECA8[i].timer != 0) {
+                    D_0053ECA8[i].timer--;
+                } else {
+                    if (D_0053ECA8[i].kind < 20) {
+                        if (s == 25) {
+                            if (D_0053ECA8[i].timer2 != 0) {
+                                D_0053ECA8[i].timer2--;
+                            } else {
+                                D_0053ECA8[i].state = st.v + 1;
+                                if ((s8)(st.v + 1) >= 30) D_0053ECA8[i].state = -10;
+                                else D_0053ECA8[i].y += D_0037C7A0[(s8)(st.v + 1)];
+                            }
+                        } else {
+                            D_0053ECA8[i].state = st.v + 1;
+                            if ((s8)(st.v + 1) >= 30) D_0053ECA8[i].state = -10;
+                            else D_0053ECA8[i].y += D_0037C7A0[(s8)(st.v + 1)];
+                        }
+                    }
+                    if ((u32)(D_0053ECA8[i].kind - 20) < 20) {
+                        if (++D_0053ECA8[i].state >= 29) D_0053ECA8[i].state = -10;
+                        else D_0053ECA8[i].y += D_0037C7E0[D_0053ECA8[i].state];
+                    }
+                    if (D_0053ECA8[i].kind == 40) {
+                        if (++D_0053ECA8[i].state >= 16) D_0053ECA8[i].state = -10;
+                        else D_0053ECA8[i].y -= 2;
+                    }
+                    if (D_0053ECA8[i].kind == 41) {
+                        if (++D_0053ECA8[i].state >= 16) D_0053ECA8[i].state = -10;
+                    }
+                    if ((u32)(D_0053ECA8[i].kind - 50) < 12) {
+                        if (++D_0053ECA8[i].state >= 16) D_0053ECA8[i].state = -10;
+                        else D_0053ECA8[i].y -= 2;
+                    }
+                }
+                if (D_0053ECA8[i].state >= -2) {
+                    buf.e[D_0053F0A8++] = D_0053ECA8[i];
+                }
+            }
+        }
+    }
+    *(Tbl22C4D8 *)D_0053ECA8 = buf;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0022C838);
 
@@ -101234,7 +101302,50 @@ void func_003015B0(s32 a, void *b, s32 rot) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00301B48);
+extern void func_00301E90(s32, s32, s32, s32, s32, s32, u8 *, u8 *);
+
+void func_00301B48(u8 *reach, u8 *sum) {
+    s32 x, y, i, f;
+
+    for (x = 0; x < 64; x++) {
+        for (y = 0; y < 64; y++) {
+            *((u8 *)D_0046C7B0 + (x + (y << 6)) + 0x2030) = 0;
+            *((u8 *)D_0046C7B0 + (x + (y << 6)) + 0x3030) = 0;
+        }
+    }
+    for (x = 0; x < 64; x++) {
+        for (y = 0; y < 64; y++) {
+            if (*(s8 *)((u8 *)D_0046C7B0 + (x + (y << 6)) + 0x30) == '*') {
+                f = 0;
+                if (func_00302E48(y, x - 1) != ' ') f |= 1;
+                if (func_00302E48(y + 1, x) != ' ') f |= 2;
+                if (func_00302E48(y, x + 1) != ' ') f |= 4;
+                if (func_00302E48(y - 1, x) != ' ') f |= 8;
+                *((u8 *)D_0046C7B0 + (x + (y << 6)) + 0x2030) = f;
+                *((u8 *)D_0046C7B0 + (x + (y << 6)) + 0x3030) = 1;
+            }
+        }
+    }
+    for (i = 0; i < 25; i++) {
+        if (((Dun_003008F0 *)D_0046C7B0)->corr[i].dir == 0) {
+            if (((Dun_003008F0 *)D_0046C7B0)->corr[i].x1 == ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2) {
+                func_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
+            } else {
+                func_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m - 1, sum, reach);
+                func_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, sum, reach);
+                func_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m + 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
+            }
+        } else if (((Dun_003008F0 *)D_0046C7B0)->corr[i].dir == 1) {
+            if (((Dun_003008F0 *)D_0046C7B0)->corr[i].y1 == ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2) {
+                func_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, sum, reach);
+            } else {
+                func_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m - 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, sum, reach);
+                func_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
+                func_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m + 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00301E90);
 
@@ -101335,7 +101446,97 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00304228);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00304498);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00304738);
+extern char D_0048A3D0[];
+
+s32 func_00304738(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 count, s32 mode) {
+    s32 r;
+    s32 x, y;
+    s32 best;
+    s32 h;
+    s32 group;
+    s32 dx, dy;
+    s32 v;
+    s32 sel;
+    s32 n;
+    u8 *p;
+
+    r = 1;
+    if (type != 3) { if (type >= 4) { if (type <= 6) r = 0x40; } } else r = 3;
+    p = (u8 *)(D_0046C7B0 + id * 0x38);
+    x = *(s16 *)(p + 0x42C0);
+    y = *(s16 *)(p + 0x42C4);
+    group = *(u16 *)(p + 0x42C6) >> 12;
+    func_002FE0F8(x, y);
+    h = func_002FE0B8(x, y);
+    for (dy = -r; dy <= r; dy++) {
+        if ((u32)(y + dy) < 0x40) {
+            for (dx = -r; dx <= r; dx++) {
+                if ((u32)(x + dx) < 0x40) {
+                    if (mode != -1 && (dx != 0 || dy != 0)) {
+                        v = func_00306640(dx, dy);
+                        if (mode != 7 || (!((v - 1) & 1) && !((v + 1) & 1))) {
+                            if (v != mode) continue;
+                        }
+                    }
+                    func_002FE0F8(x, y);
+                    {
+                        s32 t = func_002FE0B8(x, y);
+                        if (check != 0 && h != t) continue;
+                    }
+                    func_0033ED50(D_0048A3D0, best, x, y);
+                    n = func_002FE228(x, y);
+                    if (n != -1) {
+                        u8 *q = (u8 *)(D_0046C7B0 + n * 0x38);
+                        s32 g = *(u16 *)(q + 0x42C6) >> 12;
+                        switch (kind) {
+                        case 1:
+                            if (g != group && (u32)g < 2) out[count++] = n;
+                            break;
+                        case 3:
+                            if (g == 7) out[count++] = n;
+                            break;
+                        case 5:
+                            if (g == 2) out[count++] = n;
+                            break;
+                        case 6:
+                            if ((u32)g < 2) out[count++] = n;
+                            break;
+                        case 0:
+                        case 2:
+                        case 4:
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (count > 0 && flag == 2) {
+        best = 0xFFFF;
+        sel = out[0];
+        for (n = 0; n < count; n++) {
+            s32 c;
+            u8 *q;
+            u8 *m;
+            s32 ax, az;
+            c = out[n];
+            m = (u8 *)(D_0046C7B0 + id * 0x38);
+            q = (u8 *)(D_0046C7B0 + c * 0x38);
+            ax = *(s16 *)(q + 0x42C0) - *(s16 *)(m + 0x42C0);
+            az = *(s16 *)(q + 0x42C4) - *(s16 *)(m + 0x42C4);
+            az = __builtin_abs(az);
+            ax = __builtin_abs(ax);
+            r = ax + az;
+            if (r < best) {
+                best = r;
+                sel = c;
+            }
+        }
+        out[0] = sel;
+        count = 1;
+    }
+    return count;
+}
 
 s32 func_00304A90(s32 a, s32 b) {
     s32 *p = func_00310760(a);
