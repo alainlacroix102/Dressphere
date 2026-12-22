@@ -133507,7 +133507,21 @@ void func_002B8D68(void) {
     func_002BB730(0x40);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B8E18);
+void func_002B8E18(s32 a0) {
+    u8 *src = D_005770F0;
+    u8 *p = (u8 *)func_002BB5F8(0x30);
+    *(u64 *)p = 0x70000002;
+    *(u64 *)(p + 0x10) = 0x1000000000008001;
+    *(u64 *)(p + 0x18) = 0xE;
+    *(u128 *)(p + 0x20) = *(u128 *)(src + 0x20);
+    if (a0 != 0) {
+        *(s32 *)(p + 0x24) = a0;
+    }
+    func_0031D4C8(0, 0);
+    func_0031E940(D_00404BDC, (s32)p | 0x80000000);
+    func_0031D4C8(0, 0);
+    func_002BB730(0x30);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B8EC0);
 
