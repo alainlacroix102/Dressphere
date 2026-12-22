@@ -3209,7 +3209,7 @@ void func_0016EB10(s32, s32);
 void func_0016EB98(void);
 void func_0016EEB0(s32);
 void func_0016EEE0(s32, s32);
-void func_0016F958(s32, s32);
+s32 func_0016F958(s32, s32);
 void func_0016FB38(s32);
 void func_0016FC40(void);
 void func_0016FE30(void);
