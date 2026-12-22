@@ -73507,7 +73507,86 @@ void func_0024DFC8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0024DFE8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0024E1A0);
+extern u8 D_005417F8[];
+extern u8 D_00485340[];
+
+typedef struct {
+    s8 x0;
+    s8 x1;
+    s8 x2;
+    s8 x3;
+    s32 x4;
+    s32 x8;
+    s32 xC;
+} E_0024E1A0;
+
+void func_0024E1A0(void *p, s32 x, s32 y, s32 n, s32 unused) {
+    f32 ang[4];
+    s8 s[16];
+    E_0024E1A0 *tbl;
+    u8 *a;
+    s32 w;
+    f32 t;
+    s32 yy;
+    u8 *b;
+    s32 i;
+
+    func_0033EBE0((s32)ang, 0, 0x10);
+    n += *(s16 *)((u8 *)p + 0x32) * 2;
+    if ((u32)n < 0x10) {
+        a = D_005417F8 + (n % 16) * 0x10;
+        w = func_002355A8(a);
+        if (func_00235598(a) / 2 + 0x800 < 0x800) {
+            t = (func_00235598(a) / 2) * 3.14159274f / 2048.0f;
+        } else {
+            t = (0x800 - func_00235598(a) / 2) * -3.14159274f / 2048.0f;
+        }
+        yy = *((u8 *)p + 0x42) == 0 ? w : y;
+        ang[0] = t;
+        tbl = ((E_0024E1A0 *(*)(void))func_0024EEA0)();
+        b = D_005417F8 + (n % 16) * 0x10;
+        if (func_00235598(b) != 0) {
+            func_0023B1C0(x, yy, (s32)ang, 6, 0, n / 2 * 0x18, 0);
+        }
+        if (tbl[n].x0 == 1) {
+            if (ang[0] > -1.57079637f && ang[0] < 1.57079637f) {
+                if (tbl[n].x3 == 1 && func_00235598(b) == 0x1000) {
+                    func_00230E48();
+                    func_002126F0(x + 2, yy + 2, 0xEC, 0x14, 3);
+                    func_00230E68();
+                }
+                func_00230E48();
+                func_002167C0(6);
+                if (!func_00218E40()) {
+                    func_0020EF50(tbl[n].x4, 0xA, 2, 0);
+                } else {
+                    func_0020EF50(tbl[n].x4, 2, 2, 0);
+                }
+                if (tbl[n].x2 == 1) {
+                    func_00215110(0xB2, 2, 8, func_002356E8());
+                } else {
+                    func_0033FF08((u8 *)s, (s32)D_00485340, tbl[n].x8, tbl[n].xC);
+                    if (!func_00218E40()) {
+                        func_00210438((s32)s, 0xEC, 5, 0x80, 0x80, 0x80, 0x80);
+                    } else {
+                        for (i = 0; s[i] != 0; i++) {
+                            if (s[i] == ' ') {
+                                s[i] = ':';
+                            }
+                            if (s[i] == '/') {
+                                s[i] = 'I';
+                            }
+                        }
+                        func_0020A970((s32)s, 0xEC, 3);
+                    }
+                }
+                func_00216880();
+                func_0023B9B8(x, yy, (s32)ang, 6);
+                func_00230E68();
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0024E580);
 
