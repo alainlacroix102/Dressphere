@@ -64872,7 +64872,107 @@ s32 func_0021AB10(s32 arg0, s32 arg1, s32 arg2) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0021AB40);
+typedef struct {
+    u16 tbp;
+    u16 x2;
+    s16 x4;
+    s16 u0;
+    s16 v0;
+    s16 u1;
+    s16 v1;
+    s16 xE;
+    s16 w;
+    s16 h;
+} Glyph0021AB40;
+
+static inline void setCell0021AB40(Glyph0021AB40 *g, s32 n, u8 w) {
+    s8 c;
+    g->h = 0x12;
+    c = w;
+    g->w = c;
+    g->u0 = n % 18 / 2 * 14;
+    g->v0 = n / 18 * 18;
+    g->u1 = g->u0 + c;
+    g->v1 = g->v0 + 0x12;
+    g->x4 = n & 1;
+}
+
+u8 *func_0021AB40(u8 *str, Glyph0021AB40 *g) {
+    s32 n = 0;
+    s32 tbp;
+    u8 *base;
+    s32 u;
+    s32 v;
+    if (D_0037BB30 == 1) {
+        if (func_00218E40()) {
+            tbp = 0x3C00;
+        } else if (func_001CF6E8()) {
+            tbp = 0x3C00;
+        } else {
+            tbp = 0x3C00;
+        }
+    } else {
+        tbp = 0x3C00;
+    }
+    if (func_00218E40() == 0 && func_001CF6E8() == 0 && (*str == 0x5C || *str == 0x5D || *str == 0x5E)) {
+        n = 10;
+        g->xE = 0;
+        g->x2 = 0x14;
+        g->tbp = tbp;
+        setCell0021AB40(g, n, n);
+        return str + 1;
+    }
+    if (*str >= 0x2C) {
+        base = (u8 *)func_00219020(func_00217630());
+        if (*str < 0x30) {
+            n = (*str++ - 0x2B) * 0xD0;
+        }
+        u = *str;
+        v = n - 0x30;
+        n = v + u;
+        g->x2 = 0x14;
+        g->tbp = tbp;
+        if ((u32)(n - 0xEA) < 0x1A) g->xE = 2;
+        else g->xE = 0;
+        setCell0021AB40(g, n, base[n]);
+        return str + 1;
+    }
+    if (*str == 0x2A || *str == 0x2B) {
+        s32 r;
+        base = (u8 *)func_00219020(1);
+        n = (str[0] - 0x2A) * 0xD0;
+        r = n - 0x30;
+        n = r + str[1];
+        g->tbp = 0x3D00;
+        g->xE = 0;
+        g->x2 = 0x14;
+        setCell0021AB40(g, n, base[n]);
+        return str + 2;
+    } else if (*str == 0x28 || *str == 0x29) {
+        s32 r;
+        base = (u8 *)func_00219020(2);
+        n = (str[0] - 0x28) * 0xD0;
+        r = n - 0x30;
+        n = r + str[1];
+        g->tbp = 0x3D00;
+        g->xE = 0;
+        g->x2 = 0x14;
+        setCell0021AB40(g, n, base[n]);
+        return str + 2;
+    } else if (*str == 0x26 || *str == 0x27) {
+        s32 r;
+        base = (u8 *)func_00219020(3);
+        n = (str[0] - 0x26) * 0xD0;
+        r = n - 0x30;
+        n = r + str[1];
+        g->tbp = 0x3D00;
+        g->xE = 0;
+        g->x2 = 0x14;
+        setCell0021AB40(g, n, base[n]);
+        return str + 2;
+    }
+    return str;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0021AE50);
 
@@ -112408,7 +112508,55 @@ s32 func_00324070(s32 *fp, s32 name) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00324370);
+/* MATCH with the LW_BEFORE_POLLSEMA rule in fix_cc_asm (try_c_local.py) */
+
+extern s32 D_00473C1C;
+extern s32 D_00473C38;
+extern s32 D_005B6550;
+extern u8 D_005B6558[];
+extern u8 D_0048D680[];
+extern u8 D_0048D6A8[];
+s32 PollSema(s32);
+void func_00323E40(void);
+
+s32 func_00324370(s32 a) {
+    s32 i;
+
+    func_00323E40();
+    if (*(volatile s32 *)&D_00473C28 != PollSema(*(volatile s32 *)&D_00473C28)) {
+        if (D_00473C10 > 0)
+            func_0034B160(D_0048D680, a, D_00473C1C);
+        return 0;
+    }
+    D_00473C1C = a;
+    ReferThreadStatus(D_005B6550, (s32 *)D_005B6558);
+    if (func_00324578(1)) {
+        SignalSema(*(volatile s32 *)&D_00473C28);
+        return 0;
+    }
+    func_0034B908(0);
+    if (D_00473C38 < 0) {
+        for (;;) {
+            if (func_0034BF78(D_00474DD0, 0x80000595, 0) < 0) {
+                if (D_00473C10 > 0)
+                    func_0034B160(D_0048D6A8);
+                i = 0x100000;
+                do {
+                    i--;
+                } while (i != -1);
+                continue;
+            }
+            if (*(s32 *)(D_00474DD0 + 0x24) != 0)
+                break;
+            i = 0x100000;
+            do {
+                i--;
+            } while (i != -1);
+        }
+        D_00473C38 = 0;
+    }
+    return 1;
+}
 
 s32 func_003244E0(void) {
     s32 v;
@@ -112424,7 +112572,55 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00324578);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00324618);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00324688);
+/* MATCH with the LW_BEFORE_POLLSEMA rule in fix_cc_asm (try_c_local.py) */
+
+extern s32 D_00473C18;
+extern s32 D_00473C48;
+extern s32 D_005B6550;
+extern u8 D_005B6558[];
+extern u8 D_0048D6E0[];
+extern u8 D_0048D708[];
+s32 PollSema(s32);
+void func_00323E40(void);
+
+s32 func_00324688(s32 a) {
+    s32 i;
+
+    func_00323E40();
+    if (*(volatile s32 *)&D_00473C2C != PollSema(*(volatile s32 *)&D_00473C2C)) {
+        if (D_00473C10 > 0)
+            func_0034B160(D_0048D6E0, a, D_00473C18);
+        return 0;
+    }
+    D_00473C18 = a;
+    ReferThreadStatus(D_005B6550, (s32 *)D_005B6558);
+    if (func_00324618(1)) {
+        SignalSema(*(volatile s32 *)&D_00473C2C);
+        return 0;
+    }
+    func_0034B908(0);
+    if (D_00473C48 < 0) {
+        for (;;) {
+            if (func_0034BF78(D_00475648, 0x80000593, 0) < 0) {
+                if (D_00473C10 > 0)
+                    func_0034B160(D_0048D708);
+                i = 0x100000;
+                do {
+                    i--;
+                } while (i != -1);
+                continue;
+            }
+            if (*(s32 *)(D_00475648 + 0x24) != 0)
+                break;
+            i = 0x100000;
+            do {
+                i--;
+            } while (i != -1);
+        }
+        D_00473C48 = 0;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003247F8);
 
