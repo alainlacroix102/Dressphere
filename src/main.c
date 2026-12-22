@@ -98322,7 +98322,7 @@ void func_002FC7D8(void);
 void func_002FC458(void);
 void func_002FC798(void);
 void func_002FB8B0(void);
-void func_002FCA28(void);
+void func_002FCA28(s32, s16 *);
 void func_002FCC08(void);
 s32 func_002FA670(s32 a0) {
     s32 x;
@@ -98764,7 +98764,29 @@ void func_002FC810(u8 *a0) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002FC930);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FCA28);
+typedef struct { s32 x0; s32 x4; s32 x8; } SP_002FCA28;
+
+void func_002FCA28(s32 a, s16 *r) {
+    s32 size[2];
+    s32 msg = func_001DF038(1, 0x106E, 0);
+
+    func_002EA878();
+    ((SP_002FCA28 *)0x70000000)->x8 = ((s32 (*)(s32, s32, s32, s32, s32, s32))func_00206B88)(((SP_002FCA28 *)0x70000000)->x8, r[0], r[1] * 0x455 / 1024, r[2], r[3] * 0x455 / 1024, 1);
+    ((SP_002FCA28 *)0x70000000)->x4 = 0;
+    func_002EA878();
+    ((SP_002FCA28 *)0x70000000)->x8 = func_002126C0(((SP_002FCA28 *)0x70000000)->x8, r[0], r[1] * 0x455 / 1024, r[2], r[3] * 0x455 / 1024, 1);
+    ((SP_002FCA28 *)0x70000000)->x4 = 0;
+    func_002EA878();
+    func_002F6628(r[0] + 8, r[1] + 8);
+    func_002EA878();
+    func_0021BC18(0, 1, 0);
+    func_0021BC48(0, 1, func_001D0160(D_0046B550));
+    func_0021B450(0, msg, (s32)&size[0], (s32)&size[1]);
+    size[0] -= 0x20;
+    size[0] = (r[2] - size[0]) / 2;
+    size[1] = (r[3] - size[1]) / 2;
+    func_002EAA60(func_0020A290(0x1F00010, 0, msg, r[0] + size[0], (r[1] + size[1]) * 0x455 / 1024));
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002FCC08);
 
