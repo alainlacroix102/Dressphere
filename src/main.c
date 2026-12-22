@@ -44140,7 +44140,27 @@ s32 func_00184168(s32 id, S64x8 *out) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00184210);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00184298);
+typedef union { s64 d; u8 b[8]; } U_184298;
+s32 func_00184298(s32 id, U_184298 *src) {
+    TD_004BBC00 *t = (TD_004BBC00 *)D_004BBC00;
+    u32 i;
+    for (i = 0; i < t->n; i++) {
+        u8 *e = (u8 *)(i * 0xC0 + (s32)t->tbl);
+        if (*(u16 *)(e + 0x84) == id) {
+            U_184298 *d = (U_184298 *)(e + 0x10);
+            d[0].d = src[0].d;
+            d[1].d = src[1].d;
+            d[2].d = src[2].d;
+            d[3].d = src[3].d;
+            d[4].d = src[4].d;
+            d[5].d = src[5].d;
+            d[6].d = src[6].d;
+            d[7].d = src[7].d;
+            return 0;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00184340);
 
