@@ -6582,7 +6582,7 @@ void func_002260C0(void);
 void func_002261F8(void);
 void func_00226200(u8 *);
 void func_00226218(void);
-void func_002267B8(void);
+s32 func_002267B8(void);
 void func_00226C90(void);
 void func_002272F8(void);
 void func_00227368(void);
