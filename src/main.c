@@ -15080,7 +15080,15 @@ f32 func_00133030(s32 a, s32 b, s32 c) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00133108);
+f32 func_00133108(s32 a, s32 b, s32 c) {
+    f32 f = func_0014A538(a, c);
+    s32 i = func_0014A470(a, c);
+    s32 j = func_0014A470(a, c);
+    c = func_0014A470(a, c);
+    j = func_001482A8((u8 **)a, j);
+    func_003165D0(func_001482A8((u8 **)a, c), j, i, f);
+    return 0.0f;
+}
 
 f32 func_001331C0(s32 a, s32 b, s32 c) {
     f32 x = func_0014A538(a, c);
