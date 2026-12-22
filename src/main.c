@@ -60020,7 +60020,55 @@ s32 func_001CA450(s32 arg0) {
     return *(s32 *)(func_001C5200(arg0) + 0x1528);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CA470);
+typedef struct {
+    s32 x0;
+    s32 x4;
+    s32 x8;
+    u8 xC;
+    u8 pad0D[0x17 - 0xD];
+    u8 x17;
+    u8 pad18[6];
+    u8 x1E[4];
+    u8 pad22[0x4A - 0x22];
+    u8 x4A;
+    u8 pad4B[0x9E - 0x4B];
+    u16 x9E;
+    u8 padA0[0xE0 - 0xA0];
+    u8 xE0[0x10];
+    u8 padF0[0x425 - 0xF0];
+    u8 x425;
+    u8 pad426[0x7C8 - 0x426];
+    s32 x7C8;
+    u8 pad7CC[0x7D9 - 0x7CC];
+    u8 x7D9;
+    u8 x7DA;
+    u8 x7DB;
+    u8 pad7DC[0x7E8 - 0x7DC];
+    s32 x7E8;
+} Unk1CA470;
+
+void func_001CA470(void *a, void *b) {
+    Unk1CA470 *s = a;
+    Unk1CA470 *d = b;
+    s32 i;
+    if (s && d) {
+        s->x17 = d->xC;
+        d->x0 = s->x0;
+        d->x8 = s->x8;
+        d->x4 = s->x4;
+        d->x4A = s->x4A;
+        for (i = 0; i < 4; i++) d->x1E[i] = s->x1E[i];
+        d->x425 = s->x425;
+        d->x7C8 = s->x7C8;
+        d->x9E = s->x9E;
+        d->x7D9 = s->x7D9;
+        d->x7DA = s->x7DA;
+        d->x7E8 = s->x7E8;
+        d->x7DB = s->x7DB;
+        __asm__ volatile ("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r" (d->xE0), "r" (s->xE0) : "$8", "memory");
+        func_001CA530((u8 *)s, (u8 *)d);
+    }
+}
 
 void func_001CA530(u8 *arg0, u8 *arg1) {
     s32 i;
