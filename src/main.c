@@ -22971,7 +22971,29 @@ s32 func_0014A4D8(s32 a, s32 sv) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0014A538);
+typedef union { f32 f; s32 i; } Val14A538;
+typedef struct { s32 n; Val14A538 v[20]; u8 type[20]; } Stack14A538;
+extern char D_0047C5B0[];
+extern char D_0047C5C8[];
+f32 func_0014A538(s32 a, s32 b) {
+    u8 *p = (u8 *)a;
+    Stack14A538 *s = (Stack14A538 *)b;
+    f32 f;
+    u8 *q;
+    s32 n = s->n;
+    if (n <= 0) {
+        func_0033ED50(D_0047C5B0, n);
+        q = func_00149F60(p, p[0x32]);
+        func_0033ED50(D_0047C5C8, *(u16 *)(p + 0x2E), func_0014A0E0(p, q));
+        func_00148040((s32)p, 2);
+        return 0.0f;
+    }
+    n--;
+    if (s->type[n] == 2) f = *(f32 *)(n * 4 + (u8 *)s + 4);
+    else f = *(s32 *)(n * 4 + (u8 *)s + 4);
+    s->n = n;
+    return f;
+}
 
 s32 func_0014A600(u8 **arg0, s32 arg1) {
     s32 r = func_001482A8(arg0, func_0014A218(arg0, arg1));
@@ -26462,7 +26484,7 @@ void func_00313290(s32, void *);
 void func_0015BE50(u8 *, u8 *);
 void func_0015E738(void);
 void func_00143770(void);
-void func_0015B4A8(u8 *);
+s32 func_0015B4A8(u8 *);
 
 void func_001533F0(void) {
     u8 buf[0x400];
@@ -29652,7 +29674,39 @@ void func_0015B3F0(s8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0015B420);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0015B4A8);
+s32 func_0015B4A8(u8 *str) {
+    s8 *p = (s8 *)str;
+    s32 value = 0;
+    s32 more;
+    u8 c;
+
+    if (p[0] == '0' && p[1] == 'x') {
+        p += 2;
+    } else if (p[0] == '$') {
+        p++;
+    }
+    more = 1;
+    do {
+        c = *p;
+        switch ((s8)(c - '0')) {
+        case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
+            value *= 16;
+            value += (s8)c - '0';
+            p++;
+            break;
+        case 17: case 18: case 19: case 20: case 21: case 22:
+        case 49: case 50: case 51: case 52: case 53: case 54:
+            value *= 16;
+            value += (c & 0xDF) - 0x37;
+            p++;
+            break;
+        default:
+            more = 0;
+            break;
+        }
+    } while (more);
+    return value;
+}
 
 u8 *func_0015B570(s32 i) {
     i = i < 0 ? 0 : (i < 8 ? i : 7);
