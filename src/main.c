@@ -11803,7 +11803,20 @@ s32 func_00126F68(s32 size, s32 b, s32 name, s32 line) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00127018);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001270B0);
+extern u8 D_0047AD50[];
+extern u8 D_0047AD58[];
+
+s32 func_001270B0(s32 size, s32 b, u8 *name, s32 line) {
+    u8 buf[0x400];
+    s32 ra;
+    s32 p;
+    SAVE_RA(ra);
+    ((s32 (*)(s32))func_00125510)(ra);
+    func_0033FF08(buf, (s32)D_0047AD50, name ? name : D_0047AD58, line);
+    p = func_00125AF0(1, 0, b + 1, size, (s32)buf);
+    func_00124FF0(p, name, line);
+    return p;
+}
 
 s32 func_00127160(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = func_00125EF0(0, arg2, arg0, arg1);
