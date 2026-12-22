@@ -21751,7 +21751,24 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001465D0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00146628);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00146680);
+s32 *func_00146680(u8 *a, s32 kind, s32 i) {
+    u8 *p = func_00146268(a);
+    u8 *r = 0;
+    if (p) {
+        switch (kind) {
+        case 0: kind = *(s32 *)(p + 0x1C); break;
+        case 1: kind = *(s32 *)(p + 0x20); break;
+        case 2: kind = *(s32 *)(p + 0x30); break;
+        case 3: kind = *(s32 *)(p + 0x34); break;
+        }
+        if (kind) {
+            u8 *base = a + kind;
+            u16 off = *(u16 *)(base + (i << 1));
+            if (off) r = base + off;
+        }
+    }
+    return (s32 *)r;
+}
 
 void *func_00146730(void *a) {
     u8 *p = func_00146268(a);
@@ -22198,7 +22215,17 @@ s32 func_001478A0(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001478C0);
+void func_001478C0(u8 *a, s32 x, s32 i, s32 v) {
+    u16 *p = (u16 *)func_001482A8((u8 **)a, x);
+    if (*(u16 **)(a + 0x44) == 0) {
+        u16 *s = func_00159B80(**(u8 **)a);
+        s32 n;
+        for (n = 0; n < 8; n++) p[n] = s[n];
+    }
+    *(u16 **)(a + 0x44) = p;
+    if (i >= 8) i = 7;
+    p[i] = v;
+}
 
 s32 func_00147970(s32 arg0) {
     return arg0 + 0x3c;
@@ -134251,7 +134278,34 @@ void func_002C0098(void) {
     func_002DB0A8(0, 0, 0, 0, 0, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002C00E0);
+extern s32 D_00405330[];
+typedef struct { u8 unk0; s8 kind; s16 count; s32 unk4[3]; } Rec_002C00E0;
+
+s32 func_002C00E0(u8 *a) {
+    u8 *p = a + 0x20;
+
+    while (1) {
+        switch (((Rec_002C00E0 *)p)->kind & 0xF0) {
+        case 0x10:
+        case 0x20:
+            return 0;
+        case 0xF0:
+            p += 0x10;
+            {
+                s32 x = *(s16 *)(a + 0x12) * 6;
+                s32 y = *(s16 *)(a + 0x14) * 6;
+                return ((p - a) + x + y + 0xF) & 0x7FFFFFF0;
+            }
+        }
+        {
+            s32 type = *(u8 *)&((Rec_002C00E0 *)p)->kind & 7;
+
+            type = D_00405330[type];
+            p += type * ((Rec_002C00E0 *)p)->count;
+            p += 0x10;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002C0198);
 
