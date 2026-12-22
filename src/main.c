@@ -115836,7 +115836,62 @@ void func_002A7170(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A71D8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A7278);
+u8 *func_00291BC8(s32, s32);
+void func_00291D30(s32, s32);
+s32 func_002C00E0();
+s32 func_002C0198();
+s32 func_002BD218();
+s32 func_002C0418();
+
+typedef struct { u8 pad[0x360]; s32 w[8]; } Obj002A7278;
+
+u8 *func_002A7278(u8 *a0, u8 *p) {
+    u8 *o = *(u8 **)(a0 + 0x220);
+    s32 w = ((Obj002A7278 *)a0)->w[o[0x1E]];
+    s32 s = (s32)func_002BCFF8(w, 4, *(u16 *)(p + 2));
+    s32 r;
+    register u64 v __asm__("$20");
+
+    switch (*(s16 *)(a0 + 0x21A) & 0xF000) {
+    case 0:
+        r = ((s32 (*)(s32, s32))func_00291BC8)(*(s32 *)(a0 + 0x3A8), ((s32 (*)(s32))func_002C00E0)(s));
+        ((void (*)(s32, s32))func_002C0198)(s, r);
+        ((void (*)(s32, s32, s32, s32))func_002BD218)(w, 4, *(s16 *)(p + 4), r);
+        p += 6;
+        break;
+    case 0x1000:
+        ((void (*)(s32, s32))func_00291D30)(*(s32 *)(a0 + 0x3A8), s);
+        p += 4;
+        break;
+    case 0x2000: {
+        u64 *q = (u64 *)func_002BCFF8(w, 2, *(s16 *)(p + 4));
+        p += 6;
+        ((void (*)(s32, u64))func_002C03F8)(s, *q);
+        break;
+    }
+    case 0x3000:
+        ((void (*)(s32, s32, s32))func_002C0418)(s, *(u16 *)(p + 4), *(u16 *)(p + 6));
+        p += 8;
+        break;
+    case 0x4000:
+        __asm__ volatile ("lh $2, 0x0(%1)\n\tlh $3, 0x4(%1)\n\tpextlh %0, $3, $2\n\tlh $2, 0x2(%1)\n\tlh $3, 0x6(%1)\n\tpextlh $2, $3, $2\n\tpextlh %0, $2, %0" : "+r" (v) : "r" (p + *(s16 *)(p + 4)) : "$2", "$3", "memory");
+        ((void (*)(s32, u64))func_002C0480)(s, v);
+        p += 6;
+        break;
+    case 0x5000:
+        ((void (*)(s32))func_00336D60)(1);
+    case 0x6000:
+        __asm__ volatile ("lh $2, 0x0(%1)\n\tlh $3, 0x4(%1)\n\tpextlh %0, $3, $2\n\tlh $2, 0x2(%1)\n\tlh $3, 0x6(%1)\n\tpextlh $2, $3, $2\n\tpextlh %0, $2, %0" : "+r" (v) : "r" (p + *(s16 *)(p + 6)) : "$2", "$3", "memory");
+        ((void (*)(s32, s32, s32, u64))func_002A74A8)(w, *(s16 *)(p + 2), *(s16 *)(p + 4), v);
+        p += 8;
+        break;
+    case 0x7000:
+        *(u16 *)(o + 0xC6) = *(u16 *)(p + 2);
+        p += 4;
+        break;
+    }
+    return p;
+}
 
 void func_002A74A8(s32 a, s32 b, s32 c, s32 d) {
     s32 i;
