@@ -98705,7 +98705,29 @@ void func_0023AD10(void) {
     func_002EB618();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023AD18);
+void func_0023AD18(s32 a, s32 b, s32 c, s32 d) {
+    s32 v[4];
+    s32 ca = (u32)a < 0x200;
+    s32 cb = (u32)b < 0x1A0;
+    s32 cc = (u32)c < 0x200;
+    s32 cd = (u32)d < 0x1A0;
+    s32 y1 = 0x19F;
+    s32 x1 = 0x1FF;
+    s32 x0 = 0;
+    s32 y0 = 0;
+    if (ca) x0 = a;
+    if (cb) y0 = b;
+    if (cc) x1 = c;
+    if (cd) y1 = d;
+    ((void (*)(s32, s32, s32, s32))func_0023A768)(a, b, c, d);
+    func_0023A840(x0, y0, x1, y1);
+    func_0023A7B0();
+    func_00239FD8(v);
+    func_002EB680(v[0]);
+    func_0023A768();
+    func_0023A840(0, 0, 0x1FF, 0x19F);
+    func_0023A7B0();
+}
 
 void func_0023ADD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0023AD18(arg0, arg1, arg0 + arg2, arg1 + arg3);
