@@ -6370,7 +6370,7 @@ s32 func_0021BE30(s32);
 s32 func_0021BE58(void);
 s32 func_0021BE78(s32);
 s32 func_0021BEA0(s32);
-s32 func_0021BEC8(void);
+s32 func_0021BEC8();
 s32 func_0021C430(s32, s32);
 void func_0021C4D8(s32, s32, s32, s32, s32);
 s32 func_0021C6B0(void);
