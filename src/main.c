@@ -51704,7 +51704,25 @@ s32 func_001A9988(void *arg0, s32 arg1) {
     return *(s32 *)((u8 *)arg0 + 0x38) + *(s32 *)((u8 *)arg0 + 0x34) * arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A99A0);
+typedef union {
+    u64 d;
+    s32 w[2];
+} Dw_001A99A0;
+
+s32 func_001A99A0(s32 arg0, s32 arg1) {
+    return *(s32 *)(arg0 + 0x38) + *(s32 *)(arg0 + 0x34) * arg1 + 0x10;
+}
+
+void func_001A99B8(u8 *arg0) {
+    s32 i;
+
+    for (i = 0; i < *(s32 *)(arg0 + 0x30); i++) {
+        Dw_001A99A0 *p = (Dw_001A99A0 *)func_001A9988(arg0, i);
+        u32 n = *(s32 *)(arg0 + 0x34) - 0x10;
+        p[1].d = 0;
+        p[0].d = (u32)((n >> 4) | 0x8000) | ((u64)0x8000 << 44);
+    }
+}
 
 void *func_001A9A40(void) {
     s32 r = func_0019F180(0xA0, (s32)D_004815C0, 0x18);
