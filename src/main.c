@@ -82926,7 +82926,59 @@ s32 func_002569C8(void) {
     return *(s32 *)((u8 *)func_00172340() + 0x30);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002569E8);
+extern u8 D_00485758[];
+extern u8 D_00556310[];
+
+s32 func_002569E8(s32 n) {
+    s8 *src = 0;
+    s32 *tbl = (s32 *)func_002569C8();
+    s8 *env;
+    s8 *pat;
+    s8 *rep;
+    s32 o;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 m;
+    if (tbl && n < tbl[0]) {
+        s32 off = tbl[n + 1];
+        if (tbl[n + 2] - off > 0) src = (s8 *)tbl + off;
+    }
+    if (!src) {
+        func_0033ED50(D_00485758);
+    } else {
+        env = (s8 *)func_00100160();
+        o = 0;
+        i = 0;
+        while (D_00556310[o] = src[i], src[i] != 0) {
+            if (src[i] == '$' && src[i + 1] == 'U' && src[i + 2] == 'S' && src[i + 3] == 'E' && src[i + 4] == 'R' && src[i + 5] == '$') {
+                if (env) {
+                    for (j = 0; D_00556310[o++] = env[j], env[j] != 0; j++);
+                    i += 5;
+                    o -= 2;
+                }
+            } else {
+                for (k = 0; k < 16; k++) {
+                    pat = (s8 *)D_00556290[k];
+                    if (pat) {
+                        rep = pat;
+                        for (j = 0; src[i + j] != 0 && pat[j] != 0 && src[i + j] == pat[j]; j++);
+                        if (pat[j] == 0) {
+                            rep = (s8 *)D_005562D0[k];
+                            for (m = 0; D_00556310[o++] = rep[m], rep[m] != 0; m++);
+                            i += j - 1;
+                            o -= 2;
+                        }
+                    }
+                }
+            }
+            i++;
+            o++;
+        }
+        src = (s8 *)D_00556310;
+    }
+    return (s32)src;
+}
 
 s32 func_00256CD0(s32 arg0) {
     s32 r = func_002569E8(*(s32 *)((u8 *)func_00172340() + 0x20) + arg0);
@@ -103620,7 +103672,103 @@ void func_002F20D8(W_002F20D8 *p) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002F2628);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F28C0);
+extern u16 D_0046BBE0[];
+extern s16 D_005AC770[];
+
+typedef struct E_002F28C0 {
+    s16 x0;
+    s16 x2;
+    u8 pad4[0xC];
+} E_002F28C0;
+
+typedef struct W_002F28C0 {
+    u8 pad0[6];
+    u8 x6;
+    u8 pad7;
+    s16 x8;
+    u8 padA[2];
+    s16 xC;
+    u8 padE[0xA];
+    s16 x18;
+    u8 pad1A[2];
+    s16 x1C;
+    u8 pad1E[2];
+    s16 x20;
+    s16 x22;
+    u8 pad24[8];
+    E_002F28C0 *x2C;
+} W_002F28C0;
+
+void func_002F28C0(W_002F28C0 *p) {
+    s32 i;
+    switch (p->x18) {
+    case 0:
+        for (i = 0; i < p->x1C + 1; i++) {
+            s32 d;
+            s32 v;
+            d = i - p->x1C + p->xC;
+            if (d >= 16) d = 15;
+            if (d < 0) d = 0;
+            if (i == 0) {
+                s32 t = D_0046BBE0[d] - 16;
+                v = p->x22 + t;
+                if (p->x22 < v) v = p->x22;
+            } else {
+                s32 t = (i - 1) * 24 + 16;
+                s32 lim;
+                v = p->x22;
+                lim = v + t;
+                v += D_0046BBE0[d];
+                if (lim < v) v = lim;
+            }
+            if (v >= p->x2C[i].x2) p->x2C[i].x2 = v;
+        }
+        p->xC++;
+        if (p->xC > p->x1C + 15) {
+            p->xC = 0;
+            p->x6 = 1;
+        }
+        break;
+    case 4:
+        for (i = 0; i < p->x1C; i++) {
+            s32 c;
+            s32 d;
+            s32 v;
+            if (p->x8 < 2) c = (u32)i < 2;
+            else if (p->x8 < 4) c = (u32)(i - 2) < 2;
+            else c = (u32)(i - 4) < 3;
+            if (c) {
+                s32 n = i + 1;
+                s32 t;
+                d = n - p->x1C + p->xC;
+                if (d >= 16) d = 15;
+                if (d < 0) d = 0;
+                t = D_0046BBE0[d] - 16;
+                v = p->x22 + t;
+                if (D_005AC770[i] < v) v = D_005AC770[i];
+                if (v >= p->x2C[i].x2) p->x2C[i].x2 = v;
+            } else {
+                d = i + 15 - p->xC;
+                if (d >= 16) d = 15;
+                if (d < 0) d = 0;
+                p->x2C[i].x0 = p->x20 - D_0046BBE0[d];
+            }
+        }
+        p->xC++;
+        if (p->xC > p->x1C + 14) {
+            p->xC = 0;
+            p->x6 = 1;
+        }
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 5:
+    case 6:
+    case 7:
+        break;
+    }
+}
 
 void func_002F2BA0(void) {
 }
