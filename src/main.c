@@ -9324,7 +9324,43 @@ s32 func_00121330(s32 a0, s32 idx, s32 *out) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00121490);
+typedef struct {
+    unsigned long tbp0 : 14;
+    unsigned long tbw : 6;
+    unsigned long psm : 6;
+    unsigned long tw : 4;
+    unsigned long th : 4;
+    unsigned long tcc : 1;
+    unsigned long tfx : 2;
+    unsigned long cbp : 14;
+    unsigned long cpsm : 4;
+    unsigned long csm : 1;
+    unsigned long csa : 5;
+    unsigned long cld : 3;
+} Tex00121490;
+
+void func_00120760(s32);
+void func_00120B90();
+void func_00120BE8();
+
+extern u8 *D_00358CA8;
+extern u8 D_0049A3C0[];
+extern u8 D_0049A430[];
+
+void func_00121490(void) {
+    u8 *p = D_00358CA8;
+
+    ((void (*)(u8 *))func_00120760)(p);
+    ((void (*)(s32, u8 *))func_00120B90)(*(s32 *)(p + 0x18), D_0049A430);
+    ((void (*)(s32, u8 *))func_00120B50)(*(s32 *)(p + 0x1C), D_0049A3C0);
+    ((void (*)(s32, u8 *))func_00120BE8)(*(s32 *)(p + 0x14), D_0049A4A0);
+    *(u16 *)(D_0049A3C0 + 0x6A) = 0x2EA0;
+    *(u16 *)(D_0049A430 + 0x6A) = 0x2EF8;
+    func_001208C0(D_0049A3C0);
+    func_001208C0(D_0049A430);
+    ((Tex00121490 *)(D_0049A4A0 + 0x18))->tbp0 = *(u16 *)(D_0049A3C0 + 0x6A);
+    ((Tex00121490 *)(D_0049A4A0 + 0x18))->cbp = *(u16 *)(D_0049A430 + 0x6A);
+}
 
 void *func_00121578(void) {
     return &D_0049A4A0;
