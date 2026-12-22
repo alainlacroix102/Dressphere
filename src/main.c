@@ -99768,7 +99768,84 @@ u8 *func_002A3048(u8 *a, u8 *b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A3150);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A3188);
+u8 *func_00291BC8(s32, s32);
+void func_002BBC98(u8 *, s32, s32, s32);
+
+/* entry of the resource table: data offset and length in 1/256 units */
+typedef struct { s16 off; s16 len; s16 pad[2]; } E_002A3188;
+
+/* partial actor layout */
+typedef struct { u8 pad0[0x360]; s32 x360[18]; } A_002A3188;
+/* alias-set-0 access: keeps the surrounding stores ordered as in the original */
+typedef union { s16 h; s32 w; } U_002A3188;
+
+u8 *func_002A3188(u8 *a, u8 *s) {
+    u8 *o = *(u8 **)(a + 0x220);
+    u8 *h;
+    E_002A3188 *p;
+    s32 sum;
+    s32 i;
+    s32 j;
+    s32 c;
+    s32 head;
+    s32 extra;
+    s32 size;
+    u8 **dst;
+    u8 *base;
+
+    h = (u8 *)func_002BCFF8(((A_002A3188 *)a)->x360[o[0x1E]], 4, *(u16 *)(s + 2));
+    func_00294978(a + 0x300, *(s16 *)(a + 0x214));
+    *(s16 *)(o + 0xC0) = 0x80;
+    *(s16 *)(o + 0xC2) = 0x48;
+    *(s32 *)(o + 0xC4) = 0;
+    *(s16 *)(o + 0xE8) = 0;
+    p = (E_002A3188 *)(h + 0x10);
+    sum = 0;
+    for (i = 0; i < *(s16 *)(h + 6); i++) {
+        sum += p->len;
+        p++;
+    }
+    sum /= 256;
+    *(s16 *)(o + 0xE8) = sum;
+    c = *(s16 *)(s + 4);
+    size = (sum * 4 + 0xF) & 0x7FFFFFF0;
+    head = c * 16 + 0x10;
+    extra = (*(u16 *)(a + 0x21A) & 0x1000) ? c * 16 : 0;
+    *(u8 **)(o + 0xBC) = func_00291BC8(((U_002A3188 *)(a + 0x3A8))->w, head + size + extra);
+    func_002BBC98(*(u8 **)(o + 0xBC), 0, 0x8001, c);
+    dst = (u8 **)(*(u8 **)(o + 0xBC) + head + extra);
+    ((U_002A3188 *)(o + 0xE0))->w = (s32)dst;
+    p = (E_002A3188 *)(h + 0x10);
+    for (i = 0; i < *(s16 *)(h + 6); i++) {
+        base = h + p->off;
+        for (j = 0; j < p->len; j += 0x100) *dst++ = base;
+        p++;
+    }
+    switch (*(s16 *)(a + 0x21A) & 0xF000) {
+    case 0:
+        o[0xBB] = 0xA;
+        s += 6;
+        break;
+    case 0x1000: {
+        o[0xBB] = 0x11;
+        ((s32 (*)(u8 *, s32, s32))func_002BBCC0)(*(u8 **)(o + 0xBC), (s32)(o + 0x90), 0);
+        dst = (u8 **)(*(u8 **)(o + 0xBC) + head);
+        for (i = 0; i < c; i++) {
+            *(u128 *)dst = *(u128 *)(o + 0x90);
+            dst += 4;
+        }
+        {
+            u8 *t = D_00459DC0;
+            *(u16 *)(o + 0xA8) = *(u16 *)(s + 6);
+            *(u16 *)(o + 0xAA) = *(u16 *)(s + 8);
+            s += 10;
+            if (t[o[0x18]] & o[0xB3]) *(u16 *)(o + 0xB0) |= 1;
+        }
+        break;
+    }
+    }
+    return s;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A3438);
 
