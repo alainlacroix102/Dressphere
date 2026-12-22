@@ -126659,7 +126659,29 @@ s32 func_002A6258(s32 a) {
     return s + 0x20;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A62E8);
+typedef struct {
+    u16 count;
+    u16 len[15];
+} Func002A62E8Header;
+
+void func_002A62E8(s32 a, u8 *b) {
+    Func002A62E8Header *h = (Func002A62E8Header *)b;
+    s32 n;
+    u8 *d;
+    s32 i;
+
+    if (func_0029AAF8(a)) return;
+    n = func_00121A80((void *)a);
+    d = b + 0x20;
+    h->count = n;
+    for (i = 0; i < n; i++) {
+        s32 len = func_00121A88(a, i);
+        h->len[i] = len;
+        if (len) {
+            d = func_002A65D8(d, func_00121AE0((u8 *)a, i), len);
+        }
+    }
+}
 
 typedef struct {
     u16 count;
