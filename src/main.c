@@ -27460,7 +27460,164 @@ void func_00177D50(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00177E80);
+extern u8 D_004BB2B8[];
+extern s8 D_0047EC90[];
+extern s8 D_0047F1D0[];
+extern s8 D_0047F1E8[];
+extern s8 D_0047F1F8[];
+extern s8 D_0047F210[];
+extern s8 D_0047F230[];
+extern s8 D_0047F240[];
+extern s8 D_0047F258[];
+extern s8 D_0047F270[];
+extern s8 D_0047F288[];
+
+s32 func_00177E80(void) {
+    u8 buf[0x40];
+    u8 *name;
+    s32 dst;
+    s32 ver;
+    s32 n;
+    s32 retry;
+    s32 retry2;
+    s32 i;
+    s32 j;
+    s32 r;
+    s32 fd;
+    s64 size;
+    s64 pos;
+    s32 sum;
+    s32 len;
+    s32 lsn;
+    s64 unit;
+
+    func_0033FF08(buf, (s32)D_0047EC90, func_00177CB8(), D_0035F630);
+    n = D_0035F61C;
+    for (i = 0; i < n; i++) {
+        if (func_001765A0(i)) {
+            u8 *b = D_004BB2B0;
+            s32 k = i * 0x18;
+            D_004BB798 += *(s64 *)(b - -k + 8);
+        }
+    }
+    func_0033ED50(D_0047F1D0, D_0035F61C);
+    ver = D_0035F650;
+    dst = D_0035F64C;
+    func_0033ED50(D_0047F1E8);
+    for (i = 0; i < n; i++) {
+        retry = 0;
+again:
+        {
+            u8 *p = D_004BB2B0;
+            size = *(s64 *)(D_004BB2B8 + i * 0x18);
+            if (size == 0) continue;
+            if (!func_001765A0(i)) continue;
+            D_004BB7F8 = 2;
+            func_00313348();
+            if (!D_0035F528) {
+                __asm__ volatile("break 0");
+                break;
+            }
+            r = func_0033E998(D_0035F64C, D_0035F528, 0x20);
+            if (r) {
+                i = 0;
+                retry = 0;
+                func_0033ED50(D_0047F210);
+                goto again;
+            }
+            do {
+                func_0033ED50(D_0047F1F8);
+            } while (0);
+            name = func_00176868(i);
+            func_0033ED50(D_0047F230, name);
+            fd = ((s32 (*)(u8 *, s32, s32))func_0034D160)(name, 0x603, 0x1FF);
+            if (fd < 0) {
+                func_0033ED50(D_0047F240, name);
+                __asm__ volatile("break 0");
+                return 0;
+            }
+            pos = *(s64 *)(p + i * 0x18);
+            retry2 = 0;
+            lsn = (s32)pos;
+            func_0033ED50(D_0047F258, lsn, (s32)(size >> 32), (s32)(size & 0xFFFFFFFF));
+            sum = 0;
+            for (j = 0; j < i; j++) {
+                s64 sz = *(s64 *)(D_004BB2B8 + j * 0x18);
+                if (sz != 0 && func_001765A0(j)) sum += (s32)sz;
+            }
+            unit = 0x100000;
+            goto test;
+            do {
+rest:
+                r = ((s32 (*)(s32, s32, s32))func_0034D568)(fd, -(s32)size, 1);
+                if (r < 0) goto done;
+                r = ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, ver, (s32)size);
+                if (r != size) goto done;
+                if (!func_0033E998(dst, ver, (s32)size)) goto done;
+                func_0033ED50(D_0047F270);
+                r = ((s32 (*)(s32, s32, s32))func_0034D568)(fd, -(s32)size, 1);
+                if (r < 0) goto done;
+                if (++retry2 < 4) goto wr;
+                ((void (*)(s32))func_0034D3E8)(fd);
+                goto reopen;
+            } while (0);
+chunk:
+            sum += 0x100000;
+            if (D_004BB7A0 < sum) D_004BB7A0 += unit;
+            D_004BB7FC = lsn;
+            D_004BB800 = 0x100000;
+            D_004BB7F8 = 1;
+            func_00313348();
+cw:
+            r = func_0034DA10(fd, dst, 0x100000);
+            if (r < 0) goto done;
+            r = ((s32 (*)(s32, s32, s32))func_0034D568)(fd, -0x100000, 1);
+            if (r < 0) goto done;
+            r = ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, ver, 0x100000);
+            if (r != unit) goto done;
+            if (!func_0033E998(dst, ver, 0x100000)) goto next;
+            func_0033ED50(D_0047F270);
+            r = ((s32 (*)(s32, s32, s32))func_0034D568)(fd, -0x100000, 1);
+            if (r < 0) goto done;
+            if (++retry2 < 4) goto cw;
+            func_0034D3E8(fd);
+            goto reopen;
+next:
+            size -= 0x100000;
+            pos += 0x200;
+            if (size <= 0) goto done;
+            lsn = (s32)pos;
+            do {
+test:
+                if (size > unit) goto chunk;
+                len = (s32)size;
+                if (D_004BB7A0 < sum + len) D_004BB7A0 += size;
+                D_004BB7FC = lsn;
+                D_004BB7F8 = 1;
+                D_004BB800 = len;
+                func_00313348();
+            } while (0);
+wr:
+            r = func_0034DA10(fd, dst, (s32)size);
+            if (r >= 0) goto rest;
+done:
+            do {
+                func_0034D3E8(fd);
+            } while (0);
+            func_0034F2B8((s8 *)buf, 0);
+            if (r == 0) continue;
+            if (r < 0) {
+                func_0033ED50(D_0047F288, r);
+                retry++;
+                if (retry >= 3) return 1;
+reopen:
+                if (func_0034E3A0((s32)name)) return 1;
+                goto again;
+            }
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001783B8);
 
