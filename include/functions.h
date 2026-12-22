@@ -3239,7 +3239,7 @@ void func_00170E10(s32, s32, s32, s32);
 void func_00170E90(s32, s32, s32);
 void func_00170EF0(s32, u8 *, s32);
 void func_001711C0(s32);
-void func_00171920(s32);
+void func_00171920();
 void func_001719D0(s32, s32, s32);
 s32 func_00171A38(void);
 s32 func_00171B18(void);
