@@ -8,6 +8,7 @@ fptodp = 0x0033A1C8;
 /* func_0033EBE0: GCC emits memset calls for zero-filled aggregate initialisers */
 memset = 0x0033EBE0;
 D_02008D88 = 0x02008D88;
+D_02000088 = 0x02000088;
 /* EE-GCC soft-float double libcalls (fp-bit.c / libgcc2), used by C written with `double` */
 dpadd = 0x003385E8;
 dpsub = 0x00338640;

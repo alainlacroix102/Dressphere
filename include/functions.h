@@ -3813,7 +3813,7 @@ void func_001A1798(void);
 void func_001A1BC0(void *, void *);
 void func_001A1C48(s32, s32, s32 *, s32 *, s32 *);
 s32 func_001A1E30(s32);
-void func_001A1EB0(void);
+u8 *func_001A1EB0(void);
 void func_001A1F78(u8 *);
 void func_001A1FF0(u8 *);
 s32 func_001A3268(u8 *);
