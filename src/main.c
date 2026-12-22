@@ -12130,10 +12130,23 @@ void func_00128BB0(s32 *p, s32 n, s32 t) {
     } func_0012A1B8(D_0047AE08);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00128C68);
+extern u8 D_0047ADF8[];
+extern u8 D_0047AE08[];
+extern u8 D_0047AE10[];
+extern u8 D_0047AE20[];
 
-void func_00128D20(void) {
-    func_00128C68();
+void func_00128C68(u8 *p, s32 n, u8 *title) {
+    s32 i;
+    if (title) func_0012A1B8(D_0047AE10, title);
+    for (i = 0; i < n; i++, p++) {
+        if (!(i & 0xF)) func_0012A1B8(D_0047ADF8, p);
+        func_0012A1B8(D_0047AE20, *p);
+    }
+    func_0012A1B8(D_0047AE08);
+}
+
+void func_00128D20(u8 *p, s32 n, u8 *title) {
+    func_00128C68(p, n, title);
 }
 
 void func_00128D28(s32 *p, s32 n, s32 t) {
@@ -26957,7 +26970,27 @@ void func_001538F0(u8 *p) {
     if ((*(u32 *)(p + 0x34) >> 29) & 1) func_001073B8(*(u16 *)(p + 0xA8), 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00153958);
+typedef struct {
+    u8 pad0[0xB18];
+    u8 *objB18[4];
+    u8 padB28[0xB38 - 0xB28];
+    u16 idB38[4];
+    u8 padB40[0xB54 - 0xB40];
+    u16 maskB54;
+} Chr153958;
+
+void func_00153958(u8 *p, s32 b) {
+    Chr153958 *c = (Chr153958 *)p;
+    s32 i;
+    u16 m = c->maskB54;
+    for (i = 0; i < 4; i++) {
+        if (((m >> i) & 1) && c->idB38[i] != 0xFF && c->objB18[i]) {
+            func_00118CA0(c->objB18[i], b);
+            func_00119DB8(c->objB18[i], 0);
+            m = c->maskB54;
+        }
+    }
+}
 
 void func_00153A10(u8 *p, s32 b, s32 c) {
     s32 o;
@@ -30529,7 +30562,26 @@ void func_0015C948(void) {
     func_0015C450(4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0015C988);
+void func_0015C988(s32 a, s32 b) {
+    switch (func_0015C4C8()) {
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        if (a == func_0015C4E8()) {
+            if (b != func_0015C508()) {
+                func_0015C450(3);
+                func_0015C4A0(b);
+            }
+        } else {
+            func_0015C8C8(a, b);
+        }
+        break;
+    default:
+        func_0015C8C8(a, b);
+        break;
+    }
+}
 
 void func_0015CA40(void) {
     func_0015C450(6);
@@ -166400,7 +166452,46 @@ s32 func_00348450(s32 c, NewlibFILE *fp) {
     return c;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003485D8);
+typedef struct Chunk3485D8 { u32 prev_size; u32 size; struct Chunk3485D8 *fd; struct Chunk3485D8 *bk; } Chunk3485D8;
+
+/* newlib _calloc_r; the do/while (0) block is mallocr.c's MALLOC_ZERO */
+u8 *func_003485D8(u8 *reent, s32 n, s32 elemSize) {
+    Chunk3485D8 *p;
+    u32 csz;
+    u32 sz = n * elemSize;
+    u8 *mem = (u8 *)func_0033E140(reent, sz);
+
+    if (mem == 0) {
+        return 0;
+    } else {
+        p = (Chunk3485D8 *)(mem - 8);
+        csz = p->size & ~(1 | 2);
+        do {
+            u32 mzsz = csz - 4;
+            if (mzsz <= 36) {
+                u32 *mz = (u32 *)mem;
+                if (mzsz >= 20) {
+                    *mz++ = 0;
+                    *mz++ = 0;
+                    if (mzsz >= 28) {
+                        *mz++ = 0;
+                        *mz++ = 0;
+                        if (mzsz >= 36) {
+                            *mz++ = 0;
+                            *mz++ = 0;
+                        }
+                    }
+                }
+                *mz++ = 0;
+                *mz++ = 0;
+                *mz = 0;
+            } else {
+                func_0033EBE0((s32)mem, 0, csz - 4);
+            }
+        } while (0);
+        return mem;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00348698);
 

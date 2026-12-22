@@ -317,6 +317,30 @@ def no_volatile_in_slot(lines):
     return out
 
 
+# Functions whose original has `mflo; jal; nop`: the original gas never moved mflo into the
+# delay slot, modern gas does.
+NO_MFLO_IN_SLOT = {"func_003485D8"}
+
+
+def no_mflo_in_slot(lines):
+    out, pending, cur = [], False, None
+    for l in lines:
+        s = l.strip()
+        m = re.match(r"\.ent\s+(\w+)", s)
+        if m:
+            cur = m.group(1)
+        if cur in NO_MFLO_IN_SLOT and re.match(r"mflo\s", s):
+            pending = True
+        elif pending and re.match(r"jal\s", s):
+            out += ["\t.set\tnoreorder", l, "\tnop", "\t.set\treorder"]
+            pending = False
+            continue
+        elif s and not s.startswith("#"):
+            pending = False
+        out.append(l)
+    return out
+
+
 p = Path(sys.argv[1])
 text = MOVE.sub(r"\1daddu\t\2,\3,$0", p.read_text())
 text = BREAK.sub(r"\1break\t0,\2", text)
@@ -687,3 +711,6 @@ p.write_text(re.sub(r"\.ent\s+func_00123648\b.*?\.end\s+func_00123648\b",
                     lambda m: re.sub(r"\n([ \t]+(?:lwc1|lw)\s+\S+,%gp_rel\([^\n]*)(?=\n(?:[ \t]*#[^\n]*\n)*[ \t]+b\s)",
                                      r"\n\t.set\tnoreorder\n\1\n\t.set\treorder", m.group(0)),
                     p.read_text(), flags=re.S))
+
+
+p.write_text("\n".join(no_mflo_in_slot(p.read_text().split("\n"))))
