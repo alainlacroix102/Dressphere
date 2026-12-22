@@ -8872,7 +8872,7 @@ void func_002EF670(s32);
 s32 func_002EF700(u8 *);
 void func_002EF758(u8 *);
 s32 func_002EF760(u8 *);
-void func_002EF838(u8 *);
+s32 func_002EF838(u8 *);
 void func_002EFC70(void *);
 s32 func_002EFC78(u8 *);
 s32 func_002EFCB0(u8 *);

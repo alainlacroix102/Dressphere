@@ -90770,7 +90770,179 @@ s32 func_002EF760(u8 *p) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002EF7C8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EF838);
+typedef struct E_002EF838 { s16 x; s16 y; s16 x4; s16 w; s16 h; s16 xA; s16 xC; s16 xE; } E_002EF838;
+typedef struct W_002EF838 { s32 x0; u8 x4; u8 x5; u8 x6; u8 x7; u8 pad8[4]; s16 xC; s16 xE; s16 x10; u8 pad12[6]; s16 x18; u8 pad1A[2]; s16 x1C; u8 pad1E[2]; s16 x20; s16 x22; s16 x24; s16 x26; u8 pad28[4]; E_002EF838 *x2C; } W_002EF838;
+extern s16 D_005AC770[];
+void func_002EF7C8(u8 *);
+
+s32 func_002EF838(u8 *a) {
+    W_002EF838 *o = (W_002EF838 *)a;
+    E_002EF838 *q;
+    s32 i;
+    s32 y;
+    for (i = 0; i < 12; i++) { if (!((u8 **)D_005AC730)[i]) { ((u8 **)D_005AC730)[i] = a;
+    break;
+    } }
+    if (i == 12) return 1;
+    for (i = 0; i < 12; i++) { u8 *e = ((u8 **)D_005AC730)[i];
+    if (e) e[4]++;
+    }
+    o->x4 = 0;
+    o->x5 = 0;
+    switch (o->x18) {
+    case 0: {
+        q = o->x2C;
+        y = o->x22;
+        q->y = y;
+        q->x = 0x280;
+        q->w = o->x24;
+        q->h = 0x10;
+        q->xA = 0;
+        q->xC = 0;
+        q->xE = 0;
+        y += 0x10;
+        for (i = 0; i < o->x1C; i++) {
+            q[i + 1].y = y;
+            q[i + 1].x = 0x280;
+            q[i + 1].w = o->x24;
+            q[i + 1].h = o->x26;
+            q[i + 1].xA = 0;
+            q[i + 1].xC = 0;
+            q[i + 1].xE = 0;
+            y += o->x26;
+        }
+        break;
+    }
+    case 1: {
+        o->x2C->x = 0x280;
+        o->x2C->y = o->x22;
+        o->x2C->w = 0x5D;
+        o->x2C->h = o->x26;
+        break;
+    }
+    case 2: {
+        o->x2C->x = 0x280;
+        o->x2C->y = o->x22;
+        o->x2C->w = o->x24;
+        o->x2C->h = o->x26;
+        o->xE = 0;
+        break;
+    }
+    case 3: {
+        o->x2C->x = 0x280;
+        o->x2C->y = o->x22;
+        o->x2C->w = o->x24;
+        o->x2C->h = o->x26;
+        o->x2C->xA = 0;
+        o->x2C->xC = 0;
+        o->x2C->xE = 0;
+        break;
+    }
+    case 4: {
+        q = o->x2C;
+        y = o->x22;
+        q[0].x = 0x280;
+        q[0].y = y;
+        q[0].w = o->x24;
+        q[0].h = 0x10;
+        D_005AC770[0] = y;
+        y += 0x10;
+        q[1].x = 0x280;
+        q[1].y = y;
+        q[1].w = o->x24;
+        q[1].h = o->x26;
+        D_005AC770[1] = y;
+        {
+        s32 t = y + 8;
+        y = t + o->x26;
+        }
+        q[2].x = 0x280;
+        q[2].y = y;
+        q[2].w = o->x24;
+        q[2].h = 0x10;
+        D_005AC770[2] = y;
+        y += 0x10;
+        q[3].x = 0x280;
+        q[3].y = y;
+        q[3].w = o->x24;
+        q[3].h = o->x26;
+        D_005AC770[3] = y;
+        {
+        s32 t = y + 8;
+        y = t + o->x26;
+        }
+        q[4].x = 0x280;
+        q[4].y = y;
+        q[4].w = o->x24;
+        q[4].h = 0x10;
+        D_005AC770[4] = y;
+        y += 0x10;
+        q[5].x = 0x280;
+        q[5].y = y;
+        q[5].w = o->x24;
+        q[5].h = o->x26;
+        D_005AC770[5] = y;
+        y += o->x26;
+        q[6].x = 0x280;
+        q[6].y = y;
+        q[6].w = o->x24;
+        q[6].h = o->x26;
+        D_005AC770[6] = y;
+        for (i = 0; i < 7; i++) {
+            q[i].xA = 0;
+            q[i].xC = 0;
+            q[i].xE = 0;
+        }
+        break;
+    }
+    case 5: {
+        E_002EF838 *e;
+        y = o->x22;
+        i = 0;
+        if (o->x1C > 0) {
+            q = o->x2C;
+  lp:
+            e = (E_002EF838 *)(i * 16 + (s32)q);
+            e->y = y;
+            e->x = 0x280;
+            e->w = o->x24;
+            e->h = o->x26;
+            {
+            s32 t = y + 1;
+            y = t + o->x26;
+            }
+            if (++i < o->x1C) goto lp;
+        }
+        break;
+    }
+    case 7:
+        o->x2C->x = o->x20;
+        o->x2C->y = 0x1E0;
+        o->x2C->w = o->x24;
+        o->x2C->h = o->x26;
+        break;
+    case 6:
+        o->x2C[0].x = o->x20;
+        o->x2C[0].y = 0x1E0;
+        o->x2C[0].w = o->x24;
+        o->x2C[0].h = o->x26;
+        o->x2C[1].x = o->x20 + o->x10;
+        o->x2C[1].y = 0x1E0;
+        o->x2C[1].w = o->x24 - o->x10 * 2;
+        o->x2C[1].h = 0x18;
+        o->x2C[2].x = o->x20 + o->x10;
+        o->x2C[2].y = 0x1E0;
+        o->x2C[1].w = o->x24 - o->x10 * 2;
+        o->x2C[2].h = 0x18;
+        break;
+    }
+    func_002EF7C8(a);
+    o->x0 = 0;
+    o->xC = 0;
+    o->x7 = 0;
+    o->x6 = 0;
+    return 0;
+}
 
 void func_002EFC70(void * arg0) {
     func_002EFC78(arg0);
