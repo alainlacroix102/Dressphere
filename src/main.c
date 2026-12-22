@@ -123703,7 +123703,43 @@ void func_00294420(u128 *d, u128 *s) {
     for (i = 0x3F; i >= 0; i--) *d++ = *s++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00294450);
+typedef struct {
+    u8 pad0[0x1A];
+    u16 id;
+    u8 pad1C[0xE4];
+} Rec294450;
+
+typedef struct {
+    u8 pad0[0x10];
+    s16 *list0;
+    s16 *list1;
+    s16 *list2;
+    u8 pad1C[4];
+    Rec294450 *recs;
+} Obj294450;
+
+s32 func_00294450(u8 *a0, s32 id) {
+    Obj294450 *o = (Obj294450 *)a0;
+    s16 *p;
+    s32 i;
+
+    for (p = o->list0; (i = *p) >= 0; p++) {
+        if (((Rec294450 *)((s32)o->recs + (i << 8)))->id == id) {
+            return -1;
+        }
+    }
+    for (p = o->list1; (i = *p) >= 0; p++) {
+        if (((Rec294450 *)((s32)o->recs + (i << 8)))->id == id) {
+            return -1;
+        }
+    }
+    for (p = o->list2; (i = *p) >= 0; p++) {
+        if (((Rec294450 *)((s32)o->recs + (i << 8)))->id == id) {
+            return -1;
+        }
+    }
+    return 0;
+}
 
 s32 func_00294500(u8 *a0) {
     u16 id = *(u16 *)(a0 + 2);
