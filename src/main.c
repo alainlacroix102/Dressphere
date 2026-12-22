@@ -43397,7 +43397,27 @@ s32 func_00182078(s32 a) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001820D8);
+typedef struct { u8 pad0[0x46E98]; void *buf; u8 pad6E9C[8]; u32 max; } T_001820D8;
+
+s32 func_001820D8(s32 path) {
+    s32 fd;
+    u32 size;
+    T_001820D8 *g;
+
+    fd = func_0034D160(path, 1);
+    if (fd < 0) {
+        return 0;
+    }
+    size = ((s32 (*)(s32, s32, s32))func_0034D568)(fd, 0, 2);
+    g = (T_001820D8 *)D_004BBC00;
+    if (g->max < size >> 4) {
+        __asm__ volatile("break 0");
+    }
+    ((s32 (*)(s32, s32, s32))func_0034D568)(fd, 0, 0);
+    func_0034D7A0(fd, g->buf, size);
+    func_0034D3E8(fd);
+    return (s32)g->buf;
+}
 
 void func_00182188(u8 *a, u8 *b) {
     char buf[0x400];
