@@ -42869,7 +42869,22 @@ s32 func_00180F10(s32 p, Rect180F10 *a, Rect180F10 *b) {
     return func_00181390(p, a->x + a->w, a->y + a->h, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00180FD0);
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
+} Rect180FD0;
+
+s32 func_00181288(s32 p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+s32 func_00181340();
+
+s32 func_00180FD0(s32 p, Rect180FD0 *r, u32 color) {
+    p = func_00181288(p, 6, 0, 0, 0, 0, 0, 1, 0, 0);
+    p = func_00181390(p, r->x, r->y, 0);
+    p = ((s32 (*)(s32, s32, s32, s32, s32, s32))func_00181340)(p, color & 0xFF, (color >> 8) & 0xFF, (color >> 16) & 0xFF, color >> 24, 0);
+    return func_00181390(p, r->x + r->w, r->y + r->h, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00181080);
 
