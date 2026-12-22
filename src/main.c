@@ -55835,7 +55835,33 @@ s32 func_001CAB08(s32 a0, s32 a1) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CAB68);
+typedef struct { u8 x0; u8 x1; u8 x2; u8 x3; u16 x4; u16 x6; u8 x8; u8 x9; u8 xA; s8 xB; s32 xC; s32 x10; s32 x14; s32 x18; s32 x1C; s32 x20; s32 x24; s32 x28; s32 x2C; s32 x30; s32 x34; } Src_001CAB68;
+typedef struct { u8 pad0[0x510]; s32 x510; u8 pad514[2]; u8 x516; u8 x517; f32 x518; f32 x51C; f32 x520; f32 x524; f32 x528; f32 x52C; f32 x530; f32 x534; f32 x538; u8 pad53C[4]; f32 x540; u8 pad544[2]; u16 x546; s16 x548; u8 pad54A[2]; u8 x54C; u8 x54D; u16 x54E; } Dst_001CAB68;
+
+void func_001CAB68(s32 a, s32 b) {
+    Dst_001CAB68 *d = ((Dst_001CAB68 *(*)(s32))func_001C5200)(a);
+    Src_001CAB68 *s = (Src_001CAB68 *)func_001CAA80(a, b);
+    if (s != 0) {
+        d->x517 = s->x2;
+        d->x54E = s->x4;
+        d->x546 = s->x6;
+        d->x548 = s->xB;
+        d->x54C = s->x8;
+        d->x54D = s->x9;
+        d->x516 = s->xA;
+        d->x510 = s->xC;
+        d->x518 = s->x10 / 10000.0f;
+        d->x51C = s->x14 / 10000.0f;
+        d->x520 = s->x18 / 10000.0f;
+        d->x528 = s->x1C / 10000.0f;
+        d->x524 = s->x20 / 10000.0f;
+        d->x52C = s->x24 / 10000.0f;
+        d->x530 = s->x28 / 10000.0f;
+        d->x534 = s->x2C / 1000000.0f;
+        d->x538 = s->x30 / 1000000.0f;
+        d->x540 = s->x34 / 10000.0f;
+    }
+}
 
 s32 func_001CAD08(s32 arg0, s32 arg1, s32 arg2) {
     if (arg0 < arg1) arg0 = arg1;
