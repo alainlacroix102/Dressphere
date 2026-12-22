@@ -138026,7 +138026,26 @@ void func_002EF1E0(s32 a, s32 b, s32 c, s32 d) {
     func_00320210((void *)a, (void *)b, m);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EF288);
+void func_002EF288(void *m, s32 x, s32 y, s32 dir) {
+    f32 pos[4];
+    f32 rot[4];
+    f32 ang;
+
+    pos[0] = x;
+    pos[1] = y;
+    pos[2] = -64.0f;
+    pos[3] = 0.0f;
+    ang = (f32)(dir & 0xF) * 0.3926991f;
+    if (ang > 3.1415927f) {
+        ang -= 6.2831855f;
+    }
+    rot[0] = 0.0f;
+    rot[1] = ang;
+    rot[2] = 0.0f;
+    rot[3] = 0.0f;
+    func_00320798((s32)m, (s32)D_0046BBA0, rot);
+    func_00320458((s32)m, (s32)m, (s32)pos);
+}
 
 void func_002EF348(u8 *m, s32 x, s32 y, s32 ang) {
     f32 v[4];
