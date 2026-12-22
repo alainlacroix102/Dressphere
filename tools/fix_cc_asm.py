@@ -55,7 +55,7 @@ from pathlib import Path
 
 MOVE = re.compile(r"^(\s+)move\t(\$\w+),(\$\w+)", re.M)
 BREAK = re.compile(r"^(\s+)break\t(\d+)$", re.M)
-LID = re.compile(r"^(\s+)li\.d\t(\$\d+),(\S+)$", re.M)
+LID = re.compile(r"^(\s+)li\.d\t(\$(?:\d+|fp)),(\S+)$", re.M)
 CVTWS = re.compile(r"^(\s+)cvt\.w\.s\s+\$f(\d+),\$f(\d+)\s*$", re.M)
 SQRTS = re.compile(r"^(\s+)sqrt\.s\s+\$f(\d+),\$f(\d+)\s*$", re.M)
 GPREL = re.compile(r"^(\s+)(lw|sw|lh|lhu|lb|lbu|sh|sb|ld|sd|l\.s|s\.s|lwc1|swc1)\t(\$\w+),(D_[0-9A-F]+)(\+\d+)?\s*$", re.M)
