@@ -8014,7 +8014,82 @@ void func_00120B50(u16 *a, u8 *b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00120B90);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00120BE8);
+typedef struct {
+    u8 x0;
+    u8 x1;
+    u16 x2;
+    u16 x4;
+    u16 x6;
+    u16 x8;
+} Src120BE8;
+
+typedef struct {
+    unsigned long tbp0 : 14;
+    unsigned long tbw : 6;
+    unsigned long psm : 6;
+    unsigned long tw : 4;
+    unsigned long th : 4;
+    unsigned long tcc : 1;
+    unsigned long tfx : 2;
+    unsigned long cbp : 14;
+    unsigned long cpsm : 4;
+    unsigned long csm : 1;
+    unsigned long csa : 5;
+    unsigned long cld : 3;
+} Tex120BE8;
+
+typedef struct {
+    u16 x0;
+    u16 x2;
+    u16 x4;
+    u16 x6;
+    u16 x8;
+    u16 xA;
+    u16 xC;
+    u16 xE;
+    u8 x10;
+    u8 x11;
+    u8 x12;
+    u8 x13;
+    u32 x14;
+    Tex120BE8 tex;
+} Dst120BE8;
+
+void func_00120BE8(Src120BE8 *s, Dst120BE8 *d) {
+    s32 tw;
+    s32 th;
+    u16 w;
+
+    d->x0 = s->x1;
+    d->x2 = s->x0;
+    d->xC = w = s->x4;
+    d->xE = s->x6;
+    d->x11 = s->x8;
+    w = s->x8 >> 8;
+    d->x12 = w;
+    d->xA = 1;
+    d->x8 = 1;
+    th = 0;
+    tw = 0;
+    while (d->xA < s->x6) {
+        d->xA <<= 1;
+        th++;
+    }
+    while (d->x8 < s->x4) {
+        d->x8 <<= 1;
+        tw++;
+    }
+    d->tex.tbw = d->xC >> 6;
+    d->tex.tw = tw;
+    d->tex.th = th;
+    d->tex.psm = s->x2;
+    d->tex.tcc = 1;
+    d->tex.tfx = 0;
+    d->tex.cpsm = 0;
+    d->tex.csm = 0;
+    d->tex.csa = 0;
+    d->tex.cld = 1;
+}
 
 s32 func_00120DD8(void) {
     return D_0049A3A4;
