@@ -13975,7 +13975,52 @@ void func_00134338(u8 *p, s32 b, s32 c) {
     *(f32 *)(q + 0x18) = func_0014A538((s32)p, c);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00134378);
+s32 func_00134378(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 d = func_0014A470((s32)arg0, arg2);
+    s32 flags = func_0014A470((s32)arg0, arg2);
+    s32 b = func_0014A470((s32)arg0, arg2);
+    u8 *e = func_001491D0(arg0);
+    func_001570D0(arg0, 0);
+    switch ((s32)(flags & 0xFFFF007F)) {
+    case 7: {
+        f32 *v = (f32 *)func_00147BA0(arg0);
+        *(f32 *)(e + 0x1C) = v[0];
+        *(f32 *)(e + 0x20) = v[1];
+        *(f32 *)(e + 0x24) = v[2];
+        *(f32 *)(e + 0x18) = 0.0f;
+        *(f32 *)(e + 8) = 0.0f;
+        break;
+    }
+    case 9: {
+        f32 diff;
+        f32 step;
+        f32 dist;
+        func_00147BA0(arg0);
+        diff = *(f32 *)(e + 0x2C) - *(f32 *)(e + 0x20);
+        if (0.0f < diff) step = -*(f32 *)(e + 0x18);
+        else step = *(f32 *)(e + 0x18);
+        dist = (diff - step) * 2.0f;
+        if (dist < 0.0f) {
+            dist = -dist;
+            step = diff - dist * 0.5f;
+        }
+        *(f32 *)(e + 0x34) = dist;
+        *(f32 *)(e + 0x18) = step;
+        *(f32 *)(e + 8) = 0.0f;
+        break;
+    }
+    case 5:
+    case 6:
+        *(f32 *)(e + 8) = 0.0f;
+        break;
+    default:
+        if (*(f32 *)(e + 0xC) != 0.0f) *(f32 *)(e + 0xC) = 1.0f / *(f32 *)(e + 0xC);
+        break;
+    }
+    if (*(f32 *)(e + 0x38) == 0.0f) flags |= 0x800;
+    func_00149600(arg0, b, flags, d);
+    return 0;
+}
 
 s32 func_00134540(u8 *arg0, s32 arg1, s32 arg2) {
     s32 a = func_0014A470((s32)arg0, arg2);
