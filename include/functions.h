@@ -5037,7 +5037,7 @@ s32 func_001DA720(s32, s32, s32, s32, s32, s32, s32);
 void func_001DA800(void);
 void func_001DA808(void);
 void func_001DA810(void);
-void func_001DA818(s32);
+f32 func_001DA818(s32);
 s32 func_001DA8B8(void);
 void func_001DA8C0(void *);
 void func_001DA8D8(void *);
