@@ -3204,7 +3204,7 @@ void func_0016E708(void);
 void func_0016E738(s32, s32, s32);
 s32 func_0016E880(s32 *, s32);
 void func_0016E8B8(void);
-void func_0016E9C0(s32, s32, s32);
+s32 func_0016E9C0(s32, s32, s32);
 void func_0016EB10(s32, s32);
 void func_0016EB98(void);
 void func_0016EEB0(s32);
