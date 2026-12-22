@@ -1592,7 +1592,30 @@ void func_001046B8(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)func_00104780(arg0) + 0x1A8) = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001046E0);
+typedef struct { u16 ver; u16 pad2; u16 n4; u16 n6; u8 pad8[8]; u8 *p10; } Src_1046E0;
+typedef struct { u16 ver; u16 pad2; Src_1046E0 *p4; } In_1046E0;
+typedef struct { s32 x0; u8 pad4[0x2C]; } Ent_1046E0;
+typedef struct { u16 ver; u16 pad2; u8 *x4; u8 pad8[0x1D0]; Ent_1046E0 *x1D8; Src_1046E0 *x1DC; } Obj_1046E0;
+/* drop when applying: src/main.c already declares this (returning B_101A08 *) */
+
+void func_001046E0(u8 *a, u8 *b) {
+    Obj_1046E0 *o = (Obj_1046E0 *)a;
+    In_1046E0 *in = (In_1046E0 *)b;
+    Src_1046E0 *p;
+    u32 h;
+    s32 i;
+
+    p = in->p4;
+    h = (u16)*(s32 *)b;
+    o->x1DC = p;
+    o->ver = h;
+    o->x4 = b + 0x71;
+    if (o->x1D8 != 0) {
+        for (i = 0; i < p->n6; i++) {
+            o->x1D8[i].x0 = (s32)func_001019C8(i, p->p10, p->n4);
+        }
+    }
+}
 
 extern u8 D_00478E08[], D_00478E30[], D_00478E50[], D_003514D0[];
 extern u8 D_00478E68[], D_00478E70[], D_00478E78[], D_00478E80[], D_00478E88[], D_00478E90[], D_00478E98[];
@@ -11914,7 +11937,17 @@ s32 func_00126F68(s32 size, s32 b, s32 name, s32 line) {
     return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00127018);
+s32 func_00127018(s32 a0, s32 a1, s32 a2, s32 a3) {
+    s32 ra;
+    s32 h;
+
+    if (!D_00473A54) return 0;
+    GET_RA(ra);
+    func_00125510(ra);
+    h = func_00125AF0(0, 1, a1 + 1, a0, 0);
+    func_00124FF0(h, (u8 *)a2, a3);
+    return h;
+}
 
 extern u8 D_0047AD50[];
 extern u8 D_0047AD58[];
@@ -163040,7 +163073,19 @@ s32 func_00332F18(u64 *p, u64 *out) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003334A0);
+void func_00325E00(void);
+
+void func_003334A0(void) {
+    func_00351200();
+    *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 | 0x10000;
+    *(volatile u32 *)0x1000B000 &= ~0x100;
+    *(volatile u32 *)0x1000B400 &= ~0x100;
+    *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 & ~0x10000;
+    ((s32 (*)(void))func_00351248)();
+    *(volatile u32 *)0x1000B020 = 0;
+    *(volatile u32 *)0x1000B420 = 0;
+    func_00325E00();
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00333540);
 
@@ -165002,7 +165047,31 @@ s64 func_003381D8(FPD *src) {
     return dst.value;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00338308);
+void func_00338308(s64 *src, void *p) {
+    FPD *dst = p;
+    u64 fraction = ((FUD *)src)->bits.fraction;
+    s32 exp = ((FUD *)src)->bits.exp;
+    s32 sign = ((FUD *)src)->bits.sign;
+    dst->sign = sign;
+    if (exp == 0) {
+        dst->cls = 2;
+    } else if (exp == 0x7FF) {
+        if (fraction == 0) {
+            dst->cls = 4;
+        } else {
+            if (fraction & ((u64)1 << 51)) {
+                dst->cls = 1;
+            } else {
+                dst->cls = 0;
+            }
+            dst->frac = fraction;
+        }
+    } else {
+        dst->exp = exp - 1023;
+        dst->cls = 3;
+        dst->frac = (fraction << 8) | ((u64)1 << 60);
+    }
+}
 
 FPD *func_003383A8(FPD *a, FPD *b, FPD *tmp) {
     s64 tfraction;

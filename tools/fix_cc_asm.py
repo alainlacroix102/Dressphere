@@ -67,6 +67,9 @@ SECTION = re.compile(r"^\s*\.(text|data|rdata|section|bss|sdata|sbss)\b")
 ALIGN_LIST = Path(__file__).resolve().parent.parent / "config/align_jumps.txt"
 
 
+ALIGN_AFTER_RETURN = {"func_00338308"}
+
+
 def align_jumps(lines):
     """In listed functions, 8-byte-align every label that an unconditional
     `b`/`j` targets."""
@@ -86,13 +89,19 @@ def align_jumps(lines):
             cond[m.group(1)] = cond.get(m.group(1), 0) + 1
     # A label reached mostly by conditional branches is not aligned.
     targets = {t for t, n in targets.items() if cond.get(t, 0) <= n}
-    out, cur = [], None
+    out, cur, returned = [], None, False
     for l in lines:
         m = re.match(r"\s*\.ent\s+(\w+)", l)
         if m:
             cur = m.group(1)
         elif re.match(r"\s*\.end\s+\w+", l):
-            cur = None
+            cur, returned = None, False
+        # fp-bit unpack_d: the label right after the first return is padded too
+        if cur in ALIGN_AFTER_RETURN and re.match(r"\s+j\s+\$31\s*$", l):
+            returned = True
+        elif returned and re.match(r"\$\w+:", l):
+            out.append("\t.p2align 3")
+            returned = False
         if cur in names:
             m = re.match(r"(\$?\w+):", l)
             if m and m.group(1) in targets and not (out and out[-1].strip() == ".p2align 3"):
