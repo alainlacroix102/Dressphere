@@ -92120,7 +92120,85 @@ s32 func_00300368(s8 *a, s8 *b, s32 x, s32 y, s32 v) {
     } } return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00300478);
+typedef struct {
+    u8 unk0;
+    u8 n;
+    s16 w;
+    s16 unk4;
+    s16 h;
+    s16 unk8[4];
+    s16 x[8];
+    s16 y[4];
+    s16 dir[4];
+    s8 cells[16][16];
+} Room_00300478;
+extern char D_0048A1C0[];
+
+void func_00300478(s8 *grid, s32 pos, s32 kind) {
+    Room_00300478 room;
+    s32 want[4];
+    s8 list[0xC0];
+    Room_00300478 *r;
+    s32 mask, num, cnt, x, y, i, j, w, h, px, py;
+
+    num = 0;
+    cnt = 0;
+    mask = 0;
+    x = (pos % 5) / 2;
+    y = pos / 10;
+    if (y - 1 >= 0 && grid[pos - 5] != ' ') { mask |= 1; num++; }
+    if (y + 1 < 3 && grid[pos + 5] != ' ') { mask |= 4; num++; }
+    if (x - 1 >= 0 && grid[pos - 1] != ' ') { mask |= 8; num++; }
+    if (x + 1 < 3 && grid[pos + 1] != ' ') { mask |= 2; num++; }
+    for (i = 0; i < 4; i++) {
+        j = mask << i;
+        want[i] = (j & 0xF) | ((j & 0xF0) >> 4);
+    }
+    for (i = 0; i < 45; i++) {
+        r = (Room_00300478 *)((u8 *)func_002BCFF8(*(s32 *)(D_0046C7B0 + 0x426C), 9, i) + 0x20);
+        if (r->n == num) {
+            for (j = 0; j < 4; j++) {
+                if (r->unk0 == want[j]) {
+                    if (kind == 0) {
+                        if (r->w == 1 && r->h == 1 && r->unk4 == 1) list[cnt++] = i;
+                    } else {
+                        if (r->w < 0x10 && r->h < 0x10 && r->w >= 2 && r->h >= 2 && r->unk4 == 1) list[cnt++] = i;
+                    }
+                }
+            }
+        }
+    }
+    if (cnt == 0) func_0033ED50(D_0048A1C0, 0x72D);
+    i = list[func_0033F888() % cnt];
+    ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unk4[2] = i;
+    r = (Room_00300478 *)((u8 *)func_002BCFF8(*(s32 *)(D_0046C7B0 + 0x426C), 9, i) + 0x20);
+    for (j = 0; j < 4; j++) {
+        if (r->unk0 == want[j]) {
+            ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unkA = -j & 3;
+            break;
+        }
+    }
+    ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unkC = (s32)r;
+    if (((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unkA & 1) {
+        w = r->h;
+        h = r->w;
+    } else {
+        w = r->w;
+        h = r->h;
+    }
+    px = x * 18 + func_0033F888() % (16 - w);
+    py = y * 18 + func_0033F888() % (16 - h);
+    ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].x = px;
+    ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].y = py;
+    ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unk4[0] = w;
+    ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unk4[1] = h;
+    func_003015B0((s32)r, &room, ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unkA);
+    for (y = 0; y < h; y++) {
+        for (x = 0; x < w; x++) {
+            if (room.cells[x][y] != -1) *((u8 *)D_0046C7B0 + ((py + y) + ((px + x) << 6)) + 0x30) = '#';
+        }
+    }
+}
 
 static inline void func_003008F0_addcost(s32 mid, s32 n) {
     ((Dun_003008F0 *)D_0046C7B0)->cost[mid] += n / 4 * 3;
