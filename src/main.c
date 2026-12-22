@@ -161210,7 +161210,25 @@ double func_003350A8(double x) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003355D8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00335630);
+/* Empty on purpose: the call lengthens i's live range so the list pointer gets $s0. */
+static inline void nop_00335630(void) {
+}
+
+/* libgcc __do_global_ctors; D_004761F8 is __CTOR_LIST__. */
+void func_00335630(void) {
+    u64 nptrs = D_004761F8[0];
+    u32 i;
+
+    if (nptrs == (u64)-1) {
+        for (nptrs = 0; D_004761F8[nptrs + 1] != 0; nptrs++) {
+        }
+    }
+    i = nptrs;
+    nop_00335630();
+    for (; i >= 1; i--) {
+        ((void (*)(void))D_004761F8[i])();
+    }
+}
 
 void func_003356E0(void) {
     if (!D_005BB190) { D_005BB190 = 1;
