@@ -121146,7 +121146,29 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002926C0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00292720);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00292768);
+typedef struct { u8 pad[0x4C]; u16 count; } Obj_00292768;
+
+s32 func_00292768();
+s32 func_002926C0();
+
+s32 func_00292768(Obj_00292768 *obj, s32 first, s32 last, s32 arg) {
+    u16 start = first;
+    u16 final = last;
+    u16 end;
+    s32 i;
+
+    if (obj->count == 0) {
+        return 0;
+    }
+    end = final + 1;
+    if (end >= obj->count) end = obj->count;
+    for (i = start; i < end; i++) {
+        u8 *p = (u8 *)func_002BCFF8((s32)obj, 6, i);
+        if (p != 0 && p[0] == 1) {
+            func_002926C0(p, arg);
+        }
+    }
+}
 
 s32 func_00292830(s32 a) {
     u8 *p = D_00566B80;
