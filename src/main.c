@@ -112680,7 +112680,18 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0026CC50);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0026CE78);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0026CFB0);
+void func_0026CFB0(u8 *a, u8 *o) {
+    o[0] = 1;
+    if (a[0xD] != 0) {
+        if (0.0f < func_002BBBA0(1.0f)) o[1] = 1;
+    }
+    if (a[0xE] != 0) {
+        if (0.0f < func_002BBBA0(1.0f)) o[2] = 1;
+    }
+    if (a[0xF] != 0) {
+        if (0.0f < func_002BBBA0(1.0f)) o[3] = 1;
+    }
+}
 
 void func_0026D088(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x14) + 0xA0);
@@ -133166,7 +133177,30 @@ void func_002E57D0(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E5C40);
+typedef struct { f32 x, y, z, w; } V_002E5C40;
+
+s32 func_002E5C40(V_002E5C40 *a, V_002E5C40 *b, V_002E5C40 *out) {
+    V_002E5C40 d1;
+    V_002E5C40 d2;
+    f32 cross;
+    f32 t;
+
+    d1.x = a[1].x - a[0].x;
+    d1.y = a[1].y - a[0].y;
+    d2.x = b[1].x - b[0].x;
+    d2.y = b[1].y - b[0].y;
+    cross = d1.x * d2.y - d1.y * d2.x;
+    if (cross == 0.0f) {
+        return 0;
+    }
+    t = ((a[0].y - b[0].y) * d2.x - (a[0].x - b[0].x) * d2.y) / cross;
+    if (t <= 0.0f || 1.0f <= t) {
+        return 0;
+    }
+    out->x = a[0].x + d1.x * t;
+    out->y = a[0].y + d1.y * t;
+    return 1;
+}
 
 
 extern s32 D_0046B3B0;
