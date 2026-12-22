@@ -141032,7 +141032,91 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00349D00);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00349D10);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349DE8);
+typedef struct {
+    u8 type;
+    u8 id;
+} Cmd_00349DE8;
+
+typedef struct {
+    s32 index;
+    s32 unk4;
+    Cmd_00349DE8 cmd[512];
+} Queue_00349DE8;
+
+typedef struct {
+    s32 status;
+    void *func;
+    void *stack;
+    s32 size;
+    void *gp;
+    s32 prio;
+    s32 pad[3];
+} Thr_00349DE8;
+
+typedef struct {
+    s32 count;
+    s32 max;
+    s32 init;
+    s32 pad[3];
+} Sema_00349DE8;
+
+s32 WakeupThread(s32);
+s32 SuspendThread(s32);
+s32 CreateThread(void *);
+s32 StartThread(s32, void *);
+extern u8 D_005BB2D0[];
+extern u8 D_004902C8[];
+
+void func_00349DE8(Queue_00349DE8 *q) {
+    s32 i;
+    while (1) {
+        WaitSema(D_005BB6D0);
+        i = q->index & 0x1FF;
+        q->index = i + 1;
+        switch (q->cmd[i].type) {
+        case 0:
+            WakeupThread(q->cmd[i].id);
+            break;
+        case 1:
+            RotateThreadReadyQueue(q->cmd[i].id);
+            break;
+        case 2:
+            SuspendThread(q->cmd[i].id);
+            break;
+        default:
+            ((void (*)(u8 *))func_0034B128)(D_004902C8);
+            break;
+        }
+    }
+}
+
+s32 func_00349EC0(void) {
+    Thr_00349DE8 t;
+    Sema_00349DE8 s;
+    s32 *q;
+
+    if (D_00478498 > 0) return -1;
+    s.init = 0;
+    s.max = 0xFF;
+    D_005BB6D0 = CreateSema((s32 *)&s);
+    if (D_005BB6D0 < 0) return -1;
+    t.func = func_00349DE8;
+    t.stack = D_005BB2D0;
+    t.size = 0x400;
+    t.gp = D_0049EDF0;
+    t.prio = 0;
+    D_00478498 = CreateThread(&t);
+    if (D_00478498 < 0) {
+        DeleteSema(D_005BB6D0);
+        return -1;
+    }
+    q = (s32 *)D_005BB6D8;
+    q[0] = 0;
+    q[1] = 0;
+    StartThread(D_00478498, q);
+    ChangeThreadPriority(GetThreadId(), 1);
+    return D_00478498;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00349F98);
 

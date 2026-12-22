@@ -10232,7 +10232,7 @@ void func_00349B58(s32);
 void func_00349BC0(s32);
 s32 func_00349CC8(s32 *, s32 *, u32);
 void func_00349D10(void);
-void func_00349EC0(void);
+s32 func_00349EC0(void);
 s32 func_0034A148(u16, s32, s32);
 s32 func_0034A190(s32);
 s32 func_0034A1B8(s32, s8);
