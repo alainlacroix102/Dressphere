@@ -94493,7 +94493,101 @@ s32 func_0030C978(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0030C980);
+typedef struct { s16 x0; s16 state; s16 timer; s16 pad6; s32 x8; s32 xC; s32 id; s32 n; s32 pad18[2]; f32 angle; f32 step; f32 h; f32 pad2C; f32 a30[4]; f32 a40[4]; f32 a50[4]; } E_0030C980;
+extern s8 D_005AD5C0[];
+s32 func_0030BA28(s32, s8 *);
+void func_003097C0(f32 *, s8 *, s8, s32);
+
+s32 func_0030C980(u8 *a0) {
+    E_0030C980 *p = (E_0030C980 *)a0;
+    f32 v0[4];
+    f32 v1[4];
+    f32 va[4];
+    f32 vb[4];
+    f32 vc[4];
+    f32 vd[4];
+    f32 ve[4];
+    f32 dt;
+    f32 k;
+
+    dt = func_0030B9C8();
+    switch (p->state) {
+    case 0:
+        p->id = func_001E3480();
+        if (p->id < 0) return 1;
+        func_0030B930();
+        p->state = 1;
+        p->h = D_005AD610;
+        func_001C8998(p->id, (s32 *)v0);
+        v0[1] += -((f32 (*)(s32))func_001C78A0)(p->id) * dt;
+        p->n = func_0030BA28(p->id, D_005AD5C0);
+        func_00320410((s32 *)p->a50, (s32)D_005AD5F0, (s32)D_005AD600);
+        func_003202A0((s32)p->a50, (s32)p->a50);
+        func_001B9710(0, p->a30);
+        func_001B9710(1, p->a40);
+        p->angle = 0;
+        p->step = 1.57079637f / p->timer;
+        va[0] = 0;
+        va[1] = 0;
+        va[2] = 0;
+        va[3] = 1.0f;
+        func_0030B3F0((s32)va);
+        func_0030B400((s32)va);
+    case 1:
+    case 2:
+    case 3:
+        func_001C8998(p->id, (s32 *)v0);
+        v0[1] += -((f32 (*)(s32))func_001C78A0)(p->id) * dt;
+        func_0030BBB0(v1, D_005AD5C0, p->n, dt);
+        func_003203D0(va, v1, p->h, v0);
+        func_003203F8((s32)vb, (s32)va, p->a50);
+        if (p->n != 0) {
+            s32 count = p->n + 1;
+            s8 ids[count];
+            s8 c = p->n + 1;
+            s32 i;
+            ids[0] = p->id;
+            for (i = 1; i < p->n + 1; i++) ids[i] = D_005AD5C0[i - 1];
+            func_00320488(vc, va);
+            func_00320488(vd, vb);
+            func_003097C0(vc, ids, c, 5);
+            k = func_0032C1C8(p->angle);
+            func_00320410((s32 *)va, (s32)vc, (s32)p->a30);
+            func_00320440(va, va, k);
+            func_003203F8((s32)va, (s32)va, p->a30);
+            func_00320410((s32 *)vb, (s32)vd, (s32)p->a40);
+            func_00320440(vb, vb, k);
+            func_003203F8((s32)vb, (s32)vb, p->a40);
+            func_0030B3D0((s32)va);
+            func_0030B3E0((s32)vb);
+            func_0030B3C0(3);
+        }
+        if (p->state == 1) p->angle += p->step;
+        break;
+    }
+    if (--p->timer <= 0) {
+        switch (p->state) {
+        case 1: {
+            s32 s = 3;
+            p->timer = p->x8;
+            if (0.0f <= (f32)p->x8) s = 2;
+            p->state = s;
+            return 0;
+        }
+        case 3:
+            p->timer = p->x8;
+            if (func_0030B9B8()) return 0;
+            break;
+        case 2:
+            func_0030B940();
+            break;
+        }
+        func_0030B3C0(p->xC);
+        func_00308E20(0);
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0030CDD8);
 
