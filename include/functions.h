@@ -5067,7 +5067,7 @@ s32 func_001DE2D0(s32);
 s32 func_001DE340(u8);
 s32 func_001DE3A0(s32);
 s32 func_001DE400(u8);
-void func_001DE4D0(s32, s32, s32);
+s32 func_001DE4D0(u8, u8, s32);
 s32 func_001DE6B8(s32, s32);
 s32 func_001DE7C8(s32, s32);
 void func_001DE838(s32, s32, s32, s32);

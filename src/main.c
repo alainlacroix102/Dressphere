@@ -3578,7 +3578,58 @@ s32 func_0010BD50(void) {
     return D_003544A8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010BD60);
+void func_00109640(u8 *a, s32 b);
+extern char D_00479828[];
+extern char D_00479830[];
+extern char D_00479838[];
+extern char D_00479840[];
+extern char D_00479848[];
+extern u8 D_00479850[];
+
+typedef struct Ev_0010BD60 { s8 type; s8 n; s16 start; s16 end; s16 arg; s32 data[1]; } Ev_0010BD60;
+
+void func_0010BD60(u8 *p) {
+    u8 *data = *(u8 **)(p + 0x824);
+    Ev_0010BD60 *e;
+    s32 now;
+    s32 last;
+    s32 i;
+    char *name;
+    if (data == NULL) return;
+    now = *(s32 *)(p + 0x770) >> 8;
+    last = *(s16 *)(p + 0x822);
+    if (last < now) {
+        e = (Ev_0010BD60 *)data;
+        for (i = 0; i < *(s16 *)(p + 0x820); i++) {
+            if (last < e->end && now >= e->start) {
+                switch (e->type) {
+                case 5:
+                    func_001F8018(*(s32 *)(p + 0x1A4), e->arg, 0);
+                    name = D_00479828;
+                    break;
+                case 1:
+                    func_00109640(p, e->arg);
+                    name = D_00479830;
+                    break;
+                case 3:
+                    if (*(s32 *)(p + 0x728)) func_0016DC88(*(s32 *)(p + 0x72C), *(u16 *)&e->arg >> 8, *(u16 *)&e->arg & 0xFF);
+                    name = D_00479838;
+                    break;
+                case 2:
+                    if (*(s32 *)(p + 0x828)) (*(void (**)(s32, s32))(p + 0x828))(*(s32 *)(p + 0x82C), e->arg);
+                    name = D_00479840;
+                    break;
+                default:
+                    name = D_00479848;
+                    break;
+                }
+                if (D_003544A8) func_0012A1B8(D_00479850, D_003514A8, *(s32 *)(p + 4), name, e->type, i, now, *(s16 *)(p + 0x822), e->arg, e->start, e->end);
+            }
+            e = (Ev_0010BD60 *)((u8 *)e + (e->n * 4 + 8));
+        }
+    }
+    *(s16 *)(p + 0x822) = now;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0010BF48);
 
@@ -62221,7 +62272,54 @@ s32 func_001DE400(u8 a) {
     } return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DE4D0);
+s32 func_001DE4D0(u8 a, u8 b, s32 mode) {
+    u8 *pa = func_001C5200(a) + 0x110;
+    u8 *pb = func_001C5200(b) + 0x110;
+    u32 cur = *(u32 *)(pb + 0x214);
+    u32 old = cur;
+    u32 acc;
+    s32 i;
+    s32 j;
+
+    switch (mode) {
+    case 0:
+        *(s32 *)(pa + 0x234) &= ~(1 << b);
+        cur = *(u32 *)(pb + 0x214) &= ~(1 << a);
+        break;
+    case 2:
+        if (pa[0x311]) {
+            *(s32 *)(pa + 0x234) |= 1 << b;
+            cur = *(u32 *)(pb + 0x214) |= 1 << a;
+        }
+        break;
+    case 3:
+        old = 0;
+        break;
+    }
+    if (cur != old) {
+        s8 *d;
+
+        acc = 0;
+        d = (s8 *)(pb + 0x21C);
+        for (i = 0; i < 0x18; i++) {
+            d[i] = 0;
+        }
+        for (i = 0; i < 0x1F; i++) {
+            if ((cur >> i) & 1) {
+                u8 *q = ((u8 *(*)(s32))func_001C5200)(i);
+                if (*(s8 *)(q + 0x152C) && !func_001FA6E0(i, 0)) {
+                    acc |= *(u32 *)(q + 0x348);
+                    q += 0x34C;
+                    for (j = 0; j < 0x18; j++) {
+                        d[j] = func_001CAD20(d[j], ((s8 *)q)[j], -0x7D, 0x7D);
+                    }
+                }
+            }
+        }
+        *(u32 *)(pb + 0x218) = acc;
+    }
+    return cur;
+}
 
 s32 func_001DE6B8(s32 a0, s32 a1) {
     u8 a = a0;
@@ -62234,7 +62332,7 @@ s32 func_001DE6B8(s32 a0, s32 a1) {
     i < 31;
     i++) { if ((mask >> i) & 1) { p = ((u8 *(*)(s32))func_001C5200)(i);
     bit = (*(u32 *)(p + 0x1EC) >> 2) & 1;
-    func_001DE4D0(a, i, a1);
+    ((void (*)(s32, s32, s32))func_001DE4D0)(a, i, a1);
     func_001DE838(i, 0xFF, 0, 1);
     func_001D7EE0(i);
     func_001FAE38(i, -1);
@@ -70278,7 +70376,7 @@ s32 func_001F8F20(s32 a0, u8 *a1, s32 a2, u8 *a3, s32 *a4, s32 a5, s32 a6, s32 a
             }
             break;
         case 2:
-            func_001DE4D0(a0, a2, 2);
+            ((void (*)(s32, s32, s32))func_001DE4D0)(a0, a2, 2);
         case 1:
             func_001FAE38(a0, -1);
             break;
