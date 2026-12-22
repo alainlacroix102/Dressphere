@@ -20172,7 +20172,13 @@ s32 func_00140528(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00140548);
+s32 func_00140548(s32 arg0, s32 arg1, s32 arg2) {
+    s32 r = func_0014A470(arg0, arg2);
+    f32 x = func_0014A538(arg0, arg2);
+    f32 y = func_0014A538(arg0, arg2);
+    s32 ret = ((s32 (*)(f32, f32, f32, s32))func_001830D8)(func_0014A538(arg0, arg2), y, x, r);
+    return ret;
+}
 
 s32 func_001405D8(void) {
     func_00183158();
