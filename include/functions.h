@@ -4230,7 +4230,7 @@ void func_001B62B0(s32, s32);
 s32 func_001B6310(s32, s32, s32, s32);
 void func_001B6498(s32, s32, s32);
 void func_001B6518(s32, s32, f32, f32, f32);
-void func_001B6628(s32 a, s32 b, f32 x, f32 y, f32 z);
+void func_001B6628(s32 a, s32 b, f32 x, f32 y, f32 z, f32 w);
 void func_001B6788(u8 *, u8 *, u8 *, u8 *);
 void func_001B6850(s32 a, s32 b, s32 c, f32 x, f32 y, s32 d);
 void func_001B69A0(s32, s32, u8 *, u8 *, u8 *);

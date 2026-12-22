@@ -412,7 +412,7 @@ void func_00122DA0(void);
 void func_001BDD78(void);
 void func_002B9D50(void);
 void func_00122388(void);
-s32 func_00122AF0(void);
+void func_00122AF0(void);
 void func_00217D50(void);
 void func_00131300(void);
 void func_002BC388(void);
@@ -589,7 +589,7 @@ void func_001011D8(void) {
         func_0016B718();
         func_00100BE8(7);
         func_00122388();
-        func_00122AF0();
+        ((s32 (*)(void))func_00122AF0)();
         if (!D_00497983) {
             if (D_00497989 && D_00497991) func_00183020();
             func_001313A0();
@@ -9700,7 +9700,37 @@ void func_001229B0(s32 a) {
     func_00127D88(0x200, 0x1A0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00122AF0);
+extern u8 D_0049A4C0[];
+
+void func_00122AF0(void) {
+    volatile u64 *p;
+    u64 r;
+    if (D_00358CAC) {
+        func_00127348((s32)D_0049A4C0);
+        func_00127390();
+        func_001277E8(0xD0, 0);
+        ((void (*)(void))func_00128010)();
+        p = (volatile u64 *)func_00128068();
+        r = ((u32)D_0049B0C0 >> 6) & 0x3FFF;
+        r |= (u64)8 << 14;
+        r |= (u64)1 << 20;
+        r |= (u64)9 << 26;
+        r |= (u64)9 << 30;
+        r |= (u64)1 << 35;
+        p[1] = 6;
+        p[0] = r;
+        func_00128088();
+        func_00127D30(0);
+        func_00127560(0x116);
+        func_00127F88(0, 0);
+        func_00127D88(0, 0);
+        func_00127FC8(0x200, 0x1A0);
+        func_00127D88(0x200, 0x1A0);
+        func_00127718((u32)D_0049B0C0 >> 11, 0);
+        D_00358CAC = 0;
+        func_00127498();
+    }
+}
 
 void func_00122C08(void) {
     switch (D_0049B13D) { case 0: func_00127718((u32)D_0049B0C0 >> 11, 0);
@@ -32623,7 +32653,14 @@ void func_00167DA8(s32 a, s32 b, s32 c, s32 d) {
     func_001B6FC8(h, d, func_0014A470(a, c), x, v);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00167E50);
+void func_00167E50(s32 a, s32 b, s32 c, s32 d) {
+    s32 h = func_00167740(a, 0, 0);
+    f32 v = func_0014A538(a, c);
+    f32 w = func_0014A538(a, c);
+    f32 x = func_0014A538(a, c) * 3.1415927f / 180.0f;
+    f32 y = func_0014A538(a, c);
+    func_001B6628(h, d, y * 3.1415927f / 180.0f, x, w, v);
+}
 
 void func_00167F48(s32 a, s32 b, s32 c, s32 d, s32 e) {
     s32 h = func_00167740(a, 0, 0);
@@ -50632,7 +50669,7 @@ void func_001B6518(s32 id, s32 b, f32 x, f32 y, f32 z) {
     }
 }
 
-void func_001B6628(s32 a, s32 b, f32 x, f32 y, f32 z) {
+void func_001B6628(s32 a, s32 b, f32 x, f32 y, f32 z, f32 w) {
     u8 *s21;
     u8 *s20;
     u8 *q;
