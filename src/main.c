@@ -121991,7 +121991,53 @@ void func_002AB1A0(s32 a0, u8 *a1) {
     p[1] = (s32)a1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002AB228);
+extern u8 D_0058861A;
+
+typedef struct {
+    s32 data;
+    s32 unk4;
+    u16 unk8;
+    u16 idx;
+    u16 unkC;
+    u16 unkE;
+} Sub002AB228;
+
+typedef struct {
+    s32 unk0;
+    u16 count;
+    u8 pad6[0xA];
+    Sub002AB228 sub[1];
+} Hdr002AB228;
+
+typedef struct {
+    u8 *model;
+    Hdr002AB228 *hdr;
+    s32 pad[2];
+} Ent002AB228;
+
+void func_002AB228(void) {
+    s32 i, j;
+    Ent002AB228 *e;
+    u8 *model;
+    Hdr002AB228 *hdr;
+    Sub002AB228 *s;
+    s32 data;
+    if (D_0058861A) {
+        e = (Ent002AB228 *)D_00577BF0;
+        for (i = 0; i < 16; e++, i++) {
+            model = e->model;
+            if (model != 0) {
+                hdr = e->hdr;
+                for (j = 0, s = hdr->sub; j < hdr->count; j++, s++) {
+                    data = s->data;
+                    *(s32 *)(data + 8) = func_0011B6F8(model, s->idx) - data;
+                    *(s32 *)(data + 0xC) = func_0011B5A8(model, s->idx) - data;
+                    s->unk4 = func_00111780((s32)model, s->idx, 0);
+                }
+            }
+        }
+    }
+}
 
 void func_002AB330(void) {
     s32 *p = (s32 *)D_00577BF0;
@@ -127702,7 +127748,40 @@ void func_002E5448(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002E5478);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E54C0);
+extern u8 D_00488D88[];
+
+u8 *func_002E54C0(s32 bytes, void *name) {
+    N_002E55C8 *n;
+    s32 units = (bytes + 0xF) >> 4;
+    u8 *r = 0;
+    units++;
+    n = D_005AA460;
+    while (n) {
+        if (n->tag == 0x46 && (s32)n->size >= units - 1) {
+            if (units < (s32)n->size) {
+                N_002E55C8 *m = n + units;
+                m->tag = 0x46;
+                m->size = n->size - units;
+                m->next = n->next;
+                m->p4 = n->p4;
+                m->prev = n;
+                if (m->next) m->next->prev = m;
+                n->next = m;
+                n->size = units - 1;
+                n->p4 = name;
+                n->tag = 0x55;
+            } else {
+                n->tag = 0x55;
+                n->p4 = name;
+            }
+            r = (u8 *)(n + 1);
+            break;
+        }
+        n = n->next;
+    }
+    if (!r) func_0033ED50(D_00488D88, units - 1);
+    return r;
+}
 
 void func_002E55C8(u8 *a) {
     N_002E55C8 *n = D_005AA460;
