@@ -43069,7 +43069,84 @@ void func_001D0B18(void) {
     i++) func_001D0B68(i);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D0B68);
+static inline s32 scale_001D0B68(s32 v, s32 b, s32 d) {
+    return v * (b + d) / d;
+}
+
+static inline s32 pct_001D0B68(s32 v, s32 b, s32 d) {
+    return v * b / d;
+}
+
+void func_001D10B8(s32, s32, s32, u8 *, s32 *);
+extern u8 D_0036B8DB;
+extern u8 D_0036B8DC;
+
+void func_001D0B68(s32 id) {
+    s32 a[10];
+    s32 buf[20];
+    s32 count;
+    u8 *p;
+    u16 *flags;
+    s32 i;
+    s32 j;
+    s32 m;
+    s32 f;
+    s32 r;
+    s32 w;
+    s32 old24;
+    s32 old28;
+    u16 *t;
+    u16 *s;
+    p = (u8 *)func_001D0A70(id);
+    if (p) {
+    flags = (u16 *)(p + 0x50);
+    old24 = *(s32 *)(p + 0x24);
+    old28 = *(s32 *)(p + 0x28);
+    for (i = 0; i < 10; i++) a[i] = 0;
+    r = func_001FF750(id);
+    w = func_001D1CD8(id);
+    func_001D10B8(id, r, w, p, a);
+    for (i = 2; i >= 0; i--) flags[i] = 0;
+    t = (u16 *)func_001CF8B8(id, 0x20, &count);
+    for (i = 0; i < count; i++) {
+    u16 v = t[i];
+    if (v != 0 && v != 0xFF) {
+    s = (u16 *)(func_001CE6E0(v, 0) + 0xA4);
+    for (j = 0; j < 3; j++) flags[j] |= s[j];
+    }
+    }
+    ((void (*)(s32, s32, u16 *, s32, s32 *))func_001FF9B0)(id, w, t, count, buf);
+    if (func_001CE798(w, 1)) {
+    for (i = 0; i < 10; i++) a[i] = scale_001D0B68(a[i], buf[10 + i], 0x19);
+    }
+    for (i = 0; i < 10; i++) {
+    if (i < 2) a[i] += pct_001D0B68(a[i], buf[i], 100);
+    else a[i] += buf[i];
+    }
+    m = 9999;
+    if ((*(u16 *)(p + 0x50) >> 14) & 1) m = 99999;
+    *(s32 *)(p + 0x24) = func_001CAD08(a[0], 0, m);
+    m = 999;
+    if (*(u16 *)(p + 0x50) >> 15) m = 9999;
+    *(s32 *)(p + 0x28) = func_001CAD08(a[1], 0, m);
+    p[0x2D] = func_001CAD08(a[2], 1, 0xFF);
+    p[0x2E] = func_001CAD08(a[3], 1, 0xFF);
+    p[0x2F] = func_001CAD08(a[4], 1, 0xFF);
+    p[0x30] = func_001CAD08(a[5], 1, 0xFF);
+    p[0x31] = func_001CAD08(a[6], 1, 0xFF);
+    p[0x34] = func_001CAD08(a[9], 1, 0xFF);
+    p[0x33] = func_001CAD08(a[8], 0, 0xFF);
+    p[0x32] = func_001CAD08(a[7], 1, 0xFF);
+    f = 0;
+    if (*(u16 *)(p + 0x56) != w) f = 1;
+    ((void (*)(s32, s32, s32, s32))func_001D0F48)(id, old24, old28, f);
+    *(u16 *)(p + 0x56) = w;
+    if (func_001D0218(id)) {
+    if ((*(u16 *)(p + 0x52) >> 13) & 1) D_0036B8DB = 0;
+    if ((*(u16 *)(p + 0x50) >> 6) & 1) D_0036B8DC = 1;
+    }
+    }
+}
 
 void func_001D0F48(u8 a, s32 b, s32 c, s32 d) {
     u8 *p = (u8 *)func_001D0A70(a);
