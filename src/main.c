@@ -90065,7 +90065,91 @@ s32 func_002F8EE8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002F8F08);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F8FE8);
+extern u8 D_00489970[];
+typedef struct { s32 w0; s16 x; s16 y; s8 key[8]; s8 val[8]; u8 pad18[8]; } Rec_002F8FE8;
+typedef struct { s16 x0; s16 y0; s16 x1; s16 y1; } Seg_002F8FE8;
+typedef struct { f32 x; f32 y; } Pt_002F8FE8;
+
+s32 func_002F8FE8(s32 *outX, s32 *outY, s32 idx, s32 key, s32 speed, s32 time) {
+    Pt_002F8FE8 pts[16];
+    u8 ids[16];
+    s32 *p;
+    s32 count;
+    Rec_002F8FE8 *rec;
+    Seg_002F8FE8 *seg;
+    s32 x0;
+    s32 y0;
+    s32 i;
+    s32 found = -1;
+    s32 n;
+    s32 dx;
+    s32 dy;
+    f32 rem;
+    f32 len;
+
+    p = func_002BCFF8(func_002EA780(D_0046B548), 9, 0);
+    count = *p++;
+    rec = (Rec_002F8FE8 *)p + idx;
+    x0 = rec->x;
+    y0 = rec->y;
+    for (i = 0; i < 8; i++) {
+        if (((s8 *)rec)[i + 8] == key) {
+            found = ((s8 *)rec)[i + 0x10];
+            break;
+        }
+    }
+    if (found == -1) {
+        rec = (Rec_002F8FE8 *)p + key;
+        *outX = rec->x;
+        *outY = rec->y;
+        func_0033ED50(D_00489970);
+        return -1;
+    }
+    p = (s32 *)((Rec_002F8FE8 *)p + count);
+    p++;
+    for (i = 0; i < found; i++) {
+        n = *p++;
+        p += n;
+    }
+    n = *p++;
+    n /= 2;
+    seg = (Seg_002F8FE8 *)p;
+    dx = (seg->x0 + seg->x1) / 2 - x0;
+    dy = (seg->y0 + seg->y1) / 2 - y0;
+    if (__builtin_abs(dx) + __builtin_abs(dy) < 0x15) {
+        for (i = 0; i < n; i++) {
+            pts[i].x = (f32)(seg[i].x0 + seg[i].x1) * 0.03125f;
+            pts[i].y = (f32)(seg[i].y0 + seg[i].y1) * 0.03125f;
+            ids[i] = i;
+        }
+    } else {
+        for (i = 0; i < n; i++) {
+            pts[n - i - 1].x = (f32)(seg[i].x0 + seg[i].x1) * 0.03125f;
+            pts[n - i - 1].y = (f32)(seg[i].y0 + seg[i].y1) * 0.03125f;
+            ids[n - i - 1] = i;
+        }
+    }
+    rem = (f32)(speed * time) * 0.0625f;
+    for (i = 0; i < n - 1; i++) {
+        f32 ex = pts[i + 1].x - pts[i].x;
+        f32 ey = pts[i + 1].y - pts[i].y;
+        len = sqrtf(ex * ex + ey * ey);
+        if (rem < len) {
+            len = func_0032CCA8(ey, ex);
+            *outX = (s32)((pts[i].x + rem * func_0032BE50(len)) * 16.0f + 0.5f);
+            *outY = (s32)((pts[i].y + rem * func_0032C1C8(len)) * 16.0f + 0.5f);
+            return 0;
+        }
+        {
+            u8 *g = D_0046B3F0;
+            func_002F9700(*(s32 *)(g + 0x160), found, ids[i]);
+        }
+        rem -= len;
+    }
+    *outX = (s32)(pts[i].x * 16.0f + 0.5f);
+    *outY = (s32)(pts[i].y * 16.0f + 0.5f);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002F9488);
 
