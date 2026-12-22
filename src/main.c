@@ -633,7 +633,134 @@ s32 func_00102FE0(s32 a0, s32 a1) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00103140);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00103178);
+extern u8 D_00478960[], D_00478BD0[], D_00478BF0[], D_00478BF8[], D_00478C08[], D_00478C18[], D_00478C38[];
+extern u8 D_00478C48[], D_00478C60[], D_00478C70[], D_00478C80[], D_00478CA0[];
+s32 func_00120760(s32);
+u8 *func_00102D78(s32, s32, s32);
+
+typedef struct { s32 name; s32 unk4; s32 ext; } Ent103178;
+typedef struct { s32 id; u8 pad[0x7C]; } Rec103178;
+
+u8 *func_00103178(s32 a) {
+    u8 path[0x100];
+    u8 dir[0x40];
+    u8 *r;
+    u8 *x;
+    s32 name;
+    s32 ext;
+    s32 file;
+    s32 sub;
+    u8 *found;
+    s32 id;
+    s32 t;
+
+    r = (u8 *)func_00103140(a);
+    if (r != 0) {
+        return r;
+    }
+    found = 0;
+    if ((a & 0xF000) == 0xF000) {
+        id = a & 0xFFF;
+        name = ((Ent103178 *)D_00497A68)[id].name;
+        ext = D_00497A68[id * 3 + 2];
+        func_0033FF08(dir, (s32)D_00478BD0, ext, name);
+        x = D_00478BF0;
+        func_0033FF08(path, (s32)D_00478BF8, dir, name);
+        file = func_00129140((s32)path);
+        if (file != 0) {
+            r = func_00102BB8(a, (u8 *)file);
+            *(u8 **)(r + 0xB4) = x;
+            *(s32 *)(r + 0x70) |= 2;
+            func_0033FF08(path, (s32)D_00478C08, dir, name);
+            func_00125AA8(0x80);
+            sub = func_00129140((s32)path);
+            if (sub != 0) {
+                func_00124FF0(sub, path, -1);
+                func_00120760(sub);
+                *(s32 *)(r + 0x14) = sub;
+                *(s32 *)(r + 0x70) |= 4;
+            }
+            func_0034062C((s32)(r + 0xB8), (s32)dir);
+            func_0034062C((s32)(r + 0x71), name);
+            func_0034062C((s32)(r + 0x91), ext);
+            if (*(s32 *)(r + 0x54) < 0x1621) {
+                func_00189D78(1, D_00478C18, D_00478C38, r + 0x91, r + 0x71, *(s32 *)(r + 0x54));
+            }
+            func_0033FF08(path, (s32)D_00478C48, r + 0x91, r + 0x71);
+            func_00124FF0(file, path, -1);
+        } else {
+            func_0033FF08(path, (s32)D_00478C60, dir, name);
+            file = func_00129140((s32)path);
+            if (file == 0) {
+                return 0;
+            }
+            func_00124FF0(file, path, -1);
+            func_0033FF08(path, (s32)D_00478C08, dir, name);
+            func_00125AA8(0x80);
+            sub = func_00129140((s32)path);
+            func_00124FF0(sub, path, -1);
+            func_00120760(sub);
+            r = func_00102D78(a, file, sub);
+            *(u8 **)(r + 0xB4) = x;
+            func_0034062C((s32)(r + 0xB8), (s32)dir);
+            func_0034062C((s32)(r + 0x71), name);
+            func_0034062C((s32)(r + 0x91), ext);
+            if (*(s32 *)(r + 0x54) < 0x1621) {
+                func_00189D78(1, D_00478C18, D_00478C38, r + 0x91, r + 0x71, *(s32 *)(r + 0x54));
+            }
+            func_001078D8(r);
+            func_0033FF08(path, (s32)D_00478C70, ext, name);
+            func_00124FF0(file, path, -1);
+        }
+    } else {
+        if (D_00473A54 != 0) {
+            s32 i;
+            id = a & 0xFFF;
+            t = a >> 12;
+            for (i = 0; i < D_00497A40[t]; i++) {
+                if (((Rec103178 **)D_00497A20)[t][i].id == id) {
+                    found = (u8 *)&((Rec103178 **)D_00497A20)[t][i];
+                }
+            }
+            if (found == 0) {
+                func_0012A1B8(D_00478C80, a);
+                return 0;
+            }
+            x = found + 0x30;
+        } else {
+            x = D_00478960;
+        }
+        name = func_00106628(a);
+        ext = func_001066A0(a);
+        file = func_0011CA38(1, a);
+        if (file == 0) {
+            func_0011FB80(a);
+            func_0011FB58(0);
+            file = func_0011CA38(1, a);
+            if (file == 0) {
+                return 0;
+            }
+        }
+        if (func_0011C958(1, a) == 1) {
+            func_0011FB58(0);
+        }
+        func_0011CB58(1, a);
+        r = func_00102BB8(a, (u8 *)file);
+        *(u8 **)(r + 0xB4) = x;
+        if (D_00473A54 != 0) {
+            func_0033FF08(dir, (s32)D_00478CA0, ext, name);
+            func_0034062C((s32)(r + 0xB8), (s32)dir);
+        } else {
+            r[0xB8] = D_00478960[0];
+        }
+        func_0034062C((s32)(r + 0x71), func_00106628(a));
+        func_0034062C((s32)(r + 0x91), func_001066A0(a));
+        if (*(s32 *)(r + 0x54) < 0x1621) {
+            func_00189D78(1, D_00478C18, D_00478C38, r + 0x91, r + 0x71, *(s32 *)(r + 0x54));
+        }
+    }
+    return r;
+}
 
 s32 func_00103658(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x1E0) + 0xB8;
