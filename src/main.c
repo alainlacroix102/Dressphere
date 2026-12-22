@@ -55123,7 +55123,29 @@ s32 func_001C35E0(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001C3610);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C3680);
+s32 func_001C3680(s32, s32 *, s32 *);
+
+s32 func_001C3680(s32 a, s32 *b, s32 *c) {
+    u8 *h;
+    u8 *q;
+    u8 *e;
+    s32 i;
+    s32 sum;
+    h = func_001C3598(a);
+    q = (u8 *)func_001C35E0(a);
+    if (*b < 0 || *b >= q[1]) {
+        *b = 0;
+    }
+    sum = 0;
+    for (i = 0; i < *b; i++) {
+        sum += *func_001C3610(a, i);
+    }
+    e = func_001C3610(a, *b);
+    if (*c < 0 || *c >= e[0]) {
+        *c = 0;
+    }
+    return *(s16 *)(h + 4) + sum + *c;
+}
 
 s32 func_001C3778(u32 a0) {
     s32 a = a0;
@@ -115820,7 +115842,58 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00291B70);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00291BC8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00291D30);
+typedef struct {
+    s32 id;
+    s32 pad4;
+    union {
+        s32 used;
+        struct {
+            s16 prev;
+            s16 next;
+        } l;
+    } u;
+    s32 padC;
+} Ent291D30;
+
+typedef struct {
+    u8 pad0[0x7FFC];
+    s16 count;
+    s16 used;
+} Hdr291D30;
+
+extern u8 D_004866F8[];
+
+static inline Hdr291D30 *hdr291D30(s32 base) {
+    return (Hdr291D30 *)(base - 0x8000);
+}
+
+void func_00291D30(s32 base, s32 id) {
+    Ent291D30 *e;
+    s32 i;
+    s32 count;
+    s16 prev;
+
+    if (id == 0) return;
+    count = hdr291D30(base)->count;
+    for (i = 2; i <= count; i++) {
+        e = (Ent291D30 *)(base - i * 16);
+        if (e->u.used != 0 && e->id == id) {
+            if (i >= count) hdr291D30(base)->count = count - 1;
+            prev = e->u.l.prev;
+            i = e->u.l.next;
+            ((Ent291D30 *)(base - prev * 16))->u.l.next = i;
+            if (i != 0) ((Ent291D30 *)(base - i * 16))->u.l.prev = prev;
+            *(s32 *)&e->u = 0;
+            hdr291D30(base)->used--;
+            return;
+        }
+    }
+    func_0034B160(D_004866F8);
+    while (1) {
+        *(s32 *)0x70003F00 = base;
+        *(s32 *)0x70003F10 = id;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00291E28);
 
