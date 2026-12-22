@@ -113035,7 +113035,44 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002BF6D8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BF948);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BFAF8);
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+} Vec4_2BFAF8;
+
+s32 func_002BFAF8(Vec4_2BFAF8 *p, Vec4_2BFAF8 *a, Vec4_2BFAF8 *b, Vec4_2BFAF8 *c) {
+    Vec4_2BFAF8 n;
+    Vec4_2BFAF8 sum;
+    Vec4_2BFAF8 e[3];
+    s32 i;
+    s32 count;
+
+    e[0].x = a->x - p->x;
+    e[0].y = a->y - p->y;
+    e[0].z = a->z - p->z;
+    e[1].x = b->x - p->x;
+    e[1].y = b->y - p->y;
+    e[1].z = b->z - p->z;
+    e[2].x = c->x - p->x;
+    e[2].y = c->y - p->y;
+    e[2].z = c->z - p->z;
+    sum.x = sum.y = sum.z = 0.0f;
+    count = 3;
+    for (i = 0; i < 3; i++) {
+        n.x = ((Vec4_2BFAF8 *)((u8 *)e + ((i) << 4)))->y * ((Vec4_2BFAF8 *)((u8 *)e + (((i + 1) % count) << 4)))->z - ((Vec4_2BFAF8 *)((u8 *)e + ((i) << 4)))->z * ((Vec4_2BFAF8 *)((u8 *)e + (((i + 1) % count) << 4)))->y;
+        n.y = ((Vec4_2BFAF8 *)((u8 *)e + ((i) << 4)))->z * ((Vec4_2BFAF8 *)((u8 *)e + (((i + 1) % count) << 4)))->x - ((Vec4_2BFAF8 *)((u8 *)e + ((i) << 4)))->x * ((Vec4_2BFAF8 *)((u8 *)e + (((i + 1) % count) << 4)))->z;
+        n.z = ((Vec4_2BFAF8 *)((u8 *)e + ((i) << 4)))->x * ((Vec4_2BFAF8 *)((u8 *)e + (((i + 1) % count) << 4)))->y - ((Vec4_2BFAF8 *)((u8 *)e + ((i) << 4)))->y * ((Vec4_2BFAF8 *)((u8 *)e + (((i + 1) % count) << 4)))->x;
+        if (sum.x * n.x + sum.y * n.y + sum.z * n.z < 0.0f) {
+            return 0;
+        }
+        sum.x += n.x;
+        sum.y += n.y;
+        sum.z += n.z;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BFCA8);
 
