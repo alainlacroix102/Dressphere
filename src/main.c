@@ -127134,7 +127134,72 @@ void func_002B9D00(void) {
     func_002B98A0(1, -0x7F3F, 0x80808080);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B9D50);
+extern u8 D_00453B90[];
+extern u8 D_00587FF0[];
+extern u8 D_005880F0[];
+extern u32 D_00577EB0[];
+void func_002B9F30();
+
+void func_002BA2A8(u8 *, s32, s32, s32, s32);
+void func_002E1018(void);
+void func_002E1118(void);
+void func_00258050(u8 *);
+void func_002BA150(void);
+void func_002A8058(s32);
+
+void func_002B9D50(void) {
+    s32 start;
+    u8 *buf;
+    u8 *pkt;
+    u8 *state;
+    s32 n;
+
+    func_002BA540();
+    start = *(volatile u32 *)0x10000000 & 0xFFFF;
+    func_002E1018();
+    ((s32 (*)(void))func_002E1118)();
+    buf = D_00453B90;
+    func_002BA2A8(buf, 0x1000, 0, 0xFFFF, 0);
+    func_0031D4C8(0, 0);
+    FlushCache(0);
+    ((void (*)(u32 *))func_002B9F30)(D_00577DF0);
+    func_00258050(D_0037D4C8);
+    func_002BA548();
+    func_0031D4C8(0, 0);
+    ((void (*)(s32))FlushCache)(0);
+    pkt = D_00587FF0;
+    func_0031E940(D_00404BDC, (s32)pkt);
+    state = D_00588610;
+    if (state[7]) {
+        func_002BA150();
+        func_002BAFA8();
+    }
+    ((s32 (*)(void))func_002BA550)();
+    if (state[7]) {
+        func_002BA2A8(buf, 0x1000, 0, 0xFFFF, 0);
+        func_0031D4C8(0, 0);
+        FlushCache(0);
+        ((void (*)(u32 *))func_002B9F30)(D_00577EB0);
+        func_0031D4C8(0, 0);
+        FlushCache(0);
+        func_0031E940(D_00404BDC, (s32)pkt);
+    }
+    func_0031D4C8(0, 0);
+    FlushCache(0);
+    func_0031E940(D_00404BDC, (s32)D_005880F0);
+    func_0031D4C8(0, 0);
+    ((s32 (*)(void))func_002BA558)();
+    if (*(s32 *)(state + 0x34)) {
+        func_002B9D00();
+        n = func_00206370();
+        {
+            s32 one = 1;
+            func_002A8058(one < n ? n : 0);
+        }
+    }
+    *(u16 *)&D_0045A310 = *(volatile u32 *)0x10000000 - start;
+    func_002BC708();
+}
 
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; s16 x10; } A_002B9F30;
 typedef struct { u8 pad0[0x10]; u16 type; u8 pad12[6]; s32 next; s32 x1C; A_002B9F30 a; } N_002B9F30;
