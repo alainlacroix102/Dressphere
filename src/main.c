@@ -63763,7 +63763,7 @@ typedef struct {
 
 s32 func_001D47A0(s32);
 s32 func_001D5110(s32);
-void func_00200768(s32);
+s32 func_00200768(s32);
 
 void func_001D49C8(void) {
     s32 i;
@@ -79734,7 +79734,26 @@ s32 func_00200758(s32 arg0) {
     return old;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00200768);
+extern s32 D_0037BA40;
+void func_002974B0(s32);
+
+s32 func_00200768(s32 a) {
+    if (D_0051BE54 == 3) {
+        s32 h;
+        s32 (**p)(s32);
+        D_0036C467 = func_00100C38(0);
+        h = func_001D5CE0(D_0037BA40, 0x80, a);
+        D_0051BE58 = h;
+        D_0051BE54 = 5;
+        p = (s32 (**)(s32))D_0051BE50;
+        func_002974B0(h);
+        FlushCache(0);
+        FlushCache(2);
+        p[0](h);
+        D_0037BA40++;
+    }
+    return D_0051BE54;
+}
 
 void func_00200828(s32 a0) {
     s32 v = D_0051BE54;
