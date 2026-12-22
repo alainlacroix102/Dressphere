@@ -52087,7 +52087,33 @@ s32 func_001C9C48(s32 a0, u32 m) {
     } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C9CC0);
+void func_001C9CC0(s32 arg0, s32 arg1) {
+    f32 pos[4];
+    f32 tmp[4];
+    f32 rot[4];
+    s32 n = (u8)arg0;
+    u32 mask = arg1;
+    u8 *c = func_001C5200(n);
+    s32 i;
+
+    func_001C7CA8(n, (s32)pos);
+    func_001C8640(n, rot);
+    if (!func_002037A0(n, mask)) {
+        func_001C94E0(1, func_001D67B0(mask), 0, tmp);
+        func_001BC208((u8 *)tmp, (u8 *)pos, (s32)rot, 0, 0);
+    }
+    rot[0] = func_001B5850(0.0f, rot[0] + 3.1415927f);
+    *(f32 *)(c + 0x100) = rot[0];
+    for (i = 0; i < 0x1F; i++) {
+        if (i != n && ((mask >> i) & 1)) {
+            c = ((u8 *(*)())func_001C5200)(i);
+            func_001C7CA8(i, (s32)tmp);
+            func_001BC208((u8 *)pos, (u8 *)tmp, (s32)rot, 0, 0);
+            rot[0] = func_001B5850(0.0f, rot[0] + 3.1415927f);
+            *(f32 *)(c + 0x100) = rot[0];
+        }
+    }
+}
 
 f32 func_001C9E20(s32 a, s32 b) {
     f32 v0[4];
@@ -61449,7 +61475,53 @@ u8 *func_001E3770(s32 a0, s32 *b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001E3818);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E38D0);
+s32 func_001E3818(s32, s32);
+
+u8 *func_001E38D0(s32 a0, s32 *b) {
+    u8 a = a0;
+    u8 *list = 0;
+    s32 count = 0;
+    s32 n;
+    s32 i;
+    if (func_001C5188(a)) {
+        u8 *src;
+        u32 mask;
+        s32 extra;
+        u8 c;
+        src = func_001E36C8(a, &n);
+        mask = 0;
+        list = func_001C5200(a) + 0x14E8;
+        extra = 0;
+        i = 0;
+        if (n > 0) do {
+            c = src[i];
+            if (c != 0xFF) {
+                mask |= 1 << c;
+                extra = func_001E3818(c, extra);
+            }
+            list[count] = c;
+            i++;
+            count++;
+        } while (i < n);
+        for (i = 0; i < 0x1F; i++) {
+            if (!(((s32)mask >> i) & 1)) {
+                if ((extra >> i) & 1) {
+                    list[count] = i;
+                    count++;
+                }
+            }
+        }
+    }
+    count = func_001E3640(list, count);
+    if (b) *b = count;
+    if (count > 0) {
+        i = count;
+        do {
+            i--;
+        } while (i != 0);
+    }
+    return list;
+}
 
 /* MATCH; unused_1E3A38 only makes the standalone compile match (not needed inside main.c) */
 extern u8 D_00483058[];
@@ -116361,7 +116433,69 @@ void func_002DF1B8(s32 arg0, s32 arg1) {
     func_002DF140(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002DF1C0);
+typedef struct {
+    u16 flags;
+    u16 count;
+    u8 pad[0xC];
+    u8 data[1];
+} Ent2DF1C0;
+
+void func_002DF1C0(u8 *a, s32 b, s32 c, s32 d, s32 f) {
+    u8 *p;
+    u8 *q;
+    Ent2DF1C0 *e;
+    u32 v;
+    u32 k;
+    s32 n;
+    s32 j;
+
+    c = (c & 0xFFFF) << 5;
+    f = (f & 0xFFFF) << 5;
+    b &= 0xFFFF;
+    d &= 0xFFFF;
+    p = a + 0x10;
+    if (a[0xC] == 0) {
+        for (n = *(s16 *)(a + 6); n > 0; n--) {
+            {
+                Ent2DF1C0 *g = (Ent2DF1C0 *)(a + *(s16 *)p);
+                v = *(u32 *)g->data;
+                k = v & 0x3FFF;
+                if (k == b) {
+                    *(u32 *)g->data = (v & 0xFFFFC000) | d;
+                }
+                v = *(u32 *)(g->data + 4);
+                k = v & 0x7FFE0;
+                if (k == c) {
+                    *(u32 *)(g->data + 4) = (v & 0xFFF8001F) | f;
+                }
+            }
+            p += 8;
+        }
+    } else {
+        for (n = *(s16 *)(a + 6); n > 0; n--) {
+            e = (Ent2DF1C0 *)(a + *(s16 *)p);
+            q = e->data;
+            for (j = 0; j < (s16)e->count; j++) {
+                v = *(u32 *)q;
+                k = v & 0x3FFF;
+                if (k == b) {
+                    *(u32 *)q = (v & 0xFFFFC000) | d;
+                }
+                v = *(u32 *)(q + 4);
+                k = v & 0x7FFE0;
+                if (k == c) {
+                    *(u32 *)(q + 4) = (v & 0xFFF8001F) | f;
+                }
+                if (e->flags & 8) {
+                    q += 0x28;
+                } else {
+                    q += 0x20;
+                }
+            }
+            p += 8;
+        }
+    }
+}
 
 s32 func_002DF328(u16 *arg0) {
     s32 m = 7;
