@@ -142525,7 +142525,59 @@ s32 func_0034BF78(u8 *cd, s32 req, u32 mode) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034C0B8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034C148);
+typedef struct F34C148Pkt {
+    u8 pad0[0x14]; struct F34C148Pkt *self; s32 rpcid; struct F34C148Cd *cd; s32 rpc; s32 ssize; s32 recv; s32 rsize; s32 mode; s32 server;
+} F34C148Pkt;
+
+typedef struct F34C148Cd {
+    F34C148Pkt * volatile pkt; volatile s32 id; s32 sema; s32 unkC; s32 unk10; s32 buff; s32 unk18; s32 func; volatile s32 arg; s32 server;
+} F34C148Cd;
+
+s32 func_0034C148(u8 *cd, s32 req, s32 mode, u8 *send, s32 ssize, s32 recv, s32 rsize, s32 func, s32 arg) {
+    s32 sema[6];
+    s32 id;
+    F34C148Pkt *b;
+    F34C148Cd *c = (F34C148Cd *)cd;
+    b = (F34C148Pkt *)func_0034BAD0(D_005BDA00);
+    if (b == 0) return -1;
+    id = b->rpcid;
+    c->arg = arg;
+    c->pkt = b;
+    c->id = id;
+    c->func = func;
+    b->rpc = req;
+    b->ssize = ssize;
+    b->recv = recv;
+    b->rsize = rsize;
+    b->self = b;
+    b->cd = c;
+    b->server = c->server;
+    if (!(mode & 2)) {
+        if (send == (u8 *)recv) {
+            func_0034B858(send, ssize < rsize ? rsize : ssize);
+        } else {
+            if (ssize > 0) func_0034B858(send, ssize);
+            if (rsize > 0) func_0034B858((void *)recv, rsize);
+        }
+    }
+    if (mode & 1) {
+        if (func == 0) b->mode = 0;
+        else b->mode = 1;
+        c->sema = -1;
+        if (func_0034B6B0(0x8000000A, (s32)b, 0x40, (s32)send, c->buff, ssize) != 0) return 0;
+        func_0034BB78((u8 *)b);
+        return -2;
+    }
+    sema[1] = 1;
+    sema[2] = 0;
+    c->sema = CreateSema(sema);
+    if (c->sema < 0) { func_0034BB78((u8 *)b); return -3; }
+    b->mode = 1;
+    if (func_0034B6B0(0x8000000A, (s32)b, 0x40, (s32)send, c->buff, ssize) == 0) { DeleteSema(c->sema); func_0034BB78((u8 *)b); return -2; }
+    WaitSema(c->sema);
+    DeleteSema(c->sema);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034C338);
 
