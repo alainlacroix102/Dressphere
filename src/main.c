@@ -12758,7 +12758,37 @@ void func_00134338(u8 *p, s32 b, s32 c) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00134378);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00134540);
+s32 func_00134540(u8 *arg0, s32 arg1, s32 arg2) {
+    s32 a = func_0014A470((s32)arg0, arg2);
+    s32 flags = func_0014A470((s32)arg0, arg2);
+    s32 b = func_0014A470((s32)arg0, arg2);
+    u8 *p = *(u8 **)(func_00149F60(arg0, arg0[0x32]) + 0x48);
+    func_001570D0(arg0, 0);
+    if (!(flags & 0x10000)) {
+        switch ((s32)(flags & 0xFFFE001F)) {
+        case 2: {
+            s32 v = *(f32 *)(p + 0x30);
+            if (flags & 0x800) {
+                if (0.0f < (f32)v) v = (f32)v - 6.2831855f;
+            }
+            if (flags & 0x400) {
+                if ((f32)v < 0.0f) v = (f32)v + 6.2831855f;
+            }
+            *(s32 *)(p + 0xC) = 0;
+            *(f32 *)(p + 0x10) = __builtin_fabsf(*(f32 *)(p + 0x14) * 0.8333333f / (f32)v);
+            break;
+        }
+        case 3:
+        case 4:
+            break;
+        default:
+            if (*(f32 *)(p + 0x10) != 0.0f) *(f32 *)(p + 0x10) = 1.0f / *(f32 *)(p + 0x10);
+            break;
+        }
+    }
+    func_00149690(arg0, b, flags, a);
+    do { return 0; } while (0);
+}
 
 s32 func_00134718(u8 *arg0) {
     s32 r = 5;
