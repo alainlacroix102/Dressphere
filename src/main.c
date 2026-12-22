@@ -31647,7 +31647,188 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0019D400);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0019D968);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019E080);
+typedef struct {
+    s32 x0;
+    u8 *buf;
+    u8 *cur;
+    s32 size;
+} MemFile_19E080;
+
+extern s32 D_00366370;
+extern s32 D_00366374;
+extern u8 D_00480D68[];
+extern u8 D_00480D70[];
+extern u8 D_00480D80[];
+extern u8 D_00480D98[];
+
+s32 func_0019E080(u8 *name, s32 mode) {
+    s32 r;
+    if (D_00366370 != 0 && name != 0) {
+        func_0034DA10(D_00366374, name, func_00340740((s32)name));
+        func_0034DA10(D_00366374, D_00480D68, 1);
+    }
+    r = func_0034D160((s32)name, mode);
+    return r;
+}
+
+s32 func_0019E100(MemFile_19E080 *f, s32 name) {
+    u8 path[0x100];
+    s32 fd;
+    func_0033FF08(path, (s32)D_00480D70, name);
+    fd = func_0019E080(path, 1);
+    if (fd < 0) {
+        func_00189D78(0, D_00480D80, D_00480D98, name);
+        return -1;
+    }
+    f->size = ((s32 (*)(s32, s32, s32))func_0034D568)(fd, 0, 2);
+    ((s32 (*)(s32, s32, s32))func_0034D568)(fd, 0, 0);
+    f->buf = (u8 *)func_0018EB38(f->size + 1);
+    f->cur = f->buf;
+    ((s32 (*)(s32, s32, s32))func_0034D7A0)(fd, (s32)f->buf, f->size);
+    f->buf[f->size] = 0;
+    func_0034D3E8(fd);
+    f->x0 = 0;
+    return f->size;
+}
+
+s32 func_0019E1E8(MemFile_19E080 *f) {
+    u8 *p;
+    s32 n = 0;
+    if (f->cur >= f->buf + f->size) {
+        return -1;
+    }
+    for (p = f->cur; *p != '\n' && *p != 0; p++) {
+        n++;
+    }
+    return n;
+}
+
+s32 func_0019E250(MemFile_19E080 *f, u8 *out) {
+    u8 *p = f->cur;
+    s32 cont;
+    s32 cr;
+    s32 n;
+    u8 c;
+    if (p >= f->buf + f->size) {
+        return -1;
+    }
+    cont = 0;
+    cr = 0;
+    while (1) {
+        while ((c = *p) != '\n' && *p && (!cr || cont)) {
+            cr = 0;
+            if (*p == '\\') {
+                cont = 1;
+            } else if (*p != ' ' && *p != '\t' && *p != '\n' && *p != '\r') {
+                cont = 0;
+            }
+            if (out != 0) {
+                switch (*p) {
+                case '\r':
+                    *out = ' ';
+                    cr = 1;
+                    break;
+                case '\\':
+                    *out = ' ';
+                    break;
+                default:
+                    *out = *p;
+                    break;
+                }
+                out++;
+            }
+            p++;
+        }
+        if (*p == 0 || !cont) {
+            break;
+        }
+        p++;
+    }
+    if (out != 0) {
+        *out = 0;
+    }
+    if (*p == '\n') {
+        p++;
+    }
+    n = p - f->cur;
+    f->cur = p;
+    return n;
+}
+
+s32 func_0019E350(MemFile_19E080 *f) {
+    if (f->cur >= f->buf + f->size) {
+        return -1;
+    }
+    return *f->cur++;
+}
+
+s32 func_0019E380(MemFile_19E080 *f, u8 *dst, s32 n) {
+    u8 *end = f->buf + f->size;
+    s32 len;
+    if (f->cur >= end) {
+        return -1;
+    }
+    len = end - f->cur;
+    if (!(end < f->cur + n)) {
+        len = n;
+    }
+    func_0033EA2C((s32)dst, f->cur, len);
+    return len;
+}
+
+s32 func_0019E3E0(MemFile_19E080 *f, s32 off, s32 whence) {
+    s32 left = __builtin_abs(off);
+    u8 *p;
+    switch (whence) {
+    case 0:
+        f->cur = f->buf + off;
+        break;
+    case 1:
+        f->cur = f->cur + off;
+        break;
+    case 2:
+        f->cur = f->buf + f->size + off;
+        break;
+    }
+    p = f->cur;
+    if (f->cur < f->buf) {
+        f->cur = f->buf;
+    }
+    if (f->buf + f->size < f->cur) {
+        f->cur = f->buf + f->size;
+    }
+    if (p != f->cur) {
+        left -= __builtin_abs(f->cur - p);
+    }
+    return left;
+}
+
+void func_0019E4A0(MemFile_19E080 *f) {
+    f->x0 = 0;
+    f->cur = 0;
+    f->buf = 0;
+    f->size = 0;
+}
+
+void func_0019E4B8(MemFile_19E080 *f) {
+    if (f->buf != 0) {
+        func_0018EC08((s32)f->buf);
+    }
+}
+
+void func_0019E4D8(s32 name) {
+    u8 path[0x100];
+    func_0033FF08(path, (s32)D_00480D70, name);
+    D_00366374 = func_0034D160((s32)path, 0x602);
+    D_00366370 = 1;
+}
+
+void func_0019E520(void) {
+    if (D_00366374 != 0) {
+        func_0034D3E8(D_00366374);
+    }
+    D_00366370 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0019E550);
 
