@@ -145868,7 +145868,58 @@ void func_002FD108(void) {
     } } };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FD1D8);
+typedef struct {
+    u8 pad0[0x1C];
+    s32 x1C;
+    s32 x20;
+    s32 x24;
+    s32 x28;
+    u8 pad2C[0x1C];
+    s32 x48;
+    s32 x4C;
+    s32 x50;
+    s32 x54;
+    s32 x58;
+    s32 x5C;
+    s32 x60;
+    s32 x64;
+} W_002FD1D8;
+
+typedef struct {
+    u8 pad0[0x24];
+    s32 x24;
+    s32 x28;
+    u8 pad2C;
+    u8 x2D;
+    u8 x2E;
+    u8 x2F;
+    u8 x30;
+    u8 x31;
+    u8 x32;
+    u8 x33;
+    u8 x34;
+} S_002FD1D8;
+
+void func_002FD1D8(void) {
+    u8 *g = D_0046B3F0;
+    W_002FD1D8 *d;
+    S_002FD1D8 *s;
+
+    ((W_002FD1D8 *)&D_005AD4F0)->x1C = ((s32 (*)(s32))func_001D15F8)(*(s32 *)(g + 0x160));
+    d = (W_002FD1D8 *)&D_005AD4F0;
+    d->x20 = ((s32 (*)(s32))func_001D1618)(*(s32 *)(g + 0x160));
+    s = (S_002FD1D8 *)((s32 (*)(s32))func_001D0AC0)(*(s32 *)(g + 0x160));
+    d->x24 = s->x24;
+    d->x28 = s->x28;
+    d->x48 = s->x2D;
+    d->x4C = s->x2E;
+    d->x50 = s->x31;
+    d->x54 = s->x33;
+    d->x58 = s->x2F;
+    d->x5C = s->x30;
+    d->x60 = s->x32;
+    d->x64 = s->x34;
+}
 
 void func_002FD280(s32 a0) {
     S_002FD280 *p;
@@ -153019,7 +153070,20 @@ f32 func_00315DF8(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00315E38);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00315EB8);
+void func_00315EB8(f32 *m) {
+    f32 tmp[4][4];
+    s32 i, j;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            tmp[i][j] = ((f32 (*)[4])m)[i][j];
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            ((f32 (*)[4])m)[j][i] = tmp[i][j];
+        }
+    }
+}
 
 void func_00315F60(f32 *m, s32 a) {
     f32 x;
@@ -156671,7 +156735,38 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0031FFA8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031FFD8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031FFF0);
+typedef struct {
+    u32 *cur;
+    u8 unk4[0x10];
+    u64 *tag;
+} Pk0031FFF0;
+
+void func_0031FFF0(Pk0031FFF0 *p) {
+    u64 *tag = p->tag;
+    u64 t = *tag;
+    u32 n = (((s32)p->cur - (s32)tag) >> 3) - 2;
+    u32 flg = (u32)(t >> 58) & 3;
+    u32 nreg;
+    u32 *cur;
+
+    if (flg != 1) {
+        n >>= 1;
+    }
+    if (flg != 2) {
+        nreg = (u32)(t >> 60);
+        if (nreg == 0) {
+            nreg = 16;
+        }
+        n = (n + nreg - 1) / nreg;
+    }
+    cur = p->cur;
+    p->tag = 0;
+    *tag = t + n;
+    while ((u32)cur & 0xC) {
+        *cur++ = 0;
+    }
+    p->cur = cur;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00320098);
 
