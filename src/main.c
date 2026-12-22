@@ -5987,7 +5987,110 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0011E770);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0011E7C8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011EA00);
+extern volatile s32 D_0049A33C;
+extern volatile s32 D_0049A340;
+extern volatile s32 D_0049A344;
+
+typedef struct MotChan {
+    struct MotChan *next;
+    u8 pad4;
+    s8 isAngle;
+    u8 pad6[0x16];
+    s16 target;
+    s16 cur;
+    u8 pad20[4];
+    u8 dirty;
+    u8 pad25[3];
+} MotChan;
+
+typedef struct { MotChan c[9]; } MotPart;
+
+static inline s32 MotAngle_Step(s32 target, s32 cur, s32 n) {
+    s32 d;
+    cur &= D_0049A340;
+    d = (cur - target) & D_0049A340;
+    if (d != 0) {
+        if (d < D_0049A344) {
+            cur -= d / n;
+        } else {
+            cur += (D_0049A33C - d) / n;
+        }
+    }
+    return cur;
+}
+
+void func_0011EA00(u8 *a, s32 n) {
+    MotChan *p;
+    s32 i;
+    s32 playing;
+
+    playing = (s32)(*(u64 *)(a + 0x1A8) >> 48) & 1;
+    D_0049A33C = *(s32 *)(a + 0x814);
+    D_0049A340 = D_0049A33C - 1;
+    D_0049A344 = D_0049A33C / 2;
+    if (playing) {
+        for (p = *(MotChan **)(a + 0x778); p != 0; p = p->next) {
+            if (p->isAngle != 0) {
+                p->cur = MotAngle_Step(p->target, p->cur, n);
+            } else {
+                s32 d = p->target - p->cur;
+                if (d != 0) {
+                    p->cur += d / n;
+                }
+            }
+            p->cur = p->target;
+            p->dirty = 1;
+        }
+        return;
+    }
+    p = *(MotChan **)(a + 0x774);
+    for (i = 0; i < *(u16 *)(*(u8 **)(a + 0x1DC) + 0xA); i++, p = (MotChan *)((MotPart *)p + 1)) {
+        MotChan *c = p;
+        c[0].cur = MotAngle_Step(c[0].target, c[0].cur, n);
+        c[1].cur = MotAngle_Step(c[1].target, c[1].cur, n);
+        c[2].cur = MotAngle_Step(c[2].target, c[2].cur, n);
+        {
+            s32 d = c[3].target - c[3].cur;
+            if (d != 0) {
+                c[3].cur += d / n;
+            }
+        }
+        {
+            s32 d = c[4].target - c[4].cur;
+            if (d != 0) {
+                c[4].cur += d / n;
+            }
+        }
+        {
+            s32 d = c[5].target - c[5].cur;
+            if (d != 0) {
+                c[5].cur += d / n;
+            }
+        }
+        {
+            s32 d = c[6].target - c[6].cur;
+            if (d != 0) {
+                c[6].cur += d / n;
+            }
+        }
+        {
+            s32 d = c[7].target - c[7].cur;
+            if (d != 0) {
+                c[7].cur += d / n;
+            }
+        }
+        {
+            s32 d = c[8].target - c[8].cur;
+            if (d != 0) {
+                c[8].cur += d / n;
+            }
+        }
+        c[0].dirty = c[1].dirty = c[2].dirty = c[3].dirty = c[4].dirty = c[5].dirty = c[6].dirty = c[7].dirty = c[8].dirty = 1;
+    }
+    if (n == 1) {
+        *(u64 *)(a + 0x1A8) |= (u64)1 << 48;
+    }
+}
 
 void func_0011EE00(void *arg0, s32 arg1) {
     *(s16 *)((u8 *)arg0 + 0x752) = arg1;
