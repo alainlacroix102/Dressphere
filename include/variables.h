@@ -2633,7 +2633,32 @@ extern s32 D_0053F278;
 extern s32 D_0053F2C0;
 extern s32 D_0053F2C4;
 extern u8 D_0053F300[];
-extern u8 D_0053F318[];
+typedef struct {
+    s16 a;
+    s16 x;
+    s16 s4;
+    s16 s6;
+    s16 s8;
+    s16 sA;
+    s16 sC;
+    s16 sE;
+} Sub22EFD0;
+
+typedef struct {
+    Sub22EFD0 e[4];
+} Arr22EFD0;
+
+typedef struct {
+    s32 active;
+    s32 state;
+    s16 step;
+    s16 speed;
+    s16 timer;
+    Arr22EFD0 arr;
+    s16 pad4E;
+} Unk22EFD0;
+
+extern Unk22EFD0 D_0053F318[];
 extern D_0053F420_t D_0053F420[];
 extern u8 D_0053F450[];
 extern s32 D_0053F490;
