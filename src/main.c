@@ -80318,7 +80318,39 @@ s32 func_001FE380(u8 *a0, s32 *a1, s32 *a2, s32 a3, s32 a4) {
     } return a4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FE3D0);
+typedef struct {
+    u8 pad0[0x34];
+    s32 unk34;
+    u8 unk38[0x18];
+} Obj001FE3D0;
+
+u32 func_001FE3D0(Obj001FE3D0 *a0, s32 a1, u32 a2, s32 *a3, s32 *a4, s32 *a5) {
+    s32 i;
+
+    if (a1 & 1) {
+        if (!(a0->unk34 & 1)) {
+            a0->unk34 = 0;
+            {
+                u8 *p = &a0->unk38[0x17];
+                for (i = 0x17; i >= 0; i--) {
+                    *p-- = 0;
+                }
+            }
+        }
+    } else if (a0->unk34 & 1) {
+        if (a3 != NULL) {
+            *a3 = 0;
+        }
+        for (i = 2; i >= 0; i--) {
+            a5[i] = 0;
+        }
+        a4[0] = 0;
+        a4[1] = 0;
+        a4[2] = 0;
+        a2 &= 0xFFFFFFF8;
+    }
+    return a2;
+}
 
 static inline void stub001FE478(void) {
 }
@@ -93105,7 +93137,27 @@ s32 func_00228C88(u32 mode, s32 arg) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00228DD0);
+s32 func_00228DD0(s32 a, s32 b) {
+    s32 cnt;
+    u16 *p;
+    s32 max;
+    s32 i;
+
+    max = 0;
+    p = (u16 *)func_00227DA8(a, b, &cnt);
+    if (cnt == 0) {
+        return 0;
+    }
+    for (i = 0; i < cnt; i++) {
+        if (p[i] != 0xFF) {
+            s32 w = func_00228C88(b, p[i]);
+            if (max < w) {
+                max = w;
+            }
+        }
+    }
+    return max ? max : 0x80;
+}
 
 typedef struct E_00228E78 { u16 id; u8 flag; u8 pad; s32 val; } E_00228E78;
 typedef struct S_00228E78 { u8 x0; u8 x1; u8 x2; u8 x3; s32 x4; s32 x8; u16 xC; u16 xE; E_00228E78 e[8]; } S_00228E78;
@@ -108747,7 +108799,16 @@ void func_0024FB70(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0024FC30);
+void func_0024FC30(void) {
+    s32 i;
+
+    ((s32 (*)(u8 *, s32, s32))func_00235618)(D_00541918, 0, 10);
+    ((s32 (*)(u8 *, s32, s32))func_00235618)(D_00541928, 1, 10);
+    for (i = 0; i < 8; i++) {
+        ((s32 (*)(u8 *, s32, s32))func_00235618)(D_00541938 + i * 0x20, 7 - i, 10);
+        ((s32 (*)(u8 *, s32, s32))func_00235618)(D_00541938 + i * 0x20 + 0x10, 7 - i, 10);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0024FCD8);
 
