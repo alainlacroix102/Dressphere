@@ -125522,7 +125522,34 @@ u8 *func_002A0898(u8 *a, u8 *b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A0988);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A0E38);
+u8 *func_002A0E38(u8 *a, u8 *b) {
+    u8 *o = *(u8 **)(a + 0x220);
+    f32 v;
+    f32 *p;
+    s32 t; f32 r;
+    s32 i;
+    switch (*(s16 *)(a + 0x21A) & 0xF000) {
+    case 0: {
+        p = (f32 *)(o + b[3]);
+        t = *(s16 *)(b + 4); r = t;
+        v = *p;
+        i = b[2];
+        if (func_002BEF78(*(f32 *)(o + i), v - r, v + r)) b += *(s16 *)(b + 6);
+        else b += 8;
+        break;
+    }
+    case 0x1000: {
+        p = (f32 *)(o + b[3]);
+        t = *(s16 *)(b + 4); r = t;
+        v = *p;
+        i = b[2];
+        if (func_002BEF78(*(f32 *)(o + i), v - r, v + r)) b += *(s16 *)(b + 6);
+        else b += 8;
+        break;
+    }
+    }
+    return b;
+}
 
 u8 *func_002A0F00(u8 *a, u8 *b) {
     s32 h = *(s16 *)(b + 2);
@@ -129448,7 +129475,40 @@ s32 func_002B1828(s32 h) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B1910);
+extern u16 D_003848B8[][4];
+extern u16 D_00384938[];
+extern u16 D_00384940[][4];
+
+s32 func_002B1910(s32 h) {
+    s32 i;
+    s32 k;
+    u16 *t;
+    u16 *u;
+    u16 *w;
+
+    t = D_003848B8[0];
+    for (i = 0; i < 16; i++) {
+        k = i * 4;
+        if (t[k] == h || t[k + 1] == h || t[k + 2] == h) goto found;
+    }
+    w = D_00384938;
+    if (w[0] == h || w[1] == h || w[2] == h) {
+        return w[3];
+found:
+        k += 3;
+        return t[k];
+    }
+    u = D_00384940[0];
+    t = u;
+    for (i = 0; i < 16; i++, u += 4) {
+        k = i * 4;
+        if (u[0] == h || u[1] == h || u[2] == h) {
+            k += 3;
+            return t[k];
+        }
+    }
+    return 0;
+}
 
 s32 func_002B1828(s32);
 
@@ -167177,7 +167237,40 @@ s32 func_0034E920(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034E940);
+typedef struct {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+} Slot34E940;
+
+
+s32 func_0034E940(s32 path) {
+    Slot34E940 *slot;
+    s32 ret;
+
+    ((s32 (*)(s32))func_0034CDD0)(9);
+    if (D_00478530 == 0) {
+        func_0034CED0();
+    }
+    func_0034CE00();
+    slot = (Slot34E940 *)func_0034C8C8();
+    if (slot == 0) {
+        return -0x13;
+    }
+    ret = func_0034E1F8(path, 9);
+    if (ret < 0) {
+        WaitSema(D_00478538);
+        slot->f4 = 0;
+        SignalSema(D_00478538);
+        return ret;
+    }
+    WaitSema(D_00478538);
+    slot->f0 = ret;
+    ret = ((u8 *)slot - D_005BEB40) >> 4;
+    SignalSema(D_00478538);
+    return ret;
+}
 
 s32 func_0034EA08(s32 a) {
     u8 *s = D_005BDA80;
