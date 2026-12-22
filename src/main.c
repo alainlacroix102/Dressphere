@@ -37336,7 +37336,92 @@ s32 func_001B8600(u8 *a, u8 *b, u8 *c, s32 d) {
     } return d;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B8700);
+extern s32 func_001BC760(f32, f32, f32, f32);
+extern f32 func_00255E50(s32, f32 *, f32 *, f32 *, s32, f32, f32, f32);
+
+s32 func_001B8700(u8 *p, u8 *s) {
+    f32 h[4];
+    f32 v[4];
+    s32 i;
+    s32 n = 0;
+    f32 d, y;
+    for (i = 0; i < s[4]; i++) {
+        u8 *e = s + (i * 32 + 0x90);
+        switch (*(u32 *)e) {
+        case 0:
+        case 2: {
+            f32 t, dx, dz;
+            t = (*(f32 *)(p + 0x50) * *(f32 *)(e + 0x10) + *(f32 *)(p + 0x58) * *(f32 *)(e + 0x14) + *(f32 *)(e + 4)) / *(f32 *)(e + 8);
+            h[0] = t * *(f32 *)(e + 0x10) + *(f32 *)(e + 0x18);
+            h[2] = t * *(f32 *)(e + 0x14) + *(f32 *)(e + 0x1C);
+            dz = *(f32 *)(p + 0x58) - h[2];
+            dx = *(f32 *)(p + 0x50) - h[0];
+            if (*(u32 *)e == 0) {
+                d = sqrtf(dx * dx + dz * dz);
+                y = func_0032BB78(d * *(f32 *)(e + 0xC)) / *(f32 *)(e + 0xC);
+                if (d != 0.0) {
+                    h[0] = y * dx / d + h[0];
+                    h[2] = y * dz / d + h[2];
+                }
+            } else {
+                h[0] = dx * *(f32 *)(e + 0xC) + h[0];
+                h[2] = dz * *(f32 *)(e + 0xC) + h[2];
+            }
+            if (func_001BC760(*(f32 *)(e + 0x10), *(f32 *)(e + 0x14), dx, dz)) {
+                n++;
+                *(f32 *)(p + 0x50) = h[0];
+                *(f32 *)(p + 0x58) = h[2];
+            }
+            break;
+        }
+        case 1: {
+                        y = *(f32 *)(p + 0x54);
+            d = *(f32 *)(e + 0x18) - y;
+            if (d > 0.0) {
+                n++;
+                y = func_0032BB78(d * *(f32 *)(e + 0xC)) / *(f32 *)(e + 0xC);
+                y = *(f32 *)(p + 0x54) = *(f32 *)(e + 0x18) - y;
+            }
+            d = y - *(f32 *)(e + 0x1C);
+            if (d > 0.0) {
+                n++;
+                y = func_0032BB78(d * *(f32 *)(e + 0xC)) / *(f32 *)(e + 0xC);
+                *(f32 *)(p + 0x54) = *(f32 *)(e + 0x1C) + y;
+            }
+            break;
+        }
+        case 3: {
+                        y = *(f32 *)(p + 0x54);
+            d = y - *(f32 *)(e + 0x18);
+            if (d > 0.0) {
+                n++;
+                y = *(f32 *)(p + 0x54) = d * *(f32 *)(e + 0xC) + *(f32 *)(e + 0x18);
+            }
+            d = y - *(f32 *)(e + 0x1C);
+            if (d < 0.0) {
+                n++;
+                *(f32 *)(p + 0x54) = d * *(f32 *)(e + 0xC) + *(f32 *)(e + 0x1C);
+            }
+            break;
+        }
+        case 4:
+            *(f32 *)(s + 0x24) = func_00255E50(*(s32 *)(s + 8), &h[0], &h[1], &h[2], 0, *(f32 *)(p + 0x50), *(f32 *)(p + 0x54), *(f32 *)(p + 0x58));
+            func_001BBDE8(v, p + 0x50, h);
+            func_001BC510(v, *(f32 *)(s + 0x20));
+            func_001BBDD0(p + 0x50, h, v);
+            n++;
+            break;
+        case 5:
+            *(f32 *)(s + 0x24) = func_00255E50(*(s32 *)(s + 8), &h[0], &h[1], &h[2], 1, *(f32 *)(p + 0x50), *(f32 *)(p + 0x54), *(f32 *)(p + 0x58));
+            func_001BBDE8(v, p + 0x50, h);
+            func_001BC510(v, *(f32 *)(s + 0x20));
+            func_001BBDD0(p + 0x50, h, v);
+            n++;
+            break;
+        }
+    }
+    return n;
+}
 
 void func_001B8AD0(u8 *a, u8 *b, s8 *c) {
     s32 n = 0;
