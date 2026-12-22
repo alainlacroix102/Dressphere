@@ -98093,7 +98093,32 @@ s32 func_00242E38(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00242E40);
+void func_00242C90(u8 *p);
+void func_00241EE8(void);
+
+s32 func_00242E40(u8 *a) {
+    u8 *p = (u8 *)func_00236E20();
+    D_00541404 = (s32)p;
+    if (D_0054144C) {
+        func_00237198(func_0023A380(0x2004));
+    } else {
+        func_00237198(func_0023A380(0x201F));
+    }
+    *(void **)(p + 8) = func_00242E30;
+    *(void **)(p + 0xC) = func_00242218;
+    *(void **)(p + 0x10) = func_00242C90;
+    *(void **)(p + 0x14) = func_00242E38;
+    *(void **)(p + 0x1C) = func_00241EE8;
+    *(s16 *)(p + 0x30) = 0x2A;
+    *(s16 *)(p + 0x4C) = 0;
+    *(s16 *)(p + 0x32) = 0;
+    *(s16 *)(p + 0x3A) = 4;
+    p[0x45] = 1;
+    p[0x3E] = 1;
+    *(u8 **)(p + 0x5C) = a;
+    func_00236DF0(p);
+    return (s32)p;
+}
 
 void func_00242F20(void) {
     u8 *p = (u8 *)D_00541404;
@@ -130581,9 +130606,64 @@ s32 func_002E03B0(u8 *obj, s32 mask, s32 flag) {
     return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E06F8);
+// diff 0
+typedef struct { s32 *a[64]; u8 *b[64]; s32 c[64]; u16 head; u16 count; } Queue_002E06F8;
+s32 func_002E06F8(s32 *obj, s32 mask) {
+    Queue_002E06F8 *q;
+    u32 n;
+    s32 i;
+    if (obj == 0) return -1;
+    if (obj[5] == 0) goto fail;
+    if (!((u32)((*(u32 *)obj & 0x3FFF) - 0x3800) < 0x400) && *(u8 *)&D_00588616 != 0) {
+        if ((((s32 (*)(s32 *, s32, s32))func_002E03B0)(obj, mask, 0)) >= 0) goto ok;
+    fail:
+        return -1;
+    }
+    q = (Queue_002E06F8 *)D_00588AA0;
+    n = q->count;
+    if (n >= 0x40) goto fail;
+    i = (q->head + n) & 0x3F;
+    q->count = n + 1;
+    q->a[i] = obj;
+    q->b[i] = 0;
+    q->c[i] = mask;
+    ok:
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E07B0);
+typedef struct { s32 *a[64]; u8 *b[64]; s32 c[64]; u16 head; u16 count; } Queue_002E07B0;
+typedef struct { s32 *obj[64]; s32 mask[64]; u16 count; } Log_002E07B0;
+extern Log_002E07B0 D_00589000;
+static inline void log_002E07B0(s32 *obj, s32 mask) {
+    Log_002E07B0 *g = &D_00589000;
+    u32 j = g->count % 64;
+    g->obj[j] = obj;
+    g->mask[j] = mask;
+    g->count++;
+}
+s32 func_002E07B0(s32 *obj, s32 mask) {
+    Queue_002E07B0 *q;
+    u32 n;
+    u32 i;
+    if (obj == 0) return -1;
+    if (obj[1] == 0) goto fail;
+    if (!((u32)(*(u16 *)obj - 0x3800) < 0x400) && *(u8 *)&D_00588616 != 0) {
+        if (((s32 (*)(s32 *, s32, s32))func_002E03B0)(obj, mask, 1) >= 0) goto ok;
+    fail:
+        return -1;
+    }
+    q = (Queue_002E07B0 *)D_00588AA0;
+    n = q->count;
+    if (n >= 0x40) goto fail;
+    i = (q->head + n) & 0x3F;
+    q->a[i] = 0;
+    q->b[i] = (u8 *)obj;
+    q->c[i] = mask;
+    q->count = n + 1;
+    log_002E07B0(obj, mask);
+    ok:
+    return 0;
+}
 
 s32 func_002E0898(s32 arg0, s32 arg1, s32 arg2, s32 d) {
     u8 *a = (u8 *)arg0;
