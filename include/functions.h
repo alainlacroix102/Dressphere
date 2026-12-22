@@ -9103,7 +9103,7 @@ s32 func_002FF660();
 void func_002FFD68(s32 idx, u8 *b, s8 *c);
 s32 func_002FFF70(s32);
 s32 func_002FFFD8();
-s32 func_00300140();
+void func_00300140(s8 *grid, s32 n, s32 base, ...);
 s32 func_00300368(s8 *, s8 *, s32, s32, s32);
 void func_00300478();
 void func_003008F0(s8 *grid, s32 a, s32 b);
