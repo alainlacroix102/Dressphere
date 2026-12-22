@@ -58639,7 +58639,100 @@ s32 func_001F7090(s32 arg0) {
     return old;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F70C8);
+s32 func_001F6C88(s32, u8 *, s32);
+s32 func_001F6DE0(s32, u8 *, s32 *, s32);
+void func_00222110(s32, s32);
+s32 func_001D3F40(s32, u8 *);
+
+typedef struct {
+    u8 pad0[0x2A];
+    s8 a2A;
+    s8 a2B;
+    u8 pad2C[0xF88 - 0x2C];
+    s32 aF88;
+    s32 aF8C;
+} S_001F70C8;
+
+s32 func_001F70C8(void) {
+    s32 list[31];
+    s32 i;
+    s32 n = 0;
+    s32 idx;
+    S_001F70C8 *g = (S_001F70C8 *)D_0036A8D0;
+
+    for (i = 0; i < 0x1F; i++) {
+        u8 *p = ((u8 *(*)(s32))func_001C5200)(i);
+        s32 x = -1;
+        s32 f = func_001CDB20(i) == 1 ? g->a2B : g->a2A;
+        if (f) x = 0;
+        if (x && *(s8 *)(p + 0x1531)) {
+            func_001F6C88(i, p, g->aF88);
+            *(s32 *)(p + 0x7B4) = g->aF8C;
+        } else {
+            func_001F6D78(i);
+        }
+    }
+    if (func_001F6F50(0xFF, 5)) {
+        for (i = 0; i < 0x1F; i++) n = func_001F6DE0(i, ((u8 *(*)(s32))func_001C5200)(i), list, n);
+        idx = 0;
+        if (n > 0) {
+            for (;;) {
+                s32 best = -1;
+                s32 max = 0;
+                u8 *p;
+                for (i = 0; i < n; i++) {
+                    s32 id = list[i];
+                    if (func_001C5188(id)) {
+                        s32 v = *(s32 *)(((u8 *(*)(s32))func_001C5200)(id) + 0x790);
+                        if (best < 0 || v < max) {
+                            best = id;
+                            max = v;
+                            idx = i;
+                        }
+                    }
+                }
+                if (!func_001C5188(best)) goto done;
+                list[idx] = -1;
+                p = ((u8 *(*)(s32))func_001C5200)(best);
+                if (func_001F7710(best, 0xFF, 1, 1) == 8) {
+                    p[0xC20] = 8;
+                    continue;
+                }
+                switch (func_001F74D8(p)) {
+                case 1:
+                    p[0xC20] = 4;
+                    func_00222110(best, 0);
+                    break;
+                case 2:
+                    p[0xC20] = 5;
+                    break;
+                case 3:
+                    break;
+                }
+            }
+        }
+    done:
+        for (i = 0; i < 0x1F; i++) {
+            u8 *p = ((u8 *(*)(s32))func_001C5200)(i);
+            s32 r = p[0xC20];
+            switch (r) {
+            case 5:
+                r = func_001F7710(i, 0xFF, 0, 1);
+                break;
+            case 6:
+                r = func_001D3F40(i, p);
+                break;
+            case 7:
+                r = func_001D4318(i, p);
+                break;
+            case 4:
+                break;
+            }
+            p[0xC20] = r;
+        }
+    }
+    return n;
+}
 
 s32 func_001F7390(u8 a, s32 *out) {
     u8 *p = func_001C5200(a);
