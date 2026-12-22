@@ -285,7 +285,7 @@ def drop_frame_info(lines):
 # Functions whose original never has a volatile access in a call's delay slot (gas ignores
 # cc1's `#.set volatile`, so it moves one there).
 NO_VOLATILE_IN_SLOT = {"func_0018D968", "func_0034A568", "func_00315440"}
-NO_VOLATILE_IN_BRANCH_SLOT = {"func_00114798"}
+NO_VOLATILE_IN_BRANCH_SLOT = {"func_00114798", "func_0011EFC0"}
 
 
 def no_volatile_in_slot(lines):
