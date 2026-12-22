@@ -20582,7 +20582,36 @@ s32 func_00147DE8(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00147E08);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00147E48);
+s32 func_00315578(void);
+extern s32 func_00130D98(void) __attribute__((weak));
+
+void func_00147E48(void) {
+    s32 i;
+    if (func_00130D98) {
+        i = func_00315578() - 1;
+        D_004B1372 = 0;
+        D_004B1370 = 0;
+        i = -i;
+        D_004B1374 = 0;
+        D_004B1376 = 0;
+        D_004B1378 = 0;
+        D_004B137A = 0;
+        for (; i <= 0; i++) {
+            D_004B1372 |= func_00313D08(1, 0, i);
+            D_004B1370 |= func_00313D08(0, 0, i);
+            D_004B1374 |= func_00313D58(0, 0, i);
+            D_004B1376 |= func_00313D78(0, 0, i);
+            D_004B1378 |= func_00313D98(0, 0, i);
+            D_004B137A |= func_00313DB8(0, 0, i);
+        }
+    } else {
+        D_004B1372 = 0;
+        D_004B1374 = 0;
+        D_004B1376 = 0;
+        D_004B1378 = 0;
+        D_004B137A = 0;
+    }
+}
 
 u16 func_00147FE0(void) {
     return D_004B1370;
@@ -60411,7 +60440,67 @@ s32 func_001D8A28(s32 a0, s32 b) {
     } } return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D8AD0);
+s32 func_001D8AD0(u8 a, s32 a1) {
+    s32 ret = 0;
+    s32 flags = 0;
+    u8 *p = ((u8 *(*)(s32))func_001C5200)(a);
+    s32 i;
+    s32 t;
+    u8 *d;
+
+    if (a1 < 0) {
+        if (!*(s8 *)(p + 0x153A)) {
+            flags = p[0x167];
+        }
+    } else {
+        flags = a1;
+    }
+    for (i = 0; i < 4; i++) {
+        s32 *slot = (s32 *)(p + 0x1480) + i;
+        s32 bit = 0;
+        s32 icon = 0;
+        s32 h;
+
+        switch (i) {
+        case 0:
+            bit = flags & 1;
+            icon = 0x3C;
+            break;
+        case 1:
+            t = flags >> 1;
+            bit = t & 1;
+            icon = 0x3D;
+            break;
+        case 2:
+            t = flags >> 2;
+            bit = t & 1;
+            icon = 0x3E;
+            break;
+        case 3:
+            t = flags >> 3;
+            bit = t & 1;
+            icon = 0x3F;
+            break;
+        }
+        h = *slot;
+        if (bit) {
+            if (h == 0) {
+                h = func_001D5CE0(*(u16 *)(p + 0x1416), 9, a);
+                (*(u16 *)(p + 0x1416))++;
+                d = D_0036A8D0;
+                if (func_002977C0(*(s32 *)(d + 0x1860), 0, icon, h) > 0) {
+                    *slot = h;
+                    ret++;
+                }
+            }
+        } else if (h != 0) {
+            func_00297A40(h);
+            ret++;
+            *slot = 0;
+        }
+    }
+    return ret;
+}
 
 s32 func_001D8C68(u8 a) {
     s32 r;
@@ -75324,7 +75413,48 @@ s32 func_002042E0(s32 a, u16 *b, s32 n) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00204398);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00204550);
+extern u16 D_0036C204[];
+s32 func_002041D8();
+
+typedef struct {
+    u16 flag;
+    u16 id;
+} Ent_00204550;
+
+s32 func_00204550(s32 n, s32 *out, s32 check) {
+    s32 x;
+    s32 max = 8;
+    Ent_00204550 *e = 0;
+    s32 cnt = 0;
+    s32 i;
+    u16 *list = D_0036C204;
+    u8 *p;
+    x = func_001D0968();
+    p = (u8 *)func_001CE830(((s32 (*)(s32))func_001D1C08)(x), 0);
+    if (p) {
+        if (func_001C51B8(x)) {
+            e = (Ent_00204550 *)(p + 0x4C);
+            max = 2;
+        } else {
+            e = (Ent_00204550 *)(p + 0x28);
+        }
+    }
+    if (e) {
+        s32 y = check ? 0 : -1;
+        for (i = 0; i < max; i++) {
+            s32 id = e[i].id;
+            s32 flag = e[i].flag;
+            if (id) {
+                s32 r = func_002041D8(x, flag, y);
+                s32 ok = func_002042E0(id, list, cnt);
+                if (r && ok && cnt < 0x10) list[cnt++] = id;
+            }
+        }
+    }
+    for (; cnt < 0x10; cnt++) list[cnt] = 0xFF;
+    if (out) *out = 0x10;
+    return (s32)list;
+}
 
 extern u16 D_0036C204[];
 s32 func_002041D8();
@@ -86166,7 +86296,66 @@ void func_0022BFB8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     *(s16 *)(D_0053EC08 + a0 * 0x14 + 0xE) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0022C090);
+typedef struct {
+    s8 f0;
+    u8 pad1;
+    s16 f2;
+    s8 f4;
+    u8 f5;
+    s8 f6;
+    u8 f7;
+    s16 f8;
+    u8 fA;
+    u8 padB;
+    s16 fC;
+    u16 fE;
+    u8 pad10[4];
+} Ent22C090;
+extern Ent22C090 D_0053EC08_22C090[] __asm__("D_0053EC08");
+
+void func_0022C090(void) {
+    s32 i;
+
+    for (i = 0; i < 8; i++) {
+        if (D_0053EC08_22C090[i].f0 != 1) {
+            continue;
+        }
+        if (D_0053EC08_22C090[i].f2 == 1) {
+            D_0053EC08_22C090[i].f2 = 0;
+            continue;
+        }
+        D_0053EC08_22C090[i].fE++;
+    again:
+        switch (D_0053EC08_22C090[i].fC) {
+        case 0:
+            if (D_0053EC08_22C090[i].f4 == -1) {
+                D_0053EC08_22C090[i].fC++;
+                goto again;
+            }
+            if (D_0053EC08_22C090[i].fE >= D_0053EC08_22C090[i].f5) {
+                D_0053EC08_22C090[i].fC++;
+                D_0053EC08_22C090[i].fE = 0;
+            }
+            break;
+        case 1:
+            if (D_0053EC08_22C090[i].f6 == -1) {
+                D_0053EC08_22C090[i].fC++;
+                goto again;
+            }
+            if (D_0053EC08_22C090[i].fE >= D_0053EC08_22C090[i].f7) {
+                D_0053EC08_22C090[i].fE = 0;
+            }
+            break;
+        case 2:
+            if (D_0053EC08_22C090[i].f8 == -1) {
+                D_0053EC08_22C090[i].f0 = 0;
+            } else if (D_0053EC08_22C090[i].fE >= D_0053EC08_22C090[i].fA) {
+                D_0053EC08_22C090[i].f0 = 0;
+            }
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0022C228);
 
@@ -93926,7 +94115,44 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00242708);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002427A8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00242C90);
+void func_002427A8(u8 *p, s32 x, s32 y, s32 i, s32 mode);
+
+void func_00242C90(u8 *p) {
+    s32 y;
+    s32 i;
+    s32 top;
+
+    top = 0x48;
+    y = 0x48;
+    func_00230E48();
+    func_0020D468(0, 0x48, 0x1FF, 0x14C);
+    func_00230E68();
+    if (*(s16 *)(p + 0x32) == *(s16 *)(p + 0x34)) {
+        y = -0xC;
+        for (i = -1; i < 5; i++) {
+            func_002427A8(p, 0x9E, y, i, 0);
+            y += 0x54;
+        }
+    } else {
+        for (i = 0; i < 4; i++) {
+            func_002427A8(p, 0x9E, y, i, 2);
+            y += 0x54;
+        }
+        y = top - *(s16 *)(p + 0x4A) * 0x14C / 4096;
+        for (i = 0; i < 4; i++) {
+            func_002427A8(p, 0x9E, y, i, 1);
+            y += 0x54;
+        }
+    }
+    func_00230E48();
+    y = 0x54;
+    func_0020D3A0();
+    func_00214D80(0x9E, (*(s16 *)(p + 0x4C) - *(s16 *)(p + 0x32)) * y + 0x48, 0x2E, func_00239538());
+    func_00235EB0(0x9E, (*(s16 *)(p + 0x4C) - *(s16 *)(p + 0x32)) * y + 0x48);
+    func_00230E68();
+    func_0023A988();
+    func_0023A430(0x1EF, 0x54, 0x12C, 0x2A, 4, *(s16 *)(p + 0x32));
+}
 
 void func_00242E30(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x28) = 0;
@@ -112541,7 +112767,33 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0028D788);
 void func_0028D940(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0028D948);
+f32 func_0028D948(s32 a0, f32 *m, u8 *c, s32 a3, u8 *e) {
+    f32 mtx[16];
+    f32 ang[4];
+    s32 i;
+    f32 z;
+    f32 *s;
+
+    func_00320500(m);
+    if (*(s64 *)(e + 0x28) != 0 || *(s32 *)(e + 0x30) != 0) {
+        for (i = 0; i < 3; i++) {
+            ang[i] = (f32)((s32 *)(e + 0x28))[i] * 3.14159265f * (1.0f / 32768.0f);
+        }
+        func_00320798((s32)mtx, (s32)D_00556AA0, ang);
+        func_00320210(m, m, mtx);
+    }
+    s = (f32 *)(e + 0x54);
+    for (i = 0; i < 3; i++) {
+        func_00320440(m + i * 4, m + i * 4, s[i]);
+    }
+    func_00320488(m + 12, e);
+    func_003201E0(m + 12, D_00556660, m + 12);
+    m[13] *= *(f32 *)(c + 0x10C);
+    m[13] += *(f32 *)(c + 0x110);
+    z = m[14];
+    func_00320210(m, D_00556760, m);
+    return z;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0028DAE8);
 
@@ -117854,7 +118106,54 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002A0988);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A0E38);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A0F00);
+u8 *func_002A0F00(u8 *a, u8 *b) {
+    s32 h = *(s16 *)(b + 2);
+    u8 *o = *(u8 **)(a + 0x220);
+    f32 r;
+    s16 m;
+    u8 *q;
+    f32 *p;
+    s32 i;
+    switch (*(s16 *)(a + 0x21A) & 0xE000) {
+    case 0:
+        r = func_00295000(o[0x18], *(s8 *)(a + 0x21E));
+        break;
+    case 0x2000:
+        if (*(s8 *)(a + 0x21E)) {
+            func_001C80E0(o[0x18], (f32 *)a);
+            r = *(f32 *)(a + 4);
+        } else r = ((f32 (*)(s32))func_001193B8)(D_00459A00[o[0x18]]);
+        if (r < 0.0f) r = -r;
+        break;
+    case 0x4000:
+        r = func_002951B0(o[0x18], *(s8 *)(a + 0x21E));
+        break;
+    }
+    m = *(u16 *)(a + 0x21A) & 0x1000;
+    switch (m) {
+    case 0:
+        p = (f32 *)(o + 0x30);
+        q = b + 4;
+        for (i = 0; i < 8; i++, p++) {
+            if (h & 1) *p *= r;
+            h >>= 1;
+        }
+        break;
+    case 0x1000:
+        p = (f32 *)(o + 0x40);
+        q = b + 4;
+        h >>= 4;
+        r *= 16.0f;
+        for (i = 0; i < 3; i++, p++) {
+            if (h & 1) *p *= r;
+            h >>= 1;
+        }
+        break;
+    default:
+        q = b + 4;
+    }
+    return q;
+}
 
 u8 *func_002A10A8(u8 *a, u8 *b) {
     u8 *q;
@@ -123951,7 +124250,7 @@ typedef struct {
 } Work2C1058;
 
 extern void func_002D93D0();
-extern void func_002C14C0();
+extern s32 func_002C14C0();
 
 s32 func_002C1058(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Work2C1058 w;
@@ -124047,7 +124346,52 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002C1328);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002C13B0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002C14C0);
+extern void func_001243C0(f32 *, f32, f32);
+extern void func_002DBEC0();
+
+typedef struct {
+    u8 m0[0x40];
+    u8 m1[0x40];
+    u8 m2[0x40];
+    u8 unused[0x80];
+    u8 m3[0x40];
+    f32 v[4];
+    u8 m4[0x40];
+} Work2C14C0;
+
+s32 func_002C14C0(u8 *obj, u8 *p, void *c, void *b, void *a, s32 f) {
+    Work2C14C0 w;
+    u8 *q;
+    s32 n;
+    s32 x;
+    s32 y;
+    void *old20;
+    void *old2C;
+    s32 old34;
+
+    if (f == 0 && func_002C1658(obj) == 0) return *(s32 *)(p + 0x34);
+    old20 = *(void **)(p + 0x20);
+    *(void **)(p + 0x2C) = w.m2;
+    *(void **)(p + 0x20) = w.m1;
+    if (b == 0) b = D_004051C0;
+    if (a == 0) a = D_00405200;
+    func_002BDDB8(w.m0, a, b);
+    q = obj + 0x10;
+    old34 = *(s32 *)(p + 0x34);
+    func_001123C0(&x, &y);
+    func_001243C0(w.v, (f32)x, (f32)y);
+    ((void (*)(u8 *, f32 *, f32, f32, f32, s32))func_00320AF0)(w.m3, w.v, 0.0f, -10.0f, 0.0f, 0);
+    for (n = *(u16 *)(obj + 4); n > 0; n--) {
+        func_002BDDB8(w.m2, c, *(void **)(q + 4));
+        func_002BDDB8(w.m4, w.m3, w.m2);
+        func_002BDDB8(w.m1, w.m0, w.m4);
+        ((void (*)(s32, u8 *))func_002DBEC0)(*(s32 *)q, p);
+        q += 0x10;
+    }
+    *(void **)(p + 0x20) = old20;
+    *(void **)(p + 0x2C) = old2C;
+    return old34;
+}
 
 s32 func_002C1658(u8 *p) {
     s32 v = func_00119DB8(*(s32 *)p, 0);
@@ -126096,7 +126440,31 @@ void func_002E68D0(s32 a) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E69C0);
+void func_002E69C0(s32 a) {
+    u8 *e = (u8 *)D_005AA468;
+
+    if (func_0011D4C8() == 0) return;
+    for (; e != NULL; e = *(u8 **)(e + 8)) {
+        if (*(u16 *)(e + 0xC) & 2) continue;
+        func_002E6768(e, a);
+    }
+    for (e = (u8 *)D_005AA468; e != NULL; e = *(u8 **)(e + 8)) {
+        f32 *r;
+
+        if (!(*(u16 *)(e + 0xC) & 2)) continue;
+        r = (f32 *)(e + 0x20);
+        func_003203F8((s32)r, (s32)r, (f32 *)(e + 0x40));
+        func_003203F8((s32)(e + 0x30), (s32)(e + 0x30), (f32 *)(e + 0x50));
+        func_003203F8((s32)(e + 0x50), (s32)(e + 0x50), (f32 *)(e + 0x60));
+        if (*(f32 *)(e + 0x20) < -3.14159265f) *(f32 *)(e + 0x20) += 6.2831853f;
+        if (3.14159265f < *(f32 *)(e + 0x20)) *(f32 *)(e + 0x20) -= 6.2831853f;
+        if (*(f32 *)(e + 0x24) < -3.14159265f) *(f32 *)(e + 0x24) += 6.2831853f;
+        if (3.14159265f < *(f32 *)(e + 0x24)) *(f32 *)(e + 0x24) -= 6.2831853f;
+        if (*(f32 *)(e + 0x28) < -3.14159265f) *(f32 *)(e + 0x28) += 6.2831853f;
+        if (3.14159265f < *(f32 *)(e + 0x28)) *(f32 *)(e + 0x28) -= 6.2831853f;
+        (*(u16 *)(e + 0xE))++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002E6B58);
 
