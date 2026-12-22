@@ -133170,7 +133170,25 @@ void func_002B8A98(void) {
     func_002B8848();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B8AA0);
+void func_002B8AA0(void) {
+    u128 pk[11];
+    u128 *src = (u128 *)D_005770F0;
+    pk[0] = 0x7000000A;
+    pk[1] = src[1];
+    pk[2] = src[2];
+    pk[3] = src[3];
+    pk[4] = src[4];
+    pk[5] = src[5];
+    pk[6] = src[6];
+    pk[7] = src[7];
+    pk[8] = src[8];
+    pk[9] = src[9];
+    pk[10] = src[10];
+    func_0031D4C8(0, 0);
+    ((void (*)(s32))FlushCache)(0);
+    func_0031E940(D_00404BDC, (s32)pk);
+    func_0031D4C8(0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B8B50);
 
