@@ -673,3 +673,11 @@ p.write_text("\n".join(no_ului_in_slot(p.read_text().split("\n"))))
 # empty; modern gas would move the `move` into it.
 p.write_text(re.sub(r"(\n\$L\d+:\n\t(?:move|daddu)\t\$2,\$4[^\n]*\n)(\tj\t\$31\n)(\t\.end\tfunc_0017CC20)",
                     r"\1\t.set\tnoreorder\n\2\tnop\n\t.set\treorder\n\3", p.read_text()))
+
+
+# The original had a bare-symbol `l.s` (a macro, never moved) before a `b` in
+# func_00123648; keep modern gas from moving the %gp_rel load into that slot.
+p.write_text(re.sub(r"\.ent\s+func_00123648\b.*?\.end\s+func_00123648\b",
+                    lambda m: re.sub(r"\n([ \t]+(?:lwc1|lw)\s+\S+,%gp_rel\([^\n]*)(?=\n(?:[ \t]*#[^\n]*\n)*[ \t]+b\s)",
+                                     r"\n\t.set\tnoreorder\n\1\n\t.set\treorder", m.group(0)),
+                    p.read_text(), flags=re.S))

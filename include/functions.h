@@ -3335,7 +3335,7 @@ void func_00176538(s32);
 void func_00176548(void);
 void func_00176580(s32, s32);
 s32 func_001765A0(s32);
-void func_001765F8(void);
+s32 func_001765F8(void);
 void func_00176700(void);
 void func_00176708(void);
 void func_00176710(void);
