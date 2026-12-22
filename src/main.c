@@ -21894,7 +21894,116 @@ s32 func_0015A670(void *arg0, s32 arg1) {
     return *(s32 *)((u8 *)arg0 + 0xB8) + arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0015A680);
+extern char D_0047CE10[];
+extern char D_0047CE28[];
+extern u8 *func_00152660();
+extern void func_00151A80();
+
+typedef struct {
+    s32 flag;
+    s32 num;
+    s32 id;
+    s32 i;
+    s32 j;
+    void *data;
+    void *a;
+    void *b;
+} Args_0015A680;
+
+void func_0015A680(void **list, void **list2, s32 count, s32 arg3, s32 arg4, s32 arg5, s32 id, s32 arg7) {
+    Args_0015A680 st;
+    u8 *work;
+    void *a;
+    void *b;
+    s32 i;
+    s32 j;
+    s32 sum0 = 0;
+    s32 sum4;
+    s32 sum1;
+    s32 sum2;
+    s32 sum3;
+
+    func_0033ED50(D_0047CE10, id);
+    sum1 = 0;
+    work = (u8 *)func_00152660(id, 0, arg5, -1);
+    sum3 = 0;
+    *(s32 *)(work + 0x34) = 0;
+    *(void **)(work + 0x54) = func_0015A670;
+    func_0033ED50(D_0047CE28, arg5);
+    sum2 = 0;
+    sum4 = 0;
+    for (i = 0; i < count; i++) {
+        a = list[i];
+        sum0 += func_00148780(a);
+        sum1 += func_00148788(a);
+        sum3 += func_00148790(a);
+        sum2 += func_00148798(a);
+        sum4 += func_001487C0(a);
+    }
+    *(s32 *)(work + 0x30) = arg3;
+    arg3 = 0;
+    *(s16 *)(work + 0xC) = sum0;
+    *(s16 *)(work + 0x14) = sum1;
+    *(s16 *)(work + 0x16) = sum2;
+    *(s16 *)(work + 0x18) = sum3;
+    *(s16 *)(work + 0x10) = sum4;
+    *(s32 *)(work + 0x4C) = arg7;
+    *(void ***)(work + 0x1F8) = list;
+    *(void ***)(work + 0x1FC) = list2;
+    func_00152978(id);
+    func_00147AB8(id);
+    st.id = id;
+    st.flag = 1;
+    for (i = 0; i < count; i++) {
+        a = list[i];
+        if (list2 != 0) {
+            b = list2[i];
+        } else {
+            b = 0;
+        }
+        sum0 = func_00148780(a);
+        func_001487C0(a);
+        st.b = b;
+        st.i = i;
+        st.a = a;
+        for (j = 0; j < sum0; j++) {
+            void *d = func_001487C8(a, j);
+            st.num = arg3;
+            st.j = j;
+            st.data = d;
+            func_00151A80(&st, 0);
+            func_001515D0(arg3, arg4);
+            arg4 += func_00151518(arg3);
+            arg3++;
+        }
+    }
+    st.flag = 0;
+    for (i = 0; i < count; i++) {
+        a = list[i];
+        if (list2 != 0) {
+            b = list2[i];
+        } else {
+            b = 0;
+        }
+        sum0 = func_00148780(a);
+        sum4 = func_001487C0(a);
+        j = sum0;
+        st.b = b;
+        st.i = i;
+        st.a = a;
+        for (; j < sum4; j++) {
+            void *d = func_001487C8(a, j);
+            st.num = arg3;
+            st.j = j;
+            st.data = d;
+            func_00151A80(&st, 0);
+            arg3++;
+        }
+    }
+    func_001C25D0(id);
+    func_00153318();
+    func_00147AB8(0);
+}
 
 void func_0015A9C8(void) {
     s32 s;
