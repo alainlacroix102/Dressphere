@@ -21018,7 +21018,23 @@ s32 func_001448A0(s32 a0, s32 a1, s32 a2) {
     return (s32)(t + *(u16 *)(t + i * 2));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001448F8);
+typedef struct {
+    s32 (*unk0)(s32, s32, s32, s32);
+    u8 pad4[0xC];
+    void (*unk10)(s32);
+} Ops_001448F8;
+
+s32 func_001448F8(s32 a, s32 b, s32 c) {
+    s32 x = func_0014A470(a, c);
+    s32 y = func_0014A470(a, c);
+    s32 z = func_0014A470(a, c);
+    Ops_001448F8 *t;
+    x = func_001482A8((u8 **)a, x);
+    t = func_00172340();
+    t->unk10(z);
+    t->unk0(y, x, 0, 0);
+    return 1;
+}
 
 void func_001449A8(s32 a0, s32 a1, s32 a2) {
     u8 *t = func_00172340();
