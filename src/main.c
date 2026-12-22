@@ -77856,7 +77856,79 @@ void func_0022AB00(void) {
     *(s16 *)((u8 *)p + 0xA) = 0xFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0022AB28);
+typedef struct {
+    s32 on;
+    s32 state;
+    u16 cur;
+    u16 next;
+    void *data;
+    u8 win[4];
+} Win22AB28;
+
+void func_0022AB28(void) {
+    s32 size[4];
+    Win22AB28 *w;
+    Win22AB28 *p;
+    s32 *st;
+    s32 state;
+
+    if (((Win22AB28 *)D_0053EA48)->on == 0) return;
+    p = (Win22AB28 *)D_0053EA48;
+    state = p->state;
+    st = &p->state;
+top:
+    switch (state) {
+    case 0:
+        *st = 1;
+        state = 1;
+        goto top;
+    case 1:
+        w = (Win22AB28 *)D_0053EA48;
+        if (w->cur == 0xFF) {
+            w->cur = w->next;
+            w->data = (void *)func_0022ADF8(w->cur);
+        }
+        func_0021B3D8(func_00227E58(w->cur), (s32)size, 0);
+        if (size[0] < 0x78) size[0] = 0x78;
+        ((s32 (*)(u8 *, s32, s32, s32, s32, s32))func_00235410)(w->win, -size[0], 0, 0, 4, 2);
+        *st = 2;
+        state = 2;
+        goto top;
+    case 2:
+        if (func_00235440(D_0053EA58)) return;
+        *st = 3;
+        return;
+    case 3:
+        if (((Win22AB28 *)D_0053EA48)->cur == ((Win22AB28 *)D_0053EA48)->next) return;
+        *st = 4;
+        state = 4;
+        goto top;
+    case 4:
+        ((s32 (*)(s8 *))func_00235600)((s8 *)D_0053EA58);
+        *st = 5;
+        state = 5;
+        goto top;
+    case 5:
+        if (func_00235440(D_0053EA58)) return;
+        *st = 6;
+        return;
+    case 6:
+        w = (Win22AB28 *)D_0053EA48;
+        if (w->next != 0xFF) {
+            w->cur = w->next;
+            w->data = (void *)func_0022ADF8(w->cur);
+            *st = 1;
+        } else {
+            *st = 7;
+        }
+        return;
+    case 7:
+        func_0022AB00();
+        return;
+    default:
+        return;
+    }
+}
 
 void func_0022ACE0(void) {
     s32 v;
