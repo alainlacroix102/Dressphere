@@ -44123,7 +44123,20 @@ void func_00184020(s32 id, f32 *a, f32 *b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001840D8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00184168);
+typedef struct { u8 pad0[0x10]; S64x8 m; u8 pad50[0x34]; u16 id; u8 pad86[0x3A]; } Ent_00184168;
+static inline void copy_00184168(S64x8 *d, S64x8 *s) { *d = *s; }
+
+s32 func_00184168(s32 id, S64x8 *out) {
+    TD_004BBC00 *t = (TD_004BBC00 *)D_004BBC00;
+    u32 i;
+    for (i = 0; i < t->n; i++) {
+        if (((Ent_00184168 *)t->tbl)[i].id == id) {
+            copy_00184168(out, &((Ent_00184168 *)t->tbl)[i].m);
+            return 0;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00184210);
 
@@ -84449,7 +84462,38 @@ void func_0020D3A0(void) {
     func_0020D468(0, 0, 0x1FF, 0x19F);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0020D3B8);
+/* 64-bit views of the callees: passing the s64 clamp results without truncation */
+extern void func_0020C888_q(s64, s64, s64, s64) __asm__("func_0020C888");
+extern void func_0020C840_q(s64, s64, s64, s64) __asm__("func_0020C840");
+
+static inline s32 tag_0020D3B8(s32 p, u64 lo, u64 hi) {
+    ((u64 *)p)[0] = lo;
+    ((u64 *)p)[1] = hi;
+    return p + 0x10;
+}
+
+void func_0020D3B8(s32 x0, s32 y0, s32 x1, s32 y1) {
+    s64 l;
+    s64 t;
+    s32 r;
+    s64 b;
+    u8 cl;
+    u8 cr;
+    u8 cb;
+    u8 ct;
+
+    cl = (u32)x0 < 0x200;
+    cr = (u32)x1 < 0x200;
+    cb = (u32)y1 < 0x1A0;
+    ct = (u32)y0 < 0x1A0;
+    t = ct ? y0 : 0;
+    r = cr ? x1 : 0x1FF;
+    l = cl ? x0 : 0;
+    b = cb ? y1 : 0x19F;
+    D_0051BE74 = tag_0020D3B8(D_0051BE74, 0x2100000000008001, 0xEE);
+    func_0020C888_q(l, r, t, b);
+    func_0020C840_q(l, r, t, b);
+}
 
 void func_0020D468(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0020D3B8(arg0, arg1, arg0 + arg2, arg1 + arg3);
@@ -168822,7 +168866,37 @@ s32 func_003496B0(void) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003496B8);
+extern s32 D_00477CEC;
+extern s32 EndOfHeap(void);
+
+u32 func_003496B8(s32 incr) {
+    s32 eie;
+    s32 status;
+    u32 next;
+    s32 prev;
+
+    __asm__ volatile ("mfc0 %0, $12" : "=r" (eie));
+    eie &= 0x10000;
+    if (eie) {
+        do {
+            __asm__ volatile ("di");
+            __asm__ volatile ("sync.p");
+            __asm__ volatile ("mfc0 %0, $12" : "=r" (status));
+            __asm__ volatile ("lui $3, 0x1" : : : "$3");
+            __asm__ volatile ("and %0, %0, $3" : "=r" (status) : "0" (status));
+        } while (status);
+    }
+    next = D_00477CEC + incr;
+    if ((u32)EndOfHeap() < next) {
+        *(s32 *)func_0033C9D0() = 12;
+        if (eie) __asm__ volatile ("ei");
+        return 0xFFFFFFFF;
+    }
+    prev = D_00477CEC;
+    D_00477CEC = next;
+    if (eie) __asm__ volatile ("ei");
+    return prev;
+}
 
 s32 func_00349768(void) {
     return 1;
