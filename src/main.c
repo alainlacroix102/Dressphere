@@ -42568,7 +42568,54 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001D1018);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001D1068);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D10B8);
+typedef struct {
+    u8 pad[0xE];
+    u8 hp[3];
+    u8 mp[3];
+    u8 st[8][5];
+} Growth;
+
+static inline s32 calcHp(s32 lvl, Growth *g) {
+    return lvl * g->hp[0] - lvl * lvl * 10 / g->hp[1] + g->hp[2];
+}
+
+static inline s32 calcMp(s32 lvl, Growth *g) {
+    return lvl * g->mp[0] / 10 - lvl * lvl / g->mp[1] + g->mp[2];
+}
+
+static inline s32 calcStat(s32 lvl, Growth *g, s32 i) {
+    return lvl * g->st[i][0] / 10 + lvl / g->st[i][1] + g->st[i][2] - lvl * lvl / 16 / g->st[i][3] / g->st[i][4];
+}
+
+void func_001D10B8(s32 a0, s32 lvl, s32 a2, u8 *bonus, s32 *out) {
+    Growth *r;
+
+    if (bonus != NULL) {
+        out[0] += *(s32 *)(bonus + 4);
+        out[1] += *(s32 *)(bonus + 8);
+        out[2] += bonus[0xC];
+        out[3] += bonus[0xD];
+        out[4] += bonus[0xE];
+        out[5] += bonus[0xF];
+        out[6] += bonus[0x10];
+        out[9] += bonus[0x11];
+        out[8] += bonus[0x12];
+        out[7] += bonus[0x13];
+    }
+    r = (Growth *)func_001CE7D8(a0, a2, 0);
+    if (r != NULL) {
+        out[0] += calcHp(lvl, r);
+        out[1] += calcMp(lvl, r);
+        out[2] = calcStat(lvl, r, 0);
+        out[3] = calcStat(lvl, r, 1);
+        out[4] = calcStat(lvl, r, 2);
+        out[5] = calcStat(lvl, r, 3);
+        out[6] = calcStat(lvl, r, 4);
+        out[8] = calcStat(lvl, r, 5);
+        out[7] = calcStat(lvl, r, 6);
+        out[9] = calcStat(lvl, r, 7);
+    }
+}
 
 u8 func_001D14B8(void) {
     s32 i;
