@@ -667,3 +667,9 @@ def no_ului_in_slot(lines):
 
 
 p.write_text("\n".join(no_ului_in_slot(p.read_text().split("\n"))))
+
+
+# The original assembler left func_0017CC20's last `$L: move $2,$4; j $31` slot
+# empty; modern gas would move the `move` into it.
+p.write_text(re.sub(r"(\n\$L\d+:\n\t(?:move|daddu)\t\$2,\$4[^\n]*\n)(\tj\t\$31\n)(\t\.end\tfunc_0017CC20)",
+                    r"\1\t.set\tnoreorder\n\2\tnop\n\t.set\treorder\n\3", p.read_text()))
