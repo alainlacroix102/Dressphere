@@ -44621,7 +44621,26 @@ void func_0018AE80(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0018AF70);
+extern char D_0047FEC8[];
+extern char D_0047FED8[];
+extern char D_0047FEE8[];
+
+void func_0018AF70(void) {
+    u32 *p;
+    u32 i;
+
+    func_0031D4C8(0, 0);
+    func_0031D430(0);
+    p = (u32 *)0x11008000;
+    for (i = 0; i < 0x800; i++) {
+        func_0033ED50(D_0047FEC8, i, i);
+        func_0033ED50(D_0047FED8, *p++);
+        func_0033ED50(D_0047FEE8, *p++);
+        if ((i & 0xF) == 0) {
+            func_0031D430(0);
+        }
+    }
+}
 
 s32 func_0018B030(s32 arg0) {
     s32 r = -1;
