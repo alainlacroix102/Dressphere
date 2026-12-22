@@ -47709,7 +47709,33 @@ void func_0019E8C0(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0019E8C8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019E908);
+typedef struct {
+    f32 min[4];
+    f32 max[4];
+} Box_0019E908;
+
+typedef struct {
+    f32 v[4];
+} Pt_0019E908;
+
+void func_0019E908(u8 *a, u8 *b, s32 n) {
+    Box_0019E908 *box = (Box_0019E908 *)a;
+    Pt_0019E908 *pts = (Pt_0019E908 *)b;
+    s32 i;
+    s32 k;
+
+    ((void (*)(u8 *))func_0019E8C8)(a);
+    for (i = 0; i < n; i++) {
+        for (k = 0; k < 3; k++) {
+            if (box->min[k] > pts[i].v[k]) {
+                box->min[k] = pts[i].v[k];
+            }
+            if (box->max[k] < pts[i].v[k]) {
+                box->max[k] = pts[i].v[k];
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0019E9C8);
 
