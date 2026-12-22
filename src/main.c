@@ -113749,10 +113749,69 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002DEE60);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002DEEF0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002DEFA0);
+typedef struct {
+    u16 flags;
+    u16 count;
+    u8 pad[0xC];
+    u8 data[1];
+} Ent2DEFA0;
+
+void func_002DEFA0(u8 *a, u64 val, s32 lo, s32 hi) {
+    u8 *p;
+    u8 *q;
+    Ent2DEFA0 *e;
+    s32 n;
+    s32 j;
+    s32 v;
+
+    lo &= 0xFFFF;
+    hi &= 0xFFFF;
+    p = a + 0x10;
+    if (a[0xC] == 0) {
+        for (n = *(s16 *)(a + 6); n > 0; n--) {
+            p += 8;
+        }
+        p = a + 0x10;
+        for (n = *(s16 *)(a + 6); n > 0; n--) {
+            Ent2DEFA0 *f = (Ent2DEFA0 *)(a + *(s16 *)p);
+            v = *(u32 *)f->data & 0x3FFF;
+            if (v >= (u16)lo && v <= hi) {
+                *(u64 *)f->data = val;
+            }
+            p += 8;
+        }
+    } else {
+        for (n = *(s16 *)(a + 6); n > 0; n--) {
+            e = (Ent2DEFA0 *)(a + *(s16 *)p);
+            q = e->data;
+            for (j = 0; j < (s16)e->count; j++) {
+                if (e->flags & 8) {
+                    q += 0x28;
+                } else {
+                    q += 0x20;
+                }
+            }
+            p += 8;
+        }
+        for (n = *(s16 *)(a + 6); n > 0; n--) {
+            q = e->data;
+            for (j = 0; j < (s16)e->count; j++) {
+                v = *(u32 *)q & 0x3FFF;
+                if (v >= (u16)lo && v <= hi) {
+                    *(u64 *)q = val;
+                }
+                if (e->flags & 8) {
+                    q += 0x28;
+                } else {
+                    q += 0x20;
+                }
+            }
+        }
+    }
+}
 
 void func_002DF140(s32 arg0, s32 arg1) {
-    func_002DEFA0(arg0, arg1, 0, 0x4000);
+    func_002DEFA0((u8 *)arg0, arg1, 0, 0x4000);
 }
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002DF150);

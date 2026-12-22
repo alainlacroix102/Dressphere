@@ -8661,7 +8661,7 @@ s32 func_002DAD58(void);
 void func_002DB0A8(s32, s32, s32, s32, s32, s32, s32);
 void func_002DB8A8(u8 *a, u8 *b, void *c, void *d, s32 e, s32 f, s32 g);
 void func_002DC4F0(void);
-void func_002DEFA0(s32, s32, s32, s32);
+void func_002DEFA0(u8 *, u64, s32, s32);
 void func_002DF140(s32, s32);
 void func_002DF150(s32, s32, s32, s32, s32);
 void func_002DF1A0(s32, s32, s32);
