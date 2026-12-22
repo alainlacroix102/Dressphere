@@ -3182,4 +3182,5 @@ extern u8 D_20228F9[];
 extern u8 D_2022910[];
 extern u8 D_2026A80[];
 extern u8 D_40000400[];
+extern void (*D_00475778[])(void);
 #endif /* VARIABLES_H */

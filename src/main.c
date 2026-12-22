@@ -151950,7 +151950,42 @@ f32 func_00316B10(f32 a) {
     return func_00315788(a * 0.017453292f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00316B38);
+void func_00316B38(f32 *m, f32 *q) {
+    f32 x, y, z, w;
+    f32 xx, yy, zz, ww;
+    f32 wx, xy, yz, zw;
+
+    w = q[2];
+    z = q[2];
+    y = q[1];
+    x = q[0];
+
+    yz = y * z;
+    yy = y * y;
+    zz = z * z;
+    xy = y * x;
+    ww = w * w;
+    xx = x * x;
+    wx = z * x;
+    zw = z * w;
+
+    m[3] = 0.0f;
+    m[1] = 2.0f * yz - 2.0f * wx;
+    m[7] = 0.0f;
+    m[11] = 0.0f;
+    m[6] = 2.0f * zw - 2.0f * xy;
+    m[12] = 0.0f;
+    m[8] = 2.0f * yz - 2.0f * wx;
+    m[0] = xx + yy - zz - ww;
+    m[13] = 0.0f;
+    m[9] = 2.0f * zw + 2.0f * xy;
+    m[2] = 2.0f * yz + 2.0f * wx;
+    m[5] = xx - yy + zz - ww;
+    m[10] = xx - yy - zz + ww;
+    m[15] = xx + yy + zz + ww;
+    m[14] = 0.0f;
+    m[4] = 2.0f * yz + 2.0f * wx;
+}
 
 /* quaternion slerp; t only gets clamped, the weight u stays 0 as in the original */
 void func_00316BE8(f32 *out, f32 *a, f32 *b, f32 t) {
@@ -159472,7 +159507,21 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0032FFF0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00330020);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003300C8);
+extern s32 D_004758D4;
+
+s64 func_003300C8(void) {
+    s32 i = 0;
+    s64 v;
+    if ((v = *(volatile s64 *)0x10002000) < 0 && !(*(volatile u32 *)0x10002010 & 0x4000)) {
+        do {
+            if (i++ > 5000) {
+                func_00333A18(D_004758D4);
+                i = 0;
+            }
+        } while ((v = *(volatile s64 *)0x10002000) < 0 && !(*(volatile u32 *)0x10002010 & 0x4000));
+    }
+    return v;
+}
 
 extern s32 D_00475924;
 extern s32 D_00475740[];
@@ -159618,7 +159667,25 @@ void func_003308E8(void) {
     func_00330CD0();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003309B8);
+extern void (*D_00475778[])(void);
+
+void func_003309B8(void) {
+    u32 c;
+    func_003306E8();
+    while ((c = func_00330330(0x20)) == 0x1B5 || c == 0x1B2) {
+        if (c == 0x1B5) {
+            u32 i;
+            func_00330468(0x20);
+            i = func_00330580(4);
+            i = i > 10 ? 0 : i;
+            D_00475778[i]();
+            func_003306E8();
+        } else {
+            func_00330468(0x20);
+            func_003306E8();
+        }
+    }
+}
 
 extern s32 D_00475A98[];
 extern s32 D_00475AA8;
