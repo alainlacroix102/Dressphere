@@ -79684,7 +79684,92 @@ void func_00280530(u8 *a) {
     func_00320488(a + 0x40, buf + 0x40);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002805D0);
+extern s8 D_00382B90[];
+void func_00320390(f32, f32 *, f32 *);
+typedef struct { s32 id; s32 idx; f32 v[3]; u32 c0; u32 c1; } A_002805D0;
+typedef union { u128 q[2]; s8 s[32]; } T_002805D0;
+typedef struct { u32 pal[256]; T_002805D0 tbl; } W_002805D0;
+extern T_002805D0 D_00382B70;
+void func_002805D0(u8 *a, A_002805D0 *b, u8 *c) {
+    f32 step[4];
+    f32 cur[4];
+    u8 pkt[0x60];
+    u64 tex;
+    u64 *tp;
+    f32 *q = (f32 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 0) + 0xA0));
+    u8 *buf;
+    u32 *p;
+    u32 c0, c1;
+    u32 col, lo;
+    s32 n, i;
+    f32 t;
+    u8 *e;
+    if (D_005568B4 == 0) {
+        q[1] += q[2];
+        q[0] += q[1];
+        if (*(s32 *)(a + 0xC) == b->id) {
+            q[0] += b->v[0];
+            q[1] += b->v[1];
+            q[2] += b->v[2];
+        }
+    }
+    if (b->idx != 0xFFFF) {
+        buf = (u8 *)func_002BB5F8(0x420);
+        *(u128 *)(buf + 0x400) = ((u128 *)&D_00382B70)[0];
+        *(u128 *)(buf + 0x410) = ((u128 *)&D_00382B70)[1];
+        n = (s32)q[0];
+        c0 = b->c0;
+        c1 = b->c1;
+        e = *(u8 **)(D_00556614 + 0x20) + (b->idx << 5);
+        tex = ((s64)*(s32 *)(e + 0x10) << 32) | *(s32 *)(e + 0xC);
+        if (n < 0) {
+            if (n <= -0x101) n = -0x100;
+            n += 0x100;
+            p = (u32 *)buf + ((n & 0xE0) + D_00382B90[n & 0x1F]);
+            for (i = n; i < 0x100; i++) {
+                *p = c0;
+                p += ((W_002805D0 *)buf)->tbl.s[i & 0x1F];
+            }
+            t = n;
+            i = 0;
+            p = (u32 *)buf;
+        } else {
+            if (n >= 0x100) n = 0xFF;
+            p = (u32 *)buf;
+            for (i = 0; i < n; i++) {
+                *p = c1;
+                p += ((W_002805D0 *)buf)->tbl.s[i & 0x1F];
+            }
+            t = 256.0f - n;
+            n = 0x100;
+        }
+        cur[0] = (s32)(c1 & 0xFF);
+        cur[1] = (s32)((c1 >> 8) & 0xFF);
+        cur[2] = (s32)((c1 >> 16) & 0xFF);
+        cur[3] = (s32)(c1 >> 24);
+        step[0] = (s32)(c0 & 0xFF);
+        step[1] = (s32)((c0 >> 8) & 0xFF);
+        step[2] = (s32)((c0 >> 16) & 0xFF);
+        step[3] = (s32)(c0 >> 24);
+        func_00320410((s32 *)step, (s32)step, (s32)cur);
+        func_00320390(t, step, step);
+        for (; i < n; i++) {
+            col = func_0033A0C8(cur[3]) << 24;
+            col |= func_0033A0C8(cur[0]);
+            lo = func_0033A0C8(cur[1]) << 8;
+            lo |= func_0033A0C8(cur[2]) << 16;
+            *p = col | lo;
+            func_003203F8((s32)cur, (s32)cur, step);
+            p += ((W_002805D0 *)buf)->tbl.s[i & 0x1F];
+        }
+        tp = &tex;
+        ((s32 (*)(u8 *, u16, s32, u16, s32, s32, s32, s32))func_0031D7E0)(pkt, (*tp >> 37) & 0x3FFF, 4, (*tp >> 51) & 0xF, 0, 0, 0x10, 0x10);
+        FlushCache(0);
+        func_0031DB08(pkt, (u32)buf);
+        func_0031D4C8(0, 0);
+        func_002BB730(0x420);
+    }
+}
 
 void func_00280A20(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
