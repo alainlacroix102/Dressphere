@@ -58222,7 +58222,132 @@ s32 func_00226220(s32 a, s32 b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002267B8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00226C90);
+typedef struct { u8 pad[0x16]; u16 trg; } PAD_00226C90;
+
+typedef struct G_00226C90 { s32 x0; s32 x4; s32 x8; s32 xC; u8 pad10[0x16]; s8 x26; u8 x27; s32 x28; s8 x2C; s8 x2D; s8 x2E; s8 x2F; s16 x30; s8 x32[2][16]; s16 x52[2]; s16 x56[2]; s32 x5C[2]; } G_00226C90;
+void func_0029AB90(s32);
+void func_00223308(void);
+void func_00227198(void);
+
+void func_00226C90(void) {
+    G_00226C90 *g = (G_00226C90 *)D_0053D118;
+    s8 oldCur = g->x2D;
+    s32 oldMask = g->x28;
+    s32 i;
+
+    if (g->x26 == 0) {
+        switch (g->xC) {
+        case 0:
+            if (g->x2F == 0) {
+                if (((PAD_00226C90 *)D_0037BAF0)->trg & 0x1000) {
+                    g->x56[g->x2D]--;
+                }
+                if (((PAD_00226C90 *)D_0037BAF0)->trg & 0x4000) {
+                    g->x56[g->x2D]++;
+                }
+                if (g->x56[g->x2D] < 0) {
+                    g->x56[g->x2D] = g->x52[g->x2D] - 1;
+                }
+                if (g->x52[g->x2D] - 1 < g->x56[g->x2D]) {
+                    g->x56[g->x2D] = 0;
+                }
+                g->x28 = 1 << g->x32[g->x2D][g->x56[g->x2D]];
+            }
+            {
+                G_00226C90 *p = (G_00226C90 *)D_0053D118;
+                if (p->x2D == 0) {
+                    if (((PAD_00226C90 *)D_0037BAF0)->trg & 0x8000) {
+                    if (p->x2E == 1 && p->x2F == 0) {
+                        p->x2D = 1;
+                        p->x28 = 1 << *(p->x56[1] + p->x32[1]);
+                    }
+                    if (p->x30 == 1 && p->x2F == 1) {
+                        p->x2F = 0;
+                        p->x28 = 1 << p->x32[p->x2D][p->x56[p->x2D]];
+                    }
+                }
+                    if (((PAD_00226C90 *)D_0037BAF0)->trg & 0x2000) {
+                        G_00226C90 *q = (G_00226C90 *)D_0053D118;
+                        if (q->x30 == 1 && q->x2F == 0 && q->x52[q->x2D] > 1) {
+                        q->x2F = 1;
+                        q->x28 = q->x5C[q->x2D];
+                    }
+                    }
+                } else {
+                    if (((PAD_00226C90 *)D_0037BAF0)->trg & 0x2000) {
+                    if (p->x2E == 1 && p->x2F == 0) {
+                        p->x2D = 0;
+                        p->x28 = 1 << p->x32[0][p->x56[0]];
+                    }
+                    if (p->x30 == 1 && p->x2F == 1) {
+                        p->x2F = 0;
+                        p->x28 = 1 << p->x32[p->x2D][p->x56[p->x2D]];
+                    }
+                }
+                    if (((PAD_00226C90 *)D_0037BAF0)->trg & 0x8000) {
+                        G_00226C90 *q = (G_00226C90 *)D_0053D118;
+                        if (q->x30 == 1 && q->x2F == 0 && q->x52[q->x2D] > 1) {
+                        q->x2F = 1;
+                        q->x28 = q->x5C[q->x2D];
+                    }
+                    }
+                }
+            }
+            break;
+        case 1:
+            if (g->x2E == 1) {
+                if (((PAD_00226C90 *)D_0037BAF0)->trg & 0x2000) {
+                    g->x2D = 0;
+                }
+                if (((PAD_00226C90 *)D_0037BAF0)->trg & 0x8000) {
+                    g->x2D = 1;
+                }
+            }
+            {
+                G_00226C90 *p = (G_00226C90 *)D_0053D118;
+                p->x28 = p->x5C[p->x2D];
+            }
+            break;
+        case 2:
+            break;
+        }
+    }
+    if (oldMask != ((G_00226C90 *)D_0053D118)->x28) {
+        for (i = 0; i < 32; i++) {
+            if (((((G_00226C90 *)D_0053D118)->x28 >> i) & 1) && !((oldMask >> i) & 1)) {
+                func_0029AB90(i);
+            }
+            if (!((((G_00226C90 *)D_0053D118)->x28 >> i) & 1) && ((oldMask >> i) & 1)) {
+                func_0029ABD0(i);
+            }
+        }
+    }
+    if (((G_00226C90 *)D_0053D118)->x2D != oldCur || ((G_00226C90 *)D_0053D118)->x28 != oldMask) {
+        func_00318AA0(1);
+    }
+    if (((PAD_00226C90 *)D_0037BAF0)->trg & 0x40) {
+        for (i = 0; i < 32; i++) {
+            if ((((G_00226C90 *)D_0053D118)->x28 >> i) & 1) {
+                func_0029ABD0(i);
+            }
+        }
+        func_00223470(0xFF, 0);
+        func_00223308();
+        func_00318AA0(4);
+    } else if (((PAD_00226C90 *)D_0037BAF0)->trg & 0x20) {
+        for (i = 0; i < 32; i++) {
+            if ((((G_00226C90 *)D_0053D118)->x28 >> i) & 1) {
+                func_0029ABD0(i);
+            }
+        }
+        if (((G_00226C90 *)D_0053D118)->x26 != 0) {
+            func_00227198();
+        }
+        func_00223470(0xFF, ((G_00226C90 *)D_0053D118)->x28);
+        func_00318AA0(1);
+        ((s32 (*)(void))func_002272F8)();
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00227198);
 
