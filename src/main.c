@@ -34284,7 +34284,44 @@ void func_0017CEE0(s32 a0, s32 src, s32 n, s32 dst, s32 a4, s32 a5, s32 a6, s32 
     if (size < D_004973C8) func_0033ED50(D_0047FAA8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0017CFB8);
+typedef struct { u8 b[0x700]; } Blk_0017CFB8;
+extern u8 D_0047FAC0[];
+s32 func_0017CC20(u8 *, u8 *);
+
+void func_0017CFB8(u8 *ring, u8 *work, u8 *out, s32 spu, s32 size, s32 pos) {
+    s32 d;
+    if (D_004973C8 < 0x700) return;
+    d = D_004973D4;
+    do {
+        if (D_004973EC < 2) {
+            if (d < pos && pos < d + 0x3000) break;
+        } else {
+            if (pos >= d && pos < d + 0x3000) break;
+        }
+        if (size < D_004973D0 + 0x700) {
+            func_0033EA2C((s32)work, ring + D_004973D0, size - D_004973D0);
+            {
+                s32 end = D_004973D0 + 0x700;
+                func_0033EA2C((s32)(work + size - D_004973D0), ring + size, end - size);
+            }
+        } else {
+            *(Blk_0017CFB8 *)work = *(Blk_0017CFB8 *)(ring + D_004973D0);
+        }
+        D_004973D0 = (D_004973D0 + 0x700) % size;
+        D_004973C8 -= 0x700;
+        if (func_0017CC20(work, out) > 0) {
+            func_0017CDC0(spu, D_004973D4, (s32)out, 0x3000, size);
+        } else {
+            d = (s32)D_0047FAC0;
+            func_0033ED50((u8 *)d);
+        }
+        d = D_004973D4;
+        d += 0x3000;
+        D_004973D8 += 0x3000;
+        d %= size;
+        D_004973D4 = d;
+    } while (D_004973C8 >= 0x700);
+}
 
 void func_0017D200(void) {
     func_0017CB08();
