@@ -631,3 +631,30 @@ def lw_before_pollsema(lines):
 
 
 p.write_text("\n".join(lw_before_pollsema(p.read_text().split("\n"))))
+
+
+# `li $r,0x80000000` (unsigned) was a macro to the original gas, which never moves a
+# macro into the following jal's delay slot; modern gas swaps the lui into it.
+NO_ULUI_IN_SLOT = {"func_0034B238"}
+
+
+def no_ului_in_slot(lines):
+    out, cur, noreorder = [], None, False
+    for i, l in enumerate(lines):
+        m = re.match(r"\s*\.ent\s+(\w+)", l)
+        if m:
+            cur = m.group(1)
+        s = l.strip()
+        if s == ".set\tnoreorder":
+            noreorder = True
+        elif s == ".set\treorder":
+            noreorder = False
+        if (cur in NO_ULUI_IN_SLOT and not noreorder and re.match(r"\tli\t\$\d+,2147483648\b", l)
+                and i + 1 < len(lines) and re.match(r"\tjal\t", lines[i + 1])):
+            out += ["\t.set\tnoreorder", l, "\t.set\treorder"]
+            continue
+        out.append(l)
+    return out
+
+
+p.write_text("\n".join(no_ului_in_slot(p.read_text().split("\n"))))
