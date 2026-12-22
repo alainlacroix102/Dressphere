@@ -88220,7 +88220,141 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002F11C8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002F1318);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F13A0);
+typedef struct {
+    s16 x;
+    s16 y;
+    u8 pad4[8];
+    s16 angle;
+    u8 padE[2];
+} SlideEntry;
+
+typedef struct {
+    u8 pad0[6];
+    u8 done;
+    u8 pad7[5];
+    s16 timer;
+    u8 padE[2];
+    s16 flip;
+    u8 pad12[6];
+    s16 mode;
+    u8 pad1A[2];
+    s16 count;
+    u8 pad1E[2];
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+    u8 pad28[4];
+    SlideEntry *e;
+} SlideAnim;
+
+extern u16 D_0046BBE0[];
+extern u16 D_0046BC00[];
+
+void func_002F13A0(SlideAnim *p) {
+    s32 i;
+    switch (p->mode) {
+    case 0:
+        for (i = 0; i < p->count + 1; i++) {
+            s32 t, s;
+            s = p->timer - 0xF;
+            t = i - s;
+            if (t >= 0x10) t = 0xF;
+            if (t < 0) t = 0;
+            p->e[i].x = p->x - D_0046BBE0[t];
+            p->e[i].angle = D_0046BC00[0xF - t];
+        }
+        if (++p->timer > p->count + 0xF) {
+            p->done = 1;
+            p->timer = 0;
+            D_0046B68C = 0;
+        }
+        break;
+    case 1:
+        p->e->x = p->x + D_0046BBE0[0xF - p->timer];
+        if (++p->timer >= 0x10) {
+            p->timer = 0;
+            p->done = 1;
+        }
+        break;
+    case 2:
+        if (p->x + p->w / 2 > 0x100) {
+            p->e->x = p->x + D_0046BBE0[0xF - p->timer];
+        } else {
+            p->e->x = p->x - D_0046BBE0[0xF - p->timer];
+        }
+        if (++p->timer >= 0x10) {
+            p->timer = 0;
+            p->done = 1;
+        }
+        break;
+    case 3:
+        if (p->flip) {
+            p->e->x = p->x + D_0046BBE0[0xF - p->timer];
+            p->e->angle = -D_0046BC00[p->timer] & 0xFFF;
+        } else {
+            p->e->x = p->x - D_0046BBE0[0xF - p->timer];
+            p->e->angle = D_0046BC00[p->timer];
+        }
+        if (++p->timer >= 0x10) {
+            p->timer = 0;
+            p->done = 1;
+        }
+        break;
+    case 4:
+        for (i = 0; i < p->count; i++) {
+            s32 t, s;
+            s = p->timer - 0xF;
+            t = i - s;
+            if (t >= 0x10) t = 0xF;
+            if (t < 0) t = 0;
+            p->e[i].x = p->x - D_0046BBE0[t];
+            p->e[i].angle = D_0046BC00[0xF - t];
+        }
+        if (++p->timer > p->count + 0xE) {
+            p->done = 1;
+            p->timer = 0;
+            D_0046B68C = 0;
+        }
+        break;
+    case 5:
+        for (i = 0; i < p->count; i++) {
+            s32 t, s;
+            s = p->timer - 0xF;
+            t = i - s;
+            if (t >= 0x10) t = 0xF;
+            if (t < 0) t = 0;
+            p->e[i].x = p->x + D_0046BBE0[t];
+        }
+        if (++p->timer > p->count + 0xE) {
+            p->timer = 0;
+            p->done = 1;
+        }
+        break;
+    case 7:
+        p->e->y = p->y + D_0046BBE0[0xF - p->timer];
+        if (++p->timer >= 0x10) {
+            p->timer = 0;
+            p->done = 1;
+        }
+        break;
+    case 6:
+        p->e[0].y = p->y + D_0046BBE0[0xF - p->timer];
+        {
+            s32 v = D_0046BBE0[0xF - p->timer] - 0x30;
+            p->e[1].y = p->y + p->h + v;
+        }
+        {
+            s32 v = D_0046BBE0[0xF - p->timer] - 0x18;
+            p->e[2].y = p->y + p->h + v;
+        }
+        if (++p->timer >= 0x10) {
+            p->timer = 0;
+            p->done = 1;
+        }
+        break;
+    }
+}
 
 /* aligned diff 0 (MATCH) */
 
