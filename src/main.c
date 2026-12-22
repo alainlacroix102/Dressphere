@@ -92114,7 +92114,98 @@ s32 func_002F7548(s32 a) {
     return v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F7598);
+extern s32 D_005AD4B8;
+s32 func_0024D2A0(s32, s32);
+s32 func_002F98B8(s32, s32);
+
+s32 func_002F7598(s32 a) {
+    s32 list[32];
+    u8 key[32];
+    u8 counts[18];
+    u8 ids[20];
+    s32 vals[20];
+    s32 count = 0;
+    u8 *p;
+    s32 n;
+    s32 i;
+    s32 j;
+    s32 t;
+
+    n = *func_002BCFF8(func_002EA780(a), 9, 0);
+    p = counts;
+    for (i = 0; i < 18; i++) counts[i] = 0;
+    for (i = 0; i < 32; i++) list[i] = -1;
+    for (i = 0; i < D_005AD4B8; i++) {
+        vals[i] = 0;
+        ids[i] = func_002F8488(i);
+    }
+    for (j = 0; j < 3; j++) {
+        ((s32 (*)(s32))func_0024EEC0)(j);
+        for (i = 0; i < D_005AD4B8; i++) vals[i] += func_0024D2A0(j, ids[i] | 0x5000);
+    }
+    for (i = 0; i < D_005AD4B8 - 1; i++) {
+        for (j = i + 1; j < D_005AD4B8; j++) {
+            if (vals[i] < vals[j]) {
+                s32 x = vals[i];
+                s32 y = vals[j];
+                vals[j] = x;
+                vals[i] = y;
+                t = ids[j];
+                ids[j] = ids[i];
+                ids[i] = t;
+            }
+        }
+    }
+    j = 0;
+    for (i = 0; i < D_005AD4B8; i++) {
+        s32 id = ids[i];
+        s32 have = func_002F7C38(a, id);
+        t = func_001D1B10(id) - have;
+        if (t > 0 && have == 0) {
+            list[j++] = id;
+            p[id & 0x3F]++;
+        }
+    }
+    if (j < 32) {
+        for (i = 0; i < D_005AD4B8; i++) {
+            s32 id = ids[i];
+            t = func_001D1B10(id);
+            t -= func_002F7C38(a, id);
+            t -= p[id & 0x3F];
+            if (t > 0) {
+                list[j++] = id;
+                p[id & 0x3F]++;
+                if (j == 32) break;
+            }
+        }
+    }
+    for (i = 0; i < n; i++) {
+        D_005ACB28[i] = i;
+        key[i] = func_002F98B8(a, i);
+    }
+    for (i = 0; i < n - 1; i++) {
+        for (j = i + 1; j < n; j++) {
+            if (key[i] > key[j]) {
+                t = D_005ACB28[j];
+                D_005ACB28[j] = D_005ACB28[i];
+                D_005ACB28[i] = t;
+                t = key[j];
+                key[j] = key[i];
+                key[i] = t;
+            }
+        }
+    }
+    j = 0;
+    for (i = 0; i < n; i++) {
+        if (((s32 (*)(s32, s32))func_002F8640)(a, D_005ACB28[i])) continue;
+        if (((s32 (*)(s32, s32))func_002F80B8)(a, D_005ACB28[i])) continue;
+        if (list[j] == -1) break;
+        ((void (*)(s32, s32, s32))func_002F80A8)(a, D_005ACB28[i], list[j]);
+        j++;
+        count++;
+    }
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002F7A48);
 
