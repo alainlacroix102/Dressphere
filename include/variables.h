@@ -6,7 +6,6 @@
 /* Global variables referenced from decompiled C. Types are inferred from
    access width and may be refined as code is understood. */
 
-extern u8 D_001A7CC8[];
 extern u8 D_001AA318[];
 extern u8 D_001AAA90[];
 void D_001AAEE8(u8 *a);
