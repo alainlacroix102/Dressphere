@@ -150427,7 +150427,7 @@ s32 func_00314710(s32 a, s32 b, s32 c);
 s32 func_00321680(s32 a, s32 b);
 s32 func_00321798(s32 a, s32 b);
 s32 func_00321A60(s32 a, s32 b, s32 c, s32 d);
-void func_00321C50(s32 a, s32 b, u8 *c);
+s32 func_00321C50(s32 a, s32 b, u8 *c);
 s32 func_00321D08(s32 a, s32 b, u8 *c);
 
 void func_00314908(s32 a, s32 b, u8 *c) {
@@ -154896,7 +154896,19 @@ s32 func_00321B98(s32 a, s32 b, s32 c, s32 d) {
     } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00321C50);
+typedef struct { s32 x0; s32 x4; s32 x8; u8 name[6]; } Buf00321C50;
+
+s32 func_00321C50(s32 a, s32 b, u8 *c) {
+    Buf00321C50 *p;
+    s32 i;
+    if (func_00321550(a, b)[0x72] != 1) return 0;
+    p = (Buf00321C50 *)D_005B4BD0[a][b].buf;
+    for (i = 0; i < 6; i++) p->name[i] = c[i];
+    p->x8 = 6;
+    p->x4 = 1;
+    func_00320F20(a, b);
+    return 1;
+}
 
 typedef struct { s32 cmd; s32 a; s32 b; u8 name[8]; s32 result; } Req00321D08;
 
