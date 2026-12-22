@@ -8949,7 +8949,7 @@ void func_002F65D0(void);
 void func_002F6628(s32, s32);
 void func_002F6650(void);
 void func_002F6658(s32);
-void func_002F67C8(void);
+void func_002F67C8(u8 *a);
 void func_002F6C58(u32);
 void func_002F6C90(u32, s32);
 void func_002F6CD0(void);
