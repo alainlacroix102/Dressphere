@@ -644,7 +644,7 @@ p.write_text("\n".join(lw_before_pollsema(p.read_text().split("\n"))))
 
 # `li $r,0x80000000` (unsigned) was a macro to the original gas, which never moves a
 # macro into the following jal's delay slot; modern gas swaps the lui into it.
-NO_ULUI_IN_SLOT = {"func_0034B238"}
+NO_ULUI_IN_SLOT = {"func_0034B238", "func_00350F50"}
 
 
 def no_ului_in_slot(lines):

@@ -8419,7 +8419,7 @@ void func_002AB0A8(s32, s32, u8 *);
 void func_002AB1A0(s32, u8 *);
 void func_002AB330(void);
 void func_002AB360(s32);
-s32 func_002AB398(u8, s32, s32, s32);
+s32 func_002AB398(s32, s32, s32, s32);
 s32 func_002AB4D8(s32, s32);
 void func_002AC0C0(s32, s32, s32);
 u8 *func_002ADB78(u8 *, u8 *);
