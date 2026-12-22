@@ -134753,7 +134753,53 @@ s32 func_00310E80(s32 *a0, s32 a1) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00310FA8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00311148);
+extern u8 D_0048B7B0[];
+extern u8 D_0048B7E0[];
+extern u8 D_0048B7F0[];
+extern u8 D_0048B818[];
+extern u8 D_0048B838[];
+
+typedef struct {
+    u8 pad0[0xA4];
+    s32 owned[(0x144 - 0xA4) / 4];
+} Actor311148;
+
+void func_00311148(s32 *a, s32 b, s32 c) {
+    u8 buf[0x10];
+    u32 *e;
+    s32 *s;
+    u8 *p;
+    u32 neg;
+    s32 off;
+    s32 *tbl;
+
+    e = (u32 *)func_003126A8(b);
+    if (a == 0) func_0033C8F8(D_0048B6C0, 0x2D7, D_0048B7E0);
+    if (e == 0) func_0033C8F8(D_0048B6C0, 0x2D8, D_0048B730);
+    neg = 0xFFFFFFFF;
+    if (e[5] == neg) func_0033C8F8(D_0048B6C0, 0x2DA, D_0048B7F0);
+    if ((((u32)a[2] >> 12) & 0xF) != 0) func_0033C8F8(D_0048B6C0, 0x2DC, D_0048B7B0);
+    if (a[1] == e[4] && e[1] == ((Actor311148 *)a)->owned[e[5]]) {
+        if (((e[2] >> 12) & 0xF) == 5) {
+            if ((u32)c >= 5) func_0033C8F8(D_0048B6C0, 0x2E5, D_0048B818);
+            off = c * 4;
+            tbl = a + 0x51;
+            s = (s32 *)((u8 *)tbl + off);
+            if (*s != neg) func_00310FA8(a, *s);
+            *s = b;
+            e[8] = c;
+        } else if (((e[2] >> 12) & 0xF) == 6) {
+            if ((u32)c >= 2) func_0033C8F8(D_0048B6C0, 0x2F6, D_0048B838);
+            off = c * 4;
+            tbl = a + 0x56;
+            s = (s32 *)((u8 *)tbl + off);
+            if (*s != neg) func_00310FA8(a, *s);
+            *s = b;
+            p = (u8 *)func_0030FEC8(6, e[2] & 0xFFF, buf);
+            func_003108D0((u32 *)a, p[0xE], p[0xD]);
+        }
+    }
+}
 
 void func_00311338(s32 *a, s32 b, s32 c) {
     u8 buf[0x10];
