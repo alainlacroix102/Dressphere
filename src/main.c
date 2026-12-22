@@ -148504,7 +148504,15 @@ s32 func_00315950(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00315970);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00315A10);
+void func_00315A10(f32 *yaw, f32 *pitch, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) {
+    f32 r = ((f32 (*)(f32, f32, f32, f32))func_00315970)(x0, z0, x1, z1);
+    f32 s;
+    x1 -= x0;
+    z1 -= z0;
+    s = ((f32 (*)(f32, f32, f32, f32))func_00315970)(0.0f, y0, sqrtf(x1 * x1 + z1 * z1), y1);
+    *yaw = r;
+    *pitch = s;
+}
 
 f32 func_00315AE0(f32 a, f32 b) {
     a = __builtin_fabsf(a);
@@ -153523,7 +153531,22 @@ s32 func_00324D98(s32 a0, s32 a1, s32 a2, void *a3) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00324F78);
+s32 func_00324F78(s32 a) {
+    s32 r;
+    s32 *p = &D_00473D00;
+    if (func_003244E0() == 6) return 0;
+    if (func_00324370(9) == 0) return 0;
+    D_00473D00 = a;
+    func_0034B858(p, 4);
+    *(volatile s32 *)&D_00473C54 = 4;
+    *(volatile s32 *)&D_00473C30 = 1;
+    r = ((s32 (*)(u8 *, s32, s32, s32 *, s32, s32, s32, void *, s32 *))func_0034C148)(D_00474DD0, 5, 1, p, 4, 0, 0, func_00323B68, &D_00473C54);
+    if (r < 0) { *(volatile s32 *)&D_00473C54 = 0;
+    *(volatile s32 *)&D_00473C30 = 0;
+    SignalSema(*(volatile s32 *)&D_00473C28);
+    return 0;
+    } return 1;
+}
 
 s32 func_00325048(void) {
     s32 r;
