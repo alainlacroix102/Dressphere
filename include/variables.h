@@ -9,7 +9,7 @@
 extern u8 D_001A7CC8[];
 extern u8 D_001AA318[];
 extern u8 D_001AAA90[];
-extern u8 D_001AAEE8[];
+void D_001AAEE8(u8 *a);
 extern void D_001B1460(u8 *);
 extern u8 D_001B45C8[];
 extern u8 D_001B46B8[];
