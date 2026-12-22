@@ -61891,7 +61891,26 @@ void func_001CA530(u8 *arg0, u8 *arg1) {
     i++) arg1[i] = arg0[i];
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CA568);
+typedef struct { u32 lo; u32 hi; s32 stride; s32 extra; s32 data; } Ent_001CA568;
+
+s32 func_001CA568(s32 id, s32 base, void *out) {
+    Ent_001CA568 *first = (Ent_001CA568 *)(base + 0xC);
+    Ent_001CA568 *e = first;
+    s32 i;
+
+    for (i = 0; i < *(s32 *)base; i++, e++) {
+        if ((u32)id >= e->lo && e->hi >= (u32)id) {
+            if (out != 0) {
+                *(u8 **)out = (u8 *)(base + e->data + e->extra);
+            }
+            return base + e->data + (id - e->lo) * e->stride;
+        }
+    }
+    if (out != 0) {
+        *(u8 **)out = (u8 *)(base + first->data + first->extra);
+    }
+    return base + first->data;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001CA608);
 
@@ -65009,7 +65028,25 @@ s32 func_001D2CD0(u8 *a, s32 n, u8 *list) {
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D2E80);
+s32 func_001D2E80();
+
+s32 func_001D2E80(s32 a0) {
+    u8 id = a0;
+    s32 n;
+    s32 m;
+    s32 ret = 0xFF;
+    u8 *list = func_001D15B0(&n);
+    u8 *tbl = func_001D15D0(&m);
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        if (list[i] == id && id < m) {
+            ret = tbl[id];
+            break;
+        }
+    }
+    return ret;
+}
 
 s32 func_001D2F20(u8 a) {
     s32 r = 0;
@@ -67704,7 +67741,16 @@ f32 func_001DA108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     return 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DA120);
+f32 func_001DA120(s32 a, s32 b, s32 c) {
+    f32 v0[4];
+    f32 v1[4];
+    f32 s;
+    s = func_00200ED8(0, a, ((u8 *(*)())func_001C5200)(a), 0, b, (s32 *)v1, 0);
+    func_001C7CA8(a, (s32)v0);
+    func_001BBDE8(v0, v0, v1);
+    if (c) v0[1] = 0.0f;
+    return func_001BBCD0(v0) - s;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001DA1C0);
 
