@@ -125996,7 +125996,20 @@ ok:
     if (((Dbg_00298CF0 *)D_005892A0)->x10) *(u16 *)(g + 0x40) = s;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00298F28);
+void func_00298F28(s32 a) {
+    s32 k = func_00298080(a, 0, 0);
+    if (k >= 0) {
+        s32 h;
+        S20_453BB0 *e = &((S20_453BB0 *)D_00453BB0)[k];
+        *(u16 *)&e->pad8[4] &= 0xFFFC;
+        func_0034B160(D_00487970, e->w4, a);
+        h = k + 0x40000000;
+        func_002962C0(h + 0x400);
+        func_002962C0(h + 0x500);
+        func_002962C0(h + 0x600);
+        func_002962C0(h + 0x700);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00298FD0);
 
@@ -137841,7 +137854,24 @@ f32 func_002E4E48(void *a, void *b) {
     return sqrtf(func_00320278(t, t));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E4EF0);
+typedef union { u128 q; u64 d[2]; u32 w[4]; } Tag_002E4EF0;
+
+void func_002E4EF0(Tag_002E4EF0 *p, s32 n, s32 sync) {
+    s32 chan;
+    u32 mask = 0x80000000;
+
+    if (--n > 0) {
+        p->q = (u128)0;
+        if ((u32)p <= 0x6FFFFFFF) mask = 0;
+        p->w[0] = n | 0x70000000;
+        func_0031D4C8(0, 0);
+        chan = func_0031E5F0(2);
+        FlushCache(0);
+        func_0031E940(chan, (s32)p | mask);
+        if (!sync) return;
+        func_0031D4C8(0, 0);
+    }
+}
 
 void func_002E4F98(void) {
 }
