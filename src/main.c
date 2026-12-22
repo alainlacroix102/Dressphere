@@ -125924,7 +125924,29 @@ void func_002B1808(s32 arg0) {
     func_002975A8();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B1828);
+extern u16 D_003848B8[][4];
+extern u16 D_00384938[];
+extern u16 D_00384940[][4];
+extern u16 D_003849C0[];
+s32 func_002B1828(s32 h) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        if (D_003848B8[i][0] == h || D_003848B8[i][1] == h) return 0;
+        if (D_003848B8[i][2] == h) return 0;
+    }
+    for (i = 0; i < 3; i++) {
+        if (D_00384938[i] == h) return 1;
+    }
+    for (i = 0; i < 16; i++) {
+        if (D_00384940[i][0] == h || D_00384940[i][1] == h) return 2;
+        if (D_00384940[i][2] == h) return 2;
+    }
+    for (i = 0; i < 3; i++) {
+        if (D_003849C0[i] == h) return 0x10;
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B1910);
 
@@ -135888,7 +135910,23 @@ void func_002F6160(s32 a, s32 b, s32 c, s32 d) {
     func_002EA878();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F61F0);
+typedef struct { s32 x0; s32 x4; s32 x8; } Spr_002F61F0;
+extern s16 D_0046C540[];
+
+void func_002F61F0(s32 a, s32 b, s32 c, s32 d) {
+    s32 buf[4];
+    u16 *p = (u16 *)func_001CE830(c, buf);
+    s32 str = buf[0] + *p;
+    s32 y;
+
+    func_002EA878();
+    y = b * 0x455 / 1024;
+    ((Spr_002F61F0 *)0x70000000)->x8 = func_0020A198(((Spr_002F61F0 *)0x70000000)->x8, str, a + D_0046C540[2] + 8, y, d);
+    ((Spr_002F61F0 *)0x70000000)->x4 = 0;
+    func_002EA878();
+    func_002EBDE0(a, y - 4, 0x4005DB8621313F00, D_0046C540);
+    func_002EA878();
+}
 
 void func_002F62D8(s32 a, s32 b, s32 c, s32 d) {
     s32 r;
@@ -136890,7 +136928,40 @@ void func_002F9730(s32 arg0, s32 arg1) {
     D_005AC9A8[(arg0 << 6) + arg1] = 0xFFFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F9758);
+typedef struct {
+    u8 pad0[8];
+    s8 child[8];
+    u8 pad10[0x10];
+} Node_002F9758;
+
+typedef struct {
+    s32 count;
+    Node_002F9758 nodes[1];
+} Tree_002F9758;
+
+typedef struct {
+    u8 pad0[0x158];
+    s32 x158;
+} G_002F9758;
+
+void func_002F9758(s32 a, s32 n) {
+    Tree_002F9758 *t = (Tree_002F9758 *)a;
+    s32 i;
+    Node_002F9758 *nodes = t->nodes;
+
+    D_005ACB28[n] = 1;
+    if (n < t->count) {
+        Node_002F9758 *node = &nodes[n];
+        for (i = 0; i < 8; i++) {
+            s32 c = ((s8 *)node)[i + 8];
+            if (c >= 0 && !D_005ACB28[c]) {
+                if (func_002F8640(((G_002F9758 *)D_0046B3F0)->x158, c) > 0 || ((s32 (*)(s32, s32))func_002F80B8)(((G_002F9758 *)D_0046B3F0)->x158, c) > 0) {
+                    func_002F9758(a, c);
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002F9840);
 
