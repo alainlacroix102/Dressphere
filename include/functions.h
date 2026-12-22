@@ -9746,7 +9746,7 @@ s32 func_00323968(s32, s32, s8 *);
 void func_00323A80(void);
 void func_00323AA8(s32);
 s32 func_00323B10(s32);
-void func_00323B68(void);
+void func_00323B68(s32 *a);
 s32 func_00323CC8(s32, u8 *, s32);
 void func_00323DA0(s32);
 void func_00323ED8(void);
