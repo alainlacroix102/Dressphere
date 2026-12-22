@@ -7,7 +7,7 @@
    access width and may be refined as code is understood. */
 
 extern u8 D_001AA318[];
-extern u8 D_001AAA90[];
+void D_001AAA90(u8 *a);
 void D_001AAEE8(u8 *a);
 extern void D_001B1460(u8 *);
 extern u8 D_001B45C8[];
