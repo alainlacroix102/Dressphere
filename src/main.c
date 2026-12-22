@@ -61064,7 +61064,62 @@ s32 func_001E25A8(s32 a, s32 b, s32 c, s32 d, s32 v) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E2778);
+typedef struct Snd001E2778 {
+    u8 active;
+    u8 b1;
+    u8 b2;
+    u8 delay;
+    s16 fadeLen;
+    s16 fadeCnt;
+    s32 bank;
+    s32 handle;
+    f32 pos[3];
+    struct Snd001E2778 *next;
+} Snd001E2778;
+
+s32 func_001E2778(void) {
+    Snd001E2778 *p = (Snd001E2778 *)D_0051BA80;
+    Snd001E2778 **link = (Snd001E2778 **)&D_0051BA80;
+    s32 n = 0;
+    f32 pos[4];
+    s32 out;
+
+    while (p) {
+        if (p->delay) {
+            p->delay--;
+            link = &p->next;
+        } else {
+            s32 handle = p->handle;
+            s32 bank = p->bank;
+            if (!((s32 (*)(s32))func_003172D8)(handle)) {
+                p->active = 0;
+                *link = p->next;
+            } else {
+                s32 vol = 0x100;
+                s32 r;
+                if (p->fadeLen) {
+                    if (--p->fadeCnt > 0) {
+                        vol = (p->fadeCnt << 8) / p->fadeLen;
+                    } else {
+                        vol = 0;
+                        func_003199E8(bank, handle);
+                    }
+                }
+                pos[0] = p->pos[0];
+                link = &p->next;
+                pos[1] = p->pos[1];
+                pos[2] = p->pos[2];
+                func_001E24D0(p->b1, p->b2, pos);
+                r = func_00292B08((s32)pos, vol, &out);
+                func_00319618(bank, handle, out);
+                func_003196D8(bank, handle, r);
+            }
+        }
+        p = p->next;
+        n++;
+    }
+    return n;
+}
 
 s32 func_001E28D8(s32 a, s32 b) {
     u8 *p = (u8 *)D_0051BA80;
