@@ -33455,9 +33455,23 @@ s32 func_00168FF8(s32 a, s32 b, s32 c) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001690A8);
+s32 func_001690A8(s32 a, s32 b, s32 c) {
+    s32 r = func_00167740(a, 0, 0);
+    f32 x = func_0014A538(a, c);
+    f32 y = func_0014A538(a, c);
+    f32 ang = func_0014A538(a, c) * 3.1415927f / 180.0f;
+    func_001B7F10(r, 1, 1, ((s32 (*)(s32, s32))func_001482A8)(a, func_0014A470(a, c)), ang, y, x);
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00169190);
+s32 func_00169190(s32 a, s32 b, s32 c) {
+    s32 r = func_00167740(a, 0, 0);
+    f32 z = func_0014A538(a, c);
+    f32 x = func_0014A538(a, c);
+    f32 ang = func_0014A538(a, c) * 3.1415927f / 180.0f;
+    func_001B7F10(r, 1, 0, ((s32 (*)(s32, s32))func_001482A8)(a, func_0014A470(a, c)), ang, x, z);
+    return r;
+}
 
 s32 func_00169278(s32 a, s32 b, s32 c) {
     s32 h = func_00167740(a, 0, 0);
@@ -147133,15 +147147,162 @@ S20 *func_0031E8E0(S20 *d) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031E918);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031E940);
+typedef struct {
+    u32 DIR : 1;
+    u32 p0 : 1;
+    u32 MOD : 2;
+    u32 ASP : 2;
+    u32 TTE : 1;
+    u32 TIE : 1;
+    u32 STR : 1;
+    u32 p1 : 7;
+    u32 TAG : 16;
+} Chcr31E940;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031EA18);
+typedef struct {
+    Chcr31E940 chcr;
+    u32 pad04[7];
+    u32 qwc;
+    u32 pad24[3];
+    u32 addr;
+} Chan31E940;
+
+extern u8 D_0048D3D0[];
+
+void func_0031E940(s32 a0, s32 a1) {
+    Chan31E940 *chan = (Chan31E940 *)a0;
+    s32 timeout = 0x1000000;
+
+    while (*(volatile u32 *)&chan->chcr & 0x100) {
+        if (--timeout < 0) {
+            Chcr31E940 c;
+            func_0033ED50(D_0048D3D0);
+            c = chan->chcr;
+            if (c.STR) {
+                Chcr31E940 d;
+                do {
+                    d = c;
+                    d.STR = 0;
+                    c = d;
+                } while (c.STR);
+                chan->chcr = d;
+            }
+        }
+    }
+    if (chan->addr != 0xFFFFFFFF) {
+        chan->addr = a1;
+    }
+    chan->qwc = 0;
+    chan->chcr.MOD = 1;
+    chan->chcr.DIR = 1;
+    chan->chcr.STR = 1;
+}
+
+typedef struct {
+    u32 DIR : 1;
+    u32 p0 : 1;
+    u32 MOD : 2;
+    u32 ASP : 2;
+    u32 TTE : 1;
+    u32 TIE : 1;
+    u32 STR : 1;
+    u32 p1 : 7;
+    u32 TAG : 16;
+} Chcr31EA18;
+
+typedef struct {
+    Chcr31EA18 chcr;
+    u32 pad04[3];
+    u32 addr;
+    u32 pad[3];
+    u32 qwc;
+} Chan31EA18;
+
+extern u8 D_0048D3D0[];
+
+s32 func_0031EA18(s32 a0, u32 *a1, s32 size) {
+    Chan31EA18 *chan = (Chan31EA18 *)a0;
+    s32 timeout = 0x1000000;
+
+    while (*(volatile u32 *)&chan->chcr & 0x100) {
+        if (--timeout < 0) {
+            Chcr31EA18 c;
+            func_0033ED50(D_0048D3D0);
+            c = chan->chcr;
+            if (c.STR) {
+                Chcr31EA18 d;
+                do {
+                    d = c;
+                    d.STR = 0;
+                    c = d;
+                } while (c.STR);
+                chan->chcr = d;
+            }
+        }
+    }
+    if (chan->addr != 0xFFFFFFFF) {
+        chan->addr = (u32)a1;
+    }
+    chan->qwc = size;
+    chan->chcr.MOD = 0;
+    chan->chcr.DIR = 1;
+    chan->chcr.STR = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031EB00);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031EBE8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031ECB0);
+typedef struct {
+    u32 DIR : 1;
+    u32 p0 : 1;
+    u32 MOD : 2;
+    u32 ASP : 2;
+    u32 TTE : 1;
+    u32 TIE : 1;
+    u32 STR : 1;
+    u32 p1 : 7;
+    u32 TAG : 16;
+} Chcr31ECB0;
+
+typedef struct {
+    Chcr31ECB0 chcr;
+    u32 pad04[3];
+    u32 madr;
+    u32 pad14[3];
+    u32 qwc;
+} Chan31ECB0;
+
+extern u8 D_0048D3D0[];
+
+s32 func_0031ECB0(s32 a0, s32 a1, u32 size) {
+    Chan31ECB0 *chan = (Chan31ECB0 *)a0;
+    s32 timeout = 0x1000000;
+
+    while (*(volatile u32 *)&chan->chcr & 0x100) {
+        if (--timeout < 0) {
+            Chcr31ECB0 c;
+            func_0033ED50(D_0048D3D0);
+            c = chan->chcr;
+            if (c.STR) {
+                Chcr31ECB0 d;
+                do {
+                    d = c;
+                    d.STR = 0;
+                    c = d;
+                } while (c.STR);
+                chan->chcr = d;
+            }
+        }
+    }
+    if (chan->madr != 0xFFFFFFFF) {
+        chan->madr = a1;
+    }
+    chan->qwc = size;
+    chan->chcr.MOD = 0;
+    chan->chcr.DIR = 0;
+    chan->chcr.STR = 1;
+}
 
 typedef struct { u32 b0 : 1; u32 b1 : 1; u32 b2 : 2; u32 b4 : 4; u32 b8 : 1; u32 rest : 23; u8 pad4[0xC]; u32 x10; u8 pad14[0xC]; s32 x20; } S_0031EDA0;
 extern u8 D_0048D3D0[];
@@ -154658,7 +154819,7 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0033A2A0);
 
 typedef struct { u32 length; s32 cie_delta; u8 *pc_begin; u32 pc_range; } Fde_0033A3A0;
 void func_0033C8D8(void) __attribute__((noreturn));
-void func_0033B0C0(void);
+void func_0033B0C0();
 void func_0033A2A0(void);
 
 static inline s32 cmp_0033A3A0(Fde_0033A3A0 *x, Fde_0033A3A0 *y) {
@@ -154960,7 +155121,43 @@ FrameState *func_0033AEE8(u8 *pc_target, FrameState *state_in) {
     return state_in;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033B0C0);
+typedef struct Fde33B0C0 {
+    u32 length;
+    s32 cie_delta;
+    void *pc_begin;
+} Fde33B0C0;
+
+typedef struct FdeVec33B0C0 {
+    Fde33B0C0 **array;
+    u32 count;
+} FdeVec33B0C0;
+
+static inline s32 fdeCompare33B0C0(Fde33B0C0 *x, Fde33B0C0 *y) {
+    return (s32)x->pc_begin - (s32)y->pc_begin;
+}
+
+void func_0033B0C0(FdeVec33B0C0 *linear, FdeVec33B0C0 *erratic) {
+    u32 end = -1;
+    u32 i;
+    u32 count = linear->count;
+    u32 chain[count];
+    u32 probe;
+
+    for (i = 0; i < count; i++) {
+        for (probe = end; probe != (u32)-1 && fdeCompare33B0C0(linear->array[i], linear->array[probe]) < 0; probe = chain[probe]) {
+            erratic->array[erratic->count++] = linear->array[probe];
+            linear->array[probe] = 0;
+        }
+        chain[i] = probe;
+        end = i;
+    }
+    for (i = probe = 0; i < count; i++) {
+        if (linear->array[i]) {
+            linear->array[probe++] = linear->array[i];
+        }
+    }
+    linear->count = probe;
+}
 
 s32 func_0033B238(s32 arg0) {
     s32 old = D_00476BAC;
