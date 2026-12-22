@@ -91452,7 +91452,89 @@ void func_002FEDD8(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002FF660);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FF8E0);
+extern const s16 D_00489EC8[];
+extern s32 D_0048A1A8[];
+extern u8 D_0048A190[];
+
+typedef struct { s16 x; s16 unk2; s16 y; s16 id; u8 pad[0x18]; s32 size; u8 pad2[0x14]; } Area_002FF8E0;
+typedef struct { u8 pad[0x42C0]; Area_002FF8E0 area[128]; } Map_002FF8E0;
+
+s32 func_002FF8E0(s32 id, s8 type, s16 *out, s32 extra) {
+    s8 mark[64][64];
+    s8 list[0x1D0];
+    s32 x, y, k, m, num, cnt;
+
+    for (x = 0; x < 64; x++) {
+        for (y = 0; y < 64; y++) {
+            mark[y][x] = 0;
+            if (((s8 *)D_0046C7B0)[0x30 + y * 0x40 + x] == type) mark[y][x] = 1;
+        }
+    }
+    for (k = 0; k < 128; k++) {
+        if (((Map_002FF8E0 *)D_0046C7B0)->area[k].id != -1) {
+            s32 sz = ((Map_002FF8E0 *)D_0046C7B0)->area[k].size - 1;
+            cnt = sz + extra;
+            for (x = 0; x < cnt; x++) {
+                for (y = 0; y < cnt; y++) {
+                    s32 px = ((Map_002FF8E0 *)D_0046C7B0)->area[k].x - cnt / 2;
+                    s32 py = ((Map_002FF8E0 *)D_0046C7B0)->area[k].y - cnt / 2;
+                    mark[px + y][py + x] = 0;
+                }
+            }
+        }
+    }
+    if (id == -1) {
+        cnt = 0;
+        for (k = 0; k < 9; k++) {
+            if (((Dun_003008F0 *)D_0046C7B0)->rooms[k % 3][k / 3].unk4[2] != -1) list[cnt++] = D_00489EC8[k];
+        }
+        if (cnt == 0) {
+            func_0033ED50(D_0048A190, 0x62E);
+        } else {
+            m = func_0033F888() % 5 + 5;
+            y = func_0033F888() % cnt;
+            num = list[0];
+            list[0] = list[y];
+            list[y] = num;
+            for (k = 0; k < m; k++) {
+                y = func_0033F888() % cnt;
+                x = func_0033F888() % cnt;
+                if (y != x) {
+                    num = list[y];
+                    list[y] = list[x];
+                    list[x] = num;
+                }
+            }
+            num = cnt;
+        }
+    } else {
+        list[0] = D_00489EC8[id];
+        num = 1;
+    }
+    for (m = 0; m < num; m++) {
+        s32 q, r;
+        id = list[m];
+        q = id / 5;
+        r = id % 5;
+        cnt = 0;
+        for (x = D_0048A1A8[q]; x < D_0048A1A8[q + 1]; x++) {
+            for (y = D_0048A1A8[r]; y < D_0048A1A8[r + 1]; y++) {
+                if (mark[y][x]) {
+                    list[cnt * 2] = y;
+                    list[cnt * 2 + 1] = x;
+                    cnt++;
+                }
+            }
+        }
+        if (cnt) {
+            y = func_0033F888() % cnt;
+            out[0] = list[y * 2];
+            out[1] = list[y * 2 + 1];
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_002FFD68(s32 idx, u8 *b, s8 *c) {
     s32 x, y;
