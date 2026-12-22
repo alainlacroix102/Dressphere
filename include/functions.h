@@ -4679,7 +4679,7 @@ s32 func_001CDB00(s32);
 s32 func_001CDB20(s32);
 s32 func_001CDB30();
 void func_001CDBA8();
-s32 func_001CDCC8(void);
+s32 func_001CDCC8();
 s32 func_001CDD98(void);
 s32 func_001CDDB8(s32, s32, s32 *, s32 *, s32, s32 *, s32 *);
 s32 func_001CDFC0(u8);

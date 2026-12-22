@@ -60525,10 +60525,37 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001CDBA8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001CDC58);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CDCC8);
+typedef struct {
+    u8 pad0[0x74];
+    s32 unk74;
+    s32 unk78;
+    s32 unk7C;
+} Buf_001CDCC8;
+
+s32 func_001CDCC8(s32 a0, s32 a1, s32 *o1, s32 *o2, s32 *o3) {
+    Buf_001CDCC8 buf;
+    s32 x;
+    s32 y;
+    s32 m1 = 0;
+    s32 m2 = 0;
+    s32 m3 = 0;
+    s32 v = func_001CDB30(a0, a1, &x, &y);
+
+    if (y == 0 && x != 0) {
+        func_001CDBA8(a0, a1, v, &buf);
+        m1 = buf.unk74;
+        m2 = buf.unk78;
+        m3 = buf.unk7C;
+    }
+    if (o1) *o1 = m1;
+    if (o2) *o2 = m2;
+    if (o3) *o3 = m3;
+    return x;
+}
+extern s32 func_001CDCC8_0(void) __asm__("func_001CDCC8");
 
 s32 func_001CDD98(void) {
-    s32 r = func_001CDCC8();
+    s32 r = func_001CDCC8_0();
     return r;
 }
 
