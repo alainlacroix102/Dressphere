@@ -45321,7 +45321,97 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001B6250);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001B62B0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B6300);
+typedef struct {
+    s16 active;
+    u8 pad[0xE];
+} B6310Slot;
+
+typedef struct {
+    u8 pad0[0x80];
+    f32 pos[3];
+    u8 pad8C[0x130 - 0x8C];
+} B6310Voice;
+
+typedef struct {
+    s8 x0;
+    s8 x1;
+    s8 x2;
+    s8 x3;
+    u8 pad4[0x1C];
+    f32 cur[15];
+    u8 pad5C[0x64];
+    B6310Voice voices[5];
+    u8 pad6B0[0xC];
+    B6310Slot slots[3];
+    u8 pad6EC[0x750 - 0x6EC];
+} B6310Chan;
+
+typedef struct {
+    u8 pad0[0x1C];
+    f32 x1C;
+    f32 x20;
+    u8 pad24[0xC];
+} B6310Row;
+
+typedef struct {
+    u8 pad0[0x40];
+    B6310Chan chan[2];
+    u8 padEE0[0xF10 - 0xEE0];
+    f32 xF10;
+    f32 xF14;
+    u8 padF18[4];
+    f32 xF1C;
+    f32 xF20;
+    u8 padF24[0x14];
+    B6310Row rows[5];
+    u8 pad1028[0xC];
+    s16 x1034;
+    u8 pad1036[0xE];
+    s16 x1044;
+    u8 pad1046[0xA];
+} B6310Ent;
+
+extern s32 D_0036A6FC;
+
+void func_001B6300(s32 a) {
+    D_0036A6FC = a;
+}
+
+s32 func_001B6310(s32 a, s32 b, s32 c, s32 mode) {
+    B6310Ent *e = &((B6310Ent *)D_00367600)[a & 0xFF];
+    B6310Chan *s = &e->chan[b];
+    B6310Row *q = &e->rows[(a & 0xFF00) >> 8];
+    if (mode == 1) {
+        if (e->x1034 != 0) return 0;
+        e->xF10 = e->xF14;
+        q->x1C = e->xF14;
+        return -1;
+    } else if (mode == 2) {
+        if (e->x1044 != 0) return 0;
+        e->xF1C = e->xF20;
+        q->x20 = e->xF20;
+        return -1;
+    } else {
+        s32 flag = s->x3 == 0;
+        B6310Voice *u;
+        s32 i;
+        for (i = 0; i < 3; i++) {
+            if (s->slots[i].active != 0 && s->x1 == 1) flag = 0;
+        }
+        func_001B8600((u8 *)s, (u8 *)&e->chan[1 - b], (u8 *)(u = &s->voices[(a & 0xFF00) >> 8]), c);
+        if (flag) {
+            f32 *d = s->cur;
+            for (i = 0; i < 3; i++) {
+                if (s->slots[i].active == 0) {
+                    d[i] = d[i + 12];
+                    u->pos[i] = d[i + 12];
+                }
+            }
+            return -1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001B6498);
 
