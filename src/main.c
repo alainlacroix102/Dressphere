@@ -40679,7 +40679,124 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001CCD88);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001CCE28);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CCEB0);
+void func_001CCD88(u8 *, s32, s32, s32);
+s32 func_001CCE28(u8 *, s32, s32);
+s8 *func_001E2F80(s32, s32 *);
+
+static inline s8 *cfg(void) {
+    return (s8 *)D_0036A8D0;
+}
+
+typedef struct {
+    u8 pad[0x7930];
+    u16 cnt[0x100];
+    u8 on[0x100];
+} Tbl_001CCEB0;
+
+static inline Tbl_001CCEB0 *tbl(void) {
+    return (Tbl_001CCEB0 *)D_0036C710;
+}
+
+s32 func_001CCEB0(s32 a, u8 *b, u8 *c) {
+    s32 n;
+    s32 flag;
+    s32 count;
+    u16 *list;
+    s32 id;
+    s32 i;
+    s32 j;
+    s32 type;
+    s32 kind;
+    s32 num;
+    u8 *q;
+    s32 kind3;
+    s32 k;
+    u8 *p;
+    id = func_001D1CD8(a);
+    if (b) {
+        u8 *p;
+        i = 0;
+        p = (u8 *)func_001D0A70(a);
+        if (p && func_001C51C8(a) && !func_001CE798(id, 1)) {
+            i = 1;
+            *(u16 *)b = *(u16 *)(p + 0x3E);
+        }
+        for (; i < 0x4A; i++) ((u16 *)b)[i] = 0;
+    }
+    if (cfg()[0x4B] && func_001C51C8(a)) func_001CCD88(b, 0x4A, 0x3002, 1);
+    if (c) {
+        for (i = 0x49; i >= 0; i--) ((u16 *)c)[i] = 0;
+    }
+    list = (u16 *)func_001CF8B8(a, 0x21, &n);
+    count = func_001CE640();
+    for (i = 0; i < n; i++) {
+        id = list[i];
+        if (id != 0xFF) {
+            func_001CCD88(b, 0x4A, id, 1);
+            p = (u8 *)func_001CE088(id, 0);
+            type = p[0xD] & 0xF8;
+            if (type) {
+                kind = p[0xE];
+                num = *(u16 *)(p + 0x84);
+                for (j = 0; j < count; j++) {
+                    do {
+                        id = j + 0x3000;
+                        q = (u8 *)func_001CE088(id, 0);
+                    } while (0);
+                    if (!(q[0xD] & 7) && q[0xF] == kind && ((u32)(kind - 0xB) >= 3 || num == *(u16 *)(q + 0x84)) && func_001D18C0(a, id)) func_001CCD88(b, 0x4A, id, 1);
+                }
+            }
+        }
+    }
+    if (!func_001C51B8(a)) {
+        for (i = 0; i < count; i++) {
+            p = (u8 *)func_001CE618(i, 0);
+            id = i + 0x3000;
+            num = *(u16 *)(p + 0x84);
+            type = p[0xD] & 0xF8;
+            do {
+            } while (0);
+            kind3 = p[0xE];
+            if (type) {
+                flag = 0;
+                for (k = 0; k < count; k++) {
+                    q = (u8 *)func_001CE618(k, 0);
+                    if (func_001CCE28(b, 0x4A, k) && !(q[0xD] & 7) && q[0xF] == kind3 && ((u32)(kind3 - 0xB) >= 3 || num == *(u16 *)(q + 0x84))) {
+                        flag = 1;
+                        break;
+                    }
+                }
+                switch (kind3) {
+                case 4: {
+                    for (k = 0; k < 0x44; k++) {
+                        if (tbl()->cnt[k] && tbl()->on[k]) {
+                            flag = 1;
+                            break;
+                        }
+                    }
+                    break;
+                }
+                case 0x13:
+                    func_001E2F80(0x13, &flag);
+                    if (flag) flag = 1;
+                    break;
+                }
+                switch (type) {
+                case 8:
+                    break;
+                case 0x10:
+                    do { func_001CCD88(b, 0x4A, id, flag); } while (0);
+                    break;
+                case 0x20:
+                    if (flag) func_001CCD88(c, 0x4A, id, 0);
+                    else func_001CCD88(c, 0x4A, id, 1);
+                    break;
+                }
+            }
+        }
+    }
+    return count;
+}
 
 s32 func_001CD330(s32 a) {
     u8 *p = (u8 *)func_001CE618(a, 0);
