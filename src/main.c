@@ -95424,7 +95424,124 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00308BA8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00308C08);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00308E20);
+typedef struct { u8 *p[5]; } T5_00308E20;
+typedef struct { u8 *p[2]; } T2_00308E20;
+extern u8 D_0048A708[], D_0048A730[], D_0048A738[], D_0048A750[], D_0048A768[], D_0048A788[], D_0048A7A8[], D_0048A7E8[];
+extern u8 D_0048A800[], D_0048A820[], D_0048A840[], D_0048A858[], D_0048A868[];
+extern s32 D_0046CAD8, D_0046CAE0, D_0046CAE4, D_0046CAE8, D_0046CAEC, D_0046CAF0;
+extern f32 D_0046CB40[][16][12];
+extern u8 D_005AD5A8;
+s8 *func_001E2F80(s32, s32 *);
+s32 func_00308BA8(s8 *, s8);
+u32 func_003092B8(s32, u8 *, s32, s32, s8 *, s8, s32);
+
+s32 func_00308E20(s32 mode) {
+    s32 start = *(volatile s32 *)0x10000000;
+    T5_00308E20 names = *(T5_00308E20 *)D_0048A708;
+    T2_00308E20 names2 = *(T2_00308E20 *)D_0048A730;
+    f32 v[4];
+    f32 v2[4];
+    f32 v3[4];
+    f32 v4[4];
+    s32 n;
+    s32 o = func_00167420(4, 2, 0);
+    s32 h;
+    s32 k;
+    s32 w;
+    u32 r;
+    u32 x;
+    u32 y;
+    if (func_0030B900() == 0) goto fail;
+    if (mode == 2) {
+        u8 *d = D_005AD560;
+        func_001B78A8(o, *(f32 *)(d + 0x4C));
+        func_001B77E8(o, 0.0f);
+        *(s32 *)(d + 0x40) = 3;
+        func_0033ED50(D_0048A738);
+        return 0;
+    }
+    if (mode == 3) {
+        func_0033ED50(D_0048A750);
+        func_001B77E8(o, 0.0f);
+        if (func_0030B910() != 0) {
+            u8 *d = D_005AD560;
+            func_001B78A8(o, *(f32 *)(d + 0x4C));
+            *(s32 *)(d + 0x40) = func_0030C6B8();
+            func_0030B920();
+            func_0033ED50(D_0048A768);
+            return 0;
+        }
+        func_0033ED50(D_0048A788);
+    fail:
+        return 0;
+    }
+    if (D_0046CAD0 == 0) {
+        func_0033ED50(D_0048A7A8);
+        return 0;
+    }
+    if (func_0030B9B8() != 0) goto fail;
+    D_0046CAE0 = 0;
+    D_0046CAE4 = 0;
+    D_0046CAE8 = 0;
+    D_0046CAEC = 0;
+    D_0046CAF0 = 0;
+    if (mode == 0) {
+        w = 0x10;
+        k = 0;
+    } else {
+        s32 c = D_005AD5A8;
+        k = c - 4;
+        w = 8;
+        if (k < 0) k = c + 0xC;
+        else if (k >= 0x10) k = c - 0x14;
+    }
+    func_0030BA08(0, 0.1f);
+    func_0030BA08(1, 1.2f);
+    h = ((s32 (*)(s32, s32 *))func_001E2F80)(0x25, &n);
+    if (n == 0 || ((s32 (*)(s32, s32))func_00308BA8)(h, n) == 0) {
+        func_0033ED50(D_0048A7E8);
+        return 0;
+    }
+    func_00308C08((u8 *)v);
+    r = ((u32 (*)(s32, f32 *, s32, s32, s32, s32, s32))func_003092B8)(mode, v, k, w, h, n, 0);
+    x = (r >> (D_0046CAD8 * 8)) & 0xF;
+    y = (r >> (D_0046CAD8 * 8 + 4)) & 0xF;
+    if (x < 0x10 && y < 10) {
+        u8 *p = (u8 *)D_0046CB40 + y * 0x300 + x * 0x30;
+        u8 *d = D_005AD560;
+        f32 t = ((f32 (*)(s32))func_001B9760)(o);
+        d[0x48] = x;
+        d[0x49] = y;
+        ((void (*)(u8 *, u8 *, f32))func_0030B368)(p, p + 0x10, *(f32 *)(p + 0x2C));
+        func_0030B3C0(2);
+        t -= *(f32 *)(p + 0x2C);
+        if (t > 30.0f) {
+            func_001B9710(0, v);
+            func_001B9710(1, v2);
+            func_00320410((s32 *)v3, (s32)v2, (s32)v);
+            func_003202A0((s32)v3, (s32)v3);
+            func_00320410((s32 *)v4, (s32)(p + 0x10), (s32)p);
+            func_003202A0((s32)v4, (s32)v4);
+            t = func_00320278(v3, v4);
+            if (t < func_0032BE50(0.34906587f)) {
+                func_001B78A8(o, *(f32 *)(p + 0x2C));
+                if (mode != 0) *(s32 *)(d + 0x40) = 3;
+            } else {
+                *(f32 *)(d + 0x4C) = ((f32 (*)(s32))func_001B9760)(o);
+            }
+        }
+    }
+    start = *(volatile s32 *)0x10000000 - start;
+    func_0033ED50(D_0048A800, x, y);
+    func_0033ED50(D_0048A820, start);
+    func_0033ED50(D_0048A840, D_0046CAD8);
+    {
+        u8 *d = D_005AD560;
+        func_0033ED50(D_0048A858, names.p[*(s32 *)(d + 0x40)]);
+    }
+    func_0033ED50(D_0048A868, names2.p[D_0046CAD0]);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003092B8);
 
