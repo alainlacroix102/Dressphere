@@ -6310,7 +6310,27 @@ f32 func_00116D90(s32 a) {
     } return *(f32 *)((u8 *)a + 0x178);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00116E40);
+typedef struct {
+    u64 lo;
+    u64 hi;
+} Pos116E40;
+
+void func_00116E40(s32 a, f32 x, f32 z) {
+    u8 *o = (u8 *)a;
+    SAVE_RA(D_00358EAC);
+    if (o == 0) { s32 ra;
+    SAVE_RA(ra);
+    func_0012A130(1, D_00479F20, D_00479F28, 0x1D, D_00479F40, ra);
+    } func_00105660(o);
+    if (*(u16 *)(*(u8 **)(o + 0x1DC) + 6) == 0) { s32 ra;
+    SAVE_RA(ra);
+    func_0012A130(1, D_00479F60, D_00479F28, 0x1D, 0, ra);
+    } *(f32 *)(o + 0x10) = x;
+    *(f32 *)(o + 0x18) = z;
+    *(Pos116E40 *)(o + 0x20) = *(Pos116E40 *)(o + 0x10);
+    *(s16 *)(o + 0x852) = -1;
+    *(u64 *)(o + 0x1A8) |= (u64)1 << 57;
+}
 
 void func_00116F38(void) {
     D_003546D0 = 1;
