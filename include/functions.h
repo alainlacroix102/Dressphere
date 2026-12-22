@@ -7391,7 +7391,7 @@ s32 func_00253338(s32, s32, s32, s32);
 s32 func_002533C0(s32, s32);
 void func_00253440(void);
 s32 func_002534C8(s32, s32);
-void func_002534E0(s32);
+s32 func_002534E0(s32);
 void func_002535B8(void);
 s32 func_00253618(void);
 s32 func_00253628(void);
