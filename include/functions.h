@@ -5133,7 +5133,7 @@ void func_001E0808(void);
 void func_001E0850(void);
 s32 func_001E0858(s32, s32);
 s32 func_001E0950(s32, s32, s32, s32, s32 *);
-void func_001E0A78(s32, s32, s32, s32, s32);
+s32 func_001E0A78(s32, s32, s32, s32, s32);
 void func_001E0B68(s32);
 s32 func_001E0B70(s32);
 s32 func_001E0BC8(s32);
