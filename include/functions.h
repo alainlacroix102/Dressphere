@@ -6782,7 +6782,7 @@ void func_00231A18(s32);
 void func_00231A20(s32);
 void func_00231A28(s32);
 void func_00231A30(void *);
-void func_00231C50(void);
+void func_00231C50(u8 *p);
 s32 func_00231EF0(void);
 s32 func_00231EF8(s32, s32, s32, s32);
 s32 func_00231FD8(s32, s32, s32, s32);
