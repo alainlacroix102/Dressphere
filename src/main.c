@@ -94122,9 +94122,45 @@ void func_002E3C68(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002E3C70);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E3CD0);
+s32 func_002E3CD0(f32 *a, f32 *b, f32 *c, f32 r) {
+    f32 t[4];
+    s32 cnt;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E3DB0);
+    func_002E3AA0(a, b, c, &cnt, t, r);
+    if (cnt == 0)
+        return 0;
+    if (cnt == 1) {
+        if (0.0f <= t[0] && t[0] <= 1.0f)
+            return 1;
+    } else if (cnt == 2) {
+        if (0.0f <= t[0] && t[0] <= 1.0f)
+            return 1;
+        if (0.0f <= t[1] && t[1] <= 1.0f)
+            return 1;
+    }
+    return 0;
+}
+
+s32 func_002E3C70(f32 *, f32 *, f32 *, s32 *, f32 *, f32);
+
+s32 func_002E3DB0(f32 *a, f32 *b, f32 *c, f32 r) {
+    f32 t[4];
+    s32 cnt;
+
+    func_002E3C70(a, b, c, &cnt, t, r);
+    if (cnt == 0)
+        return 0;
+    if (cnt == 1) {
+        if (0.0f <= t[0] && t[0] <= 1.0f)
+            return 1;
+    } else if (cnt == 2) {
+        if (0.0f <= t[0] && t[0] <= 1.0f)
+            return 1;
+        if (0.0f <= t[1] && t[1] <= 1.0f)
+            return 1;
+    }
+    return 0;
+}
 
 void func_002E3E90(s32 a, s32 b) {
     func_003202A0(a, b);
@@ -117598,7 +117634,34 @@ s32 func_003503B8(s32 a, s32 n, s32 data, void *out) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003505C0);
+typedef struct { u8 b[0xFC]; } BFC_003505C0;
+typedef struct { s32 x0; s32 x4; u8 pad8[0xFC]; u8 data[0xFC]; } PK_003505C0;
+
+s32 func_003505C0(s32 a, s32 n, s32 data, void *out) {
+
+    if (func_003501F0() < 0) return 0xFFFF0000;
+    if (func_003502F0()) return 0xFFFEFFFC;
+    ((PK_003505C0 *)D_005BEFC0)->x0 = a;
+    if (data != 0) {
+        if (n > 0xFC) {
+            *(BFC_003505C0 *)((PK_003505C0 *)D_005BEFC0)->data = *(BFC_003505C0 *)data;
+            ((PK_003505C0 *)D_005BEFC0)->x4 = 0xFC;
+        } else {
+            func_0033EA2C((s32)((PK_003505C0 *)D_005BEFC0)->data, (u8 *)data, n);
+            ((PK_003505C0 *)D_005BEFC0)->x4 = n;
+        }
+    } else {
+        ((PK_003505C0 *)D_005BEFC0)->x4 = 0;
+    }
+    if (func_0034C148(D_005BF1C0, 7, 0, D_005BEFC0, 0x200, (s32)D_005BEFC0, 8, 0, 0) < 0) return 0xFFFEFFFF;
+    {
+        s32 len = ((PK_003505C0 *)D_005BEFC0)->x4;
+        s32 r = ((PK_003505C0 *)D_005BEFC0)->x0;
+
+        *(s32 *)out = len;
+        return r;
+    }
+}
 
 s32 func_003507C8(s32 a) {
     if (func_003501F0() < 0) return 0xFFFF0000;
