@@ -135192,7 +135192,21 @@ void func_002F5738(u8 *a, s16 *b) {
     func_002EAA60(func_0020A150(0x1F00010, r, b[0] + 8, b[1] + 0x10));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F58F8);
+extern u8 D_0046C518[];
+s32 func_002F96A0(s32);
+
+void func_002F58F8(u8 *a, s16 *b, s32 i) {
+    if (i >= 0) {
+        i = func_002F8170(i);
+        if (*(s16 *)(a + 0x10) != 0 && func_002F96A0(i) <= 0) {
+            func_002F6160(b[0] + 8, b[1] + 3, i, 1);
+        } else {
+            func_002F6160(b[0] + 8, b[1] + 3, i, 0);
+        }
+    } else {
+        func_002EBDE0(b[0] + 8, b[1] + 3, 0x4006C80621312F00, D_0046C518);
+    }
+}
 
 typedef struct { s32 x0; s32 x4; s32 x8; } Spr_002F59E8;
 typedef struct { u8 pad[0x158]; s32 x158; } G_002F59E8;
@@ -154606,7 +154620,59 @@ u8 *func_0033A250(u8 *p, s32 *out) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033A2A0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033A3A0);
+typedef struct { u32 length; s32 cie_delta; u8 *pc_begin; u32 pc_range; } Fde_0033A3A0;
+void func_0033C8D8(void) __attribute__((noreturn));
+void func_0033B0C0(void);
+void func_0033A2A0(void);
+
+static inline s32 cmp_0033A3A0(Fde_0033A3A0 *x, Fde_0033A3A0 *y) {
+    return (s32)x->pc_begin - (s32)y->pc_begin;
+}
+
+static inline void sort_0033A3A0(FdeVec_0033A6D8 *erratic) {
+    Fde_0033A3A0 **a = (Fde_0033A3A0 **)erratic->array;
+    u32 n = erratic->count;
+    u32 m = n;
+    u32 i;
+
+    while (m > 0) {
+        m--;
+        for (i = m; 2 * i + 1 < n; ) {
+            if (2 * i + 2 < n && cmp_0033A3A0(a[2 * i + 2], a[2 * i + 1]) > 0 && cmp_0033A3A0(a[2 * i + 2], a[i]) > 0) {
+                do { Fde_0033A3A0 *tmp = a[i]; a[i] = a[2 * i + 2]; a[2 * i + 2] = tmp; } while (0);
+                i = 2 * i + 2;
+            } else if (cmp_0033A3A0(a[2 * i + 1], a[i]) > 0) {
+                do { Fde_0033A3A0 *tmp = a[i]; a[i] = a[2 * i + 1]; a[2 * i + 1] = tmp; } while (0);
+                i = 2 * i + 1;
+            } else
+                break;
+        }
+    }
+    while (n > 1) {
+        n--;
+        do { Fde_0033A3A0 *tmp = a[0]; a[0] = a[n]; a[n] = tmp; } while (0);
+        for (i = 0; 2 * i + 1 < n; ) {
+            if (2 * i + 2 < n && cmp_0033A3A0(a[2 * i + 2], a[2 * i + 1]) > 0 && cmp_0033A3A0(a[2 * i + 2], a[i]) > 0) {
+                do { Fde_0033A3A0 *tmp = a[i]; a[i] = a[2 * i + 2]; a[2 * i + 2] = tmp; } while (0);
+                i = 2 * i + 2;
+            } else if (cmp_0033A3A0(a[2 * i + 1], a[i]) > 0) {
+                do { Fde_0033A3A0 *tmp = a[i]; a[i] = a[2 * i + 1]; a[2 * i + 1] = tmp; } while (0);
+                i = 2 * i + 1;
+            } else
+                break;
+        }
+    }
+}
+
+s32 *func_0033A3A0(FdeAccu_0033A6D8 *accu, s32 count) {
+    if (accu->linear.count != count) func_0033C8D8();
+    ((void (*)(FdeVec_0033A6D8 *, FdeVec_0033A6D8 *))func_0033B0C0)(&accu->linear, &accu->erratic);
+    if (accu->linear.count + accu->erratic.count != count) func_0033C8D8();
+    sort_0033A3A0(&accu->erratic);
+    ((void (*)(FdeVec_0033A6D8 *, FdeVec_0033A6D8 *))func_0033A2A0)(&accu->linear, &accu->erratic);
+    func_001272C0((s32)accu->erratic.array);
+    return accu->linear.array;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033A608);
 
