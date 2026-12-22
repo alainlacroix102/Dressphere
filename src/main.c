@@ -147500,7 +147500,34 @@ void func_002FCF08(s32 *a, s32 *b) {
     *b += 0x40;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FCFB8);
+typedef struct {
+    u8 pad0[0x1C];
+    s32 x1C;
+    s32 x20;
+    u8 pad24[0x10];
+    s16 *x34;
+    s16 *x38;
+    s32 x3C;
+    s32 x40;
+} S_002FCFB8;
+
+typedef struct {
+    u8 pad0[0x160];
+    s32 x160;
+} G_002FCFB8;
+
+void func_001D1708(s32, s32);
+void func_001D1750(s32, s32);
+
+void func_002FCFB8(s32 id, s32 flag) {
+    func_001D0B68(id);
+    if (flag) {
+        func_001D1708(id, ((S_002FCFB8 *)&D_005AD4F0)->x1C);
+        func_001D1750(id, ((S_002FCFB8 *)&D_005AD4F0)->x20);
+    }
+    ((S_002FCFB8 *)&D_005AD4F0)->x34 = func_001CF8B8(((G_002FCFB8 *)D_0046B3F0)->x160, 0x20, &((S_002FCFB8 *)&D_005AD4F0)->x3C);
+    ((S_002FCFB8 *)&D_005AD4F0)->x38 = func_001CF8B8(((G_002FCFB8 *)D_0046B3F0)->x160, 0x1F, &((S_002FCFB8 *)&D_005AD4F0)->x40);
+}
 
 void func_002FD050(void) {
     u8 *p = D_0046C158;
@@ -155000,7 +155027,17 @@ f32 func_00316990(f32 *a, f32 *b, f32 *c, f32 *d) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00316A78);
+f32 func_00316A78(f32 x) {
+    f32 v = func_00315788(x) * 57.295776f;
+
+    while (v > 360.0f) {
+        v -= 360.0f;
+    }
+    while (v < 0.0f) {
+        v += 360.0f;
+    }
+    return v;
+}
 
 f32 func_00316B10(f32 a) {
     return func_00315788(a * 0.017453292f);
@@ -156657,7 +156694,34 @@ void func_0031AE58(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031AE68);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031AEC0);
+typedef struct {
+    u8 unk0[0xA];
+    s16 len;
+    char name[0x100];
+} Func0031AEC0Pkt;
+
+extern Func0031AEC0Pkt D_004737F0;
+extern char D_004737FC[];
+extern s32 func_2074888(void *a, s32 b);
+extern s32 func_2074938(void);
+
+void func_0031AEC0(char *path) {
+    s32 i;
+    char *name;
+    Func0031AEC0Pkt *p;
+
+    if (func_0031C5E8()) {
+        name = D_004737FC;
+        p = (Func0031AEC0Pkt *)(name - 0xC);
+        ((void (*)(char *, char *))func_0034062C)(name, path);
+        p->len = ((s32 (*)(char *))func_00340740)(name);
+        while (func_2074938());
+        for (i = 0; i < 0x80; i++) {
+            if (func_2074888(&D_004737F0, 0x10C) >= 0) break;
+            while (func_2074938());
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031AF58);
 
