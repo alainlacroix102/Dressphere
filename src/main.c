@@ -51132,7 +51132,7 @@ void func_00203E38(s32, void *);
 void func_001FA7D0(s32, s32, u8 *, s32);
 s32 func_001F9598(s32, s32, s32);
 void func_001F9680(s32, u8 *, s32, u8 *);
-void func_0022CAD0(void *);
+void func_0022CAD0(u8 *);
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u16 h4; u16 h6; s32 w[3]; } Pkt1F8F20;
 typedef struct { s32 w[0x20]; } Dmg1F8F20;
 
@@ -59889,7 +59889,152 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0022C4D8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0022C838);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0022CAD0);
+s32 func_0022D110(s32, s32, s32, s32);
+s32 func_0022D170(s32, s32, s32, s32, s32);
+extern u8 D_00484560[];
+
+void func_0022CAD0(u8 *p) {
+    s8 buf[16];
+    s32 px;
+    s32 py;
+    s32 x;
+    s32 y;
+    s32 i;
+    s32 c;
+    s32 f;
+
+    func_001C8D10(p[0], &px, &py);
+    if (py < 50) py = 50;
+    if (p[2] != 0) {
+        s32 x = px;
+        s32 y = py;
+        switch (func_00218E40()) {
+        case 0:
+        x -= (p[2] >= 10) ? 0x3B : 0x33;
+        if (p[2] >= 10) {
+            y -= 8;
+            func_0022D110(p[2] / 10 + 0x32, x, y, 0);
+            x += 0xF;
+        } else y -= 8;
+        func_0022D110(p[2] % 10 + 0x32, x, y, 0);
+        func_0022D110(0x3C, x + 0xF, y, 0);
+        break;
+        case 1:
+        case 2:
+        if (p[2] >= 10) x -= 0x41; else x -= 0x39;
+        y -= 8;
+        func_0022D110(0x3C, x, y, 0);
+        x += 0x58;
+        if (p[2] >= 10) {
+            func_0022D110(p[2] / 10 + 0x32, x, y, 0);
+            x += 0xF;
+        }
+        func_0022D110(p[2] % 10 + 0x32, x, y, 0);
+        func_0022D110(0x3D, x + 0xF, y, 0);
+        break;
+        case 3:
+        case 4:
+        case 5:
+        x -= (p[2] >= 10) ? 0x43 : 0x3B;
+        if (p[2] >= 10) {
+            y -= 8;
+            func_0022D110(p[2] / 10 + 0x32, x, y, 0);
+            x += 0xF;
+        } else y -= 8;
+        func_0022D110(p[2] % 10 + 0x32, x, y, 0);
+        func_0022D110(0x3C, x + 0xF, y, 0);
+        break;
+        case 6:
+        if (p[2] >= 10) x -= 0x43; else x -= 0x3B;
+        y -= 8;
+        func_0022D110(0x3C, x, y, 0);
+        x += 0x68;
+        if (p[2] >= 10) {
+            func_0022D110(p[2] / 10 + 0x32, x, y, 0);
+            x += 0xF;
+        }
+        func_0022D110(p[2] % 10 + 0x32, x, y, 0);
+        break;
+        default:
+        if (p[2] >= 10) x -= 0x41; else x -= 0x39;
+        y -= 8;
+        func_0022D110(0x3C, x, y, 0);
+        x += 0x58;
+        if (p[2] >= 10) {
+            func_0022D110(p[2] / 10 + 0x32, x, y, 0);
+            x += 0xF;
+        }
+        func_0022D110(p[2] % 10 + 0x32, x, y, 0);
+        func_0022D110(0x3D, x + 0xF, y, 0);
+        break;
+        }
+    }
+    switch (p[1]) {
+    case 0:
+        break;
+    case 1:
+        func_0022D110(0x28, px, py - 0x10, 0);
+        break;
+    case 2:
+        func_0022D110(0x29, px, py - 0x10, 0);
+        break;
+    }
+    if (*(u16 *)(p + 6) & 1) {
+        s32 v;
+        s32 n;
+        x = px;
+        y = py;
+        if (*(s32 *)(p + 8) >= 0) {
+            f = 0;
+            { s32 o = 8; x = x - o + func_001BCCD8() % 17; }
+            { s32 o = 9; y = y - o + func_001BCCD8() % 19; }
+            if (y < 50) y = 50;
+        } else {
+            f = 1;
+        }
+        v = *(s32 *)(p + 8);
+        func_0033FF08((u8 *)buf, (s32)D_00484560, v < 0 ? -v : v);
+        y -= 10;
+        n = func_00340740((s32)buf);
+        x -= n * 15 / 2;
+        for (i = 0; i < n; i++) {
+            c = buf[i] - 0x30;
+            func_0022D170(c + f * 20, x, y, i, n - 1 - i);
+            x += 15;
+        }
+    }
+    if (*(u16 *)(p + 6) & 2) {
+        s32 v;
+        s32 n;
+        x = px;
+        y = py;
+        if (*(s32 *)(p + 0xC) >= 0) {
+            f = 0;
+            if (*(u16 *)(p + 6) & 1) {
+                y += 0x14;
+            } else {
+                { s32 o = 8; x = x - o + func_001BCCD8() % 17; }
+                { s32 o = 9; y = y - o + func_001BCCD8() % 19; }
+            }
+            if (y < 50) y = 50;
+        } else {
+            if (*(u16 *)(p + 6) & 1) y += 0x14;
+            f = 1;
+        }
+        v = *(s32 *)(p + 0xC);
+        func_0033FF08((u8 *)buf, (s32)D_00484560, v < 0 ? -v : v);
+        y -= 10;
+        n = func_00340740((s32)buf);
+        x -= (n * 15 + 0x28) / 2;
+        func_0022D170(f * 20 + 0x12, x, y + 4, 0, n);
+        x += 0x28;
+        for (i = 0; i < n; i++) {
+            c = buf[i] - 0x30;
+            func_0022D170(c + f * 20, x, y, i + 1, n - i - 1);
+            x += 15;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0022D110);
 
