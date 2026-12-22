@@ -52868,7 +52868,52 @@ void func_001B19E8(s32 a) {
     func_00258270((u8 *)D_00556614, D_00556614 + 0x10, a);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B1A20);
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    u8 unk8;
+    u8 pad9[0xF];
+    u8 unk18;
+    u8 unk19;
+    u8 unk1A;
+    u8 unk1B;
+    s32 unk1C;
+    u8 *unk20;
+    void *unk24;
+    void *unk28;
+    u8 *unk2C;
+    u8 pad30[0x1C];
+    u8 unk4C;
+    u8 unk4D;
+} Func001B1A20Sub;
+
+static inline void Func001B1A20_Init(Func001B1A20Sub *s, s32 type, s32 tex, s32 mode, u8 *buf) {
+    s->unk0 = type;
+    s->unk18 = s->unk19 = s->unk1A = s->unk1B = 0x80;
+    s->unk20 = buf;
+    s->unk4 = tex;
+    s->unk8 = mode;
+}
+
+extern void *func_00108C48(void);
+extern void *func_00108C58(void);
+
+void func_001B1A20(s32 a) {
+    u8 *p = (u8 *)a;
+    Func001B1A20Sub *s = (Func001B1A20Sub *)(p + 0x10);
+
+    *(s32 *)p = 0;
+    *(s32 *)(p + 4) = 0;
+    *(s32 *)(p + 8) = 0;
+    func_0033EBE0((s32)s, 0, 0x70);
+    Func001B1A20_Init(s, 0x1C, D_003543C8, 0x44, p + 0x80);
+    s->unk24 = func_00108C48();
+    s->unk28 = func_00108C58();
+    s->unk2C = p + 0xC0;
+    s->unk4C = s->unk4D = 0x80;
+    func_00320500(p + 0x80);
+    func_00320500(p + 0xC0);
+}
 
 extern void func_002C1198_5(s32, u8 *, u8 *, s32, s32) __asm__("func_002C1198");
 
