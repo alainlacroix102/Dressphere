@@ -85438,7 +85438,149 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002E5C40);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002E5D18);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E6070);
+typedef struct { s32 u, v; } UV_002E6070;
+typedef struct N_002E6070 {
+    s32 count; s32 pad4; struct N_002E6070 *next; u16 xC; u16 xE; f32 x10; f32 x14; u8 pad18[8];
+    f32 x20; f32 x24; f32 x28; u8 pad2C[4]; f32 x30; f32 x34; f32 x38; f32 x3C; u8 pad40[8]; s32 x48; u8 pad4C[0x24];
+    f32 (*x70)[4]; f32 (*x74)[4]; f32 (*x78)[4]; f32 (*x7C)[4]; f32 (*x80)[4]; f32 (*x84)[4];
+    UV_002E6070 *x88; UV_002E6070 *x8C; UV_002E6070 *x90;
+} N_002E6070;
+extern u8 D_00488E00[];
+extern u8 *func_002E54C0(s32, void *);
+
+void func_002E6070(void) {
+    N_002E6070 *n;
+    f32 a[4];
+    f32 b[4];
+    f32 c[4];
+    f32 d[4];
+    s32 i, j, k, nx;
+    for (n = (N_002E6070 *)D_005AA468; n != NULL; n = n->next) {
+        n->xC = 0;
+        n->xE = 0;
+        n->x10 = 0;
+        n->x14 = 0;
+        i = 0;
+        n->x7C = (f32 (*)[4])func_002E54C0(n->count * 0x130, D_00488E00);
+        n->x80 = n->x7C + n->count;
+        n->x84 = n->x80 + n->count;
+        n->x74 = n->x84 + n->count * 6;
+        n->x78 = n->x74 + n->count;
+        n->x88 = (UV_002E6070 *)(n->x78 + n->count * 6);
+        n->x8C = n->x88 + n->count;
+        n->x90 = n->x8C + n->count;
+        for (; i < n->count; i++) {
+            n->x88[i].u = ((s32)(n->x70[i][0] * 256.0f * (1.0f / 1024.0f)) + 0x100) << 4;
+            n->x88[i].v = ((s32)(n->x70[i][1] * 208.0f * (1.0f / 1024.0f)) + 0xD0) << 4;
+        }
+        for (i = 0; i < n->count; i++) {
+            n->x10 += n->x70[i][0];
+            n->x14 += n->x70[i][1];
+        }
+        n->x10 /= n->count;
+        n->x14 /= n->count;
+        for (i = 0; i < n->count; i++) {
+            n->x70[i][0] -= (s32)n->x10;
+            n->x70[i][1] -= (s32)n->x14;
+            n->x70[i][2] = 0;
+            n->x7C[i][1] = 0;
+            n->x7C[i][2] = 1.0f;
+            n->x7C[i][0] = 0;
+            n->x74[i][0] = n->x70[i][0];
+            n->x8C[i].u = n->x88[i].u;
+            n->x74[i][1] = n->x70[i][1];
+            n->x74[i][2] = 2.0f;
+            n->x8C[i].v = n->x88[i].v;
+            n->x80[i][1] = 0;
+            n->x80[i][2] = -1.0f;
+            n->x80[i][0] = 0;
+        }
+        j = 0;
+        for (i = 0; i < n->count; i++) {
+            a[0] = n->x70[i][0];
+            nx = i + 1;
+            a[1] = n->x70[i][1];
+            a[2] = n->x70[i][2];
+            b[0] = n->x74[i][0];
+            k = j;
+            b[1] = n->x74[i][1];
+            if (i + 1 == n->count) nx = 0;
+            b[2] = n->x74[i][2];
+            c[0] = n->x70[nx][0];
+            c[1] = n->x70[nx][1];
+            c[2] = n->x70[nx][2];
+            func_00320410((s32 *)a, (s32)b, (s32)a);
+            func_00320410((s32 *)c, (s32)b, (s32)c);
+            func_00320258((s32)d, a, c);
+            func_003202A0((s32)d, (s32)d);
+            n->x90[j].u = n->x88[i].u;
+            n->x84[j][0] = d[0];
+            n->x84[j][1] = d[1];
+            n->x84[j][2] = d[2];
+            n->x78[j][0] = n->x70[i][0];
+            n->x78[j][1] = n->x70[i][1];
+            n->x78[j][2] = n->x70[i][2];
+            n->x84[j][0] = n->x84[k][0];
+            n->x90[j].v = n->x88[i].v;
+            n->x84[j][1] = n->x84[k][1];
+            n->x84[j][2] = n->x84[k][2];
+            j++;
+            n->x78[j][0] = n->x74[i][0];
+            n->x78[j][1] = n->x74[i][1];
+            n->x78[j][2] = n->x74[i][2];
+            n->x90[j].u = n->x8C[i].u;
+            n->x84[j][0] = n->x84[k][0];
+            n->x90[j].v = n->x8C[i].v;
+            n->x84[j][1] = n->x84[k][1];
+            n->x84[j][2] = n->x84[k][2];
+            j++;
+            n->x78[j][0] = n->x70[nx][0];
+            n->x78[j][1] = n->x70[nx][1];
+            n->x78[j][2] = n->x70[nx][2];
+            n->x84[j][0] = n->x84[k][0];
+            n->x84[j][1] = n->x84[k][1];
+            n->x84[j][2] = n->x84[k][2];
+            n->x90[j].u = n->x88[nx].u;
+            n->x90[j].v = n->x88[nx].v;
+            j++;
+            n->x78[j][0] = n->x70[nx][0];
+            n->x78[j][1] = n->x70[nx][1];
+            n->x78[j][2] = n->x70[nx][2];
+            n->x84[j][0] = n->x84[k][0];
+            n->x90[j].u = n->x88[nx].u;
+            n->x84[j][1] = n->x84[k][1];
+            n->x90[j].v = n->x88[nx].v;
+            n->x84[j][2] = n->x84[k][2];
+            j++;
+            n->x78[j][0] = n->x74[i][0];
+            n->x90[j].u = n->x8C[i].u;
+            n->x78[j][1] = n->x74[i][1];
+            n->x78[j][2] = n->x74[i][2];
+            n->x90[j].v = n->x8C[i].v;
+            n->x84[j][0] = n->x84[k][0];
+            n->x84[j][1] = n->x84[k][1];
+            n->x84[j][2] = n->x84[k][2];
+            j++;
+            n->x78[j][0] = n->x74[nx][0];
+            n->x78[j][1] = n->x74[nx][1];
+            n->x78[j][2] = n->x74[nx][2];
+            n->x84[j][0] = n->x84[k][0];
+            n->x84[j][1] = n->x84[k][1];
+            n->x84[j][2] = n->x84[k][2];
+            n->x90[j].u = n->x8C[nx].u;
+            n->x90[j].v = n->x8C[nx].v;
+            j++;
+        }
+        n->x30 = n->x10;
+        n->x34 = n->x14;
+        n->x38 = 512.0f;
+        n->x3C = 1.0f;
+        n->x20 = 0;
+        n->x24 = 0;
+        n->x28 = 0;
+        n->x48 = 0;
+    }
+}
 
 s32 func_002E6768(u8 *e, s32 b) {
     f32 v = (f32)b;
