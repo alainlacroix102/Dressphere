@@ -3485,7 +3485,7 @@ s32 func_0017A938(void);
 s32 func_0017A940(void);
 s32 func_0017A948(void);
 s32 func_0017A950(s32 *);
-void func_0017AB58(u8 *, s32, u8 *);
+s32 func_0017AB58(u8 *, s32, u8 *);
 void func_0017AD90(void);
 s32 func_0017AD98(void);
 void func_0017ADD0(s32, s32, s32);
