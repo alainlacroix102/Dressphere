@@ -131716,7 +131716,65 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00303A38);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00303AF8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00303B60);
+typedef struct {
+    u8 f0;
+    u8 f1;
+    u8 f2;
+    u8 f3;
+    u8 f4;
+    u8 f5;
+    u8 pad6[10];
+} Item_303B60;
+
+typedef struct {
+    u8 pad0[8];
+    s32 count;
+    u8 padC[0x1030 - 0xC];
+    s8 a[64][64];
+    s8 b[64][64];
+    u8 pad3030[0x426C - 0x3030];
+    s32 f426C;
+    u8 pad4270[8];
+    Item_303B60 *items;
+} Work_303B60;
+
+typedef struct {
+    s16 f0;
+    s16 w;
+    s16 f4;
+    s16 h;
+    u8 pad8[0x28];
+    s8 map[16][16];
+} Buf_303B60;
+
+void func_00303B60(void) {
+    Buf_303B60 buf;
+    Item_303B60 *p;
+    s32 i;
+    s32 x;
+    s32 y;
+    for (x = 0; x < 64; x++) {
+        for (y = 0; y < 64; y++) {
+            ((Work_303B60 *)D_0046C7B0)->a[y][x] = -1;
+            ((Work_303B60 *)D_0046C7B0)->b[y][x] = -1;
+        }
+    }
+    p = ((Work_303B60 *)D_0046C7B0)->items;
+    for (i = 0; i < ((Work_303B60 *)D_0046C7B0)->count; i++, p++) {
+        if (p->f0) {
+            func_003015B0((s32)((u8 *)func_002BCFF8(((Work_303B60 *)D_0046C7B0)->f426C, 9, p->f1) + 0x20), &buf, p->f5);
+            for (x = 0; x < buf.h; x++) {
+                for (y = 0; y < buf.w; y++) {
+                    s32 v = buf.map[y][x];
+                    if (v != -1) {
+                        ((Work_303B60 *)D_0046C7B0)->a[y + p->f2][x + p->f4] = p->f3 + v;
+                        ((Work_303B60 *)D_0046C7B0)->b[y + p->f2][x + p->f4] = p->f1;
+                    }
+                }
+            }
+        }
+    }
+}
 
 void func_00303D40(void) {
     f32 a[4];
