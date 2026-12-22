@@ -102359,7 +102359,24 @@ s32 func_00252D10(s32 cmd, s32 mode) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00252E38);
+extern u8 D_0054F048[];
+extern s32 D_0037D33C;
+
+void func_00252E38(s32 a0, s32 a1, void *a2, s32 a3) {
+    s32 i;
+
+    FlushCache(0);
+    while (func_0034C338(D_0054F048)) {
+        i = 0x10000;
+        while (--i != -1) {
+        }
+    }
+    while (((s32 (*)(u8 *, s32, s32, s32 *, s32, s32, s32, void *, s32))func_0034C148)(D_0054F048, a0, !a1, D_0037D334, 0x40, D_0037D33C, 0x40, a2, a3) < 0) {
+        i = 0x10000;
+        while (--i != -1) {
+        }
+    }
+}
 
 extern s32 D_0054FE40;
 extern u8 *D_0037D344;
@@ -109607,7 +109624,38 @@ void func_002764F8(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002769C0);
+void func_002769C0(u8 *a, u8 *b, u8 *c) {
+    f32 uv[4];
+    f32 pos[2];
+    u8 *v;
+    s64 alpha;
+    s64 test;
+    f32 scale;
+
+    pos[0] = *(f32 *)(D_00556610 + 0x60);
+    pos[1] = *(f32 *)(D_00556610 + 0x64) * 1.0833334f;
+    v = a + (**(s32 **)(c + 0xC) + 0xA0);
+    scale = 0.000244140625f;
+    switch (b[0x58]) {
+    default:
+        alpha = 0x80000000A8;
+        test = 0x70000;
+        break;
+    case 0:
+        alpha = 0x48;
+        test = 0x51801;
+        break;
+    case 1:
+        alpha = 0x42;
+        test = 0x51801;
+        break;
+    }
+    uv[0] = *(u16 *)(D_00556610 + 0xD0) * scale;
+    uv[1] = *(u16 *)(D_00556610 + 0xD2) * scale;
+    uv[2] = *(u16 *)(D_00556610 + 0xD4) * scale;
+    uv[3] = *(u16 *)(D_00556610 + 0xD6) * scale;
+    func_002752A8((u8 ***)v, (s32)D_005567A0, (s32)pos, (s32)(v + 0x10), (u8 **)&D_005568C8, alpha, test, (s32)uv);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00276AC8);
 
