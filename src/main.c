@@ -167078,7 +167078,42 @@ s32 func_0034A6B8(s8 *str, s32 n) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034A788);
+typedef struct {
+    volatile s32 socket;
+    volatile s32 wlen;
+    volatile s32 unk8;
+    volatile s32 writing;
+    u8 *wbuf;
+    u8 *rbuf;
+    s32 *ring;
+} Tty34A788;
+typedef struct { u16 len; u16 unk2; u16 proto; u8 src; u8 dest; s32 unk8; } Hdr34A788;
+
+extern Tty34A788 Tty_34A788 __asm__("D_005BBC50");
+extern u8 D_005BBC80[];
+extern u8 D_005BBDC0[];
+
+s32 func_0034A788() {
+    Tty34A788 *t;
+    Hdr34A788 *hdr;
+    FlushCache(0);
+    t = &Tty_34A788;
+    Tty_34A788.socket = func_0034A148(0x210, (s32)t, (s32)func_0034A3D0);
+    if (Tty_34A788.socket < 0) return 0;
+    t->writing = 0;
+    t->wlen = 0;
+    t->unk8 = 0;
+    t->rbuf = (u8 *)((u32)D_005BBDC0 | 0x20000000);
+    t->wbuf = (u8 *)((u32)D_005BBC80 | 0x20000000);
+    hdr = (Hdr34A788 *)((u32)D_005BBC80 | 0x20000000);
+    hdr->proto = 0x210;
+    hdr->src = 0x45;
+    hdr->dest = 0x48;
+    hdr->unk2 = 0;
+    hdr->unk8 = 0;
+    t->ring = func_0034A328(0x100);
+    return 1;
+}
 
 s32 func_0034A848(s32 c) {
     while (*(volatile s32 *)0x1000F130 & 0x8000);
