@@ -8850,7 +8850,37 @@ void func_0011E610(u8 *p, s32 a) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011E6D8);
+typedef struct Chan_0011E6D8 {
+    struct Chan_0011E6D8 *next;
+    u8 pad4[2];
+    u16 unk6;
+    s8 *start;
+    s8 *ptr;
+    u8 pad10[4];
+    s16 unk14;
+    u16 unk16;
+    s16 unk18;
+    u16 unk1A;
+} Chan_0011E6D8;
+
+void func_0011E610(u8 *p, s32 a);
+
+void func_0011E6D8(u8 *p) {
+    Chan_0011E6D8 *ch;
+
+    for (ch = *(Chan_0011E6D8 **)(p + 0x778); ch != 0; ch = ch->next) {
+        ch->unk1A = ch->unk16;
+        ch->ptr = ch->start;
+        ch->unk6 = 0;
+        ch->unk16 = 0;
+        ch->unk14 = 0;
+    }
+    func_0011E610(p, 1);
+    for (ch = *(Chan_0011E6D8 **)(p + 0x778); ch != 0; ch = ch->next) {
+        ch->unk18 = ch->unk1A;
+    }
+    *(s32 *)(p + 0x808) = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0011E770);
 
@@ -158531,7 +158561,21 @@ void func_0031FD98(s32 **a, s32 b) {
     *q = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031FDF0);
+void func_0031FDF0(s32 **a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+    s32 *q;
+    s32 *end;
+    func_0031FD40(a);
+    c |= 0x30000000;
+    f |= c;
+    q = a[0];
+    *q++ = f;
+    b &= 0x9FFFFFFF;
+    *q = b;
+    q[1] = d;
+    q[2] = e;
+    end = q + 3;
+    a[0] = end;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031FE88);
 
@@ -171896,7 +171940,44 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00349F98);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034A030);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034A0B0);
+typedef struct {
+    u8 type;
+    u8 id;
+} Cmd_0034A0B0;
+
+typedef struct {
+    s32 head;
+    s32 tail;
+    Cmd_0034A0B0 cmd[512];
+} Queue_0034A0B0;
+
+s32 _iSuspendThread(s32);
+
+static inline s32 getTid_0034A0B0(void) {
+    register s32 ret __asm__("$2");
+    __asm__ volatile("addiu $3, $0, -0x2F\n\tsyscall" : "=r"(ret) : : "$3");
+    return ret;
+}
+
+s32 func_0034A0B0(s32 tid) {
+    s32 cur = getTid_0034A0B0();
+    Queue_0034A0B0 *q;
+    s32 i;
+
+    if (cur != tid) {
+        return _iSuspendThread(tid);
+    }
+    if ((u32)cur >= 0x100 || D_00478498 == 0) {
+        return -1;
+    }
+    q = (Queue_0034A0B0 *)D_005BB6D8;
+    i = q->tail & 0x1FF;
+    q->tail = i + 1;
+    q->cmd[i].type = 2;
+    q->cmd[i].id = cur;
+    iSignalSema(D_005BB6D0);
+    return cur;
+}
 
 s32 func_0034A148(u16 a, s32 b, s32 c) {
     s32 buf[4];

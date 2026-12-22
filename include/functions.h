@@ -9670,7 +9670,7 @@ void func_0031FD20(s32 *, s32);
 void func_0031FD30(s32 *);
 s32 func_0031FD40(s32 **);
 void func_0031FD98(s32 **, s32);
-s32 func_0031FDF0();
+void func_0031FDF0(s32 **, s32, s32, s32, s32, s32);
 void func_0031FEF8(s32 **, s32);
 void func_00320118(s32 **, s32);
 void func_00320130(s32 **, s32);
