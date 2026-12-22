@@ -12,7 +12,6 @@ void D_001AAEE8(u8 *a);
 extern void D_001B1460(u8 *);
 extern u8 D_001B45C8[];
 extern u8 D_001B46B8[];
-extern u8 D_003131B0[];
 extern s32 D_00351480;
 extern s8 D_003514A4;
 extern s32 D_003514A8;

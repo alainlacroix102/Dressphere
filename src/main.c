@@ -146919,7 +146919,31 @@ s32 func_003130D8(void) {
     return D_005B27DC;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003130E8);
+extern u8 D_0048BD90[];
+extern u8 D_0048BDB0[];
+extern u8 D_0048BDB8[];
+
+void func_003130E8(s32 sema) {
+    s32 buf[4];
+
+    while (1) {
+        WaitSema(sema);
+        func_0033ED50(D_0048BD90);
+        if (func_0031C138() & 0x800) {
+            func_0034F918(D_0048BDB0, 0x5003, 0, 0, 0, 0);
+        }
+        while (func_0034F918(D_0048BDB8, 0x4806, 0, 0, 0, 0) < 0) {
+            func_003130A0(100000);
+        }
+        while (!func_00325398(buf)) {
+            func_003130A0(100000);
+        }
+    }
+}
+
+void D_003131B0(s32 id) {
+    iSignalSema(id);
+}
 
 void func_003131B8(void) {
     Thr_003135A8 t;
