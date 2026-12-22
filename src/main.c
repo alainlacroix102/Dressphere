@@ -37684,7 +37684,41 @@ s32 func_00176AB0(void) {
     return D_0035F649;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00176AC0);
+extern u8 D_0047EC80[];
+extern s8 D_0047EC90[];
+extern u8 D_0047ECA0[];
+extern u8 D_0047ECB8[];
+extern u8 D_0047ECD0[];
+extern u8 D_0047ECF0[];
+s32 func_0034F450();
+
+s32 func_00176AC0(void) {
+    u8 buf[0x80];
+    s32 ret;
+
+    if (func_0031C148() == 0) {
+        return 1;
+    }
+    if (D_0035F649 != 0) {
+        return 0;
+    }
+    func_00176710();
+    func_0033ED50(D_0047EC80);
+    func_0033FF08(buf, (s32)D_0047EC90, func_00177CB8(), D_0035F630);
+    func_001767F8();
+    func_00176508(D_0047ECA0);
+    ret = func_0034F450(D_0047ECB0, buf, 0, 0, 0);
+    if (ret < 0) {
+        func_00176508(D_0047ECB8);
+        func_0033ED50(D_0047ECD0, ret);
+        return 1;
+    }
+    func_00176508(D_0047ECF0);
+    do {
+        D_0035F649 = 1;
+    } while (0);
+    return 0;
+}
 
 s32 func_00176BB0(void) {
     s32 r;
@@ -45206,7 +45240,32 @@ void func_001985A0(u8 *a0) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00198688);
+typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[0xC]; } Entry198688;
+typedef struct { s32 unk0, unk4, unk8, unkC, unk10, unk14, unk18, unk1C; Entry198688 entries[64]; } Group198688;
+typedef struct { u8 pad[0x2490]; s32 unk0; Group198688 groups[64]; } Block198688;
+
+void func_00198688(u8 *a) {
+    Block198688 *p = (Block198688 *)(a + 0x28000);
+    s32 i;
+    s32 j;
+    p->unk0 = 0;
+    for (i = 0; i < 64; i++) {
+        p->groups[i].unk0 = 0;
+        p->groups[i].unk4 = 0;
+        p->groups[i].unk8 = 0;
+        p->groups[i].unkC = 0;
+        p->groups[i].unk10 = 0;
+        p->groups[i].unk14 = 0;
+        p->groups[i].unk18 = 0;
+        p->groups[i].unk1C = 0;
+        for (j = 0; j < 64; j++) {
+            ((Group198688 *)(a + 0x2A494))[i].entries[j].unk0 = 0;
+            ((Group198688 *)(a + 0x2A494))[i].entries[j].unk4 = 0;
+            ((Group198688 *)(a + 0x2A494))[i].entries[j].unk8 = 0;
+            ((Group198688 *)(a + 0x2A494))[i].entries[j].unkC = 0;
+        }
+    }
+}
 
 typedef struct {
     u8 pad0[0x90];
