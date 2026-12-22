@@ -43833,7 +43833,36 @@ s32 func_00185440(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00185468);
+typedef struct {
+    u8 pad0[0x46EB8];
+    u128 *data;
+    u8 pad46EBC[0x46EC4 - 0x46EBC];
+    u32 count;
+} func_00185468_obj;
+
+void func_00185468(func_00185468_obj *obj) {
+    u128 *dst;
+    u128 *src;
+    u32 done;
+    s32 n;
+    s32 i;
+
+    FlushCache(0);
+    __asm__ volatile ("sync");
+    __asm__ volatile ("sync.p");
+    done = 0;
+    dst = (u128 *)func_001149D0();
+    src = obj->data;
+    while (done < obj->count) {
+        n = obj->count - done;
+        if (n > 0x200) n = 0x200;
+        done += n;
+        for (i = 0; i < n; i++) {
+            *dst++ = *src++;
+        }
+        dst = (u128 *)func_001149F0((s32)dst);
+    }
+}
 
 s32 func_00185528(void) {
     return D_003514AC;
