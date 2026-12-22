@@ -98625,7 +98625,28 @@ void func_0023A7B0(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023A840);
+/* GIFtag writer: two qword slots, returns the next free address */
+static inline s32 tag_0023A840(s32 p, u64 tag, u64 reg) {
+    ((u64 *)p)[0] = tag;
+    ((u64 *)p)[1] = reg;
+    return p + 0x10;
+}
+
+static inline s32 scissor1_0023A840(s32 p, s32 x0, s32 x1, s32 y0, s32 y1) {
+    *(u128 *)p = 0;
+    return func_0020CF88(p, x0, x1, y0, y1);
+}
+
+static inline s32 scissor2_0023A840(s32 p, s32 x0, s32 x1, s32 y0, s32 y1) {
+    *(u128 *)p = 0;
+    return func_0020CF58(p, x0, x1, y0, y1);
+}
+
+void func_0023A840(s32 x0, s32 y0, s32 x1, s32 y1) {
+    D_00540FE0 = tag_0023A840(D_00540FE0, 0x2100000000008001, 0xEE);
+    D_00540FE0 = scissor1_0023A840(D_00540FE0, x0, x1, y0, y1);
+    D_00540FE0 = scissor2_0023A840(D_00540FE0, x0, x1, y0, y1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0023A8F8);
 
