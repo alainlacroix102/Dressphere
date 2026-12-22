@@ -82436,7 +82436,27 @@ void func_00207B70(void) {
     D_0051BE74 = tag_00207B70(D_0051BE74, 0, 9);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00207C40);
+static inline s32 ad_00207C40(s32 p, u64 data, u64 reg) {
+    ((u64 *)p)[0] = data;
+    ((u64 *)p)[1] = reg;
+    return p + 0x10;
+}
+
+static inline s32 bitblt_00207C40(s32 p, u64 v) {
+    return ad_00207C40(p, v, 0x50);
+}
+
+static inline s32 trxreg_00207C40(s32 p, u64 w, u64 h) {
+    return ad_00207C40(p, w | (h << 32), 0x52);
+}
+
+void func_00207C40(s32 a, s64 b, s32 c) {
+    D_0051BE74 = ad_00207C40(D_0051BE74, 0x4100000000008001, 0xEEEE);
+    D_0051BE74 = bitblt_00207C40(D_0051BE74, (((u64)8 << 48) | (((s64)c << 56) | (((s64)b << 32) | ((u64)c << 24)))) | (a | 0x80000));
+    D_0051BE74 = ad_00207C40(D_0051BE74, 0, 0x51);
+    D_0051BE74 = trxreg_00207C40(D_0051BE74, 512, 224);
+    D_0051BE74 = ad_00207C40(D_0051BE74, 2, 0x53);
+}
 
 static inline s32 tag_00207CF8(s32 p, u64 lo, u64 hi) {
     ((u64 *)p)[0] = lo;
@@ -133613,7 +133633,18 @@ f32 func_002BF3E0(f32 x0, f32 y0, f32 x1, f32 y1) {
     return r + q * 1.570796012878418f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BF4B8);
+void func_002BF4B8(f32 *outX, f32 *outY, f32 cx, f32 cy, f32 angle, f32 x, f32 y) {
+    f32 s;
+    f32 c;
+
+    angle = -angle;
+    s = func_002BEB28(angle);
+    c = func_002BEAE0(angle);
+    x -= cx;
+    y -= cy;
+    *outX = x * s + y * c + cx;
+    *outY = -x * c + y * s + cy;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BF570);
 
@@ -139204,7 +139235,24 @@ void func_002F05E0(u8 *p) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F0978);
+typedef struct {
+    u8 pad[0x150];
+    s32 x150;
+    s32 x154;
+} SG_002F0978;
+
+void func_002F0978(u8 *p) {
+    u8 buf[0x40];
+    s32 i;
+    for (i = 0; i < *(s16 *)(p + 0x1C); i++) {
+        func_002F2C28(buf, *(s32 *)(p + 0x2C) + i * 16);
+        if (i == 0 || i == 2 || i == 4) {
+            func_002ECEB0(((SG_002F0978 *)D_0046B3F0)->x150, ((SG_002F0978 *)D_0046B3F0)->x154, buf, 0xC);
+        } else {
+            func_002ECEB0(((SG_002F0978 *)D_0046B3F0)->x150, ((SG_002F0978 *)D_0046B3F0)->x154, buf, 0xA);
+        }
+    }
+}
 
 void func_002F0A30(u8 *a) {
     u8 buf[0x40];
