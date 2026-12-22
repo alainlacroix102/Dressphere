@@ -10295,7 +10295,7 @@ s32 func_0034CE10(s32, s32);
 void func_0034CED0();
 s32 func_0034D098(void);
 s32 func_0034D128(void);
-s32 func_0034D160(s32, s32);
+s32 func_0034D160(s32, s32, ...);
 s32 func_0034D3E8(s32 a);
 s32 func_0034D568(void);
 void func_0034D7A0(s32, s32, s32);
