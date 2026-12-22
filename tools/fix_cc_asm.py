@@ -174,6 +174,12 @@ def no_mtc1_nop(lines):
             out += ["\t.set\tnoreorder", lines[i], lines[i + 1], "\t.set\treorder"]
             i += 2
             continue
+        if cur == "func_00316FF0" and i + 2 < len(lines) and re.match(r"\s+l\.s\s", lines[i]) \
+                and re.match(r"\s+cvt\.s\.w\s", lines[i + 1]) and re.match(r"\s+jal\s", lines[i + 2]):
+            # original leaves the cvt before the jal (load hazard); modern gas fills the slot with it
+            out += [lines[i], "\t.set\tnoreorder", lines[i + 1], "\t.set\treorder"]
+            i += 2
+            continue
         out.append(lines[i])
         i += 1
     return out
