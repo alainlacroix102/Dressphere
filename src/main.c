@@ -47039,7 +47039,130 @@ s32 func_001DDD90(u8 *p) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DDDE0);
+typedef struct { u8 pad0[0x15C]; s8 lv[0x18]; u16 gauge[0x18]; } Q_001DDDE0;
+typedef struct { u8 b0; u8 pad1[3]; u16 h4; u16 h6; s32 w8; u8 padC[8]; } B_001DDDE0;
+
+s32 func_001DDDE0(void) {
+    B_001DDDE0 buf;
+    s32 i;
+    s32 total = 0;
+    s32 t28, t2C, t30, n34, n38, n3C, n40;
+    s32 v;
+    for (i = 0; i < 0x1F; i++) {
+        u8 *p = ((u8 *(*)(s32))func_001C5200)(i);
+        if (func_001DDD90(p)) {
+            u8 *q = p + 0x110;
+            s32 j;
+            s32 *a;
+            n34 = 0;
+            n38 = 0;
+            n3C = 0;
+            n40 = 0;
+            t28 = *(s32 *)(p + 0x7A0);
+            t30 = *(s32 *)(p + 0x7A4);
+            t2C = *(s32 *)(p + 0x7A8);
+            if (func_001F6F50(i, 1)) {
+                u32 mask = *(u32 *)(q + 0xF8);
+                a = (s32 *)(p + 0x20C);
+                for (j = 0; j < 0x18; j++) {
+                    if ((mask >> j) & 1) {
+                        v = a[j];
+                        if (v > 0) {
+                            v -= t2C;
+                            if (v < 0) {
+                                n3C += (mask >> 2) & 1;
+                                mask &= ~(1 << j);
+                                v = 0;
+                                n34++;
+                                n38++;
+                            }
+                            a[j] = v;
+                        }
+                    }
+                }
+                *(u32 *)(q + 0xF8) = mask;
+            }
+            if (func_001F6F50(i, 7)) {
+                for (j = 0; j < 0x18; j++) {
+                    u32 k;
+                    v = ((Q_001DDDE0 *)q)->lv[j];
+                    k = v - 1;
+                    if (k < 0x7D) {
+                        s32 flags = func_001D8700(j);
+                        s32 add = 0;
+                        s32 lim = 0;
+                        if (flags & 4) {
+                            u8 *d = D_0036A8D0;
+                            lim = *(s32 *)(d + 0x15F4);
+                        }
+                        if (flags & 8) {
+                            u8 *d = D_0036A8D0;
+                            add = 1;
+                            lim = *(s32 *)(d + 0x15F8);
+                        }
+                        if (add < v) {
+                            if (lim) {
+                                s32 amt = t28;
+                                if (flags & 0x40) amt = t30;
+                                else if (flags & 0x80) amt = t2C;
+                                ((Q_001DDDE0 *)q)->gauge[j] += amt;
+                                if ((s16)((Q_001DDDE0 *)q)->gauge[j] >= lim) {
+                                    ((Q_001DDDE0 *)q)->gauge[j] -= lim;
+                                    total++;
+                                    v = func_001CAD08(k, add, 0x7D);
+                                    n34++;
+                                    ((Q_001DDDE0 *)q)->lv[j] = v;
+                                    if (!(add < v)) {
+                                        n38++;
+                                        func_001DE1E8(i, p, flags);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                for (j = 0; j < 2; j++) {
+                    s32 on = 0;
+                    switch (j) {
+                    case 0: on = (*(u32 *)(q + 0xDC) >> 5) & 1; break;
+                    case 1: on = ((s8 *)q)[0xE3]; break;
+                    }
+                    if (on) {
+                        s32 *acc = (s32 *)(q + 0x32C);
+                        acc[j] += t30;
+                        if (acc[j + 2] < acc[j]) {
+                            s32 amt = 0;
+                            s32 type = 0xFF;
+                            acc[j] -= acc[j + 2];
+                            switch (j) {
+                            case 0: amt = (u32)(*(s32 *)(q + 0x2C) * *(s32 *)(q + 0x33C)) >> 8; break;
+                            case 1: amt = -((u32)(*(s32 *)(q + 0x2C) * *(s32 *)(q + 0x340)) >> 8); break;
+                            }
+                            func_001D5968((s32)&buf, 0x14);
+                            buf.h6 = 1;
+                            buf.h4 = type;
+                            buf.w8 = amt;
+                            buf.b0 = i;
+                            func_001FA0F0(i, i, (u8 *)&buf);
+                            break;
+                        }
+                    }
+                }
+            }
+            if (n34) {
+                func_001DE838(i, 0xFF, 1, 1);
+                func_001FAE38(i, -1);
+            }
+            if (n38) {
+                n40 = 2;
+                func_001D7EE0(i);
+            }
+            if (n3C) n40 = 0xC;
+            if (n40) func_001F01A0(i, n40);
+        }
+    }
+    return total;
+}
 
 s32 func_001DE1E8(s32 a, u8 *p, s32 f) {
     s32 r = 0;
