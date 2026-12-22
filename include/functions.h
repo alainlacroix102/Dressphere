@@ -4967,7 +4967,7 @@ void func_001D7820(void);
 s32 func_001D7958(s32, s32, s32, s32);
 s32 func_001D7A20(s32, s32);
 s32 func_001D7A78(s32);
-void func_001D7B38(s32, s32);
+s32 func_001D7B38(s32, s32);
 s32 func_001D7BD0(s32);
 s32 func_001D7BF8(s32);
 s32 func_001D7CB0(s32);
