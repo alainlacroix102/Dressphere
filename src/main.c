@@ -79897,7 +79897,99 @@ void func_0027EF20(u8 *arg0, void *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0027EF38);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0027F008);
+extern u16 D_0037D4D6;
+
+typedef struct { u64 ofx : 16; u64 p0 : 16; u64 ofy : 16; u64 p1 : 16; } XyOff_0027F008;
+typedef struct { u64 x0 : 11; u64 p0 : 5; u64 x1 : 11; u64 p1 : 5; u64 y0 : 11; u64 p2 : 5; u64 y1 : 11; u64 p3 : 5; } Sci_0027F008;
+typedef struct { u64 fbp : 9; u64 p0 : 7; u64 fbw : 6; u64 p1 : 42; } Frame_0027F008;
+typedef struct { u64 zbp : 9; u64 p0 : 55; } Zbuf_0027F008;
+typedef struct { s32 x0; s32 y0; s32 x1; s32 y1; } Box_0027F008;
+
+void func_0027F008(u8 *a, s32 unused, s32 t) {
+    s32 pad[4];
+    s32 v[4];
+    Box_0027F008 r;
+    Box_0027F008 c;
+    u8 buf[0x70];
+    s32 n;
+    u8 *env;
+    u8 *p;
+    s32 ofx, ofy;
+    s32 w, h;
+    s32 dx, dy, tw, th, z;
+    s32 i;
+    f32 count;
+    u8 *mem;
+
+    if (*(u16 *)(a + 0xCC) != D_0037D4D6) {
+        *(f32 *)(a + 0x7C) = 0;
+        return;
+    }
+    if (*(f32 *)(a + 0x7C) == 0.0f) return;
+    n = a[0x8D] + 1;
+    if (a[0x8C] % n != t % n) {
+        *(f32 *)(a + 0x7C) *= *(f32 *)(a + 0xAC);
+        return;
+    }
+    env = func_00100398(&n);
+    p = env + 0x60;
+    if (n & 1) p = env + 0x1D0;
+    ofx = ((XyOff_0027F008 *)(p + 0x20))->ofx;
+    ofy = ((XyOff_0027F008 *)(p + 0x20))->ofy;
+    c.x0 = ((Sci_0027F008 *)(p + 0x30))->x0;
+    c.y0 = ((Sci_0027F008 *)(p + 0x30))->y0;
+    c.x1 = ((Sci_0027F008 *)(p + 0x30))->x1;
+    c.y1 = ((Sci_0027F008 *)(p + 0x30))->y1;
+    c.x0 = ofx + (c.x0 << 4);
+    c.y0 = ofy + (c.y0 << 4);
+    c.x1 = ofx + ((c.x1 + 1) << 4);
+    c.y1 = ofy + ((c.y1 + 1) << 4);
+    func_003204C0((void *)v, (void *)(a + 0xC0));
+    w = a[0xD0];
+    h = a[0xD1];
+    r.x0 = v[0] - (w << 3);
+    r.y0 = v[1] - (h << 3);
+    r.x1 = v[0] + (w << 3);
+    r.y1 = v[1] + (h << 3);
+    if (r.x0 < c.x0) r.x0 = c.x0;
+    else if (c.x1 < r.x0) r.x0 = c.x1;
+    if (r.y0 < c.y0) r.y0 = c.y0;
+    else if (c.y1 < r.y0) r.y0 = c.y1;
+    if (r.x1 < c.x0) r.x1 = c.x0;
+    else if (c.x1 < r.x1) r.x1 = c.x1;
+    if (r.y1 < c.y0) r.y1 = c.y0;
+    else if (c.y1 < r.y1) r.y1 = c.y1;
+    dx = (r.x1 - r.x0 + 15) >> 4;
+    dy = (r.y1 - r.y0 + 15) >> 4;
+    if (dx <= 0 || dy <= 0) {
+        *(f32 *)(a + 0x7C) = 0;
+        *(f32 *)(a + 0xAC) = 0;
+        return;
+    }
+    tw = (dx + 7) & ~7;
+    ofx = (r.x0 - ofx) >> 4;
+    th = (dy + 3) & ~3;
+    ofy = (r.y0 - ofy) >> 4;
+    count = 0.0f;
+    mem = (u8 *)func_002BB5F8(0x3060);
+    ((void (*)(u8 *, s16, u16, s16, s16, s16, s16, s16))func_0031D9C8)(buf, ((Zbuf_0027F008 *)(p + 0x10))->zbp << 5, ((Frame_0027F008 *)p)->fbw, 0x31, ofx, ofy, tw, th);
+    mem += 0x60;
+    FlushCache(0);
+    func_0031DC88(buf, (s32)mem);
+    func_0031D4C8(0, 0);
+    z = v[2] >> 4;
+    for (n = 0; n < dy; n++) {
+        for (i = 0; i < dx; i++) {
+            if ((u32)(mem[0] | (mem[1] << 8) | (mem[2] << 16)) < (u32)z) count += 1.0f;
+            mem += 3;
+        }
+        mem += (tw - dx) * 3;
+    }
+    func_002BB730(0x3060);
+    count /= (f32)(w * h);
+    *(f32 *)(a + 0xAC) = count;
+    *(f32 *)(a + 0x7C) *= count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0027F430);
 
