@@ -59205,7 +59205,48 @@ s32 func_001F2580(u8 arg0, u8 *arg1) {
 void func_001F25B0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F25B8);
+s32 func_001D3758(u8 a, u8 *b, u16 c);
+typedef struct { u16 id; u8 x2; u8 pad3; s32 x4; } Ent_001F25B8;
+typedef struct { u8 id; u8 n; u8 nt; u8 pad3; s32 x4; u8 pad8[4]; u16 t[2]; Ent_001F25B8 e[8]; } Req_001F25B8;
+
+s32 func_001F25B8(u8 *arg0) {
+    s32 ret = 0;
+    Req_001F25B8 req = *(Req_001F25B8 *)arg0;
+    u8 cmd[0xD0];
+    u8 id = req.id;
+    u8 *p;
+    u8 *q;
+    u8 *r;
+    s32 i;
+    s32 j;
+    func_001D3728(0);
+    if (func_001C5188(id)) {
+        p = func_001C5200(id);
+        if (p[0xC20] == 4) {
+            p[0xC20] = 8;
+            for (i = 0; i < req.n; i++) {
+                u16 k = req.e[i].id;
+                q = (u8 *)func_001CE088(k, 0);
+                if (!q) continue;
+                if (q[0xD] & 0xF8) continue;
+                func_001D5968((s32)cmd, 0xCC);
+                *(u16 *)(cmd + 0xA4) = k;
+                *(s32 *)(cmd + 0xB0) = req.x4;
+                cmd[0xE] = 1;
+                cmd[0xF] = 0;
+                cmd[0x27] = req.e[i].x2;
+                *(s32 *)(cmd + 0xB8) = req.e[i].x4;
+                if (((*(u32 *)(q + 0x14) >> 19) & 1) && ret > 0) cmd[0x2F] = 1;
+                r = (u8 *)func_001F1EF8(id, func_001F11C8(id, p + 0xC10, (s32)cmd));
+                if (r) {
+                    for (j = 0; j < req.nt; j++) func_001D3758(id, r, req.t[j]);
+                }
+                ret++;
+            }
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001F2848);
 

@@ -5696,7 +5696,7 @@ s32 func_001F24B0(s32, u8 *);
 s32 func_001F2500(s32, u8 *);
 s32 func_001F2580(u8, u8 *);
 void func_001F25B0(void);
-void func_001F25B8(u8 *);
+s32 func_001F25B8(u8 *);
 s32 func_001F2920(s32, s32, s32, s32);
 void func_001F2A48(s32, s32);
 s32 func_001F3660(u8);
