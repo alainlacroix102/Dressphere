@@ -125142,7 +125142,22 @@ found:
     func_002984D0();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00298888);
+void func_00299AF8(s32);
+void func_0029A268(void);
+
+static inline void push_00298888(s32 v) {
+    s32 k;
+    for (k = 0; k < 0xD0; k++) { if (!D_00459A00[0x20 + k]) { D_00459A00[0x20 + k] = v; return; } }
+}
+
+void func_00298888(void) {
+    s32 i;
+    s32 v;
+    for (i = 0; i < 0x20; i++) { v = D_00459A00[i]; if (v) { D_00459A00[i] = 0; push_00298888(v); } }
+    func_00299AF8(D_004559C0);
+    func_0029A268();
+    func_002984D0();
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00298938);
 
@@ -125652,7 +125667,31 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00299CD8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00299D50);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00299DB0);
+typedef struct {
+    s32 x0;
+    s32 x4;
+    s32 x8;
+    s32 xC;
+    s32 x10[4];
+    s32 x20[8];
+    s32 x40[8];
+} Tbl_func_00299DB0;
+
+s32 func_00299DB0(s32 a) {
+    Tbl_func_00299DB0 *p = (Tbl_func_00299DB0 *)&D_00588440;
+    s32 i;
+
+    if (a == p->x0) return 0x10000;
+    if (a == p->x8) return 0x20000;
+    if (a == D_00588650) return 0x50000;
+    for (i = 0; i < 4; i++) {
+        if (a == p->x10[i]) return i + 0x40000;
+    }
+    for (i = 0; i < 8; i++) {
+        if (a == ((Tbl_func_00299DB0 *)&D_00588440)->x40[i]) return i + 0x30000;
+    }
+    return 0;
+}
 
 extern s32 D_00459FA0;
 extern u8 D_00487AF0[];
