@@ -142623,7 +142623,28 @@ s32 func_002FA128(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FA130);
+typedef struct { u8 pad0[8]; s16 x8; u8 padA[0x14]; s16 x1E; } S_002FA130_sub;
+typedef struct { u8 pad0[0x180]; S_002FA130_sub x180; } S_002FA130_c;
+typedef struct { u8 pad0[0x160]; s32 x160; } S_002FA130_b;
+extern u8 D_004899C0[];
+void func_002EF7C8(u8 *);
+
+void func_002FA130(s32 a) {
+    s32 i;
+    s32 n;
+    func_002F60D8(a);
+    func_001D1C78(((S_002FA130_b *)D_0046B3F0)->x160, a);
+    func_002FCFB8(((S_002FA130_b *)D_0046B3F0)->x160, 0);
+    n = ((S_002FA130_c *)D_0046C038)->x180.x1E;
+    for (i = 0; i < n; i++) {
+        if ((a & 0xFF) == func_002F8488(i)) {
+            ((S_002FA130_c *)D_0046C038)->x180.x8 = i;
+            func_002EF7C8((u8 *)&((S_002FA130_c *)D_0046C038)->x180);
+            break;
+        }
+    }
+    func_0033ED50(D_004899C0, a);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002FA1E8);
 
@@ -142972,7 +142993,30 @@ void func_002FAF10(s32 a) {
     func_00318AA0(1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FB010);
+typedef struct { u8 p0[0x10]; s32 x10; u8 p14[0x1C]; s32 x30; } SD_002FB010;
+typedef struct { u8 p0[0x160]; s32 x160; s32 x164; u8 p168[0x134]; s32 x29C; } SG_002FB010;
+
+extern u8 D_00489B58[];
+
+void func_002FB010(s32 a) {
+    s32 r;
+    SG_002FB010 *g;
+    r = func_002FD538(a);
+    g = (SG_002FB010 *)D_0046B3F0;
+    func_001D1C78(g->x160, g->x164);
+    func_002FCFB8(g->x160, 1);
+    func_002EFC78(D_0046C038);
+    func_002EFC78(D_0046C038 + 0xC0);
+    func_002EFC78(D_0046C038 + 0x60);
+    func_002EFC78(D_0046C038 + 0x180);
+    func_0033ED50(D_00489B58, r);
+    D_005AD4F0 = 5;
+    ((SD_002FB010 *)&D_005AD4F0)->x30 = r;
+    ((SD_002FB010 *)&D_005AD4F0)->x10 = 0;
+    func_002EF640(1);
+    g->x29C = 1;
+    func_00318AA0(1);
+}
 
 extern s16 D_0046C2E0;
 
@@ -147850,7 +147894,29 @@ s32 func_0030C808(void) {
     } return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0030C840);
+typedef struct { s16 x0; s16 state; s16 timer; s16 pad6; s32 x8; s32 xC; u8 pad10[0x60]; } E_0030C840;
+extern u8 D_0048AA48[];
+
+void func_0030C840(s16 *a) {
+    s32 n = a[0];
+    s32 i;
+    E_0030C840 *e;
+    if (func_0030B900() == 0) return;
+    i = func_0030C808();
+    if (i < 0) {
+        func_0033ED50(D_0048AA48, n);
+        return;
+    }
+    e = (E_0030C840 *)(D_0046E960 + i * 0x70);
+    if (n == 1) {
+        e->x0 = a[0];
+        e->timer = a[1] ? a[1] : 1;
+        if (a[2]) n = a[2];
+        e->x8 = n;
+        e->xC = a[3];
+    }
+    e->state = 0;
+}
 
 s32 func_0030C8F8(void) {
     s32 i;
