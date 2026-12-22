@@ -63105,7 +63105,26 @@ s32 func_001D2238(s32 a, s32 b) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D23E0);
+typedef struct { u8 pad0[0xD09C]; u8 tbl[31][3][30]; } Tbl_001D23E0;
+
+s32 func_001D23E0(s32 a, s32 b) {
+    s32 r = 0;
+    if (func_001C51A8(a)) {
+        if (b >= 0) {
+            if (b < 3) {
+                u8 *p = ((u8 *(*)(s32))func_001C5200)(a);
+                s32 v = 0;
+                switch (b) {
+                case 2: v = *(u16 *)(p + 0x626); break;
+                case 0: v = *(u16 *)(p + 0x624); break;
+                }
+                v = func_001CE708(a, v);
+                r = ((Tbl_001D23E0 *)D_0036C710)->tbl[a][b][v];
+            }
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001D24A0);
 
