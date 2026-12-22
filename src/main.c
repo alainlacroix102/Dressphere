@@ -74967,7 +74967,23 @@ s32 func_001ED6A8(s32 a0, u8 *p, s32 key, s32 *out) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001ED730);
+s32 func_001ED730(s32 a, u8 *p, u8 *e, s32 delta, s32 flag) {
+    s32 r = 0;
+    u8 c = e[0xA];
+    if (delta < 0 && flag != 0) {
+        *(s32 *)p = 0;
+        if (e[8] == 2) func_001ED878(a, (s32)p, e);
+        e[8] = 3;
+    }
+    if (c < 8) {
+        e = p + 0x6C;
+        e += c;
+        r = *e;
+        r = func_001CAD08(r + delta, 0, 8);
+        *e = r;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001ED7E0);
 
@@ -80159,7 +80175,16 @@ s32 func_001FDC60(s32 a0, u8 *a1, u8 *a2, u8 *a3, u8 *a4, u8 *a5, s32 *a6, s32 *
     return a8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FE2D0);
+s32 func_001FE2D0(s32 a0, s32 a1, u32 a2, u8 *a3, u8 *a4, s32 *a5, s32 a6) {
+    if ((a2 >> 1) & 1) {
+        if (func_001BCDA0(func_001FC0D8(a0, 2)) % 101 < a3[0x2D]) {
+            a5[4]++;
+            a5[8]++;
+            *(u32 *)(a4 + 0x34) |= 0x401;
+        }
+    }
+    return a6;
+}
 
 s32 func_001FE380(u8 *a0, s32 *a1, s32 *a2, s32 a3, s32 a4) {
     if (a4 & 4) { if ((*(u16 *)(a0 + 0x15E) >> 6) & 1) { a2[5]++;
@@ -82085,7 +82110,41 @@ s32 func_00203FD0(s32 a0, s32 b) {
     } return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00204090);
+typedef struct {
+    u8 id;
+    u8 pad1[3];
+    u16 value;
+    u8 pad6[0xE];
+} Entry_00204090;
+
+typedef struct {
+    u8 pad0[0x12B8];
+    s8 count;
+    u8 pad12B9[0xF];
+    Entry_00204090 entries[1];
+} Obj_00204090;
+
+s32 func_00204090(s32 a, s32 b, s32 c) {
+    Obj_00204090 *obj;
+    s32 i;
+    s32 result;
+    u8 x = a;
+    u8 y = b;
+
+    func_001C5200(x);
+    result = -1;
+    obj = (Obj_00204090 *)func_001C5200(y);
+    for (i = 0; i < obj->count; i++) {
+        Entry_00204090 *e = (Entry_00204090 *)((u8 *)obj + (i * 0x14 + 0x12C8));
+        if (x == e->id) {
+            if (c == e->value || c <= 0) {
+                result = i;
+                break;
+            }
+        }
+    }
+    return result;
+}
 
 void func_00204140(void) {
 }
