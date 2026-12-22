@@ -5222,7 +5222,7 @@ s32 func_001E29F8(void);
 s32 func_001E2A00(void);
 s32 func_001E2A08(void);
 void func_001E2A10(void);
-void func_001E2A20(s32, u8 *, s32);
+s32 func_001E2A20(s32, u8 *, s32);
 s32 func_001E2C98(u8 *);
 void func_001E2CC8(void);
 void func_001E2D08(u32, f32);
