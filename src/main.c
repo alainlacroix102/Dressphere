@@ -98749,7 +98749,24 @@ void func_0023C278(void) {
     func_002E8680();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023C2E0);
+extern char D_00484AD8[];
+extern char D_00484AE8[];
+
+void func_0023C2E0(s32 time, s32 x, s32 y, s32 flag) {
+    char buf[0x10];
+    u32 m = (u32)time / 60 % 60;
+    u32 h = (u32)time / 3600;
+
+    if (h >= 1000) {
+        h = 999;
+    }
+    if (flag == 1) {
+        ((s32 (*)(char *, char *, s32, s32))func_0033FF08)(buf, D_00484AD8, h, m);
+    } else {
+        ((s32 (*)(char *, char *, s32, s32))func_0033FF08)(buf, D_00484AE8, h, m);
+    }
+    ((void (*)(char *, s32, s32, s32, s32, s32, s32))func_002102D0)(buf, x, y, 0x80, 0x80, 0x80, 0x80);
+}
 
 s32 func_0023C3A0(s32 arg0) {
     return ((s32 *)D_005410D0)[arg0 * 2];
@@ -109298,7 +109315,26 @@ void func_00255A90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00252D10(0x2A, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00255AB8);
+s32 func_00255AB8(void) {
+    s32 result = 0;
+    s32 *p;
+    s32 n;
+
+    func_00252D10(0x20, 1);
+    p = (s32 *)D_0037D338;
+    n = p[0];
+    if (n != 0) {
+        s64 d = p[0];
+        s64 total = p[1];
+
+        total *= 100;
+        result = func_00335700(total, d);
+        total -= result * n;
+        result *= 1000;
+        result |= (s32)func_00335700(total * 1000, d);
+    }
+    return result;
+}
 
 s32 func_00255B78(s32 a) {
     if (func_002533C0(1, 0) < 0) { *(s32 *)D_0037D330 = a;
@@ -113066,7 +113102,27 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002637E0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002638C8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00263AD0);
+typedef union { u128 q; u64 d[2]; u32 w[4]; } Qw_00263AD0;
+typedef struct { Qw_00263AD0 *start; Qw_00263AD0 *cur; s32 limit; } Pkt_00263AD0;
+
+extern char D_00486080[];
+extern char D_004860B0[];
+extern char D_004860C8[];
+
+void func_00263AD0(Pkt_00263AD0 *a) {
+    s32 n;
+    a->cur->d[0] = 0x1000000000008000UL;
+    a->cur->d[1] = 0;
+    a->cur++;
+    a->cur->q = 0x70000000;
+    a->cur++;
+    n = (u8 *)a->cur - (u8 *)a->start;
+    if (a->limit < n) {
+        func_0033ED50(D_00486080, D_004860B0, D_004860C8, 0x37);
+    }
+    a->start->q = 0;
+    a->start->w[0] = ((u32)n >> 4) - 2 | 0x10000000;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00263B90);
 
