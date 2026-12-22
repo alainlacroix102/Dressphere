@@ -78576,7 +78576,15 @@ s32 func_001FBFA0(s32 a, s32 b, u32 c) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001FC0D8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FC140);
+s32 func_001FC200(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 mode, s32 h, s32 *out1, s32 *out2, s32 last);
+
+s32 func_001FC140(s32 a) {
+    u8 *p = ((u8 *(*)())func_001C5200)(a);
+    s32 x = func_001FC200(a, a, 0, 0x19, 0x10, 0, 0, 1, 1, 0, 0, 0);
+    s32 y = func_001FC200(a, a, 0, 0x1A, 0x10, 0, 0, 1, 1, 0, 0, 0);
+    if (y < x) y = x;
+    return *(s32 *)(p + 0x414) = y;
+}
 
 extern s32 func_001FC828();
 
