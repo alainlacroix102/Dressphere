@@ -110852,7 +110852,113 @@ u32 func_003469B8(u8 *buf, u32 size, u32 count, NewlibFILE *fp) {
     return count;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00346AD8);
+s32 func_00346AD8(s32 a0, s32 *a1) {
+    NewlibFILE *fp = (NewlibFILE *)a0;
+    NewlibUio *uio = (NewlibUio *)a1;
+    register u32 len;
+    register u8 *p;
+    register NewlibIov *iov;
+    register s32 w, s;
+    u8 *nl;
+    s32 nlknown, nldist;
+
+    if ((len = uio->uio_resid) == 0)
+        return 0;
+    if (((fp->flags & 8) == 0 || fp->bf_base == 0) && func_003453B0(fp))
+        return -1;
+    iov = uio->uio_iov;
+    len = 0;
+    if (fp->flags & 2) {
+        do {
+            while (len == 0) {
+                p = (u8 *)iov->iov_base;
+                len = iov->iov_len;
+                iov++;
+            }
+            w = ((s32 (*)(void *, u8 *, s32))fp->write)(fp->cookie, p, len <= 0x400 ? len : 0x400);
+            if (w <= 0)
+                goto err;
+            p += w;
+            len -= w;
+        } while ((uio->uio_resid -= w) != 0);
+    } else if ((fp->flags & 1) == 0) {
+        do {
+            while (len == 0) {
+                p = (u8 *)iov->iov_base;
+                len = iov->iov_len;
+                iov++;
+            }
+            w = fp->w;
+            if (fp->flags & 0x200) {
+                if (len < w)
+                    w = len;
+                ((void *(*)(void *, void *, s32))func_0033EADC)(fp->p, p, w);
+                fp->w -= w;
+                fp->p += w;
+                w = len;
+            } else if (fp->p > fp->bf_base && len > w) {
+                ((void *(*)(void *, void *, s32))func_0033EADC)(fp->p, p, w);
+                fp->p += w;
+                if (func_0033CAE8(fp))
+                    goto err;
+            } else if (len >= (w = fp->bf_size)) {
+                w = ((s32 (*)(void *, u8 *, s32))fp->write)(fp->cookie, p, w);
+                if (w <= 0)
+                    goto err;
+            } else {
+                w = len;
+                ((void *(*)(void *, void *, s32))func_0033EADC)(fp->p, p, w);
+                fp->w -= w;
+                fp->p += w;
+            }
+            p += w;
+            len -= w;
+        } while ((uio->uio_resid -= w) != 0);
+    } else {
+        nlknown = 0;
+        do {
+            while (len == 0) {
+                nlknown = 0;
+                p = (u8 *)iov->iov_base;
+                len = iov->iov_len;
+                iov++;
+            }
+            if (!nlknown) {
+                nl = (u8 *)func_0033E8B8((char *)p, '\n', len);
+                nldist = nl ? nl + 1 - p : len + 1;
+                nlknown = 1;
+            }
+            s = len < nldist ? len : nldist;
+            w = fp->w + fp->bf_size;
+            if (fp->p > fp->bf_base && s > w) {
+                ((void *(*)(void *, void *, s32))func_0033EADC)(fp->p, p, w);
+                fp->p += w;
+                if (func_0033CAE8(fp))
+                    goto err;
+            } else if (s >= (w = fp->bf_size)) {
+                w = ((s32 (*)(void *, u8 *, s32))fp->write)(fp->cookie, p, w);
+                if (w <= 0)
+                    goto err;
+            } else {
+                w = s;
+                ((void *(*)(void *, void *, s32))func_0033EADC)(fp->p, p, w);
+                fp->w -= w;
+                fp->p += w;
+            }
+            if ((nldist -= w) == 0) {
+                if (func_0033CAE8(fp))
+                    goto err;
+                nlknown = 0;
+            }
+            p += w;
+            len -= w;
+        } while ((uio->uio_resid -= w) != 0);
+    }
+    return 0;
+err:
+    fp->flags |= 0x40;
+    return -1;
+}
 
 u8 *func_00346EB0(u8 *r, s32 cat, u8 *loc) {
     if (loc) { if (func_003404E8((s32)loc, (s32)D_00490198) && func_003404E8((s32)loc, (s32)D_00490188)) return 0;
