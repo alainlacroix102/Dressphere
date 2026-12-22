@@ -10167,7 +10167,77 @@ void func_0012E7D8(void) {
     l->x8 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012E888);
+typedef struct {
+    f32 x, y, z, w;
+} Vec_0012E888 __attribute__((aligned(16)));
+
+typedef union {
+    f32 m[4][4];
+    Vec_0012E888 r[4];
+} Mtx_0012E888;
+
+static inline void identity_0012E888(Mtx_0012E888 *d) {
+    d->m[0][2] = d->m[0][1] = d->m[0][3] = d->m[1][0] = d->m[1][3] = d->m[1][2] = d->m[2][3] = d->m[2][0] = d->m[2][1] = d->m[3][0] = d->m[3][1] = d->m[3][2] = 0.0f;
+    d->m[0][0] = d->m[1][1] = d->m[2][2] = d->m[3][3] = 1.0f;
+}
+
+static inline void transpose_0012E888(Mtx_0012E888 *d, Mtx_0012E888 *s) {
+    Mtx_0012E888 r;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            r.m[i][j] = s->m[j][i];
+        }
+    }
+    d->r[0] = r.r[0];
+    d->r[1] = r.r[1];
+    d->r[2] = r.r[2];
+    d->r[3] = r.r[3];
+}
+
+void func_0012E888(void *unused, f32 *v, f32 *from, f32 *to) {
+    Vec_0012E888 dir;
+    Vec_0012E888 loc;
+    Mtx_0012E888 rot;
+    Mtx_0012E888 inv;
+    f32 s;
+
+    dir.x = to[0] - from[0];
+    dir.y = 0.0f;
+    dir.z = to[2] - from[2];
+    dir.w = 1.0f;
+    s = 1.0f / sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+    dir.x *= s;
+    dir.y *= s;
+    dir.z *= s;
+    identity_0012E888(&rot);
+    rot.m[1][1] = 1.0f;
+    rot.m[1][2] = 0.0f;
+    rot.m[2][1] = 0.0f;
+    rot.m[0][1] = 0.0f;
+    rot.m[1][0] = 0.0f;
+    rot.m[2][2] = dir.x;
+    rot.m[0][0] = dir.x;
+    rot.m[2][0] = dir.z;
+    rot.m[0][2] = -dir.z;
+    loc.x = v[0] * rot.m[0][0] + v[1] * rot.m[1][0] + v[2] * rot.m[2][0];
+    loc.y = v[0] * rot.m[0][1] + v[1] * rot.m[1][1] + v[2] * rot.m[2][1];
+    loc.z = v[0] * rot.m[0][2] + v[1] * rot.m[1][2] + v[2] * rot.m[2][2];
+    transpose_0012E888(&inv, &rot);
+    loc.z = 0.0f;
+    while (1) {
+        v[0] = loc.x * inv.m[0][0] + loc.y * inv.m[1][0] + loc.z * inv.m[2][0];
+        v[1] = loc.x * inv.m[0][1] + loc.y * inv.m[1][1] + loc.z * inv.m[2][1];
+        v[2] = loc.x * inv.m[0][2] + loc.y * inv.m[1][2] + loc.z * inv.m[2][2];
+        if (!(-dir.z * v[0] + dir.x * v[2] <= 0.0f)) {
+            loc.z -= 1.0f;
+        } else {
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0012EB58);
 
@@ -109920,7 +109990,65 @@ s32 func_0030B420(u8 *a0, u8 *a1) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0030B5F0);
+s32 func_0030D560(f32 *, f32 *, f32 *, f32, f32 *, f32 *);
+
+void func_0030B5F0(s32 a, u8 *b, u8 *c) {
+    f32 va[4];
+    f32 vb[4];
+    f32 vc[4];
+    f32 vd[4];
+    f32 ve[4];
+    f32 k = 0.1f;
+    f32 nk = -k;
+    f32 z = 0.0f;
+    f32 y = z;
+    f32 x = z;
+    f32 px;
+    f32 py;
+    f32 h;
+    f32 r;
+    f32 len;
+    f32 q;
+    f32 h2;
+    f32 dist;
+    double d;
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        px = x;
+        py = y;
+        x = func_00203CF0(i) * k;
+        y = func_00203D18(i) * nk;
+        z = func_00203D40(i) * nk;
+    }
+    func_00320488(ve, a);
+    h = ve[1];
+    if (x == 0.0f) x = px;
+    func_00320488(va, c);
+    va[1] = ve[1];
+    func_00320488(vb, b);
+    vb[1] = ve[1];
+    if (((s32 (*)(f32 *, f32, f32 *, f32 *, f32 *, f32 *))func_0030D560)(ve, x, va, vb, vc, vd) == 1) {
+        len = func_0030D410(b, c);
+        q = func_0030D410((u8 *)vc, c) / len;
+        h2 = ((f32 *)b)[1] - ((f32 *)c)[1];
+        ((f32 *)b)[0] = vc[0];
+        ((f32 *)b)[1] = ((f32 *)c)[1] + h2 * q;
+        ((f32 *)b)[2] = vc[2];
+    }
+    d = px - x;
+    if (d < 0.0) d = 0.0 - d;
+    dist = d;
+    if (0.0f < dist) {
+        f32 t = func_0030D410(b, (u8 *)ve) - px;
+        r = t * ((z - h) / dist) + h;
+        if (t < 0.0f) r = h;
+    } else {
+        r = z;
+    }
+    r = func_00338E78(func_003385E8(func_0033A1C8(r), 0xC000000000000000));
+    if (r < ((f32 *)b)[1]) ((f32 *)b)[1] = r;
+    if (py < 0.0f && ((f32 *)b)[1] < py) ((f32 *)b)[1] = py;
+}
 
 void func_0030B8B0(void) {
     D_0046E944 = 1;
@@ -126829,7 +126957,76 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0034D568);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034D7A0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034DA10);
+extern s32 D_004784B0[];
+typedef struct { u8 a[0x1C]; u8 b[64]; } Msg_0034DA10;
+
+s32 func_0034DA10(s32 fd, void *buf, s32 size) {
+    u8 *s = D_005BDA80;
+    s32 sp[6];
+    s32 res[4];
+    s32 sema;
+    s32 v;
+    s32 flags;
+    s32 head;
+    s32 i;
+    s32 j;
+    s32 *p = (s32 *)func_0034C950(fd);
+    ((s32 (*)(s32))func_0034CDD0)(3);
+    if (D_00478530 == 0) { func_0034CE00();
+    return -1;
+    } if (p == 0 || p[1] == 0) { func_0034CE00();
+    return -9;
+    } flags = p[1];
+    *(s32 *)(s + 0xC) = p[0];
+    *(s32 *)(s + 0x2C) = ((u8 *)p - D_005BEB40) >> 4;
+    *(s32 *)(s + 0x14) = size;
+    *(void **)(s + 0x10) = buf;
+    sp[1] = 1;
+    sp[2] = 0;
+    sp[5] = 0;
+    sema = CreateSema(sp);
+    *(s32 **)(s + 4) = res;
+    *(s32 *)(s + 8) = 4;
+    *(s32 *)D_005BDA80 = sema;
+    if (flags & 0x8000) {
+        WaitSema(D_0047853C);
+        for (i = 0; i < 32; i++) {
+            if (((volatile s32 *)D_004784B0)[i] == -1) {
+                D_004784B0[i] = *(s32 *)s;
+                *(s32 *)s = -*(s32 *)s;
+                break;
+            }
+        }
+        SignalSema(D_0047853C);
+    }
+    if (((u32)buf & 0xF) == 0) {
+        head = 0;
+    } else {
+        head = (((u32)buf >> 4) << 4) + 0x10 - (s32)buf;
+    }
+    if (size < head) head = size;
+    if (!(flags & 0x20000000)) func_0034B858(buf, size);
+    buf = (void *)((u32)buf | 0x20000000);
+    *(s32 *)(s + 0x18) = head;
+    for (j = 0; j < head; j++) {
+        ((Msg_0034DA10 *)s)->b[j] = ((u8 *)buf)[j];
+    }
+    if (func_0034C148(D_005BED40, 3, 0, D_005BDA80, 0x30, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
+    func_0034CE00();
+    return -11;
+    }
+    v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
+    func_0034CE00();
+    if (v == 0) { DeleteSema(sema);
+    return -11;
+    }
+    if (flags & 0x8000) { DeleteSema(sema);
+    return 0;
+    }
+    WaitSema(sema);
+    DeleteSema(sema);
+    return res[0];
+}
 
 extern u8 D_005BE710[];
 extern s32 D_004784B0[];
