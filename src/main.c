@@ -185686,11 +185686,15 @@ void func_0034BB78(u8 *arg0) {
     *(u32 *)(arg0 + 0x10) &= 0xFFFFFFFE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034BB98);
+typedef struct { u8 b[64]; } Pk_0034BB98;
+typedef struct { u8 pad[0x14]; Pk_0034BB98 *buf; s32 num; u8 pad2[8]; s32 idx; } Q_0034BB98;
+u8 *func_0034BB98(u8 *p) {
+    Q_0034BB98 *q = (Q_0034BB98 *)p;
+    Pk_0034BB98 *r; s32 i = q->idx % q->num; r = &q->buf[i]; q->idx = i + 1; return (u8 *)r; }
 
 u8 *func_0034BBC8(u8 *p, s32 i) {
     u8 *r;
-    if (i < 0 || !(i < *(s32 *)(p + 0x20))) r = func_0034BB98();
+    if (i < 0 || !(i < *(s32 *)(p + 0x20))) r = ((u8 *(*)(void))func_0034BB98)();
     else r = *(u8 **)(p + 0x1C) + (i << 6);
     return r;
 }

@@ -10276,7 +10276,7 @@ void func_0034B908(s32);
 void func_0034BAA8(void);
 u8 *func_0034BAD0(u8 *);
 void func_0034BB78(u8 *);
-u8 *func_0034BB98(void);
+u8 *func_0034BB98();
 u8 *func_0034BBC8(u8 *, s32);
 void func_0034BC08(u8 *);
 s32 func_0034BD20(u8 *, s32, s32, s32, u32);
