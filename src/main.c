@@ -149551,7 +149551,58 @@ u8 *func_002A0210(u8 *a, u8 *p) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A04A0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A0550);
+u8 *func_002A0550(u8 *a, u8 *s) {
+    u8 *o = *(u8 **)(a + 0x220);
+    u8 *p;
+    u8 *q;
+    f32 t;
+    f32 y;
+
+    switch (*(s16 *)(a + 0x21A) & 0xF000) {
+    case 0:
+        p = func_00294A40(a + 0x300, o, *(s16 *)(s + 4));
+        q = func_00294A40(a + 0x300, o, *(s16 *)(s + 6));
+        y = 0.0f;
+        t = *(f32 *)((s32)o + (*(s16 *)(s + 2) << 2) + 0x30);
+        s += 8;
+        break;
+    case 0x1000:
+        p = func_00294A40(a + 0x300, o, *(s16 *)(s + 2));
+        q = func_00294A40(a + 0x300, o, *(s16 *)(s + 4));
+        {
+            u8 j = s[7];
+            u8 i = s[6];
+            t = *(f32 *)(o + i);
+        if (j) {
+            y = *(f32 *)(o + j) * 0.0625f;
+        } else {
+            y = 0.0f;
+        }
+        }
+        s += 8;
+        break;
+    }
+    __asm__ volatile(
+        "lui $2, 0x3980\n\t"
+        "mfc1 $3, %3\n\t"
+        "mfc1 $4, %4\n\t"
+        "qmtc2.ni $3, $vf20\n\t"
+        "qmtc2.ni $4, $vf21\n\t"
+        "lqc2 $vf22, 0x0(%1)\n\t"
+        "lqc2 $vf23, 0x0(%2)\n\t"
+        "qmtc2.ni $2, $vf31\n\t"
+        ".word 0x4BD6BFAC\n\t"
+        ".word 0x4BD4F798\n\t"
+        ".word 0x4BDFF798\n\t"
+        ".word 0x4BD6F7A8\n\t"
+        ".word 0x4A95F780\n\t"
+        "qmfc2.ni $2, $vf30\n\t"
+        "sd $2, 0x0(%0)\n\t"
+        "pextuw $2, $0, $2\n\t"
+        "sw $2, 0x8(%0)"
+        : : "r"(o + 0x90), "r"(p + 0x90), "r"(q + 0x90), "f"(t), "f"(y) : "$2", "$3", "$4", "memory");
+    return s;
+}
 
 typedef struct { u8 pad[0x18]; u8 x18; u8 pad19[7]; } Ent_002A06A8;
 
