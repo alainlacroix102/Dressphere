@@ -152312,7 +152312,26 @@ s32 func_002EA9A0(u32 n) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EA9F8);
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; s32 x10; s32 x14; s32 x18; } S_2EA9F8;
+static inline u32 Al_2EA9F8(u32 n, u32 a) {
+    u32 m = n % a;
+    if (m == 0) return n;
+    return n + a - m;
+}
+
+u8 *func_002EA9F8(s32 n) {
+    u8 *r = (u8 *)((S_2EA9F8 *)D_005AA4C0)->x4;
+    s32 sz = Al_2EA9F8(n, 0x40);
+    s32 a = ((S_2EA9F8 *)D_005AA4C0)->x14 + sz;
+    s32 b = ((S_2EA9F8 *)D_005AA4C0)->x4 + sz;
+    ((S_2EA9F8 *)D_005AA4C0)->x14 = a;
+    ((S_2EA9F8 *)D_005AA4C0)->x4 = b;
+    if (((S_2EA9F8 *)D_005AA4C0)->x8 == 0) {
+        ((S_2EA9F8 *)D_005AA4C0)->x8 = b;
+        ((S_2EA9F8 *)D_005AA4C0)->x18 = a;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002EAA60);
 
@@ -152576,9 +152595,24 @@ void func_002EB370(s32 a) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EB5A8);
+extern void func_002EBA68();
+void func_002EB5A8(s32 a, s32 b) {
+    u8 buf[0x40];
+    s32 *p;
+    func_002EF348(buf, a, b, 0);
+    p = func_002BCFF8(func_0023A048(), 4, 0x3C);
+    func_002EBA68(0, 0, buf, p, 0, 1, 0, 0, 0x48, 0);
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EB618);
+void func_002EB618(void) {
+    func_002EA838();
+    func_002ED708();
+    func_002ECC38(5);
+    func_002EBCC0(0x47, 0x20002);
+    func_002EC9C8(0, 0, 0x100, 0xD0, D_0046B690);
+    func_002EA878();
+    func_0031D4C8(0, 0);
+}
 
 extern u8 D_0046B9D8[];
 extern u8 D_0046B9E0[];
@@ -152715,7 +152749,15 @@ void func_002EBA68(s32 a, s32 b, s32 c, s32 *d, s32 *e, s32 f, s32 g, s32 h, s32
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002EBCC0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EBD48);
+typedef union { u64 d; u8 *p; } U_2EBD48;
+typedef struct { s32 x0; u8 *x4; u8 *p; } Spr_2EBD48;
+void func_002EBD48(s32 a) {
+    func_002EA7F0(a + 1);
+    ((Spr_2EBD48 *)0x70000000)->x4 = ((Spr_2EBD48 *)0x70000000)->p;
+    ((U_2EBD48 *)((Spr_2EBD48 *)0x70000000)->p)->d = (u64)(u32)a | ((u64)0x8000 << 45);
+    ((U_2EBD48 *)(((Spr_2EBD48 *)0x70000000)->p + 8))->d = 0xE;
+    ((Spr_2EBD48 *)0x70000000)->p += 0x10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002EBDB0);
 
