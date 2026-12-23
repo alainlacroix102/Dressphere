@@ -92533,7 +92533,14 @@ s32 func_00204FA8(u16 *a0, s32 a1, u16 *a2, s32 a3, s32 a4, s32 a5) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002050E0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00205220);
+s32 func_00205220(s32 a) {
+    u16 v = *(u16 *)(func_001C5200(a) + 0x40C);
+    s32 r = v & 1;
+    if ((v >> 1) & 1) {
+        r = 2;
+    }
+    return r;
+}
 
 s32 func_00205258(s32 a0, s32 a1) {
     u8 id = a0;
@@ -92798,7 +92805,16 @@ s32 func_00206070(u8 *arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00206090);
+s32 func_00206090(u8 *a) {
+    s32 r = 0;
+    if (a != 0) {
+        s32 n = a[0x19];
+        if (n > 0) {
+            r = a[(a[0x18] & 3) * 0x18 + 0x42];
+        }
+    }
+    return r;
+}
 
 void func_002060C8(void) {
 }
