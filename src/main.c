@@ -2072,7 +2072,32 @@ void func_00105BF0(s32 arg0) {
     D_00498368 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00105C00);
+typedef struct {
+    u32 mode;
+    u8 *crect;
+    u8 *caddr;
+    u8 *prect;
+    u8 *paddr;
+} Tim105C00;
+
+Tim105C00 *func_00105C00(Tim105C00 *tim) {
+    u8 *p = (u8 *)D_00498368;
+    s32 *hdr = (s32 *)p;
+    p += 8;
+    if (hdr[0] != 0x10) {
+        func_0012A1B8(D_004790A8);
+        func_00336D60(-1);
+    }
+    tim->mode = hdr[1];
+    if (hdr[1] & 8) {
+        tim->crect = p + 4;
+        tim->caddr = p + 0xC;
+        p += *(s32 *)p;
+    }
+    tim->prect = p + 4;
+    tim->paddr = p + 0xC;
+    return tim;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00105C88);
 
@@ -174456,7 +174481,70 @@ s32 func_0034BF78(u8 *cd, s32 req, u32 mode) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034C0B8);
+s32 func_00349F98(s32 tid);
+
+typedef struct SrvData_0034C0B8 SrvData_0034C0B8;
+
+typedef struct {
+    s32 threadId;
+    s32 active;
+    SrvData_0034C0B8 *link;
+    SrvData_0034C0B8 *start;
+    s32 end;
+} Queue_0034C0B8;
+
+struct SrvData_0034C0B8 {
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 pad10[0xC];
+    s32 unk1C;
+    void * unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    u8 pad38[0x4];
+    SrvData_0034C0B8 *next;
+    Queue_0034C0B8 *base;
+};
+
+typedef struct {
+    u8 pad0[0x10];
+    s32 unk10;
+    void * unk14;
+    u8 pad18[0x4];
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    SrvData_0034C0B8 *server;
+} Pkt_0034C0B8;
+
+void func_0034C0B8(Pkt_0034C0B8 *request) {
+    SrvData_0034C0B8 *server = request->server;
+    Queue_0034C0B8 *base = server->base;
+
+    if (base->start == 0) {
+        base->start = server;
+    } else {
+        ((SrvData_0034C0B8 *)base->end)->next = server;
+    }
+    base->end = (s32)server;
+    server->unk20 = (void *)request->unk14;
+    server->unk1C = (s32)request->unk1C;
+    server->unk24 = request->unk20;
+    server->unkC = request->unk24;
+    server->unk28 = request->unk28;
+    server->unk2C = request->unk2C;
+    server->unk30 = request->unk30;
+    server->unk34 = request->unk10;
+    if (base->threadId >= 0 && base->active == 0) {
+        func_00349F98(base->threadId);
+    }
+}
 
 typedef struct F34C148Pkt {
     u8 pad0[0x14]; struct F34C148Pkt *self; s32 rpcid; struct F34C148Cd *cd; s32 rpc; s32 ssize; s32 recv; s32 rsize; s32 mode; s32 server;
