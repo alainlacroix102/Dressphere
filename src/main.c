@@ -149405,7 +149405,18 @@ void func_002B9470(void) {
     func_002BB730(0x30);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B9500);
+void func_002B9500(void) {
+    u64 *p = (u64 *)func_002BB5F8(0x100);
+    p[0] = 0x70000002;
+    p[2] = 0x1000000000008001;
+    p[3] = 0xE;
+    p[4] = 0;
+    p[5] = 0x3F;
+    func_0031D4C8(0, 0);
+    func_0031E940(D_00404BDC, (s32)p | 0x80000000);
+    func_0031D4C8(0, 0);
+    func_002BB730(0x100);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B9588);
 
@@ -149757,7 +149768,10 @@ void func_002BAF10(void) {
     func_003209E8((f32 *)D_00405240, 512.0f, 0.8f, 0.87285f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BAF80);
+void func_002BAF80(void) {
+    loop:
+    if (*(volatile s32 *)0x1000A000 & 0x100) goto loop;
+}
 
 void func_002BAFA8(void) {
     D_00453B70[0] = 0;
@@ -149768,7 +149782,11 @@ void func_002BAFA8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BAFC8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BB048);
+s32 func_002BB048(void) {
+    s32 x = D_00404BC0;
+    x += 0xF0000;
+    return x - 0x60000;
+}
 
 void func_002BB068(void) {
 }
@@ -149981,7 +149999,23 @@ void func_002BB350(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BB5F8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BB6A8);
+extern u8 D_00488820[];
+s32 func_002BB6A8(s32 a) {
+    s32 n = D_00405300;
+    if (n < 0x1F) {
+        s32 *p = &D_00588790[n];
+        s32 top = *p;
+        s32 d = top - a;
+        if (d >= *(s32 *)(D_00588540 + n * 4)) {
+            n++;
+            D_00405300 = n;
+            D_00588790[n] = top;
+            return d;
+        }
+    }
+    func_0034B160(D_00488820);
+    *(s32 *)0 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BB730);
 
@@ -150063,7 +150097,15 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002BBBE8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BBC28);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BBC98);
+void func_002BBC98(u8 *o, s32 a, s32 b, s32 c) {
+    u16 x = a;
+    u16 y = b;
+    __asm__ volatile ("sq $0, 0x0(%0)" : : "r" (o) : "memory");
+    *(u16 *)(o + 0) = x;
+    *(u16 *)(o + 2) = y;
+    *(u16 *)(o + 4) = c;
+    *(u16 *)(o + 6) = 0xFFFF;
+}
 
 void func_002BBCC0(u8 *p, s32 b, s32 c0) {
     u16 c = c0;
