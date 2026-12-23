@@ -94891,7 +94891,129 @@ void func_00221B18(void) {
     D_0053CFE0 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00221BD8);
+typedef struct { u8 id; u8 f1; u8 f2; u8 f3; } E_00221BD8;
+typedef struct { s32 n; s32 n2; } G_00221BD8;
+extern s32 D_0053CFE0;
+typedef struct { s32 a[16]; s32 b[16]; } S_00221BD8;
+
+void func_00221BD8(void) {
+    E_00221BD8 list[31];
+    s32 i;
+    s32 j;
+    s32 k;
+    u16 *p;
+    s32 count;
+    s32 best;
+    s32 flag;
+
+    D_0053CFE0 = 0;
+    p = ((u16 *(*)(s32, s32, s32 *))func_00227DA8)(0, 0x12, &D_0053CF58);
+    for (i = 0; i < D_0053CF58; i++) {
+        D_0053CF60[i] = p[i];
+        D_0053CFE0 |= 1 << p[i];
+    }
+    p = ((u16 *(*)(s32, s32, s32 *))func_00227DA8)(0, 0x14, &((G_00221BD8 *)&D_0053CF58)->n2);
+    for (i = 0; i < ((G_00221BD8 *)&D_0053CF58)->n2; i++) {
+        ((S_00221BD8 *)D_0053CF60)->b[i] = p[i];
+        D_0053CFE0 |= 1 << p[i];
+    }
+    D_0053D108 = 0xFF;
+    count = 0;
+    best = 0xFF;
+    flag = 0;
+    if (D_0037C350 > 0) {
+        for (i = 0; i < D_0037C350; i++) {
+            for (j = 0; j < D_0053D10C; j++) {
+                if (((s16 *)D_0053D0C8)[i] == D_0053D048[j * 4]) {
+                    (D_0053D048 + 1)[j * 4] = 0;
+                    break;
+                }
+            }
+        }
+        D_0037C350 = 0;
+    }
+    for (i = 0; i < 31; i++) {
+        list[i].id = 0xFF;
+        list[i].f1 = 0;
+        list[i].f2 = 0;
+    }
+    for (i = 0; i < 31; i++) {
+        E_00221BD8 *e = &((E_00221BD8 *)D_0053D048)[i];
+        if (e->f1 == 1 || e->f2 == 1) {
+            s32 f = e->f2;
+            list[count] = *e;
+            if (f == 1) best = count;
+            count++;
+        }
+    }
+    if (best == 0xFF && count > 0) {
+        list[0].f2 = 1;
+        D_0053D108 = list[0].id;
+        flag = 1;
+        D_0053D110 = 0;
+        goto done;
+    } else if (best == 0xFF) {
+        D_0053D108 = best;
+        flag = 0;
+        D_0053D110 = 0;
+        goto done;
+    } else if (list[best].f1 == 1) {
+        D_0053D108 = list[best].id;
+        if (D_0053D110 == 1 && count >= 2) {
+            for (i = 1; i < count; i++) {
+                k = (best + i) % count;
+                if (list[k].f1 == 1) {
+                    list[k].f2 = 1;
+                    flag = 1;
+                    D_0053D108 = list[k].id;
+                    list[best].f2 = 0;
+                    break;
+                }
+            }
+        }
+    } else if (count >= 2) {
+        for (i = 1; i < count; i++) {
+            k = (best + i) % count;
+            if (list[k].f1 == 1) {
+                list[k].f2 = 1;
+                flag = 1;
+                D_0053D108 = list[k].id;
+                list[best].f2 = 0;
+                break;
+            }
+        }
+    } else {
+        D_0053D108 = 0xFF;
+        flag = 0;
+        D_0053D110 = 0;
+    }
+done:
+    best = 0; /* dead store: keeps best live past the 0xFF constant so it is stored from best's register */
+    D_0053D110 = 0;
+    for (i = 0; i < 31; i++) {
+        ((E_00221BD8 *)D_0053D048)[i].id = 0xFF;
+        ((E_00221BD8 *)D_0053D048)[i].f1 = 0;
+        ((E_00221BD8 *)D_0053D048)[i].f2 = 0;
+    }
+    D_0053D10C = 0;
+    for (i = 0; i < 31; i++) {
+        if (list[i].f1 == 1) {
+            ((E_00221BD8 *)D_0053D048)[D_0053D10C++] = list[i];
+        }
+    }
+    D_0037C8F2 = D_0053D108;
+    if (D_0053D108 == 0xFF) func_00222BC8();
+    if (flag == 1) {
+        func_00222BC8();
+        func_002221C8(D_0053D108);
+        func_00223190(0);
+    }
+    if (D_0053D108 == 0xFF || D_0053D1A4 == 0) {
+        func_001F7090(0);
+    } else {
+        func_001F7090(1);
+    }
+}
 
 typedef struct {
     u8 id;
