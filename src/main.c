@@ -6988,7 +6988,12 @@ s32 func_001149F0(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00114A20);
+extern u8 D_00479C10[];
+void func_00114A20(void) {
+    if ((*(volatile s32 *)&D_00499838) >= 4 || (*(volatile s32 *)&D_0049983C) != 0) {
+        func_0012A1B8(D_00479C10, (*(volatile s32 *)&D_00499838), (*(volatile s32 *)&D_0049983C));
+    }
+}
 
 void func_00114A60(void) {
     u64 *p = (u64 *)func_00114630();
