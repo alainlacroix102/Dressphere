@@ -57736,7 +57736,29 @@ void func_001A17C8(void) {
     t_0019E818(v, v, v);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A17F8);
+extern s32 D_00366490;
+static inline void scale_001A17F8(f32 *d, void *s, s32 k) {
+    __asm__ __volatile__("lqc2 $vf31, 0x0(%1)\n\tqmtc2.ni %2, $vf30\n\t.word 0x4BDEFFD8\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s), "r"(k) : "memory");
+}
+static inline s32 get_cur_001A17F8(void) {
+ s32 e;
+ if (D_00366490 && (e = *(s32 *)D_00366490) != 0) e = ((s32 *)e)[2]; else e = 0;
+ return e;
+}
+void func_001BC568(u8 *, u8 *, u8 *, u8 *, f32);
+void func_001A17F8(f32 *m, u8 *b, u8 *c, u8 *d, f32 e) {
+    f32 v0[4] __attribute__((aligned(16)));
+    f32 v1[4] __attribute__((aligned(16)));
+    s32 k = *(s32 *)(get_cur_001A17F8() + 0xFC);
+    scale_001A17F8(v0, b, k);
+    scale_001A17F8(v1, c, k);
+    func_001BC568((u8 *)m, (u8 *)v0, (u8 *)v1, d, e);
+}
+f32 func_001A1890(f32 *, s32, f32, f32 *, f32, f32);
+f32 func_001A1868(f32 *m, f32 fov) {
+    f32 r = func_001A1890(m, 1, fov, 0, 0.0f, 0.0f);
+    return r;
+}
 
 static inline s32 *get_mgr_001A1890(void) {
     s32 *r;
@@ -127972,7 +127994,19 @@ void func_00258778(u8 *p) {
     } D_005568C4 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002587F8);
+static inline void scaleRow_002587F8(u8 *v, f32 s) {
+    __asm__ __volatile__("qmtc2.ni %1, $vf9\n\tlqc2 $vf10, 0x0(%0)\n\t.word 0x4BC95298\n\tsqc2 $vf10, 0x0(%0)" : : "r"(v), "r"(s) : "memory");
+}
+void func_002587F8(u8 *a) {
+    u8 *m = D_00556620;
+    ((void (*)(u8 *, u8 *))func_0025E7F0)(m, a + 0x50);
+    scaleRow_002587F8(m, *(f32 *)(a + 0x60));
+    scaleRow_002587F8(m + 0x10, *(f32 *)(a + 0x64));
+    scaleRow_002587F8(m + 0x20, *(f32 *)(a + 0x68));
+    *(f32 *)(m + 0x30) = *(f32 *)(a + 0x40);
+    *(f32 *)(m + 0x34) = *(f32 *)(a + 0x44);
+    *(f32 *)(m + 0x38) = *(f32 *)(a + 0x48);
+}
 
 void func_002588A0(void) {
     func_00320210(D_005566A0, D_00556660, D_00556620);
@@ -137866,7 +137900,28 @@ void func_00280AB0(u8 *a, s32 x, u8 *b) {
     func_00320210(p, D_00556760, p);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00280B68);
+static inline void scaleRow_00280B68(u8 *v, f32 s) {
+    __asm__ __volatile__("qmtc2.ni %1, $vf9\n\tlqc2 $vf10, 0x0(%0)\n\t.word 0x4BC95298\n\tsqc2 $vf10, 0x0(%0)" : : "r"(v), "r"(s) : "memory");
+}
+void func_00280B68(u8 *a, s32 b, u8 *c) {
+    s32 *t = *(s32 **)(c + 0xC);
+    f32 *tr = (f32 *)(a + (t[0] + 0xA0));
+    u8 *q = a + (t[1] + 0xA0);
+    f32 *s = (f32 *)(a + (t[2] + 0xA0));
+    u8 *m = a + (t[3] + 0xA0);
+    func_0025EE80(m, (s32 *)q);
+    scaleRow_00280B68(m, s[0]);
+    scaleRow_00280B68(m + 0x10, s[1]);
+    scaleRow_00280B68(m + 0x20, s[2]);
+    *(f32 *)(m + 0x30) = tr[0];
+    *(f32 *)(m + 0x34) = tr[1];
+    *(f32 *)(m + 0x38) = tr[2];
+    func_00320500(a + 0x10);
+    *(f32 *)(a + 0x10) = s[0];
+    *(f32 *)(a + 0x24) = s[1];
+    *(f32 *)(a + 0x38) = s[2];
+    func_00320488(a + 0x40, m + 0x30);
+}
 
 void func_00280C70(u8 *a, s32 x, u8 *b) {
     u8 unused[16];
@@ -179157,7 +179212,56 @@ s32 func_0031F238(void) {
     return r & 0xFFFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F248);
+s32 func_0031F088();
+s32 func_0031F248(u8 *a) {
+    s32 v;
+    if (((s32 (*)(u8 *))func_0031F088)(a)) return 0;
+    __asm__("cfc2.ni %0, $vi16" : "=r"(v));
+    *(s32 *)(a + 0x200) = v;
+    __asm__("cfc2.ni %0, $vi17" : "=r"(v));
+    *(s32 *)(a + 0x204) = v;
+    __asm__("cfc2.ni %0, $vi18" : "=r"(v));
+    *(s32 *)(a + 0x208) = v;
+    __asm__("cfc2.ni %0, $vi20" : "=r"(v));
+    *(s32 *)(a + 0x20c) = v;
+    __asm__("cfc2.ni %0, $vi21" : "=r"(v));
+    *(s32 *)(a + 0x210) = v;
+    __asm__("cfc2.ni %0, $vi22" : "=r"(v));
+    *(s32 *)(a + 0x214) = v;
+    __asm__("cfc2.ni %0, $vi0" : "=r"(v));
+    *(s16 *)(a + 0x218) = v;
+    __asm__("cfc2.ni %0, $vi1" : "=r"(v));
+    *(s16 *)(a + 0x21a) = v;
+    __asm__("cfc2.ni %0, $vi2" : "=r"(v));
+    *(s16 *)(a + 0x21c) = v;
+    __asm__("cfc2.ni %0, $vi3" : "=r"(v));
+    *(s16 *)(a + 0x21e) = v;
+    __asm__("cfc2.ni %0, $vi4" : "=r"(v));
+    *(s16 *)(a + 0x220) = v;
+    __asm__("cfc2.ni %0, $vi5" : "=r"(v));
+    *(s16 *)(a + 0x222) = v;
+    __asm__("cfc2.ni %0, $vi6" : "=r"(v));
+    *(s16 *)(a + 0x224) = v;
+    __asm__("cfc2.ni %0, $vi7" : "=r"(v));
+    *(s16 *)(a + 0x226) = v;
+    __asm__("cfc2.ni %0, $vi8" : "=r"(v));
+    *(s16 *)(a + 0x228) = v;
+    __asm__("cfc2.ni %0, $vi9" : "=r"(v));
+    *(s16 *)(a + 0x22a) = v;
+    __asm__("cfc2.ni %0, $vi10" : "=r"(v));
+    *(s16 *)(a + 0x22c) = v;
+    __asm__("cfc2.ni %0, $vi11" : "=r"(v));
+    *(s16 *)(a + 0x22e) = v;
+    __asm__("cfc2.ni %0, $vi12" : "=r"(v));
+    *(s16 *)(a + 0x230) = v;
+    __asm__("cfc2.ni %0, $vi13" : "=r"(v));
+    *(s16 *)(a + 0x232) = v;
+    __asm__("cfc2.ni %0, $vi14" : "=r"(v));
+    *(s16 *)(a + 0x234) = v;
+    __asm__("cfc2.ni %0, $vi15" : "=r"(v));
+    *(s16 *)(a + 0x236) = v;
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031F328);
 
@@ -179817,7 +179921,13 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00320D40);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00320D70);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00320D88);
+u32 func_00320D88(f32 *p) {
+    u32 r;
+    __asm__ __volatile__("vsub.xyzw $vf4xyzw, $vf0xyzw, $vf0xyzw");
+    __asm__ __volatile__(".set noreorder\n\tlqc2 $vf7, 0x0(%0)\n\tqmtc2.ni %1, $vf6\n\tctc2.ni $0, $vi16\n\tvsub.xyw $vf5xyw, $vf7xyw, $vf4xyw\n\tvsub.xy $vf5xy, $vf6xy, $vf7xy\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\t.set reorder" : : "r"(p), "r"(0x4580000045800000UL));
+    __asm__ __volatile__("cfc2.ni %0, $vi16" : "=r"(r));
+    return r & 0xC0;
+}
 
 long func_00320DD0(void *a, void *b, void *c) {
     long r;
