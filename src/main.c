@@ -135087,7 +135087,12 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00275978);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002759A0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002759D8);
+/* .word: vmul.xy $vf10, $vf10, $vf10; vaddx.y $vf10, $vf10, $vf10x */
+f32 func_002759D8(void *a) {
+    f32 r;
+    __asm__ __volatile__(".set noreorder\n\tlqc2 $vf10, 0x0(%1)\n\t.word 0x4B8A52AA\n\t.word 0x4A8A5280\n\t.word 0x4A8A03BD\n\tvwaitq\n\tcfc2.ni $2, $vi22\n\tmtc1 $2, %0\n\t.set reorder" : "=f"(r) : "r"(a) : "$2");
+    return r;
+}
 
 s32 func_00275A00(s32 arg0, s32 arg1) {
     s32 b[4];
@@ -179917,7 +179922,10 @@ void func_00320D20(f32 *arg0, f32 *arg1) {
     arg0[2] = arg1[2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00320D40);
+/* .word: vmove.w $vf9, $vf4; vaddw.x $vf7, $vf0, $vf0w; vsub.x $vf8, $vf7, $vf6; vmulax.xyz ACC, $vf4, $vf6x; vmaddx.xyz $vf9, $vf5, $vf8x */
+void func_00320D40(f32 *d, f32 *a, f32 *b, f32 t) {
+    __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.set noreorder\n\tmfc1 $8, %3\n\tqmtc2.ni $8, $vf6\n\t.word 0x4A29233C\n\t.set reorder\n\t.word 0x4B0001C3\n\t.word 0x4B063A2C\n\t.word 0x4BC621BC\n\t.word 0x4BC82A48\n\tsqc2 $vf9, 0x0(%0)" : : "r"(d), "r"(a), "r"(b), "f"(t) : "$8", "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00320D70);
 
