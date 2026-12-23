@@ -105669,7 +105669,14 @@ void func_0022D768(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0022DDA0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0022E4C8);
+void func_0022E4C8(void) {
+    u8 *p = (u8 *)&D_0053F270;
+    func_0033EBE0((s32)p, 0, 0x50);
+    D_0053F270 = 0;
+    *(s32 *)(p + 4) = 0;
+    D_0053F2C0 = 0;
+    D_0053F2C4 = 4;
+}
 
 typedef struct {
     s32 mode;
@@ -106027,7 +106034,11 @@ void func_0022F608(s32 i) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0022F790);
+typedef struct { s32 unk0; s32 unk4; u8 pad[0x48]; } E22F790;
+extern E22F790 D_0053F318_22F790[] __asm__("D_0053F318");
+void func_0022F790(s32 a) {
+    D_0053F318_22F790[a].unk4 = 4;
+}
 
 void func_0022F7B0(void) {
     func_0033EBE0((s32)D_0053F300, 0, 0x18);
