@@ -177155,12 +177155,37 @@ u8 *func_0033A250(u8 *p, s32 *out) {
     return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033A2A0);
+typedef struct { u32 length; s32 cie_delta; s32 pc_begin; } F_0033A2A0;
+typedef struct { F_0033A2A0 **array; u32 count; } V_0033A2A0;
+
+static inline s32 cmp_0033A2A0(F_0033A2A0 *x, F_0033A2A0 *y) {
+    return x->pc_begin - y->pc_begin;
+}
+
+void func_0033A2A0(V_0033A2A0 *v1, V_0033A2A0 *v2) {
+    u32 i1, i2;
+    F_0033A2A0 *f2;
+
+    i2 = v2->count;
+    if (i2 > 0) {
+        i1 = v1->count;
+        do {
+            i2--;
+            f2 = v2->array[i2];
+            while (i1 > 0 && cmp_0033A2A0(v1->array[i1 - 1], f2) > 0) {
+                v1->array[i1 + i2] = v1->array[i1 - 1];
+                i1--;
+            }
+            v1->array[i1 + i2] = f2;
+        } while (i2 > 0);
+        v1->count += v2->count;
+    }
+}
+__asm__(".balign 16");
 
 typedef struct { u32 length; s32 cie_delta; u8 *pc_begin; u32 pc_range; } Fde_0033A3A0;
 void func_0033C8D8(void) __attribute__((noreturn));
 void func_0033B0C0();
-void func_0033A2A0(void);
 
 static inline s32 cmp_0033A3A0(Fde_0033A3A0 *x, Fde_0033A3A0 *y) {
     return (s32)x->pc_begin - (s32)y->pc_begin;
