@@ -145104,7 +145104,12 @@ s32 func_002A7A80(s32 a, s32 idx, s32 *o1, s32 *o2, s32 *o3) {
     return idx;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A7E00);
+void func_002A7E00(void *a, s32 b, s32 i, s32 j, s32 k, u8 *out) {
+    u128 *t = (u128 *)func_00111AC0((void *)func_00111A88(a, b));
+    __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r" (out), "r" (t + i) : "$2", "memory");
+    __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x10(%0)" : : "r" (out), "r" (t + j) : "$2", "memory");
+    __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x20(%0)" : : "r" (out), "r" (t + k) : "$2", "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A7E88);
 
