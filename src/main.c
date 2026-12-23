@@ -175530,7 +175530,16 @@ void func_00316BE8(f32 *out, f32 *a, f32 *b, f32 t) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00316E90);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00316F38);
+extern void func_002BDBC0(u8 *, u8 *, u8 *, u8 *);
+f32 func_00316F38(f32 *a, f32 *b, f32 *c) {
+    f32 v[4] __attribute__((aligned(16)));
+    __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\tlqc2 $vf6, 0x0(%3)\n\t.word 0x4BC531EC /* vsub.xyz $vf7, $vf6, $vf5 */\n\t.word 0x4BC42A2C /* vsub.xyz $vf8, $vf5, $vf4 */\n\t.word 0x4BC73A6A /* vmul.xyz $vf9, $vf7, $vf7 */\n\t.word 0x4B094A41 /* vaddy.x $vf9, $vf9, $vf9y */\n\t.word 0x4B094A42 /* vaddz.x $vf9, $vf9, $vf9z */\n\tsqc2 $vf9, 0x0(%0)" : : "r"(v), "r"(a), "r"(b), "r"(c) : "memory");
+    if (0.0f <= v[0]) {
+        __asm__ volatile(".word 0x4A6903BC /* vdiv Q, $vf0w, $vf9x */\n\t.word 0x4BC83A6A /* vmul.xyz $vf9, $vf7, $vf8 */\n\t.word 0x4B094A41 /* vaddy.x $vf9, $vf9, $vf9y */\n\t.word 0x4B094A42 /* vaddz.x $vf9, $vf9, $vf9z */\n\tvwaitq\n\t.word 0x4B004A5C /* vmulq.x $vf9, $vf9, Q */\n\t.word 0x4B09026C /* vsub.x $vf9, $vf0, $vf9 */\n\t.word 0x4B004A57 /* vminiw.x $vf9, $vf9, $vf0w */\n\t.word 0x4B004A50 /* vmaxx.x $vf9, $vf9, $vf0x */\n\tsqc2 $vf9, 0x0(%0)" : : "r"(v) : "memory");
+        return v[0];
+    }
+    return 0.0f;
+}
 
 f32 func_00316FB0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
     return a * d + c * f + e * b - a * f - c * b - e * d;
