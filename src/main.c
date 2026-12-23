@@ -165077,7 +165077,16 @@ s32 func_003120A0(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003120A8);
+void func_003120A8(s32 a) {
+    s32 i;
+    s32 j;
+    if (a) {
+        for (i = 0; i < 4; i++) {
+            for (j = 0; j < 0x80; j++) ((u8 (*)[0x80])D_0046F5A8)[i][j] = 0;
+        }
+    }
+}
+__asm__(".balign 8");
 
 void func_00312108(u32 a) {
     struct S8_00312108 buf = *(struct S8_00312108 *)&D_0048BAB0;
@@ -165563,7 +165572,13 @@ void func_003134F8(void) {
     func_0033ED50(D_0048BDE8, id, st[6]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00313540);
+void func_00313540(Thr_003135A8 *t) {
+    while (1) {
+        s32 *p = (s32 *)t;
+        WaitSema((&D_005B2778)[p[8]]);
+        if ((&D_005B2780)[p[8]]) ((void (*)(void))(&D_005B2780)[p[8]])();
+    }
+}
 
 void func_003135A8(void) {
     s32 i;
