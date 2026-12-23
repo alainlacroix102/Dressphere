@@ -9977,7 +9977,71 @@ s32 func_00120E18(void) {
     return D_0049A3B0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00120E28);
+typedef struct {
+    u8 pad0[4];
+    u16 x4;
+    u8 pad6[2];
+    u16 x8;
+    u8 padA[2];
+    u16 xC;
+    u8 padE[2];
+    u16 x10;
+    u8 pad12[2];
+    u8 *x14;
+    u8 *x18;
+    u8 *x1C;
+    s32 x20;
+} Hdr120E28;
+
+typedef struct {
+    u8 b[0x70];
+} Elem120E28;
+
+void func_00120B90();
+void func_00120BE8();
+
+void func_00120E28(u8 *a) {
+    Hdr120E28 *h = *(Hdr120E28 **)(*(u8 **)(a + 0x1E0) + 0x14);
+    Elem120E28 *e;
+    Elem120E28 *f;
+    u8 *buf;
+    s32 i;
+    s32 sum;
+    u16 n;
+    if (h == 0) return;
+    if (h->x10 < 0x1029) return;
+    buf = *(u8 **)(a + 0x708);
+    if (buf == 0) return;
+    i = h->x4 * 32;
+    e = (Elem120E28 *)(buf + i);
+    *(u8 **)(a + 0x70C) = buf;
+    n = h->x8;
+    *(Elem120E28 **)&D_0049A3A4 = e;
+    f = e + n;
+    *(Elem120E28 **)&D_0049A3A0 = f;
+    *(s32 *)(a + 0x718) = (s32)f;
+    *(s32 *)(a + 0x710) = (s32)e;
+    *(u16 *)(a + 0x714) = h->x8;
+    *(u16 *)(a + 0x71C) = h->xC;
+    *(s32 *)(a + 0x720) = h->x4;
+    sum = 0;
+    for (i = 0; i < h->x8; i++) {
+        ((void (*)(u8 *, u8 *))func_00120B90)(h->x18 + i * 8, (u8 *)(D_0049A3A4 + i * 0x70));
+        sum += *(u16 *)(D_0049A3A4 + i * 0x70 + 0x66);
+    }
+    *(u16 *)(a + 0x716) = sum;
+    sum = 0;
+    for (i = 0; i < h->xC; i++) {
+        func_00120B50((u16 *)(h->x1C + i * 16), (u8 *)(D_0049A3A0 + i * 0x70));
+        sum += *(u16 *)(D_0049A3A0 + i * 0x70 + 0x66);
+    }
+    *(u16 *)(a + 0x71E) = sum;
+    for (i = 0; i < h->x4; i++) {
+        ((void (*)(u8 *, u8 *))func_00120BE8)(h->x14 + i * 16, buf + i * 32);
+    }
+    if (*(s8 *)(a + 0x734)) func_00121720((s32)a, 1);
+    if (h->x10 >= 0x1126) *(s32 *)(a + 0x728) = h->x20;
+}
 
 s32 func_00121008(u8 *a) {
     u8 *p;
