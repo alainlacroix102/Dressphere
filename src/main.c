@@ -110143,7 +110143,13 @@ void func_00238F68(void) {
     } while (i >= 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00238FD8);
+void func_00238FD8(u8 *a) {
+    u64 x = *(u64 *)(a + 0x10) + ((u64)0x8000 << 31);
+    u64 y = *(u64 *)(a + 0x18);
+    *(volatile u64 *)0x12000090 = x;
+    y |= 0x8000000;
+    *(volatile u64 *)0x120000A0 = y;
+}
 
 typedef struct {
     u64 pmode;
