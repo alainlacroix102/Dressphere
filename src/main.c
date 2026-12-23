@@ -150258,7 +150258,11 @@ void func_002BC738(s32 a, s32 b) {
     if (d[0x10] || d[0x14]) func_207E750(a, b);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BC768);
+extern void func_207E768(s32);
+void func_002BC768(s32 a) {
+    s8 *d = (s8 *)D_005892A0;
+    if (d[0x10] || d[0x14]) func_207E768(a);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BC798);
 
