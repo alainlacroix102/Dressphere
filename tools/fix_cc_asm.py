@@ -251,7 +251,29 @@ def no_mfc1_nop(lines):
     return out
 
 
+def no_c2_nop(lines):
+    """`cfc2` whose result the next instruction reads, and `mfc1` feeding a `qmtc2`:
+    gas adds a COP move hazard nop; the original has none (the R5900 interlocks)."""
+    out, i = [], 0
+    while i < len(lines):
+        m = re.match(r"\s+(cfc2\.ni|mfc1)\s+(\$\w+),", lines[i])
+        if m:
+            j = i + 1
+            while j < len(lines) and (lines[j].strip().startswith("#") or is_label(lines[j])):
+                j += 1
+            u = re.match(r"\s+([a-z][\w.]*)\s+([^#]+)", lines[j]) if j < len(lines) else None
+            if (u and re.search(re.escape(m.group(2)) + r"\b", u.group(2))
+                    and (m.group(1) == "cfc2.ni" or u.group(1) == "qmtc2.ni")):
+                out += ["\t.set\tnoreorder"] + lines[i:j + 1] + ["\t.set\treorder"]
+                i = j + 1
+                continue
+        out.append(lines[i])
+        i += 1
+    return out
+
+
 def no_fcmp_nop(lines):
+    lines = no_c2_nop(lines)
     out, i, noreorder = [], 0, False
     while i < len(lines):
         s = lines[i].strip()

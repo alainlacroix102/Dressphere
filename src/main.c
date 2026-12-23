@@ -178904,9 +178904,20 @@ s32 func_0031F070(u32 *arg0, u32 arg1) {
     return (old >> 8) & 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F088);
+// needs fix_cc_asm rule no_c2_nop (see agent report)
+s32 func_0031F088(void) {
+    s32 r;
+    __asm__ volatile("cfc2.ni %0, $vi29" : "=r"(r));
+    return (r & 0xF) == 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F0A0);
+// needs fix_cc_asm rule no_c2_nop (see agent report)
+void func_0031F0A0(void) {
+    s32 r;
+    __asm__ volatile("cfc2.ni %0, $vi28" : "=r"(r));
+    r |= 2;
+    __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(r));
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031F0B8);
 
