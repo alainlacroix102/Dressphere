@@ -119081,7 +119081,139 @@ s32 func_00256F98(s32 a, s32 *b) {
     return buf;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002570D0);
+/* func_002570D0: MATCH (try_c 1/1, all 76 relocations checked). */
+
+extern u8 D_00556510[];
+extern u8 D_004857B0[];
+extern u8 D_004857C0[];
+extern u8 *D_00497498;
+s32 func_0034DCD0(s32, s32, void *);
+s32 func_00172A88(s32, s32, s32, u8 *, s32);
+
+void func_002570D0(void) {
+    u8 mode[16];
+    s32 st;
+    s32 i;
+    u8 *c = func_00172340();
+    u8 *tmp = (u8 *)func_001722B8();
+    E_005B7EC0 *e;
+    u8 *info;
+    s32 fd;
+    s32 n;
+    s32 sec;
+    s32 len;
+    u8 *path;
+
+    for (i = 0; i < 0x40; i++) {
+        e = &D_005B7EC0[i];
+        if (e->x31 == 0) {
+            continue;
+        }
+        if (*(s8 *)&e->x32 != 0) {
+            func_00172350(i);
+            continue;
+        }
+        *(s32 *)(c + 0x74) = i;
+        *(s32 *)(c + 0x70) = 1;
+        info = (u8 *)func_001756D8(e->x28, e->x8);
+        if (info != 0) {
+            ((s32 (*)(u8 *, u8 *, ...))func_0033FF08)(D_00556510, D_004857B0, info + 0x24);
+            fd = func_0034D160((s32)D_00556510, 0x8001);
+            if (fd < 0) {
+                func_0033ED50(D_004857C0, D_00556510);
+                __asm__ volatile("break 0");
+            }
+            while (func_0034DCD0(fd, 1, &st), st != 0) func_00175C50(1);
+            ((s32 (*)(s32, s32, s32))func_0034D568)(fd, *(s32 *)(info + 0xC), 0);
+            while (func_0034DCD0(fd, 1, &st), st != 0) func_00175C50(1);
+            FlushCache(0);
+            func_0034D7A0(fd, e->x4, *(s32 *)(info + 0x10));
+            while (func_0034DCD0(fd, 1, &st), st != 0) func_00175C50(1);
+            func_0034D3E8(fd);
+            FlushCache(0);
+        } else if (D_00473A58 != 0) {
+            n = e->x2C;
+            if (*(s8 *)&e->x33 != 0 && (u32)e->x0 < (u32)n) {
+                n = e->x0 + 5;
+                sec = n / 0x800;
+                if (sec != 0 && n > 0) {
+                    func_00172A88(e->x1C, n, e->x4, mode, e->x28);
+                    len = sec << 11;
+                    n -= len;
+                    FlushCache(0);
+                    func_0033EA2C(e->x4, (u8 *)e->x4 + 5, len);
+                    func_00172A88(e->x1C + sec, 0x800, (s32)tmp, mode, e->x28);
+                    FlushCache(0);
+                    func_0033EA2C(e->x4 + len, tmp, n - 5);
+                } else {
+                    func_00172A88(e->x1C, 0x800, (s32)tmp, mode, e->x28);
+                    FlushCache(0);
+                    func_0033EA2C(e->x4, tmp + 5, n - 5);
+                }
+            } else {
+                sec = n / 0x800;
+                if (sec != 0) {
+                    func_00172A88(e->x1C, e->x2C, e->x4, mode, e->x28);
+                    len = (u16)n & 0x7FF;
+                    if (len != 0) {
+                        func_00172A88(e->x1C + sec, 0x800, (s32)tmp, mode, e->x28);
+                        goto part;
+                    }
+                    FlushCache(0);
+                } else {
+                    func_00172A88(e->x1C, 0x800, (s32)tmp, mode, e->x28);
+                part:
+                    len = n & 0x7FF;
+                    FlushCache(0);
+                    func_0033EA2C(e->x4 + n - len, tmp, len);
+                }
+                if (*(s8 *)&e->x33 != 0) {
+                    if (((s8 *)func_001306A0())[0x10] != 0) {
+                        while (*(volatile u8 *)&D_0035F50C) func_00175C50(1);
+                        {
+                            s32 one = 1;
+                            D_0035F50C = one;
+                            D_00497498 = (u8 *)e;
+                        }
+                        ((s32 (*)(void))func_00313328)();
+                        while (*(volatile u8 *)&D_0035F50C) func_00175C50(1);
+                    } else {
+                        func_00172E20((u8 *)e);
+                        goto none;
+                    }
+                } else {
+                none:
+                    n = e->x2C;
+                }
+            }
+        } else if (e->x1C != 0) {
+            path = (u8 *)(i * 0x80);
+            path = path + (s32)D_005B8EC0;
+            *(s32 *)(c + 0x5C) = func_0034D160((s32)path, 1);
+            func_00256E40(*(s32 *)(c + 0x5C), path);
+            ((s32 (*)(s32, s32, s32))func_0034D568)(*(s32 *)(c + 0x5C), e->x1C << 11, 0);
+            FlushCache(0);
+            func_0034D7A0(*(s32 *)(c + 0x5C), e->x4, e->x0);
+            func_0034D3E8(*(s32 *)(c + 0x5C));
+            FlushCache(0);
+        } else {
+            path = (u8 *)(i * 0x80);
+            path = path + (s32)D_005B8EC0;
+            *(s32 *)(c + 0x5C) = func_0034D160((s32)path, 0x8001);
+            func_00256E40(*(s32 *)(c + 0x5C), path);
+            FlushCache(0);
+            func_0034D7A0(*(s32 *)(c + 0x5C), e->x4, e->x0);
+            while (func_0034DCD0(*(s32 *)(c + 0x5C), 1, &st), st != 0) func_00175C50(1);
+            func_0034D3E8(*(s32 *)(c + 0x5C));
+            FlushCache(0);
+        }
+        if (e->x20 != 0) func_00172FF0((u8 *)e);
+        *(s32 *)(c + 0x70) = 0;
+        *(s32 *)(c + 0x74) = -1;
+        *(s32 *)(c + 0x5C) = -1;
+        e->x31 = 0;
+    }
+}
 
 void func_00257628(u8 *a0, s32 a1) {
     u8 buf[0x80];
