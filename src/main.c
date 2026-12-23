@@ -143875,7 +143875,13 @@ loop:
     func_002BB730(0x1800);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002AD7E0);
+s32 func_002AD7E0(void) {
+    if (func_001BEAD8() != 0) {
+        if ((u32)(func_001BEAF8() - 0x030800E2) < 4) return 1;
+        return 3;
+    }
+    return 1;
+}
 
 typedef struct { u8 pad[0x360]; s32 obj[16]; } Obj002AD830;
 s32 func_00292768();
@@ -143994,7 +144000,24 @@ u8 *func_002ADB78(u8 *a, u8 *b) {
     } return b;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002ADC70);
+u8 *func_002ADC70(u8 *o, u8 *p) {
+    s32 len = *(s16 *)(p + 4);
+    s32 t = *(s16 *)(o + 0x21A) & 0xF000;
+    u8 *d = *(u8 **)(o + 0x220);
+    s32 v = *(s16 *)(p + 2);
+    u8 *q = p + len;
+    switch (t) {
+    case 0x1000:
+        *(u16 *)(d + 0xA8) = v;
+        *(u8 **)(d + 0xAC) = q;
+        d[0xBB] = 0xB;
+        func_00294978(o + 0x300, *(s16 *)(o + 0x214));
+        break;
+    case 0:
+        break;
+    }
+    return p + 6;
+}
 
 extern u16 D_00588630;
 extern u8 D_0058861E;
