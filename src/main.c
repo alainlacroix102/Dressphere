@@ -153746,9 +153746,27 @@ void func_002EEE68(u64 tex, Uv_002EEE68 *uv, Xyz_002EEE68 *pos, s32 alpha) {
     ((Spr_002F62D8 *)0x70000000)->x8 = (s32)p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EEFC8);
+typedef union { u64 d; u8 *p; } U_2EEFC8;
+typedef struct { s32 x0; s32 x4; u8 *p; } Spr_2EEFC8;
+void func_002EEFC8(u64 v) {
+    ((U_2EEFC8 *)((Spr_2EEFC8 *)0x70000000)->p)->d = 0x1400000000000001;
+    ((U_2EEFC8 *)(((Spr_2EEFC8 *)0x70000000)->p + 8))->d = 0;
+    ((Spr_2EEFC8 *)0x70000000)->p += 0x10;
+    ((U_2EEFC8 *)((Spr_2EEFC8 *)0x70000000)->p)->d = v;
+    ((U_2EEFC8 *)(((Spr_2EEFC8 *)0x70000000)->p + 8))->d = 0;
+    ((Spr_2EEFC8 *)0x70000000)->p += 0x10;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EF010);
+typedef union { u64 d; u8 *p; } U_2EF010;
+typedef struct { s32 x0; s32 x4; u8 *p; } Spr_2EF010;
+void func_002EF010(s64 a, u64 b) {
+    ((U_2EF010 *)((Spr_2EF010 *)0x70000000)->p)->d = 0x2400000000000001;
+    ((U_2EF010 *)(((Spr_2EF010 *)0x70000000)->p + 8))->d = 0x60;
+    ((Spr_2EF010 *)0x70000000)->p += 0x10;
+    ((U_2EF010 *)((Spr_2EF010 *)0x70000000)->p)->d = a;
+    ((U_2EF010 *)(((Spr_2EF010 *)0x70000000)->p + 8))->d = b;
+    ((Spr_2EF010 *)0x70000000)->p += 0x10;
+}
 
 void func_002EF060(void *a, s32 b, s32 c) {
     f32 v[4];
