@@ -162045,7 +162045,15 @@ s32 func_00308B48(s32 a) {
 }
 __asm__(".balign 8");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00308BA8);
+s32 func_00308B48(s32);
+s32 func_00308BA8(s8 *p, s32 n) {
+    s32 c = 0;
+    s32 i;
+    for (i = 0; i < n; i++) {
+        if (func_00308B48(p[i])) c++;
+    }
+    return c;
+}
 
 s8 *func_001E2F80(s32, s32 *);
 s32 func_00308B48(s32);
