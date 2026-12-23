@@ -163447,7 +163447,11 @@ f32 func_0030D0F0(u8 *pos, s32 a1, s32 a2, u8 *from, u8 *to, s32 skip, s8 *arg6,
     return sum;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0030D358);
+f32 func_0030D358(f32 a) {
+    if (a > 3.14159265f) a -= 6.28318531f;
+    if (a < -3.14159265f) a += 6.28318531f;
+    return a;
+}
 
 f32 func_0030D3B0(u8 *a, u8 *b) {
     f32 t[4];
@@ -163976,7 +163980,21 @@ s32 func_0030EAA0(u8 *p, s32 *a1, s32 a2) {
     } return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0030EB00);
+extern char D_0048AD68[];
+s32 func_0030EB00(u8 *a, s32 *b) {
+    u8 buf[0x10];
+    u32 v = *(u32 *)(a + 8);
+    if (((v >> 12) & 0xF) == 1) {
+        u8 *p = (u8 *)func_0030FEC8(1, v & 0xFFF, buf);
+        if (p[0x2B]) {
+            *b = p[0x2B];
+            func_0033ED50(D_0048AD68);
+            return 1;
+        }
+    }
+    return 0;
+}
+__asm__(".balign 8");
 
 s32 func_0030EB70(u8 *p, s32 *a1, s32 a2) {
     if (((*(u32 *)(p + 0x60) >> 5) & 1) && func_0030E878(a2)) { *a1 <<= 1;
