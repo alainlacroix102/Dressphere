@@ -49076,7 +49076,24 @@ void func_00188FC0(s32 a, u8 *p) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00189000);
+typedef struct { u8 dir : 1; u8 pad1 : 1; u8 mod : 2; u8 asp : 2; u8 tte : 1; u8 tie : 1; } DmaChcr_00189000;
+extern s32 func_0031EA18(s32 ch, u32 *tag, s32 qwc);
+
+void func_00189000(s32 a, s32 b) {
+    volatile DmaChcr_00189000 *p;
+
+    func_00114AC8();
+    func_0031D4C8(0, 0);
+    p = (volatile DmaChcr_00189000 *)func_0031E5F0(2);
+    func_0031EE90((s32)p, 0, 0x100);
+    p->dir = 1;
+    p->tte = 1;
+    p->tie = 0;
+    p->mod = 0;
+    FlushCache(0);
+    func_0031EA18((s32)p, (u32 *)a, b);
+    func_0031D4C8(0, 0);
+}
 
 void func_001890B8(u8 *p) {
     s32 v = *(s32 *)(p + 0x27630);
