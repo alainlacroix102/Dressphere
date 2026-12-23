@@ -159914,7 +159914,13 @@ s32 func_002FE940(s32 id) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FEA18);
+typedef struct { u8 p0[0x10]; s32 v; u8 pad2[0x24]; } E_2FEA18;
+typedef struct { u8 pad[0x42C4]; E_2FEA18 e[1]; } S_2FEA18;
+s32 func_002FEA18(s32 a) {
+    s32 *r = (s32 *)func_00304140(a);
+    if (r != 0) return ((S_2FEA18 *)D_0046C7B0)->e[*r].v;
+    return -1;
+}
 
 s32 func_002FEA60(void) {
     return 0;
