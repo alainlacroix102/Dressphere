@@ -138216,7 +138216,22 @@ void func_0029A1A8(s32 id) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029A210);
+void func_0029A210(void) {
+    u8 *p = D_00455A00;
+    s32 i;
+    for (i = 0; i < 0x200; i++, p += 0x20) {
+        *(s32 *)p = -1;
+        p[8] = 1;
+        *(s32 *)(p + 0xC) = 0;
+        p[0x10] = 0;
+        p[9] = 1;
+        p[0x1B] = 0;
+        p[0x18] = 0;
+        p[0x1C] = 0xFF;
+        p[0x1D] = 0;
+        p[0x1E] = 0;
+    }
+}
 
 typedef struct {
     u32 w0;
@@ -138319,9 +138334,27 @@ u8 *func_0029A550(void) {
     } return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029A5A0);
+s32 func_0029A5A0(void) {
+    u8 *p = D_00455A00;
+    s32 n = 0;
+    s32 i;
+    for (i = 0; i < 0x200; i++, p += 0x20) {
+        if (*(s32 *)p != -1) n += *(u32 *)(p + 4) > 0x1AFFFFF;
+    }
+    return n;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029A5E8);
+typedef unsigned int u128_29A5E8 __attribute__((mode(TI)));
+s32 func_0029A5E8(u8 *a) {
+    u128_29A5E8 *p;
+    *(u16 *)(a + 0x218) = 0;
+    p = *(u128_29A5E8 **)(a + 0x220);
+    *(u16 *)(a + 0x214) = 0;
+    *p = 0;
+    a[0x210] = 1;
+    func_0029A628(*(u16 *)((u8 *)p + 0x14));
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0029A628);
 
@@ -138771,7 +138804,15 @@ void func_0029ADC0(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029BBE8);
+s32 func_0029BBE8(void) {
+    s32 base = func_001BE388() != 0 ? 0 : 0x20;
+    s32 n = 0;
+    s32 i;
+    for (i = 0; i < 0xD0; i++) {
+        if (D_00459A00[base + i] != 0) n++;
+    }
+    return n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0029BC48);
 
