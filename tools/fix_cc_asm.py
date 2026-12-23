@@ -664,7 +664,8 @@ def expand_lid(lines):
 # func_00340D20 (newlib _strtod_r): the original assembler padded its two backward
 # `goto ovfl` branches as short loops (4 and 3 nops); cc1 and modern gas do not.
 # (preceding instruction, branch, nops)
-PAD_BEFORE_BRANCH = {"func_00340D20": [(r"sltu\t\$2,\$2,\$18$", r"bne\t\$2,\$0,", 4),
+PAD_BEFORE_BRANCH = {"func_00291BC8": [(r"#nop$", r"bnel\t\$3,\$0,", 2)],
+                     "func_00340D20": [(r"sltu\t\$2,\$2,\$18$", r"bne\t\$2,\$0,", 4),
                                        (r"dli\t\$2,0x7fefffffffffffff\b", r"beq\t\$22,\$2,", 3)]}
 
 

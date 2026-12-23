@@ -133488,7 +133488,82 @@ void func_00291648(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00291B70);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00291BC8);
+/* MATCH only with a tools/fix_cc_asm.py PAD_BEFORE_BRANCH entry (2 short-loop nops), see tryp.py / fix_cc_asm_pad.py:
+ * "func_00291BC8": [(r"#nop$", r"bnel\t\$3,\$0,", 2)], */
+
+typedef struct {
+    s32 start;
+    s32 end;
+    s16 prev;
+    s16 next;
+    s32 padC;
+} Blk_00291BC8;
+
+typedef struct {
+    u8 pad0[0x7FFC];
+    s16 count;
+    s16 used;
+} Hdr291BC8;
+
+extern char D_004866D0[];
+
+static inline Hdr291BC8 *hdr291BC8(s32 base) {
+    return (Hdr291BC8 *)(base - 0x8000);
+}
+
+u8 *func_00291BC8(s32 top, s32 size) {
+    Hdr291BC8 *h;
+    Blk_00291BC8 *p;
+    Blk_00291BC8 *q;
+    s32 next;
+    s32 cur;
+    s32 start;
+    s32 i;
+
+    size = (size + 0xF) & 0x0FFFFFF0;
+    h = hdr291BC8(top);
+    p = (Blk_00291BC8 *)(top - 0x10);
+    while (1) {
+        next = p->next;
+        if (next != 0) {
+            q = (Blk_00291BC8 *)(top - next * 16);
+            if (q->start - p->end >= size) {
+                start = p->end;
+                cur = (top - (s32)p) / 16;
+                goto got;
+            }
+            p = q;
+        } else {
+            cur = (top - (s32)p) / 16;
+            start = p->end;
+            if ((u32)(start + size) >= (u32)top) {
+                func_0034B160(D_004866D0);
+                *(s32 *)next = 0;
+            }
+            break;
+        }
+    }
+got:
+    for (i = 2; 1; i++) {
+        p = (Blk_00291BC8 *)(top - i * 16);
+        if (p->prev == 0) {
+            p->next = next;
+            p->end = start + size;
+            p->prev = cur;
+            p->start = start;
+            p = (Blk_00291BC8 *)(top - cur * 16);
+            p->next = i;
+            if (next != 0) {
+                p = (Blk_00291BC8 *)(top - next * 16);
+                p->prev = i;
+            }
+            if (hdr291BC8(top)->count < i) h->count = i;
+            hdr291BC8(top)->used++;
+            return (u8 *)start;
+        }
+    }
+}
+__asm__(".balign 8");
 
 typedef struct {
     s32 id;
