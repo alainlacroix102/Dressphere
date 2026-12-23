@@ -10321,7 +10321,7 @@ s32 func_0034F6C0(s32);
 s32 func_0034F918(u8 *, s32, s32, s32, s32, s32);
 s32 func_0034FB48(s8 *a, s8 *b);
 s32 func_0034FD28(s8 *name, void *buf, u32 size);
-void func_0034FEF0(void);
+s32 func_0034FEF0(void);
 s32 func_0034FF78(s32);
 s32 func_0034FFE8(s32, s32, s32);
 s32 func_00350068(s32);
