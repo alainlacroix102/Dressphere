@@ -68952,7 +68952,15 @@ s32 func_001DA010(s32 a, s32 b, f32 t) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DA080);
+f32 func_001DA080(s32 a, s32 b) {
+    f32 v0[4];
+    f32 v1[4];
+    f32 s;
+    s = func_00200ED8(0, a, ((u8 *(*)())func_001C5200)(a), 0, b, (s32 *)v1, 0);
+    func_001C7CA8(a, (s32)v0);
+    func_001BBDE8(v0, v0, v1);
+    return func_001BBCD0(v0) - s;
+}
 
 f32 func_001DA108(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     if (arg4) *arg4 = 0;
@@ -69032,7 +69040,29 @@ void func_001DA690(s32 arg0) {
     func_00200DB0(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DA698);
+typedef struct {
+    u8 pad0[0x560];
+    u8 unk560[0x32];
+    u8 unk592;
+    u8 unk593;
+    u8 pad594[0x78];
+    s32 unk60C;
+    s32 unk610;
+    s32 unk614;
+} Chr001DA698;
+
+void func_001DA698(s32 id, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+    Chr001DA698 *chr = ((Chr001DA698 *(*)(s32))func_001C5200)(id & 0xFF);
+
+    chr->unk592 = a1;
+    chr->unk60C = a2;
+    chr->unk593 = a3;
+    chr->unk610 = a4;
+    chr->unk614 = a5;
+    if (a6 != 0) {
+        __asm__ volatile("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r"(chr->unk560), "r"(a6) : "$8", "memory");
+    }
+}
 
 s32 func_001DA720(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     u8 id = a0;
