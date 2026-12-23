@@ -56330,7 +56330,77 @@ void func_0019BF20(u8 *data, s32 count, s32 mode) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019C130);
+extern u32 D_00366310[];
+extern u32 D_00366320[];
+typedef struct { u32 a; u32 b; u32 c; u32 d; } Q_0019C130;
+typedef struct { s64 d[0x13B10 / 8]; } B_0019C130;
+
+static inline void ad_0019C130(Q_0019C130 *p, u64 data, u32 reg) {
+    p->a = data & 0xFFFFFFFF;
+    p->b = data >> 32;
+    p->c = reg;
+    p->d = 0;
+}
+
+void func_0019C130(u8 *p, s32 data, s32 n, s32 mode) {
+    u32 addr;
+    u32 *tbl;
+    s32 i;
+    s32 j;
+    s32 k;
+    Q_0019C130 *q;
+    switch (*(u32 *)(p + 0x27EB8)) {
+    case 2:
+        addr = 0xB4000;
+        tbl = D_00366310;
+        D_005185A4 = 0x20;
+        break;
+    case 3:
+        addr = 0x18000;
+        tbl = D_00366320;
+        D_005185A4 = 0x20;
+        break;
+    case 4:
+        addr = 0x82000;
+        tbl = D_00366320;
+        D_005185A4 = 0x10;
+        break;
+    default:
+        addr = 0xB4000;
+        tbl = D_00366310;
+        break;
+    }
+    q = (Q_0019C130 *)p;
+    q->a = 0; q->b = 0; q->c = 0; q->d = (n * 0x46) | 0x51000000;
+    j = 0;
+    for (i = 0; i < 0x48; i++) {
+        if (i == D_005185A4) addr = 0xB8000;
+        q = (Q_0019C130 *)(p + (i * 0x460 + 0x10));
+        ((u32 *)q)[0] = 4; ((u32 *)q)[1] = 0x10030000; ((u32 *)q)[2] = 0xE; ((u32 *)q)[3] = 0; q++;
+        if ((u32)i < (u32)D_005185A4) {
+            ad_0019C130(q++, ((u64)((addr >> 6) + (tbl[j++] >> 6)) << 32) | ((u64)1 << 48), 0x50);
+            if ((u32)j >= 4) {
+                j = 0;
+                addr += 0x800;
+            }
+        } else {
+            ad_0019C130(q++, ((u64)(addr >> 6) << 32) | ((u64)1 << 48), 0x50);
+            addr += 0x100;
+        }
+        ad_0019C130(q++, 0, 0x51);
+        ad_0019C130(q++, 0x1000000010L, 0x52);
+        ad_0019C130(q++, 0, 0x53);
+        q->a = 0x8040; q->b = 0x8000000; q->c = 0; q->d = 0; q++;
+        if (data) {
+            for (k = 0; k < 0x40; k++) {
+                Q_0019C130 *s = (Q_0019C130 *)data; q->a = s->a; q->b = s->b; q->c = s->c; q->d = s->d; q++; data += 0x10;
+            }
+        }
+    }
+    *(s32 *)(p + 0x13B10) = n * 0x46 + 1;
+    *(B_0019C130 *)(p + 0x13B20) = *(B_0019C130 *)p;
+    *(s32 *)(p + 0x27634) = *(s32 *)(p + 0x13B10);
+}
 
 typedef struct { s32 a,b,c,d; } Q_19C490;
 typedef struct { u8 pad[0x60]; Q_19C490 q[0x40]; } E_19C490;
