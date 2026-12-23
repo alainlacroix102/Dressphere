@@ -172887,10 +172887,374 @@ s32 func_00340CD0(u8 *s, s32 c) {
     } return (s32)((s8)*s != ch ? last : s);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00340D20);
+/* 1/1 match ONLY with fix_cc_asm.patch (7 short-loop nops the original assembler added).
+   Needs in functions.h: double func_00340D20(u8 *, s8 *, s8 **);
+   __fixdfdi = 0x003512D0; in config/linker_script_extra.ld,
+   and in func_00341C20: s32 r = ((s32 (*)(s32, s32, s32))func_00340D20)(D_0047785C, arg0, arg1); */
+
+extern const double D_00490278[];
+extern const double D_004902A0[];
+double func_00347B98(double);
+double func_00340D20(u8 *ptr, s8 *s00, s8 **se) {
+    s32 bb2, bb5, bbe, bd2, bd5, bbbits, bs2, c, dsign, e1, esign, i, j, k, nd, nd0, nf, nz, nz0, sign;
+    s64 e;
+    s8 *s, *s0, *s1;
+    double aadj, aadj1, adj;
+    ieee_double_shape_type rv, rv0;
+    s64 L;
+    u32 y;
+    u64 z;
+    Bigint *bb, *bb1, *bd, *bd0, *bs, *delta;
+
+    sign = nz0 = nz = 0;
+    rv.value = 0.;
+    for (s = s00; ; s++) switch (*s) {
+    case '-':
+        sign = 1;
+    case '+':
+        if (*++s != '\0') goto break2;
+    case 0:
+        goto ret0;
+    case '\t': case '\n': case '\v': case '\f': case '\r':
+    case ' ':
+        continue;
+    default:
+        goto break2;
+    }
+break2:
+    if (*s == '0') {
+        nz0 = 1;
+        while (*++s == '0') ;
+        if (!*s) goto ret;
+    }
+    s0 = s;
+    y = z = 0;
+    for (nd = nf = 0; (c = *s) >= '0' && c <= '9'; nd++, s++)
+        if (nd < 9)
+            y = 10 * y + c - '0';
+        else if (nd < 16)
+            z = 10 * z + c - '0';
+    nd0 = nd;
+    if (c == '.') {
+        c = *++s;
+        if (!nd) {
+            for (; c == '0'; c = *++s)
+                nz++;
+            if (c > '0' && c <= '9') {
+                s0 = s;
+                nf += nz;
+                nz = 0;
+                goto have_dig;
+            }
+            goto dig_done;
+        }
+        for (; c >= '0' && c <= '9'; c = *++s) {
+have_dig:
+            nz++;
+            if (c -= '0') {
+                nf += nz;
+                for (i = 1; i < nz; i++)
+                    if (nd++ < 9)
+                        y *= 10;
+                    else if (nd <= 15 + 1)
+                        z *= 10;
+                if (nd++ < 9)
+                    y = 10 * y + c;
+                else if (nd <= 15 + 1)
+                    z = 10 * z + c;
+                nz = 0;
+            }
+        }
+    }
+dig_done:
+    e = 0;
+    if (c == 'e' || c == 'E') {
+        if (!nd && !nz && !nz0) {
+ret0:
+            s = s00;
+            goto ret;
+        }
+        esign = 0;
+        s00 = s;
+        switch (c = *++s) {
+        case '-':
+            esign = 1;
+        case '+':
+            c = *++s;
+        }
+        if (c >= '0' && c <= '9') {
+            while (c == '0')
+                c = *++s;
+            if (c > '0' && c <= '9') {
+                e = c - '0';
+                s1 = s;
+                while ((c = *++s) >= '0' && c <= '9')
+                    e = 10 * e + c - '0';
+                if (s - s1 > 8)
+                    e = 9999999L;
+                if (esign)
+                    e = -e;
+            } else
+                e = 0;
+        } else
+            s = s00;
+    }
+    if (!nd) {
+        if (!nz && !nz0)
+            s = s00;
+        goto ret;
+    }
+    e1 = e -= nf;
+
+    if (!nd0)
+        nd0 = nd;
+    k = nd < 15 + 1 ? nd : 15 + 1;
+    rv.value = y;
+    if (k > 9)
+        rv.value = D_004901B0[k - 9] * rv.value + z;
+    bd0 = 0;
+    if (nd <= 15) {
+        if (!e)
+            goto ret;
+        if (e > 0) {
+            if (e <= 22) {
+                rv.value *= D_004901B0[e];
+                goto ret;
+            }
+            i = 15 - nd;
+            if (e <= 22 + i) {
+                e -= i;
+                rv.value *= D_004901B0[i];
+                rv.value *= D_004901B0[e];
+                goto ret;
+            }
+        } else if (e >= -22) {
+            rv.value /= D_004901B0[-e];
+            goto ret;
+        }
+    }
+    e1 += nd - k;
+
+    if (e1 > 0) {
+        if ((i = e1 & 15) != 0)
+            rv.value *= D_004901B0[i];
+        if (e1 &= ~15) {
+            if (e1 > 308) {
+ovfl:
+                *(s32 *)ptr = 34;
+                rv.value = D_0048E6C0;
+                if (bd0)
+                    goto retfree;
+                goto ret;
+            }
+            if (e1 >>= 4) {
+                for (j = 0; e1 > 1; j++, e1 >>= 1)
+                    if (e1 & 1)
+                        rv.value *= D_00490278[j];
+                rv.parts.msw -= 53 * 0x100000;
+                rv.value *= D_00490278[j];
+                if ((z = rv.parts.msw & 0x7ff00000) > 0x100000 * (1024 + 1023 - 53))
+                    goto ovfl;
+                if (z > 0x100000 * (1024 + 1023 - 1 - 53)) {
+                    rv.parts.msw = 0x7fefffff;
+                    rv.parts.lsw = 0xffffffff;
+                } else
+                    rv.parts.msw += 53 * 0x100000;
+            }
+        }
+    } else if (e1 < 0) {
+        e1 = -e1;
+        if ((i = e1 & 15) != 0)
+            rv.value /= D_004901B0[i];
+        if (e1 &= ~15) {
+            e1 >>= 4;
+            if (e1 >= 1 << 5)
+                goto undfl;
+            for (j = 0; e1 > 1; j++, e1 >>= 1)
+                if (e1 & 1)
+                    rv.value *= D_004902A0[j];
+            rv0.value = rv.value;
+            rv.value *= D_004902A0[j];
+            if (!rv.value) {
+                rv.value = 2. * rv0.value;
+                rv.value *= D_004902A0[j];
+                if (!rv.value) {
+undfl:
+                    rv.value = 0.;
+                    *(s32 *)ptr = 34;
+                    if (bd0)
+                        goto retfree;
+                    goto ret;
+                }
+                rv.parts.msw = 0;
+                rv.parts.lsw = 1;
+            }
+        }
+    }
+
+    bd0 = (Bigint *)func_00347230(ptr, s0, nd0, nd, y);
+
+    while (1) {
+        goto top;
+lt:
+        delta = (Bigint *)func_00347828(ptr, (u8 *)delta, 1);
+        if (func_003479A0((u8 *)delta, (u8 *)bs) > 0)
+            goto drop_down;
+        goto retfree;
+ge:
+        if (i == 0) {
+            if (dsign) {
+                if ((rv.parts.msw & 0xfffff) == 0xfffff && rv.parts.lsw == 0xffffffff) {
+                    rv.parts.msw = (rv.parts.msw & 0x7ff00000) + 0x100000;
+                    rv.parts.lsw = 0;
+                    break;
+                }
+            } else if (!(rv.parts.msw & 0xfffff) && !rv.parts.lsw) {
+drop_down:
+                L = (rv.parts.msw & 0x7ff00000) - 0x100000;
+                rv.parts.msw = L | 0xfffff;
+                rv.parts.lsw = 0xffffffff;
+                break;
+            }
+            if (!(rv.parts.lsw & 1))
+                break;
+            if (dsign)
+                rv.value += func_00347B98(rv.value);
+            else {
+                rv.value -= func_00347B98(rv.value);
+                if (!rv.value)
+                    goto undfl;
+            }
+            break;
+        }
+        if ((aadj = ((double (*)(u8 *, u8 *))func_00347F30)((u8 *)delta, (u8 *)bs)) <= 2.) {
+            if (dsign)
+                aadj = aadj1 = 1.;
+            else if (rv.parts.lsw || rv.parts.msw & 0xfffff) {
+                if (rv.parts.lsw == 1 && !rv.parts.msw)
+                    goto undfl;
+                aadj = 1.;
+                aadj1 = -1.;
+            } else {
+                if (aadj < 2. / 2)
+                    aadj = 1. / 2;
+                else
+                    aadj *= 0.5;
+                aadj1 = -aadj;
+            }
+        } else {
+            aadj *= 0.5;
+            aadj1 = dsign ? aadj : -aadj;
+        }
+        y = rv.parts.msw & 0x7ff00000;
+
+        if (y == 0x100000 * (1024 + 1023 - 1)) {
+            rv0.value = rv.value;
+            rv.parts.msw -= 53 * 0x100000;
+            adj = aadj1 * func_00347B98(rv.value);
+            rv.value += adj;
+            if ((rv.parts.msw & 0x7ff00000) >= 0x100000 * (1024 + 1023 - 53)) {
+                if (rv0.parts.msw == 0x7fefffff && rv0.parts.lsw == 0xffffffff)
+                    goto ovfl;
+                rv.parts.msw = 0x7fefffff;
+                rv.parts.lsw = 0xffffffff;
+                goto cont;
+            } else
+                rv.parts.msw += 53 * 0x100000;
+        } else {
+            if (y <= (53 - 1) * 0x100000 && aadj >= 1.) {
+                aadj1 = (double)(s32)(aadj + 0.5);
+                if (!dsign)
+                    aadj1 = -aadj1;
+            }
+            adj = aadj1 * func_00347B98(rv.value);
+            rv.value += adj;
+        }
+        z = rv.parts.msw & 0x7ff00000;
+        if (y == z) {
+            L = aadj;
+            aadj -= L;
+            if (dsign || rv.parts.lsw || rv.parts.msw & 0xfffff) {
+                if (aadj < .4999999 || aadj > .5000001)
+                    break;
+            } else if (aadj < .4999999 / 2)
+                break;
+        }
+cont:
+        func_003470E8(ptr, (s32 *)bb);
+        func_003470E8(ptr, (s32 *)bd);
+        func_003470E8(ptr, (s32 *)bs);
+        func_003470E8(ptr, (s32 *)delta);
+top:
+        bd = (Bigint *)func_00347040(ptr, bd0->k);
+        ((void (*)(void *, void *, s32))func_0033EA2C)(&bd->sign, &bd0->sign, bd0->wds * sizeof(s32) + 2 * sizeof(s32));
+        bb = (Bigint *)((u8 *(*)(u8 *, double, s32 *, s32 *))func_00347DB0)(ptr, rv.value, &bbe, &bbbits);
+        bs = (Bigint *)func_003474C0(ptr, 1);
+
+        if (e >= 0) {
+            bb2 = bb5 = 0;
+            bd2 = bd5 = e;
+        } else {
+            bb2 = bb5 = -e;
+            bd2 = bd5 = 0;
+        }
+        if (bbe >= 0)
+            bb2 += bbe;
+        else
+            bd2 -= bbe;
+        bs2 = bb2;
+        i = bbe + bbbits - 1;
+        if (i < -1022)
+            j = bbe + (53 + 1022);
+        else
+            j = 53 + 1 - bbbits;
+        bb2 += j;
+        bd2 += j;
+        i = bb2 < bd2 ? bb2 : bd2;
+        if (i > bs2)
+            i = bs2;
+        if (i > 0) {
+            bb2 -= i;
+            bd2 -= i;
+            bs2 -= i;
+        }
+        if (bb5 > 0) {
+            bs = (Bigint *)func_00347728(ptr, (u8 *)bs, bb5);
+            bb1 = (Bigint *)func_003474F8(ptr, (u8 *)bs, (u8 *)bb);
+            func_003470E8(ptr, (s32 *)bb);
+            bb = bb1;
+        }
+        if (bb2 > 0)
+            bb = (Bigint *)func_00347828(ptr, (u8 *)bb, bb2);
+        if (bd5 > 0)
+            bd = (Bigint *)func_00347728(ptr, (u8 *)bd, bd5);
+        if (bd2 > 0)
+            bd = (Bigint *)func_00347828(ptr, (u8 *)bd, bd2);
+        if (bs2 > 0)
+            bs = (Bigint *)func_00347828(ptr, (u8 *)bs, bs2);
+        delta = (Bigint *)func_00347A08(ptr, (u8 *)bb, (u8 *)bd);
+        dsign = delta->sign;
+        delta->sign = 0;
+        i = func_003479A0((u8 *)delta, (u8 *)bs);
+        if (i >= 0) goto ge;
+        if (dsign || rv.parts.lsw || rv.parts.msw & 0xfffff)
+            break;
+        goto lt;
+    }
+retfree:
+    func_003470E8(ptr, (s32 *)bb);
+    func_003470E8(ptr, (s32 *)bd);
+    func_003470E8(ptr, (s32 *)bs);
+    func_003470E8(ptr, (s32 *)bd0);
+    func_003470E8(ptr, (s32 *)delta);
+ret:
+    if (se)
+        *se = s;
+    return sign ? -rv.value : rv.value;
+}
 
 s32 func_00341C20(s32 arg0, s32 arg1) {
-    s32 r = func_00340D20(D_0047785C, arg0, arg1);
+    s32 r = ((s32 (*)(s32, s32, s32))func_00340D20)(D_0047785C, arg0, arg1);
     return r;
 }
 

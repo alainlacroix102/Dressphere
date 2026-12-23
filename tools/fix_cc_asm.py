@@ -654,7 +654,30 @@ def expand_lid(lines):
     return res
 
 
-p.write_text("\n".join(no_volatile_in_slot(pin_gprel_before_jump(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_la(expand_lis(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n")))))))))))))))
+# func_00340D20 (newlib _strtod_r): the original assembler padded its two backward
+# `goto ovfl` branches as short loops (4 and 3 nops); cc1 and modern gas do not.
+# (preceding instruction, branch, nops)
+PAD_BEFORE_BRANCH = {"func_00340D20": [(r"sltu\t\$2,\$2,\$18$", r"bne\t\$2,\$0,", 4),
+                                       (r"dli\t\$2,0x7fefffffffffffff\b", r"beq\t\$22,\$2,", 3)]}
+
+
+def pad_before_branch(lines):
+    out, cur = [], None
+    for i, l in enumerate(lines):
+        m = re.match(r"\s*\.ent\s+(\w+)", l)
+        if m:
+            cur = m.group(1)
+        if l.strip() == ".set\tnoreorder":
+            for before, branch, n in PAD_BEFORE_BRANCH.get(cur, ()):
+                prev = next((x.strip() for x in reversed(out) if x.strip()), "")
+                nxt = [x.strip() for x in lines[i + 1:i + 3]]
+                if re.match(before, prev) and any(re.match(branch, x) for x in nxt):
+                    out += ["\tnop"] * n
+        out.append(l)
+    return out
+
+
+p.write_text("\n".join(pad_before_branch(no_volatile_in_slot(pin_gprel_before_jump(no_fcmp_nop(no_mfc1_nop(no_mtc1_nop(align_jumps(expand_la(expand_lis(expand_lid(map_lc_refs(map_jump_tables(drop_frame_info(text.split("\n"))))))))))))))))
 
 
 # Functions whose original keeps the volatile `lw $4` ahead of `jal PollSema` (nop in the slot);
