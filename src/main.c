@@ -21230,7 +21230,14 @@ u32 func_0013D6B8(s32 a, s32 b, s32 c) {
     return *(u32 *)(p + 0x1C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0013D700);
+typedef struct { u32 lo : 22; u32 f : 1; u32 rest : 9; } Bits_0013D700;
+s32 func_0013D700(u8 *a, s32 unused, s32 c) {
+    s32 r = ((s32 (*)(u8 *, s32))func_0014A470)(a, c) != 0;
+    ((Bits_0013D700 *)(a + 0x34))->f = r;
+    if (r) *(u32 *)(a + 0x34) |= 0x80000000;
+    return r;
+}
+__asm__(".balign 8");
 
 s32 func_0013D760(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = func_001587A0(func_0014A470(arg0, arg2));
@@ -28884,7 +28891,20 @@ u8 func_0014FF50(void) {
     return *(u8 *)((u8 *)func_00148118() + 0x32);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0014FF70);
+s32 func_0014FF70(s32 a, s32 b) {
+    u8 *p = *(u8 **)(func_00148118(a) + 0x80);
+    s32 r = 0;
+    while (p) {
+        u8 *next = *(u8 **)p;
+        if (p[0xF] != 3 && *(u16 *)(p + 8) == b) {
+            r = 1;
+            break;
+        }
+        p = next;
+    }
+    return r;
+}
+__asm__(".balign 8");
 
 s32 func_0014FFD0(s32 a, s32 n) {
     u8 *p = *(u8 **)(func_00148118(a) + 0x80);
@@ -61705,7 +61725,23 @@ void func_001B4090(s32 p) {
     func_0019F1F8(p);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B40B0);
+extern u8 D_001B41E0[];
+extern u8 D_001B41E8[];
+void func_001B40B0(s32 a) {
+    s32 *p = (s32 *)a;
+    p[0] = 0x30005;
+    p[1] = (s32)func_001B4048 + 0x40;
+    p[4] = (s32)D_001B41E0;
+    p[5] = (s32)D_001B41E8;
+    p[2] = 0;
+    p[3] = 0;
+    p[6] = 0;
+    p[7] = 0;
+    p[8] = 0;
+    p[9] = 0;
+    *(f32 *)&p[10] = 0.8f;
+    *(f32 *)&p[11] = 0.4f;
+}
 
 void func_001B4120(u8 *p) {
     if (*(s32 *)(p + 0x20)) { func_0019F1F8(*(s32 *)(p + 0x20));
@@ -63481,7 +63517,15 @@ s32 func_001B9910(s32 a, s32 b) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B9A30);
+extern f32 D_0036A6F8;
+extern f32 D_00518670;
+extern u8 D_00518680[];
+extern u8 D_00518690[];
+extern u8 D_005186A0[];
+void func_001B9A30(void) {
+    D_0036A700 = 0; D_0036A6F4 = 0; D_0036A6F8 = 1024.0f; D_00518670 = 0;
+    __asm__ volatile("sq $0,0x0(%0)" : : "r"(D_00518690) : "memory");__asm__ volatile("sq $0,0x0(%0)" : : "r"(D_00518680) : "memory");__asm__ volatile("sq $0,0x0(%0)" : : "r"(D_005186A0) : "memory");((f32 *)D_005186A0)[1] = -1.0f;
+}
 
 extern u8 D_00518690[];
 extern u8 D_00518680[];
