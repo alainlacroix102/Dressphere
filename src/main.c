@@ -14320,7 +14320,295 @@ void func_0012E888(void *unused, f32 *v, f32 *from, f32 *to) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012EB58);
+extern f32 *D_0049B734;
+extern f32 *D_0049B738;
+s32 func_0012DD58();
+f32 func_0012DBF0(f32 *, f32 *);
+void func_0012E888();
+
+
+typedef struct Box_0012EB58 {
+    struct Box_0012EB58 *next;
+    u8 pad4[0xC];
+    U16_00290690 pos;
+    U16_00290690 prev;
+    U16_00290690 rel;
+    U16_00290690 world[8];
+    U16_00290690 corner[8];
+    f32 ext[4];
+    f32 x150;
+    u8 pad154[4];
+    s8 x158;
+    s8 x159;
+    u8 pad15A[6];
+    U16_00290690 x160;
+    U16_00290690 x170;
+    f32 x180;
+    f32 x184;
+    s8 x188;
+    s8 x189;
+    u8 pad18A[2];
+    f32 x18C;
+} Box_0012EB58;
+
+static inline void v4set(f32 *v, f32 x, f32 y, f32 z, f32 w) {
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+    v[3] = w;
+}
+
+static inline s32 box_edge_hit(Box_0012EB58 *n, f32 *e, f32 *f) {
+    s32 i, k;
+    for (i = 0; i < 4; i++) {
+        k = i + 1;
+        if (k == 4) k = 0;
+        if (func_0012DD58(n->corner[i].f, n->corner[k].f, e, f, 1)) {
+            D_0049B734 = n->corner[i].f;
+            D_0049B738 = n->corner[k].f;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static inline f32 *v3sub(f32 *d, f32 *x, f32 *y) {
+    return func_0012F9C0(d, x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+}
+
+static inline f32 *v3add(f32 *d, f32 *x, f32 *y) {
+    return func_0012F9C0(d, x[0] + y[0], x[1] + y[1], x[2] + y[2]);
+}
+
+static inline void v3dec(f32 *d, f32 *x) {
+    d[0] -= x[0];
+    d[1] -= x[1];
+    d[2] -= x[2];
+}
+
+static inline void v3inc(f32 *d, f32 *x) {
+    d[0] += x[0];
+    d[1] += x[1];
+    d[2] += x[2];
+}
+
+static inline void v3scale(f32 *d, f32 x) {
+    d[0] *= x;
+    d[1] *= x;
+    d[2] *= x;
+}
+
+static inline s32 box_edge_hit2(Box_0012EB58 *n, f32 *e, f32 *f) {
+    s32 i, k;
+    for (i = 0; i < 4; i++) {
+        k = i + 1;
+        if (k == 4) k = 0;
+        if (func_0012DD58(n->corner[k].f, n->corner[i].f, e, f, 1)) {
+            D_0049B734 = n->corner[k].f;
+            D_0049B738 = n->corner[i].f;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static inline void box_state(Box_0012EB58 *m, s32 v) {
+    m->x159 = v;
+}
+
+s32 func_0012EB58(s32 a0) {
+    u8 *arg0 = (u8 *)a0;
+    U16_00290690 a, b, c, d, e, f, g, h;
+    Box_0012EB58 *n;
+    Box_0012EB58 *m;
+    Box_0012EB58 *o;
+    s32 ret;
+    s32 i;
+    s32 hit, inside, side;
+    f32 r, ang, t;
+
+    if (((LList *)D_00359710)->count == 0) return 0;
+    ((LList *)D_00359710)->iter = ((LList *)D_00359710)->head;
+    while ((n = (Box_0012EB58 *)ll_next((LList *)D_00359710)) != NULL) {
+        f32 *p;
+        if (n->x189 != 0) {
+            n->x184 += 1.0f;
+            if (n->x180 <= n->x184) {
+                n->x184 = n->x180;
+                n->x189 = 0;
+            }
+            r = n->x184 / n->x180;
+            if (n->x188 == 1) {
+                f32 u, u2, u3, hh, p0, p1, m0, m1;
+                if (r < 0.5f) {
+                    m0 = 0.0f;
+                    p0 = m0;
+                    p1 = 0.5f;
+                    m1 = 1.1f;
+                    u = r * 2.0f;
+                } else {
+                    m0 = 1.1f;
+                    m1 = 0.0f;
+                    u = (r - 0.5f) + (r - 0.5f);
+                    p0 = 0.5f;
+                    p1 = 1.0f;
+                }
+                u2 = u * u;
+                u3 = u * u2;
+                hh = u2 * 3.0 - u3 - u3;
+                r = (f32)(1.0 - hh) * p0 + hh * p1 + (u3 - u2 - u2 + u) * m0 + (u3 - u2) * m1;
+            }
+            v3sub(a.f, n->x170.f, n->x160.f);
+            n->pos = a;
+            v3scale(n->pos.f, r);
+            v3inc(n->pos.f, n->x160.f);
+        }
+        if (n->x18C < n->pos.f[1] + n->ext[1]) n->pos.f[1] = n->x18C - n->ext[1];
+        n->rel.f[0] = n->pos.f[0] - n->prev.f[0];
+        n->rel.f[1] = n->pos.f[1] - n->prev.f[1];
+        n->rel.f[2] = n->pos.f[2] - n->prev.f[2];
+        v4set(n->corner[0].f, -n->ext[0], 0.0f, -n->ext[2], 1.0f);
+        v4set(n->corner[1].f, n->ext[0], 0.0f, -n->ext[2], 1.0f);
+        v4set(n->corner[2].f, n->ext[0], 0.0f, n->ext[2], 1.0f);
+        v4set(n->corner[3].f, -n->ext[0], 0.0f, n->ext[2], 1.0f);
+        v4set(n->corner[4].f, -n->ext[0], n->ext[1], -n->ext[2], 1.0f);
+        v4set(n->corner[5].f, n->ext[0], n->ext[1], -n->ext[2], 1.0f);
+        v4set(n->corner[6].f, n->ext[0], n->ext[1], n->ext[2], 1.0f);
+        v4set(n->corner[7].f, -n->ext[0], n->ext[1], n->ext[2], 1.0f);
+        t = n->x150 * 3.141592f / 180.0f;
+        while (t > 3.141592f) t -= 6.283184f;
+        while (t < -3.141592f) t += 6.283184f;
+        ang = -t;
+        for (i = 0; i < 8; i++) {
+            f32 *v = n->corner[i].f;
+            f32 cs = func_0032BE50(ang);
+            f32 sn = func_0032C1C8(ang);
+            f32 x = v[0];
+            f32 z = v[2];
+            f32 nx = x * cs + z * sn;
+            f32 nz = -x * sn + z * cs;
+            v[2] = nz;
+            v[0] = nx;
+            v3add(a.f, v, n->pos.f);
+            n->world[i] = a;
+        }
+        n->x18C = 100000000.0f;
+    }
+
+    func_0011BF70(arg0, (s64 *)&a);
+    func_0011BFA0(arg0, (s64 *)&b);
+    ret = 0;
+    func_0011A180(arg0);
+    func_0010B660(arg0, (s64 *)&c);
+    func_0010B678(arg0, (s64 *)&d);
+    func_0011C0A0(arg0);
+
+    ((LList *)D_00359710)->iter = ((LList *)D_00359710)->head;
+    while ((m = (Box_0012EB58 *)ll_next((LList *)D_00359710)) != NULL) {
+        f32 *k0, *k1;
+        v3sub(e.f, a.f, m->prev.f);
+        v3sub(g.f, a.f, m->pos.f);
+        v3add(f.f, g.f, b.f);
+        hit = box_edge_hit(m, e.f, f.f);
+        k0 = m->corner[0].f;
+        k1 = m->corner[1].f;
+        inside = 0;
+        if ((k0[2] - k1[2]) * f.f[0] + (k1[0] - k0[0]) * f.f[2] + k0[0] * k1[2] - k1[0] * k0[2] >= 0.0f
+            && (k1[2] - m->corner[2].f[2]) * f.f[0] + (m->corner[2].f[0] - k1[0]) * f.f[2] + k1[0] * m->corner[2].f[2] - m->corner[2].f[0] * k1[2] >= 0.0f
+            && (m->corner[2].f[2] - m->corner[3].f[2]) * f.f[0] + (m->corner[3].f[0] - m->corner[2].f[0]) * f.f[2] + m->corner[2].f[0] * m->corner[3].f[2] - m->corner[3].f[0] * m->corner[2].f[2] >= 0.0f
+            && (m->corner[3].f[2] - k0[2]) * f.f[0] + (k0[0] - m->corner[3].f[0]) * f.f[2] + m->corner[3].f[0] * k0[2] - k0[0] * m->corner[3].f[2] >= 0.0f)
+            inside = 1;
+        if (c.f[1] < m->pos.f[1] + 3.0f) side = 1;
+        else if (m->pos.f[1] + m->ext[1] < d.f[1]) side = 3;
+        else side = 2;
+        m->x159 = 4;
+        if (func_0011C0A0(arg0)) {
+            if (m->x158 != 0) {
+                while (1) {
+                    v3sub(h.f, a.f, m->prev.f);
+                    v3add(g.f, h.f, b.f);
+                    f = g;
+                    if (!box_edge_hit2(m, e.f, f.f)) break;
+                    box_state(m, 2);
+                    v3dec(b.f, m->rel.f);
+                    func_0012E888(a.f, b.f, D_0049B734, D_0049B738);
+                }
+                inside = 1;
+            }
+            if (inside) {
+                func_001183E8(arg0, m->pos.f[1]);
+                a.f[0] += b.f[0];
+                a.f[1] += b.f[1];
+                a.f[2] += b.f[2];
+                a.f[0] += m->rel.f[0];
+                a.f[2] += m->rel.f[2];
+                if (m->rel.f[1] < 3.0f) a.f[1] = m->pos.f[1];
+                ret = 1;
+            } else if (func_0012ADE8(arg0)) {
+                f32 w;
+                box_edge_hit2(m, e.f, f.f);
+                w = func_0012DBF0(D_0049B734, D_0049B738) + 1.570796f;
+                while (w > 3.141592f) w -= 6.283184f;
+                while (w < -3.141592f) w += 6.283184f;
+                ((void (*)(u8 *, f32))func_0012AE10)(arg0, w);
+            }
+        } else {
+            switch (side) {
+            case 3:
+                m->x18C = d.f[1];
+                break;
+            case 1:
+                if (inside) {
+                    func_001183E8(arg0, m->pos.f[1]);
+                    a.f[0] += b.f[0];
+                    a.f[1] += b.f[1];
+                    a.f[2] += b.f[2];
+                    a.f[0] += m->rel.f[0];
+                    a.f[2] += m->rel.f[2];
+                    if (m->rel.f[1] < 3.0f) a.f[1] = m->pos.f[1];
+                    ret = 1;
+                }
+                break;
+            case 2:
+                if (hit) {
+                    v3dec(b.f, m->rel.f);
+                    func_0012E888(a.f, b.f, D_0049B734, D_0049B738);
+                    v3inc(b.f, m->rel.f);
+                    m->x159 = side;
+                }
+                break;
+            }
+        }
+    }
+
+    func_0011BFB8(arg0, (s64 *)&b);
+    func_0011BF88(arg0, (s64 *)&a);
+    func_0011C080(arg0, ret);
+    ((LList *)D_00359710)->iter = ((LList *)D_00359710)->head;
+    while ((o = (Box_0012EB58 *)ll_next((LList *)D_00359710)) != NULL) {
+        func_001287E8(o->x159);
+        func_00128118();
+        func_00128188(o->world[0].f);
+        func_00128188(o->world[1].f);
+        func_00128188(o->world[2].f);
+        func_00128188(o->world[3].f);
+        func_00128188(o->world[0].f);
+        func_00128188(o->world[4].f);
+        func_00128188(o->world[5].f);
+        func_00128188(o->world[6].f);
+        func_00128188(o->world[7].f);
+        func_00128188(o->world[4].f);
+        func_001280E0();
+        func_00128188(o->world[1].f);
+        func_00128188(o->world[5].f);
+        func_00128188(o->world[2].f);
+        func_00128188(o->world[6].f);
+        func_00128188(o->world[3].f);
+        func_00128188(o->world[7].f);
+        o->prev = o->pos;
+    }
+    return ret;
+}
 
 void func_0012F8D8(void) {
     LList *l = (LList *)D_00359710;
@@ -38181,7 +38469,97 @@ void func_0016FF68(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0016FF88);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00170000);
+/* The union makes the offset load alias the float stores, which fixes the schedule. */
+typedef union { s32 i; f32 f; } Off_170000;
+typedef struct { u8 *d; u8 *obj; s32 idx; u8 bC; u8 bD; u8 bE; u8 flags[0x20]; u8 b2F; } Ent_170000;
+typedef struct { s8 x[0x20]; } Map_170000;
+typedef struct { s32 data; s32 frame; s16 x8; s16 xA; s16 xC; s16 xE; s16 x10; s16 x12; s16 x14; s16 x16; s16 x18; s16 x1A; s16 x1C; s16 x1E; s16 x20; s16 x22; f32 x24; f32 x28; s32 x2C; s32 x30; } Slot_170000;
+typedef struct { s32 count; u8 *x4; Slot_170000 slots[0x40]; Map_170000 map; s32 dst[4]; s16 w[4]; s16 h[4]; s32 status; } Obj_170000;
+typedef struct { f32 x0; f32 x4; u8 pad8[0x108]; } Rec_170000;
+typedef struct { u8 pad0[8]; u16 x8; u16 xA; s32 xC; } Img_170000;
+typedef union { s16 s; u16 u; } H_170000;
+typedef union { Img_170000 *p; s32 i; } U_170000;
+typedef struct { u8 pad0[0xC]; H_170000 num; u8 padE[0xE]; U_170000 img; } Arg_170000;
+extern u8 D_0047E000[];
+extern u8 D_0047E018[];
+extern u8 D_0047E028[];
+extern u8 D_0047E040[];
+
+void func_00170000(s32 a, u8 *b, s32 c) {
+    u8 *d = *(u8 **)(D_005B7228 + a * 0x30);
+    Obj_170000 *obj;
+    s32 k;
+    s32 i;
+    s32 count;
+    s32 j;
+
+    func_0033ED50(D_0047E000);
+    obj = (Obj_170000 *)func_00126F68(0xD4C, 6, (s32)D_0047E018, 0x90);
+    *(s32 *)(D_005B7228 + a * 0x30 + 4) = (s32)obj;
+    *(s32 *)(D_005B7228 + a * 0x30 + 8) = 0;
+    for (i = 0; i < 0x20; i++) ((Ent_170000 *)(D_005B7228 + a * 0x30))->flags[i] = 0;
+    for (i = 0; i < 0x40; i++) {
+        Slot_170000 *s = &obj->slots[i];
+        s->frame = 0;
+        s->x14 = 0;
+        s->x16 = 0;
+        s->x18 = 0;
+        s->x1A = 0;
+        s->x24 = 0;
+        s->x28 = 0;
+        s->x2C = 0;
+        s->x30 = 0;
+        s->x1C = 0;
+        s->x1E = 0;
+        s->data = 0;
+    }
+    obj->map = *(Map_170000 *)(d + 0xC);
+    obj->x4 = b;
+    obj->status = 0;
+    count = d[1];
+    for (i = 0; i < 0x20; i++) {
+        k = obj->map.x[i];
+        if (k != -1) {
+            switch (obj->map.x[i]) {
+            case 0:
+                func_0016FF08(a, i, 2);
+                ((void (*)(s32, s32, s32))func_00170D58)(a, i, 0);
+                break;
+            case 4:
+                func_0016FF08(a, i, 0);
+                ((void (*)(s32, s32, s32))func_00170D58)(a, i, 0);
+                break;
+            case 1:
+            case 3:
+                func_0016FF08(a, i, 1);
+                ((void (*)(s32, s32, s32))func_00170D58)(a, i, 1);
+                break;
+            case 2:
+                func_0016FF08(a, i, 3);
+                ((void (*)(s32, s32, s32))func_00170D58)(a, i, 0);
+                j = obj->map.x[i];
+                if (j != -1) {
+                    Rec_170000 *r = (Rec_170000 *)(d + ((Off_170000 *)(d + 8))->i + i * 0x110);
+                    Slot_170000 *q;
+                    f32 x = r->x0;
+                    q = (Slot_170000 *)((u8 *)obj + (i * 0x34 + 8));
+                    q->x24 = x;
+                    q->x28 = r->x4;
+                }
+                break;
+            }
+            if (count < i + 1) count = i + 1;
+        }
+    }
+    obj->count = count;
+    for (j = 0; j < ((Arg_170000 *)c)->num.u; j++) {
+        obj->dst[j] = ((Arg_170000 *)c)->img.p[j].xC;
+        obj->w[j] = ((Arg_170000 *)c)->img.p[j].x8;
+        obj->h[j] = ((Arg_170000 *)c)->img.p[j].xA;
+    }
+    func_0033ED50(D_0047E028, b);
+    func_0033ED50(D_0047E040, obj->count);
+}
 
 typedef struct { s8 x[6]; } S6_170338;
 extern S6_170338 D_0047E068;
