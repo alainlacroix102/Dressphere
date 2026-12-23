@@ -82489,7 +82489,334 @@ s32 func_001F2A48(s32 a0, s32 id) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F2C98);
+/* func_001F2C98: MATCH (python3 tools/try_c.py func_001F2C98.c, against current include/) */
+
+typedef struct { u16 a; u16 b; u16 c; u16 d; } E_0037B940;
+typedef struct { s32 x0; u16 x4; u16 x6; u16 x8; u16 xA; u16 xC[4]; u16 x14[2]; s32 x18; u8 x1C; } T_001F2C98;
+extern E_0037B940 D_0037B940[];
+s32 func_001D8ED8(s32, u8 *, s32 *, s32 *, s32 *);
+s32 func_001FFC50(s32, u8 *, u8 *);
+
+s32 func_001F2C98(s32 a0, s32 a1, u8 *p) {
+    s32 hi;
+    s32 v4;
+    s32 v8;
+    s32 ret;
+    s32 mode;
+    s32 v18;
+    s32 v1C;
+    s32 id;
+    s32 v24;
+    s32 v28;
+    s32 v2C;
+    s32 v30;
+    s32 m34;
+    s32 m38;
+    s32 m3C;
+    s32 m40;
+    s32 m44;
+    u8 *q;
+    s32 s4;
+    u8 *s5;
+    s32 s6;
+    s32 s7;
+    s32 s8;
+    T_001F2C98 *t;
+    s32 old;
+    s32 i;
+    mode = p[0xE];
+    if (D_0036A8E3 && mode == 1) return 0;
+    if (p[0xD]) return 0;
+    a0 &= 0xFF;
+    ret = 1;
+    v1C = 0;
+    s5 = ((u8 *(*)(s32))func_001C5200)(a0);
+    v18 = 0;
+    s4 = 0;
+    v24 = 0;
+    v4 = 0xFFFF;
+    v28 = 0xFFFF;
+    s8 = 0xFFFF;
+    v30 = 0xFFFF;
+    v2C = 0;
+    s5[0x544] = 0;
+    t = (T_001F2C98 *)(s5 + 0x13E8);
+    for (i = 0; i < 4; i++) { (&t->x4)[i] = 0xFFFF; t->xC[i] = 0; }
+    for (i = 0; i < 2; i++) t->x14[i] = 0xFFFF;
+    *(s32 *)(s5 + 0xC00) = 0;
+    *(s32 *)(s5 + 0xC08) = 0;
+    func_001F23E8(a0, p[0xB], 1);
+    if (func_001CDB20(a0) == 0) {
+        s6 = a0 + 0x1C;
+        m34 = 0x26;
+        s7 = 0x1A;
+        m38 = 0x24;
+        m3C = 0x25;
+        m40 = 0x30;
+        m44 = 0x31;
+    } else {
+        s6 = 0x23;
+        m34 = 0x20;
+        m38 = 0x21;
+        m3C = 0x22;
+        m40 = 0x3F;
+        m44 = 0x40;
+        s7 = 0x1F;
+    }
+    id = *(u16 *)(p + 0xA4);
+    q = (u8 *)func_001CE088(id, 0);
+    old = *(u16 *)(s5 + 0x622);
+    *(u16 *)(s5 + 0x628) = id;
+    hi = id >> 12;
+    t->x1C = (((u32 *)q)[5] >> 21) & 1;
+    *(s32 *)(s5 + 0x1528) = *(s32 *)(p + 0xB8);
+    ((void (*)(s32))func_001D93A0)(a0);
+    switch (q[0xC]) {
+    case 1:
+        v1C = 1;
+        v4 = 4;
+        s4 = 1;
+        v28 = 9;
+        s8 = s6;
+        v2C = 1;
+        v30 = 0x19;
+        break;
+    case 43:
+        old &= 0xFFF;
+        s4 = D_0037B940[old].a;
+        v1C = 1;
+        v4 = D_0037B940[old].c;
+        v28 = D_0037B940[old].d;
+        s8 = s6;
+        v2C = 1;
+        v30 = 0x19;
+        break;
+    case 37:
+        s8 = s6;
+        s4 = 6;
+        v1C = 1;
+        v4 = 6;
+        v2C = 1;
+        v30 = 0x19;
+        break;
+    case 38:
+        s4 = 8;
+        s8 = s6;
+        v1C = 1;
+        v2C = 1;
+        v30 = 0x19;
+        v4 = 7;
+        break;
+    case 34:
+        old &= 0xFFF;
+        v24 = 1;
+        v4 = 0x12;
+        s4 = D_0037B940[old].b;
+        t->x6 = D_0037B940[old].c;
+        v18 = 2;
+        t->x8 = D_0037B940[old].d;
+        s8 = m40;
+        t->xA = 0x13;
+        t->x14[0] = m44;
+        break;
+    case 35:
+        v4 = 0x12;
+        v24 = 1;
+        t->x6 = 5;
+        t->x8 = 9;
+        t->xA = 0x13;
+        v18 = 2;
+        s8 = m40;
+        t->x14[0] = m44;
+        s4 = 3;
+        break;
+    case 39:
+        v4 = 0x1D;
+        s4 = 9;
+        break;
+    case 40:
+        ((s32 (*)(s32))func_001FFFB8)(a0);
+        s4 = 0xA;
+        v4 = 2;
+        v1C = 1;
+        break;
+    case 5: case 6: case 7: case 8: case 9: case 10: case 11: case 12:
+        v4 = q[0xC] + 0x20;
+        s4 = 9;
+        v1C = 1;
+        s8 = q[0xC] + 0x23;
+        break;
+    case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20:
+        s4 = 1;
+        v1C = 1;
+        v4 = q[0xC] + 0x18;
+        v28 = 9;
+        s8 = q[0xC] + 0x1B;
+        break;
+    case 29:
+        s4 = 7;
+        v28 = 9;
+        s5[0x544] = 1;
+        s8 = 0x34;
+        v2C = 1;
+        v4 = 0xA;
+        break;
+    case 41:
+        v24 = 1;
+        v18 = 2;
+        s5[0x544] = 1;
+        v4 = 0x12;
+        s4 = 3;
+        s8 = m40;
+        t->x6 = 0xA;
+        t->x8 = 9;
+        t->xA = 0x13;
+        t->x14[0] = m44;
+        break;
+    case 42:
+        v4 = 0x45;
+        s4 = 0xB;
+        break;
+    case 21: case 22: case 23: case 24: case 25: case 26: case 27: case 28:
+        v4 = q[0xC] + 0x18;
+        v24 = 1;
+        v8 = q[0xC] + 0x20;
+        t->x6 = v8;
+        s8 = s7;
+        t->xA = v8;
+        t->x14[0] = m34;
+        s4 = 2;
+        break;
+    case 2: case 36:
+        v24 = 1;
+        s4 = 2;
+        t->x6 = 0x11;
+        v4 = 0x10;
+        t->xA = 0x11;
+        s8 = m38;
+        t->x14[0] = m3C;
+        break;
+    case 3:
+        t->x6 = 0xD;
+        v24 = 1;
+        v4 = 0xC;
+        t->xA = 0xD;
+        t->x14[0] = m34;
+        s4 = 2;
+        s8 = s7;
+        break;
+    case 32:
+        v24 = 1;
+        s8 = s7;
+        s4 = 2;
+        t->x14[0] = m34;
+        break;
+    case 31:
+        v4 = 0xE;
+        s8 = s7;
+        t->x14[0] = m34;
+        v24 = 1;
+        s4 = 2;
+        break;
+    case 4:
+        v4 = 0x12;
+        t->x6 = 0x13;
+        v24 = 1;
+        s8 = m40;
+        s4 = 2;
+        t->xA = 0x13;
+        t->x14[0] = m44;
+        break;
+    case 33:
+        v4 = 0x14;
+        t->x6 = 0xF;
+        v24 = 1;
+        s8 = s7;
+        s4 = 2;
+        t->xA = 0xF;
+        t->x14[0] = m34;
+        break;
+    case 30:
+        func_001F3A80(a0);
+        s8 = 0x27;
+        break;
+    default:
+        if (hi == 5) {
+            s32 r;
+            *(s32 *)(s5 + 0x208) &= 0xFFFDFFFF;
+            v24 = 1;
+            func_001DE838(a0, 0xFF, 1, 1);
+            s4 = 2;
+            *(u16 *)(s5 + 0x624) = old;
+            *(u16 *)(s5 + 0x626) = id;
+            r = func_001D8ED8(a0, p, &hi, &v4, &v8);
+            t->x6 = v8;
+            t->xA = v8;
+            *(u16 *)(q + 8) = r;
+            *(u16 *)(q + 0xA) = r;
+            func_001FAE38(a0, 0);
+        } else {
+            ret = 0;
+        }
+        break;
+    }
+    p[0x25] = v1C;
+    p[0x29] = hi;
+    p[0x28] = s4;
+    p[0x1A] = v18;
+    p[0x12] = 0;
+    p[0x13] = 0;
+    p[0x15] = 0;
+    ((s32 (*)(s32, s32))func_002008B0)(a0, -1);
+    s5[0x591] = 0;
+    if (p[0xC] == 1) {
+        p[0xA6] = 0;
+        if (mode == 1) p[0xA7] = 3;
+        else p[0xA7] = 3;
+    }
+    if (mode == 2) {
+        s32 x = *(s32 *)(p + 0xB8);
+        if (x == func_00203A28(x, (s32)p, (s32)q, id)) ret = 0;
+    }
+    if (ret) {
+        *(s32 *)(s5 + 0x94) = 0;
+        switch (s4) {
+        case 2:
+            func_001F3C70(a0, (s32)s5, a1, p, (s32)q);
+            break;
+        case 3: case 4:
+            func_001F3C70(a0, (s32)s5, a1, p, (s32)q);
+            break;
+        default:
+            func_00203880(a0, 1, p, 0, 0, 1, 1, 1);
+            func_001F8398(a0, p, 0);
+            if (p[0xC] == 1) {
+                s32 r;
+                func_0022B208(a0, 0x28, id);
+                r = func_001FBCA8(a0, id, 0, 0);
+                if (r >= 0) {
+                    func_001FBAD8(a0, id, r);
+                    func_001F2310(a0, id, p[0x1A], p[0x1B]);
+                } else {
+                    ret = 0;
+                }
+            } else {
+                func_001F2310(a0, id, p[0x1A], p[0x1B]);
+            }
+            break;
+        }
+        if (ret) {
+            func_001F7710(a0, 0xFF, 7, 0);
+            func_001FFC50(a0, s5, q);
+            if (v24) t->x4 = v4;
+            if (v4 != 0xFFFF) *(s32 *)(s5 + 0xC00) = func_001EED48(a0, v4, 2, 0x100, 0, 1, 1);
+            if (v28 != 0xFFFF) *(s32 *)(s5 + 0xC08) = func_001EED48(a0, v28, 2, 0, 0, 1, 1);
+            ((void (*)(s32, s32, s32, s32, s32, s32, s32, s32))func_001C2B58)(0, a0, 0x32, 0xFFFF, 0, 1, 0, 0);
+            if (v2C) func_001C2F58(a0, s5, s8, v30);
+        }
+    }
+    return ret;
+}
 
 s32 func_001F3588(s32 a0, s32 b, u8 *p) {
     u8 id = a0;
