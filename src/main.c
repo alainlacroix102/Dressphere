@@ -156253,7 +156253,15 @@ f32 func_00315720(f32 x) {
     return t - func_0032BF58(t / 6.2831855f) * 6.2831855f - 3.1415927f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00315788);
+f32 func_00315788(f32 a) {
+    while (a < -3.14159274f) {
+        a += 6.28318548f;
+    }
+    while (3.14159274f < a) {
+        a -= 6.28318548f;
+    }
+    return a;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00315818);
 
