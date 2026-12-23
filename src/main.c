@@ -165471,7 +165471,22 @@ void func_00314908(s32 a, s32 b, u8 *c) {
     p[0x81] = res;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00314C88);
+extern u8 D_005B29C0[][1][0x20];
+void func_00314908(s32 a, s32 b, u8 *c);
+
+void func_00314C88(void) {
+    s32 i;
+    s32 j;
+    s32 v;
+
+    for (i = 0; i < 2; i++) {
+        v = D_005B2800[i];
+        for (j = 0; j < 1; j++) {
+            if ((v >> j) & 1)
+                func_00314908(i, j, D_005B29C0[i][j]);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00314D40);
 
