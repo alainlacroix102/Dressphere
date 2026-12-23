@@ -183609,7 +183609,12 @@ s32 func_00347400(u32 *y) {
     return k;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003474C0);
+u8 *func_003474C0(u8 *ptr, s32 i) {
+    u8 *b = func_00347040(ptr, 1);
+    *(s32 *)(b + 0x14) = i;
+    *(s32 *)(b + 0x10) = 1;
+    return b;
+}
 
 u8 *func_003474F8(u8 *ptr, u8 *a, u8 *b) {
     u8 *c;
@@ -183855,7 +183860,9 @@ s64 func_00348060(s32 *r, s32 a, s32 b, s32 c) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003480C0);
+typedef union { double d; struct { s32 lo; s32 hi; } w; u64 u; } Dbl_003480C0;
+s32 func_003480C0(double x) {
+    s32 hx, lx; do { Dbl_003480C0 u; u.d = x; hx = u.w.hi; lx = u.w.lo; } while (0); hx &= 0x7FFFFFFF; hx |= (u32)(lx | -lx) >> 31; hx = 0x7FF00000 - hx; return 1 - ((u32)(hx | -hx) >> 31); }
 
 u64 func_00348108(s32 rptr, s8 *nptr, s8 **endptr, s32 base) {
     s8 *s = nptr;
@@ -185457,7 +185464,9 @@ void func_0034AB60(s8 *s, u8 *ap) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034B128);
+void func_0034B128(u8 *fmt, ...) {
+    func_0034AB60((s8 *)fmt, (u8 *)((char *)__builtin_next_arg(fmt) - (8 - __builtin_args_info(0)) * 8));
+}
 
 void func_0034B160(void *fmt, ...) {
     void (*old)(s32) = D_004784A0;
@@ -185553,7 +185562,14 @@ void func_0034B238(void) {
     func_0034B6B0(0x80000002, (s32)pk, 0x14, 0, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034B4B8);
+s32 RemoveDmacHandler(s32, s32);
+extern s32 D_005BC054;
+extern s32 D_004784A4;
+void func_0034B4B8(void) {
+    func_00349B58(5);
+    RemoveDmacHandler(5, D_005BC054);
+    D_004784A4 = 0;
+}
 
 s32 func_0034B4F0(s32 arg0, s32 arg1) {
     u8 *p = D_005BC058;
