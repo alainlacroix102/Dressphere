@@ -175731,7 +175731,12 @@ s32 func_00333938(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003339A0);
+typedef struct { void *fn; s32 data; } Cb_003339A0;
+typedef struct { u8 pad[0xC]; Cb_003339A0 cb[1]; } Mp_003339A0;
+void *func_003339A0(u8 *a, s32 i, void *fn, s32 data) {
+ Mp_003339A0 *m = *(Mp_003339A0 **)(a + 0x40); void *old = m->cb[i].fn; m->cb[i].fn = fn; m->cb[i].data = data; return old;
+}
+__asm__(".balign 8");
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003339C8);
 
@@ -179466,7 +179471,12 @@ s32 func_0033C8B8(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033C8D8);
+void func_0033C8D8(void) {
+    for (;;) {
+        func_0033FD78(6);
+        ((void (*)(s32))func_001000B8)(1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033C8F8);
 
