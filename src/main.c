@@ -140338,7 +140338,95 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002AC5B0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002ACA50);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002ACA80);
+typedef struct { s16 x0; s16 x2; s16 x4; s16 x6; s16 x8; s16 xA; u8 padC[0xC]; u8 *x18; u8 *x1C; } T_002ACA80;
+
+void func_002ACA80(T_002ACA80 *a, u128 *v0, u128 *v1) {
+    u8 *p;
+    s32 num;
+    f32 t;
+    u8 *buf;
+    s32 x;
+    s32 size;
+    u128 *d;
+    u8 *buf2;
+    s32 seg;
+    u8 *e;
+    s32 n;
+    f32 step;
+    s32 i;
+    s32 k;
+    u8 *src;
+    x = a->x0;
+    p = (u8 *)a + 0x20;
+    num = a->x2;
+    p += (s16)(x % num) * 32;
+    __asm__ volatile ("lq $2, 0x0(%0)\n\tsq $2, 0x0(%2)\n\tlq $2, 0x0(%1)\n\tsq $2, 0x10(%2)" : : "r" (v0), "r" (v1), "r" (p) : "$2", "memory");
+    *(f32 *)(p + 0x1C) = 1.0f;
+    *(f32 *)(p + 0xC) = 1.0f;
+    a->x8 = 0;
+    if (x != 0) {
+        size = num * 32;
+        buf = (u8 *)func_002BB5F8(size);
+        buf2 = buf + a->x2 * 16;
+        n = a->x0 < a->x2 ? a->x0 + 1 : a->x2;
+        seg = a->x0 < a->x6 ? 1 : a->x0 % a->x6 + 1;
+        a->xA = seg * a->x4;
+        k = (s16)(a->x0 - a->x2 + 1);
+        if (k < 0) k = 0;
+        d = (u128 *)buf;
+        for (i = 0; i < a->x2; i++) {
+            k = (s16)(k % a->x2);
+            src = a->x18 + k * 32;
+            __asm__ volatile ("lq $2, 0x0(%0)\n\tsq $2, 0x0(%1)" : : "r" (src), "r" (d) : "$2");
+            d++;
+            k = (s16)(k + 1);
+        }
+        ((void (*)(u8 *, u8 *, s32))func_002BE460)(buf2, buf, n);
+        k = (s16)(a->x0 % a->x6);
+        t = *(f32 *)(buf2 + n * 4 - 8);
+        step = 1.0f - t;
+        e = a->x1C + k * a->x4 * 32;
+        if (step == 0.0f) step = 1.0e-11f;
+        step /= a->x4;
+        t += step;
+        for (i = 1; i <= a->x4; i++) {
+            ((void (*)(u8 *, f32, u8 *, u8 *, s32))func_002BE840)(e, t, buf, buf2, n);
+            *(f32 *)(e + 0xC) = 1.0f;
+            t += step;
+            e += 0x20;
+        }
+        k = (s16)(a->x0 - a->x2 + 1);
+        if (k < 0) k = 0;
+        d = (u128 *)buf;
+        for (i = 0; i < a->x2; i++) {
+            k = (s16)(k % a->x2);
+            src = a->x18 + k * 32;
+            __asm__ volatile ("lq $2, 0x10(%0)\n\tsq $2, 0x0(%1)" : : "r" (src), "r" (d) : "$2");
+            d++;
+            k = (s16)(k + 1);
+        }
+        ((void (*)(u8 *, u8 *, s32))func_002BE460)(buf2, buf, n);
+        k = (s16)(a->x0 % a->x6);
+        t = *(f32 *)(buf2 + n * 4 - 8);
+        e = a->x1C + k * a->x4 * 32;
+        step = 1.0f - t;
+        e += 0x10;
+        if (step == 0.0f) step = 1.0e-11f;
+        step /= a->x4;
+        t += step;
+        for (i = 1; i <= a->x4; i++) {
+            ((void (*)(u8 *, f32, u8 *, u8 *, s32))func_002BE840)(e, t, buf, buf2, n);
+            t += step;
+            *(f32 *)(e + 0xC) = 1.0f;
+            e += 0x20;
+        }
+        if (a->x0 < a->x6) seg = a->x0;
+        else seg = a->x6;
+        a->x8 = seg * a->x4;
+        func_002BB730(size);
+    }
+    if (++a->x0 >= 0x1000) a->x0 = a->x2 + a->x0 % a->x2;
+}
 
 // MATCH (0 diff)
 
