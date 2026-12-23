@@ -172958,7 +172958,15 @@ s32 func_003153D0(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00315400);
+extern s32 func_00315358(s32);
+void func_00315400(void) {
+    if ((*(volatile s32 *)&D_005B2C20) > 0) {
+        (*(volatile s32 *)&D_005B2C20)--;
+    } else {
+        (*(volatile s32 *)&D_005B2C20) = 0;
+    }
+    ((void (*)(s32))func_00315358)(1);
+}
 
 extern s32 D_005B2C70;
 s32 func_003153D0(void);
@@ -172999,7 +173007,9 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00315568);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00315578);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00315588);
+long func_00315588(void) {
+    return *(volatile long *)&D_005B2C50;
+}
 
 void func_00315598(void) {
     (*(volatile s32 *)&D_005B2C60) = 0;

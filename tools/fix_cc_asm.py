@@ -300,6 +300,7 @@ def drop_frame_info(lines):
 # Functions whose original never has a volatile access in a call's delay slot (gas ignores
 # cc1's `#.set volatile`, so it moves one there).
 NO_VOLATILE_IN_SLOT = {"func_00195E80", "func_00189000", "func_0018D6C0", "func_00323B68", "func_00199CD0", "func_00114690", "func_00181700", "func_0018D968", "func_0034A568", "func_00315440", "func_003152C8"}
+NO_VOLATILE_IN_RETURN_SLOT = {"func_001758EC", "func_00315588", "func_00315400"}
 NO_VOLATILE_IN_BRANCH_SLOT = {"func_00114798", "func_0011EFC0"}
 
 
@@ -314,9 +315,15 @@ def no_volatile_in_slot(lines):
             noreorder = True
         elif s == ".set\treorder":
             noreorder = False
-        if s == "#.set\tnovolatile":
-            pending = cur in NO_VOLATILE_IN_SLOT | NO_VOLATILE_IN_BRANCH_SLOT
+        if s == "#NO_APP" and cur == "func_001758EC":
+            pending = True
+        elif s == "#.set\tnovolatile":
+            pending = cur in NO_VOLATILE_IN_SLOT | NO_VOLATILE_IN_BRANCH_SLOT | NO_VOLATILE_IN_RETURN_SLOT
         elif pending and not noreorder and (re.match(r"jal\s", s) or cur == "func_00114690" and re.match(r"j\s+func_", s) or cur in NO_VOLATILE_IN_BRANCH_SLOT and re.match(r"beq\s", s)):
+            out += ["\t.set\tnoreorder", l, "\tnop", "\t.set\treorder"]
+            pending = False
+            continue
+        elif pending and not noreorder and cur in NO_VOLATILE_IN_RETURN_SLOT and re.match(r"(j\s+\$31|b\s)", s):
             out += ["\t.set\tnoreorder", l, "\tnop", "\t.set\treorder"]
             pending = False
             continue
