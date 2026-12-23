@@ -357,9 +357,36 @@ def no_mflo_in_slot(lines):
     return out
 
 
+# The original assembler built the zero-extended 64-bit constant 0xffff0000 as
+# `lui; dsrl32`; modern gas emits `li 0xffff; dsll 16`.
+DLI_HI16 = re.compile(r"^(\s+)dli\t(\$\d+),0xffff0000\b[^\n]*$", re.M)
+
+
+# The original assembler never moved the second half of an unaligned store (`sdr`/`swr`)
+# into a following jump's delay slot.
+def pin_unaligned_store(lines):
+    out, noreorder = [], False
+    for i, l in enumerate(lines):
+        s = l.strip()
+        if s.startswith(".set") and s.endswith("noreorder"):
+            noreorder = True
+        elif s.startswith(".set") and s.endswith("reorder"):
+            noreorder = False
+        if not noreorder and re.match(r"\s+(sdr|swr)\s", l):
+            j = i + 1
+            while j < len(lines) and lines[j].strip().startswith("#"):
+                j += 1
+            if j < len(lines) and re.match(r"\s+(jal|j|jr|jalr)\s", lines[j]):
+                out += ["\t.set\tnoreorder", l, "\t.set\treorder"]
+                continue
+        out.append(l)
+    return out
+
+
 p = Path(sys.argv[1])
 text = MOVE.sub(r"\1daddu\t\2,\3,$0", p.read_text())
 text = BREAK.sub(r"\1break\t0,\2", text)
+text = DLI_HI16.sub(r"\1.set\tnoreorder\n\1lui\t\2,0xffff\n\1dsrl32\t\2,\2,0\n\1.set\treorder", text)
 text = CVTWS.sub(lambda m: "%s.word\t0x%08x\t# cvt.w.s $f%s,$f%s" % (m.group(1),
                  0x46000024 | (int(m.group(3)) << 11) | (int(m.group(2)) << 6), m.group(2), m.group(3)), text)
 text = SQRTS.sub(lambda m: "%s.word\t0x%08x\t# sqrt.s $f%s,$f%s" % (m.group(1),
@@ -762,3 +789,6 @@ p.write_text(re.sub(r"\.ent\s+func_00123648\b.*?\.end\s+func_00123648\b",
 
 
 p.write_text("\n".join(no_mflo_in_slot(p.read_text().split("\n"))))
+
+
+p.write_text("\n".join(pin_unaligned_store(p.read_text().split("\n"))))

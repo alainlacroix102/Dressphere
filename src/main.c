@@ -287,7 +287,14 @@ s32 func_00100AA0(void) {
     return D_00497993;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00100AB0);
+typedef struct {
+    s32 unk0[14];
+} Func00100AB0Stats;
+
+void func_00100AB0(void) {
+    *(s32 *)D_00497998 += *(volatile s32 *)0x10000800;
+    *(Func00100AB0Stats *)&D_004979D0 = *(Func00100AB0Stats *)D_00497998;
+}
 
 s32 func_00100B50(void) {
     return D_004979D0;
@@ -104312,7 +104319,18 @@ void func_002207C0(s32 fmt, ...) {
     } };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00220868);
+void func_00220868(void) {
+    s32 pad[4];
+
+    switch (D_0037BB3C) {
+    case 1:
+        func_002205B8();
+        break;
+    default:
+        func_002205B8();
+        break;
+    }
+}
 
 void func_002208A8(s16 a, s16 b, s32 c) {
     func_00220608(a, b);
