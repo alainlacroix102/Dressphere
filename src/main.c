@@ -11257,7 +11257,18 @@ void func_00121648(u8 *a0) {
     if (*(s32 *)(a0 + 0x728)) *(s32 *)(a0 + 0x72C) = func_0016D9C8(*(s32 *)(*(u8 **)(a0 + 0x1E0) + 0x14), a0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00121720);
+typedef struct { s32 a; s32 b; s32 c; s32 d; } S_121720;
+void func_00121720(s32 pp, s32 sel) {
+    u8 *p = (u8 *)pp;
+    S_121720 *s = *(S_121720 **)(p + 0x730);
+    u8 *d = *(u8 **)(p + 0x710);
+    if (s) {
+        s32 n = *(s16 *)(p + 0x714);
+        s32 i;
+        *(u8 *)(p + 0x734) = sel;
+        for (i = 0; i < n; i++) *(s32 *)(d + 0x60 + i * 0x70) = sel ? s[i].a : s[i].b;
+    }
+}
 
 void func_00121768(s32 a) {
     u8 *p = (u8 *)a;
