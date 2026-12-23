@@ -160940,7 +160940,126 @@ void func_0030E408(s32 arg0, s32 arg1) {
 void func_0030E428(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0030E430);
+/* union access: may-alias read, so it stays ordered after the s16 count store */
+typedef union { s32 w; s16 h[2]; } Word_0030E430;
+typedef struct {
+    s32 val : 17;
+    u32 miss : 1;
+    u32 rest : 14;
+} Dmg_0030E430;
+
+typedef struct {
+    Dmg_0030E430 dmg[24];
+    s16 n;
+    s32 x;
+    s32 y;
+    s32 z;
+} Ent_0030E430;
+
+typedef struct {
+    s32 id;
+    Ent_0030E430 self;
+    s32 count;
+    Ent_0030E430 ent[8];
+} Res_0030E430;
+
+typedef struct {
+    s32 id;
+    s32 unk4;
+    s32 target;
+    u32 count;
+    s32 ids[1];
+} Req_0030E430;
+
+extern Res_0030E430 D_0046F108;
+extern u8 D_0048AC18[];
+extern u8 D_0048AC38[];
+extern u8 D_0048AC50[];
+extern u8 D_0048AC60[];
+extern u8 D_0048AC70[];
+extern u8 D_0048AC78[];
+extern u8 D_0048AC90[];
+extern u8 D_0048ACA0[];
+extern u8 D_0048ACB0[];
+extern u8 D_0048ACC0[];
+extern u8 D_0048ACD0[];
+
+s32 func_0030F4B8(u8 *a, s32 b);
+void func_0030F878(Req_0030E430 *a0, u8 *a1, u8 *a2, s32 a3, s16 *a4, s16 *a5);
+void func_0030FB08(u8 *a, u8 *b);
+
+s32 func_0030E430(void *arg) {
+    Req_0030E430 *req = arg;
+    s16 heal[24];
+    s16 dmg[24];
+    u8 *cmd;
+    u8 *user;
+    u8 *tgt;
+    s32 n;
+    u32 i;
+    s32 j;
+    s32 hit;
+    s32 roll;
+
+    func_0033ED50(D_0048AC18, sizeof(Res_0030E430));
+    func_0033EBE0((s32)&D_0046F108, 0, sizeof(Res_0030E430));
+    D_0046F108.id = req->id;
+    func_0033ED50(D_0048AC38, req->id);
+    cmd = (u8 *)func_0030FEC8(3, req->id & 0xFFF, 0);
+    user = (u8 *)func_00310760(req->target);
+    if (user == 0) func_0033C8F8(D_0048ABC0, 0x156, D_0048AC50);
+    func_0033ED50(D_0048AC60);
+    func_0030FFA8(user);
+    func_0033ED50(D_0048AC70);
+    D_0046F108.self.x = *(s32 *)(user + 0x34);
+    D_0046F108.self.y = *(s32 *)(user + 0x58);
+    D_0046F108.self.z = *(s32 *)(user + 0x5C);
+    n = func_0030F4B8(user, req->id);
+    if (n == 0) return 0;
+    func_0033ED50(D_0048AC78, n);
+    D_0046F108.count = req->count;
+    if (cmd[0x2E] == 1) {
+        for (i = 0; i < req->count; i++) {
+            tgt = (u8 *)func_00310760(req->ids[i]);
+            if (tgt == 0) func_0033C8F8(D_0048ABC0, 0x172, D_0048AC90);
+            func_0033ED50(D_0048ACA0, i);
+            func_0030FFA8(tgt);
+            func_0033ED50(D_0048AC70);
+            D_0046F108.ent[i].x = *(s32 *)(tgt + 0x34);
+            D_0046F108.ent[i].y = *(s32 *)(tgt + 0x58);
+            D_0046F108.ent[i].z = *(s32 *)(tgt + 0x5C);
+            func_0030F878(req, user, tgt, n, heal, dmg);
+            for (j = 0; j < n; j++) {
+                hit = func_0030E888(user, tgt, req->id);
+                roll = (func_001BCD10() - 1.0f) * 100.0f;
+                func_0033ED50(D_0048ACB0, roll);
+                if (hit < roll) {
+                    D_0046F108.ent[i].dmg[j].miss = 1;
+                    func_0033ED50(D_0048ACC0);
+                } else {
+                    D_0046F108.self.dmg[j].val += heal[j];
+                    D_0046F108.ent[i].dmg[j].val = dmg[j];
+                    func_0033ED50(D_0048ACD0, j, dmg[j]);
+                    if (j == 0) func_0030FB08(user, tgt);
+                }
+            }
+            D_0046F108.ent[i].n = n;
+            {
+                s32 *x = &D_0046F108.ent[i].x;
+                s32 *y = &D_0046F108.ent[i].y;
+
+                *x ^= ((Word_0030E430 *)(tgt + 0x34))->w;
+                *y ^= *(s32 *)(tgt + 0x58);
+                D_0046F108.ent[i].z ^= *(s32 *)(tgt + 0x5C);
+            }
+        }
+        func_0033ED50(D_0048AC70);
+    }
+    D_0046F108.self.x ^= *(s32 *)(user + 0x34);
+    D_0046F108.self.y ^= *(s32 *)(user + 0x58);
+    D_0046F108.self.z ^= *(s32 *)(user + 0x5C);
+    return (s32)&D_0046F108;
+}
 
 s32 func_0030E878(s32 arg0) {
     return (u32)(arg0 - 0x3001) < 0x12;
