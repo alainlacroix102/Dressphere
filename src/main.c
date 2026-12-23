@@ -119168,7 +119168,119 @@ void func_00258AA0(u8 *p) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00258AF0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00258C98);
+typedef struct {
+    s32 index;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} Reloc258C98Entry;
+
+typedef struct {
+    s32 next;
+    u8 unk4[0x22];
+    u16 count;
+    Reloc258C98Entry entries[1];
+} Reloc258C98Node;
+
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 ofsA;
+    s32 ofsB;
+    Reloc258C98Node node;
+} Reloc258C98Head;
+
+/* Matching notes: the do/while(0) blocks set loop depth (register allocation priority) and the
+ * scheduling order; removing any one of them breaks the match, so keep them as written. */
+void func_00258C98(s32 arg0, u8 *arg1) {
+    u8 *base = (u8 *)arg0;
+    s32 table = (s32)arg1;
+    Reloc258C98Head *head = (Reloc258C98Head *)base;
+    Reloc258C98Node *node;
+    s32 *listB;
+    s32 *listA;
+    s32 numA;
+    s32 more;
+    s32 numB;
+    s32 j;
+    u16 n;
+    s32 i;
+    Reloc258C98Node *next;
+    s32 first;
+    s32 ofsA;
+    s32 ofsB;
+    ofsA = head->ofsA;
+    node = &head->node;
+    do {
+        ofsB = head->ofsB;
+        do {
+            listA = (s32 *)(base + ofsA);
+        } while (0);
+        first = head->node.next;
+        listB = (s32 *)(base + ofsB);
+        numA = *listA++;
+        numB = *listB++;
+        if (first == 0) {
+            return;
+        }
+    } while (0);
+    for (;;) {
+        i = 0;
+        {
+            s32 t = (s32)(base + node->next);
+            node->next = t;
+        }
+        n = node->count;
+        if ((s16)n > 0) {
+            do {
+            } while (0);
+            do {
+                do {
+                    do {
+                        do {
+                            do {
+                                next = (Reloc258C98Node *)node->next;
+                            } while (0);
+                        } while (0);
+                    } while (0);
+                } while (0);
+            } while (0);
+            do {
+                do {
+                    do {
+                        do {
+loop:
+                            {
+                                Reloc258C98Entry *e = node->entries + i;
+                                e->index = e->index * 0x28 + table;
+                                e->unk8 = (s32)(base + e->unk8);
+                                e->unkC = (s32)(base + e->unkC);
+                                i++;
+                                more = i < (s16)n;
+                            }
+                        } while (0);
+                    } while (0);
+                } while (0);
+            } while (0);
+            if (more) {
+                goto loop;
+            }
+        } else {
+            next = (Reloc258C98Node *)node->next;
+        }
+        if (next->next == 0) {
+            break;
+        }
+        node = next;
+    }
+    node->next = 0;
+    for (j = 0; j < numA; j++) {
+        listA[j] = listA[j] * 0x28 + table;
+    }
+    for (j = 0; j < numB; j++) {
+        listB[j] += (s32)base;
+    }
+}
 
 extern u8 D_00485840[];
 extern u8 D_0037D4E8[];
