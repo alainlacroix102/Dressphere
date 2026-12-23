@@ -130358,7 +130358,10 @@ void func_00268288(s32 arg0, void *arg1) {
 void func_002682A0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002682A8);
+void func_002682A8(u8 *a, s32 b, u8 *c) {
+    s32 *q = (s32 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 4) + 0xA0));
+    if (*q == 0) ((void (*)(s32, s32 *, s32))func_00268280)(b, q, b);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002682E8);
 
@@ -134676,7 +134679,25 @@ void func_0027D660(u8 *a, u8 *b, u8 *c) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0027D9F8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0027E330);
+typedef struct { u64 x0[6]; u8 pad[0x1B0]; f32 x1E0; f32 x1E4; f32 x1E8; s32 x1EC; s16 x1F0; s16 x1F2; u8 x1F4; } O27E330;
+void func_0027E330(u8 *a, u8 *b) {
+    O27E330 *q = (O27E330 *)(a + (**(s32 **)(b + 0xC) + 0xA0));
+    f32 z;
+    q->x1F4 = 0;
+    q->x1F0 = 0;
+    q->x1EC = 0;
+    q->x1F2 = ((s32 (*)(void))func_0033F888)();
+    z = 0.0f;
+    q->x0[0] = 0;
+    q->x0[1] = 0;
+    q->x0[2] = 0;
+    q->x0[3] = 0;
+    q->x0[4] = 0;
+    q->x0[5] = 0;
+    q->x1E8 = z;
+    q->x1E4 = z;
+    q->x1E0 = z;
+}
 
 void func_0027E398(u8 *a, u8 *b) {
     u8 *p = a + (**(s32 **)(b + 0xC) + 0xA0);
