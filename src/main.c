@@ -122052,7 +122052,11 @@ void func_00254758(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_00252F40(0x30, arg0, arg1, arg2, arg3, arg4 & 0xFF, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00254788);
+void func_00254788(s32 a, s32 b, s32 c, s32 d, s32 e) {
+    d <<= 8;
+    d |= e;
+    func_00252F40(0x31, a, b, c, (u16)d, 0, 0, 0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002547B8);
 
