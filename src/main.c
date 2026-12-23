@@ -66816,7 +66816,12 @@ void func_001BCB20(f32 *src, f32 *dst) {
     v_001BBC08(dst, dst);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BCB60);
+void func_001BCB60(void *a, void *b, void *d) {
+    __asm__ volatile("lqc2 $vf4, 0x0(%0)\n\tlqc2 $vf5, 0x0(%1)\n\t.word 0x4BC522FE /* vopmula.xyz ACC, $vf4, $vf5 */\n\t.word 0x4BC429AE /* vopmsub.xyz $vf6, $vf5, $vf4 */\n\t"
+        ".word 0x4BC631EA /* vmul.xyz $vf7, $vf6, $vf6 */\n\t.word 0x4B0739C1 /* vaddy.x $vf7, $vf7, $vf7y */\n\t.word 0x4B0739C2 /* vaddz.x $vf7, $vf7, $vf7z */\n\t"
+        ".word 0x4A6703BE /* vrsqrt Q, $vf0w, $vf7x */\n\tvwaitq\n\t.word 0x4BC0319C /* vmulq.xyz $vf6, $vf6, Q */\n\tsqc2 $vf6, 0x0(%2)"
+        : : "r"(a), "r"(b), "r"(d) : "memory");
+}
 
 void func_001BCB90(f32 *a, f32 *b) {
     b[0] = -a[2];
@@ -134862,7 +134867,9 @@ void func_00275748(u8 *d, void *a, u8 *b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00275760);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00275778);
+void func_00275778(void *d, void *a, void *b) {
+    __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x0(%2)\n\tlqc2 $vf3, 0x0(%0)\n\t.word 0x4B8208EC /* vsub.xy $vf3, $vf1, $vf2 */\n\tsqc2 $vf3, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00275790);
 
@@ -154764,7 +154771,9 @@ void func_002BDD58(u8 *a, u8 *b, u8 *c, u8 *d, s32 i) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BDDB8);
+void func_002BDDB8(void *d, void *a, void *b) {
+    VU0_MUL_MATRIX(d, a, b);
+}
 
 void func_002BDE30(u8 *d, u8 *a, u8 *b) {
     __asm__ volatile("lqc2 $vf28, 0x0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\tlqc2 $vf24, 0x0(%2)\n\tlqc2 $vf25, 0x10(%2)\n\tlqc2 $vf26, 0x20(%2)\n\tlqc2 $vf27, 0x30(%2)\n\t"
@@ -178870,7 +178879,7 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0031F0A0);
 INCLUDE_ASM("asm/nonmatchings/main", func_0031F0B8);
 
 extern void func_0031F1E8(void);
-extern void func_0031F238(void);
+extern s32 func_0031F238(void);
 extern void func_0031F228(void);
 s32 func_0031F118(void) {
     s32 r = 0;
@@ -178915,7 +178924,11 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0031F1E8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031F228);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F238);
+s32 func_0031F238(void) {
+    s32 r;
+    __asm__ volatile("cfc2.ni %0, $vi26" : "=r"(r));
+    return r & 0xFFFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031F248);
 
