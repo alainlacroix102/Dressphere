@@ -5129,7 +5129,15 @@ void func_0010E030(u8 *p) {
     func_0010BA48(p, h, m, *(f32 *)(c + 0x8));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010E968);
+void *func_0010E968(s32 id) {
+    u8 *p = D_003514DC;
+    for (; p != D_003514DC + D_003514E0 * 0x860; p += 0x860) {
+        if (*(s8 *)(p + 2) && *(s32 *)(p + 0x72C) == id) {
+            return p;
+        }
+    }
+    return 0;
+}
 
 extern f32 D_003544A4;
 void func_0010D360(u8 *p);
@@ -9765,7 +9773,21 @@ void func_0011E6D8(u8 *p) {
     *(s32 *)(p + 0x808) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011E770);
+void func_0011E770(u8 *p, s32 off) {
+    if (*(s32 *)(p + 0x778)) {
+        u8 *h;
+        u8 *e;
+        s32 n;
+        *(s32 *)(p + 0x778) += off;
+        h = *(u8 **)(p + 0x1DC);
+        e = *(u8 **)(p + 0x774);
+        for (n = 0; n < *(u16 *)(h + 0xA) * 9; n++, e += 0x28) {
+            if (*(s32 *)e) {
+                *(s32 *)e += off;
+            }
+        }
+    }
+}
 
 typedef struct Chan_0011E7C8 {
     struct Chan_0011E7C8 *next;
