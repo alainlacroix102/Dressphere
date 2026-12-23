@@ -120193,7 +120193,148 @@ void func_00258FA8(u8 *a, u8 *b, s32 c, s32 d) {
 void func_00259010(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00259018);
+extern u8 D_00556970[];
+extern u8 D_005569B0[];
+extern s32 D_0037D4E4;
+extern u8 D_00485878[];
+void func_00258408(u8 *p);
+
+typedef struct { s32 flag : 1; } Bits_00259018;
+
+void func_00259018(u8 *a) {
+    s32 i;
+    u8 *e;
+    u8 *m;
+    D_00556A30 = 0;
+    func_002BDF68((s32)D_00556920, (s32)D_00556620);
+    func_002BDF68((s32)D_00556970, (s32)D_005566A0);
+    func_002BDF68((s32)D_005569B0, (s32)D_005567A0);
+    for (i = 0; i < *(s32 *)(a + 0x18); i++) {
+        s32 j;
+        e = *(u8 **)(a + 0x3C) + i * 16;
+        if (e == 0) continue;
+        m = *(u8 **)e;
+        if (m == 0) continue;
+        D_0037D4E4 += *(u16 *)(e + 0xC);
+        if (*(u16 *)(e + 0xC) == 0) continue;
+        for (j = 0; j < *(s16 *)(m + 0x26); j++) {
+            u8 *el = m + (j * 16 + 0x28);
+            u8 *t = *(u8 **)el;
+            if (t) {
+                void (*f4)(u8 *, u8 *, u8 *, s32) = *(void (**)(u8 *, u8 *, u8 *, s32))(t + 4);
+                if (f4) {
+                    f4(e, m, el, j);
+                } else {
+                    void (*f8)(u8 *, u8 *, u8 *);
+                    void (*fC)(u8 *, u8 *, u8 *);
+                    u8 *node;
+                    f8 = *(void (**)(u8 *, u8 *, u8 *))(t + 8);
+                    /* the do-while(0) keeps the original load order f8, fC, node */
+                    do { fC = *(void (**)(u8 *, u8 *, u8 *))(t + 0xC); } while (0);
+                    node = *(u8 **)(e + 4);
+                    if (f8) {
+                        s32 n = *(u16 *)(e + 0xC);
+                        if (fC == 0) {
+                            do {
+                                u8 **slot = (u8 **)(node + *(s32 *)(m + 0x20)) + j;
+                                u8 *d = *slot;
+                                u8 *next;
+                                if (*(s32 *)(d + *(u16 *)(el + 4)) == *(s32 *)(node + 0xC)) {
+                                    d += *(u16 *)(el + 4);
+                                    *slot = d;
+                                }
+                                next = *(u8 **)node;
+                                f8(node, d, el);
+                                node = next;
+                            } while (--n);
+                        } else {
+                            do {
+                                u8 **slot = (u8 **)(node + *(s32 *)(m + 0x20)) + j;
+                                u8 *d = *slot;
+                                u8 *next;
+                                if (*(s32 *)(d + *(u16 *)(el + 4)) == *(s32 *)(node + 0xC)) {
+                                    d += *(u16 *)(el + 4);
+                                    *slot = d;
+                                }
+                                next = *(u8 **)node;
+                                f8(node, d, el);
+                                if (!((Bits_00259018 *)(m + 0xC))->flag) fC(node, d, el);
+                                node = next;
+                            } while (--n);
+                        }
+                    } else if (fC) {
+                        if (!((Bits_00259018 *)(m + 0xC))->flag) {
+                            s32 n = *(u16 *)(e + 0xC);
+                            do {
+                                u8 **slot = (u8 **)(node + *(s32 *)(m + 0x20)) + j;
+                                u8 *d = *slot;
+                                if (*(s32 *)(d + *(u16 *)(el + 4)) == *(s32 *)(node + 0xC)) {
+                                    d += *(u16 *)(el + 4);
+                                    *slot = d;
+                                }
+                                n--;
+                                fC(node, d, el);
+                                node = *(u8 **)node;
+                            } while (n);
+                        }
+                    }
+                }
+            } else {
+                func_0033ED50(D_00485878);
+            }
+        }
+        if (D_005568B4 == 0) {
+            u8 *node;
+            s32 n;
+            node = *(u8 **)(e + 4);
+            n = *(u16 *)(e + 0xC);
+            do {
+                *(s32 *)(node + 0xC) += 0x1000;
+                node = *(u8 **)node;
+            } while (--n);
+        }
+        if (D_00556A30) {
+            D_00556A30 = 0;
+            func_002BDF68((s32)D_00556620, (s32)D_00556920);
+            func_002BDF68((s32)D_005566A0, (s32)D_00556970);
+            func_002BDF68((s32)D_005567A0, (s32)D_005569B0);
+        }
+    }
+    if (D_005568B4 == 0) {
+        u8 **prev = (u8 **)(a + 0x30);
+        u8 *node = *prev;
+        u32 acc = 0;
+        while (node) {
+            u8 *next = *(u8 **)node;
+            u8 *c = **(u8 ***)(node + 8);
+            if (a[0x1D] == 0 && *(s32 *)(node + 0xC) >= *(s32 *)(c + 0x1C)) {
+                *(s32 *)(node + 0xC) = *(s32 *)(c + 0x18);
+                func_00258408(node);
+                goto keep;
+            } else {
+                u32 lim = *(u32 *)(c + 0x14);
+                acc |= lim;
+                if (*(u32 *)(node + 0xC) >= lim) {
+                    *prev = next;
+                    func_00258688(node);
+                } else {
+                keep:
+                    prev = (u8 **)node;
+                }
+            }
+            node = next;
+        }
+        if (a[0x1D] && acc == 0x70000000) {
+            u8 *p = *(u8 **)(a + 0x30);
+            while (p) {
+                u8 *c = p;
+                p = *(u8 **)p;
+                func_00258688(c);
+            }
+            *(u8 **)(a + 0x30) = 0;
+        }
+    }
+}
 
 void func_002594F8(u8 *a) {
     s32 i;
