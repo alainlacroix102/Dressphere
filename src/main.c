@@ -126678,7 +126678,35 @@ ok:
     return j;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00294798);
+typedef struct S_00294798 {
+    u8 pad0[0x10];
+    s16 *x10[4];
+    u8 *x20;
+    u8 pad24[0x10];
+    u16 x34;
+    u16 x36;
+    u16 x38;
+} S_00294798;
+
+s32 func_00294798(u8 *a, s16 b, s32 c) {
+    S_00294798 *o = (S_00294798 *)a;
+    u16 n = o->x34 - 1;
+    s16 *t = o->x10[c];
+    s16 i;
+    s16 v;
+    s32 j;
+
+    for (i = 0; i < n; i++) {
+        v = t[i];
+        if (v < 0) goto found;
+    }
+    return -1;
+found:
+    t[i] = b;
+    o->x38++;
+    if (o->x36 < o->x38) o->x36 = o->x38;
+    return j;
+}
 
 void func_00291D30(s32, s32);
 
@@ -136769,7 +136797,38 @@ void func_002BB090(void) {
 void func_002BB0C0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BB0C8);
+typedef struct {
+    s32 cur;
+    s32 prev;
+    s32 trig;
+    s32 rep;
+    s32 cnt;
+} PadRep_002BB0C8;
+
+extern PadRep_002BB0C8 D_0045A330[];
+
+void func_002BB0C8(s32 i, s32 unused, u16 btn) {
+    u8 st[0x20];
+    u8 *g = D_2008D88;
+    PadRep_002BB0C8 *p;
+
+    if (D_005892B0) {
+        p = &D_0045A330[i];
+        if (*(s8 *)(g + 8) == 0) btn = 0;
+        p->prev = p->cur;
+        if (btn != p->cur) {
+            p->rep = btn;
+            p->cnt = 0xC;
+        } else if (--p->cnt) {
+            p->rep = 0;
+        } else {
+            p->rep = btn;
+            p->cnt = 1;
+        }
+        p->cur = btn;
+        p->trig = (btn ^ p->prev) & btn;
+    }
+}
 
 void func_002BB158(s32 a) {
     SD_0017CDC0 t;
