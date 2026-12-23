@@ -8853,7 +8853,130 @@ s32 func_0011E150(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x76c);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011E158);
+extern volatile s32 D_0049A33C;
+extern volatile s32 D_0049A340;
+extern volatile s32 D_0049A344;
+
+static inline f32 ToRadians_0011E158(s32 a) {
+    f32 x = a * 3.141592f * (1.0f / 2048.0f);
+    while (x > 3.141592f) x -= 6.283184f;
+    while (x < -3.141592f) x += 6.283184f;
+    return x;
+}
+
+static inline s32 AngleLerp_0011E158(s16 *pa, s16 *pb, s32 frac) {
+    s32 b = *pb;
+    s32 a = *pa;
+    a &= D_0049A340;
+    b &= D_0049A340;
+    {
+    s32 d;
+    d = a - b;
+    if (d >= D_0049A344) {
+        b += D_0049A33C;
+        d = a - b;
+    }
+    if (-D_0049A344 >= d) {
+        a += D_0049A33C;
+        d = a - b;
+    }
+    return b + ((d * frac) >> 8);
+    }
+}
+
+void func_0011E158(u8 *obj, s32 data, s32 f1, s32 f2) {
+    u8 unused[0x80];
+    s16 *anim = (s16 *)data;
+    u8 *model;
+    s32 n;
+    s32 i;
+    s32 j;
+    s32 stride;
+    s16 *da;
+    s16 *db;
+    s16 *pa;
+    u16 *remap;
+    u8 *bone;
+    u8 *b2;
+    s32 idx;
+    u8 *info;
+    s32 v;
+    f32 x;
+    f32 scale;
+
+    if (data == 0) return;
+    model = *(u8 **)(obj + 0x1DC);
+    n = anim[1];
+    stride = anim[0];
+    pa = anim + 8;
+    anim = pa + (f1 >> 8);
+    pa += f2 >> 8;
+    db = anim;
+    da = pa;
+    {
+        s32 count = *(s16 *)(model + 0xA) & 0xFFFF;
+        if (count < n) n = count;
+    }
+    for (i = 0; i < n; i++) {
+        anim = db + stride * i * 9;
+        pa = da + stride * i * 9;
+        remap = *(u16 **)(obj + 0x784);
+        info = *(u8 **)(obj + 0x1E0);
+        if (remap) {
+            idx = remap[4 + i];
+            if (idx == 0xFFFF) continue;
+            bone = *(u8 **)(obj + 0x330) + idx * 0x140;
+        } else {
+            bone = *(u8 **)(obj + 0x330) + i * 0x140;
+        }
+        for (j = 0; j < 9; j++) {
+            if (f1 & 0xFF) {
+                if (j < 3) {
+                    if (j >= 0) {
+                        v = AngleLerp_0011E158(pa, anim, f1 & 0xFF);
+                        goto store;
+                    }
+                }
+                v = *anim + (((*pa - *anim) * (f1 & 0xFF)) >> 8);
+            } else {
+                v = *anim;
+            }
+        store:
+            switch (j) {
+            case 0: *(s16 *)(bone + 0x120) = v; break;
+            case 1: *(s16 *)(bone + 0x122) = v; break;
+            case 2: *(s16 *)(bone + 0x124) = v; break;
+            case 3: *(s16 *)(bone + 0x128) = v; break;
+            case 4: *(s16 *)(bone + 0x12A) = v; break;
+            case 5: *(s16 *)(bone + 0x12C) = v; break;
+            case 6: *(s16 *)(bone + 0x130) = v; break;
+            case 7: *(s16 *)(bone + 0x132) = v; break;
+            case 8: *(s16 *)(bone + 0x134) = v; break;
+            }
+            anim += stride;
+            pa += stride;
+        }
+    }
+    info = *(u8 **)(obj + 0x1E0);
+    scale = *(f32 *)(info + 0x38);
+    i = 0;
+    if (i < *(u16 *)(model + 0xA)) {
+        do {
+            *(f32 *)(*(u8 **)(obj + 0x330) + i * 0x140 + 0xF0) = ToRadians_0011E158(*(s16 *)(*(u8 **)(obj + 0x330) + i * 0x140 + 0x120));
+            *(f32 *)(*(u8 **)(obj + 0x330) + i * 0x140 + 0xF4) = ToRadians_0011E158(*(s16 *)(*(u8 **)(obj + 0x330) + i * 0x140 + 0x122));
+            x = ToRadians_0011E158(*(s16 *)(*(u8 **)(obj + 0x330) + i * 0x140 + 0x124));
+            b2 = *(u8 **)(obj + 0x330) + i * 0x140;
+            *(f32 *)(b2 + 0xF8) = x;
+            *(f32 *)(b2 + 0x100) = *(s16 *)(b2 + 0x128) * scale;
+            *(f32 *)(b2 + 0x104) = *(s16 *)(b2 + 0x12A) * scale;
+            *(f32 *)(b2 + 0x108) = *(s16 *)(b2 + 0x12C) * scale;
+            *(f32 *)(b2 + 0x110) = *(s16 *)(b2 + 0x130) * (1.0f / 4096.0f);
+            *(f32 *)(b2 + 0x114) = *(s16 *)(b2 + 0x132) * (1.0f / 4096.0f);
+            *(f32 *)(b2 + 0x118) = *(s16 *)(b2 + 0x134) * (1.0f / 4096.0f);
+            i++;
+        } while (i < *(volatile u16 *)(model + 0xA));
+    }
+}
 
 typedef struct Chan_0011E610 {
     struct Chan_0011E610 *next;
