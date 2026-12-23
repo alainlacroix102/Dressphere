@@ -63076,11 +63076,58 @@ void func_001CB628(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CB690);
+typedef struct {
+    u8 pad0[0x374];
+    u16 h[0x160];
+    u16 a[74];
+    u16 b[74];
+} T_001CB690;
+s32 func_001CB690(s32 chr, s32 id) {
+    T_001CB690 *p = ((T_001CB690 *(*)(s32))func_001C5200)(chr);
+    s32 w = (id & 0xFFF) / 16;
+    s32 mask = 1 << (id & 0xF);
+    s32 x = (p->h[w] & mask) != 0;
+    s32 y = (p->a[w] & mask) != 0;
+    s32 r = 0;
+    if (x) r = 1;
+    if (y || (p->b[w] & mask)) r |= 2;
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CB720);
+typedef struct { u8 pad[0x374]; u16 flags[0x100]; } Flags1CB720;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CB7B0);
+void func_001CB720(s32 chr, s32 id, s32 on) {
+    u8 *p = ((u8 *(*)(s32))func_001C5200)(chr);
+    s32 i;
+    s32 bit;
+    id &= 0xFFF;
+    i = id / 16;
+    bit = 1 << (id & 0xF);
+    if (on) {
+        ((Flags1CB720 *)p)->flags[i] |= bit;
+    } else {
+        ((Flags1CB720 *)p)->flags[i] &= ~bit;
+    }
+}
+
+typedef struct {
+    u8 pad0[0x634];
+    u16 bits[1];
+} Unk1CB7B0;
+
+void func_001CB7B0(s32 a, s32 id, s32 flag) {
+    Unk1CB7B0 *p = ((Unk1CB7B0 *(*)(s32))func_001C5200)(a);
+    s32 w;
+    s32 mask;
+    id &= 0xFFF;
+    w = id / 16;
+    mask = 1 << (id & 0xF);
+    if (flag) {
+        p->bits[w] |= mask;
+    } else {
+        p->bits[w] &= ~mask;
+    }
+}
 
 s32 func_001CB840(s32 a) {
     s32 r = 0;
