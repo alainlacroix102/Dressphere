@@ -183151,13 +183151,65 @@ void func_00349A70(u32 arg0, u32 arg1) {
     func_00349948(arg0 & ~0x3Fu, arg1 & ~0x3Fu);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349A88);
+extern s32 _DisableIntc(s32);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349AF0);
+s32 func_00349A88(s32 cause) {
+    s32 eie;
+    s32 ret;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349B58);
+    __asm__ volatile ("mfc0 %0, $12" : "=r" (eie));
+    eie &= 0x10000;
+    if (eie) func_00351200();
+    ret = ((s32 (*)(s32))_DisableIntc)(cause);
+    __asm__ volatile ("sync");
+    if (eie) func_00351248();
+    return ret;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349BC0);
+extern s32 _EnableIntc(s32);
+
+s32 func_00349AF0(s32 cause) {
+    s32 eie;
+    s32 ret;
+
+    __asm__ volatile ("mfc0 %0, $12" : "=r" (eie));
+    eie &= 0x10000;
+    if (eie) func_00351200();
+    ret = ((s32 (*)(s32))_EnableIntc)(cause);
+    __asm__ volatile ("sync");
+    if (eie) func_00351248();
+    return ret;
+}
+
+extern s32 _DisableDmac(s32);
+
+s32 func_00349B58(s32 cause) {
+    s32 eie;
+    s32 ret;
+
+    __asm__ volatile ("mfc0 %0, $12" : "=r" (eie));
+    eie &= 0x10000;
+    if (eie) func_00351200();
+    ret = ((s32 (*)(s32))_DisableDmac)(cause);
+    __asm__ volatile ("sync");
+    if (eie) func_00351248();
+    return ret;
+}
+
+extern s32 _EnableDmac(s32);
+
+s32 func_00349BC0(s32 cause) {
+    s32 eie;
+    s32 ret;
+
+    __asm__ volatile ("mfc0 %0, $12" : "=r" (eie));
+    eie &= 0x10000;
+    if (eie) func_00351200();
+    ret = ((s32 (*)(s32))_EnableDmac)(cause);
+    __asm__ volatile ("sync");
+    if (eie) func_00351248();
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00349C28);
 
