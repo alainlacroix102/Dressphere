@@ -51050,7 +51050,25 @@ void func_001A4560(s32 arg0) {
     func_0019F1F8(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A4588);
+void func_001A4CF0(void);
+void D_001A4CE8(void);
+
+typedef struct { s32 flags; void (*f4)(s32); void (*f8)(void); void (*fC)(void); s32 x10; s32 x14; u8 pad18[8]; u8 x20[0x70]; u8 x90[0x20]; f32 xB0; f32 xB4; f32 xB8; f32 xBC; u8 xC0[0x40]; u8 x100[0x40]; } Obj_001A4588;
+
+void func_001A4588(s32 arg0) {
+    Obj_001A4588 *o = (Obj_001A4588 *)arg0;
+    o->x10 = 0;
+    o->x14 = 0;
+    o->flags = 0x20001;
+    o->f4 = func_001A4560;
+    o->f8 = D_001A4CE8;
+    o->fC = func_001A4CF0;
+    func_0033EBE0((s32)o->x20, 0, 0x70);
+    func_0019E8C8((s32)o->x90);
+    o->xB0 = o->xB4 = o->xB8 = o->xBC = 0.0f;
+    func_00320500(o->xC0);
+    func_00320500(o->x100);
+}
 
 void func_001A4618(s32 arg0) {
     s32 *p = (s32 *)arg0;
