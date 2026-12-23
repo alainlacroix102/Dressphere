@@ -134098,7 +134098,37 @@ u8 *func_002A2950(u8 *a0, u8 *a1) {
     return a1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A2DC0);
+typedef struct { u8 pad[0x360]; s32 x360[18]; } A_002A2DC0;
+/* alias-set-0 store: keeps the 0xE0 store ahead of the 0xF4 store */
+typedef union { s16 h; s32 w; } U_002A2DC0;
+
+u8 *func_002A2DC0(u8 *p, u8 *s) {
+    u8 *q = *(u8 **)(p + 0x220);
+    u8 *r = (u8 *)func_002BCFF8(((A_002A2DC0 *)p)->x360[q[0x1E]], 4, *(u16 *)(s + 2));
+    u8 *t;
+
+    q[0xBB] = 1;
+    *(s16 *)(q + 0xC0) = 0x80;
+    *(s16 *)(q + 0xC2) = 0x48;
+    *(s16 *)(q + 0xF2) = 0x100;
+    ((U_002A2DC0 *)(q + 0xE0))->w = (s32)r;
+    *(s16 *)(q + 0xF4) = 0;
+    *(s32 *)(q + 0xC4) = 0;
+    t = q + 0xA8;
+    q[0xA8] = (*(s16 *)(p + 0x21A) & 0xE000) >> 13;
+    t[1] = (*(u16 *)(p + 0x21A) & 0xE00) >> 9;
+    t[2] = p[0x21A] - 0x24;
+    if (!(*(u16 *)(p + 0x21A) & 0x1000))
+        func_00294978(p + 0x300, *(s16 *)(p + 0x214));
+    else
+        *(s16 *)(q + 0xC0) = 4;
+    *(u8 **)(q + 0xE4) = r + 0x10;
+    *(u8 **)(q + 0xE8) = (u8 *)(*(s16 *)(r + 0x10) + (s32)r);
+    *(u16 *)(q + 0xEC) = 0xFFFF;
+    *(s16 *)(q + 0xEE) = 0x200;
+    *(s16 *)(q + 0xF0) = 0x200;
+    return s + 4;
+}
 
 u8 *func_002A2ED0(u8 *p, u8 *s) {
     u8 *q = *(u8 **)(p + 0x220);
