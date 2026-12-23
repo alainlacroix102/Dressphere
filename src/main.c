@@ -5415,15 +5415,161 @@ void func_0010ED48(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010EE88);
+typedef struct { s16 i; s16 j; f32 rest; f32 max; } Spring_0010EE88;
+void func_0010EE88(Spring_0010EE88 *e, s32 n, u8 *pts) {
+    s32 i;
+    u8 *sp;
+    i = n - 1;
+    sp = (u8 *)0x70000000;
+    for (; i != -1; i--) {
+        u8 *pa = pts + e->i * 16;
+        u8 *pb = pts + e->j * 16;
+        f32 d2, q;
+        __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.word 0x4BC521AC\n\tsqc2 $vf6, 0x0(%0)" : : "r" (sp), "r" (pb), "r" (pa) : "memory");
+        __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%1)\n\t.word 0x4BC5216A\n\t.word 0x4B052941\n\t.word 0x4B052942\n\tqmfc2.ni %0, $vf5" : "=r" (d2) : "r" (sp) : "memory");
+        if (e->max < d2) {
+            q = e->rest / sqrtf(d2);
+            __asm__ __volatile__("lqc2 $vf4, 0x0(%0)" : : "r" (sp) : "memory");
+            __asm__ __volatile__(".set noreorder\n\tmfc1 $8, %1\n\tqmtc2.ni $8, $vf5\n\t.set reorder\n\t.word 0x4BC52198\n\tsqc2 $vf6, 0x0(%0)" : : "r" (sp), "f" (q) : "$8", "memory");
+            __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.word 0x4BC521A8\n\tsqc2 $vf6, 0x0(%0)" : : "r" (pb), "r" (pa), "r" (sp) : "memory");
+        }
+        e++;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010EFB0);
+typedef struct { s16 a; s16 b; f32 len; f32 lim; } C_0010EFB0;
+typedef union { s32 i; f32 f; } IF_0010EFB0;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010F100);
+static inline void vsub_0010EFB0(u8 *d, u8 *a, u8 *b) {
+    __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%2)\n\t.word 0x4BC521AC\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010F228);
+static inline f32 vlen2_0010EFB0(u8 *a) {
+    f32 r;
+    __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%1)\n\t.word 0x4BC5216A\n\t.word 0x4B052941\n\t.word 0x4B052942\n\tqmfc2.ni %0, $vf5" : "=r"(r) : "r"(a) : "memory");
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010F378);
+static inline void vmuls_0010EFB0(u8 *d, u8 *a, f32 k) {
+    __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(a));
+    __asm__ volatile(".set noreorder\n\tmfc1 $8, %1\n\tqmtc2.ni $8, $vf5\n\t.set reorder\n\t.word 0x4BC52198\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "f"(k) : "$8", "memory");
+}
+
+static inline void vadd_0010EFB0(u8 *d, u8 *a, u8 *b) {
+    __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%2)\n\t.word 0x4BC521A8\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+void func_0010EFB0(C_0010EFB0 *c, s32 n, u8 *v) {
+    u8 *tmp = (u8 *)0x70000000;
+
+    s32 i;
+
+    for (i = n - 1; i != -1; i--) {
+        u8 *p = v + c->a * 16;
+        u8 *q = v + c->b * 16;
+        f32 d;
+
+        vsub_0010EFB0(tmp, q, p);
+        d = vlen2_0010EFB0(tmp);
+        if (c->lim < d) {
+            f32 l = sqrtf(d);
+            f32 k = (l - c->len) / l * 0.5f;
+
+            vmuls_0010EFB0(tmp, tmp, k);
+            vadd_0010EFB0(p, p, tmp);
+            vsub_0010EFB0(q, q, tmp);
+        }
+        c++;
+    }
+}
+
+typedef struct { s16 i; s16 j; f32 rest; f32 max; } Spring_0010F100;
+void func_0010F100(Spring_0010F100 *e, s32 n, u8 *pts) {
+    s32 i;
+    u8 *sp;
+    i = n - 1;
+    sp = (u8 *)0x70000000;
+    for (; i != -1; i--) {
+        u8 *pa = pts + e->i * 16;
+        u8 *pb = pts + e->j * 16;
+        f32 d2, q;
+        __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.word 0x4BC521AC\n\tsqc2 $vf6, 0x0(%0)" : : "r" (sp), "r" (pb), "r" (pa) : "memory");
+        __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%1)\n\t.word 0x4BC5216A\n\t.word 0x4B052941\n\t.word 0x4B052942\n\tqmfc2.ni %0, $vf5" : "=r" (d2) : "r" (sp) : "memory");
+        if (d2 < e->max) {
+            q = e->rest / sqrtf(d2);
+            __asm__ __volatile__("lqc2 $vf4, 0x0(%0)" : : "r" (sp) : "memory");
+            __asm__ __volatile__(".set noreorder\n\tmfc1 $8, %1\n\tqmtc2.ni $8, $vf5\n\t.set reorder\n\t.word 0x4BC52198\n\tsqc2 $vf6, 0x0(%0)" : : "r" (sp), "f" (q) : "$8", "memory");
+            __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.word 0x4BC521A8\n\tsqc2 $vf6, 0x0(%0)" : : "r" (pb), "r" (pa), "r" (sp) : "memory");
+        }
+        e++;
+    }
+}
+
+typedef struct { s16 a; s16 b; f32 len; f32 lim; } C_0010F228;
+typedef union { s32 i; f32 f; } IF_0010F228;
+
+static inline void vsub_0010F228(u8 *d, u8 *a, u8 *b) {
+    __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%2)\n\t.word 0x4BC521AC\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+static inline f32 vlen2_0010F228(u8 *a) {
+    f32 r;
+    __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%1)\n\t.word 0x4BC5216A\n\t.word 0x4B052941\n\t.word 0x4B052942\n\tqmfc2.ni %0, $vf5" : "=r"(r) : "r"(a) : "memory");
+    return r;
+}
+
+static inline void vmuls_0010F228(u8 *d, u8 *a, f32 k) {
+    __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(a));
+    __asm__ volatile(".set noreorder\n\tmfc1 $8, %1\n\tqmtc2.ni $8, $vf5\n\t.set reorder\n\t.word 0x4BC52198\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "f"(k) : "$8", "memory");
+}
+
+static inline void vadd_0010F228(u8 *d, u8 *a, u8 *b) {
+    __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%2)\n\t.word 0x4BC521A8\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+void func_0010F228(C_0010F228 *c, s32 n, u8 *v) {
+    u8 *tmp = (u8 *)0x70000000;
+
+    s32 i;
+
+    for (i = n - 1; i != -1; i--) {
+        u8 *p = v + c->a * 16;
+        u8 *q = v + c->b * 16;
+        f32 d;
+
+        vsub_0010F228(tmp, q, p);
+        d = vlen2_0010F228(tmp);
+        if (d < c->lim) {
+            f32 l = sqrtf(d);
+            f32 k = (l - c->len) / l * 0.5f;
+
+            vmuls_0010F228(tmp, tmp, k);
+            vadd_0010F228(p, p, tmp);
+            vsub_0010F228(q, q, tmp);
+        }
+        c++;
+    }
+}
+
+typedef struct { s16 i; s16 j; f32 rest; f32 max; } Spring_0010F378;
+void func_0010F378(Spring_0010F378 *e, s32 n, u8 *pts) {
+    s32 i;
+    u8 *sp;
+    i = n - 1;
+    sp = (u8 *)0x70000000;
+    for (; i != -1; i--) {
+        u8 *pa = pts + e->i * 16;
+        u8 *pb = pts + e->j * 16;
+        f32 d2, q;
+        __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.word 0x4BC521AC\n\tsqc2 $vf6, 0x0(%0)" : : "r" (sp), "r" (pb), "r" (pa) : "memory");
+        __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%1)\n\t.word 0x4BC5216A\n\t.word 0x4B052941\n\t.word 0x4B052942\n\tqmfc2.ni %0, $vf5" : "=r" (d2) : "r" (sp) : "memory");
+        q = e->rest / sqrtf(d2);
+        __asm__ __volatile__("lqc2 $vf4, 0x0(%0)" : : "r" (sp) : "memory");
+        __asm__ __volatile__(".set noreorder\n\tmfc1 $8, %1\n\tqmtc2.ni $8, $vf5\n\t.set reorder\n\t.word 0x4BC52198\n\tsqc2 $vf6, 0x0(%0)" : : "r" (sp), "f" (q) : "$8", "memory");
+        __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.word 0x4BC521A8\n\tsqc2 $vf6, 0x0(%0)" : : "r" (pb), "r" (pa), "r" (sp) : "memory");
+        e++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0010F490);
 
