@@ -19701,7 +19701,12 @@ s32 func_00138468(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00138530);
+s32 func_00138530(s32 a, s32 b, s32 c) {
+    s32 s = 1;
+    s32 v = ((s32 (*)(s32, s32))func_0014A470)(a, c);
+    if (v <= 0) { s = 1; } else { s = v; }
+    return (s32)(((s64 (*)(s32, s32))func_00337668)((u16)func_001BCDA0(2), s) >> 16);
+}
 
 s32 func_00138580(void) {
     return (u16)func_001BCDA0(2);
@@ -26476,7 +26481,10 @@ u8 *func_001491D0(u8 *arg0) {
     return arg0 + (arg0[0x32] * 0x4C + 0x5B8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001491E8);
+void func_001491E8(u8 *a, f32 x, f32 y, f32 z) {
+    f32 *v = (f32 *)((s32 (*)(u8 *))func_00147BA0)(a);
+    a += a[0x32] * 0x4C + 0x5B8; *(f32 *)(a + 0x28) = x; *(f32 *)(a + 0x2C) = y; *(f32 *)(a + 0x30) = z; *(f32 *)(a + 0x1C) = v[0]; *(f32 *)(a + 0x20) = v[1]; *(f32 *)(a + 0x24) = v[2];
+}
 
 void func_00149268(u8 *p, f32 arg0, f32 arg1) {
     func_001491E8(p, arg0, 0.0f, arg1);
@@ -56422,7 +56430,9 @@ void func_0019E520(void) {
     D_00366370 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019E550);
+s32 func_0019E550(s32 a) {
+    s32 i; for (i = 1; i < 0x10; i++) { if ((1 << i) >= a) break; } return i;
+}
 
 void func_0019E588(f32 *o, f32 *a, f32 *b) {
     o[0] = a[1] * b[2] - a[2] * b[1];
@@ -91199,7 +91209,19 @@ s32 func_001FA6E0(s32 id, s32 f) {
 }
 __asm__(".balign 8");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FA758);
+extern s8 D_0036C43C;
+
+
+void func_001FA758(s32 a) {
+    s32 i = a;
+    i &= 0xFF;
+    if (((u8 *(*)(s32))func_001C5200)(i)[0x413] != 2) {
+        i = (u8)i;
+        D_0036C43C = 1;
+        ((void (*)(s32))func_002F2EF8)(i);
+        ((void (*)(s32, s32, s32, s32))func_001F2108)(i, ((s32 (*)(s32))func_001D1CD8)(i), 1 << i, 1);
+    }
+}
 
 typedef struct {
     u8 pad0[0xE];
@@ -116045,7 +116067,9 @@ void func_00241800(s32 slot, s32 time, s32 d) {
     func_0034062C((s32)ic->del, (s32)buf);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00241AB0);
+s32 func_00241AB0(s32 a) {
+    switch (a) { case 1: return 0x7A0000; case 2: return 0x7C0000; case 0: return 0x780000; } return 0x780000;
+}
 
 void func_00241B00(void) {
 }
