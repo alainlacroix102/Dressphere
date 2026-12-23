@@ -131613,7 +131613,31 @@ void func_00268D10(u8 *a, u8 *b) {
     func_002BD8B8(a + 0x60, a + 0x60, *(f32 *)(a + 0x58) * 4096.0f / 360.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00268E20);
+extern u8 D_00556660[];
+void func_00268D10(u8 *a, u8 *b);
+
+void func_00268E20(u8 *a, u8 *b, u8 *c) {
+    u8 *e = a + (**(s32 **)(c + 0xC) + 0xA0);
+    u128 m[4];
+    s32 i;
+    u8 *p;
+
+    if (*(s32 *)(e + 0x44) != 0) {
+        *(s32 *)(e + 0x44) = *(s32 *)(e + 0x44) - 1;
+    } else {
+        func_00320320(m, D_00556660);
+        for (i = 0; i < b[0xB0]; i++) {
+            p = *(u8 **)(e + 0x40) + *(s32 *)(e + 0x48) * 0xA0;
+            ((void (*)(u8 *, u8 *, u8 *))func_00268D10)(p, b, e);
+            p += 0x10;
+            __asm__ volatile ("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, 0x0(%0)" : : "r" (p), "r" (&m[3]) : "memory");
+            func_00263D58(p, b + 0x10, b[0x20]);
+            if (!(++*(s32 *)(e + 0x48) < *(u32 *)(b + 8)))
+                *(s32 *)(e + 0x48) = 0;
+        }
+        *(s32 *)(e + 0x44) = b[0xB1] - 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00268F28);
 
@@ -131773,7 +131797,31 @@ void func_0026A0B0(u8 *a, u8 *b) {
     func_002BD8B8(a + 0x60, a + 0x60, *(f32 *)(a + 0x58) * 4096.0f / 360.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0026A1C0);
+extern u8 D_00556660[];
+void func_0026A0B0(u8 *a, u8 *b);
+
+void func_0026A1C0(u8 *a, u8 *b, u8 *c) {
+    u8 *e = a + (**(s32 **)(c + 0xC) + 0xA0);
+    u128 m[4];
+    s32 i;
+    u8 *p;
+
+    if (*(s32 *)(e + 0x44) != 0) {
+        *(s32 *)(e + 0x44) = *(s32 *)(e + 0x44) - 1;
+    } else {
+        func_00320320(m, D_00556660);
+        for (i = 0; i < b[0xB0]; i++) {
+            p = *(u8 **)(e + 0x40) + *(s32 *)(e + 0x48) * 0xA0;
+            ((void (*)(u8 *, u8 *, u8 *))func_0026A0B0)(p, b, e);
+            p += 0x10;
+            __asm__ volatile ("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, 0x0(%0)" : : "r" (p), "r" (&m[3]) : "memory");
+            func_00263D58(p, b + 0x10, b[0x20]);
+            if (!(++*(s32 *)(e + 0x48) < *(u32 *)(b + 8)))
+                *(s32 *)(e + 0x48) = 0;
+        }
+        *(s32 *)(e + 0x44) = b[0xB1] - 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0026A2C8);
 
