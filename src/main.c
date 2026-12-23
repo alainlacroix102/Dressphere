@@ -17488,7 +17488,19 @@ u16 func_001323C8(s32 arg0) {
     return D_00359A98[(0x1000 - arg0) / 64];
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00132400);
+void func_00132400(void) {
+    u16 *p = (u16 *)D_00359A98;
+    s32 v = 0x1000;
+    s32 i = 0;
+    p += 0x40;
+    *p = v;
+    for (; i < 0x40; i++) {
+        p--;
+        *p = v;
+        v = v * 9 / 10;
+    }
+    p[-1] = 0;
+}
 
 void func_00132458(s32 arg0, s32 arg1) {
     func_0033ED50(D_0047BBE0, arg1);
