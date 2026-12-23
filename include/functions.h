@@ -3370,7 +3370,7 @@ void func_00179228(void);
 s32 func_00179308(void);
 void func_00179348(s32, s32);
 void func_001794A0(s32 a0, s32 a1);
-void func_001798D8(void);
+s32 func_001798D8(void);
 void func_0017A028(void);
 s32 func_0017A060(s32, s32, s32, s32);
 s32 func_0017A0F8(s32, s32, s32);
