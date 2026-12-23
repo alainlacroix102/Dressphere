@@ -66645,7 +66645,17 @@ void func_001BBFE0(f32 *d, f32 *m, f32 ang) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001BC098);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BC150);
+extern char D_004813B8[];
+void func_001BC150(u8 *d, s32 b, f32 ax, f32 ay, f32 s) {
+    f32 v[8] __attribute__((aligned(16)));
+    v[0] = func_0032BE50(ay);
+    v[1] = func_0032C1C8(ay);
+    v[4] = func_0032BE50(ax);
+    v[6] = func_0032C1C8(ax);
+    __asm__ volatile("lqc2 $vf4, 0x0(%0)\n\t.word 0x4A64212C /* vsub.zw $vf4, $vf4, $vf4 */\n\tlqc2 $vf5, 0x0(%1)\n\t.word 0x4B442998 /* vmulx.xz $vf6, $vf5, $vf4x */\n\t.word 0x4AA6233C /* vmove.yw $vf6, $vf4 */\n\tqmtc2.ni %2, $vf8\n\tvmulx.xyzw $vf7xyzw, $vf6xyzw, $vf8x" : : "r"(v), "r"(&v[4]), "r"(s) : "memory");
+    if (b) __asm__ volatile("lqc2 $vf8, 0x0(%0)\n\t.word 0x4BC839E8 /* vadd.xyz $vf7, $vf7, $vf8 */" : : "r"(b) : "memory");
+    __asm__ volatile("sqc2 $vf7, 0x0(%0)" : : "r"(d) : "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001BC208);
 
