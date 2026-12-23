@@ -73054,7 +73054,24 @@ s32 func_001D0920(s32 a) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D0968);
+s32 func_001D0968(s32 a) {
+    a &= 0xFF;
+    if (func_001C51A8(a)) {
+        switch (func_001D1CD8(a)) {
+        case 0x5010:
+        case 0x5013:
+        case 0x5016:
+            a = ((s32 (*)(s32, s32))func_001C52C8)(a, 0);
+            break;
+        case 0x5011:
+        case 0x5014:
+        case 0x5017:
+            a = ((s32 (*)(s32, s32))func_001C52C8)(a, 1);
+            break;
+        }
+    }
+    return a;
+}
 
 s32 func_001D09F0(s32 a) {
     a &= 0xFF;
