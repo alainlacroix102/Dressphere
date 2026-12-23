@@ -141203,7 +141203,112 @@ s32 func_002AF6A0(u8 *a, s32 b, s32 c) {
     return sum * 0x10 + (c * 0x70 + 0x110);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002AF730);
+f32 func_002BBC28(f32, f32);
+typedef struct { s32 a0; s32 a4; s32 vofs; s32 nofs; u16 p10; u16 nv; u16 nn; } H_002AF730;
+
+void func_002AF730(u8 *p, u8 *m, s32 a2, u8 *o, u8 *b) {
+    u8 *e = p + 0x110;
+    u8 *out;
+    s32 i;
+    s32 idx;
+    *(s32 *)(p + 0) = *(s16 *)(b + 8);
+    *(u16 *)(p + 4) = *(u16 *)(b + 4);
+    *(f32 *)(p + 0xE8) = -65536.0f;
+    *(f32 *)(p + 0xE4) = -65536.0f;
+    *(f32 *)(p + 0xE0) = -65536.0f;
+    *(f32 *)(p + 0xF8) = 65536.0f;
+    *(f32 *)(p + 0xF4) = 65536.0f;
+    *(u16 *)(p + 6) = *(u16 *)(b + 6);
+    *(f32 *)(p + 0x100) = 0.0f;
+    *(f32 *)(p + 0xF0) = 65536.0f;
+    *(s32 *)(p + 0x10) = a2;
+    *(u8 **)(p + 0x14) = o;
+    out = e + *(u16 *)(p + 6) * 0x70;
+    idx = *(u16 *)(p + 4);
+    for (i = 0; i < *(u16 *)(p + 6); i++) {
+        H_002AF730 *h;
+        s16 *d;
+        f32 cx, cy, cz;
+        s32 j;
+        f32 x, y, z;
+        f32 *v;
+        s32 t;
+        s16 *q;
+        e[0] = 1;
+        e[1] = 0;
+        *(s16 *)(e + 2) = 0;
+        h = (H_002AF730 *)func_002BCFF8((s32)m, 4, idx);
+        d = (s16 *)((u8 *)h + h->vofs);
+        *(H_002AF730 **)(e + 4) = h;
+        x = y = z = 0.0f;
+        for (j = 0; j < (s16)h->nv; j++) {
+            t = d[0];
+            x += t;
+            t = d[1];
+            y += t;
+            t = d[2];
+            z += t;
+            d += 3;
+        }
+        cx = x / (s16)h->nv;
+        cy = y / (s16)h->nv;
+        cz = z / (s16)h->nv;
+        *(f32 *)(e + 0x10) = cx;
+        *(f32 *)(e + 0x68) = cy;
+        *(f32 *)(e + 0x18) = cz;
+        *(f32 *)(e + 0x14) = cy;
+        if (*(f32 *)(p + 0xE0) < cx) *(f32 *)(p + 0xE0) = cx;
+        if (*(f32 *)(p + 0xE0) < cy) *(f32 *)(p + 0xE4) = cy;
+        if (*(f32 *)(p + 0xE0) < cz) *(f32 *)(p + 0xE8) = cz;
+        if (cx < *(f32 *)(p + 0xF0)) *(f32 *)(p + 0xF0) = cx;
+        if (cy < *(f32 *)(p + 0xF0)) *(f32 *)(p + 0xF4) = cy;
+        if (cz < *(f32 *)(p + 0xF0)) *(f32 *)(p + 0xF8) = cz;
+        *(f32 *)(e + 0x64) = func_002BEDC0(e + 0x60, 0.0f, 0.0f, cx, cz);
+        if (*(f32 *)(p + 0x100) < *(f32 *)(e + 0x60)) *(f32 *)(p + 0x100) = *(f32 *)(e + 0x60);
+        d = (s16 *)((u8 *)h + h->vofs);
+        *(u8 **)(e + 8) = out;
+        for (j = 0; j < (s16)h->nv; j++) {
+            t = d[0];
+            x = t;
+            t = d[1];
+            y = t;
+            t = d[2];
+            ((f32 *)out)[3] = 1.0f;
+            z = t;
+            ((f32 *)out)[0] = x - cx;
+            ((f32 *)out)[1] = y - cy;
+            ((f32 *)out)[2] = z - cz;
+            d += 3;
+            out += 0x10;
+        }
+        q = (s16 *)((u8 *)h + h->nofs);
+        v = (f32 *)out;
+        *(f32 **)(e + 0xC) = v;
+        for (j = 0; j < (s16)h->nn; j++) {
+            t = q[0];
+            x = t;
+            t = q[1];
+            y = t;
+            t = q[2];
+            z = t;
+            v[0] = x * 0.00024414062f;
+            v[3] = 1.0f;
+            v[1] = y * 0.00024414062f;
+            v[2] = z * 0.00024414062f;
+            q += 3;
+            v += 4;
+        }
+        out = (u8 *)v;
+        __asm__ volatile("sq $0, 0x0(%0)" : : "r"(e + 0x20) : "memory");
+        __asm__ volatile("sq $0, 0x0(%0)" : : "r"(e + 0x30) : "memory");
+        __asm__ volatile("sq $0, 0x0(%0)" : : "r"(e + 0x40) : "memory");
+        *(f32 *)(e + 0x50) = func_002BBC28(16.0f, 0.5f);
+        *(f32 *)(e + 0x54) = func_002BBC28(16.0f, 0.5f);
+        *(f32 *)(e + 0x58) = func_002BBC28(16.0f, 0.5f);
+        e += 0x70;
+        idx++;
+    }
+}
 
 s32 func_002AFB70(s32 a0, u8 *a, u8 *s, u8 *o, u8 *q, u8 *b) {
     u8 *p = (u8 *)a0;
