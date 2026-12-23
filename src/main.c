@@ -95418,7 +95418,139 @@ s32 func_0021B4E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0021B500);
+void func_0021C8E0(s32);
+void func_0021E210();
+s32 func_0021E2F8(s32 c);
+typedef struct { u8 pad[0x180]; s32 a; s32 b; s32 c; s32 d; } MsgAt;
+typedef struct { s32 a; s32 b; s32 c; s32 d; s32 pad[4]; } MsgSlot;
+typedef struct { u8 pad[0x180]; MsgSlot e[4]; } MsgWin;
+
+s32 func_0021B500(s32 id, s32 text, s32 outW, s32 outH, s32 flags, s32 mode, s32 draw) {
+    u8 buf[0x20];
+    s32 cw;
+    s32 ch;
+    s32 w;
+    s32 tmp;
+    u8 *s = (u8 *)text;
+    u32 f = flags;
+    s32 x = 0;
+    s32 lineW = 0;
+    s32 y = 0;
+    s32 lineH = 0;
+    s32 maxW = 0;
+    s32 maxY = 0;
+    s32 open = 0;
+    s32 n = 0;
+    s32 acc = 0;
+    s32 run = 1;
+
+    do {
+        w = 0;
+        switch (func_0021E478(*s)) {
+        case 4:
+            func_0021B148((s32)s, &cw, (s32)&ch, f);
+            if (lineH < ch) lineH = ch;
+            w = cw;
+            break;
+        case 1:
+            if (lineW < x) lineW = x;
+            y += lineH + 1;
+            x = 0;
+            switch (*s) {
+            case 0:
+                run = 0;
+                break;
+            case 1:
+            case 2:
+                if (mode == 2) lineW += 0x12;
+                if (mode == 1 || mode == 2) run = 0;
+                break;
+            case 3:
+                if (mode == 3) run = 0;
+                break;
+            }
+            if (maxY < y) maxY = y;
+            if (maxW < lineW) maxW = lineW;
+            if (*s <= 2) y = 0;
+            if (open == 1) ((MsgWin *)D_0053A630[id])->e[n].b = acc;
+            open = 0;
+            acc = 0;
+            break;
+        case 2:
+            if (*s == 7) {
+                if ((u8)(s[1] - 0xE0) < 0x10) {
+                    w = s[1] - 0xE0;
+                } else if ((u8)(s[1] - 0x40) < 0x7E) {
+                    if (id == -1) x = (s[1] - 0x40) * 4;
+                    else x = *(s16 *)(D_0053A630[id] + 0xB6) + (s[1] - 0x40) * 4;
+                } else if (draw >= 2) {
+                    func_0021B478(id, (s32)(s + 2), (s32)&w, (s32)&tmp, f, 3);
+                    if (s[1] == 0x31) x = *(s16 *)(D_0053A630[id] + 0xB6) + (*(s32 *)(D_0053A630[id] + 0x9C) - w) / 2;
+                    if (s[1] == 0x32) x = *(s16 *)(D_0053A630[id] + 0xB6) + (*(s32 *)(D_0053A630[id] + 0x9C) - w);
+                    w = 0;
+                }
+                break;
+            }
+            if (*s == 0xC && id != -1) {
+                if ((u32)(s[1] - 0x40) < 0x10) *(s16 *)(D_0053A630[id] + 0x88) = 1;
+            }
+            if (*s == 0xE) {
+                if (s[1] == 0x40) f |= 0x1000;
+                if (s[1] == 0x41) {
+                    if ((f & 0x1000) && x > 0) w = 5;
+                    f &= 0xFFFFEFFF;
+                }
+            }
+            if (*s == 0x10 && draw != 0) {
+                if ((u8)(s[1] - 0x50) < 7) {
+                    u8 **p = &D_0053A630[id];
+                    func_0021AA90(*(s32 *)(*p + 0x14C), (s32)buf, s[1] - 0x4F, 2);
+                    func_0021B478(id, (s32)buf, (s32)&w, (s32)&tmp, f, 0);
+                    func_0021E210(id, s[1] - 0x4F, x, y, w);
+                    if (draw == 2) (*p)[0x142] = 1;
+                } else if (draw == 2) {
+                    if (open == 1) ((MsgWin *)D_0053A630[id])->e[n].b = acc;
+                    open = 0;
+                    if (s[1] != 0xFF) {
+                        u8 *p;
+                        n = s[1] - 0x30;
+                        p = D_0053A630[id];
+                        acc = 0;
+                        open = 1;
+                        ((MsgAt *)(p + (n << 5)))->a = 1;
+                        ((MsgAt *)(p + (n << 5)))->c = x;
+                        ((MsgAt *)(p + (n << 5)))->d = y;
+                        if (s[1] != 0xFF) p[0x142] = open;
+                    }
+                }
+            }
+            break;
+        case 3:
+            func_0021C730(id, (s32)s, f, (s32)&cw, (s32)&ch);
+            if (lineH < ch) lineH = ch;
+            w = cw;
+            break;
+        case 6:
+            if (s[1] < 0x50) w = func_0021E2F8(s[1]);
+            if ((u8)(s[1] - 0x60) < 0x20) w = 0x14;
+            if ((u8)(s[1] - 0x80) < 7) w = 0x14;
+            if (s[1] == 0x88) w = 0x40;
+            if ((u8)(s[1] - 0x89) < 2) w = 0x1E;
+            if (lineH < 0x14) lineH = 0x14;
+            break;
+        case 5:
+            break;
+        }
+        x += w;
+        if (open == 1) acc += w;
+        s = func_0021E4C8(s);
+    } while (run);
+
+    if (outW) *(s32 *)outW = maxW;
+    if (outH) *(s32 *)outH = maxY - 1;
+    if (draw == 2 && *(s8 *)(D_0053A630[id] + 0x143) == 1) ((s32 (*)(s32))func_0021C8E0)(id);
+    return (s32)s;
+}
 
 void func_0021BB70(s32 arg0, s32 arg1, u8 arg2) {
     *(arg1 * 8 + D_0053B750[arg0]) = arg2;
