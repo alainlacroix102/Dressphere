@@ -4323,7 +4323,7 @@ f32 func_001BBD48(void *, void *);
 f32 func_001BBD88(f32 *, f32 *);
 void func_001BBDD0(void *, void *, void *);
 void func_001BBDE8(void *, void *, void *);
-void func_001BBE58(void *, void *, void *, s32);
+f32 func_001BBE58(void *, void *, void *, s32);
 void func_001BC150(u8 *, s32, f32, f32, f32);
 void func_001BC208(u8 *, u8 *, s32, s32, s32);
 void func_001BC510(void *, f32);

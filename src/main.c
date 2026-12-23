@@ -66442,7 +66442,35 @@ void func_001BBE00(void *d, void *a, void *b) {
         : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BBE58);
+typedef union { f32 f[4]; u128 q; } Vec4U;
+extern u8 D_00556620[];
+extern f32 func_0032BE50(f32);
+extern f32 func_0032C1C8(f32);
+extern void func_002BDE88();
+
+f32 func_001BBE58(void *out, void *m, void *v, s32 n) {
+    Vec4U t;
+    s32 *d = out;
+    f32 w, z;
+    __asm__ __volatile__(
+        "lqc2 $vf4, 0x0(%0)\n"
+        "lqc2 $vf5, 0x10(%0)\n"
+        "lqc2 $vf6, 0x20(%0)\n"
+        "lqc2 $vf7, 0x30(%0)\n"
+        "lqc2 $vf8, 0x0(%1)\n"
+        ".word 0x4BE821BC\n.word 0x4BE828BD\n.word 0x4BE830BE\n.word 0x4BE83B0B\n.word 0x4BEC03BC\n"
+        "vwaitq\n"
+        ".word 0x4BC0631C\n"
+        "sqc2 $vf12, 0x0(%2)"
+        : : "r"(m), "r"(v), "r"(&t) : "memory");
+    d[0] = (s32)(t.f[0] * 16.0);
+    d[1] = (s32)(t.f[1] * 16.0);
+    w = t.f[3];
+    z = t.f[2];
+    d[3] = (s32)w;
+    d[2] = (s32)z;
+    return 1.0f / w;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001BBF28);
 
