@@ -66464,7 +66464,12 @@ void func_001BBC08(s32 d, u128 *s) {
     __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\t.word 0x4BC4216A\n\t.word 0x4B052941\n\t.word 0x4B052942\n\t.word 0x4A6503BE\n\tvwaitq\n\t.word 0x4BC0211C\n\tsqc2 $vf4, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BBC30);
+void func_001BBC30(f32 f, u8 *d, u8 *a, s32 b) {
+    __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf6, 0x0(%2)\n\t.word 0x4BC6212C /* vsub.xyz $vf4, $vf4, $vf6 */\n\tqmtc2.ni %0, $vf6\n\t"
+        ".word 0x4BC4216A /* vmul.xyz $vf5, $vf4, $vf4 */\n\t.word 0x4B052941 /* vaddy.x $vf5, $vf5, $vf5y */\n\t.word 0x4B052942 /* vaddz.x $vf5, $vf5, $vf5z */\n\t"
+        ".word 0x4A6503BE /* vrsqrt Q, $vf0w, $vf5x */\n\tvwaitq\n\t.word 0x4BC0211C /* vmulq.xyz $vf4, $vf4, Q */\n\t.word 0x4BC62118 /* vmulx.xyz $vf4, $vf4, $vf6x */\n\tsqc2 $vf4, 0x0(%3)"
+        : : "r"(f), "r"(a), "r"(b), "r"(d) : "memory");
+}
 
 void func_001BBC68(void *d, void *s) {
     u128 v;
@@ -66664,13 +66669,90 @@ void func_001BC4E8(u8 *d, u8 *b, u8 *c) {
         : : "r"(d) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BC510);
+void func_001BC510(void *d, f32 f) {
+    __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\tqmtc2.ni %0, $vf2\n\t.word 0x4BE20858 /* vmulx.xyzw $vf1, $vf1, $vf2x */\n\tsqc2 $vf1, 0x0(%1)" : : "r"(f), "r"(d) : "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001BC528);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BC548);
+void func_001BC548(u128 *d, f32 f) {
+    __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\tqmtc2.ni %0, $vf2\n\t.word 0x4A6203BC /* vdiv Q, $vf0w, $vf2x */\n\tvwaitq\n\t.word 0x4BE0085C /* vmulq.xyzw $vf1, $vf1, Q */\n\tsqc2 $vf1, 0x0(%1)" : : "r"(f), "r"(d) : "memory");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BC568);
+f32 func_0032BE50(f32);
+f32 func_0032C1C8(f32);
+void func_001BC568(u8 *d, u8 *a, u8 *b, u8 *c, f32 t) {
+    f32 r0[4];
+    f32 r1[4];
+    f32 s;
+    r0[0] = func_0032BE50(t);
+    s = func_0032C1C8(t);
+    r0[1] = s;
+    r1[0] = -s;
+    r1[1] = r0[0];
+    __asm__ volatile(
+        "lqc2 $vf4, 0x0(%1)\n\t"
+        "lqc2 $vf5, 0x0(%2)\n\t"
+        "lqc2 $vf8, 0x0(%3)\n\t"
+        ".word 0x4BC429AC # vsub.xyz $vf6, $vf5, $vf4\n\t"
+        ".word 0x4BC631EA # vmul.xyz $vf7, $vf6, $vf6\n\t"
+        ".word 0x4B0739C1 # vaddy.x $vf7, $vf7, $vf7y\n\t"
+        ".word 0x4B0739C2 # vaddz.x $vf7, $vf7, $vf7z\n\t"
+        ".word 0x4A6703BE # vrsqrt Q, $vf0w, $vf7x\n\t"
+        "vwaitq\n\t"
+        ".word 0x4BC0319C # vmulq.xyz $vf6, $vf6, Q\n\t"
+        ".word 0x4BC832FE # vopmula.xyz ACC, $vf6, $vf8\n\t"
+        ".word 0x4BC6426E # vopmsub.xyz $vf9, $vf8, $vf6\n\t"
+        ".word 0x4BC949EA # vmul.xyz $vf7, $vf9, $vf9\n\t"
+        ".word 0x4B0739C1 # vaddy.x $vf7, $vf7, $vf7y\n\t"
+        ".word 0x4B0739C2 # vaddz.x $vf7, $vf7, $vf7z\n\t"
+        ".word 0x4A6703BE # vrsqrt Q, $vf0w, $vf7x\n\t"
+        "vwaitq\n\t"
+        ".word 0x4BC04A5C # vmulq.xyz $vf9, $vf9, Q\n\t"
+        ".word 0x4BC932FE # vopmula.xyz ACC, $vf6, $vf9\n\t"
+        ".word 0x4BC64AAE # vopmsub.xyz $vf10, $vf9, $vf6\n\t"
+        ".word 0x4BCA51EA # vmul.xyz $vf7, $vf10, $vf10\n\t"
+        ".word 0x4B0739C1 # vaddy.x $vf7, $vf7, $vf7y\n\t"
+        ".word 0x4B0739C2 # vaddz.x $vf7, $vf7, $vf7z\n\t"
+        ".word 0x4A6703BE # vrsqrt Q, $vf0w, $vf7x\n\t"
+        "vwaitq\n\t"
+        ".word 0x4BC0529C # vmulq.xyz $vf10, $vf10, Q\n\t"
+        ".word 0x4A2631AC # vsub.w $vf6, $vf6, $vf6\n\t"
+        ".word 0x4A294A6C # vsub.w $vf9, $vf9, $vf9\n\t"
+        ".word 0x4A2A52AC # vsub.w $vf10, $vf10, $vf10\n\t"
+        ".word 0x4BE74B3C # vmove.xyzw $vf7, $vf9\n\t"
+        ".word 0x4BE8533C # vmove.xyzw $vf8, $vf10\n\t"
+        ".word 0x4A8A0240 # vaddx.y $vf9, $vf0, $vf10x\n\t"
+        ".word 0x4A460240 # vaddx.z $vf9, $vf0, $vf6x\n\t"
+        ".word 0x4B070281 # vaddy.x $vf10, $vf0, $vf7y\n\t"
+        ".word 0x4A460281 # vaddy.z $vf10, $vf0, $vf6y\n\t"
+        ".word 0x4B070182 # vaddz.x $vf6, $vf0, $vf7z\n\t"
+        ".word 0x4A880182 # vaddz.y $vf6, $vf0, $vf8z\n\t"
+        ".word 0x4BE449BC # vmulax.xyzw ACC, $vf9, $vf4x\n\t"
+        ".word 0x4BE450BD # vmadday.xyzw ACC, $vf10, $vf4y\n\t"
+        ".word 0x4BE432CA # vmaddz.xyzw $vf11, $vf6, $vf4z\n\t"
+        ".word 0x4BCB032C # vsub.xyz $vf12, $vf0, $vf11\n\t"
+        ".word 0x4A2C033C # vmove.w $vf12, $vf0\n\t"
+        "lqc2 $vf4, 0x0(%4)\n\t"
+        "lqc2 $vf5, 0x0(%5)\n\t"
+        ".word 0x4B8921BC # vmulax.xy ACC, $vf4, $vf9x\n\t"
+        ".word 0x4B892A09 # vmaddy.xy $vf8, $vf5, $vf9y\n\t"
+        ".word 0x4A684B3C # vmove.zw $vf8, $vf9\n\t"
+        "sqc2 $vf8, 0x0(%0)\n\t"
+        ".word 0x4B8A21BC # vmulax.xy ACC, $vf4, $vf10x\n\t"
+        ".word 0x4B8A2A49 # vmaddy.xy $vf9, $vf5, $vf10y\n\t"
+        ".word 0x4A69533C # vmove.zw $vf9, $vf10\n\t"
+        "sqc2 $vf9, 0x10(%0)\n\t"
+        ".word 0x4B8621BC # vmulax.xy ACC, $vf4, $vf6x\n\t"
+        ".word 0x4B862A89 # vmaddy.xy $vf10, $vf5, $vf6y\n\t"
+        ".word 0x4A6A333C # vmove.zw $vf10, $vf6\n\t"
+        "sqc2 $vf10, 0x20(%0)\n\t"
+        ".word 0x4B8C21BC # vmulax.xy ACC, $vf4, $vf12x\n\t"
+        ".word 0x4B8C2AC9 # vmaddy.xy $vf11, $vf5, $vf12y\n\t"
+        ".word 0x4A6B633C # vmove.zw $vf11, $vf12\n\t"
+        "sqc2 $vf11, 0x30(%0)"
+        : : "r"(d), "r"(a), "r"(b), "r"(c), "r"(r0), "r"(r1) : "memory");
+}
 
 typedef int q128_001BC6D0 __attribute__((mode(TI)));
 
@@ -134757,7 +134839,10 @@ void func_00275700(f32 *d, void *a, f32 s) {
     __asm__ __volatile__("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x0(%1)\n\t.word 0x4BC11098\n\tsqc2 $vf2, 0x0(%0)" : : "r"(d), "r"(a) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00275718);
+void func_00275718(f32 *d, void *s, f32 f) {
+    d[0] = f;
+    __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x0(%1)\n\t.word 0x4B811098 /* vmulx.xy $vf2, $vf2, $vf1x */\n\tsqc2 $vf2, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
+}
 
 void func_00275730(void *d, void *a, void *b) {
     __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x0(%2)\n\tlqc2 $vf3, 0x0(%0)\n\t.word 0x4B8208E8\n\tsqc2 $vf3, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
@@ -154737,7 +154822,11 @@ void func_002BDF90(void *d, void *m, void *v) {
     __asm__ volatile("lqc2 $vf27, 0x0(%2)\n\tlqc2 $vf28, 0x0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\t.word 0x4BFBE1BC\n\t.word 0x4BFBE8BD\n\t.word 0x4BFBF68A\n\tsqc2 $vf26, 0x0(%0)" : : "r"(d), "r"(m), "r"(v) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BDFB8);
+void func_002BDFB8(s32 d, void *m, s32 v) {
+    __asm__ volatile("lqc2 $vf27, 0x0(%2)\n\tlqc2 $vf28, 0x0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\tlqc2 $vf31, 0x30(%1)\n\t"
+        ".word 0x4BFBE1BC /* vmulax.xyzw ACC, $vf28, $vf27x */\n\t.word 0x4BFBE8BD /* vmadday.xyzw ACC, $vf29, $vf27y */\n\t.word 0x4BFBF0BE /* vmaddaz.xyzw ACC, $vf30, $vf27z */\n\t.word 0x4BE0FE8B /* vmaddw.xyzw $vf26, $vf31, $vf0w */\n\tsqc2 $vf26, 0x0(%0)"
+        : : "r"(d), "r"(m), "r"(v) : "memory");
+}
 
 typedef int q128_002BDFE8 __attribute__((mode(TI)));
 
@@ -178806,7 +178895,17 @@ void func_0031F168(s32 a) {
     __asm__ __volatile__("ctc2.ni %0, $vi28" : : "r"(st));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F198);
+typedef int q128_0031F198 __attribute__((mode(TI)));
+void func_0031F198(s32 on) {
+    u32 x;
+    __asm__ volatile("cfc2.ni %0, $vi28" : "=r"(x));
+    if (on == 1) {
+        x |= 8;
+    } else {
+        x &= ~8;
+    }
+    __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(x));
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031F1C8);
 
@@ -179235,7 +179334,9 @@ INCLUDE_ASM("asm/nonmatchings/main", func_003203B0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003203D0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003203F8);
+void func_003203F8(s32 d, s32 a, f32 *b) {
+    __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.word 0x4BE521A8 /* vadd.xyzw $vf6, $vf4, $vf5 */\n\tsqc2 $vf6, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
+}
 
 void func_00320410(s32 *d, s32 a, s32 b) {
     __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.word 0x4BE521AC\n\tsqc2 $vf6, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
@@ -179288,7 +179389,9 @@ void func_003204D0(void *d, void *a) {
     __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\t.word 0x4BE5217C\n\tsqc2 $vf5, 0x0(%0)" : : "r"(d), "r"(a) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003204E0);
+void func_003204E0(void *d, void *s) {
+    __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\t.word 0x4BE5213D /* vitof4.xyzw $vf5, $vf4 */\n\tsqc2 $vf5, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
+}
 
 void func_003204F0(void *d, void *s) {
     __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\t.word 0x4BE5213C\n\tsqc2 $vf5, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
