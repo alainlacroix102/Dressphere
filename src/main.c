@@ -48654,7 +48654,7 @@ typedef struct {
     /* 0x14 */ s32 h;
 } Info_0018CB88;
 
-extern void func_0018D3B8(s32, s32, u32 *, u32 *);
+extern s32 func_0018D3B8(s32, s32, u8 *, u8 *);
 
 void func_0018CB88(u8 *base, Info_0018CB88 *info, u32 *src) {
     u32 *dst = (u32 *)(*(u8 **)(base + 0x27630) + (((info->tbp - 0x3C00) << 8) + 0x80));
@@ -48807,7 +48807,222 @@ s32 func_0018CE68(s32 width, s32 height, u8 *src, u8 *dst) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0018D110);
+// matches all 3 functions; func_0018D6C0 needs it added to NO_VOLATILE_IN_SLOT in tools/fix_cc_asm.py (5 diffs without)
+
+extern u8 D_00362018[];
+extern u8 D_00362038[];
+extern u8 D_0047FF20[];
+s32 func_0018CDD8(u8 *, u8 *);
+s32 func_0033CF90(s32, u8 *);
+s32 func_0031EA18(s32, u32 *, s32);
+
+typedef struct { u8 b[16]; } B16_0018D110;
+typedef struct { u8 b[32]; } B32_0018D110;
+typedef struct { u64 d[10]; } GifHdr_0018D6C0;
+typedef struct { u8 dir : 1; u8 pad1 : 1; u8 mod : 2; u8 asp : 2; u8 tte : 1; u8 tie : 1; } DmaChcr_0018D6C0;
+
+s32 func_0018D110(s32 w, s32 h, u8 *src, u8 *dst) {
+    u8 in[0x100];
+    u8 out[0x100];
+    s32 *colTab;
+    s32 *rowTab;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 bw;
+    s32 bh;
+    s32 n;
+    s32 sw;
+    s32 dw;
+
+    colTab = (s32 *)func_0018EB38(0x800);
+    rowTab = (s32 *)func_0018EB38(0x800);
+    sw = 0x80;
+    dw = 0x100;
+    k = 0;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 8; j++) {
+            s32 t = D_00362038[k];
+            colTab[t] = j;
+            rowTab[t] = i;
+            k++;
+        }
+    }
+    bw = w / 16;
+    bh = h / 16;
+    ((void (*)(u8 *, s32, s32))func_0033EBE0)(in, 0, 0x100);
+    ((void (*)(u8 *, s32, s32))func_0033EBE0)(out, 0, 0x100);
+    for (i = 0; i < bh; i++) {
+        for (j = 0; j < bw; j++) {
+            s32 idx = D_00362018[i * bw + j];
+            {
+                u8 *s = src + i * (sw << 4) + j * 16;
+                for (n = 0; n < 16; n++) {
+                    *(B16_0018D110 *)(in + n * 16) = *(B16_0018D110 *)(s + n * sw);
+                }
+            }
+            ((void (*)(u8 *, u8 *))func_0018CDD8)(in, out);
+            {
+                u8 *s = out;
+                u8 *d = dst + rowTab[idx] * (dw << 3) + colTab[idx] * 32;
+                for (n = 0; n < 8; n++) {
+                    *(B32_0018D110 *)d = *(B32_0018D110 *)s;
+                    s += 32;
+                    d += dw;
+                }
+            }
+        }
+    }
+    func_0018EC08((s32)colTab);
+    func_0018EC08((s32)rowTab);
+    return 0;
+}
+
+s32 func_0018D3B8(s32 w, s32 h, u8 *src, u8 *dst) {
+    u32 nx;
+    s32 ny;
+    s32 sw;
+    s32 dw;
+    s32 sh;
+    s32 dh;
+    s32 i;
+    s32 x;
+    s32 y;
+    u8 *a;
+    u8 *b;
+
+    for (y = 0; y < 11; y++) {
+        if (w == 0x400 >> y) break;
+    }
+    if (y != 11) {
+        for (y = 0; y < 11; y++) {
+            if (h == 0x400 >> y) break;
+        }
+    }
+    if (y == 11) {
+        ((void (*)(s32, u8 *))func_0033CF90)(*(s32 *)(D_0047785C + 0xC), D_0047FF20);
+        return -1;
+    }
+    a = (u8 *)func_0018EB38(0x20000);
+    b = (u8 *)func_0018EB38(0x10000);
+    ((void (*)(u8 *, s32, s32))func_0033EBE0)(a, 0, 0x2000);
+    ((void (*)(u8 *, s32, s32))func_0033EBE0)(b, 0, 0x2000);
+    nx = (w - 1) / 128 + 1;
+    ny = (h - 1) / 64 + 1;
+    if (nx == 1) {
+        sw = w;
+        dw = w * 2;
+    } else {
+        sw = 0x80;
+        dw = 0x100;
+    }
+    if (ny == 1) {
+        sh = h;
+        dh = h / 2;
+    } else {
+        sh = 0x40;
+        dh = 0x20;
+    }
+    for (y = 0; y < ny; y++) {
+        for (x = 0; x < (s32)nx; x++) {
+            u8 *p = src + sw * y * (nx << 6) + sw * x;
+            u8 *q = a;
+            u8 *r;
+            for (i = 0; i < sh; i++) {
+                ((void (*)(u8 *, u8 *, s32))func_0033EA2C)(q, p, sw);
+                q += 0x80;
+                p += sw * nx;
+            }
+            func_0018D110(0x80, 0x40, a, b);
+            p = dst + dw * y * (nx * dh) + dw * x;
+            r = b;
+            for (i = 0; i < dh; i++) {
+                ((void (*)(u8 *, u8 *, s32))func_0033EA2C)(p, r, dw);
+                p += dw * nx;
+                r += 0x100;
+            }
+        }
+    }
+    func_0018EC08((s32)a);
+    func_0018EC08((s32)b);
+    return 0;
+}
+
+void func_0018D6C0(s32 unused, u8 *img, GifHdr_0018D6C0 *hdr, u8 *pix) {
+    u32 size;
+    u8 *pkt;
+    u8 *p;
+    u8 *data;
+    volatile DmaChcr_0018D6C0 *ch;
+    s32 len;
+    s32 qwc;
+
+    size = *(s32 *)(img + 0xC) * *(s32 *)(img + 0x10);
+    switch (*(u32 *)(img + 4)) {
+    case 20:
+    case 36:
+    case 44:
+        size >>= 1;
+        break;
+    case 2:
+        size <<= 1;
+        break;
+    case 1:
+        size *= 3;
+        break;
+    case 0:
+        size <<= 2;
+        break;
+    }
+    size >>= 4;
+    pkt = (u8 *)func_00105830();
+    p = pkt + 0x10;
+    data = p;
+    *(GifHdr_0018D6C0 *)p = *hdr;
+    p += 0x50;
+    ((u32 *)p)[0] = size | 0x8000;
+    ((u32 *)p)[1] = 0x08000000;
+    ((u32 *)p)[2] = 0;
+    ((u32 *)p)[3] = 0;
+    p += 0x10;
+    len = size << 4;
+    ((void (*)(u8 *, u8 *, s32))func_0033EA2C)(p, pix, len);
+    p += len;
+    qwc = (p - data) >> 4;
+    ((u32 *)pkt)[0] = 0x11000000;
+    ((u32 *)pkt)[1] = 0;
+    ((u32 *)pkt)[2] = 0x06000001;
+    ((u32 *)pkt)[3] = qwc | 0x51000000;
+    ch = (volatile DmaChcr_0018D6C0 *)func_0031E5F0(2);
+    ch->dir = 1;
+    ch->tte = 0;
+    ch->tie = 0;
+    ch->mod = 0;
+    FlushCache(0);
+    func_00114AC8();
+    func_0031D4C8(0, 0);
+    func_0031EE90((s32)ch, 0, 0x100);
+    ((void (*)(volatile DmaChcr_0018D6C0 *, u8 *, s32))func_0031EA18)(ch, data, qwc);
+    func_00114AC8();
+    func_0031D4C8(0, 0);
+    ((u32 *)p)[1] = 0;
+    ((u32 *)p)[2] = 0;
+    ((u32 *)p)[3] = 0;
+    ((u32 *)p)[0] = 0x06000000;
+    p += 0x10;
+    ch = (volatile DmaChcr_0018D6C0 *)func_0031E5F0(1);
+    ch->dir = 1;
+    ch->tte = 0;
+    ch->tie = 0;
+    ch->mod = 0;
+    FlushCache(0);
+    func_00114AC8();
+    func_0031D4C8(0, 0);
+    func_0031EE90((s32)ch, 0, 0x100);
+    ((void (*)(volatile DmaChcr_0018D6C0 *, u8 *, s32))func_0031EA18)(ch, pkt, (p - pkt) >> 4);
+    func_00114AC8();
+    func_0031D4C8(0, 0);
+}
 
 typedef struct {
     u32 DIR : 1;
