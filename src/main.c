@@ -88298,7 +88298,62 @@ s32 func_001F3698(s32 a, u8 *b) {
     } } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F3780);
+s32 func_001F3780(s32 a) {
+    s32 r = 0;
+    u8 *m = (u8 *)func_001CE088(*(u16 *)(a + 0xA4), 0);
+
+    switch (m[0xC]) {
+    case 1:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 29:
+    case 30:
+    case 37:
+    case 38:
+    case 39:
+    case 40:
+    case 41:
+    case 42:
+    case 43:
+        r = 0x300;
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+    case 33:
+    case 34:
+    case 35:
+    case 36:
+        r = 0x380;
+        break;
+    case 31:
+        r = 0x100;
+        break;
+    }
+    return r;
+}
 
 s32 func_001F37F0(u8 a, s32 b, s32 c) {
     s32 r = 1;
@@ -153566,7 +153621,12 @@ s32 func_002C1198(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002C11B8);
+s32 func_002C11B8(s32 a, u8 *b, s32 c, s32 d, s32 e, s32 f) {
+    s32 r;
+    *(s16 *)(b + 0x42) = f;
+    r = ((s32 (*)())func_002C1058)();
+    return r;
+}
 
 typedef struct {
     u8 m0[0x40];
