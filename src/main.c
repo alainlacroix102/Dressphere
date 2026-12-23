@@ -25025,7 +25025,17 @@ s32 func_00147AE0(u8 *ev) {
     return total * 0xB98 + a * 0x5B8 + b * 0x2E8 + c + extra;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00147BA0);
+u8 *func_00147BA0(u8 *a) {
+    switch (**(u8 **)a) {
+    case 5:
+    case 6:
+        return a + 0x284;
+    case 4:
+        return 0;
+    default:
+        return a + 0x558;
+    }
+}
 
 void func_00147BE0(s32 a) {
     u8 *p = func_00148070(a);
