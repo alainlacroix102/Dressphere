@@ -7152,7 +7152,7 @@ void func_00241B00(void);
 void func_00241B08(void);
 void func_00241D38(u8 *);
 s32 func_00241E40(void);
-void func_00241E48(u8 *);
+u8 *func_00241E48(u8 *);
 void func_00241EC8(void);
 void func_00241F48(void);
 u8 *func_00242008(void);
