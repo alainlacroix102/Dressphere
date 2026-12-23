@@ -13490,7 +13490,19 @@ void func_00127A28(s32 a, s32 b) {
     ((Cnt_00127A28 *)&D_0049B240)->w[0]++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00127AA8);
+typedef struct { u64 d; u64 a; } Gs_00127AA8;
+typedef union { u64 d; s32 w[2]; } Cnt_00127AA8;
+void func_00127AA8(s32 a, s32 b, s32 c) {
+    s32 x, y;
+    Gs_00127AA8 *q;
+    y = b + 0xD0;
+    c += 0x8000;
+    x = a + 0x100;
+    q = (Gs_00127AA8 *)((D_0049B240 << 4) + D_0049B248);
+    q->d = (u64)(0x8000 - (x << 4)) | ((u64)(c - (y << 4)) << 32);
+    q->a = 0x19;
+    ((Cnt_00127AA8 *)&D_0049B240)->w[0]++;
+}
 
 typedef struct { u64 d; u64 a; } Gs_00127B00;
 typedef union { u64 d; s32 w[2]; } Cnt_00127B00;
@@ -13558,7 +13570,14 @@ void func_00127C60(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00127CC8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00127D30);
+typedef struct { u64 d; u64 a; } Gs_00127D30;
+typedef union { u64 d; s32 w[2]; } Cnt_00127D30;
+void func_00127D30(s32 a) {
+    if (a) ((Gs_00127D30 *)((D_0049B240 << 4) + D_0049B248))->d = 0x25;
+    else ((Gs_00127D30 *)((D_0049B240 << 4) + D_0049B248))->d = 0x5;
+    ((Gs_00127D30 *)((D_0049B240 << 4) + D_0049B248))->a = 0x14;
+    ((Cnt_00127D30 *)&D_0049B240)->w[0]++;
+}
 
 typedef struct { u16 x; u16 y; s32 z; u64 a; } Gs_00127D88;
 typedef union { u64 d; s32 w[2]; } Cnt_00127D88;
