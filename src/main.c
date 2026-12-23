@@ -14916,7 +14916,108 @@ void func_0012D350(void) {
     D_003596DC = (D_003596DC + 1) & 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012D368);
+extern s32 D_0049B72C;
+extern u8 *D_0049B730;
+s32 func_0012D2B8(void *out, void *a, void *b);
+
+typedef struct {
+    u64 nloop : 15;
+    u64 rest : 49;
+} GifLoop_0012D368;
+
+typedef union {
+    u128 q;
+    u64 d[2];
+    u32 w[4];
+} Qw_0012D368;
+
+static inline void set3_0012D368(f32 *d, f32 x, f32 y, f32 z) {
+    d[0] = x;
+    d[1] = y;
+    d[2] = z;
+}
+
+static inline void gray_0012D368(s32 *d, s32 v) {
+    d[2] = v;
+    d[1] = v;
+    d[0] = v;
+    d[3] = 0x80;
+}
+
+typedef struct {
+    s32 x0;
+    s32 x4;
+    s16 n;
+    s16 xA;
+    u8 *tris;
+} Ent_0012D368;
+
+void func_0012D368(s32 verts, Ent_0012D368 *entry, void *m, s32 pkt, s32 arg4) {
+    f32 v[3][4];
+    s32 col[4];
+    u8 *p;
+    Qw_0012D368 *tag;
+    u8 *t;
+    s32 i;
+    s32 count;
+    s32 c;
+    s32 *q;
+    s32 n;
+
+    D_0049B72C = 1;
+    D_0049B730 = (u8 *)pkt;
+    *(volatile u128 *)&((Qw_0012D368 *)(pkt + 0x10))->q = 0;
+    ((Qw_0012D368 *)(pkt + 0x10))->d[0] = 0x1000000000000001UL;
+    ((Qw_0012D368 *)(pkt + 0x10))->d[1] = 0xEEEEEE;
+    D_0049B72C = 2;
+    tag = (Qw_0012D368 *)(pkt + 0x30);
+    *(volatile u128 *)&((Qw_0012D368 *)(pkt + 0x20))->q = 0;
+    ((Qw_0012D368 *)(pkt + 0x20))->d[0] = 0x707FA;
+    ((Qw_0012D368 *)(pkt + 0x20))->d[1] = 0x47;
+    D_0049B72C = 3;
+    tag->d[0] = 0x6005C00000008000UL;
+    tag->d[1] = 0x414141;
+    t = entry->tris;
+    v[2][3] = 1.0f;
+    D_0049B72C = 4;
+    col[3] = 0x80;
+    v[1][3] = 1.0f;
+    v[0][3] = 1.0f;
+    count = 0;
+
+    for (i = 0; i < entry->n; i++, t += 0x10) {
+        {
+        s16 *s = (s16 *)(*(s16 *)(t + 0) * 8 + verts);
+        set3_0012D368(v[0], s[0], s[1], s[2]);
+        }
+        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x10), v[0], m)) continue;
+        {
+        s16 *s = (s16 *)(*(s16 *)(t + 2) * 8 + verts);
+        set3_0012D368(v[1], s[0], s[1], s[2]);
+        }
+        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x30), v[1], m)) continue;
+        {
+        s16 *s = (s16 *)(*(s16 *)(t + 4) * 8 + verts);
+        set3_0012D368(v[2], s[0], s[1], s[2]);
+        }
+        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x50), v[2], m)) continue;
+        count++;
+        c = func_0012CCB0(*(u32 *)(t + 0xC));
+        n = D_0049B72C;
+        q = (s32 *)(n * 16 + (s32)D_0049B730);
+        gray_0012D368(q, (c << 3) & 0xF8);
+        gray_0012D368(q + 8, (c >> 2) & 0xF8);
+        gray_0012D368(q + 16, (c >> 7) & 0xF8);
+        D_0049B72C = n + 6;
+    }
+    ((GifLoop_0012D368 *)tag)->nloop = count;
+    p = D_0049B730;
+    {
+        u32 n = (D_0049B72C - 1) | 0x70000000;
+        *(volatile u128 *)&((Qw_0012D368 *)p)->q = 0;
+        ((Qw_0012D368 *)p)->w[0] = n;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0012D6A8);
 
