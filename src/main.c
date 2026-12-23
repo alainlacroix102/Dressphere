@@ -18605,7 +18605,13 @@ s32 func_001361B0(s32 a0, s32 a1, s32 a2) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00136208);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00136288);
+typedef struct { u32 lo : 16; u32 f : 1; u32 rest : 15; } Bits_00136288;
+s32 func_00136288(u8 *a, s32 b, s32 c) {
+    u8 *p = func_00147BA0(a);
+    *(f32 *)(p + 0x48) = func_0014A538((s32)a, c);
+    ((Bits_00136288 *)(a + 0x34))->f = 1;
+    return 1;
+}
 
 s32 func_001362E8(void) {
     s32 r = ((s32 (*)(void))func_00136288)();
