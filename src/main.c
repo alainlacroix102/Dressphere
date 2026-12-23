@@ -122849,7 +122849,295 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00273F20);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00273F60);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00274308);
+extern void (*D_00382B10[])(void *, void *, f32);
+
+typedef struct { f32 f0; f32 f1; f32 f2; f32 f3; f32 f4; f32 f5; f32 f6; f32 f7; } F_00274308;
+
+void func_00274308(void *argp) {
+    u128 m[4];
+    u128 v0[1];
+    u128 v1[1];
+    u128 v2[1];
+    u128 v3[1];
+    F_00274308 f;
+    u128 w0[1];
+    u128 w1[1];
+    u128 w2[1];
+    struct S_00275078 s;
+    B_00275168 *arg = argp;
+    u8 *n = arg->n;
+    u8 *node;
+    u8 *base;
+    s32 end;
+    s32 start;
+    s32 lim;
+    s32 last;
+    s32 max;
+    s32 mask;
+    s32 spawn;
+    s32 norm;
+    s32 fl;
+    f32 pos;
+    s32 now;
+    s32 over;
+    s32 idx;
+    u8 *seg;
+    u8 *prev;
+    s32 i;
+    s32 rem;
+    s32 r;
+    u8 *q;
+    u8 *x;
+    f32 t;
+    f32 g;
+
+    fl = *(u16 *)(n + 0x3E);
+    if (fl & 0x800) {
+        fl |= 0x40;
+        fl &= 0xF7FF;
+    }
+    if (fl & 8) {
+        if (!(fl & 0x20)) {
+            fl |= 0x10;
+            *(u16 *)(n + 0x3E) = fl;
+            return;
+        }
+        fl &= ~8;
+        fl |= 0x100;
+    }
+    base = n + 0x40;
+    pos = *(f32 *)(n + 0x18);
+    mask = ((u8 *)arg->c)[0x41];
+    start = pos;
+    end = *(u16 *)(n + 0x1C);
+    max = n[0x37];
+    spawn = 0;
+    if (mask != 0xFF) spawn = n[0x1E] < ((u8 *)arg->c)[0x40];
+    norm = *(u16 *)(n + 0x3E) & 0x400;
+    now = pos + *(f32 *)((u8 *)arg->c + 0x34);
+    i = now - start;
+    over = i;
+    if (!(fl & 2)) {
+        pos = pos + *(f32 *)((u8 *)arg->c + 0x34);
+        if (!(fl & 4)) {
+            if (now >= ((u8 *)arg->c)[0x42]) {
+                if (fl & 0x80) fl |= 0x20;
+                if (!(fl & 0x20)) {
+                    over = now - ((u8 *)arg->c)[0x42];
+                    pos = ((u8 *)arg->c)[0x42];
+                    i -= over;
+                } else {
+                    fl |= 4;
+                    fl &= ~0x200;
+                    over = now - ((u8 *)arg->c)[0x42];
+                }
+            }
+        }
+        lim = i;
+    } else {
+        lim = 0;
+    }
+    if (!(fl & 0x20)) {
+        over = 0;
+        if (fl & 0x100) {
+            node = (u8 *)arg->a;
+            *(u8 **)(n + 0x14) = node;
+        } else {
+            node = *(u8 **)(n + 0x14);
+        }
+    } else {
+        node = *(u8 **)(n + 0x14);
+        end += over;
+        if (node == 0) {
+            *(u16 *)(n + 0x3E) |= 0x10;
+            return;
+        }
+        if (end >= start) {
+            *(u16 *)(n + 0x3E) |= 0x10;
+            return;
+        }
+    }
+    idx = *(u16 *)(n + 0x34);
+    seg = base + idx * 0x30;
+    for (i = over; i > 0; i--) {
+        func_00273310(seg, fl & 0x20);
+        idx++;
+        if (idx == max) {
+            idx = 0;
+            seg = base;
+        } else {
+            seg += 0x30;
+        }
+    }
+    *(u16 *)(n + 0x34) = idx;
+    *(f32 *)(n + 0x30) += (f32)over;
+    f.f0 = *(f32 *)((u8 *)arg->c + 0x20);
+    f.f3 = *(f32 *)((u8 *)arg->c + 0x2C);
+    f.f4 = *(f32 *)(node + 0x10);
+    f.f5 = *(f32 *)(node + 0x18);
+    f.f6 = *(f32 *)(node + 0x14);
+    f.f7 = *(f32 *)(node + 0xC);
+    func_00320488(v3, node);
+    func_002756E8((u8 *)v1, seg + 0x20);
+    ((s32 *)v1)[3] = 0;
+    func_00320488(v2, seg);
+    rem = start - end;
+    last = rem + lim;
+    i = 0;
+    if ((fl & 0x120) == 0x100) {
+        func_00320410((s32 *)v0, (s32)v3, (s32)v2);
+        g = ((f32 (*)(void *))func_002759A0)(v0);
+        f.f1 = g;
+        f.f2 = f.f3;
+        if (g < f.f4) f.f2 = f.f3 + (f.f6 - f.f6 * (g - f.f5) / (f.f4 - f.f5));
+        func_003202A0((s32)v0, (s32)v0);
+        func_003203D0((f32 *)v1, (f32 *)v0, f.f2, (f32 *)v1);
+        if (norm) func_003202A0((s32)v1, (s32)v1);
+        r = func_00275578();
+        D_00382B10[r % 3](m, arg, *(f32 *)((u8 *)arg->c + 0x28) * (f32)(r % 1001 - 500) / 500.0f);
+        func_003201E0(v1, m, v1);
+        func_003203D0((f32 *)v1, (f32 *)v1, *(f32 *)((u8 *)arg->c + 0x24), (f32 *)(seg + 0x20));
+        if (norm) func_003202A0((s32)v1, (s32)v1);
+    }
+    while (1) {
+        func_00320410((s32 *)v0, (s32)v3, (s32)v2);
+        g = ((f32 (*)(void *))func_002759A0)(v0);
+        f.f1 = g;
+        if ((f.f7 != 0.0f && *(f32 *)(node + 0x18) < g) || (f.f7 == 0.0f && g < *(f32 *)(node + 0x18))) {
+            if (*(u8 **)(node + 0x1C) == 0) {
+                pos = end + i;
+                i++;
+                fl |= 0x800;
+                n[0x36] = idx;
+                for (; i <= rem; i++) {
+                    idx++;
+                    if (idx == max) {
+                        idx = 0;
+                        seg = base;
+                    } else {
+                        seg += 0x30;
+                    }
+                    func_00273310(seg, fl & 0x20);
+                }
+                if (fl & 0x80) fl |= 0x20;
+                goto out;
+            }
+            node = *(u8 **)(node + 0x1C);
+            func_00320488(v3, node);
+            if (i == 0) *(u8 **)(n + 0x14) = node;
+            f.f4 = *(f32 *)(node + 0x10);
+            f.f5 = *(f32 *)(node + 0x18);
+            f.f6 = *(f32 *)(node + 0x14);
+            f.f7 = *(f32 *)(node + 0xC);
+        }
+        i++;
+        if (last < i) {
+            n[0x36] = idx;
+            goto out;
+        }
+        prev = seg;
+        idx++;
+        if (idx == max) {
+            idx = 0;
+            seg = base;
+        } else {
+            seg += 0x30;
+        }
+        func_00320488(w1, v2);
+        func_002756E8((u8 *)w0, (u8 *)v1);
+        func_00320440(w2, v1, f.f0);
+        func_003203F8((s32)v2, (s32)v2, (f32 *)w2);
+        func_002756E8(seg, (u8 *)v2);
+        f.f2 = f.f3;
+        if (f.f1 < f.f4) {
+            fl |= 0x2000;
+            f.f2 = f.f3 + (f.f6 - f.f6 * (f.f1 - f.f5) / (f.f4 - f.f5));
+        } else {
+            fl &= ~0x2000;
+        }
+        func_003202A0((s32)v0, (s32)v0);
+        func_003203D0((f32 *)v1, (f32 *)v0, f.f2, (f32 *)v1);
+        if (norm) func_003202A0((s32)v1, (s32)v1);
+        r = func_00275578();
+        D_00382B10[r % 3](m, arg, *(f32 *)((u8 *)arg->c + 0x28) * (f32)(r % 1001 - 500) / 500.0f);
+        func_003201E0(v1, m, v1);
+        if (i <= rem) {
+            func_003203D0((f32 *)v1, (f32 *)v1, *(f32 *)((u8 *)arg->c + 0x24), (f32 *)(seg + 0x20));
+            if (norm) func_003202A0((s32)v1, (s32)v1);
+            t = ((f32)r * 3.0517578125e-05f * 2.0f + -1.0f) * *(f32 *)((u8 *)arg->c + 0x3C);
+            t += *(f32 *)(prev + 0x1C);
+            if (1.0f < t) t = 1.0f;
+            else if (t < 0.0f) t = 0.0f;
+            *(f32 *)(seg + 0x1C) += (t - *(f32 *)(seg + 0x1C)) * *(f32 *)((u8 *)arg->c + 0x24);
+            prev = *(u8 **)(seg + 0x18);
+            while (prev != 0) {
+                u8 *p = prev + (*(u16 *)(prev + 0x34) * 0x30 + 0x40);
+                func_002756E8(p, (u8 *)w1);
+                func_002756E8(p + 0x20, (u8 *)w0);
+                *(f32 *)(p + 0x1C) = *(f32 *)(seg + 0x1C);
+                *(u8 **)(prev + 0x14) = node;
+                prev = *(u8 **)(prev + 8);
+            }
+        } else {
+            *(f32 *)(seg + 0xC) = 1.0f;
+            t = ((f32)r * 3.0517578125e-05f * 2.0f + -1.0f) * *(f32 *)((u8 *)arg->c + 0x3C);
+            t += *(f32 *)(prev + 0x1C);
+            *(u8 **)(seg + 0x18) = 0;
+            if (1.0f < t) t = 1.0f;
+            else if (t < 0.0f) t = 0.0f;
+            *(f32 *)(seg + 0x1C) = t;
+            if (spawn != 0 && !(r & mask)) {
+                q = (u8 *)func_00274F90((void **)arg->b);
+                if (q != 0) {
+                    n[0x1E]++;
+                    s.p = q;
+                    s.b = ((u8 *)arg->b)[1];
+                    func_00274E20(&s);
+                    *(u8 **)(q + 0x14) = node;
+                    *(u16 *)(q + 0x3E) |= *(u16 *)(n + 0x3E) & 0x1400;
+                    q[0x1E] = n[0x1E];
+                    *(f32 *)(q + 0x30) = *(f32 *)(n + 0x30) + (f32)start + (f32)i - (f32)rem;
+                    func_002756E8(q + 0x40, (u8 *)w1);
+                    func_002756E8(q + 0x60, (u8 *)w0);
+                    *(f32 *)(q + 0x5C) = *(f32 *)(prev + 0x1C);
+                    x = *(u8 **)n;
+                    if (x) *(u8 **)(x + 4) = q;
+                    *(u8 **)q = x;
+                    *(u8 **)n = q;
+                    *(u8 **)(q + 4) = n;
+                    {
+                        u8 *y = q + 8;
+                        u8 *z = *(u8 **)(seg + 0x18);
+                        if (z) *(u8 **)(z + 0xC) = y;
+                        *(u8 **)y = z;
+                        *(u8 **)(seg + 0x18) = q;
+                        *(u8 **)(y + 4) = seg + 0x18;
+                    }
+                } else {
+                    spawn = 0;
+                }
+                if (n[0x1E] >= ((u8 *)arg->c)[0x40]) spawn = 0;
+            }
+        }
+        func_002756E8(seg + 0x20, (u8 *)v1);
+    }
+out:
+    i = *(u16 *)(n + 0x34);
+    idx = n[0x36];
+    if (i < idx) {
+        *(u16 *)(n + 0x3C) = 0;
+        *(u16 *)(n + 0x38) = idx - i + 1;
+    } else if (idx < i) {
+        *(u16 *)(n + 0x3C) = idx + 1;
+        *(u16 *)(n + 0x38) = n[0x37] - i;
+    } else {
+        *(u16 *)(n + 0x38) = 0;
+        *(u16 *)(n + 0x3C) = 0;
+    }
+    *(f32 *)(n + 0x18) = pos;
+    *(u16 *)(n + 0x1C) = end;
+    *(u16 *)(n + 0x3E) = fl;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00274E20);
 
