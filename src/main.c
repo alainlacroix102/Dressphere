@@ -32790,7 +32790,22 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00158238);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001582C0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00158328);
+s32 func_00158328(s32 a) {
+    s32 r = 0;
+
+    switch (func_00200738()) {
+    case 0:
+        r = 5;
+        break;
+    case 1:
+    case 3:
+    case 6:
+    case 7:
+        r = 0;
+        break;
+    }
+    return r;
+}
 
 typedef struct S_00158388 { u8 pad[0xB58]; u16 flags; u16 val; } S_00158388;
 
@@ -72776,7 +72791,14 @@ s32 func_001D2748(s32 a0) {
     } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D27B0);
+s32 func_001D27B0(s32 a, s32 b) {
+    u8 x = a; s32 v = b & 0xFFF; s32 r; v |= 0x1000; r = 0;
+    if (func_001C51B8(x)) {
+        r = 1;
+        *(s16 *)((u8 *)func_001D0A70(x) + 0x68) = v;
+    }
+    return r;
+}
 
 s32 func_001D2810(void) {
     s32 r = func_001D2848();
@@ -73911,7 +73933,12 @@ void func_001D52B0(void) {
     D_0051B8F8 = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D52C0);
+s32 func_001D52C0(s32 a, s32 b, s32 *out) {
+    u8 *p = (u8 *)func_001CE088(a, 0);
+    s32 r = (*(u32 *)(p + 0x10) >> 2) & 3; if (!r && b) r = 1;
+    if (out) *out = (s32)p;
+    return r;
+}
 
 s32 func_001D5318(s32 a, s32 b, s32 c) {
     u8 k = a;
@@ -74062,7 +74089,16 @@ s32 func_001D58E0(s32 arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001D58E8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D5968);
+void func_001D5968(s32 a, s32 n) {
+    s32 *p = (s32 *)a;
+    u32 w = (u32)n >> 2;
+    s32 rem = n - w * 4;
+    u32 i;
+    u8 *q;
+    if (w) { i = w; do { *p++ = 0; i--; } while (i); }
+    q = (u8 *)p;
+    if (rem > 0) { i = rem; do { *q++ = 0; i--; } while (i); }
+}
 
 void func_001D59D0(s16 *p, s32 n, s32 v) {
     s32 i = n / 2;
@@ -79169,7 +79205,15 @@ void func_001DF580(s32 arg0) {
     func_001D5968(arg0, 0x1C8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DF588);
+void func_001DF588(void) {
+    u8 *base = (u8 *)&D_00379E80;
+    s32 i = 0x16;
+    s32 *p = (s32 *)(base + 0xC);
+    for (; i >= 0; i--) {
+        *p = p[1];
+        p = (s32 *)((u8 *)p + 0xC);
+    }
+}
 
 typedef struct {
     /* 0x0 */ s32 cur;
