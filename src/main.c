@@ -5822,7 +5822,9 @@ f32 func_00110C08(void *a, void *b) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00110C30);
+void func_00110C30(void *d, void *s, f32 f) {
+    __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\t.set noreorder\n\tmfc1 $8, %2\n\tqmtc2.ni $8, $vf5\n\t.set reorder\n\t.word 0x4BC52198 /* vmulx.xyz $vf6, $vf4, $vf5x */\n\tsqc2 $vf6, 0x0(%0)" : : "r"(d), "r"(s), "f"(f) : "$8", "memory");
+}
 
 void func_00110C48(u128 *d, u128 *s) {
     __asm__("lq $6, 0(%1)\n\tsq $6, 0(%0)" : : "r"(d), "r"(s) : "$6", "memory");
