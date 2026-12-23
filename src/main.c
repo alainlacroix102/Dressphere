@@ -48046,9 +48046,20 @@ void func_00180AB8(u8 *p, s32 w, s32 h) {
 void func_00180DD8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00180DE0);
+typedef struct { u8 pad0[0x10]; s32 x10; u8 pad14[0x14]; s32 x28; s32 x2C; } Obj_00180DE0;
+void func_00180DE0(u8 *a, s32 b) {
+    Obj_00180DE0 *o = (Obj_00180DE0 *)a;
+    s32 v;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00180DFC);
+    if (b != 0) {
+        v = o->x2C;
+    } else {
+        v = o->x28;
+    }
+    o->x10 = (o->x10 & ~0x1FF) | (v & 0x1FF);
+    func_0031CBD8((u8 *)o);
+}
+
 
 extern u8 D_004BBA00[];
 s32 func_001810D8();
