@@ -50268,7 +50268,95 @@ void func_00198AB0(u8 *p) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00198AF8);
+typedef struct {
+    u8 pad0[8];
+    s32 x8;
+} Src198AF8;
+
+typedef struct {
+    u16 flags;
+    u16 x2;
+    u16 x4;
+    u16 x6;
+    u16 x8;
+    u16 xA;
+    u8 padC[8];
+    s32 x14;
+    s32 x18;
+    u8 pad1C[8];
+    Src198AF8 *x24;
+} Ent198AF8;
+
+typedef struct {
+    u8 pad0[0x1588];
+    s32 count;
+    Ent198AF8 ent[64];
+    u8 pad1F8C[4];
+    Src198AF8 *tbl[64];
+    s32 tbl2[64];
+} G198AF8;
+
+typedef struct {
+    u8 pad0[0x158C];
+    u16 flags;
+    u16 x2;
+    u16 x4;
+    u16 x6;
+    u16 x8;
+    u16 xA;
+} Row198AF8;
+
+s32 func_00198AF8(u8 *a, s32 b, s32 c, s32 d) {
+    s32 v;
+    s32 i;
+    s32 f;
+    s32 t;
+    Row198AF8 *e;
+    s32 o;
+    G198AF8 *g;
+    G198AF8 *g0;
+    if (D_00518598 == 0) v = func_00185538();
+    else v = func_00185528();
+    g0 = (G198AF8 *)(a + 0x28000);
+    f = 0;
+    if (g0->tbl[c] == 0) f = g0->tbl2[c] != 0;
+    e = (Row198AF8 *)g0;
+    for (i = 0;
+    i < 64;
+    e = (Row198AF8 *)((u8 *)e + 0x28), i++) {
+        if (!(e->flags & 1)) {
+            g = (G198AF8 *)(a + 0x28000);
+            o = i * 0x28;
+            if (f) {
+                ((s32 (*)(u8 *, s32, s32, s32))func_00198F90)(a, b, 5, f);
+                g->ent[i].x14 = v;
+                g->ent[i].x18 = v;
+                e->x2 = d;
+                e->flags = 1;
+                g->count++;
+                e->x4 = 5;
+                e->x6 = b;
+                e->x8 = c;
+                e->xA = 0;
+                g->ent[i].x24 = 0;
+            } else {
+                func_00198F90(a, b, g->tbl[c]->x8);
+                e->flags = 1;
+                e->x2 = d;
+                e->x4 = g->tbl[c]->x8;
+                g->ent[i].x14 = v;
+                g->ent[i].x18 = v;
+                ((G198AF8 *)((u8 *)g + o))->ent[0].x24 = g->tbl[c];
+                t = g->count + 1;
+                do { do { e->x6 = b; } while (0); } while (0);
+                g->count = t;
+                e->x8 = c;
+                e->xA = 0;
+            }
+            return;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00198CB8);
 
