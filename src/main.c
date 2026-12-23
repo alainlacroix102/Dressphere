@@ -41367,7 +41367,27 @@ s32 func_001783B8(s32 arg0) {
     return (((sum >> 20) + 0xFF) & ~0x7F) + 0x80;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00178440);
+typedef struct {
+    s32 x0;
+    s32 x4;
+    u32 x8;
+    u8 xC[0xC];
+} E_func_00178440;
+
+u32 func_00178440(s32 arg0) {
+    s32 i;
+    s32 n;
+    u32 sum;
+
+    sum = 0;
+    n = D_0035F61C;
+    for (i = 0; i < n; i++) {
+        if (func_001765A0(i)) {
+            sum += ((E_func_00178440 *)D_004BB2B0)[i].x8;
+        }
+    }
+    return (((sum >> 20) + 0xFF) & 0x1F80) + 0x100;
+}
 
 typedef struct {
     s32 mode;
@@ -41408,7 +41428,18 @@ s32 func_00178568(s32 a) {
     return sum;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001785F8);
+s32 func_001785F8(u8 *name, s32 need) {
+    u32 buf[4];
+    u32 v;
+    u32 kb;
+    if (func_0034F918(name, 0x480A, 0, 0, (s32)buf, 4)) return 0;
+    v = buf[0];
+    kb = v >> 18;
+    func_0033ED50(D_0047F2B8, v);
+    func_0033ED50(D_0047F2C8, need);
+    func_0033ED50(D_0047F2D8, kb);
+    return kb >= (u32)need;
+}
 
 void func_00178680(void) {
     s8 buf[0x40];
@@ -41968,7 +41999,29 @@ void func_0017A3D8(void) {
     func_0017A358(7);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0017A3E0);
+typedef struct {
+    u8 unk0[0xC];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+} S_0017A3E0;
+
+s32 func_0017A3E0(S_0017A3E0 *p, s32 a, s32 b, s32 c) {
+    s32 old0 = D_004974B0;
+    s32 old1 = D_004974B8;
+    s32 r;
+
+    D_004974BC = p->unkC;
+    D_004974B0 = p->unk10;
+    D_004974C0 = p->unk14;
+    D_004974B8 = p->unk18;
+
+    r = ((s32 (*)(s32, s32, s32))func_001758F8)(a, b, c);
+    D_004974B0 = old0;
+    D_004974B8 = old1;
+    return r;
+}
 
 s32 func_0017A468(void) {
     s32 r = func_001758F8();
