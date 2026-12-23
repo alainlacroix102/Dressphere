@@ -82103,7 +82103,207 @@ s32 func_001F8368(u8 *p) {
     } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001F8398);
+/* func_001F8398: MATCH (python3 tools/try_c.py func_001F8398.c, against current include/) */
+
+s32 func_001F8398(s32 a, u8 *list, s32 num) {
+    s32 cmd;
+    s32 one;
+    u32 mask;
+    s32 crit;
+    s32 x28;
+    s32 x2C;
+    s32 x30;
+    s32 x34;
+    s32 type;
+    s32 x3C;
+    s32 total2;
+    u8 *atkd;
+    u8 *tgtd;
+    u8 *g;
+    u8 *atk;
+    u8 *info;
+    s32 total;
+    s32 acc;
+    s32 out;
+    s32 i;
+    s32 n;
+    s32 cnt;
+    u8 *t;
+    u8 *tgt;
+    u8 *d;
+    s32 def;
+    s32 miss;
+    s32 hit;
+    s32 dmg;
+    s32 dv;
+    s32 rnd;
+    s32 val;
+    f32 f;
+    s32 res;
+    s32 m;
+    f32 x;
+
+    acc = 0;
+    g = ((u8 *(*)())func_001C5200)(a);
+    x28 = list[0xA6];
+    atk = g + 0x110;
+    atkd = g + 0x1F0;
+    x3C = *(s32 *)(atk + 0x28);
+    x2C = list[0xA7];
+
+    list[0x19] = 0;
+    while (list) {
+        cnt++;
+        cnt++;
+        cmd = *(u16 *)(list + 0xA4);
+        mask = *(u32 *)(list + 0xB8);
+        total = acc | mask;
+        info = (u8 *)func_001CE088(cmd, 0);
+        x34 = info[0x2B];
+        type = (*(u32 *)(info + 0x14) >> 3) & 7;
+        x30 = *(u32 *)(info + 0x1C) & 3;
+
+        list[0x26] = 0;
+        list[0x2A] = 0;
+        *(s32 *)(list + 0x98) = 0;
+        *(s32 *)(list + 0x9C) = 0;
+        list[0x2C] = 0;
+        list[0x2D] = 0;
+        list[0x2E] = 0;
+        for (i = 0; i < 31; i++) {
+            ((struct S_001F38E8 *)list)->b[i] = 0;
+            ((struct S_001F38E8 *)list)->c[i] = 0;
+            if ((mask >> i) & 1) {
+                t = ((u8 *(*)())func_001C5200)(i);
+                tgt = t + 0x110;
+                def = *(s32 *)(tgt + 0x28);
+                if (def <= 0) def = 1;
+                n = 1;
+                crit = 0;
+                val = 0;
+                dv = 0;
+                d = D_0036A8D0;
+                hit = n;
+                hit = n && *(s8 *)(d + 0x3E);
+                rnd = 0;
+                tgtd = t + 0x1F0;
+                miss = n;
+                dmg = 0;
+                total2 = 0;
+                miss = n && *(s8 *)(d + 0x3F);
+                if (type < 3 && type) {
+                    if (func_001FA6E0(i, 1)) hit = n;
+                    if (!hit) {
+                        if (x30 == 1 && ((*(u16 *)(tgt + 0x2F8) >> 3) & 1)) miss = 1;
+                    }
+                    if (*(u16 *)(t + 0xB50)) hit = 1;
+                    if (x28 >= x2C) miss = 1;
+                }
+                switch (type) {
+                case 1: val = info[0x2A]; break;
+                case 2: val = atk[0x45]; break;
+                case 3: dv = tgt[0xB6]; break;
+                case 4: dv = tgt[0xAC]; break;
+                case 5: dv = tgt[0xAD]; break;
+                case 6: {
+                    f = -64.0f;
+                    if (cmd == 0x31DA) f = 128.0f;
+                    res = func_001CDA58(i);
+                    if (res <= 0) res = 1;
+                    m = res;
+                    total2 = func_001CAD08(*(s32 *)(tgt + 0x324) + *(s32 *)(list + 0xB0), 0, 999999999);
+                    f += (f32)total2 * 256.0f / (f32)m / 5.0f;
+                    if (f > 1000000000.0f) f = 1000000000.0f;
+                    dmg = f;
+                    break;
+                }
+                case 7: dv = tgt[0x313]; break;
+                }
+                switch (type) {
+                case 0: hit = 1; break;
+                case 1:
+                case 2:
+                    rnd = func_001BCDA0(func_001FC0D8(a, 1)) % 101;
+                    if ((*(u32 *)(info + 0x14) >> 6) & 1) {
+                        if ((*(u32 *)(atk + 0xDC) >> 4) & 1) val /= 4;
+                    }
+                    dmg = val - tgt[0x44] + atk[0x43] - tgt[0x43] + *(s8 *)(atkd + 0xD) * 5 - *(s8 *)(tgtd + 0xD) * 5 + *(s8 *)(atkd + 0xB) * 10 - *(s8 *)(tgtd + 0xC) * 10;
+                    break;
+                case 3:
+                case 4:
+                case 5:
+                    crit = dv == 0xFF;
+                    dv += 5;
+                    res = func_001FC0D8(a, 1);
+                    rnd = 0x80;
+                    val = func_001BCDA0(res) & 0x7F;
+                    dmg = val + x3C * 100 * (x3C * x34) * x34 / def / def / dv / dv;
+                    break;
+                case 6:
+                    crit = (*(u16 *)(tgt + 0x4E) >> 8) & 1;
+                    one = 1;
+                    if (cmd == 0x31DA) {
+                        rnd = 0;
+                    } else {
+                        if (*(s32 *)(list + 0xB0) <= 0) miss = one;
+                        rnd = func_001BCDA0(func_001FC0D8(a, 1)) & 0xFF;
+                    }
+                    *(s32 *)(tgt + 0x328) = dmg;
+                    *(s32 *)(tgt + 0x324) = total2;
+                    break;
+                case 7: {
+                    x = x3C;
+                    f = x * x * x * x * x * x / (f32)def / (f32)def / (f32)def / (f32)(dv + 10) / (f32)(dv + 10) / (f32)(dv / 20 + 1);
+                    rnd = func_001BCDA0(func_001FC0D8(a, 1)) & 0x3FF;
+                    dmg = f;
+                    break;
+                }
+                }
+                if (crit) {
+                    n = 2;
+                    list[0x2E]++;
+                } else if ((rnd < dmg || hit) && !miss) {
+                    n = 0;
+                    list[0x2C]++;
+                } else {
+                    n = 1;
+                    list[0x2D]++;
+                }
+                ((struct S_001F38E8 *)list)->a[i] = n;
+            }
+        }
+        cnt = 0;
+        n = num;
+        if (n <= 0) n = info[0x2C];
+        if ((*(u32 *)(info + 0x14) >> 14) & 1) {
+            for (i = 0; i < n; i++) {
+                func_001F7A60(a, mask, 0, 0, 5, 0, 1, &out, 0);
+                if (out != 0xFF) {
+                    cnt++;
+                    ((struct S_001F38E8 *)list)->c[out]++;
+                }
+            }
+            for (i = 0; i < 31; i++) {
+                if (!((struct S_001F38E8 *)list)->c[i]) ((struct S_001F38E8 *)list)->a[i] = 1;
+            }
+        } else {
+            for (i = 0; i < 31; i++) {
+                if ((mask >> i) & 1) {
+                    ((struct S_001F38E8 *)list)->c[i] = n;
+                    cnt += n;
+                } else {
+                    ((struct S_001F38E8 *)list)->c[i] = 0;
+                }
+            }
+        }
+        list[0x2B] = cnt;
+        if (list[0xC] != 1) *(s32 *)(list + 0xA0) = 0;
+        list = (u8 *)((s32 (*)())func_001F2580)(a, list);
+        acc |= mask;
+    }
+    *(s32 *)(g + 0x1528) = acc;
+    return acc;
+}
 
 s32 func_00203590(s32 a, s32 b, s32 c, f32 ang);
 
