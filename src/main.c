@@ -126984,7 +126984,13 @@ void func_002636A0(u8 *a, u8 *b, u8 *c) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002637B0);
+typedef union { s32 i; f32 f; } U2637B0;
+void func_002637B0(u8 *a, u8 *b) {
+    U2637B0 *q = (U2637B0 *)(a + (**(s32 **)(b + 0xC) + 0xA0));
+    q[4].i = 0;
+    q[5].i = 0;
+    q[7].f = q[8].f = q[9].f = q[4].f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002637E0);
 
