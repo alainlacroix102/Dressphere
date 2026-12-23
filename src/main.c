@@ -66569,7 +66569,14 @@ void func_001BC6D0(u8 *d, u8 *b, u8 *c) {
         : : "r"(d), "r"(c), "r"(b + 0x20), "r"(b + 0x30), "r"(b + 0x50), "r"(b + 0x40), "r"(b + 0x70) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BC760);
+s32 func_001BC760(f32 a, f32 b, f32 c, f32 d) {
+    f32 v[3][4];
+    v[0][0] = a; v[0][1] = 0.0f; v[0][2] = b;
+    v[1][0] = c; v[1][1] = 0.0f; v[1][2] = d;
+    __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.word 0x4BC522FE /* vopmula.xyz ACC, $vf4, $vf5 */\n\t.word 0x4BC429AE /* vopmsub.xyz $vf6, $vf5, $vf4 */\n\tsqc2 $vf6, 0x0(%0)"
+        : : "r"(v[2]), "r"(v[0]), "r"(v[1]) : "memory");
+    if ((double)v[2][1] < 0.0) return -1; return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001BC7D0);
 
