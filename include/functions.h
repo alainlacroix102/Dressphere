@@ -4470,7 +4470,7 @@ s32 func_001C4910(void);
 s32 func_001C49C0(s32 self, u8 *b);
 s32 func_001C4B40(s32, u8 *, f32 *, f32);
 void func_001C4CF0(s32);
-void func_001C4D98(s32, u8 *);
+s32 func_001C4D98(s32, u8 *);
 s32 func_001C4E28(s32);
 s32 func_001C4E80(s32, s32 *);
 void func_001C4F78(s32);
