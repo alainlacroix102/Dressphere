@@ -34129,7 +34129,10 @@ void func_0015C3A0(s32 i) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0015C408);
+void func_0015C408(s32 a, u8 *b) {
+    ((void (*)(s32))func_0015C3A0)(a);
+    ((s32 *)D_0035D2B0)[a] = (s32)b;
+}
 
 void func_0015C450(s32 arg0) {
     *(s32 *)((u8 *)func_00130A40() + 0xE0) = arg0;
