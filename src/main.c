@@ -53811,7 +53811,149 @@ void func_001A0690(void) {
     func_001A1798();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A0698);
+/* MATCH: all 5 functions of the func_001A0698 block */
+
+typedef struct {
+    s32 *x0;
+    s32 x4;
+    s32 x8;
+    s32 xC;
+    s32 *x10;
+    s32 *x14;
+} RcbgWork;
+
+typedef struct {
+    u64 r[6];
+} RcbgTags;
+
+typedef struct {
+    u8 pad0[0x828];
+    s32 count;
+    u8 pad82C[0x48];
+    s32 items[16];
+    s32 x8B4;
+    s32 x8B8;
+} RcbgDbg;
+
+extern char D_00481058[];
+extern char D_00481078[];
+extern char D_004810A8[];
+extern char D_004810B0[];
+extern char D_004810C8[];
+extern char D_00481108[];
+extern char D_00481130[];
+extern char D_00481158[];
+extern char D_00481168[];
+extern char D_00481188[];
+extern RcbgTags D_004811A8;
+extern u8 D_001A11D8[];
+extern u8 *D_02000088;
+extern u8 D_001A14B8[];
+
+void D_001A0970(void);
+void func_001A41B8();
+s32 func_2032AA0();
+void func_001A5188();
+void func_001A17A0();
+void func_001A11E0();
+void func_20301C0();
+void func_001A1CF0();
+void func_001A0AA8();
+void func_001A0CB8();
+void func_001A0F08();
+void func_001A1DE0();
+
+void func_001A0698(void) {
+}
+
+void func_001A06A0(void) {
+    char path[0x100];
+    s32 *p;
+    func_0019EBA0(D_00481058);
+    func_0033FF08((u8 *)path, (s32)D_00481078, func_00147780());
+    if (((RcbgWork *)D_00366490)->x10) {
+        func_001ACA60((s32)((RcbgWork *)D_00366490)->x10);
+        ((RcbgWork *)D_00366490)->x10 = 0;
+    }
+    p = (s32 *)func_001ACA20();
+    if (func_001ACAF8((s32)p, (s32)path)) {
+        func_0019EBA0(D_004810A8, path);
+        ((void (*)(s32))func_001A41B8)(0x20006);
+        ((void (*)(s32))func_001A41B8)(0x20005);
+        ((void (*)(s32))func_001A4220)(*p);
+        ((RcbgWork *)D_00366490)->x10 = p;
+    } else if (p) {
+        func_001ACA60((s32)p);
+    }
+    func_0019EBA0(D_004810B0);
+}
+
+void func_001A0788(void) {
+    char path[0x100];
+    s8 name[16];
+    s32 *p;
+    RcbgWork *w;
+    s32 *v;
+    if (((s32 (*)(s32, s8 *))func_2032AA0)(func_00147780(), name)) {
+        func_0033FF08((u8 *)path, (s32)D_004810C8, name[0], name[1], name[2], name[3], name);
+        if (((RcbgWork *)D_00366490)->x14) func_0019EBA0(D_00481108, D_00481130, D_00481158, 0x93);
+        func_0019EBA0(D_00481168);
+        p = (s32 *)func_001ACA20();
+        if (func_001ACAF8((s32)p, (s32)path)) {
+            func_0019EBA0(D_004810A8, path);
+            ((void (*)(s32))func_001A4220)(*p);
+            w = (RcbgWork *)D_00366490;
+            v = 0;
+            w->x14 = p;
+            if (w) v = w->x0;
+            ((void (*)(s32, s32))func_001A5188)(w->x4, ((s32 *)v[2])[7]);
+        } else if (p) {
+            func_001ACA60((s32)p);
+        }
+        func_0019EBA0(D_00481188);
+    }
+}
+
+void func_001A08A0(void) {
+    if (D_02000088) {
+        ((void (*)(void))func_001A17A0)();
+        if (*(s32 *)(D_02000088 + 0x3C)) func_002BA5F8((s32)D_001A0970, 0, 0, 1);
+        if (*(s32 *)(D_02000088 + 0x34)) func_002BA5F8((s32)D_001A11D8, 0, 0, 1);
+        if (*(s32 *)(D_02000088 + 0x48)) ((void (*)(s32))func_001A11E0)(*(s32 *)(D_02000088 + 0xAEC));
+        if (*(s32 *)(D_02000088 + 0x4C)) func_002BA5F8((s32)D_001A14B8, 0, 0, 1);
+        if (*(s32 *)(D_02000088 + 0xB14)) ((void (*)(void))func_20301C0)();
+    }
+}
+
+void D_001A0970(void) {
+    RcbgTags tags;
+    s32 buf[4];
+    RcbgDbg *g;
+    s32 i;
+    s32 *p;
+    s32 *o;
+    g = (RcbgDbg *)D_02000088;
+    tags = D_004811A8;
+    tags.r[0] = 0x3000F;
+    tags.r[2] = 0x44;
+    ((void (*)(RcbgTags *))func_001A1CF0)(&tags);
+    p = buf;
+    func_0019F2C8(p);
+    o = p;
+    if (D_00366490) o = p;
+    func_0019F370(p, D_003543C8);
+    for (i = 0; i < g->count; i++) {
+        s32 item = g->items[i];
+        ((void (*)(s32 *, s32))func_001A0AA8)(p, item);
+        if (i == g->x8B4) {
+            if (g->x8B8 == 0) ((void (*)(s32 *, s32))func_001A0CB8)(o, item);
+            else ((void (*)(s32 *, s32))func_001A0F08)(o, item);
+        }
+    }
+    func_0019F3B8(p);
+    func_0019F410(p);
+    ((void (*)(void))func_001A1DE0)();
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001A0AA8);
 
