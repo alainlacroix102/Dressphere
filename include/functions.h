@@ -4144,7 +4144,7 @@ void func_001B0F68(u8 *);
 void func_001B1010(s32);
 void func_001B1208(void);
 void func_001B1210(s32 *);
-void func_001B1260(void);
+void func_001B1260(s32);
 void func_001B1268(u8 *);
 void func_001B1300(u8 *);
 void func_001B1328(u8 *, s32);

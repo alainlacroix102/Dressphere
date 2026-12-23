@@ -54566,7 +54566,30 @@ void func_001B0138(s32 a) {
     func_001B1010((s32)(p + 0x440));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B01E8);
+void D_001B0238(s32 a);
+void func_001B0278(u8 *);
+void func_001B0B28(u8 *);
+void func_001B1020(u8 *);
+void func_001B1088(u8 *);
+
+void func_001B01E8(s32 p) {
+    ((void (*)(u8 *))func_001B0A90)((u8 *)p + 0x280);
+    ((void (*)(u8 *))func_001B0D90)((u8 *)p + 0x3B0);
+    ((void (*)(u8 *))func_001B1020)((u8 *)p + 0x440);
+    func_001B1260(p);
+}
+
+void func_001B0228(u8 *p) {
+    *(s32 *)(p + 0xBC) = 1;
+}
+
+void D_001B0238(s32 a) {
+    ((void (*)(u8 *))func_001B0278)((u8 *)a);
+    func_001B0520((u8 *)a);
+    func_001B0B28((u8 *)a + 0x280);
+    func_001B0DB8((u8 *)a + 0x3B0);
+    ((void (*)(u8 *))func_001B1088)((u8 *)a + 0x440);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001B0278);
 
@@ -54854,7 +54877,7 @@ void func_001B1210(s32 *p) {
     p[0] |= 1;
 }
 
-void func_001B1260(void) {
+void func_001B1260(s32 a) {
 
 }
 
@@ -57097,7 +57120,37 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001BA338);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001BA398);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BA410);
+typedef struct {
+    s16 x0;
+    s16 x2;
+    s16 x4;
+    s16 x6;
+    s16 x8;
+    s16 xA;
+    s16 xC;
+    s16 xE;
+} E_001BA410;
+
+void func_001BA410(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    if ((u32)arg0 < 3) {
+        u8 *p = D_003670B0 + arg0 * 0x1C0;
+        E_001BA410 *e;
+        s32 i;
+        arg1 &= 1;
+        e = (E_001BA410 *)(p + (arg1 * 0x40 + 0xDC));
+        for (i = 0; i < 4; i++) {
+            e->x0 = 2;
+            e->xC = arg2 + arg3 + arg4;
+            e->xE = 0;
+            e->x4 = 0;
+            e->x6 = arg2;
+            e->x8 = arg3;
+            e->xA = arg4;
+            e++;
+        }
+        __asm__ volatile("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r" (p + (arg1 * 0x10 + 0xA0)), "r" (p + (arg1 * 0x10 + 0x40)) : "$8", "memory");
+    }
+}
 
 void func_001BA4A0(f32 arg0, f32 arg1) {
     u8 *p = (u8 *)D_003675F0;
