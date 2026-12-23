@@ -68609,7 +68609,10 @@ s32 func_001C7998(s32 a) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C79E8);
+s32 func_001C79E8(s32 a) {
+    u8 x = a;
+    if (func_001C5188(x)) if (*(s8 *)(func_001C5200(x) + 0x152F) == 3) if (!func_001F1FA0(x)) return 1; return 0;
+}
 
 s32 func_001C7A48(s32 a) {
     u8 i = a;
