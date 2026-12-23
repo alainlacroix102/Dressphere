@@ -46017,7 +46017,25 @@ void func_0017B3C0(s32 arg0) {
     func_0033ED50(D_0047F7D8, arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0017B3D0);
+extern s32 * t_00255358(s32) __asm__("func_00255358");
+extern void t_0017C2E8(u8 *, s32) __asm__("func_0017C2E8");
+extern void t_0017C500(u8 *, s32) __asm__("func_0017C500");
+
+typedef struct {
+    u8 pad[0x48];
+    s32 x48;
+} S_17B3D0;
+
+void func_0017B3D0(void) {
+    s32 v = (s32)t_00255358(1);
+    s32 n;
+    if (!v) {
+        v = ((S_17B3D0 *)D_005B8D20)->x48;
+    }
+    n = (v & 0xFFFFFF) - ((S_17B3D0 *)D_005B8D20)->x48;
+    t_0017C2E8(D_005B8D20, n);
+    t_0017C500(D_005B8D20, n);
+}
 
 void func_0017B440(void) {
     func_0017B668(func_0031C720());
