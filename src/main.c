@@ -66834,7 +66834,10 @@ void func_001BC510(void *d, f32 f) {
     __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\tqmtc2.ni %0, $vf2\n\t.word 0x4BE20858 /* vmulx.xyzw $vf1, $vf1, $vf2x */\n\tsqc2 $vf1, 0x0(%1)" : : "r"(f), "r"(d) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BC528);
+/* .word: vmulx.xyz $vf2, $vf2, $vf3x; vadd.xyz $vf1, $vf1, $vf2 */
+void func_001BC528(void *d, void *a, void *b, f32 s) {
+    __asm__ __volatile__(".set noreorder\n\tmfc1 $2, %3\n\tlqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x0(%2)\n\tqmtc2.ni $2, $vf3\n\t.word 0x4BC31098\n\t.set reorder\n\t.word 0x4BC20868\n\tsqc2 $vf1, 0x0(%0)" : : "r"(d), "r"(a), "r"(b), "f"(s) : "$2", "memory");
+}
 
 void func_001BC548(u128 *d, f32 f) {
     __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\tqmtc2.ni %0, $vf2\n\t.word 0x4A6203BC /* vdiv Q, $vf0w, $vf2x */\n\tvwaitq\n\t.word 0x4BE0085C /* vmulq.xyzw $vf1, $vf1, Q */\n\tsqc2 $vf1, 0x0(%1)" : : "r"(f), "r"(d) : "memory");
@@ -179693,7 +179696,10 @@ INCLUDE_ASM("asm/nonmatchings/main", func_003202D8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00320320);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00320390);
+/* .word: vdiv Q, $vf0w, $vf5x; vmulq.xyzw $vf4, $vf4, Q */
+void func_00320390(f32 s, f32 *d, f32 *a) {
+    __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\t.set noreorder\n\tmfc1 $8, %2\n\tqmtc2.ni $8, $vf5\n\t.word 0x4A6503BC\n\tvwaitq\n\t.set reorder\n\t.word 0x4BE0211C\n\tsqc2 $vf4, 0x0(%0)" : : "r"(d), "r"(a), "f"(s) : "$8", "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003203B0);
 
@@ -179727,7 +179733,10 @@ void func_00320428(void *d, void *a, void *b) {
         : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00320440);
+/* .word: vmulx.xyzw $vf6, $vf4, $vf5x */
+void func_00320440(void *d, void *a, f32 s) {
+    __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\t.set noreorder\n\tmfc1 $8, %2\n\tqmtc2.ni $8, $vf5\n\t.word 0x4BE52198\n\t.set reorder\n\tsqc2 $vf6, 0x0(%0)" : : "r"(d), "r"(a), "f"(s) : "$8", "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00320458);
 
