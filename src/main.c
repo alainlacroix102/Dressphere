@@ -63701,7 +63701,20 @@ s32 func_001B6310(s32 a, s32 b, s32 c, s32 mode) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B6498);
+typedef struct { u8 pad[0xC7]; u8 v; u8 pad2[0x130 - 0xC7 - 1]; } E_001B6498;
+typedef struct { E_001B6498 e[6]; u8 pad[0x750 - 6 * 0x130]; } S_001B6498;
+typedef struct { S_001B6498 s[2]; u8 pad2[0x1050 - 0xEA0]; } C_001B6498;
+
+void func_001B6498(s32 a, s32 b, s32 c) {
+    if (func_001B5CB0(a)) {
+        s32 l = a & 0xFF;
+        s32 h = a & 0xFF00;
+        E_001B6498 *s;
+        b &= 1;
+        s = ((C_001B6498 *)D_00367640)[l].s[b].e;
+        s[h >> 8].v = c;
+    }
+}
 
 void func_001B6518(s32 id, s32 b, f32 x, f32 y, f32 z) {
     u8 *e, *q;
