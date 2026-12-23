@@ -6805,7 +6805,7 @@ s32 func_00232B28(void *);
 u8 *func_00232D60(s32, s32 *, s32 *, s32);
 u8 *func_00232DA0(s32, s32 *, s32 *, s32);
 u8 *func_00232DE0(s32, s32 *, s32 *, s32);
-void func_00232E58(s32, s32 *, s32 *, s32);
+s32 func_00232E58(s32, s32 *, s32 *, s32);
 void func_00232ED8(s32);
 void func_00232F10(void);
 void func_00232F38(void);
