@@ -119999,7 +119999,32 @@ s32 func_0026D728(u8 *a0, u8 *a1, u8 *a2) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0026D808);
+typedef struct {
+    u8 pad0[0x40];
+    u8 *unk40;
+    s32 unk44;
+    s32 unk48;
+    s32 unk4C;
+    u8 *unk50;
+    s32 unk54;
+    s32 unk58;
+} Work26D808;
+
+void func_0026D808(u8 *a, u8 *c) {
+    s32 *y = **(s32 ***)(a + 8);
+    Work26D808 *p = (Work26D808 *)(a + (**(s32 **)(c + 0xC) + 0xA0));
+    s32 n;
+
+    func_00320500(p);
+    p->unk48 = 0;
+    p->unk4C = 0;
+    n = (y[5] - y[4]) / 4096;
+    p->unk40 = 0;
+    p->unk58 = 0;
+    p->unk44 = 0;
+    p->unk50 = 0;
+    p->unk54 = n + 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0026D890);
 
