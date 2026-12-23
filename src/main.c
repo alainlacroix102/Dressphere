@@ -49418,7 +49418,197 @@ s32 func_00191B80(VuUnpackMem *vu, u32 *data_in, VifUnpackCode *code) {
     return src - data_in;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00191F70);
+typedef union { u32 w; struct { u32 imm : 16; u32 num : 8; u32 cmd : 8; } f; } VifCode_00191F70;
+typedef struct { u64 pad0 : 7; u64 dbf : 1; u64 pad8 : 56; } Stat_00191F70;
+typedef struct { u64 nloop : 15; u64 eop : 1; u64 pad16 : 16; u64 id : 14; u64 pre : 1; u64 prim : 11; u64 flg : 2; u64 nreg : 4; } Tag_001921F0;
+typedef struct { u8 x0; s8 type; u16 cnt; u32 x4; u32 x8; u32 xC; u32 x10; u32 x14; } Node_00192358;
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; u16 x10; u16 x12; u16 x14; u8 x16; u8 x17; u8 pad18[4]; s32 x1C; } Head_00192358;
+
+s32 func_00191B80();
+extern void func_00191B10(u8 *);
+extern u32 D_00362270[];
+
+s32 func_00191F70(u8 *a, u32 *data, u32 count) {
+    u32 *p = data;
+    VifCode_00191F70 code;
+    s32 i;
+    while (p - data < count) {
+        u32 w;
+        u32 cmd;
+        code.w = *p;
+        w = code.w;
+        cmd = w >> 24;
+        cmd &= 0x7F;
+        p++;
+        if ((cmd & 0x60) == 0x60) cmd = 0x60;
+        switch (cmd) {
+        case 0x01:
+            a[0x408C] = code.f.imm >> 8;
+            a[0x408D] = code.f.imm & 0xFF;
+            break;
+        case 0x02:
+            *(s32 *)(a + 0x4080) = code.f.imm & 0x3FF;
+            ((Stat_00191F70 *)(a + 0x4000))->dbf = 0;
+            *(s32 *)(a + 0x4078) = *(s32 *)(a + 0x407C);
+            break;
+        case 0x03:
+            *(s32 *)(a + 0x407C) = code.f.imm & 0x3FF;
+            ((Stat_00191F70 *)(a + 0x4000))->dbf = 0;
+            *(s32 *)(a + 0x4078) = code.f.imm & 0x3FF;
+            break;
+        case 0x04:
+            *(s32 *)(a + 0x4078) = code.f.imm & 0x3FF;
+            break;
+        case 0x05:
+            *(s32 *)(a + 0x4084) = code.f.imm & 3;
+            break;
+        case 0x07:
+            *(s32 *)(a + 0x4088) = code.f.imm;
+            break;
+        case 0x14:
+        case 0x15:
+        case 0x17:
+            *(s32 *)(a + 0x4074) = *(s32 *)(a + 0x4078);
+            {
+                s32 t = *(u64 *)(a + 0x4000) >> 7;
+                if (t & 1) goto clear;
+                *(s32 *)(a + 0x4078) = *(s32 *)(a + 0x407C) + *(s32 *)(a + 0x4080);
+                ((Stat_00191F70 *)(a + 0x4000))->dbf = 1;
+                goto done;
+            }
+        case 0x20:
+            *(u32 *)(a + 0x4070) = *p++;
+            break;
+        case 0x30: {
+            u32 *q = (u32 *)(a + 0x4050);
+            for (i = 3; i >= 0; i--) *q++ = *p++;
+            break;
+        }
+        case 0x31: {
+            u32 *q = (u32 *)(a + 0x4060);
+            for (i = 3; i >= 0; i--) *q++ = *p++;
+            break;
+        }
+        case 0x4A: {
+            u32 n = (w >> 16) & 0xFF;
+            if (n != 0) {
+                i = n;
+                do {
+                    p += 2;
+                    i--;
+                } while (i != 0);
+            }
+            break;
+        }
+        case 0x50:
+        case 0x51:
+            p += code.f.imm * 4;
+            break;
+        case 0x60:
+            p += ((s32 (*)(u8 *, u32 *, VifCode_00191F70 *))func_00191B80)(a, p, &code);
+            break;
+        case 0x00:
+        case 0x06:
+        case 0x10:
+        case 0x11:
+        case 0x13:
+            break;
+        default:
+            __asm__ volatile("break 0");
+            break;
+        }
+    }
+done:
+    return p - data;
+clear:
+    *(s32 *)(a + 0x4078) = *(s32 *)(a + 0x407C);
+    ((Stat_00191F70 *)(a + 0x4000))->dbf = 0;
+    goto done;
+}
+
+void func_001921E8(void) {
+}
+
+s32 func_001921F0(s32 a, u32 *data, u32 count) {
+    u32 *p = data;
+    while (p - data < count) {
+        s32 n;
+        Tag_001921F0 *t = (Tag_001921F0 *)p;
+        p++;
+        for (n = 0; n < (s32)t->nloop;) {
+            s32 i;
+            for (i = 0; i < (s32)t->nreg; i++) {
+            }
+            n++;
+        }
+    }
+}
+
+void func_001922A0(u8 *a) {
+    u8 buf[0x4090];
+    u8 *node;
+    u8 *head;
+    func_00191A98(buf);
+    func_00191F70(buf, D_00362270, 4);
+    a += 0x28000;
+    head = *(u8 **)(*(u8 **)(a + 0xB48) + 0xAC);
+    if (head != 0) {
+        node = head;
+        do {
+            u32 *d = (u32 *)(*(u8 **)(node + 0x44) + 0x10);
+            u32 n = *(s32 *)(node + 0x48) << 2;
+            while (n != 0) {
+                s32 r = func_00191F70(buf, d, n);
+                n -= r;
+                d += r;
+            }
+            node = *(u8 **)(node + 0x4C);
+        } while (node != 0);
+    }
+    func_00191B10(buf);
+}
+
+void func_00192358(u8 *a) {
+    Head_00192358 *h = (Head_00192358 *)a;
+    Node_00192358 *n;
+    u8 *p = a + 0x20;
+    h->x4 = p - a;
+    n = (Node_00192358 *)p;
+    p = 0;
+    h->x0 = 0;
+    h->x1C = 0;
+    h->x8 = 0x100;
+    h->xC = 0x100;
+    h->x14 = 0;
+    h->x16 = 0;
+    h->x17 = 0;
+    h->x12 = 0;
+    h->x10 = 0;
+    n->type = -1;
+    n->cnt = 0;
+    n->x8 = 0;
+    h->x10++;
+    n->xC = 0;
+    n->x10 = 0;
+    n->x14 = 0;
+    n = (Node_00192358 *)(a + 0x40);
+    n->cnt = 0;
+    n->type = 0x22;
+    n->x8 = 0;
+    h->x10++;
+    n->xC = 0;
+    n->x10 = 0;
+    n->x14 = 0;
+    n->cnt++;
+    n = (Node_00192358 *)(a + 0x80);
+    h->x10++;
+    n->type = -1;
+    n->cnt = 0;
+    n->x8 = 0;
+    n->xC = 0;
+    n->x10 = 0;
+    n->x14 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00192420);
 
