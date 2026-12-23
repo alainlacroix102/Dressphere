@@ -3160,7 +3160,7 @@ s32 func_0016CB30(void);
 s32 func_0016CC08(s32, s32, s32 *, s32);
 s32 func_0016CEB0(u8 *);
 void func_0016CF00(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_0016D258(s32, s32, s32, s32, s32, s32, s32, s32);
+void func_0016D258(u32 *, u64, s32, s32, s32, s32, s32, s32);
 void func_0016D2A8(s32 *, s32, u64);
 void func_0016D2D8(s32, s32, s32, s32, s32);
 void func_0016D328(s32, u64, u64, u64);

@@ -41535,7 +41535,15 @@ void func_0016D208(u64 *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     *p = ((u64)a << 63) | ((u64)(b & ~0xF) << 32) | ((u64)c << 31) | ((u64)d << 28) | ((u64)e << 26) | ((u64)f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0016D258);
+void func_0016D258(u32 *p, u64 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
+    s32 x, y;
+    x = (e << 14) | (b << 28);
+    y = (c << 26) | (d << 15);
+    p[0] = (f << 15) | g;
+    p[1] = x | y;
+    p[2] = a & (u32)0xFFFF0000;
+    p[3] = a >> 32;
+}
 
 void func_0016D2A8(s32 *p, s32 a, u64 x) {
     p[2] = a;
@@ -85432,7 +85440,14 @@ s32 func_001E9A20(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E9A38);
+s32 func_001E9A38(s32 a, s32 b, s32 c) {
+    c = func_0014A470(a, c);
+    if (*(u8 *)&D_0051BE10 < 0x10) {
+        D_0051BE18[*(u8 *)&D_0051BE10] = c;
+        (*(u8 *)&D_0051BE10)++;
+    }
+    return c;
+}
 
 s32 func_001E9A90(void) {
     s32 r = 0;
