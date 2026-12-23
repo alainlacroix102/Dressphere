@@ -34044,7 +34044,22 @@ void func_0015B7F8(u8 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0015B830);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0015B888);
+void func_0015B888(s32 a) {
+    u8 *p = (u8 *)a;
+    u8 *q = p + 0x10;
+    switch (p[0x22]) {
+    case 1:
+        if (*(s16 *)(p + 6) == 0x200 && *(s16 *)(q + 6) == *(s16 *)(p + 6)) {
+            p[0x22] = 0;
+        }
+        break;
+    case 2:
+        if (*(s16 *)(p + 6) == -2 && *(s16 *)(q + 6) == *(s16 *)(p + 6)) {
+            p[0x22] = 0;
+        }
+        break;
+    }
+}
 
 typedef struct { u8 *ptr; s16 cur; s16 len; u8 from; u8 to; u8 pad[6]; } Fade15B8D8;
 
@@ -55856,7 +55871,25 @@ void func_001A1CF0(u64 *p) {
     func_0019F410(ctx);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A1DE0);
+extern void t_0019F2C8(s32 *) __asm__("func_0019F2C8");
+extern void t_0019F370(s32 *, s32) __asm__("func_0019F370");
+extern s32 t_001A1E30(s32) __asm__("func_001A1E30");
+extern void t_0019F3B8(s32 *) __asm__("func_0019F3B8");
+extern void t_0019F410(s32 *) __asm__("func_0019F410");
+
+extern s32 D_003543C8_1A1DE0 __asm__("D_003543C8");
+
+void func_001A1DE0(void) {
+    s32 buf[4];
+    s32 x;
+    t_0019F2C8(buf);
+    t_0019F370(buf, D_003543C8_1A1DE0);
+    x = buf[1];
+    x = t_001A1E30(x);
+    buf[1] = x;
+    t_0019F3B8(buf);
+    t_0019F410(buf);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001A1E30);
 
