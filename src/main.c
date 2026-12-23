@@ -23255,7 +23255,16 @@ u8 *func_00142F68(s32 i) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00142F98);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00142FF0);
+extern s32 func_00142F98();
+
+void func_00142FF0(s32 a) {
+    s32 n = func_00142F98(a);
+    if (n > 0) {
+        do {
+            n--;
+        } while (n != 0);
+    }
+}
 
 s32 func_00143030(void) {
     s32 r = func_00142F18(0);
@@ -47449,7 +47458,11 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001813C8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00181410);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00181488);
+s32 func_00181488(s32 a, u32 b, u32 c, u32 d, u32 e) {
+    u64 x = (u64)b | ((u64)e << 48);
+    u64 y = ((u64)d << 32) | ((u64)c << 16);
+    return ((s32 (*)(s32, s32, u64))func_00181130)(a, 0x40, x | y);
+}
 
 s32 func_001814C8(s32 p, u32 a, u32 b) {
     return ((s32 (*)(s32, s32, u64))func_00181130)(p, 0x18, (u64)a | ((u64)b << 32));
@@ -70630,7 +70643,19 @@ void func_001CF1C8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001CF208);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CF288);
+typedef struct {
+    u8 pad[0x7930];
+    u16 ids[0x100];
+    u8 flags[0x100];
+} S_001CF288;
+
+void func_001CF288(void) {
+    s32 i;
+    for (i = 0; i < 0x44; i++) {
+        ((S_001CF288 *)D_0036C710)->ids[i] = 0xFF;
+        ((S_001CF288 *)D_0036C710)->flags[i] = 0;
+    }
+}
 
 void func_001CF2C8(void) {
     D_00373EE8 = 0x3B9AC99B;
@@ -74715,7 +74740,22 @@ s32 func_001D9A80(s32 a0, s32 a1, s32 a2) {
     } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D9AD0);
+s32 func_001D9AD0(s32 a, s32 b, u8 *c) {
+    s32 n = D_0051B908;
+    u16 *p = (u16 *)D_0051B910;
+    s32 r = *(s16 *)(c + 8);
+    if (n > 0) {
+        s32 i = n;
+        do {
+            if (b == p[0]) {
+                r = p[1];
+            }
+            i--;
+            p += 3;
+        } while (i != 0);
+    }
+    return r;
+}
 
 s32 func_001D9B10(s32 a, s32 b, f32 *c, f32 *d, f32 *e) {
     f32 tmp;
@@ -89646,7 +89686,15 @@ s32 func_001FF360(s32 a, s32 b, u8 *c, u8 *d, s32 e) {
     } } return e;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FF3F8);
+void func_001FF3F8(u8 *a, s32 b, s32 *c) {
+    s32 i;
+    u64 x = a[0x10];
+    if ((x >> 7) && b) {
+        for (i = 0; i < 3; i++) {
+            c[i] /= 2;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001FF438);
 
