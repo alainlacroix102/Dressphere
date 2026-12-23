@@ -126102,7 +126102,22 @@ void func_00290F90(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00291128);
+typedef struct { u8 p0[0x10]; s8 x10; u8 p11[3]; s8 x14; } G_00291128;
+void func_002BC388(void);
+
+void func_00291128(void) {
+    u8 *st = D_2008D88;
+    G_00291128 *g;
+
+    if (((G_00291128 *)D_005892A0)->x10 && ((s8 *)st)[2]) func_002BC388();
+    g = ((G_00291128 *)D_005892A0);
+    if (g->x14) func_002BC388();
+    D_00404BC4 = 0;
+    D_00404BD0 = 0;
+    if (g->x10) {
+        func_002E5230();
+    }
+}
 
 void func_002911B0(void) {
     u8 st[0x230];
