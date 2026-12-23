@@ -359,18 +359,25 @@ text = SQRTS.sub(lambda m: "%s.word\t0x%08x\t# sqrt.s $f%s,$f%s" % (m.group(1),
                  0x46000004 | (int(m.group(3)) << 16) | (int(m.group(2)) << 6), m.group(2), m.group(3)), text)
 text = GPREL.sub(lambda m: "%s%s\t%s,%%gp_rel(%s%s)($28)" % (m.group(1),
                  {"l.s": "lwc1", "s.s": "swc1"}.get(m.group(2), m.group(2)), m.group(3), m.group(4), m.group(5) or ""), text)
+# Functions whose original does have the %gp_rel load in the jump delay slot.
+NO_PIN_GPREL = {"func_0010C4E0"}
+
+
 def pin_gprel_before_jump(lines):
     """A bare-symbol load (`l.s $f12,D_x`) was a macro to the original gas, which never
     moves a macro into a following jump's delay slot. After the %gp_rel rewrite it is a
     plain instruction modern gas would swap into that slot: pin it (func_001059F8)."""
-    out, i, noreorder = [], 0, False
+    out, i, noreorder, cur = [], 0, False, None
     while i < len(lines):
         s = lines[i].strip()
+        e = re.match(r"\.ent\s+(\w+)", s)
+        if e:
+            cur = e.group(1)
         if s.startswith(".set") and s.endswith("noreorder"):
             noreorder = True
         elif s.startswith(".set") and s.endswith("reorder"):
             noreorder = False
-        if not noreorder and re.match(r"\s+(lwc1|lw)\s+\S+,%gp_rel\(", lines[i]):
+        if not noreorder and cur not in NO_PIN_GPREL and re.match(r"\s+(lwc1|lw)\s+\S+,%gp_rel\(", lines[i]):
             j = i + 1
             while j < len(lines) and lines[j].strip().startswith("#"):
                 j += 1
