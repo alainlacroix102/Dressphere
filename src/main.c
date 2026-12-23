@@ -48280,7 +48280,453 @@ void func_0018DCB8(s32 arg0) {
     func_0033EBE0(arg0, 0, 0x40);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0018DCC8);
+extern u8 D_00480178[];
+void func_0018BE30(u8 *, u8 *);
+void func_0018C090(u8 *, u8 *);
+
+typedef struct DumpSub_0018DCD8 {
+    s32 x;
+    s32 y;
+    s32 z;
+    s16 u[4];
+    s16 v[4];
+} DumpSub_0018DCD8;
+
+typedef struct DumpHdr_0018DCD8 {
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 pad[4];
+    DumpSub_0018DCD8 s;
+    s32 pad2;
+} DumpHdr_0018DCD8;
+
+typedef struct TexEntAt_0018DCD8 {
+    u8 pad[0x28B68];
+    s32 x0;
+    s32 dbp;
+    u32 dbw;
+    u32 psm;
+    u32 w;
+    u32 h;
+    s32 pad2[4];
+} TexEntAt_0018DCD8;
+
+typedef struct TexEnt_0018DCD8 {
+    s32 x0;
+    s32 dbp;
+    u32 dbw;
+    u32 psm;
+    u32 w;
+    u32 h;
+    s32 pad[4];
+} TexEnt_0018DCD8;
+
+typedef struct Row_0018DCD8 {
+    u8 hdr[0x60];
+    s32 data[0x100];
+} Row_0018DCD8;
+
+typedef struct Base_0018DCD8 {
+    u8 pad0[0x10];
+    Row_0018DCD8 rows[0x48];
+    u8 pad0b[0x27EB8 - 0x10 - 0x48 * 0x460];
+    u32 mode;
+    u8 pad1[0x28B60 - 0x27EBC];
+    u32 nent;
+    s32 pad2;
+    TexEnt_0018DCD8 ent[1];
+} Base_0018DCD8;
+
+void func_0018DCC8(s32 arg0) {
+    func_0033EBE0(arg0, 0, 0x40);
+}
+
+s32 func_0018DCD8(u8 *base, s32 name) {
+    DumpHdr_0018DCD8 hdr;
+    DumpHdr_0018DCD8 hdr2;
+    s32 ent[16];
+    u8 buf[0x70];
+    s32 fd;
+    u32 i;
+    s32 size;
+    u8 *p;
+    s32 k;
+    s32 j;
+    s32 *q;
+
+    fd = func_0034D160(name, 0x602);
+    ((s32 (*)(s32))func_0018DCB8)((s32)&hdr);
+    hdr.a = 0x214365;
+    hdr.b = 0x110;
+    hdr.c = 0;
+    hdr.d = 0;
+    func_0034DA10(fd, &hdr, 0x40);
+    for (i = 0; i < ((Base_0018DCD8 *)base)->nent; i++) {
+        p = 0;
+        k = 0;
+        j = 0;
+        size = (s32)((TexEntAt_0018DCD8 *)(base + i * 0x28))->w * (s32)((TexEntAt_0018DCD8 *)(base + i * 0x28))->h;
+        switch ((u32)((TexEntAt_0018DCD8 *)(base + i * 0x28))->psm) {
+        case 0x14:
+            size /= 2;
+            break;
+        case 0x24:
+            size /= 2;
+            break;
+        case 0x2C:
+            size /= 2;
+            break;
+        case 2:
+            size *= 2;
+            break;
+        case 0:
+            size *= 4;
+            break;
+        case 1:
+            size *= 4;
+            break;
+        }
+        switch ((u32)((TexEntAt_0018DCD8 *)(base + i * 0x28))->psm) {
+        case 0x14:
+            p = (u8 *)func_0018EB38(size * 2);
+            func_0031D9C8(buf, (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->dbp,
+                          (s16)((u32)((TexEntAt_0018DCD8 *)(base + i * 0x28))->dbw >> 1), 0, 0, 0,
+                          (s16)((u32)((TexEntAt_0018DCD8 *)(base + i * 0x28))->w >> 1),
+                          (s16)((u32)((TexEntAt_0018DCD8 *)(base + i * 0x28))->h >> 2));
+            FlushCache(0);
+            func_0031DC88(buf, (s32)p);
+            func_0031D4C8(0, 0);
+            FlushCache(0);
+            break;
+        case 0x2C:
+            p = (u8 *)func_0018EB38(size * 8);
+            func_0031D9C8(buf, (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->dbp,
+                          (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->dbw, 0, 0, 0,
+                          (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->w,
+                          (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->h);
+            FlushCache(0);
+            func_0031DC88(buf, (s32)p);
+            func_0031D4C8(0, 0);
+            FlushCache(0);
+            for (k = 0; k < size; k++) {
+                p[k] = (p[k * 8 + 3] >> 4) | (p[k * 8 + 7] & 0xF0);
+            }
+            FlushCache(0);
+            break;
+        case 0x24:
+            p = (u8 *)func_0018EB38(size * 8);
+            func_0031D9C8(buf, (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->dbp,
+                          (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->dbw, 0, 0, 0,
+                          (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->w,
+                          (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->h);
+            FlushCache(0);
+            func_0031DC88(buf, (s32)p);
+            func_0031D4C8(0, 0);
+            FlushCache(0);
+            for (k = 0; k < size; k++) {
+                p[k] = (p[k * 8 + 3] & 0xF) | (p[k * 8 + 7] << 4);
+            }
+            FlushCache(0);
+            break;
+        case 0x1B:
+        default:
+            p = (u8 *)func_0018EB38(size);
+            func_0031D9C8(buf, (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->dbp,
+                          (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->dbw,
+                          (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->psm, 0, 0,
+                          (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->w,
+                          (s16)((TexEntAt_0018DCD8 *)(base + i * 0x28))->h);
+            FlushCache(0);
+            func_0031DC88(buf, (s32)p);
+            func_0031D4C8(0, 0);
+            FlushCache(0);
+            break;
+        }
+        ((s32 (*)(s32))func_0018DCC8)((s32)&hdr2);
+        hdr2.a = 2;
+        hdr2.b = size + 0x40;
+        func_0018BF20(ent, (s32 *)&((Base_0018DCD8 *)base)->ent[i]);
+        func_0034DA10(fd, &hdr2, 0x40);
+        func_0034DA10(fd, ent, 0x40);
+        func_0034DA10(fd, p, size);
+        if (p != 0) {
+            func_0018EC08((s32)p);
+        }
+        hdr.c += size + 0x80;
+        hdr.d++;
+    }
+    q = &hdr2.s.x;
+    size = 0x12000;
+    p = (u8 *)func_0018EB38(size);
+    switch (((Base_0018DCD8 *)base)->mode) {
+    case 0:
+        func_0031D9C8(buf, 0x2D80, 4, 0, 0, 0, 0x100, 0x48);
+        FlushCache(0);
+        func_0031DC88(buf, (s32)p);
+        break;
+    case 1:
+        func_0031D9C8(buf, 0x2D80, 1, 0, 0, 0, 0x40, 0x120);
+        FlushCache(0);
+        func_0031DC88(buf, (s32)p);
+        break;
+    case 2:
+    case 3:
+    case 4: {
+        s32 *d = (s32 *)p;
+        for (j = 0; j < 0x48; j++) {
+            s32 *s = ((Base_0018DCD8 *)base)->rows[j].data;
+            for (k = 0; k < 0x40; k++) {
+                d[0] = s[0];
+                d[1] = s[1];
+                d[2] = s[2];
+                d[3] = s[3];
+                d += 4;
+                s += 4;
+            }
+        }
+        break;
+    }
+    }
+    FlushCache(0);
+    ((s32 (*)(s32))func_0018DCC8)((s32)&hdr2);
+    hdr2.a = 3;
+    hdr2.b = size;
+    q[1] = ((Base_0018DCD8 *)base)->mode;
+    func_0034DA10(fd, &hdr2, 0x40);
+    func_0034DA10(fd, p, size);
+    hdr.c += size + 0x40;
+    hdr.d++;
+    func_0018EC08((s32)p);
+    ((s32 (*)(s32, s32, s32))func_0034D568)(fd, 0, 0);
+    func_0034DA10(fd, &hdr, 0x40);
+    func_0034D3E8(fd);
+    return 0;
+}
+
+typedef struct Sub_0018E330 {
+    s32 p0;
+    s32 n;
+    s32 p2;
+    u16 a;
+    u16 b;
+    u16 c;
+    u16 d;
+    s32 pad[2];
+} Sub_0018E330;
+
+typedef struct Rec_0018E330 {
+    s32 x0;
+    s32 x4[4];
+    u32 cnt;
+    s32 pad[2];
+    Sub_0018E330 sub[64];
+} Rec_0018E330;
+
+typedef struct Info_0018E330 {
+    s32 i;
+    s32 x4;
+    s32 x8[4];
+    s32 n;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 pad[5];
+} Info_0018E330;
+
+typedef struct Base2_0018E330 {
+    u8 pad0[0x281E0];
+    s32 x1E0;
+    u8 pad1[0x28B40 - 0x281E4];
+    u32 n1;
+    s32 pad2;
+    u8 *list;
+    u8 pad3[0x29F8C - 0x28B4C];
+    u32 n2;
+    s32 a[64];
+    s32 b[64];
+    s32 c[64];
+    u8 pad4[0x200];
+    u32 nrec;
+    s32 pad5[2];
+    Rec_0018E330 rec[1];
+} Base2_0018E330;
+
+s32 func_0018E330(u8 *base, s32 name, s32 flag) {
+    DumpHdr_0018DCD8 hdr;
+    DumpHdr_0018DCD8 hdr2;
+    u8 b80[0x40];
+    u8 bC0[0x40];
+    u8 b100[0x40];
+    Info_0018E330 info;
+    u8 b180[0x140];
+    s32 fd;
+    s32 i;
+    u32 j;
+    s32 k;
+    u8 *m;
+    DumpSub_0018DCD8 *hs;
+    s32 v;
+    s32 x;
+
+    fd = func_0034D160(name, 0x602);
+    hdr.a = 0x214365;
+    hdr.b = 0x110;
+    hdr.c = 0;
+    hdr.d = 0;
+    func_0034DA10(fd, &hdr, 0x40);
+    func_0018BE30(b100, base);
+    if (flag == 0) {
+        *(s16 *)(b100 + 0x28) = 0;
+        *(s16 *)(b100 + 0x2A) = 0;
+    }
+    ((s32 (*)(s32))func_0018DCC8)((s32)&hdr2);
+    hdr2.a = 4;
+    hdr2.b = 0x40;
+    func_0034DA10(fd, &hdr2, 0x40);
+    func_0034DA10(fd, b100, 0x40);
+    hdr.c += 0x40;
+    hdr.d++;
+    for (i = 0; i < ((Base2_0018E330 *)base)->n1; i++) {
+        ((s32 (*)(s32))func_0018DCC8)((s32)&hdr2);
+        hdr2.a = 0;
+        hdr2.b = 0x40;
+        func_0034DA10(fd, &hdr2, 0x40);
+        func_0018BBA0(b80, ((Base2_0018E330 *)base)->list + i * 0xC0);
+        func_0034DA10(fd, b80, 0x40);
+        hdr.c += 0x40;
+        hdr.d++;
+        if (!(*(u16 *)(((Base2_0018E330 *)base)->list + i * 0xC0 + 0x80) & 0x4000)) {
+            for (m = *(u8 **)(((Base2_0018E330 *)base)->list + i * 0xC0 + 0xAC); m != 0; m = *(u8 **)(m + 0x4C)) {
+                hdr2.a = 1;
+                hdr2.b = (*(s32 *)(m + 0x48) << 4) + 0x40;
+                func_0034DA10(fd, &hdr2, 0x40);
+                func_0018BCC8(bC0, m);
+                func_0034DA10(fd, bC0, 0x40);
+                func_0034DA10(fd, *(s32 *)(m + 0x44), *(s32 *)(m + 0x48) << 4);
+                hdr.c += hdr2.b;
+                hdr.d++;
+            }
+        }
+    }
+    if (((Base2_0018E330 *)base)->x1E0 > 0) {
+        func_0018C090(base, b180);
+        ((s32 (*)(s32))func_0018DCC8)((s32)&hdr2);
+        hdr2.a = 7;
+        hdr2.b = 0x140;
+        func_0034DA10(fd, &hdr2, 0x40);
+        func_0034DA10(fd, b180, hdr2.b);
+        hdr.c += hdr2.b;
+        hdr.d++;
+    }
+    i = 0;
+    if (((Base2_0018E330 *)base)->n2 != 0) {
+        do {
+        if (((Base2_0018E330 *)base)->a[i] != 0) {
+            s32 *q = &hdr2.s.x;
+            ((s32 (*)(s32))func_0018DCC8)((s32)&hdr2);
+            v = ((Base2_0018E330 *)base)->c[i];
+            hdr2.a = 5;
+            hdr2.s.x = 1;
+            hdr2.b = v << 7;
+            q[1] = i;
+            q[2] = v;
+            func_0034DA10(fd, &hdr2, 0x40);
+            func_0034DA10(fd, ((Base2_0018E330 *)base)->a[i], hdr2.b);
+            hdr.c += hdr2.b;
+            hdr.d++;
+        }
+        if (((Base2_0018E330 *)base)->b[i] != 0) {
+            ((s32 (*)(s32))func_0018DCC8)((s32)&hdr2);
+            hdr2.a = 8;
+            if (((Base2_0018E330 *)base)->c[i] & 1) {
+                hdr2.b = (((Base2_0018E330 *)base)->c[i] + 1) << 5;
+            } else {
+                hdr2.b = ((Base2_0018E330 *)base)->c[i] << 5;
+            }
+            {
+            s32 *q = &hdr2.s.x;
+            hdr2.s.x = 1;
+            q[1] = i;
+            q[2] = ((Base2_0018E330 *)base)->c[i];
+            }
+            func_0034DA10(fd, &hdr2, 0x40);
+            func_0034DA10(fd, ((Base2_0018E330 *)base)->b[i], ((Base2_0018E330 *)base)->c[i] << 5);
+            if (((Base2_0018E330 *)base)->c[i] & 1) {
+                func_0034DA10(fd, ((Base2_0018E330 *)base)->b[i], 0x20);
+            }
+            hdr.c += hdr2.b;
+            hdr.d++;
+        }
+    } while (++i < ((Base2_0018E330 *)base)->n2);
+    }
+    for (i = 0; i < ((Base2_0018E330 *)base)->nrec; i++) {
+        for (j = 0; j < ((Base2_0018E330 *)base)->rec[i].cnt; j++) {
+            ((s32 (*)(s32))func_0018DCC8)((s32)&hdr2);
+            info.i = i;
+            hdr2.a = 6;
+            hdr2.b = (((Base2_0018E330 *)base)->rec[i].sub[j].n << 4) + 0x40;
+            if (j == 0) {
+                info.x4 = ((Base2_0018E330 *)base)->rec[i].x0;
+                for (k = 0; k < 4; k++) {
+                    info.x8[k] = ((Base2_0018E330 *)base)->rec[i].x4[k];
+                }
+            } else {
+                info.x4 = 0;
+                for (k = 0; k < 4; k++) {
+                    info.x8[k] = 0;
+                }
+            }
+            info.n = ((Base2_0018E330 *)base)->rec[i].sub[j].n;
+            if (((Base2_0018E330 *)base)->rec[i].sub[j].p2 != 0) {
+                x = ((Base2_0018E330 *)base)->rec[i].sub[j].c / 4;
+                info.a = ((Base2_0018E330 *)base)->rec[i].sub[j].a;
+                info.b = ((Base2_0018E330 *)base)->rec[i].sub[j].b;
+                info.d = ((Base2_0018E330 *)base)->rec[i].sub[j].d;
+                info.c = x;
+                hdr2.b += x << 4;
+            } else {
+                info.c = 0;
+                info.a = 0;
+                info.b = 0;
+                info.d = 0;
+            }
+            func_0034DA10(fd, &hdr2, 0x40);
+            func_0034DA10(fd, &info, 0x40);
+            func_0034DA10(fd, ((Base2_0018E330 *)base)->rec[i].sub[j].p0, ((Base2_0018E330 *)base)->rec[i].sub[j].n << 4);
+            if (((Base2_0018E330 *)base)->rec[i].sub[j].p2 != 0) {
+                func_0034DA10(fd, ((Base2_0018E330 *)base)->rec[i].sub[j].p2, info.c << 4);
+            }
+            hdr.c += hdr2.b;
+            hdr.d++;
+        }
+    }
+    hs = &hdr.s;
+    hs->x = 0;
+    hs->y = 0;
+    hs->z = 0;
+    for (i = 0; i < 4; i++) {
+        hs->u[i] = 0;
+        hs->v[i] = 0;
+    }
+    ((s32 (*)(s32, s32, s32))func_0034D568)(fd, 0, 0);
+    func_0034DA10(fd, &hdr, 0x40);
+    k = func_0034D3E8(fd);
+    return k;
+}
+
+void func_0018EAB8(void) {
+    func_0033ED50(D_00480178, 0x40);
+    func_0033ED50(D_00480178, 0x40);
+    func_0033ED50(D_00480178, 0x40);
+    func_0033ED50(D_00480178, 0x40);
+    func_0033ED50(D_00480178, 0x40);
+    func_0033ED50(D_00480178, 0x40);
+    func_0033ED50(D_00480178, 0x80);
+    func_0033ED50(D_00480178, 0x40);
+}
 
 s32 func_0018EB38(s32 arg0) {
     s32 r = func_00126F68(arg0, 7, (s32)D_00480180, -1);
