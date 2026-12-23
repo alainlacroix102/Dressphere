@@ -161324,7 +161324,15 @@ s32 func_00306980(s32 a) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003069C0);
+s32 func_003069C0(s32 a) {
+    u8 buf[0x10];
+    if (a != -1) {
+        if (((a >> 12) & 0xF) == 1) return ((u8 *)func_0030FEC8(1, a & 0xFFF, buf))[0x2D];
+        return 1;
+    }
+    return 0;
+}
+__asm__(".balign 8");
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00306A10);
 
