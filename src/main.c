@@ -179333,7 +179333,11 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00320210);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00320258);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00320278);
+f32 func_00320278(void *a, void *b) {
+    f32 r;
+    __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.word 0x4BC5216A /* vmul.xyz $vf5, $vf4, $vf5 */\n\t.word 0x4B052941 /* vaddy.x $vf5, $vf5, $vf5y */\n\t.word 0x4B052942 /* vaddz.x $vf5, $vf5, $vf5z */\n\tqmfc2.ni %0, $vf5" : "=r"(r) : "r"(a), "r"(b));
+    return r;
+}
 
 typedef int q128_003202A0 __attribute__((mode(TI)));
 
