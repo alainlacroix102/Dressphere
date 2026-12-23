@@ -173899,7 +173899,114 @@ s32 func_00332750(s32 *idx, s32 *out, u64 x) {
     return found;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00332950);
+typedef struct {
+    u64 cache;
+    u8 *cur;
+    u8 *base;
+    s32 unk10;
+    u64 pos;
+    u8 *data;
+    u8 *end;
+    s32 size;
+} Bs332950;
+
+typedef struct {
+    u32 v[6];
+    u64 code;
+    s32 unk20[2];
+    u64 pts;
+    u64 dts;
+    u32 dataOff;
+    s32 len;
+    u32 hdrOff;
+    s32 unk44[3];
+} Hdr332950;
+
+typedef struct {
+    enum { T332950_0, T332950_PES = 6 } type;
+    u8 *header;
+    u8 *data;
+    s32 len;
+    u64 pts;
+    u64 dts;
+} Cbd332950;
+
+typedef struct {
+    u64 id;
+    u64 mask;
+    s32 (*cb)(s32, Cbd332950 *, void *);
+    void *data;
+} Ent332950;
+
+void func_003324B8(Bs332950 *, s32, s32, s32);
+
+typedef struct {
+    u8 pad[0x44];
+    Ent332950 *tbl;
+    s32 num;
+} Mp332950;
+
+s32 func_00332950(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Bs332950 bs;
+    Hdr332950 hdr;
+    Cbd332950 cbd;
+    struct { s32 (*cb)(s32, Cbd332950 *, void *); } c = { 0 };
+    void *data = 0;
+    Ent332950 *tbl;
+    s32 used;
+    s32 ret = 1;
+    Hdr332950 *h = &hdr;
+    s32 i;
+    Mp332950 *mp = *(Mp332950 **)(arg0 + 0x40);
+    Bs332950 *p;
+
+    tbl = mp->tbl;
+    func_003324B8(&bs, arg1, arg3, arg4);
+    p = &bs;
+    used = 0;
+    i = 0;
+    if (*(s32 *)((u32)mp + 0x48) > 0) do {
+        Ent332950 *e = &tbl[i];
+        if (e->id == 0xBDFF000000ULL) {
+            c.cb = e->cb;
+            data = e->data;
+        }
+        i++;
+        if (c.cb != 0) break;
+    } while (i < *(s32 *)((u32)mp + 0x48));
+    do {
+        if (func_003324F0((u64 *)p, 0x20) == 0x1BA) func_00332D58((u64 *)p, (u32 *)h);
+        while (func_003324F0((u64 *)p, 0x18) == 1 && func_003324F0((u64 *)p, 0x20) != 0x1BA && func_003324F0((u64 *)p, 0x20) != 0x1B9 && p->pos < (arg2 << 3) && ret != 0) {
+            func_00332F18((u64 *)p, &h->code);
+            if ((arg2 << 3) < p->pos) continue;
+            for (i = 0; i < *(s32 *)((u32)mp + 0x48); i++) {
+                Ent332950 *e = &tbl[i];
+                if (e->id == (h->code & e->mask)) {
+                    cbd.type = T332950_PES;
+                    cbd.header = (u8 *)func_00332698((s32 *)p, h->hdrOff);
+                    cbd.data = (u8 *)func_00332698((s32 *)p, h->dataOff);
+                    cbd.pts = h->pts;
+                    cbd.len = h->len;
+                    cbd.dts = h->dts;
+                    ret = e->cb(arg0, &cbd, e->data);
+                    break;
+                }
+            }
+            if (i == *(s32 *)((u32)mp + 0x48) && c.cb != 0) {
+                cbd.type = T332950_PES;
+                cbd.header = (u8 *)func_00332698((s32 *)p, h->hdrOff);
+                cbd.data = (u8 *)func_00332698((s32 *)p, h->dataOff);
+                cbd.pts = h->pts;
+                cbd.len = h->len;
+                cbd.dts = h->dts;
+                ret = c.cb(arg0, &cbd, data);
+            }
+            if (ret != 0) used = p->pos >> 3;
+        }
+        if ((arg2 << 3) < p->pos) break;
+    } while (func_003324F0((u64 *)p, 0x20) == 0x1BA);
+    return used;
+}
 
 s32 func_00332C40(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = func_00332950(arg0, arg1, arg2, 0, -1);
