@@ -154409,7 +154409,19 @@ void func_002F03E0(u8 *p) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F0580);
+extern void func_002F0978(u8 *);
+extern void func_002F1318(u8 *);
+extern void func_002F1148(u8 *);
+void func_002F0580(s32 p) {
+    switch (*(s16 *)(p + 0x18)) {
+    case 0: func_002F0A30((u8 *)p); break;
+    case 1: func_002F1148((u8 *)p); break;
+    case 2: func_002F1318((u8 *)p); break;
+    case 3: func_002F10F0((u8 *)p); break;
+    case 4: func_002F0978((u8 *)p); break;
+    case 5: case 6: case 7: break;
+    }
+}
 
 void func_002F05E0(u8 *p) {
     u8 buf[0x40];
