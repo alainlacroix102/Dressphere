@@ -157680,7 +157680,10 @@ void func_002F8E40(s32 a, s32 b, s32 c, s32 v) {
     ((u64 *)D_005ACB48)[i >> 6] = (((u64 *)D_005ACB48)[i >> 6] & ~((u64)1 << (i & 0x3F))) | ((u64)v << (i & 0x3F));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F8E90);
+void func_002F8E90(s32 a, s32 b, s32 c, s32 v) {
+    s32 i = c + (b << 5) + (a << 11);
+    ((u64 *)D_005AD148)[i >> 6] = (((u64 *)D_005AD148)[i >> 6] & ~((u64)1 << (i & 0x3F))) | ((u64)v << (i & 0x3F));
+}
 
 void func_002F8EE0(void) {
     func_001D1C40();
