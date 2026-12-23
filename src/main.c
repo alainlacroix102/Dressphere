@@ -15507,11 +15507,11 @@ f32 func_00132EC8(s32 arg0, s32 arg1, s32 arg2) {
     return r;
 }
 
-s32 func_00132EF0(s32 a, s32 b, s32 c) {
+f32 func_00132EF0(s32 a, s32 b, s32 c) {
     f32 x = func_0014A538(a, c);
     f32 y = func_0014A538(a, c);
     f32 z = func_0014A538(a, c);
-    s32 r = func_00315B00(z, y, x);
+    f32 r = func_00315B00(z, y, x);
     return r;
 }
 
@@ -155971,7 +155971,25 @@ f32 func_00315AE0(f32 a, f32 b) {
     return b;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00315B00);
+f32 func_00315B00(f32 a, f32 b, f32 c) {
+    f32 e;
+    f32 v;
+
+    e = b;
+    b = func_00315788(b - a);
+    v = func_00315AE0(b, c);
+    if (v == c) {
+        if (b < 0.0f) {
+            a -= v;
+        } else {
+            a += v;
+        }
+    } else {
+        a = e;
+    }
+    b = func_00315788(a);
+    return b;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00315B90);
 
@@ -156068,7 +156086,17 @@ void func_00316040(f32 *m, s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003160B0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00316118);
+void func_00316118(s32 unused, f32 (*b)[4], f32 (*a)[4]) {
+    f32 tmp[4][4];
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            tmp[j][i] = b[0][j] * a[i][0] + b[1][j] * a[i][1] + b[2][j] * a[i][2] + b[3][j] * a[i][3];
+        }
+    }
+}
 
 void func_003161A8(s32 a, f32 len, f32 yaw, f32 pitch) {
     f32 *out = (f32 *)a;
@@ -160549,7 +160577,33 @@ s32 func_00322850(s32 a0, s32 a1, s32 a2) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00322928);
+typedef struct {
+    s32 size0;
+    s32 size1;
+    u8 *dst0;
+    u8 *dst1;
+    u8 data0[0x40];
+    u8 data1[0x40];
+} RpcEndBuf_00322928;
+
+void func_00322928(void *data) {
+    RpcEndBuf_00322928 *p = (RpcEndBuf_00322928 *)((u32)data | 0x20000000);
+    u8 *dst;
+    s32 i;
+
+    if (p->size0 != 0) {
+        dst = p->dst0;
+        for (i = 0; i < p->size0; i++) {
+            *dst++ = p->data0[i];
+        }
+    }
+    if (p->size1 != 0) {
+        dst = p->dst1;
+        for (i = 0; i < p->size1; i++) {
+            *dst++ = p->data1[i];
+        }
+    }
+}
 
 s32 func_003229B8(s32 a0, s32 a1, s32 a2) {
     s32 r;
