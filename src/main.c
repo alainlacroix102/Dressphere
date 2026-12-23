@@ -18377,7 +18377,27 @@ s32 func_0013B458(u8 *p, s32 b, s32 c) {
     return *(s32 *)(q + (v << 2) + 0x2C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0013B4B0);
+typedef struct {
+    u8 pad0[0x2C];
+    s32 counters[8];
+} S0013B4B0;
+
+static inline s32 clamp0013B4B0(s32 v) {
+    if (v >= 0) {
+        return v < 8 ? v : 7;
+    }
+    return 0;
+}
+
+s32 func_0013B4B0(s32 a, s32 b, s32 c) {
+    s32 add = func_0014A470(a, c);
+    s32 i = func_0014A470(a, c);
+    S0013B4B0 *p = (S0013B4B0 *)func_00130A40();
+    s32 idx = clamp0013B4B0(i);
+    add += p->counters[idx];
+    p->counters[idx] = add;
+    return add;
+}
 
 static inline s32 *slot_0013B540(u8 *q, s32 i) {
     i <<= 2;
@@ -27128,7 +27148,32 @@ s32 func_00152118(void *a) {
     return s;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001521B0);
+typedef struct {
+    s32 x0;
+    s32 x4;
+    s32 x8;
+} Entry_001521B0;
+
+typedef struct {
+    s32 count;
+    Entry_001521B0 e[1];
+} List_001521B0;
+
+typedef struct {
+    u8 pad[0xC];
+    s32 v[8];
+} Out_001521B0;
+
+void func_001521B0(s32 a, List_001521B0 *list) {
+    if (list) {
+        u8 *p = func_00148118(a);
+        s32 i = list->count - 1;
+        i = i < 0 ? 0 : (i < 8 ? i : 7);
+        for (; i >= 0; i--) {
+            ((Out_001521B0 *)p)->v[i] = list->e[i].x0;
+        }
+    }
+}
 
 void func_00152240(s32 arg0) {
     u8 *p = func_00147A90(arg0);
@@ -48998,7 +49043,27 @@ s32 func_00198F08(u8 *a, s32 b, s32 c) {
     } };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00198F90);
+s32 func_00198F90(u8 *a, s32 b, s32 c) {
+    s32 k = 0, i;
+    u8 *e;
+    s32 x;
+    for (i = 0; i < 64; i++) {
+        e = a + 0x28000 + i * 0x28;
+        if (*(u16 *)(e + 0x158C) & 1) {
+            if (*(u16 *)(e + 0x1592) == b && *(u16 *)(e + 0x1590) == c) {
+                *(s32 *)(e + 0x15A0) = x;
+                *(s32 *)(e + 0x15A4) = x;
+                *(u16 *)(e + 0x158C) = 0;
+                *(u16 *)(e + 0x1594) = 0;
+                *(u16 *)(e + 0x1596) = 0;
+                (*(u32 *)(a + 0x28000 + 0x1588))--;
+                *(u16 *)(e + 0x1592) = 0;
+            }
+            k++;
+            if (k >= *(u32 *)(a + 0x28000 + 0x1588)) break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00199020);
 
