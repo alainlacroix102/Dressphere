@@ -178519,7 +178519,30 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0031F328);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031F498);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F4C8);
+typedef int q128_0031F4C8 __attribute__((mode(TI)));
+typedef union { f32 f[4]; s32 i[4]; q128_0031F4C8 q; } Vu0Buf;
+typedef union { Q16 s; q128_0031F4C8 q; } Q16q;
+extern s32 D_005568B4;
+extern void func_002BEE60();
+
+void func_0031F4C8(u16 i, u128 *p) {
+    Q16q u;
+    q128_0031F4C8 v;
+    s32 old, save;
+    u.s = *(Q16 *)p;
+    __asm__("cfc2.ni %0, $vi1" : "=r"(old));
+    __asm__("qmfc2.ni %0, $vf1" : "=r"(save));
+    v = u.q;
+    __asm__ __volatile__(
+        ".set noreorder\n"
+        "qmtc2.ni %0, $vf1\n"
+        "ctc2.ni %1, $vi1\n"
+        ".word 0x4BE10B7D\n"
+        "ctc2.ni %2, $vi1\n"
+        "qmtc2.ni %3, $vf1\n"
+        ".set reorder"
+        : : "r"(v), "r"(i), "r"(old), "r"(save));
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031F508);
 
