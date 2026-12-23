@@ -851,7 +851,7 @@ u16 func_00129E10(u16);
 void func_00129EA0(u8 *, u8 *);
 void func_00129F68(u8 *, u8 *);
 void func_00129F70(s32 a0, u8 *a1, u8 *a2, s32 a3, u8 *a4, s32 a5);
-void func_0012A130(s32, u8 *, u8 *, s32, u8 *, s32);
+void func_0012A130(s32, u8 *, u8 *, s32, u8 *, s32, ...);
 void func_0012A1B8(u8 *, ...);
 void func_0012A200(u8 *, u8 *);
 void func_0012A260(void);
