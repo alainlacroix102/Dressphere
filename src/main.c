@@ -155609,9 +155609,38 @@ u8 func_00313DD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00313E08);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00313E30);
+typedef struct { u8 pad[0xC]; u8 b[0x10]; } S313E30;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00313EC0);
+void func_00313E30(u8 *arg0) {
+    u8 c = 0x80;
+    u8 *q = arg0 + 0xF;
+    s32 i;
+
+    for (i = 3; i >= 0; i--) {
+        *q-- = c;
+    }
+    for (i = 4; i < 0xC; i++) {
+        ((S313E30 *)arg0)->b[i] = 0;
+    }
+    for (; i < 0x10; i++) {
+        ((S313E30 *)arg0)->b[i] = 0x80;
+    }
+}
+
+typedef struct { u8 pad0[0x84]; u8 unk84[16]; } S_00313EC0;
+void func_00313EC0(u8 *e) {
+    S_00313EC0 *s = (S_00313EC0 *)e;
+    s32 i;
+    for (i = 0; i < 4; i++) {
+        s->unk84[i] = 0x80;
+    }
+    for (i = 4; i < 12; i++) {
+        s->unk84[i] = 0;
+    }
+    for (; i < 16; i++) {
+        s->unk84[i] = 0x80;
+    }
+}
 
 void func_00313F50(u8 *arg0) {
     arg0[0] = 0xFF;
