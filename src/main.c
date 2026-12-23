@@ -44264,7 +44264,107 @@ s32 func_0017AD98(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0017ADD0);
+typedef struct { u8 pad[0x40]; s32 data; } E_0017ADD0;
+typedef struct { E_0017ADD0 e[5]; u8 pad[0x2C]; } Q_0017ADD0;
+void func_00180AB8(u8 *, s32, s32);
+void func_00180E18(u8 *, u32);
+void func_001808D0(u8 *, s32, u8 *, u8 *, u8 *, u8 *, s32);
+void func_003334A0(void);
+s32 func_0017B7C0();
+s32 func_0017E6B0();
+s32 func_00181CC0();
+s32 func_00181998();
+s32 func_00181700();
+void func_0017BCB0(s32 *);
+s32 CreateThread(void *);
+s32 StartThread(s32, void *);
+extern s32 D_004973AC __attribute__((section(".sdata")));
+extern s32 D_00497380 __attribute__((section(".sdata")));
+extern u8 *D_00497384 __attribute__((section(".sdata")));
+extern s32 D_00497484 __attribute__((section(".sdata")));
+extern u8 *D_0035F894;
+/* _gp, flagged small data so cc1 emits a single `la` (expanded to lui/addiu). */
+extern u8 D_0049EDF0_g[] __asm__("D_0049EDF0") __attribute__((section(".sdata")));
+extern u8 D_0047F770[];
+extern u8 D_0047F788[];
+extern u8 D_0047F798[];
+extern u8 D_0047F7B0[];
+extern u8 D_0047F7C8[];
+extern u8 D_0047F7D8[];
+
+void func_0017ADD0(s32 a0, s32 a1, s32 a2) {
+    Thr_003135A8 t;
+    u8 *p;
+    s32 mode;
+    s32 i;
+    mode = D_00497388;
+    D_004973AC = a2;
+    func_0031D430(0);
+    func_00180AB8(D_005B8CE8, D_004974D0, D_004974D8 / 2);
+    func_00180E18(D_005B8CE8, D_0049739C);
+    func_0017BAC8(*(u8 **)(D_004973A8 + 0x7D8000 + 0x5744));
+    func_003334A0();
+    func_0017E360(D_005B8DF0, *(s32 *)(D_004973A8 + 0x7D8000 + 0x5754), D_004974D0 * D_004974D8 * 9 / 2 + 0x800, (s32)(D_004973A8 + 0x756740), (s32)(D_004973A8 + 0x702700), 0x100, (s32)(D_004973A8 + 0x7DA740), 0x200);
+    if (mode == 0) {
+        D_00497384 = ((u8 *(*)(s32))D_0035F894)(0x3F73F);
+        D_00497380 = ((s32)D_00497384 + 0x3F) & 0xFFFFFFC0;
+    }
+    func_0017BBD0((s32 *)D_005B8D20, (s32)(D_004973A8 + 0x747740), 0xF000, D_00497380, 0x1E000, D_00497380 + 0x1E000, 0x1E000, 0xF000, 0x1E000, mode, D_00497380 + 0x3C000, D_00497380 + 0x3C700);
+    ((s32 (*)(u8 *, s32, s32, void *, s32))func_0017E470)(D_005B8DF0, 0, 0, func_0017B6A0, *(s32 *)(D_004973A8 + 0x7D8000 + 0x5744));
+    if (D_00497394) {
+        ((s32 (*)(u8 *, s32, s32, void *, s32))func_0017E470)(D_005B8DF0, 2, 0, func_0017B7C0, *(s32 *)(D_004973A8 + 0x7D8000 + 0x5744));
+        ((s32 (*)(u8 *, s32, s32, void *, s32))func_0017E470)(D_005B8DF0, 4, 0, func_0017B8A0, *(s32 *)(D_004973A8 + 0x7D8000 + 0x5744));
+    }
+    for (i = 0; i < 5; i++) {
+        ((Q_0017ADD0 *)D_004973A8)[0].e[i].data = (s32)((s32)D_004973A8 + 0x600 + i * 0x64400);
+        ((Q_0017ADD0 *)D_004973A8)[1].e[i].data = (s32)((s32)D_004973A8 + 0x1F5A00 + i * 0x64400);
+        ((Q_0017ADD0 *)D_004973A8)[2].e[i].data = (s32)((s32)D_004973A8 + 0x3EAE00 + i * 0x4F280);
+        ((Q_0017ADD0 *)D_004973A8)[3].e[i].data = (s32)((s32)D_004973A8 + 0x576A80 + i * 0x4F280);
+    }
+    func_001808D0(D_005B8CC0, (*(s32 *)((s32)D_004973A8 + 0x7D8000 + 0x574C) & 0x0FFFFFFF) | 0x20000000, (u8 *)((s32)D_004973A8), (u8 *)((s32)D_004973A8 + 0x180), (u8 *)((s32)D_004973A8 + 0x300), (u8 *)((s32)D_004973A8 + 0x480), 5);
+    t.func = func_0017B378;
+    t.stack = D_004973A8 + 0x703740;
+    t.size = 0x40000;
+    t.gp = D_0049EDF0_g;
+    t.prio = D_00497390;
+    t.option = 0;
+    StartThread(D_00497484 = CreateThread(&t), 0);
+    t.func = func_0017E6B0;
+    t.stack = D_004973A8 + 0x7D6740;
+    t.size = 0x4000;
+    t.prio = D_00497390;
+    t.gp = D_0049EDF0_g;
+    t.option = 0;
+    D_00497480[0] = CreateThread(&t);
+    StartThread(D_00497480[0], D_005B8DF0);
+    func_0033ED50(D_0047F770, a2);
+    func_0033ED50(D_0047F788, a1);
+    {
+        u8 *q = D_004BB858;
+        *(s32 *)(q + 0xC) = a2;
+        *(s32 *)(q + 8) = a1;
+    }
+    if (a0 == 0) {
+        while (!((s32 (*)(u8 *))func_00181CC0)(D_004BB858)) {
+            func_0033ED50(D_0047F798);
+            func_0017AD90();
+        }
+    } else {
+        while (!((s32 (*)(u8 *, s32))func_00181998)(D_004BB858, a0)) {
+            func_0033ED50(D_0047F7B0, a0);
+            func_0017AD90();
+        }
+    }
+    p = D_005B8DF0;
+    *(s32 *)(p + 0xB4) = func_00348D40(2, (s32)func_00181700, 0);
+    func_00349AF0(2);
+    *(u64 *)0x12001000 |= 2;
+    func_0031E318(func_0031E598() & ~0x200);
+    *(s32 *)(p + 0xB0) = func_00348D40(0, (s32)func_001818E8, 0);
+    func_00349AF0(0);
+    ((void (*)(u8 *))func_0017BCB0)(D_005B8D20);
+    func_0033ED50(D_0047F7C8);
+}
 
 s32 TerminateThread(s32);
 s32 DeleteThread(s32);
