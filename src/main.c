@@ -146679,7 +146679,24 @@ s32 func_002F6888(u8 *dst, u8 *p) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002F6B58);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F6BC8);
+void func_002F6BC8(u32 dst, u8 *src, s32 size) {
+    u64 *tag;
+    u32 addr;
+    s32 len;
+    s32 id;
+    u32 qwc;
+    tag = (u64 *)((dst & 0xFFFFFFF) | 0x20000000);
+    addr = (u32)src & 0xFFFFFFF;
+    while (size > 0) {
+        len = size < 0xFFFF0 ? size : 0xFFFF0;
+        size -= len;
+        id = size ? 3 : 0;
+        qwc = (len + 15) / 16;
+        *tag = ((u64)addr << 32) | ((u64)id << 28) | (u64)qwc;
+        addr += len;
+        tag += 2;
+    }
+}
 
 void func_002F6C58(u32 arg0) {
     *(volatile u32 *)0x1000B430 = arg0 & 0x0FFFFFFF;
@@ -147331,7 +147348,20 @@ s32 func_002F89E0(s32 a, s32 b) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F8A38);
+extern u8 D_005AC948[];
+
+s32 func_002F8A38(s32 a, s32 b) {
+    u8 t = D_005AC948[b];
+    s32 n = ((s32 (*)(s32, s32))func_002F80B8)(a, b);
+
+    if (func_002F8640(a, b) == 0) {
+        if (t == 0) return 0;
+        if (n > 0) return 1;
+    } else {
+        if (t != 0) return 1;
+    }
+    return 0;
+}
 
 s32 func_002F8AC8(s32 a, s32 b) {
     s32 i = 0;
