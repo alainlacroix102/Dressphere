@@ -186093,7 +186093,14 @@ void func_0034C660(Srv_0034C660 *s) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034C828);
+void func_0034C660();
+void func_0034C828(u8 *s) {
+    u8 *x;
+    for (;;) {
+        while ((x = (u8 *)func_0034C608(s)) != 0) ((void (*)(u8 *))func_0034C660)(x);
+        SleepThread();
+    }
+}
 
 void func_0034C868(void) {
     s32 b[6];
@@ -186242,7 +186249,11 @@ s32 func_0034CE10(s32 a, s32 b) {
     return old;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034CEA0);
+typedef struct { void (*fn)(s32); s32 arg; } Cb_0034CEA0;
+void func_0034CEA0(s32 a, Cb_0034CEA0 *c) {
+    if (c->fn != 0) c->fn(c->arg);
+    __asm__ volatile ("sync\n\tei");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034CED0);
 
@@ -187726,7 +187737,11 @@ s32 func_00350F50(char *arg, s32 mode) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00351090);
+s32 sceSifGetReg(u32);
+s32 func_00351090(void) {
+    u32 r = sceSifGetReg(4) & 0x10000;
+    return r > 0;
+}
 
 s32 func_003510B8(void) {
     if (sceSifGetReg(4) & 0x40000) { func_003494D0();
