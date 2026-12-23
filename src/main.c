@@ -131015,7 +131015,64 @@ void func_00287368(u8 *a0, u8 *a1, u8 *d, u8 *a3, u8 *o, u8 *m, u8 *n) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00287FA0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00288320);
+typedef struct { u8 pad0[0x50]; u8 *buf; u8 *buf2; u8 *buf3; s32 n; u16 timer; } H288320;
+typedef struct { u8 pad0[4]; s32 idx; u16 step; u8 pad1[0x18]; u16 num; u16 delay; } D288320;
+typedef struct { u8 pad0[0x20]; u16 time; u16 frame; u16 prev; u16 life; u8 pad1[0x38]; } O288320;
+typedef struct { u16 x0; s16 dur; s8 flag; u8 pad[3]; } F288320;
+typedef struct { u8 pad0[6]; s16 num; } A288320;
+
+extern void func_00287FA0(u8 *, u8 *, u8 *, u8 *, u8 *);
+extern void func_00287368(u8 *, u8 *, u8 *, u8 *, u8 *, u8 *, u8 *);
+
+void func_00288320(u8 *a0, u8 *h, u8 *d, u8 *a3) {
+    s32 cnt = ((H288320 *)h)->n;
+    O288320 *o = (O288320 *)((H288320 *)h)->buf;
+    u8 *m = ((H288320 *)h)->buf2;
+    u8 *n = ((H288320 *)h)->buf3;
+    s32 emitted = 0;
+    s32 i;
+
+    if (D_005568B4 == 0 && ((D288320 *)d)->idx != 0xFFFF) {
+        ((H288320 *)h)->timer++;
+        for (i = 0; i < cnt; i++) {
+            if (o->life) {
+                u16 frame;
+                u16 prev;
+                u8 *anim;
+                F288320 *f;
+                func_00287FA0(h, d, (u8 *)o, a3, n);
+                frame = o->frame;
+                prev = o->prev;
+                o->prev = frame;
+                anim = *(u8 **)(*(s32 *)(D_00556614 + 0x24) + (((D288320 *)d)->idx << 2));
+                f = (F288320 *)(anim + (prev * 8 + 0x10));
+                o->time += ((D288320 *)d)->step;
+                if (o->time >= f->dur) {
+                    o->time -= f->dur;
+                    o->frame = frame + 1;
+                    if (o->frame >= ((A288320 *)anim)->num) {
+                        if (f->flag & 0x80) {
+                            o->frame = 0;
+                            o->time = 0;
+                        } else {
+                            o->frame = frame;
+                            o->time = 0;
+                        }
+                    }
+                }
+            } else if (((D288320 *)d)->delay <= ((H288320 *)h)->timer) {
+                if (emitted < ((D288320 *)d)->num) {
+                    func_00287368(a0, h, d, a3, (u8 *)o, m, n);
+                    emitted++;
+                }
+            }
+            if (m) m += 0x40;
+            if (n) n += 0x20;
+            o++;
+        }
+        if (emitted > 0) ((H288320 *)h)->timer = 0;
+    }
+}
 
 extern s32 func_00287318(u8 *);
 extern void func_00288320(u8 *, u8 *, u8 *, u8 *);
