@@ -86368,7 +86368,50 @@ s32 func_002042E0(s32 a, u16 *b, s32 n) {
     } } } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00204398);
+extern u16 D_0036C204[];
+s32 func_002041D8();
+
+typedef struct {
+    u16 flag_00204398;
+    u16 id;
+} Ent00204398;
+
+u16 *func_00204398(s32 a0, s32 a1, s32 *out, s32 check) {
+    s32 x;
+    s32 y;
+    u8 *p;
+    s32 num = 16;
+    s32 cnt = 0;
+    Ent00204398 *e = 0;
+    s32 i;
+    u16 *list;
+    x = func_001D0968();
+    y = func_001FF750(x);
+    p = (u8 *)func_001CE7D8(x, a1, 0);
+    if (p) {
+        num = func_001C51B8(x) != 0;
+        if (num) { e = (Ent00204398 *)(p + 0xB0); num = 2; }
+        else { e = (Ent00204398 *)(p + 0x3C); num = 16; }
+    }
+    list = D_0036C204;
+    if (e) {
+        for (i = 0; i < num; i++) {
+            s32 id = e[i].id;
+            s32 flag = e[i].flag_00204398;
+            if (id) {
+                s32 r = func_002041D8(x, flag, y);
+                s32 ok = func_002042E0(id, list, cnt);
+                if (check && flag) {
+                    if (!func_001D18C0(x, id)) r = 0;
+                }
+                if (r && ok) D_0036C204[cnt++] = id;
+            }
+        }
+    }
+    for (; cnt < 16; cnt++) list[cnt] = 0xFF;
+    if (out) *out = 16;
+    return list;
+}
 
 extern u16 D_0036C204[];
 s32 func_002041D8();
