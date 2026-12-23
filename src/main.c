@@ -29272,7 +29272,19 @@ s32 func_001518B0(u8 *a, s32 key, s32 val) {
     return found;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00151978);
+extern void func_00151710(u8 **);
+extern void func_00151770(u8 **);
+
+void func_00151978(u8 **a, s32 b) {
+    switch (**a) {
+    case 5:
+    case 6:
+        *(s32 *)((u8 *)a + 0x2E4) = b;
+        break;
+    }
+    func_00151710(a);
+    func_00151770(a);
+}
 
 void func_001519C0(u8 *p) {
     s32 i;
@@ -63802,7 +63814,15 @@ void func_001BCA60(f32 *m) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BCB20);
+extern void v_001BBC08(f32 *, f32 *) __asm__("func_001BBC08");
+
+void func_001BCB20(f32 *src, f32 *dst) {
+    dst[0] = -src[2];
+    dst[1] = src[1];
+    dst[2] = src[0];
+    dst[3] = 1.0f;
+    v_001BBC08(dst, dst);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001BCB60);
 
