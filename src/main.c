@@ -13292,7 +13292,18 @@ s32 func_0012AE98(s32 p) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012AF78);
+s32 func_0012AF78(u8 *a, s32 b) {
+    s32 other = func_0012AB30(b) != 0xF;
+    s32 flag = D_0035473C & 0x40;
+    if (other) return 0;
+    if (*(s8 *)(a + 0x198) == 1) return 0;
+    if (flag && ((s32)(*(s64 *)(a + 0x1B0) >> 14) & 1)) {
+        func_0012AD98((s32)a);
+        return 0;
+    }
+    func_0011BD10(a, 2);
+    return 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0012B000);
 
