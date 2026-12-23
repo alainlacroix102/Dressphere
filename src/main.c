@@ -40476,7 +40476,15 @@ void func_0016E6B0(void) {
 void func_0016E6B8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0016E6C0);
+extern s32 func_0016E158();
+extern s32 func_0016E138();
+
+s32 func_0016E6C0(void) {
+    if (!func_0016E158()) {
+        return func_0016E138() == 1 ? 0 : -1;
+    }
+    return func_0016E158();
+}
 
 void func_0016E708(void) {
     func_0016E128(0);
