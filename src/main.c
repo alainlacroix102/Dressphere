@@ -57855,7 +57855,30 @@ void func_001A4188(s32 *obj) {
     func_001A8890(D_00366490 ? ((e = *(u8 **)D_00366490) ? (e = *(u8 **)(e + 8)) : 0) : 0, obj);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A41B8);
+void func_001A8978(u8 *p, s32 v);
+
+static inline s32 *get_mgr_001A41B8(void) {
+    s32 *r;
+    if (D_00366490) r = *(s32 **)D_00366490;
+    else r = 0;
+    return r;
+}
+
+static inline s32 get_cur_001A41B8(void) {
+    s32 *g = 0;
+    s32 e = 0;
+    if (D_00366490 && (g = *(s32 **)D_00366490)) e = g[2];
+    else { g = 0; e = 0; }
+    return (s32)e;
+}
+
+void func_001A41B8(s32 v) {
+    if (get_mgr_001A41B8()) {
+        if (get_cur_001A41B8()) {
+            func_001A8978((u8 *)get_cur_001A41B8(), v);
+        }
+    }
+}
 
 extern char D_004812A8[];
 extern char D_004812C0[];
