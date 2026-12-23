@@ -43163,7 +43163,14 @@ s32 func_00172510(s32 a, s32 b) {
     } } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00172600);
+typedef struct { u8 pad[0x20]; s32 x20; s32 x24; u32 *x28; } T_00172600;
+s32 func_00172600(s32 a) {
+    T_00172600 *s = (T_00172600 *)D_005B7E28;
+    u32 *p = (u32 *)((s->x20 + a) * 4 + (s32)s->x28);
+    s32 ret = 0;
+    if (!(p[0] & 0x800000)) ret = (((p[1] & 0x3FFFFF) - (p[0] & 0x3FFFFF)) << 11) - ((p[0] >> 24) << 3);
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00172660);
 
@@ -86663,7 +86670,14 @@ s32 func_001EF418(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001EF470);
+s32 func_001EF470(s32 a, s32 b) {
+    s32 r = 0;
+    u8 *o = func_001C5200(a);
+    s32 v = ((s32 (*)(u8 *, s32, s32, s32, s32, s32))func_001EFD20)(o, b, 0, 0, 0, 0);
+    s32 t = *(s32 *)(o + 0x157C);
+    if (t && v >= 0 && v < 0xFF) r = *(s16 *)((s32)t + (s32)(v << 1) + 2);
+    return r;
+}
 
 s32 func_001EF4F8(s32 a, s32 b) {
     u8 *p = ((u8 *(*)(s32))func_001C5200)(a);
@@ -102648,7 +102662,69 @@ s32 func_0021E478(s32 c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0021E4C8);
+u8 *func_0021E4C8(u8 *p) {
+    switch (*p) {
+    case 6: p += 2; break;
+    case 7: p += 2; break;
+    case 8: p += 2; break;
+    case 9: p += 2; break;
+    case 10: p += 2; break;
+    case 11: p += 2; break;
+    case 12: p += 2; break;
+    case 13: p += 2; break;
+    case 14: p += 2; break;
+    case 15: p += 2; break;
+    case 16: p += 2; break;
+    case 17: p += 2; break;
+    case 18: p += 2; break;
+    case 19: p += 2; break;
+    case 20: p += 2; break;
+    case 21: p += 2; break;
+    case 22: p += 2; break;
+    case 23: p += 2; break;
+    case 24: p += 2; break;
+    case 25: p += 2; break;
+    case 26: p += 2; break;
+    case 27: p += 2; break;
+    case 28: p += 2; break;
+    case 29: p += 2; break;
+    case 30: p += 2; break;
+    case 31: p += 2; break;
+    case 32: p += 2; break;
+    case 33: p += 2; break;
+    case 34: p += 2; break;
+    case 35: p += 2; break;
+    case 36: p += 2; break;
+    case 37: p += 2; break;
+    case 38: p += 2; break;
+    case 39: p += 2; break;
+    case 40: p += 2; break;
+    case 41: p += 2; break;
+    case 42: p += 2; break;
+    case 43: p += 2; break;
+    case 44: p += 2; break;
+    case 45: p += 2; break;
+    case 46: p += 2; break;
+    case 47: p += 2; break;
+    default:
+        if (*p == 0x47) {
+            do {
+                p++;
+            } while (*p == 0x47);
+        } else {
+            p++;
+        }
+        break;
+    case 1: p++; break;
+    case 2: p++; break;
+    case 3: p++; break;
+    case 4: p++; break;
+    case 5: p++; break;
+    case 0:
+        break;
+    }
+    return p;
+}
 
 s32 func_0021E540(u8 *a) {
     if (*(s32 *)(a + 0x11C) == 0) {
@@ -161557,7 +161633,28 @@ void func_002F52D0(s32 a, s32 b, s32 c, u8 *p, s32 e) {
     *(s16 *)(p + 0x1E) = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F5330);
+void func_002F5330(s32 a, s32 b, u8 *p, u8 *d) {
+    *(s16 *)(p + 0x1C) = 1;
+    *(s16 *)(p + 0x1E) = 1;
+    *(s16 *)(p + 0x20) = (0x200 - a) / 2;
+    *(s16 *)(p + 0x22) = (0x1A0 - b) / 2;
+    *(s16 *)(p + 0x24) = a;
+    *(s16 *)(p + 0x8) = 0;
+    *(s16 *)(p + 0x26) = b;
+    *(s16 *)(p + 0x14) = 0;
+    *(s16 *)(p + 0x16) = 0;
+    *(s16 *)(p + 0xE) = 0;
+    *(s16 *)(p + 0x10) = 0;
+    *(u8 **)(p + 0x2C) = d;
+    *(s16 *)(p + 0x12) = 0;
+    *(s32 *)(p + 0x30) = 0;
+    *(s32 *)(p + 0x34) = 0;
+    *(s16 *)(p + 0x18) = 7;
+    *(s32 *)(p + 0x38) = 0;
+    *(s32 *)(p + 0x3C) = 0;
+    *(s32 *)(p + 0x40) = 0;
+    *(s32 *)(p + 0x44) = 0;
+}
 
 void func_002F53B8(s32 a0, s32 a1, u8 *a2, s32 a3, s32 a4, s32 a5) {
     s32 buf[2];
