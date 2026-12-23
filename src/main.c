@@ -129710,7 +129710,10 @@ void func_0025D300(u8 *a, u8 *b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025D318);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025D380);
+void func_0025D380(u8 *a, u8 *b) {
+    u8 *p = a + (*(s32 *)(*(u8 **)(b + 0xC) + 4) + 0xA0);
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(p) : "memory");
+}
 
 typedef int q_0025D398 __attribute__((mode(TI)));
 static inline void Vu0PAddW(q_0025D398 *d, q_0025D398 *a, q_0025D398 *b) {
@@ -178981,7 +178984,16 @@ s32 func_0031F5C8(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F618);
+void func_0031F618(s32 a) {
+    s32 r;
+    __asm__ volatile("cfc2.ni %0, $vi28" : "=r"(r));
+    if (a == 1) {
+        r |= 0x400;
+    } else {
+        r &= 0xFFFFFBFF;
+    }
+    __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(r));
+}
 
 void func_0031F648(s32 on) {
     u32 r;
