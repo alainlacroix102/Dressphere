@@ -161745,7 +161745,54 @@ s32 func_00321230(void) {
     return v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003212B0);
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; s32 x10; void *x14; } C_003212B0;
+typedef struct { u8 pad0[0x58]; s32 x58; u8 pad5C[4]; s32 x60; u8 pad64[3]; u8 x67; u8 pad68[8]; u8 x70; u8 x71; u8 pad72[0xE]; } P_003212B0;
+
+typedef struct { s32 x0; u8 pad[0x3C]; } A_003212B0;
+extern A_003212B0 D_005B4CC0[][4];
+extern u8 D_0048D4C0[];
+extern u8 D_0048D4F0[];
+
+s32 func_003212B0(s32 a, s32 b, u8 *buf) {
+    C_003212B0 *c;
+    P_003212B0 *p;
+    s32 i;
+    s32 *q;
+
+    if ((u32)buf & 0x3F) {
+        if (D_00473BB4) func_0033ED50(D_0048D4C0, buf);
+        return 0;
+    }
+    if (D_005B4BD0[a][b].x10 == 1) {
+        if (D_00473BB4) func_0033ED50(D_0048D4F0, a, b);
+        return 0;
+    }
+    p = (P_003212B0 *)buf;
+    for (i = 0; i < 2; i++) {
+        p->x58 = 0;
+        p->x70 = 5;
+        p->x71 = 2;
+        p->x67 = 0;
+        func_0033EBE0((s32)p, 0xFF, 0x20);
+        p->x60 = 0;
+        p++;
+    }
+    c = (C_003212B0 *)D_005B4EC0;
+    c->x0 = 1;
+    c->x4 = a;
+    c->x8 = b;
+    c->x10 = (s32)buf;
+    if (((s32 (*)(u8 *, s32, s32, void *, s32, void *, s32, s32, s32))func_0034C148)(D_005B4B80, 1, 0, c, 0x80, c, 0x80, 0, 0) < 0) return 0;
+    D_005B4BD0[a][b].x10 = 1;
+    /* pointer-typed stores: the alias sets decide the scheduling */
+    *(s32 **)&D_005B4BD0[a][b].dst = c->x14;
+    q = (s32 *)&D_005B4CC0[a][b];
+    *(u8 **)&D_005B4BD0[a][b].x0 = buf;
+    D_005B4BD0[a][b].buf = q;
+    *q = 0;
+    D_005B4BD0[a][b].id = 0;
+    return c->xC;
+}
 
 static inline s32 addr_00321498(u8 *t) { return (s32)(t + 0x10); }
 
