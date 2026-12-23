@@ -32991,7 +32991,24 @@ s32 func_00158FC0(void) {
     return D_004AFD80;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00158FE0);
+extern s32 * t_001D1578(void) __asm__("func_001D1578");
+extern u8 * t_001306A0(void) __asm__("func_001306A0");
+extern s32 t_001788D0(void) __asm__("func_001788D0");
+extern s32 t_00178B58(void) __asm__("func_00178B58");
+extern void t_001320F8(void) __asm__("func_001320F8");
+
+void func_00158FE0(void) {
+    s32 k = 1;
+    s32 *a = t_001D1578();
+    u8 *b = t_001306A0();
+    s32 r = (*a >> 13) & 1;
+    if (t_001788D0() == 3 || t_00178B58() != k) {
+        r = 0;
+    }
+    b[0xE] = r;
+    *(u8 *)&D_00473A58 = r;
+    t_001320F8();
+}
 
 void func_00159060(s32 a) {
     u32 *p = func_001D1578();
@@ -79986,7 +80003,28 @@ void func_001E24B8(void) {
     func_001D5968((s32)D_0051BA90, 0x300);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E24D0);
+extern void t_001C7CA8(s32, f32 *) __asm__("func_001C7CA8");
+extern void t_001C7D00(s32, f32 *) __asm__("func_001C7D00");
+extern void t_001C7DB0(s32, f32 *) __asm__("func_001C7DB0");
+extern void t_001C7E50(s32, f32 *) __asm__("func_001C7E50");
+
+void func_001E24D0(s32 a, s32 b, f32 *c) {
+    a &= 0xFFFFFEFFU;
+    switch (a) {
+    case 1:
+        t_001C7CA8(b, c);
+        break;
+    case 2:
+        t_001C7D00(b, c);
+        break;
+    case 3:
+        t_001C7DB0(b, c);
+        break;
+    case 4:
+        t_001C7E50(b, c);
+        break;
+    }
+}
 
 s32 func_001E2548(s32 k) {
     s32 r = 0;
