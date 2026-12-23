@@ -110757,7 +110757,133 @@ u8 *func_00242708(s32 kind, u8 *p) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002427A8);
+// MATCH func_002427A8 (cmpw.py 0 diffs incl. symbol names; try_c 1/1). c, col, x28, y2 are reused on purpose.
+extern u8 D_00484BC0[];
+extern u8 D_00484C10[];
+u8 *func_00242708(s32 kind, u8 *p);
+
+void func_002427A8(u8 *p, s32 x, s32 y, s32 idx, s32 mode) {
+    u16 flags[3];
+    u8 num[0x20];
+    u8 name[0x10];
+    s32 x6;
+    s32 x20;
+    u8 *np;
+    s32 y2;
+    s32 x28;
+    s32 e;
+    s32 c;
+    s32 n;
+    s32 j;
+    s32 y1E;
+    s32 s;
+    s32 x86;
+    s32 r;
+    s32 x8A;
+    s32 x4;
+    s32 col;
+    s32 first;
+    n = idx;
+    switch (mode) {
+    case 0:
+        y -= *(s16 *)(p + 0x4A) * 0x54 / 4096;
+        n += *(s16 *)(p + 0x32);
+        break;
+    case 1:
+        n += *(s16 *)(p + 0x34);
+        break;
+    case 2:
+        n += *(s16 *)(p + 0x32);
+        break;
+    }
+    if (n < 0 || n >= *(u16 *)(p + 0x30)) return;
+    c = D_00541450[n];
+    if (D_0054144C == 1) {
+        switch (c) {
+        case 0:
+        case 1:
+        case 2:
+        case 4:
+            col = 0;
+            break;
+        default:
+            col = 1;
+            break;
+        }
+    } else {
+        col = c != 1;
+    }
+    if (mode != 1 && (u32)idx < 5) {
+        func_0023AD10();
+        func_0023B268(x, y, 0x1E, 0);
+        func_0023B268(x, y + 0x18, 0x1C, 0);
+        if (c == 1) {
+            func_0023B268(x + 0xB8, y + 0x1C, 2, 0);
+        }
+        func_0023ADD0(0, 0x38, 0x1FF, 0x166);
+    }
+    func_00230E48();
+    x28 = x + 0x28;
+    x6 = x + 6;
+    func_0020D468(0, 0x48, 0x1FF, 0x146);
+    y2 = y + 2;
+    func_00206BA8(-1, y + 0x18, 0x200, y + 0x48, 6);
+    func_00230E68();
+    func_0023B118(x, y, 0x1E, 0, 0, 0);
+    func_0023B118(x, y + 0x18, 0x1C, 0, 0, 0);
+    func_00230E48();
+    func_0020D468(0, 0x48, 0x1FF, 0x146);
+    func_0033FF08(name, (s32)D_00484BC0, n + 1);
+    func_002102D0((s32)name, x6, y + 5, 0x80, 0x80, 0x80, 0x80);
+    e = func_00241148(n);
+    s = (s32)func_00242708(c, (u8 *)e);
+    if (!func_00218E40()) {
+        func_0020AAA0(s, x28, y2, col);
+    } else {
+        func_0020AAA0(s, x28, y2, col);
+    }
+    func_00230E68();
+    if (c != 1) return;
+    func_0023A978(0, 0x48, 0x1FF, 0x146);
+    c = y + 0x34;
+    first = 0xFF;
+    col = x + 0x3C;
+    x28 = y + 0x46;
+    func_00243788(x + 0xB8, y + 0x1C, *(s32 *)(e + 0x14), *(s32 *)(e + 0x10));
+    func_00230E48();
+    func_0020D468(0, 0x48, 0x1FF, 0x146);
+    x4 = x + 4;
+    j = 0;
+    x20 = x + 0x20;
+    x8A = x + 0x8A;
+    x86 = x + 0x86;
+    func_0033EBE0((s32)flags, 0, 6);
+    np = num;
+    y += 0x1E;
+    y1E = 0xFF;
+    do { } while (0); /* needed for the match */
+    for (; j < 3; j++) {
+        r = func_00236788(j);
+        if (r != y1E) {
+            flags[r] = 1;
+            if (first == y1E) first = (u16)r;
+        }
+    }
+    y2 = x28;
+    x28 += 0x12;
+    if (flags[2] == 1) func_00214FF8(0x5C, y2, 2);
+    if (flags[1] == 1) func_00214FF8(0x30, y2, 1);
+    if (flags[0] == 1) func_00214FF8(8, y2, 0);
+    func_00215110(x4, y, first, 0);
+    ((void (*)(s32, s32, s32))func_00215038)(x6, c, 1);
+    func_0020FC60(*(u8 *)(e + 8), x20, c, 0x80, 0x80, 0x80, 0x80);
+    func_00215110(col, y, 5, 0);
+    func_0020FC60(*(u8 *)(e + 0xB), x8A, y, 0x80, 0x80, 0x80, 0x80);
+    func_00215110(col, c, 6, 0);
+    func_0033FF08(np, (s32)D_00484C10, *(u8 *)(e + 0xC));
+    func_002102D0((s32)np, x86, c, 0x80, 0x80, 0x80, 0x80);
+    func_00230E68();
+}
 
 void func_002427A8(u8 *p, s32 x, s32 y, s32 i, s32 mode);
 
