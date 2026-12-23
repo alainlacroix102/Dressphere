@@ -22029,7 +22029,17 @@ s32 func_00140F48(s32 arg0, s32 arg1, s32 arg2) {
     return v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00140F80);
+typedef struct { u32 lo : 16; u32 flag : 1; u32 hi : 15; u8 pad[0x204]; f32 f208; } P_00140F80;
+
+s32 func_00140F80(s32 a, s32 b, s32 c) {
+    P_00140F80 *p = (P_00140F80 *)func_00147A80();
+    f32 f = func_0014A538(a, c);
+    s32 v = func_0014A470(a, c);
+
+    p->flag = v != 0;
+    p->f208 = f;
+    return v != 0;
+}
 
 s32 func_00141008(s32 a, s32 b, s32 c) {
     s32 x = func_0014A470(a, c);
@@ -23298,7 +23308,17 @@ s32 func_001446D8(s32 arg0, s32 arg1, s32 arg2) {
     return v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00144710);
+typedef struct { u32 lo : 16; u32 flag : 1; u32 hi : 15; u8 pad[0x204]; f32 f208; } P_00144710;
+
+s32 func_00144710(s32 a, s32 b, s32 c) {
+    P_00144710 *p = (P_00144710 *)func_00147A80();
+    f32 f = func_0014A538(a, c);
+    s32 v = func_0014A470(a, c);
+
+    p->flag = v != 0;
+    p->f208 = f;
+    return v != 0;
+}
 
 s32 func_00144798(void) {
     u8 *p = (u8 *)func_00147A80();
@@ -44774,9 +44794,55 @@ s32 func_0017A950(s32 *a) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0017A9E8);
+s32 CreateThread(void *);
+s32 StartThread(s32, void *);
+s32 func_0017A950(s32 *a);
+extern u8 D_0049EDF0_g[] __asm__("D_0049EDF0") __attribute__((section(".sdata")));
+extern s32 D_004BB838[];
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0017AAA0);
+void func_0017A9E8(s32 a, s32 b) {
+    Thr_003135A8 t;
+
+    t.func = func_0017A950;
+    t.stack = D_004973A8 + 0x743740;
+    t.size = 0x4000;
+    t.prio = D_00497390;
+    t.gp = D_0049EDF0_g;
+    t.option = 0;
+    { s32 id = CreateThread(&t);
+    *(volatile s32 *)&D_00497480[2] = id;
+    func_0033ED50(D_0047F748, id); }
+    D_004BB838[0] = a;
+    D_004BB838[2] = b;
+    D_004BB838[1] = 0;
+    StartThread(D_00497480[2], D_004BB838);
+    func_0033ED50(D_0047F758);
+}
+
+s32 CreateThread(void *);
+s32 StartThread(s32, void *);
+s32 func_0017A950(s32 *a);
+extern u8 D_0049EDF0_g[] __asm__("D_0049EDF0") __attribute__((section(".sdata")));
+extern s32 D_004BB848[];
+
+void func_0017AAA0(s32 a, s32 b) {
+    Thr_003135A8 t;
+
+    t.func = func_0017A950;
+    t.stack = D_004973A8 + 0x743740;
+    t.size = 0x4000;
+    t.prio = D_00497390;
+    t.gp = D_0049EDF0_g;
+    t.option = 0;
+    { s32 id = CreateThread(&t);
+    *(volatile s32 *)&D_00497480[2] = id;
+    func_0033ED50(D_0047F748, id); }
+    D_004BB848[0] = 0;
+    D_004BB848[1] = a;
+    D_004BB848[2] = b;
+    StartThread(D_00497480[2], D_004BB848);
+    func_0033ED50(D_0047F758);
+}
 
 s32 func_00181D90();
 void func_0017BB18();
@@ -125159,7 +125225,21 @@ s32 func_00268988(u8 *a, u8 *b, u8 *c) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00268A50);
+typedef struct { s32 unk0[4]; s32 start; s32 end; } Y_00268A50;
+typedef struct { u8 unk0[0x40]; f32 unk40; s32 unk44; s32 unk48; s32 unk4C; s32 unk50; s32 unk54; } E_00268A50;
+
+void func_00268A50(u8 *a, u8 *b) {
+    Y_00268A50 *y = **(Y_00268A50 ***)(a + 8);
+    E_00268A50 *p = (E_00268A50 *)(a + (**(s32 **)(b + 0xC) + 0xA0));
+
+    func_00320500(p);
+    p->unk40 = 0;
+    p->unk44 = 0;
+    p->unk48 = 0;
+    p->unk50 = (y->end - y->start) / 4096 + 1;
+    p->unk4C = 0;
+    p->unk54 = 0;
+}
 
 void func_00268AD8(u8 *a, u8 *b) {
     u8 *q = a + (*(s32 *)(*(u8 **)(b + 0xC) + 0) + 0xA0);
@@ -125305,7 +125385,21 @@ s32 func_00269D28(u8 *a, u8 *b, u8 *c) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00269DF0);
+typedef struct { s32 unk0[4]; s32 start; s32 end; } Y_00269DF0;
+typedef struct { u8 unk0[0x40]; f32 unk40; s32 unk44; s32 unk48; s32 unk4C; s32 unk50; s32 unk54; } E_00269DF0;
+
+void func_00269DF0(u8 *a, u8 *b) {
+    Y_00269DF0 *y = **(Y_00269DF0 ***)(a + 8);
+    E_00269DF0 *p = (E_00269DF0 *)(a + (**(s32 **)(b + 0xC) + 0xA0));
+
+    func_00320500(p);
+    p->unk40 = 0;
+    p->unk44 = 0;
+    p->unk48 = 0;
+    p->unk50 = (y->end - y->start) / 4096 + 1;
+    p->unk4C = 0;
+    p->unk54 = 0;
+}
 
 void func_00269E78(u8 *a, u8 *b) {
     u8 *q = a + (*(s32 *)(*(u8 **)(b + 0xC) + 0) + 0xA0);
