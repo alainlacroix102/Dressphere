@@ -9743,7 +9743,7 @@ s32 func_00323560(s32, s32, s32, s32, s32);
 s32 func_00323738(s32, s32, s32, s32);
 s32 func_003238A0(s32, s32);
 s32 func_00323968(s32, s32, s8 *);
-void func_00323A80(void);
+void func_00323A80(s32, u16, s32);
 void func_00323AA8(s32);
 s32 func_00323B10(s32);
 void func_00323B68(s32 *a);

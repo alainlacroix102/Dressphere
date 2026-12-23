@@ -58913,7 +58913,29 @@ s32 func_001A4EA8(u8 *p) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001A4EE0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A4F38);
+void func_001A4F38(u8 *d, u8 *s, s32 n, f32 a) {
+    union { u128 q; u16 h[8]; } v, t;
+    s32 i;
+    f32 k = 1.0f / a;
+    for (i = 0; i < n; i++) {
+        __asm__ __volatile__(
+            "lqc2 $vf31, 0x0(%0)\n"
+            "qmtc2.ni %1, $vf30\n"
+            ".word 0x4BDEFFD8\n"
+            "sqc2 $vf31, 0x0(%2)"
+            : : "r"(s), "r"(k), "r"(&v) : "memory");
+        __asm__ __volatile__(
+            "lqc2 $vf31, 0x0(%0)\n"
+            ".word 0x4BFFF97C\n"
+            "sqc2 $vf31, 0x0(%1)"
+            : : "r"(&v), "r"(&t) : "memory");
+        ((u16 *)d)[0] = t.h[0];
+        ((u16 *)d)[1] = t.h[2];
+        ((u16 *)d)[2] = t.h[4];
+        d += 6;
+        s += 0x10;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001A4FB8);
 
@@ -178534,7 +178556,16 @@ s32 func_0031F118(void) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F168);
+void func_0031F168(s32 a) {
+    u32 st;
+    __asm__ __volatile__("cfc2.ni %0, $vi28" : "=r"(st));
+    if (a == 1) {
+        st |= 4;
+    } else {
+        st &= 0xFFFFFFFB;
+    }
+    __asm__ __volatile__("ctc2.ni %0, $vi28" : : "r"(st));
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031F198);
 
@@ -180225,7 +180256,10 @@ s32 func_00323968(s32 a, s32 b, s8 *c) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00323A80);
+void func_00323A80(s32 id, u16 time, s32 sema) {
+    iSignalSema(sema);
+    __asm__ volatile ("sync\n\tei");
+}
 
 void func_00323AA8(s32 a) {
     s32 s[6];
