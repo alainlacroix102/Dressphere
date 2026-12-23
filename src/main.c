@@ -139013,7 +139013,30 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002DBEC0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002DC4F0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002DEDD0);
+typedef struct { f32 f __attribute__((packed)); } PackedF32_002DEDD0;
+
+s32 func_002DEDD0(void *a0, u8 *a1, f32 *a2) {
+    f32 m[16] __attribute__((aligned(16)));
+
+    do {
+        f32 one = 1.0f;
+
+        __asm__ volatile ("sq $0, 0x0(%0)" : : "r" (m) : "memory");
+        __asm__ volatile ("sq $0, 0x10(%0)" : : "r" (m) : "memory");
+        __asm__ volatile ("sq $0, 0x20(%0)" : : "r" (m) : "memory");
+        __asm__ volatile ("sq $0, 0x30(%0)" : : "r" (m) : "memory");
+        ((PackedF32_002DEDD0 *)&m[0])->f = one;
+        ((PackedF32_002DEDD0 *)&m[5])->f = one;
+        ((PackedF32_002DEDD0 *)&m[10])->f = one;
+        ((PackedF32_002DEDD0 *)&m[15])->f = one;
+    } while (0);
+    *(s32 *)&a2[3] = 0x3F800000;
+    func_003201E0(&m[12], D_004051C0, a2);
+    func_00320210(m, D_00405200, m);
+    *(s32 *)(a1 + 0x1C) = 0;
+    *(f32 **)(a1 + 0x10) = m;
+    return ((s32 (*)(void *, void *))func_002DC4F0)(a0, a1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002DEE60);
 
