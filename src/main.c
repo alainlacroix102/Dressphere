@@ -70614,7 +70614,19 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001CF040);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001CF100);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CF1C8);
+typedef struct {
+    u8 pad[0x7930];
+    u16 ids[0x100];
+    u8 flags[0x100];
+} S_001CF1C8;
+
+void func_001CF1C8(void) {
+    s32 i;
+    for (i = 0; i < 0x44; i++) {
+        ((S_001CF1C8 *)D_0036C710)->ids[i] = i + 0x3000;
+        ((S_001CF1C8 *)D_0036C710)->flags[i] = 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001CF208);
 
