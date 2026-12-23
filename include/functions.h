@@ -1698,7 +1698,7 @@ void func_00142D58(s32);
 void func_00142D98(void);
 void func_00142DD0(s32, s32, void *);
 void func_00142E48(s32, s32);
-void func_00142E58(s32);
+s32 func_00142E58(s32);
 s32 func_00142F18(s32);
 s32 func_00142F38(s32);
 u8 *func_00142F68(s32);
