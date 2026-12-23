@@ -141298,7 +141298,51 @@ void func_00289CB8(A_00289CB8 *a, O_00289CB8 *o, s32 x) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00289E68);
+void func_00289CB8();
+
+void func_00289E68(u8 *a, u8 *b, u8 *c) {
+    u8 *t = *(u8 **)(c + 0xC);
+    u8 *cam = D_00556610;
+    u8 *p = a + (*(s32 *)(t + 8) + 0xA0);
+    u8 *q = a + (*(s32 *)(t + 4) + 0xA0);
+    s32 r;
+    s32 n;
+    s32 h;
+    f32 v[4];
+    f32 len;
+    f32 d;
+    f32 m;
+
+    if (*(s32 *)p == 0) {
+        n = *(u16 *)(b + 0xE);
+        h = D_00556614;
+        *(s32 *)(p + 8) = n;
+        r = func_002581E8(h, h + 0x10, n * 0x60);
+        *(s32 *)p = r;
+        if (r) func_0033EBE0(r, 0, *(s32 *)(p + 8) * 0x60);
+        if (b[0xCE]) {
+            r = func_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(p + 8) << 5);
+            *(s32 *)(p + 4) = r;
+            if (r) func_0033EBE0(r, 0, *(s32 *)(p + 8) << 5);
+        }
+    }
+    if (func_00289188(p, b)) {
+        if (b[0xCC]) {
+            ((void (*)(f32 *, u8 *, u8 *))func_00320410)(v, D_00556A80, cam + 0x40);
+            __asm__ volatile("lqc2 $vf10, %1\n\t.word 0x4BCA52AA\n\t.word 0x4A8A5280\n\t.word 0x4A4A5281\n\t.word 0x4B0A03BD\n\tvwaitq\n\t.word 0x4B0002A0\n\tqmfc2.ni $2, $vf10\n\tmtc1 $2, %0" : "=f"(len) : "m"(v[0]) : "$2");
+            if (*(f32 *)(b + 0xC4) < len) {
+                p[0x12] = 0;
+            } else {
+                p[0x12] = 1;
+                d = *(f32 *)(b + 0xC4) - len;
+                m = *(f32 *)(b + 0xC8);
+                if (d < m) *(f32 *)(p + 0xC) = d / m;
+                else *(f32 *)(p + 0xC) = 1.0f;
+            }
+        }
+        if (p[0x12]) ((void (*)(u8 *, u8 *, u8 *))func_00289CB8)(p, b, q);
+    }
+}
 
 void func_0028A020(void) {
 }
@@ -150671,7 +150715,30 @@ void func_002A3C78(f32 *v) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A3CF0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A4028);
+void func_002A4028(s32 x, s32 b, s32 c) {
+    u8 *a = (u8 *)x;
+    f32 v[256];
+    s32 n;
+    f32 *q = v;
+
+    n = ((S20_453BB0 *)D_00453BB0)[func_00298080(x, 0, 0)].hE;
+    __asm__ volatile("pextlb $2, $0, %0\n\tpextlh $2, $0, $2\n\tqmtc2.ni $2, $vf31\n\t.word 0x4BFFF93C\n\tsqc2 $vf31, 0x0(%1)" : : "r"(b), "r"(q) : "$2", "memory");
+    __asm__ volatile("lui $2, 0x437F\n\tlui $3, 0x3C00\n\t.set noreorder\n\tctc2.ni $2, $vi21\n\tqmtc2.ni $3, $vf29\n\t.set reorder\n\tlqc2 $vf31, 0x0(%0)\n\t.word 0x4BFDFFD8\n\t.word 0x4BE007AC\n\t.word 0x4BE0FFDF\n\t.word 0x4BFEFFEB\n\tsqc2 $vf31, 0x0(%0)" : : "r"(q) : "$2", "$3", "memory");
+    ((void (*)(u8 *, s32, f32, f32, f32))func_00117E18)(a, 0, v[0], v[1], v[2]);
+    func_00118008(a, v[3], 0);
+    if (c != 0 && n < 0x20) {
+        a = (u8 *)func_001C6338(n, 0);
+        if (a != 0) {
+            func_00117E18(a, 0, v[0], v[1], v[2]);
+            func_00118008(a, v[3], 0);
+        }
+        a = (u8 *)func_001C6338(n, 0);
+        if (a != 0) {
+            func_00117E18(a, 0, v[0], v[1], v[2]);
+            func_00118008(a, v[3], 0);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A4180);
 
@@ -181706,7 +181773,89 @@ s32 func_0031F248(u8 *a) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F328);
+
+s32 func_0031F328(u8 *a) {
+    u8 *v = a;
+    s32 t;
+    if (func_0031F088() != 0) return 0;
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf1, 0x10(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf2, 0x20(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf3, 0x30(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf4, 0x40(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf5, 0x50(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf6, 0x60(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf7, 0x70(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf8, 0x80(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf9, 0x90(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf10, 0xA0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf11, 0xB0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf12, 0xC0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf13, 0xD0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf14, 0xE0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf15, 0xF0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf16, 0x100(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf17, 0x110(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf18, 0x120(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf19, 0x130(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf20, 0x140(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf21, 0x150(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf22, 0x160(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf23, 0x170(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf24, 0x180(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf25, 0x190(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf26, 0x1A0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf27, 0x1B0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf28, 0x1C0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf29, 0x1D0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf30, 0x1E0(%0)" : : "r" (v) : "memory");
+    __asm__ volatile("sqc2 $vf31, 0x1F0(%0)" : : "r" (v) : "memory");
+    t = *(s32 *)(a + 0x200);
+    __asm__ volatile("ctc2.ni %0, $vi16" : : "r" (t));
+    t = *(s32 *)(a + 0x204);
+    __asm__ volatile("ctc2.ni %0, $vi17" : : "r" (t));
+    t = *(s32 *)(a + 0x208);
+    __asm__ volatile("ctc2.ni %0, $vi18" : : "r" (t));
+    t = *(s32 *)(a + 0x20C);
+    __asm__ volatile("ctc2.ni %0, $vi20" : : "r" (t));
+    t = *(s32 *)(a + 0x210);
+    __asm__ volatile("ctc2.ni %0, $vi21" : : "r" (t));
+    t = *(s32 *)(a + 0x214);
+    __asm__ volatile("ctc2.ni %0, $vi22" : : "r" (t));
+    t = *(u16 *)(a + 0x218);
+    __asm__ volatile("ctc2.ni %0, $vi0" : : "r" (t));
+    t = *(u16 *)(a + 0x21A);
+    __asm__ volatile("ctc2.ni %0, $vi1" : : "r" (t));
+    t = *(u16 *)(a + 0x21C);
+    __asm__ volatile("ctc2.ni %0, $vi2" : : "r" (t));
+    t = *(u16 *)(a + 0x21E);
+    __asm__ volatile("ctc2.ni %0, $vi3" : : "r" (t));
+    t = *(u16 *)(a + 0x220);
+    __asm__ volatile("ctc2.ni %0, $vi4" : : "r" (t));
+    t = *(u16 *)(a + 0x222);
+    __asm__ volatile("ctc2.ni %0, $vi5" : : "r" (t));
+    t = *(u16 *)(a + 0x224);
+    __asm__ volatile("ctc2.ni %0, $vi6" : : "r" (t));
+    t = *(u16 *)(a + 0x226);
+    __asm__ volatile("ctc2.ni %0, $vi7" : : "r" (t));
+    t = *(u16 *)(a + 0x228);
+    __asm__ volatile("ctc2.ni %0, $vi8" : : "r" (t));
+    t = *(u16 *)(a + 0x22A);
+    __asm__ volatile("ctc2.ni %0, $vi9" : : "r" (t));
+    t = *(u16 *)(a + 0x22C);
+    __asm__ volatile("ctc2.ni %0, $vi10" : : "r" (t));
+    t = *(u16 *)(a + 0x22E);
+    __asm__ volatile("ctc2.ni %0, $vi11" : : "r" (t));
+    t = *(u16 *)(a + 0x230);
+    __asm__ volatile("ctc2.ni %0, $vi12" : : "r" (t));
+    t = *(u16 *)(a + 0x232);
+    __asm__ volatile("ctc2.ni %0, $vi13" : : "r" (t));
+    t = *(u16 *)(a + 0x234);
+    __asm__ volatile("ctc2.ni %0, $vi14" : : "r" (t));
+    t = *(u16 *)(a + 0x236);
+    __asm__ volatile("ctc2.ni %0, $vi15" : : "r" (t));
+    return 1;
+}
 
 s32 func_0031F498() {
     s32 st;
