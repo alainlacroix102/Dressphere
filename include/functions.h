@@ -9098,7 +9098,7 @@ s32 func_002FEB30(void);
 void func_002FEB40(void);
 s32 func_002FEBC0(f32);
 f32 func_002FEC48(s32);
-u8 *func_002FEC60(void);
+u8 *func_002FEC60(s32);
 void func_002FECE8(void);
 void func_002FEDD8(s32 a);
 s32 func_002FF660();
