@@ -893,7 +893,104 @@ void func_00101E50(u8 *a) {
     ((F_101E50 *)(a + 0x1B0))->b5 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00102238);
+extern u8 D_00478878[], D_00478880[], D_00478888[], D_00478890[];
+extern f32 D_00496E00 __attribute__((section(".sdata"))), D_00496E04 __attribute__((section(".sdata"))), D_00496E08 __attribute__((section(".sdata"))), D_00496E0C __attribute__((section(".sdata"))), D_00496E10 __attribute__((section(".sdata"))), D_00496E14 __attribute__((section(".sdata"))), D_00496E18 __attribute__((section(".sdata"))), D_00496E1C __attribute__((section(".sdata"))), D_00496E20 __attribute__((section(".sdata"))), D_00496E24 __attribute__((section(".sdata"))), D_00496E28 __attribute__((section(".sdata"))), D_00496E2C __attribute__((section(".sdata")));
+void func_00101958(u8 *);
+void func_00101E50(u8 *);
+typedef struct { u16 parent; s16 rx, ry, rz, tx, ty, tz, sx, sy, sz; } E_00102238;
+typedef struct { s32 parent; s32 id; u8 pad[0xE8]; f32 rx, ry, rz, rw; f32 tx, ty, tz, tw; f32 sx, sy, sz, sw; u8 pad120[0x20]; } N_00102238;
+typedef union { u64 d; struct { u64 lo : 53; u64 b53 : 1; u64 hi : 10; } b; } U_00102238;
+
+void func_00102238(u8 *p) {
+    u8 buf[0x20];
+    u8 *q = *(u8 **)(p + 0x1DC);
+    s32 i;
+
+    *(u8 **)(p + 0x330) = (u8 *)func_00126F68(*(u16 *)(q + 0xA) * 0x140, 5, (s32)D_00478788, 0xE1);
+    func_0033FF08(buf, (s32)D_00478878, *(s32 *)(p + 4));
+    func_00124FF0((s32)*(u8 **)(p + 0x330), buf, -1);
+    func_00126BB8(*(u8 **)(p + 0x330), 1);
+    func_0033C998(*(u8 **)(p + 0x330), *(u16 *)(q + 0xA) * 0x140);
+    *(u8 **)(p + 0x774) = (u8 *)func_00126F68(*(u16 *)(q + 0xA) * 0x168, 5, (s32)D_00478788, 0xE7);
+    func_0033FF08(buf, (s32)D_00478880, *(s32 *)(p + 4));
+    func_00124FF0((s32)*(u8 **)(p + 0x774), buf, -1);
+    func_00126BB8(*(u8 **)(p + 0x774), 1);
+    func_0033C998(*(u8 **)(p + 0x774), *(u16 *)(q + 0xA) * 0x168);
+    *(u8 **)(p + 0x1D8) = (u8 *)func_00126F68(*(u16 *)(q + 6) * 0x30, 5, (s32)D_00478788, 0xED);
+    func_0033FF08(buf, (s32)D_00478888, *(s32 *)(p + 4));
+    func_00124FF0((s32)*(u8 **)(p + 0x1D8), buf, -1);
+    func_00126BB8(*(u8 **)(p + 0x1D8), 1);
+    /* must be a value-returning call: keeps $2 busy, so the count test below lands in $3 */
+    ((u8 *(*)(u8 *, s32))func_0033C998)(*(u8 **)(p + 0x1D8), *(u16 *)(q + 6) * 0x30);
+    if (*(u16 *)(q + 0x2C) != 0) {
+        *(u8 **)(p + 0x334) = (u8 *)func_00126F68(*(u16 *)(q + 0x2C) * 0x60, 5, (s32)D_00478788, 0xF4);
+        func_0033FF08(buf, (s32)D_00478890, *(s32 *)(p + 4));
+        func_00124FF0((s32)*(u8 **)(p + 0x334), buf, -1);
+        func_00126BB8(*(u8 **)(p + 0x334), 1);
+        func_0033C998(*(u8 **)(p + 0x334), *(u16 *)(q + 0x2C) * 0x30);
+    }
+    for (i = 0; i < *(u16 *)(q + 0xA); i++) {
+        func_00101958(*(u8 **)(p + 0x330) + i * 0x140);
+    }
+    func_00101958(p + 0x1F0);
+    *(s32 *)(p + 0x1F4) = -1;
+    for (i = 0; i < *(u16 *)(q + 0xA); i++) {
+        E_00102238 *e = (E_00102238 *)(*(u8 **)(q + 0x1C)) + i;
+        N_00102238 *n = (N_00102238 *)(*(u8 **)(p + 0x330)) + i;
+        n->id = i;
+        if (e->parent == i) {
+            n->parent = (s32)(p + 0x1F0);
+        } else {
+            n->parent = (s32)(*(u8 **)(p + 0x330) + e->parent * 0x140);
+        }
+        {
+        f32 r;
+        r = e->rx / 100.0f * D_00496E00 / 180.0f;
+        { f32 k = D_00496E00;
+        if (r > k) do { r -= (*(volatile f32 *)&D_00496E04); } while (r > k); }
+        { f32 k = (*(volatile f32 *)&D_00496E08);
+        if (r < k) { f32 t = (*(volatile f32 *)&D_00496E0C); do { r += t; } while (r < k); } }
+        n->rx = r;
+        }
+        {
+        f32 r;
+        r = e->ry / 100.0f * D_00496E10 / 180.0f;
+        { f32 k = D_00496E10;
+        if (r > k) { f32 t = (*(volatile f32 *)&D_00496E14); do { r -= t; } while (r > k); } }
+        { f32 k = (*(volatile f32 *)&D_00496E18);
+        if (r < k) { f32 t = (*(volatile f32 *)&D_00496E1C); do { r += t; } while (r < k); } }
+        n->ry = r;
+        }
+        {
+        f32 r;
+        r = e->rz / 100.0f * D_00496E20 / 180.0f;
+        { f32 k = D_00496E20;
+        if (r > k) { f32 t = (*(volatile f32 *)&D_00496E24); do { r -= t; } while (r > k); } }
+        { f32 k = (*(volatile f32 *)&D_00496E28);
+        if (r < k) { f32 t = (*(volatile f32 *)&D_00496E2C); do { r += t; } while (r < k); } }
+        n->rz = r;
+        }
+        n->tx = e->tx;
+        n->ty = e->ty;
+        n->tz = e->tz;
+        n->sx = e->sx / 0x1000;
+        n->sy = e->sy / 0x1000;
+        n->sz = e->sz / 0x1000;
+    }
+    for (i = 0; i < *(u16 *)(*(u8 **)(p + 0x1DC) + 6); i++) {
+        u8 *it = *(u8 **)(p + 0x1D8) + i * 0x30;
+        u8 *r = ((u8 *(*)(s32, s32, s32))func_001019C8)(i, *(s32 *)(q + 0x10), *(u16 *)(q + 4));
+        *(u8 **)it = r;
+        *(f32 *)(it + 0x14) = 1.0f;
+        {
+            U_00102238 *f = (U_00102238 *)(p + 0x1A8);
+            u32 v = f->b.b53 & 1;
+            if (*(u16 *)(r + 0x18)) v |= 1;
+            f->d = (f->d & ~((u64)1 << 53)) | ((u64)v << 53);
+        }
+    }
+    func_00101E50(p);
+}
 
 extern void func_00101A08();
 extern void func_00120760(s32);
