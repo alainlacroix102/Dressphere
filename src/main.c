@@ -60002,7 +60002,7 @@ typedef struct {
 
 s32 func_001C09F0();
 void func_001C0DF0(s32, s32);
-void func_001C5E08(s32, s32);
+s32 func_001C5E08(s32, s32);
 
 void func_001C12A8(void) {
     Ent_001C12A8 *e;
@@ -61543,7 +61543,131 @@ s32 func_001C5DA0(s32 a) {
     } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C5E08);
+/* MATCH 1/1. The dead "if (x) i = base[0];" keeps x live past the base[] stores during sched1; it emits no code. */
+void func_001C57F0();
+void func_001E1FF0();
+void func_001C61F8();
+void func_001CAA30();
+void func_001C6E80();
+
+
+typedef struct { u8 pad[0x3C]; u8 x3C[5]; } S5E08;
+
+static inline s32 lt_s32(s32 x, s32 y) { return x < y; }
+
+s32 func_001C5E08(s32 a, s32 b) {
+    s32 out;
+    f32 fv;
+    s32 k;
+    s32 flag;
+    s32 f;
+    s32 late = 0;
+    s32 z = 0;
+    s32 v;
+    u8 *s;
+    u8 *base;
+    u8 *q;
+    u8 *o;
+    s32 h;
+    s32 x;
+    s32 i;
+    s32 id;
+    s = ((u8 *(*)(s32))func_001C5200)(a);
+    k = ((s32 (*)(s32, s32))func_001C5298)(a, b);
+    base = ((u8 *(*)(s32))func_001C5200)(k);
+    o = (u8 *)func_001D3CF8(a, func_001D1CD8(a), b, &out);
+    if (*(u8 **)(base + 4) != o) {
+        *(u8 **)(base + 4) = o;
+        if (*(s32 *)base) {
+            func_00104E90((u8 *)*(s32 *)base);
+            func_001037F0(*(s32 *)(base + 4), 0);
+            *(s32 *)base = 0;
+            *(s32 *)(base + 4) = 0;
+        }
+    }
+    h = *(s32 *)base;
+    ((void (*)(u8 *))func_001C57F0)(base);
+    if (o && !h) {
+        h = (s32)func_00104780(o);
+        *(s32 *)base = h;
+        late = func_001C6C30(k, 1);
+    }
+    if (h) {
+        f = 0;
+        x = 1;
+        flag = lt_s32(out, 0) ^ 1;
+        s[0x1B] = flag;
+        q = (u8 *)((s32 (*)(s32, s32))func_001C5DA0)(a, b);
+        if (q) {
+            id = q[0xC];
+            v = 1;
+            *(s32 *)q = h;
+            s[0x1A] = id;
+            q[0x15] = a;
+            f = 1;
+            q[0x16] = a;
+            *(s32 *)(q + 4) = *(s32 *)(base + 4);
+            *(s32 *)(q + 8) = *(s32 *)(base + 8);
+            q[0x18] = x;
+            q[0x27] = x;
+            q[0xD] = out;
+            q[0x39] = 0;
+            for (i = 0; i < 5; i++) ((S5E08 *)q)->x3C[i] = f;
+            q[0x42] = 0;
+            q[0x41] = 0;
+            q[0x7DB] = 0;
+            *(s32 *)(q + 0x7C8) = -1;
+            *(s32 *)(q + 0x7E8) = -1;
+            ((void (*)(u8 *, s32))func_001E1FF0)(q, q[0x517]);
+            func_001C62C8(q);
+            ((void (*)(u8 *, s32))func_001C61F8)(q, h);
+            ((void (*)(u8 *, s32))func_001CAA30)(q, *(s32 *)(q + 8));
+            ((void (*)(s32, s32))func_001C6E80)(id, 1);
+            func_0011AD40((u8 *)h, id);
+            func_00119E78((u8 *)h, ((f32 (*)(s32, s32))func_001DD060)(id, 9));
+            {
+                s32 r = func_001CA928(id, a, *(s32 *)(base + 8), b);
+                x = *(s8 *)(q + 0x44);
+                q[0x43] = x;
+                if (*(s32 *)(base + 8)) {
+                    q[0x4A] = 0;
+                    func_001EED48(id, 0, 0, 0x100, 1, 1, 1);
+                    func_001EED48(id, 2, 0, 0x100, 1, 1, 1);
+                    if (r) {
+                        v = 0;
+                        func_001EEFE0(id);
+                    }
+                }
+            }
+            q[0xB1E] = v;
+            if (!flag) {
+                func_001C8640(a, &fv);
+                func_001C8788(id, fv);
+                func_001D9FB0(id, 8);
+            }
+        }
+        base[0xD] = out;
+        base[0x39] = z;
+        for (i = 0; i < 5; i++) ((S5E08 *)base)->x3C[i] = f;
+        base[0x41] = 0;
+        base[0x43] = x;
+        base[0x42] = 0;
+        base[0x44] = x;
+        ((void (*)(u8 *, s32))func_001C61F8)(base, h);
+        if (!*(s8 *)(s + 0x27) || !*(s8 *)(s + 0x2D)) {
+            func_00118E30((u8 *)h, 1);
+            func_00118D68((u8 *)h, 1);
+        } else if (late) {
+            func_00118008((u8 *)h, 0.0f, 0);
+            func_00118008((u8 *)h, 1.0f, 8);
+        }
+        func_001C6438(a, b);
+        if (s[0x22]) ((void (*)(s32, s32))func_001D8AD0)(a, -1);
+        func_001D8088(k, func_001D8DC8(a));
+        if (x) i = base[0]; /* dead: emits nothing, fixes the store order above */
+    }
+    return h;
+}
 
 extern void func_001C7720_v(u8 *, s32, s32) __asm__("func_001C7720");
 
