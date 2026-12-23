@@ -133912,7 +133912,156 @@ void func_002953A0(u8 *a, s32 b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00295878);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00295AB8);
+// func_00295AB8: MATCH (text and jump tables). include/functions.h needs: u32 func_00295AB8(); (test with TRYC_INC=./inc2)
+
+extern s16 D_00589450[];
+extern s16 D_00589850[];
+extern u8 D_00486D60[];
+extern u8 D_00486D98[];
+extern u8 D_00486DD0[];
+extern u8 D_00486E08[];
+extern u8 D_00486E40[];
+extern u8 D_00486E78[];
+extern u8 D_00486EB0[];
+extern u8 D_00486EE8[];
+extern u8 D_00486F20[];
+extern u8 D_00486F58[];
+extern u8 D_00486F90[];
+extern u8 D_00486FC8[];
+extern u8 D_00487000[];
+s32 func_00299DB0(s32);
+
+u32 func_00295AB8(s32 a, s32 b, s32 c, s32 d) {
+    u8 *g = (u8 *)D_004559C0;
+    s32 r;
+    s32 n;
+    u8 *e;
+    s32 *x;
+    u8 *t;
+    u8 v;
+    s32 i;
+    s32 k;
+    u8 *p;
+
+    r = func_00299CD8(g, a, 1);
+    if (r == 0xFF) return 0xFFFFFFFF;
+    e = *(u8 **)(g + 0x20) + (func_002946C8(g, 0) << 8);
+    func_00294340(e);
+    D_0045B280 = e;
+    e[0x1E] = r;
+    x = func_002BCFF8(((struct { u8 pad[0x60]; s32 h[1]; } *)g)->h[r], 1, b);
+    *(u8 **)e = (u8 *)x + x[c] + c * 4;
+    i = func_00299E60(d, r, 1);
+    *(u16 *)(e + 0x14) = i;
+    t = D_00455A00 + i * 32;
+    *(u8 **)(t + 4) = e;
+    n = ((u32)d >> 28) & 7;
+    if (n) {
+        switch (n) {
+        case 1:
+        case 2:
+            break;
+        case 4:
+            e[0xB3] = 5;
+            break;
+        case 5:
+            e[0xB3] = 9;
+            break;
+        case 3:
+        case 6:
+        case 7:
+            e[0xB3] = 1;
+            break;
+        }
+    } else {
+        n = (d & 0xFF00) >> 8;
+        switch (n) {
+        case 2:
+        case 3:
+        case 6:
+        case 9:
+        case 10:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+            e[0xB3] = 1;
+            break;
+        }
+    }
+    e[0xB3] |= 2;
+    v = t[0x10];
+    if (v == 0xFF) v = t[0x18];
+    e[0x18] = v;
+    if (d < 0) {
+        n = (s16)func_00294500(g);
+    } else {
+        for (n = (s16)((c << 8) + 0x10); ; n = (s16)(n + 0x10)) {
+            for (i = 0; (k = D_00589450[i]) >= 0; i++) {
+                p = *(u8 **)(g + 0x20) + (k << 8);
+                if (*(u16 *)(p + 0x1A) == n && p[0x1E] == r) goto next;
+            }
+            do {
+                for (i = 0; (k = D_00589850[i]) >= 0; i++) {
+                    p = *(u8 **)(g + 0x20) + (k << 8);
+                    if (*(u16 *)(p + 0x1A) == n && p[0x1E] == r) goto next;
+                }
+            } while (0);
+            break;
+        next:;
+        }
+    }
+    *(u16 *)(e + 0x1A) = n;
+    if (!(d & 0xF0000000)) {
+        n = func_00299DB0(a);
+        switch (((u32)n >> 16) & 0xF) {
+        case 1:
+            func_0034B160(D_00486D60, a, c, d);
+            break;
+        case 2:
+            func_0034B160(D_00486D98, a, c, d);
+            break;
+        case 3:
+            func_0034B160(D_00486DD0, n & 0xF, a, c, d);
+            break;
+        case 4:
+            func_0034B160(D_00486E08, n & 0xF, a, c, d);
+            break;
+        case 5:
+            func_0034B160(D_00486E40, a, c, d);
+            break;
+        }
+    } else {
+        switch ((u32)(d & 0xF0000000) >> 28) {
+        case 2:
+            func_0034B160(D_00486E78, a, c, d);
+            break;
+        case 3:
+            func_0034B160(D_00486EB0, a, c, d);
+            break;
+        case 4:
+            func_0034B160(D_00486EE8, a, c, d);
+            break;
+        case 5:
+            func_0034B160(D_00486F20, a, c, d);
+            break;
+        case 6:
+            func_0034B160(D_00486F58, a, c, d);
+            break;
+        case 7:
+            func_0034B160(D_00486F90, a, c, d);
+            break;
+        case 1:
+            func_0034B160(D_00486FC8, a, c, d);
+            break;
+        default:
+            func_0034B160(D_00487000, a, c, d);
+            break;
+        }
+    }
+    return (r << 16) | *(u16 *)(e + 0x1A);
+}
 
 typedef struct S_00295ED0 {
     u8 pad0[0x20];
@@ -133951,7 +134100,7 @@ void func_00295ED0(void) {
 }
 
 s32 func_00295F80(s32 arg0) {
-    s32 r = func_00295AB8(arg0 + 0x10);
+    s32 r = ((u32 (*)(s32))func_00295AB8)(arg0 + 0x10);
     return r;
 }
 

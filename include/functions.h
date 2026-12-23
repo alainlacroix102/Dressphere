@@ -8161,7 +8161,7 @@ s32 func_002952B8(s32, s32);
 void func_002952F8(void);
 void func_00295300(void);
 void func_002953A0(u8 *, s32);
-s32 func_00295AB8(s32);
+u32 func_00295AB8();
 void func_00295ED0(void);
 s32 func_00295F80(s32);
 void func_00295FA0(u8 *, s32);
