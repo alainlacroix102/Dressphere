@@ -1995,7 +1995,20 @@ void func_00104E90(u8 *a) {
     func_00104E80();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00105068);
+void func_00105068(u8 *p, s32 d) {
+    u8 *h = *(u8 **)(p + 0x1DC);
+    s32 i = 0;
+    u8 **q = *(u8 ***)(p + 0x330);
+    if (i < *(u16 *)(h + 0xA)) {
+        do {
+            if (*q != p + 0x1F0) {
+                *q += d;
+            }
+            i++;
+            q = (u8 **)((u8 *)q + 0x140);
+        } while (i < *(volatile u16 *)(h + 0xA));
+    }
+}
 
 extern u8 D_00478F30[];
 void func_00105068();
