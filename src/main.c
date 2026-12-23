@@ -150051,7 +150051,22 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002B3C50);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B3CE0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B3D58);
+u8 *func_002B3D58(u8 *a, s32 b, u8 *c, u8 *d) {
+    s32 off = *(s16 *)(c + 2);
+    s8 n = *(s8 *)(c + 5);
+    s32 speed = c[4];
+    u8 *p;
+    s32 v;
+
+    d[off + 0x2C] = n;
+    p = d + (off + 0x1C);
+    if (n == 0) n = 1;
+    if (n < 0) n = -n;
+    v = speed - *p;
+    if (v < 0) v = -v;
+    a[0x210] = v / (u8)n;
+    return c + 6;
+}
 
 u8 *func_002B3DD0(s32 arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
     *(f32 *)(arg3 + arg2[2]) = *(f32 *)(*(u8 **)(arg1 + 0x20) + (*(u16 *)(arg3 + 0x4C) << 8) + arg2[3]);
