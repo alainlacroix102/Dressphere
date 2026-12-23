@@ -12294,7 +12294,142 @@ void func_00125AA8(s32 a) {
     D_0049B1E0 = a - 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00125AF0);
+typedef struct MemBlk {
+    struct MemBlk *next;
+    struct MemBlk *prev;
+    u32 unk8;
+    u32 type : 4;
+    u32 caller : 22;
+    u32 lock : 1;
+    u32 heap : 2;
+    u32 unk : 3;
+} MemBlk;
+
+extern u8 D_0047A678[];
+extern u8 D_0047AA88[];
+extern u8 D_0047AA98[];
+extern u8 D_0047AAD8[];
+
+static inline MemBlk *cutFront(MemBlk *p, s32 off) {
+    MemBlk *q = (MemBlk *)((u8 *)p + off);
+    func_0033EBE0((s32)q, 0, 0x10);
+    p->next->prev = q;
+    q->next = p->next;
+    q->prev = p;
+    p->next = q;
+    return q;
+}
+
+s32 func_00125AF0(s32 dir, s32 heap, s32 tag, s32 size, s32 name) {
+    u8 *e;
+    MemBlk *p;
+    MemBlk *q;
+    MemBlk *next;
+    u32 n;
+    s32 rest;
+    s32 avail;
+    s32 pad;
+    u32 t;
+    s32 hdr;
+retry:
+    e = D_0049B1E8 + heap * 24;
+    hdr = 0x10;
+    if (!name) name = (s32)D_0047A678;
+    if (*(s8 *)e) func_00125480(e);
+    if (D_0049B234 && D_00473A54 && !D_0049B235) ((void (*)(u8 *, u8 *, s32))func_00125810)(e, D_0047A6C0, 0x1EB);
+    n = (size + 0xF) & 0xFFFFFFF0;
+    if (dir) {
+        p = *(MemBlk **)(e + 0x10);
+        goto body1;
+        while (1) {
+        next1:
+            p = p->prev;
+            if (!p) goto fail;
+        body1:
+            if (p->type) goto next1;
+            avail = (s32)p->next - (s32)p - 0x10;
+            rest = avail - n;
+            if (rest == hdr) goto found;
+            if (rest > hdr) goto split;
+            p = p->prev;
+            goto body1;
+        }
+    } else {
+        p = *(MemBlk **)(e + 0x14);
+        while (1) {
+            goto body2;
+        next2:
+            p = p->next;
+            if (!p) goto fail;
+        body2:
+            if (p->type) goto next2;
+            next = p->next;
+            pad = 0;
+            avail = (s32)next - (s32)p - 0x10;
+            if (D_0049B1E0) {
+                t = ((u32)p + 0x10) & D_0049B1E0;
+                if (t) pad = D_0049B1E0 + 1 - t;
+            }
+            rest = avail - (n + pad);
+            if (rest >= 0x10) {
+                if (pad) {
+                    q = cutFront(p, pad);
+                    p = q;
+                }
+                if (rest != hdr) {
+                    q = (MemBlk *)((u8 *)p + (n + 0x10));
+                    func_0033EBE0((s32)q, 0, 0x10);
+                    if (p == *(MemBlk **)(e + 0x14)) *(MemBlk **)(e + 0x14) = q;
+                    p->next->prev = q;
+                    q->next = p->next;
+                    q->prev = p;
+                    p->next = q;
+                    q->heap = heap;
+                    q->type = 0;
+                }
+                goto found;
+            }
+            p = next;
+            goto body2;
+        }
+    }
+fail:
+    if (D_00358D08) {
+        D_0049B1E0 = 0;
+        D_00358D08 = 0;
+        return 0;
+    }
+    if (!heap) {
+        if (func_00105380()) goto retry;
+        if (!func_0011C2D0()) goto retry;
+    }
+    func_001266C0(e);
+    func_0011C210(D_0047AA78);
+    {
+        s32 x = func_001242C8(D_0049B230 << 2);
+        s32 y = func_00124360();
+        s32 z = D_0049B230 * 4 - y;
+        func_00189D78(0, D_0047AA88, D_0047AA98, heap ? D_0047AAD8 : D_0047A678, name, x, z, n, n);
+    }
+    goto retry;
+split:
+    q = (MemBlk *)((u8 *)p + rest);
+    func_0033EBE0((s32)q, 0, 0x10);
+    q->next = p->next;
+    q->next->prev = q;
+    q->prev = p;
+    p->next = q;
+    p = q;
+found:
+    D_0049B1E0 = 0;
+    p->type = tag;
+    p->caller = D_0049B230;
+    p->heap = heap;
+    p->lock = 0;
+    if (D_00473A54 && !D_0049B235) func_00125428((u8 *)p, 0xDDDDDDDD);
+    D_00358D08 = 0;
+    return (s32)p + 0x10;
+}
 
 s32 func_00125EF0(s32 a0, s32 a1, s32 a2, s32 a3) {
     u8 *ptr = (u8 *)a2;
