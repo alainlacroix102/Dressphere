@@ -141696,7 +141696,157 @@ u8 *func_002ACEE8(u8 *p, s32 rate, u8 *pkt, u32 c0, u32 c1, s16 alpha) {
     return q;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002AD308);
+extern s32 D_00404BDC;
+extern u8 D_004051C0[];
+extern u8 D_00405200[];
+extern s32 D_00577270[];
+void func_002BE028(void *, void *, void *);
+
+void func_002AD308(s32 obj, s32 rate, s32 c0, s32 c1, s32 alpha) {
+    f32 m[16];
+    f32 st0[4];
+    f32 st1[4];
+    u8 *p = (u8 *)obj;
+    s32 i;
+    s32 total;
+    s32 r, g, b, a;
+    s32 dr, dg, db, da;
+    s32 num;
+    s32 size;
+    s32 t;
+    s32 count;
+    s32 pos;
+    s32 flag;
+    s32 n;
+    u8 *buf;
+    u8 *pk;
+    u8 *q;
+    u8 *e;
+    s32 *v;
+    s32 y;
+    s16 al = alpha;
+
+    num = *(s16 *)(p + 8);
+    if (num == 0) {
+        return;
+    }
+    size = *(s16 *)(p + 4) * *(s16 *)(p + 6);
+    st0[0] = 0.0f;
+    st0[1] = 0.0f;
+    st1[0] = 1.0f;
+    st1[1] = 0.0f;
+    st1[2] = 1.0f;
+    st0[2] = 1.0f;
+    r = ((u32)c1 & 0xFF) << 16;
+    g = ((u32)c1 & 0xFF00) << 8;
+    b = (u32)c1 & 0xFF0000;
+    a = ((u32)c1 & 0xFF000000) >> 8;
+    t = size * rate / 256;
+    dr = (s32)(r - (((u32)c0 & 0xFF) << 16));
+    dg = (s32)(g - (((u32)c0 & 0xFF00) << 8));
+    db = (s32)(b - ((u32)c0 & 0xFF0000));
+    da = (s32)(a - (((u32)c0 & 0xFF000000) >> 8));
+    dr /= size;
+    dg /= size;
+    db /= size;
+    da /= size;
+    if (t <= -size || t >= size) {
+        return;
+    }
+    if (t < 0) {
+        count = num + t;
+        if (count < 2) {
+            return;
+        }
+        pos = *(s16 *)(p + 0xA) - t;
+    } else {
+        count = num - t;
+        if (count < 2) {
+            return;
+        }
+        pos = *(s16 *)(p + 0xA);
+    }
+    q = (u8 *)func_002BB5F8(0x1800);
+    flag = 0;
+    buf = q;
+    *(u64 *)(buf + 0x8) = 0;
+    *(u64 *)(buf + 0x0) = 0x70000002;
+    *(u64 *)(buf + 0x10) = 0x1026400000008001UL;
+    *(u64 *)(buf + 0x18) = 0xE;
+    *(s16 *)(buf + 0x20) = al;
+    *(s16 *)(buf + 0x34) = al >> 8;
+    *(u64 *)(buf + 0x28) = 0x42;
+    func_0031D4C8(0, 0);
+    func_0031E940(D_00404BDC, (s32)buf | 0x80000000);
+    func_002BDEE0(m);
+    func_00320210(m, D_004051C0, m);
+    func_00320210(m, D_00405200, m);
+    total = *(s16 *)(p + 4) * *(s16 *)(p + 6);
+loop:
+    if (count > 0) {
+        n = count - 16;
+        count = n;
+        if (n > 0) {
+            n = 16;
+        } else {
+            n += 16;
+        }
+        pk = (count & 0x10) ? buf + 0x800 : buf + 0x1000;
+        *(u64 *)(pk + 0x0) = n * 4 + 0x70000001;
+        *(u64 *)(pk + 0x10) = (n * 2) | 0x8000 | ((u64)0x8098 << 46);
+        *(u64 *)(pk + 0x18) = 0x41;
+        *(u64 *)(pk + 0x8) = 0;
+        q = pk + 0x20;
+        for (i = 0; i < n; i++) {
+            e = *(u8 **)(p + 0x1C) + (pos % total) * 32;
+            ((s32 *)q)[0] = 0;
+            ((s32 *)q)[1] = 0;
+            ((s32 *)q)[2] = 0;
+            ((s32 *)q)[3] = 0;
+            ((s32 *)q)[8] = r >> 16;
+            ((s32 *)q)[9] = g >> 16;
+            ((s32 *)q)[10] = b >> 16;
+            ((s32 *)q)[11] = a >> 16;
+            r -= dr;
+            g -= dg;
+            b -= db;
+            a -= da;
+            v = ProjectVtx((s32 *)(q + 0x10), m, e);
+            if (v[3] >= 2 && (y = v[1], 1) && (u32)(v[0] - 0x5000) <= 0x6000 && (u32)(y - 0x5000) <= 0x6000) {
+                if (flag != 0) {
+                    v[3] = 0;
+                } else {
+                    v[3] = 0x8000;
+                }
+                flag = 1;
+            } else {
+                flag = 0;
+                v[3] = 0x8000;
+            }
+            v = ProjectVtx((s32 *)(q + 0x30), m, e + 0x10);
+            if (v[3] >= 2 && (y = v[1], 1) && (u32)(v[0] - 0x5000) <= 0x6000 && (u32)(y - 0x5000) <= 0x6000) {
+                if (flag != 0) {
+                    v[3] = 0;
+                } else {
+                    v[3] = 0x8000;
+                }
+                flag = 1;
+            } else {
+                flag = 0;
+                v[3] = 0x8000;
+            }
+            q += 0x40;
+            pos++;
+        }
+        func_0031D4C8(0, 0);
+        func_0031E940(D_00404BDC, (s32)pk | 0x80000000);
+        D_00577270[0] += n;
+        D_00577270[3] += n;
+        goto loop;
+    }
+    func_0031D4C8(0, 0);
+    func_002BB730(0x1800);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002AD7E0);
 
