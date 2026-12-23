@@ -47837,7 +47837,11 @@ s32 func_00181310(s32 p, u32 a, u32 b) {
     return ((s32 (*)(s32, s32, u64))func_00181130)(p, 3, (u64)a | ((u64)b << 16));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00181340);
+s32 func_00181340(s32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
+    u64 x = (u64)b | ((u64)f << 32);
+    u64 y = ((u64)d << 16) | ((u64)c << 8);
+    return ((s32 (*)(s32, s32, u64))func_00181130)(a, 1, (x | y) | ((u64)e << 24));
+}
 
 s32 func_00181390(s32 p, u32 a, u32 b, u32 c) {
     return ((s32 (*)(s32, s32, u64))func_00181130)(p, 5, ((u64)a | ((u64)b << 16)) | ((u64)c << 32));
