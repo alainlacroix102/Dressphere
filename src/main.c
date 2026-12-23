@@ -58000,7 +58000,21 @@ void func_001A94B0(s32 arg0) {
     func_0019F1F8(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A94D8);
+void func_001A94D8(s32 a) {
+    u8 *p = (u8 *)a;
+    *(s32 *)p = 0x20002;
+        *(void **)(p + 4) = (void *)func_001A94B0;
+    *(void **)(p + 0xC) = (void *)func_001A9748;
+    *(s32 *)(p + 8) = 0;
+    *(s32 *)(p + 0x10) = 0;
+    *(u64 *)(p + 0x28) = 0;
+    *(u64 *)(p + 0x20) = 0;
+    *(u64 *)(p + 0x18) = 0;
+    *(s32 *)(p + 0x30) = 0;
+    *(s32 *)(p + 0x34) = 0;
+    *(s32 *)(p + 0x38) = 0;
+    *(s32 *)(p + 0x3C) = -1;
+}
 
 void func_001A9528(u8 *p) {
     if (*(s32 *)(p + 0x10) & 1) { if (*(s32 *)(p + 0x38)) { func_0019F1F8(*(s32 *)(p + 0x38));
