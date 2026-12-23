@@ -40232,7 +40232,24 @@ void func_0016D2A8(s32 *p, s32 a, u64 x) {
     p[0] = (s32)(0xFFFFFFFF & x);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0016D2D8);
+extern void t_0016D2A8(s32, s32, u64) __asm__("func_0016D2A8");
+
+void func_0016D2D8(s32 a, s32 b0, s32 c0, s32 d0, s32 e) {
+    u32 b = b0, c = c0, d = d0;
+    u64 v;
+    if (e == 0) {
+        {
+            u64 x = (u64)c << 48;
+            u64 y = (u64)d << 24;
+            x |= (u64)d << 56;
+            y |= (u64)b << 32;
+            v = y | x;
+        }
+    } else {
+        v = ((u64)d << 56) | ((u64)c << 48) | ((u64)b << 32);
+    }
+    t_0016D2A8(a, 0x50, v);
+}
 
 void func_0016D328(s32 arg0, u64 arg1, u64 arg2, u64 arg3) {
     func_0016D2A8(arg0, 0x51, (arg1 << 59) | (arg3 << 48) | (arg2 << 32));
