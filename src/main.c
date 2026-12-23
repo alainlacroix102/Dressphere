@@ -13571,7 +13571,108 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0012BF18);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0012BF80);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012BFE0);
+/* func_0012BFE0: matching draft */
+extern s32 D_0049B4D4;
+extern s32 D_0049B4B0;
+extern u8 D_0049B4D8;
+/* 2-byte struct: keeps the triangle index in an unpromoted HImode register */
+typedef struct H_0012BFE0 { s16 s; } H_0012BFE0;
+typedef struct E_0012BFE0 {
+    u8 pad0[0x10];
+    f32 pos[3];
+    u8 pad1C[0x24];
+    f32 x40[3];
+    u8 pad4C[4];
+    f32 vel[3];
+    u8 pad5C[0x24];
+    f32 x80;
+    f32 x84;
+    f32 x88;
+    u8 pad8C[0xEC];
+    f32 x178;
+    u8 pad17C[0x2C];
+    u64 flags;
+    u8 pad1B0[0x6A2];
+    s16 x852;
+    s32 x854;
+} E_0012BFE0;
+s32 func_0012B2D0(u8 *, f32 *, s32);
+void func_0012B1B8(s32);
+s32 func_0012A510(u8 *, s32);
+
+void func_0012BFE0(u8 *a) {
+    E_0012BFE0 *p = (E_0012BFE0 *)a;
+    f32 v[4];
+    f32 scale;
+    f32 r2;
+    s32 found;
+    H_0012BFE0 n;
+    s32 prev;
+    if (D_003596B0 == 0) {
+        p->pos[0] += p->vel[0];
+        p->pos[2] += p->vel[2];
+        p->x854 = 0xFFFE0000;
+        p->x84 = -1.0f;
+        p->x80 = 0.0f;
+        p->x88 = 0.0f;
+        p->x178 = 0.0f;
+        return;
+    }
+    scale = D_0049B458;
+    found = 0;
+    v[0] = p->x40[0] = p->pos[0] * scale;
+    v[1] = p->x40[1] = p->pos[1] * scale;
+    v[2] = p->x40[2] = p->pos[2] * scale;
+    if (func_0011D510() != 0 && ((s32)(p->flags >> 41) & 1)) {
+        found = 1;
+        p->x852 = -1;
+    }
+    n.s = p->x852;
+    if (p->x852 == -1) p->x852 = n.s = func_0012A808(v);
+    prev = n.s;
+    v[1] = 0.0f;
+    v[0] += p->vel[0] * scale;
+    v[2] += p->vel[2] * scale;
+    if (prev == -1) {
+        if (found) {
+            p->pos[0] += p->vel[0];
+            p->pos[2] += p->vel[2];
+        } else {
+            p->pos[0] += p->vel[0] * 10.0f;
+            p->pos[2] += p->vel[2] * 10.0f;
+        }
+        return;
+    }
+    if (!found) {
+        s32 i;
+        D_0049B4D4 = 0;
+        i = 0;
+        while (1) {
+            if (i >= 4) return;
+            D_0049B4B0 = 0;
+            D_0049B4D8 = 0;
+            if (func_0012B2D0(a, v, p->x852) == 0 || (func_0011D510() != 0 && ((s32)(p->flags >> 41) & 1))) {
+                goto fail;
+            }
+            if (p->x852 != -1) func_0012B9D0(p->x40, v);
+            p->x852 = prev;
+            i++;
+        }
+    fail:
+        ((void (*)(u8 *, f32 *))func_0012B1B8)(a, v);
+        *(u16 *)&n = *(u16 *)&p->x852;
+    }
+    if (n.s != -1 && D_003596B0 != 0) {
+        p->x854 = *(s32 *)(n.s * 16 + D_003596B0 + 0xC);
+    } else {
+        p->x854 = 0xFFFE0000;
+    }
+    func_0012A510(a + 0x80, n.s);
+    r2 = func_0012A580(v, p->x852);
+    p->x178 = r2 / scale;
+    p->pos[0] = v[0] / scale;
+    p->pos[2] = v[2] / scale;
+}
 
 f32 func_0012C2B0(f32 *a, f32 *b) {
     f32 d[4];
