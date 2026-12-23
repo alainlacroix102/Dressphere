@@ -64590,9 +64590,37 @@ void func_001BA100(u32 arg0, s32 arg1) {
     if (arg0 < 3) D_003670B0[arg0 * 0x1C0 + 0xC1] = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BA128);
+void func_001BA128(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
+    if ((u32)a < 3) {
+        u8 *p = D_003670B0 + a * 0x1C0;
+        u8 *s;
+        u8 *t;
+        *(f32 *)(p + 0x80) = b;
+        *(f32 *)(p + 0x84) = c;
+        *(f32 *)(p + 0x88) = d;
+        *(f32 *)(p + 0x8C) = e;
+        t = p + 0x40;
+        s = p + 0x80;
+        __asm__ volatile("lq $8,0x0(%0)\n\tsq $8,0x0(%1)" : : "r"(s), "r"(t) : "$8", "memory");
+        *(s32 *)(p + 0xC4) = f;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BA190);
+void func_001BA190(s32 a, s32 b, s32 c, s32 d, s32 e) {
+    if ((u32)a < 3) {
+        u8 *p = D_003670B0 + a * 0x1C0;
+        u8 *s;
+        u8 *t;
+        *(f32 *)(p + 0x90) = b;
+        *(f32 *)(p + 0x94) = c;
+        *(f32 *)(p + 0x98) = d;
+        *(f32 *)(p + 0x9C) = e;
+        t = p + 0x50;
+        s = p + 0x90;
+        __asm__ volatile("lq $8,0x0(%0)\n\tsq $8,0x0(%1)" : : "r"(s), "r"(t) : "$8", "memory");
+    }
+}
+__asm__(".balign 8");
 
 s32 func_001BA1F8(s32 *a, s32 *b, s32 *c, s32 *d) {
     if (a) *a = *(f32 *)(D_003675F0 + 0x40);
