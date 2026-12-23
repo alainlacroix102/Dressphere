@@ -4490,7 +4490,7 @@ u8 *func_001C5200(u8);
 s32 func_001C5250(s32);
 u8 *func_001C5270(u8);
 u8 func_001C5298(u8);
-u8 func_001C52C8(u8, s32);
+s32 func_001C52C8(s32, s32);
 s32 func_001C5318(u8);
 u8 *func_001C5360(s32, s32 *);
 s32 func_001C53A0(s32, u8 *, s32);
