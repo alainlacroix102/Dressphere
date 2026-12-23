@@ -33,12 +33,14 @@ check: $(ROM)
 	  { echo "MISMATCH: $(ROM) differs from $(BASEROM)"; exit 1; }
 
 NONMATCH := $(shell find asm/nonmatchings -name '*.s' 2>/dev/null)
-$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc tools/fix_cc_asm.py config/align_jumps.txt
+$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc tools/fix_cc_asm.py config/align_jumps.txt tools/splice_eh.py config/eh_functions.txt
 
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CPP) $(CPPFLAGS) $< -o $(BUILD)/$*.i
 	$(CC1) $(CC1FLAGS) $(BUILD)/$*.i -o $(BUILD)/$*.s
+	$(CC1) $(CC1FLAGS) -fexceptions $(BUILD)/$*.i -o $(BUILD)/$*.eh.s >/dev/null 2>&1
+	python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.eh.s config/eh_functions.txt
 	python3 tools/fix_cc_asm.py $(BUILD)/$*.s
 	$(AS) $(ASFLAGS) $(BUILD)/$*.s -o $@
 

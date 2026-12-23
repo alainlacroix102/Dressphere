@@ -188938,7 +188938,94 @@ s32 func_00335F98(void) {
     return ((s32 (*)(void))D_00476220)() + 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00335FC0);
+// MATCH (all 3 block functions, 182/182) only with cc1 -fexceptions; test: python3 cmpall.py best.c
+
+typedef struct {
+    void *handler_label;
+    void **dynamic_handler_chain;
+    void *info;
+    void *table_index;
+} EH_00335FC0;
+
+void func_00335FC0(void) __attribute__((noreturn));
+
+void func_00335FC0(void) {
+    EH_00335FC0 *eh = ((EH_00335FC0 *(*)(void))D_00476220)();
+    void ***dhc = &eh->dynamic_handler_chain;
+    void (*func)(void *, int);
+    void *arg;
+    void ***cleanup;
+
+    cleanup = (void ***)&(*dhc)[1];
+    if (cleanup[0]) {
+        double store[200];
+        void **buf = (void **)store;
+        buf[1] = 0;
+        buf[0] = (*dhc);
+        if (!__builtin_setjmp(&buf[2])) {
+            *dhc = buf;
+            while (cleanup[0]) {
+                func = (void (*)(void *, int))cleanup[0][1];
+                arg = (void *)cleanup[0][2];
+                cleanup[0] = (void **)cleanup[0][0];
+                (*func)(arg, 2);
+            }
+            *dhc = buf[0];
+        } else {
+            func_00335E00();
+        }
+    }
+    if (!eh->info || !(*dhc)[0]) func_00335E00();
+    {
+        void *jmpbuf = &(*dhc)[2];
+        *dhc = (void **)(*dhc)[0];
+        __builtin_longjmp(jmpbuf, 1);
+    }
+}
+
+void func_0033613C(void) {
+    EH_00335FC0 *eh = ((EH_00335FC0 *(*)(void))D_00476220)();
+    void ***dhc = &eh->dynamic_handler_chain;
+    void (*func)(void *, int);
+    void *arg;
+    void ***cleanup;
+
+    cleanup = (void ***)&(*dhc)[1];
+    if (cleanup[0]) {
+        double store[200];
+        void **buf = (void **)store;
+        buf[1] = 0;
+        buf[0] = (*dhc);
+        if (!__builtin_setjmp(&buf[2])) {
+            *dhc = buf;
+            while (cleanup[0]) {
+                func = (void (*)(void *, int))cleanup[0][1];
+                arg = (void *)cleanup[0][2];
+                cleanup[0] = (void **)cleanup[0][0];
+                (*func)(arg, 2);
+            }
+            *dhc = buf[0];
+        } else {
+            func_00335E00();
+        }
+    }
+    *dhc = (void **)(*dhc)[0];
+    func_00335FC0();
+}
+
+typedef struct {
+    void *(*match_function)(void *, void *, void *);
+} EhInfo_00336250;
+
+s32 func_00336250(void *rtime) {
+    void *info;
+    void *(*matcher)(void *, void *, void *);
+
+    info = *((void **(*)(void))func_00335EE0)();
+    matcher = ((EhInfo_00336250 *)info)->match_function;
+    if (!matcher) return 0;
+    return matcher(info, rtime, 0) != 0;
+}
 
 s32 func_00336298(void *arg0) {
     return *(s16 *)((u8 *)arg0 + 0x6);
@@ -189187,9 +189274,56 @@ void *func_00336668(EH_00336668 *eh, u8 *pc, FS_00336668 *my_udata, FS_00336668 
     return handler;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00336998);
+// MATCH only with cc1 -fexceptions (test: python3 wip/_agent/func_00336998/tryexc.py best.c); 51 diffs without (eh_return stub placement)
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00336B78);
+
+
+
+void func_00336998(void) {
+    EH_00336668 *eh = ((EH_00336668 *(*)(void))D_00476220)();
+    void *pc, *handler;
+    FS_00336668 ustruct;
+    FS_00336668 *udata = &ustruct;
+    FS_00336668 my_ustruct;
+    FS_00336668 *my_udata = &my_ustruct;
+
+    if (!eh->info) func_00335E00();
+label:
+    udata = ((FS_00336668 *(*)(void *, FS_00336668 *))func_0033AEE8)(&&label, udata);
+    if (!udata) func_00335E00();
+    __builtin_unwind_init();
+    udata->cfa = __builtin_dwarf_cfa();
+    __builtin_memcpy(my_udata, udata, sizeof(*udata));
+    pc = (char *)__builtin_extract_return_addr(__builtin_return_address(0)) - 1;
+    handler = func_00336668(eh, pc, my_udata, &udata);
+    __builtin_eh_return((void *)eh, udata->cfa - my_udata->cfa, handler);
+}
+
+// MATCH only with cc1 -fexceptions (test: python3 wip/_agent/func_00336998/tryexc.py best.c)
+
+
+
+
+void func_00336B78(void *index) {
+    EH_00336668 *eh = ((EH_00336668 *(*)(void))D_00476220)();
+    void *pc, *handler;
+    FS_00336668 ustruct;
+    FS_00336668 *udata = &ustruct;
+    FS_00336668 my_ustruct;
+    FS_00336668 *my_udata = &my_ustruct;
+
+    if (!eh->info) func_00335E00();
+    eh->table_index = index;
+label:
+    udata = ((FS_00336668 *(*)(void *, FS_00336668 *))func_0033AEE8)(&&label, udata);
+    if (!udata) func_00335E00();
+    __builtin_unwind_init();
+    udata->cfa = __builtin_dwarf_cfa();
+    __builtin_memcpy(my_udata, udata, sizeof(*udata));
+    pc = (char *)__builtin_extract_return_addr(__builtin_return_address(0)) - 1;
+    handler = func_00336668(eh, pc, my_udata, &udata);
+    __builtin_eh_return((void *)eh, udata->cfa - my_udata->cfa, handler);
+}
 
 void func_00336D60(s32 code) {
     func_003355D8();
@@ -191060,7 +191194,12 @@ INCLUDE_ASM("asm/nonmatchings/main", func_0033B2E8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033B360);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033B488);
+// MATCH only with cc1 -fexceptions (test: python3 wip/_agent/func_00336998/tryexc.py exc_big1.c)
+
+s32 func_0033B488(u8 *p, s32 flags) {
+    *(u8 **)(p + 4) = D_0048F438;
+    if (flags & 1) ((void (*)(u8 *))func_0033B2E8)(p);
+}
 
 typedef struct { char *name; } Ti_0033B4B8;
 

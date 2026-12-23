@@ -1,0 +1,7 @@
+# Built with cc1 -fexceptions and spliced into the normal build (tools/splice_eh.py).
+func_00335FC0
+func_0033613C
+func_00336250
+func_00336998
+func_00336B78
+func_0033B488
