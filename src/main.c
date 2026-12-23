@@ -35655,7 +35655,19 @@ void func_0015CA40(void) {
     func_0015C478(-1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0015CA60);
+extern u8 D_0047D148[];
+
+void func_0015CA60(s32 a, s32 b, void *c, s32 d) {
+    u8 x, y, z, w;
+
+    x = d;
+    z = (u32)d >> 16;
+    w = (u32)d >> 24;
+    y = (u32)d >> 8;
+    ((void (*)(void))func_00220608)();
+    func_002207C0((s32)D_0047D148, c, w, z, y, x);
+}
+__asm__(".balign 8");
 
 void func_0015CAE0(void) {
     func_00220608(0x180, 0x104);
