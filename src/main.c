@@ -136725,7 +136725,12 @@ void func_0028F458(u8 *a, s32 x, u8 *b) {
     func_002BDF68((s32)D_005569F0, (s32)q);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0028F4F0);
+void func_0028F4F0(u8 *a, u8 *b) {
+    u8 *p = a + (**(s32 **)(b + 0xC) + 0xA0);
+    func_002BDF68((s32)p, (s32)D_00556620);
+    func_002BE0A8((s32)p, (s32)p);
+    __asm__ volatile ("sqc2 $vf0, 0x30(%0)" : : "r" (p) : "memory");
+}
 
 void func_0028F540(u8 *a, s32 x, u8 *b) {
     u8 *q = a + (*(s32 *)*(u8 **)(b + 0xC) + 0xA0);
@@ -150266,14 +150271,22 @@ void func_002BC768(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BC798);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BC7C8);
+extern void func_20835E0(s32);
+void func_002BC7C8(s32 a) {
+    s8 *d = (s8 *)D_005892A0;
+    if (d[0x10] && d[0x47]) func_20835E0(a);
+}
 
 void func_002BC7F8(void) {
     u8 *p = D_005892A0;
     if (*(s8 *)(p + 0x10) != 0 && *(s8 *)(p + 0x47) != 0) func_2083738();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BC828);
+extern void func_2083800(s32);
+void func_002BC828(s32 a) {
+    s8 *d = (s8 *)D_005892A0;
+    if (d[0x10] && d[0x47]) func_2083800(a);
+}
 
 s32 func_002BC858(s32 a, s32 b) {
     s8 *p = (s8 *)D_005892A0;
@@ -150769,13 +150782,30 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002BDE30);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BDE88);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BDEE0);
+void func_002BDEE0(void *m) {
+    s32 one = 0x3F800000;
+    __asm__ volatile ("sq $0, 0x0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)" : : "r" (m) : "memory");
+    ((s32 *)m)[5] = one;
+    ((s32 *)m)[10] = one;
+    ((s32 *)m)[15] = one;
+    ((s32 *)m)[0] = one;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BDF08);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BDF30);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BDF68);
+void func_002BDF68(s32 d, s32 s) {
+    u128 a, b, c, e;
+    b = ((u128 *)s)[1];
+    c = ((u128 *)s)[2];
+    e = ((u128 *)s)[3];
+    a = ((u128 *)s)[0];
+    ((u128 *)d)[1] = b;
+    ((u128 *)d)[2] = c;
+    ((u128 *)d)[3] = e;
+    ((u128 *)d)[0] = a;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BDF90);
 
