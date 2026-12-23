@@ -94504,7 +94504,15 @@ s64 *func_0020D138(s64 *arg0, s64 arg1) {
     return arg0 + 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0020D150);
+s32 func_0020D150(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+    s64 *p = (s64 *)a;
+    u64 v = (u64)b | ((u64)f << 32);
+    v |= ((u64)d << 16) | ((u64)c << 8);
+    v |= ((u64)e << 24);
+    p[0] = v;
+    p[1] = 1;
+    return a + 0x10;
+}
 
 s32 *func_0020D188(s32 *arg0, s32 arg1, s32 arg2) {
     arg0[0] = arg1 * 16 + 8;
