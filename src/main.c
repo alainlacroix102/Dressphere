@@ -96734,7 +96734,9 @@ void func_00214EB8(s32 a, s32 b, s32 c, s32 d) {
     D_0051BE74 = ((s32 (*)(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))func_00214A90)(D_0051BE74, a, b, 1, D_0037C344, c, d, 0x3580, 0x3670, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00214F18);
+void func_00214F18(s32 a, s32 b, s32 c, s32 d, s32 e) {
+    D_0051BE74 = func_00214160(D_0051BE74, a, b, 1, D_0037C344, c, d, 0x3580, 0x3670, 0, -1, -1, -1, e);
+}
 
 void func_00214F90(s32 a, s32 b, s32 c, s32 d, s32 e) {
     D_0051BE74 = ((s32 (*)(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))func_00214A90)(D_0051BE74, a, b, c, D_0037C344, d, e, 0x3E00, 0x2EC8, 0);
@@ -106844,7 +106846,17 @@ s32 func_00231438(void) {
     return D_0053F490;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00231448);
+extern u8 D_0053F49A[];
+extern u8 D_0053F4A2[];
+s32 func_00231448(s32 k) {
+    switch (k) {
+    case 2: return D_0053F498[0];
+    case 3: return D_0053F49A[0];
+    case 0: return D_0053F4A0[0];
+    case 1: return D_0053F4A2[0];
+    default: return 0x80;
+    }
+}
 
 void func_002314C0(s32 arg0) {
     D_0053F494 = arg0;
@@ -113412,7 +113424,21 @@ void func_00242088(u8 *p) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00242170);
+typedef struct T242170 { u8 pad0[8]; s32 x8; s32 xC; void *x10; s32 x14; s32 x18; s32 x1C; u8 pad20[0x1E]; u8 x3E; u8 pad3F[0x1D]; s32 x5C; } T242170;
+extern T242170 *D_00541408_242170 __asm__("D_00541408");
+u8 *func_00242170(s32 a) {
+    T242170 *p = (T242170 *)func_00236E20();
+    D_00541408_242170 = p;
+    p->x10 = func_00242088;
+    p->x8 = 0;
+    p->xC = 0;
+    p->x3E = 4;
+    p->x14 = 0;
+    p->x1C = 0;
+    p->x5C = a;
+    func_00236DF0((u8 *)p);
+    return (u8 *)p;
+}
 
 void func_002421E0(void) {
     u8 *p = (u8 *)D_00541408;
@@ -132304,7 +132330,22 @@ void func_0027EBE0(u8 *a, u8 *b) {
     p[8] = 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0027EC20);
+void func_0027EC20(u8 *a, u8 *bp, u8 *c) {
+    s32 *b = (s32 *)bp;
+    s32 *e = *(s32 **)(c + 0xC);
+    s32 *q = (s32 *)(a + (e[0] + 0xA0));
+    if (b[0] == *(s32 *)(a + 0xC)) {
+        s32 v = (s32)(a + (e[1] + 0xA0));
+        s32 k = b[1];
+        q[0] = v;
+        if (k == 0xFFFF) {
+            q[1] = 0;
+        } else {
+            s32 t = *(s32 *)(*(u8 **)&D_00556614 + 0x24) + k * 4;
+            if (t != q[1]) func_002730A0(q, t);
+        }
+    }
+}
 
 void func_0027EC98(u8 *a, u8 *b, u8 *c) {
     struct S_0027EC98 s;
