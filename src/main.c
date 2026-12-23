@@ -159429,9 +159429,27 @@ s32 func_002FD668(s32 id, s32 handle) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FD760);
+s32 func_002FD760(s32 i, s32 v) {
+    u8 *p = (u8 *)D_0046C7B0;
+    u8 *e;
+    if (p == 0) return 0;
+    e = p + i * 0x38;
+    if (*(s16 *)(e + 0x42C6) != -1) {
+        *(s16 *)(e + 0x42CC) = v;
+        return 1;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FD7A8);
+typedef struct { u8 p0[2]; s16 a; u8 pad[0x14]; s32 d; u8 pad2[0x38 - 0x1C]; } E_2FD7A8;
+typedef struct { u8 pad[0x42C4]; E_2FD7A8 e[1]; } S_2FD7A8;
+s32 func_002FD7A8(s32 i, s32 v) {
+    S_2FD7A8 *p = (S_2FD7A8 *)D_0046C7B0;
+    if (p == 0) return 0;
+    if (p->e[i].a != -1) {
+        p->e[i].d = v;
+        return 1;
+    }
+}
 
 s32 func_002FD7F0(s32 i, s32 j, s32 v) {
     s32 t = D_0046C7B0;
