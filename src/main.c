@@ -161334,7 +161334,19 @@ s32 func_003069C0(s32 a) {
 }
 __asm__(".balign 8");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00306A10);
+typedef struct { u8 pad[4]; s16 x4; s16 x6; s16 x8; u8 padA[6]; } E_00306A10;
+typedef struct { u8 pad[0x404C]; E_00306A10 e[3][3]; } S_00306A10;
+s32 func_00306A10(s32 a, s32 b, s32 c) {
+    E_00306A10 *e = &((S_00306A10 *)D_0046C7B0)->e[a % 3][a / 3];
+    if (e->x8 != -1) {
+        *(s32 *)b = e->x4;
+        *(s32 *)c = e->x6;
+        return 1;
+    }
+    *(s32 *)b = 0;
+    *(s32 *)c = 0;
+    return 0;
+}
 
 s32 func_00306A80(s32 a0, s32 a1, s32 a2) {
     s32 i;
@@ -161397,7 +161409,14 @@ s32 func_00306B90(s32 a) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00306C78);
+s32 func_00306C78(s32 a) {
+    switch (a) {
+    case 0: return *(s32 *)((u8 *)D_0046C7B0 + 0x8000 + 0x2D54);
+    case 1: return *(s32 *)((u8 *)D_0046C7B0 + 0x8000 + 0x2D50);
+    }
+    return 0;
+}
+__asm__(".balign 8");
 
 s32 func_00306CC0(s32 arg0) {
     if (arg0 == -1 || D_0046C7B0 == 0) return -1;
