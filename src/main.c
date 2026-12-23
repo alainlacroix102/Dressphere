@@ -183475,7 +183475,10 @@ s32 func_00346F48(s32 arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00346F78);
+u8 *func_00346F78(void) {
+    u8 *r = ((u8 *(*)(u8 *))func_00346F38)(D_0047785C);
+    return r;
+}
 
 s64 func_00346FA0(s32 *r, s32 a, s32 b, s32 c) {
     s64 ret;
@@ -183484,7 +183487,18 @@ s64 func_00346FA0(s32 *r, s32 a, s32 b, s32 c) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00347000);
+s32 func_00347000(s32 r, s32 *pwc, char *s, s32 n, s32 *state) {
+    s32 dummy;
+    if (pwc == 0) pwc = &dummy;
+    if (s == 0) goto zero;
+    if (n != 0) goto work;
+    return -1;
+zero:
+    return 0;
+work:
+    *pwc = *(u8 *)s;
+    return *(u8 *)s != 0;
+}
 
 u8 *func_00347040(u8 *r, s32 k) {
     s32 x;
@@ -184637,13 +184651,33 @@ s32 func_00349BC0(s32 cause) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349C28);
+s32 _iEnableIntc(s32);
+s32 func_00349C28(s32 a) {
+    s32 r = _iEnableIntc(a);
+    __asm__ volatile ("sync");
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349C48);
+s32 _iDisableIntc(s32);
+s32 func_00349C48(s32 a) {
+    s32 r = _iDisableIntc(a);
+    __asm__ volatile ("sync");
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349C68);
+s32 _iEnableDmac(s32);
+s32 func_00349C68(s32 a) {
+    s32 r = _iEnableDmac(a);
+    __asm__ volatile ("sync");
+    return r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349C88);
+s32 _iDisableDmac(s32);
+s32 func_00349C88(s32 a) {
+    s32 r = _iDisableDmac(a);
+    __asm__ volatile ("sync");
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00349CA8);
 
@@ -185537,9 +185571,13 @@ s32 func_0034B508(s32 arg0, s32 arg1) {
     return old;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034B520);
+typedef struct { s32 a; s32 b; } Ent_0034B520;
+void func_0034B520(s32 i, s32 a, s32 b) {
+    Ent_0034B520 *e = (Ent_0034B520 *)(i * 8); if (i < 0) i = D_005BC064; else i = D_005BC06C; e = (Ent_0034B520 *)((s32)e + i); e->a = a; e->b = b; }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034B550);
+typedef struct { s32 a; s32 b; } Ent_0034B550;
+void func_0034B550(s32 i) {
+    Ent_0034B550 *e = (Ent_0034B550 *)(i * 8); if (i < 0) i = D_005BC064; else i = D_005BC06C; e = (Ent_0034B550 *)((s32)e + i); e->a = 0; }
 
 s32 func_0034B578(s32 cid, u32 mode, SifHdr *pkt, u32 pktsize, s32 src, s32 dest, s32 size) {
     s32 n;
