@@ -125471,7 +125471,22 @@ void func_0025E6B8(void *o, s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025E720);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025E788);
+void func_0025E788(void *o, s32 a) {
+    f32 *m = o;
+    f32 s, c;
+    s = D_00405C20[((u32)a >> 4) & 0xFFF];
+    c = D_00405C20[((u32)(a + 0x4000) >> 4) & 0xFFF];
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(m) : "memory");
+    __asm__ volatile("sq $0, 0x10(%0)" : : "r"(m) : "memory");
+    __asm__ volatile("sq $0, 0x20(%0)" : : "r"(m) : "memory");
+    __asm__ volatile("sq $0, 0x30(%0)" : : "r"(m) : "memory");
+    m[0] = c;
+    m[1] = s;
+    m[10] = 1.0f;
+    m[5] = c;
+    m[15] = 1.0f;
+    m[4] = -s;
+}
 
 void func_0025E7F0(void *out, s32 *arg) {
     f32 a[4][4];
