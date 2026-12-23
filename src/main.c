@@ -3668,7 +3668,21 @@ void func_00109640(u8 *a, s32 b) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00109DB0);
+void func_00109DB0(u8 *a, u8 *b, s32 c) {
+    f32 *v;
+    f32 z;
+
+    *(u8 **)(a + 0x1B4) = b;
+    if (b) *(s32 *)(a + 0x1D4) = *(s32 *)(b + 0x1A8);
+    else *(s32 *)(a + 0x1D4) = -1;
+    z = 0.0f;
+    v = (f32 *)(a + 0x1C0);
+    v[2] = z;
+    v[1] = z;
+    *(s32 *)(a + 0x1B8) = c;
+    v[0] = z;
+    *(f32 *)(a + 0x1CC) = 1.0f;
+}
 
 void func_00109DF0(u8 *p, u8 *q, s32 c, f32 x, f32 y, f32 z) {
     u8 *r;
@@ -25850,7 +25864,14 @@ u8 *func_00147978(void) {
     return func_00148118() + 0x3C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00147998);
+s32 func_00147998(s32 a) {
+    u8 *p = ((u8 *(*)(void))func_00148118)();
+    s32 v = (*(u32 *)(p + 0x34) >> 10) & 7;
+    s16 x;
+    if (v >= 0) x = v < 6 ? v : 5; else x = 0;
+    return x;
+}
+__asm__(".balign 8");
 
 s32 func_001479E0(u8 *s) {
     s32 n = 0;
@@ -56222,7 +56243,15 @@ void func_0019BF20(u8 *data, s32 count, s32 mode) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0019C130);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019C490);
+typedef struct { s32 a,b,c,d; } Q_19C490;
+typedef struct { u8 pad[0x60]; Q_19C490 q[0x40]; } E_19C490;
+typedef struct { u8 pad[0x10]; E_19C490 e[1]; } H_19C490;
+void func_0019C490(s32 base, s32 src, s32 n) {
+    Q_19C490 *s = (Q_19C490 *)src;
+    s32 i;
+    {Q_19C490 *d = ((H_19C490 *)base)->e[n].q;
+ for (i = 0; i < 0x40; i++) { d[i].a = s[i].a; d[i].b = s[i].b; d[i].c = s[i].c; d[i].d = s[i].d; }}
+}
 
 void func_0019C4E0(s32 base, s32 src, s32 slot, s32 csa) {
     s32 off;
@@ -99589,7 +99618,9 @@ void func_00214CE8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     func_00214A90(a0, a1, a2, 1, 0x1B34000, a3 + 0x32, a4, 0x2F00, 0x3640, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00214D28);
+s32 func_00214D28(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i) {
+    return func_00214160(a,b,c,1,0x1B34000,d + 0x32,e,0x2F00,0x3640,0,f,g,h,i);
+}
 
 void func_00214D80(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00214B18(arg0, arg1, D_0037C340, arg2, arg3, 0x3D40, 0x2EA8);
