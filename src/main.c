@@ -70694,7 +70694,19 @@ void func_001CF670(void) {
     p[0x1BA0] = (p[0x1BA0] + 1) & 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CF690);
+s32 func_001CF690(void) {
+    s32 r = 0;
+    switch (((s32 (*)(void))func_0031C688)()) {
+    case 1:
+        break;
+    default:
+        r = 1;
+        break;
+    case 6:
+        break;
+    }
+    return r;
+}
 
 s32 func_001CF6D0(void) {
     return D_0036C470 ? 0 : -1;
