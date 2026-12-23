@@ -140157,7 +140157,107 @@ u8 *func_002A7F30(u8 *p, u8 *s) {
     return s;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A8058);
+/* MATCH: try_c 1/1, relocation symbols and callees checked */
+extern s16 D_003842B0[];
+extern s16 D_003842C0[];
+extern s16 D_003842D8[];
+
+void func_002A8058(s32 a) {
+    s8 d[16];
+    s32 h;
+    s32 x;
+    u8 *buf;
+    u8 *cst;
+    u64 *tex;
+    s32 *p;
+    s32 n;
+    s32 i;
+    s32 v;
+    s32 q;
+    s32 z;
+    s32 fade;
+    s32 col;
+    s32 xpos;
+    f32 t;
+    h = func_002F6F38();
+    tex = (u64 *)func_002BCFF8(h, 2, 0);
+    func_002DF988((s32 *)tex, 1);
+    func_002DFC70(func_002BCFF8(h, 3, 0), 1);
+    buf = (u8 *)func_002BB5F8(0x1000);
+    t = (f32)a / 30.0f;
+    if (t >= 100.0f) t = 99.999f;
+    x = (s32)(t * 1000.0f);
+    q = x / 10000;
+    n = 0;
+    if (q) {
+        d[0] = q;
+        n = 1;
+        x -= q * D_003842B0[0];
+    }
+    for (i = 1; i < 6; i++) {
+        v = D_003842B0[i];
+        if (v) {
+            q = x / v;
+            d[n] = q;
+            x -= q * v;
+        } else {
+            d[n] = 10;
+        }
+        n++;
+    }
+    fade = a < 60;
+    *(u64 *)(buf + 0x10) = 0x4000000000000001;
+    *(u64 *)(buf + 0x18) = 0x0EEEEEEEEEEEEEEE;
+    *(u64 *)(buf + 0x20) = 0x3000D;
+    *(u64 *)(buf + 0x28) = 0x47;
+    *(u64 *)(buf + 0x30) = *tex;
+    xpos = (i - n) * 24 + 0x10;
+    *(u64 *)(buf + 0x38) = 6;
+    *(s32 *)(buf + 0x50) = 0x44;
+    *(s32 *)(buf + 0x54) = 0x80;
+    *(s32 *)(buf + 0x58) = 0x42;
+    *(u64 *)(buf + 0x40) = 1;
+    *(u64 *)(buf + 0x48) = 0x14;
+    *(u64 *)(buf + 0x60) = 0x50AB400000000000 | n;
+    *(u64 *)(buf + 0x68) = 0x43431;
+    if (fade) col = (60 - a) * 2 + 0x80;
+    else col = 0x80;
+    p = (s32 *)(buf + 0x70);
+    for (i = 0; i < n; i++) {
+        p[1] = 0x80;
+        p[2] = 0x80;
+        p[3] = 0x80;
+        p[0] = col;
+        v = d[i];
+        p[4] = D_003842C0[v];
+        p[5] = D_003842D8[v];
+        p[13] = D_003842D8[v] + 0x100;
+        p[12] = D_003842C0[v] + 0x100;
+        p[8] = (xpos << 4) + 0x7000;
+        p[9] = 0x7600;
+        z = 0x7FFFFF00;
+        p[11] = 0x8000;
+        p[16] = (xpos << 4) + 0x7180;
+        p[17] = 0x7780;
+        p[18] = z;
+        p[19] = 0x80000;
+        p += 20;
+        xpos += 0x18;
+    }
+    v = (s32)(p + 8);
+    v -= (s32)buf;
+    v /= 16;
+    cst = D_005770F0;
+    ((u64 *)p)[0] = 0x1000000000008001;
+    ((u64 *)p)[1] = 0xEEEEEEEEEE;
+    *(u128 *)(p + 4) = *(u128 *)(cst + 0x60);
+    *(u64 *)(buf + 8) = 0;
+    *(u64 *)buf = v + 0x6FFFFFFF;
+    func_0031D4C8(0, 0);
+    func_0031E940(D_00404BDC, (s32)buf + 0x80000000);
+    func_0031D4C8(0, 0);
+    func_002BB730(0x1000);
+}
 
 typedef struct { u8 pad0[0x14]; u16 h14; u8 pad16[2]; u8 b18; u8 pad19[5]; u8 b1E; u8 pad1F[0x9C]; u8 bBB; u8 *wBC; u8 padC0[0x10];
     union { s32 *p; f32 f; } pD0; u8 bD4; s8 bD5; u16 hD6; s32 wD8; f32 fDC; u8 padE0[3]; u8 bE3; union { f32 f; u16 h; } fE4, fE8, fEC; } O_002A83E0;
