@@ -185926,7 +185926,16 @@ s32 func_0034C148(u8 *cd, s32 req, s32 mode, u8 *send, s32 ssize, s32 recv, s32 
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034C338);
+s32 func_0034C338(u8 *p) {
+    u8 *q = *(u8 **)p;
+    if (q == 0) goto no;
+    if (*(s32 *)(p + 4) != *(s32 *)(q + 0x18)) goto no;
+    if (*(s32 *)(q + 0x10) & 1) goto yes;
+no:
+    return 0;
+yes:
+    return 1;
+}
 
 void func_0034C378(s32 *x, s32 a) {
     u8 *p;
