@@ -152974,7 +152974,284 @@ void func_00301B48(u8 *reach, u8 *sum) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00301E90);
+typedef struct { u8 pad[0x2030]; s8 g[64][64]; s8 n[64][64]; } Grid_00301E90;
+
+void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, u8 *arrB) {
+    s32 r;
+    s32 lo;
+    s32 hi;
+    s32 i;
+    s32 dir;
+    s32 k;
+    s32 c;
+
+    if (vert) {
+        if (r0 < r2) {
+            dir = 1;
+            lo = r0;
+            hi = r2;
+        } else {
+            lo = r2;
+            dir = -1;
+            hi = r0;
+        }
+        r = r0;
+        for (i = 0; i < abs(r2 - r0) + 1; i++) {
+            if (((Grid_00301E90 *)D_0046C7B0)->g[r][c0] == 10) {
+                if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] == 1) {
+                    k = dir;
+                    while (r + k >= lo && r + k <= hi && ((Grid_00301E90 *)D_0046C7B0)->g[r + k][c0] == 10) {
+                        ((Grid_00301E90 *)D_0046C7B0)->n[r + k][c0] = 0;
+                        k += dir;
+                        ((Grid_00301E90 *)D_0046C7B0)->n[r][c0]++;
+                    }
+                    k = 0;
+                    while (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] > 0) {
+                        if (((s8 *)arrB)[idx] != 0) {
+                            if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] >= 4) {
+                                if (((s8 *)arrB)[idx] >= 3) {
+                                    if (dir > 0) {
+                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 4, 3);
+                                    } else {
+                                        func_00302E88(r + k - 3, c0, ((s8 *)arrA)[idx] + 3, 10, 4, -3);
+                                    }
+                                    k += dir * 4;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 4;
+                                    ((s8 *)arrA)[idx] += 3;
+                                    ((s8 *)arrB)[idx] -= 3;
+                                    continue;
+                                } else if (((s8 *)arrB)[idx] < -2) {
+                                    if (dir > 0) {
+                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 4, -3);
+                                    } else {
+                                        func_00302E88(r + k - 3, c0, ((s8 *)arrA)[idx] - 3, 10, 4, 3);
+                                    }
+                                    k += dir * 4;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 4;
+                                    ((s8 *)arrA)[idx] -= 3;
+                                    ((s8 *)arrB)[idx] += 3;
+                                    continue;
+                                }
+                            }
+                            if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] >= 3) {
+                                if (((s8 *)arrB)[idx] >= 2) {
+                                    if (dir > 0) {
+                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 3, 2);
+                                    } else {
+                                        func_00302E88(r + k - 2, c0, ((s8 *)arrA)[idx] + 2, 10, 3, -2);
+                                    }
+                                    k += dir * 3;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 3;
+                                    ((s8 *)arrA)[idx] += 2;
+                                    ((s8 *)arrB)[idx] -= 2;
+                                    continue;
+                                } else if (((s8 *)arrB)[idx] < -1) {
+                                    if (dir > 0) {
+                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 3, -2);
+                                    } else {
+                                        func_00302E88(r + k - 2, c0, ((s8 *)arrA)[idx] - 2, 10, 3, 2);
+                                    }
+                                    k += dir * 3;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 3;
+                                    ((s8 *)arrA)[idx] -= 2;
+                                    ((s8 *)arrB)[idx] += 2;
+                                    continue;
+                                }
+                            }
+                            if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] >= 2) {
+                                if (((s8 *)arrB)[idx] > 0) {
+                                    if (dir > 0) {
+                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 2, 1);
+                                    } else {
+                                        func_00302E88(r + k - 1, c0, ((s8 *)arrA)[idx] + 1, 10, 2, -1);
+                                    }
+                                    k += dir * 2;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 2;
+                                    ((s8 *)arrA)[idx] += 1;
+                                    ((s8 *)arrB)[idx] -= 1;
+                                    continue;
+                                } else if (((s8 *)arrB)[idx] < 0) {
+                                    if (dir > 0) {
+                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 2, -1);
+                                    } else {
+                                        func_00302E88(r + k - 1, c0, ((s8 *)arrA)[idx] - 1, 10, 2, 1);
+                                    }
+                                    k += dir * 2;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 2;
+                                    ((s8 *)arrA)[idx] -= 1;
+                                    ((s8 *)arrB)[idx] += 1;
+                                    continue;
+                                }
+                            }
+                            func_00302E88(r + k, c0, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r + k][c0], 1, 0);
+                            k += dir;
+                            ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 1;
+                        } else {
+                            if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] >= 4) {
+                                if (dir > 0) {
+                                    func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 4, 0);
+                                } else {
+                                    func_00302E88(r + k - 3, c0, ((s8 *)arrA)[idx], 10, 4, 0);
+                                }
+                                k += dir * 4;
+                                ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 4;
+                            } else if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] >= 2) {
+                                if (dir > 0) {
+                                    func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 2, 0);
+                                } else {
+                                    func_00302E88(r + k - 1, c0, ((s8 *)arrA)[idx], 10, 2, 0);
+                                }
+                                k += dir * 2;
+                                ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 2;
+                            } else {
+                                func_00302E88(r + k, c0, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r + k][c0], 1, 0);
+                                k += dir;
+                                ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 1;
+                            }
+                        }
+                    }
+                }
+            } else if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] == 1) {
+                func_00302E88(r, c0, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c0], 1, 0);
+                ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] = 0;
+            }
+            r += dir;
+        }
+    } else {
+        if (c0 < c2) {
+            dir = 1;
+            lo = c0;
+            hi = c2;
+        } else {
+            lo = c2;
+            dir = -1;
+            hi = c0;
+        }
+        c = c0;
+        r = r0;
+        for (i = 0; i < abs(c2 - c0) + 1; i++) {
+            if (((Grid_00301E90 *)D_0046C7B0)->g[r][c] == 5) {
+                if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] == 1) {
+                    k = dir;
+                    while (c + k >= lo && c + k <= hi && ((Grid_00301E90 *)D_0046C7B0)->g[r][c + k] == 5) {
+                        ((Grid_00301E90 *)D_0046C7B0)->n[r][c]++;
+                        ((Grid_00301E90 *)D_0046C7B0)->n[r][c + k] = 0;
+                        k += dir;
+                    }
+                    k = 0;
+                    while (((Grid_00301E90 *)D_0046C7B0)->n[r][c] > 0) {
+                        if (((s8 *)arrB)[idx] != 0) {
+                            if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] >= 4) {
+                                if (((s8 *)arrB)[idx] >= 3) {
+                                    if (dir > 0) {
+                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 4, 3);
+                                    } else {
+                                        func_00302E88(r0, c + k - 3, ((s8 *)arrA)[idx] + 3, 5, 4, -3);
+                                    }
+                                    k += dir * 4;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 4;
+                                    ((s8 *)arrA)[idx] += 3;
+                                    ((s8 *)arrB)[idx] -= 3;
+                                    continue;
+                                } else if (((s8 *)arrB)[idx] < -2) {
+                                    if (dir > 0) {
+                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 4, -3);
+                                    } else {
+                                        func_00302E88(r0, c + k - 3, ((s8 *)arrA)[idx] - 3, 5, 4, 3);
+                                    }
+                                    k += dir * 4;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 4;
+                                    ((s8 *)arrA)[idx] -= 3;
+                                    ((s8 *)arrB)[idx] += 3;
+                                    continue;
+                                }
+                            }
+                            if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] >= 3) {
+                                if (((s8 *)arrB)[idx] >= 2) {
+                                    if (dir > 0) {
+                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 3, 2);
+                                    } else {
+                                        func_00302E88(r0, c + k - 2, ((s8 *)arrA)[idx] + 2, 5, 3, -2);
+                                    }
+                                    k += dir * 3;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 3;
+                                    ((s8 *)arrA)[idx] += 2;
+                                    ((s8 *)arrB)[idx] -= 2;
+                                    continue;
+                                } else if (((s8 *)arrB)[idx] < -1) {
+                                    if (dir > 0) {
+                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 3, -2);
+                                    } else {
+                                        func_00302E88(r0, c + k - 2, ((s8 *)arrA)[idx] - 2, 5, 3, 2);
+                                    }
+                                    k += dir * 3;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 3;
+                                    ((s8 *)arrA)[idx] -= 2;
+                                    ((s8 *)arrB)[idx] += 2;
+                                    continue;
+                                }
+                            }
+                            if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] >= 2) {
+                                if (((s8 *)arrB)[idx] > 0) {
+                                    if (dir > 0) {
+                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 2, 1);
+                                    } else {
+                                        func_00302E88(r0, c + k - 1, ((s8 *)arrA)[idx] + 1, 5, 2, -1);
+                                    }
+                                    k += dir * 2;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 2;
+                                    ((s8 *)arrA)[idx] += 1;
+                                    ((s8 *)arrB)[idx] -= 1;
+                                    continue;
+                                } else if (((s8 *)arrB)[idx] < 0) {
+                                    if (dir > 0) {
+                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 2, -1);
+                                    } else {
+                                        func_00302E88(r0, c + k - 1, ((s8 *)arrA)[idx] - 1, 5, 2, 1);
+                                    }
+                                    k += dir * 2;
+                                    ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 2;
+                                    ((s8 *)arrA)[idx] -= 1;
+                                    ((s8 *)arrB)[idx] += 1;
+                                    continue;
+                                }
+                            }
+                            func_00302E88(r0, c + k, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c + k], 1, 0);
+                            k += dir;
+                            ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 1;
+                        } else {
+                            if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] >= 4) {
+                                if (dir > 0) {
+                                    func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 4, 0);
+                                } else {
+                                    func_00302E88(r0, c + k - 3, ((s8 *)arrA)[idx], 5, 4, 0);
+                                }
+                                k += dir * 4;
+                                ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 4;
+                            } else if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] >= 2) {
+                                if (dir > 0) {
+                                    func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 2, 0);
+                                } else {
+                                    func_00302E88(r0, c + k - 1, ((s8 *)arrA)[idx], 5, 2, 0);
+                                }
+                                k += dir * 2;
+                                ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 2;
+                            } else {
+                                func_00302E88(r0, c + k, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c + k], 1, 0);
+                                k += dir;
+                                ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 1;
+                            }
+                        }
+                    }
+                }
+            } else if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] == 1) {
+                func_00302E88(r0, c, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c], 1, 0);
+                ((Grid_00301E90 *)D_0046C7B0)->n[r][c] = 0;
+            }
+            c += dir;
+        }
+    }
+}
 
 s32 func_00302E48(s32 a, s32 b) {
     if (a < 0 || b < 0 || a >= 0x40 || b >= 0x40) return 0x20;
