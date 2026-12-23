@@ -25681,7 +25681,16 @@ s32 func_00147D18(void *arg0, s32 arg1) {
     return p->b;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00147D28);
+s32 func_00147D28(s32 a, s32 b, s32 c) {
+    u8 *p = (u8 *)((s32 (*)(s32, s32, s32))func_00147A80)(a, b, c);
+    if (c) p = *(u8 **)(p + 0x38); else p = *(u8 **)(p + 0x34);
+    if (p) {
+        if (b) return (s32)func_00147D00(p, a);
+        return (s32)func_00147CE8(p, a);
+    }
+    return (s32)D_0035CD90;
+}
+__asm__(".balign 8");
 
 s32 func_00147DA8(s32 arg0) {
     s32 r = func_00147D28(arg0, 0, 0);
@@ -119758,7 +119767,12 @@ void func_0024A298(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0024A380);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0024A3F8);
+s32 func_0024A3F8(s32 a) {
+    u8 buf[16];
+    if (((a >> 12) & 0xFFF) == 2) return *(u32 *)(func_001CE6B8(a, buf) + 0x84) >> 2;
+    else return *(u32 *)(func_001CE858(a, buf) + 0x20) >> 2;
+}
+__asm__(".balign 8");
 
 s32 func_0024A440(s32 a) {
     s32 r;
@@ -132162,7 +132176,20 @@ void **func_00274F90(void **arg0) {
     return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00274FB0);
+void func_00274FB0(u8 *a, u8 b, u8 c) {
+    u8 *p;
+    s32 n;
+    s32 sz;
+    sz = (u8)(c - 1) * 0x30 + 0x80; p = a + 0x10; a[0] = b; n = b - 1; a[1] = c; *(s16 *)(a + 2) = sz; *(u8 **)(a + 4) = p;
+    while (n > 0) {
+        u8 *q = p;
+        p += sz;
+        *(u8 **)q = p;
+        n--;
+    }
+    *(u8 **)p = 0;
+}
+__asm__(".balign 8");
 
 void func_00275010(s32 *a, s32 *b) {
     s32 *n = (s32 *)*a;
@@ -164170,7 +164197,26 @@ s32 func_002FE458(s32 id) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FE538);
+typedef struct { u8 h[2]; s16 id; u8 p[0x34]; } I2FE;
+typedef struct { u8 p[0x42C4]; I2FE e[64]; } S3FE;
+s32 func_002FE538(s32 a) {
+    u8 *b = (u8 *)D_0046C7B0;
+    s32 *p;
+    s32 f;
+    if (!b) return -1;
+    if (*(s32 *)(b + 0x1C)) return 0;
+    if (((S3FE *)b)->e[a].id != -1) {
+        { u8 *q = b + 0x42D8; p = (s32 *)(q + a * 0x38); }
+        f = *p;
+        if (f & 1) {
+            *p = f ^ 1;
+            return 2;
+        }
+        if (*(s32 *)(b + 0x14) == a) return 1;
+    }
+    return 0;
+}
+__asm__(".balign 8");
 
 s32 func_002FE5B8(s32 a) {
     s32 i;

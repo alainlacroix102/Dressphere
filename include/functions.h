@@ -7864,7 +7864,7 @@ void func_00274308(void *);
 void func_00274E20(void *);
 void func_00274ED0(u8 *);
 void **func_00274F90(void **);
-void func_00274FB0(u8 *, s32, s32);
+void func_00274FB0(u8 *, u8, u8);
 void func_00275078(u8 *, u8 *, u8 *, u8 *);
 void func_00275168(A_00275168 *);
 void func_002752A8(u8 ***a, s32 b, s32 c, s32 d, u8 **e, s64 f, s64 g, s32 h);
