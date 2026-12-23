@@ -145246,7 +145246,16 @@ u8 *func_002B3B50(u8 *p, s32 a, u8 *s, u8 *d) {
     } return s + 6;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B3B88);
+u8 *func_002B3B88(u8 *p, s32 a, u8 *s, u8 *d) {
+    s32 t = *(s16 *)(p + 0x21A) >> 12;
+    d[0x4E] = t;
+    if ((u8)t == 2) {
+        *(f32 *)(d + 0x40) = *(f32 *)(d + 0x10);
+        *(f32 *)(d + 0x44) = *(f32 *)(d + 0x14);
+        *(f32 *)(d + 0x48) = *(f32 *)(d + 0x18);
+    }
+    return s + 2;
+}
 
 u8 *func_002B3BC8(u8 *p, s32 a, u8 *s, u8 *d) {
     s32 i;
