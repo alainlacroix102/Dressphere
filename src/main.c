@@ -59937,7 +59937,57 @@ void func_001B5010(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001B5850);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B58C8);
+typedef struct { s16 type; s16 x2; s16 div; s16 a; s16 b; s16 c; s16 dur; s16 t; } S_001B58C8;
+
+s32 func_001B58C8(s32 wrap, f32 *p, s16 *arg2, f32 from) {
+    f32 v;
+    f32 to;
+
+    if (((S_001B58C8 *)arg2)->dur != 0) {
+        v = *p;
+        to = v;
+        if (wrap != 0) {
+            from = func_001B5850(0.0f, from);
+            to = func_001B5850(from, v);
+        }
+        switch (((S_001B58C8 *)arg2)->type) {
+        case 1:
+            v = from + (to - from) * ((S_001B58C8 *)arg2)->t / ((S_001B58C8 *)arg2)->dur;
+            break;
+        case 2: {
+            f32 d = to - from;
+            f32 v0;
+            f32 acc;
+            f32 peak;
+            f32 x;
+
+            if (((S_001B58C8 *)arg2)->div != 0) v0 = d / ((S_001B58C8 *)arg2)->div;
+            else v0 = 0.0f;
+            acc = (d - ((S_001B58C8 *)arg2)->dur * v0) / (((S_001B58C8 *)arg2)->a * (((S_001B58C8 *)arg2)->a / 2 + ((S_001B58C8 *)arg2)->b) + ((S_001B58C8 *)arg2)->c * (((S_001B58C8 *)arg2)->a - ((S_001B58C8 *)arg2)->c / 2));
+            peak = v0 + acc * ((S_001B58C8 *)arg2)->a;
+            x = from + (v0 + acc * ((S_001B58C8 *)arg2)->a * 0.5f) * ((S_001B58C8 *)arg2)->a;
+            if (((S_001B58C8 *)arg2)->t < ((S_001B58C8 *)arg2)->a) v = from + (v0 + acc * ((S_001B58C8 *)arg2)->t * 0.5f) * ((S_001B58C8 *)arg2)->t;
+            else if (((S_001B58C8 *)arg2)->t < ((S_001B58C8 *)arg2)->a + ((S_001B58C8 *)arg2)->b) v = x + peak * (((S_001B58C8 *)arg2)->t - ((S_001B58C8 *)arg2)->a);
+            else if (((S_001B58C8 *)arg2)->t < ((S_001B58C8 *)arg2)->a + ((S_001B58C8 *)arg2)->b + ((S_001B58C8 *)arg2)->c) v = x + peak * ((S_001B58C8 *)arg2)->b + (peak - acc * (((S_001B58C8 *)arg2)->t - ((S_001B58C8 *)arg2)->a - ((S_001B58C8 *)arg2)->b) * 0.5f) * (((S_001B58C8 *)arg2)->t - ((S_001B58C8 *)arg2)->a - ((S_001B58C8 *)arg2)->b);
+            else v = to;
+            break;
+        }
+        case 3:
+        {
+            double a0 = from;
+            double a1 = to - from;
+
+            v = a0 + a1 * (-func_0032BE50(((S_001B58C8 *)arg2)->t * 3.1415927f / ((S_001B58C8 *)arg2)->dur) + 1.0) * 0.5;
+            break;
+        }
+        }
+        *p = v;
+        ((S_001B58C8 *)arg2)->t++;
+        if (((S_001B58C8 *)arg2)->dur < ((S_001B58C8 *)arg2)->t) ((S_001B58C8 *)arg2)->dur = 0;
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001B5C10);
 

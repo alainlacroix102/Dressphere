@@ -4215,7 +4215,7 @@ void func_001B4CF8(s32, s32);
 void func_001B4D10(s32);
 void func_001B5010(void);
 f32 func_001B5850(f32, f32);
-void func_001B58C8(s32, f32 *, s16 *, f32);
+s32 func_001B58C8(s32, f32 *, s16 *, f32);
 s32 func_001B5C10(s32);
 s32 func_001B5C90(s32);
 s32 func_001B5CB0(s32);
