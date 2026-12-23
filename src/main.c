@@ -47539,7 +47539,110 @@ void func_001894E8(s32 arg0, s32 arg1) {
     D_00361E54 = arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00189500);
+/* MATCH: func_00189500 (try_c 1/1) */
+
+s32 func_0031EA18(s32, u32 *, s32);
+extern u8 D_0018B300[];
+typedef struct { u32 a; u32 b; u32 c; u32 d; } Q_00189500;
+extern Q_00189500 D_00513DD0[];
+extern u32 D_00517DD0[8][2][4];
+
+static inline void ad_00189500(Q_00189500 *p, u64 data, u32 reg) {
+    p->a = data & 0xFFFFFFFF;
+    p->b = data >> 32;
+    p->c = reg;
+    p->d = 0;
+}
+
+static __inline__ s32 draw_00189500(u8 ch, s32 tx, s32 ty, u32 color, s32 *flag) {
+    s32 i, j;
+    Q_00189500 *q;
+    Q_00189500 *base;
+    u32 fbp, fbw, psm;
+
+    u8 *glyph = D_0018B300;
+
+    glyph += (ch - 0x20) << 3;
+
+    for (i = 0; i < 8; i++) {
+        u8 bits = *glyph++;
+        for (j = 0; j < 8; j++) {
+            if (bits & 0x80) {
+                D_00517DD0[i][j / 4][j % 4] = 0xFFFFFFFF;
+            } else {
+                D_00517DD0[i][j / 4][j % 4] = color;
+            }
+            bits <<= 1;
+        }
+    }
+    base = D_00513DD0;
+    D_00513DD0->a = 0;
+    base->b = 0x10030000;
+    base->c = 0xE;
+    base->d = 0;
+    q = base + 1;
+    if (*flag & 1) {
+        fbp = *(u32 *)(D_00361E50 + 0x38) & 0x1FF;
+        fbw = (s32)(*(u64 *)(D_00361E50 + 0x38) >> 9) & 0x3F;
+        psm = (s32)(*(u64 *)(D_00361E50 + 0x38) >> 15) & 0x1F;
+    } else {
+        fbp = *(u32 *)(D_00361E50 + 0x10) & 0x1FF;
+        fbw = (s32)(*(u64 *)(D_00361E50 + 0x10) >> 9) & 0x3F;
+        psm = (s32)(*(u64 *)(D_00361E50 + 0x10) >> 15) & 0x1F;
+    }
+    if (psm == 1) {
+        psm = 0;
+    }
+    ad_00189500(q++, ((u64)fbp << 37) | ((u64)fbw << 48) | ((u64)psm << 56), 0x50);
+    ad_00189500(q++, 0x20000, 0x47);
+    ad_00189500(q++, ((u64)tx << 32) | ((u64)ty << 48), 0x51);
+    ad_00189500(q++, 0x800000008L, 0x52);
+    ad_00189500(q++, 0, 0x53);
+    base->a |= (q - base) - 1;
+    q->b = 0x08000000;
+    q->a = 0x8010;
+    q->c = 0;
+    q->d = 0;
+    q++;
+    for (i = 0; i < 16; i++, q++) {
+        for (j = 0; j < 4; j++) {
+            ((u32 *)q)[j] = D_00517DD0[i / 2][i % 2][j];
+        }
+    }
+    FlushCache(0);
+    func_0031EE90(func_0031E5F0(2), 0, 0x100);
+    func_0031D4C8(0, 0);
+    func_0031EA18(func_0031E5F0(2), (u32 *)base, q - base);
+    func_0031D4C8(0, 0);
+    func_0031EE90(func_0031E5F0(2), 0, 0x1000);
+    return 0;
+}
+
+s32 func_00189500(u8 *str, s32 x, s32 y, s32 center, u8 *rgba) {
+    s32 h;
+    u32 color;
+    s32 cx;
+    s32 cy;
+
+    D_00361E50 = (s32)func_00100398(&h);
+    color = rgba[0] | (rgba[1] << 8) | (rgba[2] << 16) | (rgba[3] << 24);
+    cy = y;
+    cx = x;
+    if (center) {
+        cx -= func_00340740((s32)str) << 2;
+    }
+    while (*str != 0) {
+        if (*str == '\n') {
+            cx = x;
+            cy += 8;
+            str++;
+        } else {
+            draw_00189500(*str, cx, cy, color, &h);
+            str++;
+            cx += 8;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00189908);
 
