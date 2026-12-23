@@ -19967,7 +19967,96 @@ s32 func_0013CC60(s32 a, s32 b, s32 c) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0013CCF0);
+typedef struct { s32 v; s32 b; s32 c; } E_13CCF0;
+typedef struct { s32 x0; s32 x4; u8 p8[8]; E_13CCF0 e[0x16]; u8 p118[4]; s16 x11C; u16 a11E[8]; u16 a12E[8]; s16 x13E; u16 a140[8]; u16 a150[8]; s16 x160; u16 a162[16]; s16 x182; u16 a184[8]; u16 a194[8]; s16 x1A4; u16 a1A6[8]; } D_13CCF0;
+typedef struct { s32 x0; s32 x4; s16 x8; s16 xA; s32 xC; } O_13CCF0;
+
+void func_0013CCF0(s32 a, O_13CCF0 *b, s32 c) {
+    D_13CCF0 *d = (D_13CCF0 *)&D_00379E80;
+    s32 v, w, icon, name, i;
+    u8 *p;
+    s32 z = 0; /* lives across the calls with no free saved register: reload emits `move $3,$0` before the sh */
+    func_00319508(0x80000026);
+    *(s32 *)func_00147A80() |= 0x4000000;
+    v = func_0014A470(a, c);
+    w = func_0014A470(a, c);
+    func_001DFA60(v);
+    func_0021BB70(w, 0, 0);
+    func_0021BB70(w, 1, 1);
+    icon = func_00234068(0x401C);
+    if (d->x11C) {
+        name = func_0021BD90(d->a11E[0]);
+        func_0021BB98(w, 1, d->a12E[0]);
+        if (d->a12E[0] == 1) icon = func_00234068(0x4017);
+        else icon = func_00234068(0x4018);
+        ((void (*)(s32, s32))func_001D3510)(((D_13CCF0 *)&D_00379E80)->a11E[0], ((D_13CCF0 *)&D_00379E80)->a12E[0]);
+    }
+    if (((D_13CCF0 *)&D_00379E80)->x13E) {
+        name = func_0021BDB8(((D_13CCF0 *)&D_00379E80)->a140[0]);
+        func_0021BB98(w, 1, ((D_13CCF0 *)&D_00379E80)->a150[0]);
+        if (((D_13CCF0 *)&D_00379E80)->a150[0] == 1) icon = func_00234068(0x4015);
+        else icon = func_00234068(0x4016);
+        ((void (*)(s32, s32))func_001D3990)(((D_13CCF0 *)&D_00379E80)->a140[0], ((D_13CCF0 *)&D_00379E80)->a150[0]);
+    }
+    if (((D_13CCF0 *)&D_00379E80)->x160) {
+        name = func_0021BDE0(((D_13CCF0 *)&D_00379E80)->a162[0]);
+        icon = func_00234068(0x4019);
+        func_001306B0(((D_13CCF0 *)&D_00379E80)->a162[0]);
+    }
+    if (((D_13CCF0 *)&D_00379E80)->x182) {
+        name = func_0021BE00(((D_13CCF0 *)&D_00379E80)->a184[0]);
+        func_0021BB98(w, 1, ((D_13CCF0 *)&D_00379E80)->a194[0]);
+        if (((D_13CCF0 *)&D_00379E80)->a194[0] == 1) icon = func_00234068(0x4013);
+        else icon = func_00234068(0x4014);
+        func_001D1AB0(((D_13CCF0 *)&D_00379E80)->a184[0], ((D_13CCF0 *)&D_00379E80)->a194[0]);
+    }
+    if (((D_13CCF0 *)&D_00379E80)->x1A4) {
+        name = func_0021BE30(((D_13CCF0 *)&D_00379E80)->a1A6[0]);
+        icon = func_00234068(0x4012);
+        func_001D1B38(((D_13CCF0 *)&D_00379E80)->a1A6[0], 1);
+    }
+    if (((D_13CCF0 *)&D_00379E80)->x4) {
+        func_0021BB98(w, 1, ((D_13CCF0 *)&D_00379E80)->x4);
+        icon = func_00234068(0x401A);
+        func_001D0920(-((D_13CCF0 *)&D_00379E80)->x4);
+    }
+    for (i = 0; i < 3; i++) {
+        if (((D_13CCF0 *)&D_00379E80)->e[i].v) {
+            icon = func_00234068(0x401B);
+            func_001D1D60(i, ((D_13CCF0 *)&D_00379E80)->e[i].v);
+        }
+    }
+    func_0021BB98(w, 0, name);
+    do {
+    func_0014A438(a, c, w);
+    func_0014A438(a, c, 0x100);
+    func_0014A438(a, c, 0xD0);
+    func_0014A438(a, c, 4);
+    func_00136770(a, (s32)b, c);
+    func_0014A438(a, c, w);
+    func_0014A438(a, c, 0);
+    func_00136808(a, (s32)b, c);
+    func_0014A438(a, c, w);
+    func_0014A438(a, c, 0);
+    func_0014A438(a, c, icon);
+    func_00136698(a, (s32)b, c);
+    func_0014A438(a, c, w);
+    func_0014A438(a, c, 0);
+    func_00136868(a, (s32)b, c);
+    func_0014A438(a, c, w);
+    func_0014A438(a, c, 0);
+    } while (0);
+    func_00136A48(a, (s32)b, c);
+    b->x0 = w;
+    b->x8 = z;
+    b->x4 = 1;
+    b->xA = 0;
+    b->xC = 0;
+    func_001DF570();
+    ((void (*)(void))func_00152EA0)();
+    p = func_00148070(w);
+    p[0x1D] |= 0x10;
+}
 
 s32 func_0013D140(s32 a0, P_0013D140 *p) {
     s32 r = ((s32 (*)(s32, P_0013D140 *))func_001370D0)(a0, p);
