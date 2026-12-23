@@ -157249,7 +157249,13 @@ s32 func_002F7A48(s32 cur) {
     return cur;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F7B88);
+s32 func_002F7B88(void) {
+    u8 *g = D_0046B3F0;
+    s32 i;
+    for (i = 0; i < 0x20; i++) {
+        if (func_002F8640(*(s32 *)(g + 0x158), i) == 0) return i;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002F7BE0);
 
