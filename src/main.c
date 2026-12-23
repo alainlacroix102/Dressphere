@@ -182046,7 +182046,190 @@ u8 *func_003485D8(u8 *reent, s32 n, s32 elemSize) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00348698);
+u8 *func_00348698(u8 *reent, u8 *oldmem, s32 bytes) {
+    u32 nb;
+    MChunk *oldp;
+    u32 oldsize;
+    MChunk *newp;
+    u32 newsize;
+    u8 *newmem;
+    MChunk *next;
+    u32 nextsize;
+    MChunk *prev;
+    u32 prevsize;
+    MChunk *remainder;
+    u32 remainder_size;
+    MChunk *bck;
+    MChunk *fwd;
+    if (oldmem == 0) return (u8 *)func_0033E140(reent, bytes);
+    ((void (*)(u8 *))func_0033ECA0)(reent);
+    newp = oldp = (MChunk *)(oldmem - 8);
+    newsize = oldsize = oldp->size & ~3;
+    nb = (u32)(bytes + 19) < 31 ? 16 : (bytes + 19) & 0xFFFFFFF0;
+    if (oldsize < nb) {
+    next = (MChunk *)((u8 *)oldp + oldsize);
+    if (next == (MChunk *)D_00477860[2] || !(((MChunk *)((u8 *)next + (next->size & ~1)))->size & 1)) {
+    nextsize = next->size & ~3;
+    if (next == (MChunk *)D_00477860[2]) {
+    if (nextsize + newsize >= nb + 16) {
+    newsize += nextsize;
+    D_00477860[2] = (u8 *)oldp + nb;
+    ((MChunk *)D_00477860[2])->size = (newsize - nb) | 1;
+    oldp->size = (oldp->size & 1) | nb;
+    ((void (*)(u8 *))func_0033ECA8)(reent);
+return (u8 *)oldp + 8;
+    }
+    } else if (nextsize + newsize >= nb) {
+    bck = next->bk;
+fwd = next->fd;
+fwd->bk = bck;
+bck->fd = fwd;
+newsize += nextsize;
+    newmem = (u8 *)oldp + 8;
+    goto split;
+    }
+    } else {
+    next = 0;
+    nextsize = 0;
+    }
+    if (!(oldp->size & 1)) {
+    prev = (MChunk *)((u8 *)oldp - oldp->prev_size);
+    prevsize = prev->size & ~3;
+    if (next != 0) {
+    if (next == (MChunk *)D_00477860[2]) {
+    if (nextsize + prevsize + newsize >= nb + 16) {
+    bck = prev->bk;
+fwd = prev->fd;
+fwd->bk = bck;
+bck->fd = fwd;
+newp = prev;
+    newsize += prevsize + nextsize;
+    newmem = (u8 *)newp + 8;
+    do { u32 mcsz = oldsize - 4;
+if (mcsz <= 36) { u32 *mcsrc = (u32 *)oldmem;
+u32 *mcdst = (u32 *)newmem;
+if (mcsz >= 20) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+if (mcsz >= 28) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+if (mcsz >= 36) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+} } }
+*mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+*mcdst = *mcsrc;
+} else func_0033EA2C((s32)newmem, oldmem, mcsz);
+} while (0);
+D_00477860[2] = (u8 *)newp + nb;
+    ((MChunk *)D_00477860[2])->size = (newsize - nb) | 1;
+    newp->size = (newp->size & 1) | nb;
+    ((void (*)(u8 *))func_0033ECA8)(reent);
+return newmem;
+    }
+    } else if (nextsize + prevsize + newsize >= nb) {
+    bck = next->bk;
+fwd = next->fd;
+fwd->bk = bck;
+bck->fd = fwd;
+bck = prev->bk;
+fwd = prev->fd;
+fwd->bk = bck;
+bck->fd = fwd;
+newp = prev;
+    newsize += nextsize + prevsize;
+    newmem = (u8 *)newp + 8;
+    do { u32 mcsz = oldsize - 4;
+if (mcsz <= 36) { u32 *mcsrc = (u32 *)oldmem;
+u32 *mcdst = (u32 *)newmem;
+if (mcsz >= 20) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+if (mcsz >= 28) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+if (mcsz >= 36) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+} } }
+*mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+*mcdst = *mcsrc;
+} else func_0033EA2C((s32)newmem, oldmem, mcsz);
+} while (0);
+goto split;
+    }
+    }
+    if (prev != 0 && prevsize + newsize >= nb) {
+    bck = prev->bk;
+fwd = prev->fd;
+fwd->bk = bck;
+bck->fd = fwd;
+newp = prev;
+    newsize += prevsize;
+    newmem = (u8 *)newp + 8;
+    do { u32 mcsz = oldsize - 4;
+if (mcsz <= 36) { u32 *mcsrc = (u32 *)oldmem;
+u32 *mcdst = (u32 *)newmem;
+if (mcsz >= 20) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+if (mcsz >= 28) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+if (mcsz >= 36) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+} } }
+*mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+*mcdst = *mcsrc;
+} else func_0033EA2C((s32)newmem, oldmem, mcsz);
+} while (0);
+goto split;
+    }
+    }
+    newmem = (u8 *)func_0033E140(reent, bytes);
+    if (newmem == 0) {
+    ((void (*)(u8 *))func_0033ECA8)(reent);
+return 0;
+    }
+    if ((newp = (MChunk *)(newmem - 8)) == (MChunk *)((u8 *)oldp + (oldp->size & ~1))) {
+    newsize += newp->size & ~3;
+    newp = oldp;
+    newmem = (u8 *)newp + 8;
+    goto split;
+    }
+    do { u32 mcsz = oldsize - 4;
+if (mcsz <= 36) { u32 *mcsrc = (u32 *)oldmem;
+u32 *mcdst = (u32 *)newmem;
+if (mcsz >= 20) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+if (mcsz >= 28) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+if (mcsz >= 36) { *mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+} } }
+*mcdst++ = *mcsrc++;
+*mcdst++ = *mcsrc++;
+*mcdst = *mcsrc;
+} else func_0033EA2C((s32)newmem, oldmem, mcsz);
+} while (0);
+func_0033CFC8(reent, oldmem);
+    ((void (*)(u8 *))func_0033ECA8)(reent);
+return newmem;
+    }
+    newmem = (u8 *)newp + 8;
+split:
+    if (newsize - nb >= 16) {
+    remainder = (MChunk *)((u8 *)newp + nb);
+    remainder_size = newsize - nb;
+    newp->size = (newp->size & 1) | nb;
+    remainder->size = remainder_size | 1;
+    ((MChunk *)((u8 *)remainder + remainder_size))->size |= 1;
+    func_0033CFC8(reent, (u8 *)remainder + 8);
+    } else {
+    newp->size = (newp->size & 1) | newsize;
+    ((MChunk *)((u8 *)newp + newsize))->size |= 1;
+    }
+    ((void (*)(u8 *))func_0033ECA8)(reent);
+return newmem;
+}
+
+__asm__(".balign 64");
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00348C40);
 
