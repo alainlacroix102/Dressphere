@@ -5507,7 +5507,10 @@ void func_0010F848(u8 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     if (arg1 != 0) *arg1 = *(f32 *)(arg0 + 0x83C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010F880);
+/* .word: vmulax.xyzw ACC, $vf4, $vf7x; vmadday.xyzw ACC, $vf5, $vf7y; vmaddz.xyzw $vf8, $vf6, $vf7z */
+void func_0010F880(void *d, void *m, void *v) {
+    __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x10(%1)\n\tlqc2 $vf6, 0x20(%1)\n\tlqc2 $vf7, 0x0(%2)\n\t.word 0x4BE721BC\n\t.word 0x4BE728BD\n\t.word 0x4BE7320A\n\tsqc2 $vf8, 0x0(%0)" : : "r"(d), "r"(m), "r"(v) : "memory");
+}
 
 void func_0010F8A8(u8 *p) {
     u16 v = *(u16 *)p;
