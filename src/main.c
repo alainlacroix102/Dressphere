@@ -63895,7 +63895,31 @@ void func_001CCD88(u8 *p, s32 lim, s32 id, s32 flag) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CCE28);
+s32 func_001CCE28(u8 *bits, s32 count, s32 id) {
+    s32 result = 0;
+
+    if (id != 0xFF && bits != 0) {
+        s32 num;
+        s32 idx;
+        u16 *table;
+
+        num = id & 0xFFF;
+        table = (u16 *)bits;
+        if ((id >> 12) == 4) {
+            idx = num / 16 + 0x25;
+        } else {
+            idx = num / 16;
+        }
+        if (idx < count) {
+            s32 mask = 1 << (num & 0xF);
+
+            if (table[idx] & mask) {
+                result = 1;
+            }
+        }
+    }
+    return result;
+}
 
 void func_001CCD88(u8 *, s32, s32, s32);
 s32 func_001CCE28(u8 *, s32, s32);
