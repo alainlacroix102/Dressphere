@@ -66363,7 +66363,14 @@ s32 func_001BF6F8(s32 i) {
     } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BF740);
+typedef struct { s32 x[13]; } Blk_001BF740;
+
+void func_001BF740(void) {
+    u8 *g = D_0036A8D0;
+    *(Blk_001BF740 *)(g + 0xF90) = *(Blk_001BF740 *)(g + 0xFC4);
+    g[0x10] = 0;
+    *(s32 *)(g + 0xFD0) = 0;
+}
 
 s32 func_001BF7C0(s32 arg0) {
     u8 *p = D_0036A8D0;
@@ -67455,7 +67462,19 @@ void func_001C1DB8(void) {
     D_0051A248 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C1DC8);
+typedef struct { s16 h0; s16 h2; s16 h4; s16 h6; } E_001C2078;
+extern E_001C2078 D_0051A250[];
+
+void func_001C1DC8(s32 a, s32 b, s32 c, s32 d) {
+    if (c != 0xFF && D_0051A248 < 0x10) {
+        s32 n = D_0051A248;
+        D_0051A250[n].h0 = a;
+        D_0051A250[n].h2 = b;
+        D_0051A250[n].h4 = c;
+        D_0051A250[n].h6 = d;
+        D_0051A248 = n + 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001C1E30);
 
@@ -67497,11 +67516,9 @@ u8 *func_001C1EC8(s32 a, s32 b, s32 c, s32 *out) {
     return ret;
 }
 
-typedef struct { s16 h0; s16 h2; s16 h4; s16 h6; } E_001C2078;
 typedef struct { s32 w0; s32 w4; s32 w8; s32 wC; s32 w10; s32 w14; s32 w18; s32 w1C; } R_001C2078;
 typedef struct { s32 x; u8 pad[0x30]; } S_001C2078;
 typedef struct { u8 pad[0xFA8]; S_001C2078 e[8]; } E36_001C2078;
-extern E_001C2078 D_0051A250[];
 extern u8 *func_001C1E30(s32, s32, s32 *);
 
 s32 func_001C2078(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
@@ -67926,7 +67943,18 @@ s32 func_001C35E0(s32 arg0) {
     return D_0036B8D0 + v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C3610);
+u8 *func_001C3610(s32 a, s32 i) {
+    u8 *p = ((u8 *(*)(s32))func_001C35E0)(a);
+    s32 j;
+    if (i < 0 || i >= p[1]) {
+        i = 0;
+    }
+    p += 2;
+    for (j = 0; j < i; j++) {
+        { s32 n = p[0]; p += 4; p += n * 4; }
+    }
+    return p;
+}
 
 s32 func_001C3680(s32, s32 *, s32 *);
 
@@ -69254,7 +69282,16 @@ void func_001C6E80(s32 a, s32 v) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C6ED8);
+s32 func_001C6ED8(s32 a) {
+    s32 r = 0;
+    u8 *p = func_001C5200(a);
+    if (*(s8 *)(p + 0x27)) {
+        if (*(f32 *)(p + 0x58) != 0.0) {
+            r = 1;
+        }
+    }
+    return r;
+}
 
 s32 func_001C6F30(u8 a) {
     s32 r = 0;
