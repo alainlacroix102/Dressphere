@@ -2531,7 +2531,7 @@ s32 func_0015E930(s32, s32, s32);
 s32 func_0015E9A0(s32, s32, s32);
 s32 func_0015EA10(s32, s32, s32);
 void func_0015EA38(s32, s32 *, s32);
-s32 func_0015EA98(void);
+s32 func_0015EA98(s32, u8 *);
 void func_0015EB10(s32, s32, s32);
 s32 func_0015EB60(void);
 void func_0015EB80(s32, s32, s32);
