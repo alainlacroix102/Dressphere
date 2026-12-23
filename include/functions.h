@@ -3998,7 +3998,7 @@ void func_001ABBC8(f32, s32, s32, s32, s32);
 void func_001ABC10(void);
 void func_001ABC40(f32);
 f32 func_001ABC78(void);
-s32 func_001ABCB0();
+void func_001ABCB0(s32, f32, s32, f32);
 void func_001ABCF0(void);
 void func_001ABD20(void);
 void func_001ABD60(void);
