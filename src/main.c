@@ -88008,7 +88008,44 @@ void func_0020B600(s32 a, s32 b, s32 c, s32 d) {
     D_0051BE74 = func_0020B660(D_0051BE74, a, b, c, d, 0x80, 0x80, 0x80, 0x80);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0020B660);
+static inline void tag_0020B660(u64 *q, u64 tag, u64 regs) {
+    q[0] = tag;
+    q[1] = regs;
+}
+
+s32 func_0020B660(s32 p, s32 str, s32 x, s32 y, s32 color, s32 r, s32 g, s32 b, s32 a) {
+    s32 tex;
+    s32 n;
+    s32 u;
+    s32 v;
+    s32 clut1;
+    s32 clut2;
+    if (func_00218E40() || (tex = 0x3CE0, func_001CF6E8())) tex = 0x3C20;
+    n = *(s8 *)str - 0x20;
+    clut2 = (color & 0xF) << 1;
+    tag_0020B660((u64 *)p, 0xE1AB400000008001, 0x43431EE43431EE);
+    v = n / 32 * 8;
+    clut2 += n & 1;
+    clut1 = (color >> 3) & 0x1E;
+    clut1 += n & 1;
+    u = (n % 32) / 2 * 8;
+    p += 0x10;
+    p = func_0020D008(p, tex, 2, 0x13, 7, 7, 1, 0, 0x2EA4, 0, 0, 0, 1);
+    p = func_0020D008(p, tex, 2, 0x14, 7, 7, 1, 0, 0x2EA4, 0, 0, clut1, 0);
+    p = (s32)func_0020D1E0((s32 *)p, r, g, b, a);
+    p = (s32)func_0020D188((s32 *)p, u, v + 0x70);
+    p = (s32)func_0020D260((u32 *)p, x + 1, y + 1);
+    p = (s32)func_0020D188((s32 *)p, u + 8, v + 0x78);
+    p = (s32)func_0020D260((u32 *)p, x + 9, y + 9);
+    p = func_0020D008(p, tex, 2, 0x13, 7, 7, 1, 0, 0x2EA0, 0, 0, 0, 1);
+    p = func_0020D008(p, tex, 2, 0x14, 7, 7, 1, 0, 0x2EA0, 0, 0, clut2, 0);
+    p = (s32)func_0020D1E0((s32 *)p, r, g, b, a);
+    p = (s32)func_0020D188((s32 *)p, u, v + 0x70);
+    p = (s32)func_0020D260((u32 *)p, x, y);
+    p = (s32)func_0020D188((s32 *)p, u + 8, v + 0x78);
+    p = (s32)func_0020D260((u32 *)p, x + 8, y + 8);
+    return p;
+}
 
 static inline s32 tag_0020B930(s32 p, u64 lo, u64 hi) {
     ((u64 *)p)[0] = lo;
