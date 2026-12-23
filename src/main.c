@@ -95306,7 +95306,234 @@ void func_0021D708(s32 i) {
     *(s32 *)(o + 0x3C) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0021D848);
+/* MATCH (try_c.py 1/1). Case 4 uses "c" (not "p") so that p gets no $4 preference.
+   "p++; p--;" in case 2, G1(p), and the mixed o->xE8[1] / p[1] reads are deliberate: they steer gcse. */
+
+void func_00209AB8(u8 *, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_0021C738(s32, s32, s32, s32, s32);
+s32 func_0021E2F8(s32);
+
+typedef struct { u16 v; u8 pad[6]; } E_0021D848;
+typedef struct {
+    u8 x0; s8 x1; u8 pad2[2]; s32 x4; u8 pad8[0x31]; u8 x39; u8 pad3A[2]; s32 x3C; s32 x40; u8 pad44[0x28];
+    s32 x6C; u8 pad70[4]; s32 x74; u8 pad78[4]; s32 x7C; u8 pad80[4]; u8 x84; u8 x85; u8 x86; u8 x87; u8 pad88[2];
+    s16 x8A; s16 x8C; u8 pad8E[0xE]; s32 x9C; u8 padA0[0xA]; s16 xAA; s16 xAC; u8 padAE[6]; s16 xB4; s16 xB6;
+    u8 padB8[0x30]; u8 *xE8; u8 padEC[0xC]; s32 xF8; s32 xFC; s32 x100; s32 x104; s32 x108; s32 x10C; u8 pad110[4];
+    s32 x114; u8 pad118[4]; s32 x11C; u8 pad120[0x460]; E_0021D848 x580[1];
+} M_0021D848;
+
+static inline s32 G1(u8 *s) { return s[1]; }
+s32 func_0021D848(u8 *arg0, s32 *px, s32 *py) {
+    M_0021D848 *o = (M_0021D848 *)arg0;
+    s32 x0 = *px;
+    u8 buf[0x10];
+    s32 x, y;
+    u8 *p;
+    u8 *s;
+    u8 *c;
+    u32 v;
+
+    while (o->x100 < o->x108 && *o->xE8) {
+        switch (func_0021E478(*o->xE8)) {
+        case 4: {
+            if (o->xF8 > 0 || func_0021E600(o->x1) == 1) {
+                if (o->xF8 > 0 && (o->x6C & 0x20)) {
+                    switch (((s32 (*)(u8 *, u8 *))func_00216FB0)(o->xE8, buf)) {
+                    case 0: o->x39 = 0x60; break;
+                    case 1: o->x39 = 0x60; break;
+                    case 2: o->x39 = 0x56; break;
+                    case 3: o->x39 = 0x56; break;
+                    }
+                    c = buf;
+                    if (o->xAA > 0) {
+                        c = o->xE8;
+                        o->x39 = 0x56;
+                    }
+                } else {
+                    c = o->xE8;
+                }
+                if (o->xF8 == 0) {
+                    func_00209AB8(c, *px, *py, 0, o->xAC, o->x84, o->x85, o->x86, o->x87);
+                } else if (o->x3C == 1) {
+                    func_00209AB8(c, *px, *py, o->x39, o->xAC, o->x84, o->x85, o->x86, o->x580[o->x40].v * o->x87);
+                } else {
+                    func_00209AB8(c, *px, *py, o->x39, o->xAC, o->x84, o->x85, o->x86, o->x87);
+                }
+                func_0021B148((s32)c, &x, (s32)&y, o->xAC);
+                *px += x;
+                if (o->xFC < y) o->xFC = y;
+            }
+            o->x100++;
+            if (!o->x11C && !o->x114 && o->x108 < o->x10C) o->x108++;
+            break;
+        }
+        case 1:
+            if (o->xF8 == 0) {
+                if (o->xB4 > 0) {
+                    if (func_001CF7F8() == 1) {
+                        o->x39 = 0;
+                        func_0021C738(o->x1, (s32)D_0037BA70, *px, *py, o->xAC);
+                        func_0021C6F0((s32)D_0037BA70, o->xAC, (s32)&x, (s32)&y);
+                        *px += x;
+                    } else {
+                        o->x100 += func_0021D598(0, (s32)D_0037BA70);
+                    }
+                }
+                x0 = *px;
+            }
+            *px = x0;
+            if (o->xF8 > 0) {
+                *py += o->xFC + 1;
+            }
+            o->xF8++;
+            break;
+        case 2: {
+            p = o->xE8;
+            p++;
+            p--;
+            switch (p[0]) {
+            case 7:
+                if (o->xF8) {
+                    if ((u8)(o->xE8[1] + 0x20) < 0x10) {
+                        s32 t = *px - 0xE0;
+                        *px = t + p[1];
+                    } else {
+                        func_0021B478(o->x1, (s32)(p + 2), (s32)&x, (s32)&y, o->xAC, 3);
+                        p = o->xE8;
+                        if (p[1] == 0x31) *px = o->x74 + o->xB6 + (o->x9C - x) / 2;
+                        if (G1(p) == 0x32) *px = o->x7C - x;
+                        if ((s8)(p[1] - 0x40) >= 0) *px = o->x74 + o->xB6 + (p[1] - 0x40) * 4;
+                    }
+                }
+                break;
+            case 12: {
+                v = o->xE8[1];
+                if ((u32)(v - 0x30) < 0x10) {
+                    if (o->x4 == 6 && v < 0x3F) {
+                        o->x3C = 1;
+                        o->x40 = p[1] - 0x30;
+                    } else {
+                        o->x3C = 0;
+                    }
+                } else if ((u8)(v - 0x40) < 8) {
+                    switch (p[1]) {
+                    case 0x40: o->x8A = 8; break;
+                    case 0x41: o->x8A = 4; break;
+                    case 0x42: o->x8A = 2; break;
+                    case 0x43: o->x8A = 1; break;
+                    case 0x44: o->x8C = 8; break;
+                    case 0x45: o->x8C = 4; break;
+                    case 0x46: o->x8C = 2; break;
+                    case 0x47: o->x8C = 1; break;
+                    }
+                }
+                break;
+            }
+            case 9:
+                if (o->xE8[1] == 0x30) o->x114 = 0;
+                if (o->xE8[1] < 0xC0 && o->xE8[1] != 0x30) o->x114 = p[1] - 0x30;
+                if (o->xE8[1] >= 0xC0) {
+                    o->x100++;
+                    if (o->x104 < o->x100) {
+                        u8 v = o->xE8[1];
+                        o->x108 = o->x100;
+                        o->x11C = v - 0xC0;
+                    }
+                }
+                break;
+            case 10: {
+                v = o->xE8[1] & 0xF;
+                if (v) o->x39 = (o->x39 & 0xF0) | (v - 1);
+                v = o->xE8[1] & 0xF0;
+                if (v >= 0x40) o->x39 = (o->x39 & 0xF) | (v - 0x40);
+                break;
+            }
+            case 14:
+                {
+                v = (u16)o->xAC;
+                if ((v & 0x1000) && o->xE8[1] == 0x41) *px += 5;
+                if (o->xE8[1] == 0x40) o->xAC = v | 0x1000;
+                }
+                if (o->xE8[1] == 0x41) o->xAC &= ~0x1000;
+                break;
+            case 16:
+                if ((u32)(o->xE8[1] - 0x50) < 8) {
+                    o->xAA++;
+                    o->xE8 = ((u8 *(*)(s32, u8 *))func_0021C6B0)(o->x1, p);
+                    func_0021D848((u8 *)o, px, py);
+                    o->xE8 = p;
+                    o->xAA--;
+                }
+                break;
+            }
+            break;
+        }
+        case 3: {
+            u8 save;
+            s = o->xE8;
+            if (s[0] >= 0x1C && s[0] < 0x1E) {
+                s32 n = (s[0] - 0x1C) * 0xD0 + (s[1] - 0x30);
+                save = o->x39;
+                if (func_001E1D78(n) == 1) {
+                    o->xE8 = ((u8 *(*)(s32, u8 *))func_0021C6B0)(o->x1, o->xE8);
+                    o->x39 = 0x50;
+                } else if (func_001E1F80(n) == 1) {
+                    o->xE8 = ((u8 *(*)(s32, u8 *))func_0021C6B0)(o->x1, o->xE8);
+                    o->x39 = 0;
+                } else {
+                    o->xE8 = (u8 *)func_0023A1E0(0x1033);
+                    o->x39 = 1;
+                }
+                func_0021D848((u8 *)o, px, py);
+                o->xE8 = s;
+                o->x39 = save;
+            } else {
+                p = s;
+                o->xAA++;
+                save = o->x39;
+                o->xE8 = ((u8 *(*)(s32, u8 *))func_0021C6B0)(o->x1, p);
+                func_0021D848((u8 *)o, px, py);
+                o->xE8 = p;
+                o->xAA--;
+                o->x39 = save;
+            }
+            break;
+        }
+        case 6: {
+            p = o->xE8;
+            if (p[1] < 0x50) {
+                func_0020E238(p[1], *px, *py);
+                *px += func_0021E2F8(o->xE8[1]);
+                p = o->xE8;
+            }
+            if (o->xE8[1] >= 0x60 && o->xE8[1] < 0x80) {
+                func_0020E988(p[1] - 0x60, *px, *py);
+                *px += 0x14;
+                p = o->xE8;
+            }
+            if (p[1] >= 0x80 && p[1] < 0x87) {
+                func_0020F1E8(p[1] - 0x80, *px, *py);
+                *px += 0x14;
+                p = o->xE8;
+            }
+            if (G1(p) == 0x88) {
+                ((s32 (*)(s32, s32, s32, s32))func_00215110)(*px + 2, *py, 8, func_002356E8());
+                *px += 0x40;
+                p = o->xE8;
+            }
+            if (p[1] >= 0x89 && p[1] < 0x8B) {
+                func_00214D80(*px, *py, p[1] - 0x42, 0);
+                *px += 0x1E;
+            }
+            o->x100++;
+            if (!o->x11C && !o->x114 && o->x108 < o->x10C) o->x108++;
+            break;
+        }
+        }
+        o->xE8 = func_0021E4C8(o->xE8);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0021E180);
 
