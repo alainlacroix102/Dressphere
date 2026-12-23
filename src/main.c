@@ -147118,7 +147118,10 @@ s32 func_002BB838(s32 a) {
     return D_00588790[D_00405300 + 1] < (s32)(D_00588540 + a) ? -1 : 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BB878);
+s32 func_002BB878(s32 a) {
+    s32 n = D_00405174 + 1;
+    return (s32)D_00588790 - a < ((s32 *)D_00588540)[n] ? -1 : 0;
+}
 
 void func_002BB8B8(void) {
     u8 *p = D_005892A0;
