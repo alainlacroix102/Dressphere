@@ -5571,7 +5571,51 @@ void func_0010F378(Spring_0010F378 *e, s32 n, u8 *pts) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010F490);
+typedef struct { s16 a; s16 b; f32 len; f32 lim; } C_0010F490;
+typedef union { s32 i; f32 f; } IF_0010F490;
+
+static inline void vsub_0010F490(u8 *d, u8 *a, u8 *b) {
+    __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%2)\n\t.word 0x4BC521AC\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+static inline f32 vlen2_0010F490(u8 *a) {
+    f32 r;
+    __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%1)\n\t.word 0x4BC5216A\n\t.word 0x4B052941\n\t.word 0x4B052942\n\tqmfc2.ni %0, $vf5" : "=r"(r) : "r"(a) : "memory");
+    return r;
+}
+
+static inline void vmuls_0010F490(u8 *d, u8 *a, f32 k) {
+    __asm__ volatile("lqc2 $vf4, 0(%0)" : : "r"(a));
+    __asm__ volatile(".set noreorder\n\tmfc1 $8, %1\n\tqmtc2.ni $8, $vf5\n\t.set reorder\n\t.word 0x4BC52198\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "f"(k) : "$8", "memory");
+}
+
+static inline void vadd_0010F490(u8 *d, u8 *a, u8 *b) {
+    __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%2)\n\t.word 0x4BC521A8\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+void func_0010F490(C_0010F490 *c, s32 n, u8 *v) {
+    u8 *tmp = (u8 *)0x70000000;
+
+    s32 i;
+
+    for (i = n - 1; i != -1; i--) {
+        u8 *p = v + c->a * 16;
+        u8 *q = v + c->b * 16;
+        f32 d;
+
+        vsub_0010F490(tmp, q, p);
+        d = vlen2_0010F490(tmp);
+        {
+        f32 l = sqrtf(d);
+        f32 k = (l - c->len) / l * 0.5f;
+
+        vmuls_0010F490(tmp, tmp, k);
+        vadd_0010F490(p, p, tmp);
+        vsub_0010F490(q, q, tmp);
+        }
+        c++;
+    }
+}
 
 s32 func_0010F5C8(s32 arg0) {
     s32 r;
