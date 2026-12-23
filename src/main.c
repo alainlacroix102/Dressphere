@@ -131377,7 +131377,47 @@ void func_0025FEF0(u8 *a) {
     func_003201E0(a + 0x80, D_005567A0, a + 0x40);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025FF88);
+/* MATCH func_0025FF88 */
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; u64 f10; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_280E58;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_0025FF88;
+typedef struct { u8 pad[0x20]; SprEnt_0025FF88 *e; } SprTab_0025FF88;
+static inline void ColorMul_0025FF88(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+void func_002D4AF0();
+void func_0025FF88(u8 *o, u8 *item, u8 *c) {
+    Spr_280E58 pk;
+    u8 *tex;
+    if (*(s32 *)(item + 4) != 0xFFFF) {
+        { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = o + off; ColorMul_0025FF88(pk.col, col, D_00556610 + 0xD0); }
+        if (pk.col[3] != 0) {
+            { SprEnt_0025FF88 *e = &((SprTab_0025FF88 *)D_00556614)->e[*(s32 *)(item + 4)]; tex = e->tex; }
+            if (*(s32 *)tex & 1) pk.f0 = 1; else pk.f0 = 0xC;
+            if (!(*(s32 *)tex & 2)) pk.f0 |= 0x10;
+
+            pk.x8 = *(u16 *)(tex + 0x16);
+            pk.xA = 0;
+            pk.f1C = *(s32 *)(D_00556610 + 0xD8);
+            pk.f38 = *(s32 *)(o + 0x90);
+            pk.f3C = *(s32 *)(o + 0x94);
+            pk.f4 = D_003543C8;
+            pk.f20 = o + 0x50;
+            pk.f24 = D_00556860;
+            pk.f28 = D_00556820;
+            pk.f2C = o + 0x10;
+            pk.f34 = D_005568C8;
+            pk.fC = 0;
+            pk.f10 = 0;
+            pk.f40 = 0;
+            pk.f44 = 0;
+
+            D_005568C8 = func_002C0D18((s32)tex, &pk);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002600E0);
 
@@ -132999,7 +133039,116 @@ void func_002658E0(u8 *a, u8 *b) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00265948);
+/* MATCH func_00265948 (try_c shows lui hi(D_00556610) as raw 0x55 in the original; same bytes) */
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; s32 x10; s32 x14; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_265948;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_00265948;
+typedef struct { u8 pad[0x20]; SprEnt_00265948 *e; } SprTab_00265948;
+static inline void ColorMul_00265948(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+s32 func_002656A0();
+void func_00265948(u8 *a, u8 *o, u8 *c) {
+    Spr_265948 pk;
+    f32 m[16];
+    u8 *tex;
+    u8 *tex2;
+    u8 *q;
+    f32 *p;
+    s32 i;
+    p = (f32 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0));
+    if (*(s32 *)(o + 4) != 0xFFFF) {
+        tex = ((SprTab_00265948 *)D_00556614)->e[*(s32 *)(o + 4)].tex;
+        if (*(s32 *)((u8 *)p + 0x70) == 0) {
+            if (func_002656A0(o, p) == 0) return;
+        }
+        if (D_005568B4 == 0) {
+            if (*(s32 *)o == *(s32 *)(a + 0xC)) {
+                p[20] += *(f32 *)(o + 8);
+                p[21] += *(f32 *)(o + 0xC);
+                p[22] += *(f32 *)(o + 0x10);
+                p[23] += *(f32 *)(o + 0x14);
+                p[24] += *(f32 *)(o + 0x18);
+                p[25] += *(f32 *)(o + 0x1C);
+            }
+            p[21] += p[22];
+            p[24] += p[25];
+            p[20] += p[21];
+            p[23] += p[24];
+            p[20] = func_0032C548(p[20], 32768.0);
+            p[23] = func_0032C548(p[23], 32768.0);
+            if (*(u8 *)((u8 *)p + 0x77)) {
+                u8 *dst = tex + *(s32 *)(tex + 8);
+                u8 *src = *(u8 **)((u8 *)p + 0x68);
+                u8 *flag = *(u8 **)((u8 *)p + 0x6C);
+                for (i = 0; i < *(s16 *)(tex + 0x12); i++) {
+                    if (*flag) {
+                        f32 v = *(s16 *)src + *(s16 *)(src + 4);
+                        f32 x = (v + p[16]) * *(f32 *)(o + 0x40);
+                        f32 y = (v + p[17]) * *(f32 *)(o + 0x44);
+                        f32 z = (v + p[18]) * *(f32 *)(o + 0x48);
+                        *(u16 *)dst = *(u16 *)src + (s32)(D_00405C20[((u32)(s32)x >> 4) & 0xFFF] * *(f32 *)(o + 0x20));
+                        *(u16 *)(dst + 2) = *(u16 *)(src + 2) + (s32)(D_00405C20[((u32)(s32)y >> 4) & 0xFFF] * *(f32 *)(o + 0x24));
+                        *(u16 *)(dst + 4) = *(u16 *)(src + 4) + (s32)(D_00405C20[((u32)(s32)z >> 4) & 0xFFF] * *(f32 *)(o + 0x28));
+                    }
+                    src += 6;
+                    dst += 6;
+                    flag++;
+                }
+                p[16] += *(f32 *)(o + 0x30);
+                p[17] += *(f32 *)(o + 0x34);
+                p[18] += *(f32 *)(o + 0x38);
+            }
+            if (o[0x51]) {
+                if (++*((u8 *)p + 0x74) >= o[0x51]) {
+                    s32 r = func_001AC5A8(o[0x50]);
+                    if (r) {
+                        if (++*((u8 *)p + 0x75) >= *((u8 *)p + 0x76)) *((u8 *)p + 0x75) = 0;
+                        ((void (*)(s32, s32))func_001AC5D0)(r, *((u8 *)p + 0x75));
+                    }
+                    *((u8 *)p + 0x74) = 0;
+                }
+            }
+        }
+        { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = a + off; ColorMul_00265948(pk.col, col, D_00556610 + 0xD0); }
+        if (pk.col[3] != 0) {
+pk.f0 = 4;
+tex2 = ((SprTab_00265948 *)D_00556614)->e[*(s32 *)(o + 4)].tex;
+if (o[0x54]) pk.f0 = 0x14;
+            if (o[0x55]) {
+                pk.f0 = (pk.f0 & ~0x10) | 0x2000;
+                func_00320210(pk.f30 = m, D_005566A0, q = a + 0x10);
+            } else {
+                pk.f30 = 0;
+                q = a + 0x10;
+            }
+            if (o[0x56]) pk.f0 |= 0x200;
+            if (o[0x57]) pk.f0 |= 8;
+            pk.f4 = D_003543C8;
+            if (o[0x52] == 0xFF) pk.x8 = *(u16 *)(tex2 + 0x16);
+            else pk.x8 = *(u16 *)(o + 0x52);
+
+            pk.xA = 0;
+            pk.x10 = p[20] * 65536.0f;
+            pk.x14 = p[23] * 65536.0f;
+            pk.f20 = a + 0x50;
+            pk.f24 = D_00556860;
+            pk.f28 = D_00556820;
+            pk.f2C = q;
+            pk.f34 = D_005568C8;
+            pk.f38 = *(s32 *)(a + 0x90);
+            pk.f3C = *(s32 *)(a + 0x94);
+            pk.fC = 0;
+            pk.f1C = 0;
+            pk.f44 = 0;
+            pk.f40 = 0;
+
+            D_005568C8 = func_002C0D18((s32)tex2, &pk);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00265EA0);
 
@@ -133919,7 +134068,82 @@ void func_0026BBB0(u8 *arg0, u8 *arg1) {
 void func_0026BBD8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0026BBE0);
+/* MATCH func_0026BBE0 */
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; s32 x10; s32 x14; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_26BBE0;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_0026BBE0;
+typedef struct { u8 pad[0x20]; SprEnt_0026BBE0 *e; } SprTab_0026BBE0;
+static inline void ColorMul_0026BBE0(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+void func_0026BBE0(u8 *a, u8 *o, u8 *c) {
+    Spr_26BBE0 pk;
+    f32 m[16];
+    u8 *tex;
+    u8 *q;
+    f32 *p;
+    p = (f32 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0));
+    if (*(s32 *)(o + 4) != 0xFFFF) {
+        tex = ((SprTab_0026BBE0 *)D_00556614)->e[*(s32 *)(o + 4)].tex;
+        if (*(s32 *)p == 0) func_0026BB68(o, (u8 *)p);
+        if (D_005568B4 == 0) {
+            if (*(s32 *)o == *(s32 *)(a + 0xC)) {
+                p[2] += *(f32 *)(o + 0xC);
+                p[3] += *(f32 *)(o + 0x10);
+                p[5] += *(f32 *)(o + 0x18);
+                p[6] += *(f32 *)(o + 0x1C);
+            }
+            p[2] += p[3];
+            p[5] += p[6];
+            p[1] += p[2];
+            p[4] += p[5];
+            p[1] = func_0032C548(p[1], 32768.0);
+            p[4] = func_0032C548(p[4], 32768.0);
+        }
+        { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = a + off; ColorMul_0026BBE0(pk.col, col, D_00556610 + 0xD0); }
+        if (pk.col[3] != 0) {
+            pk.f0 = 0;
+            if (o[0x22] & 2) {
+                pk.f0 = 4;
+            } else {
+                if (o[0x22] & 1) pk.f0 = 0x80;
+            }
+            if (!(*(s32 *)tex & 1)) pk.f0 |= 8;
+            if (!(*(s32 *)tex & 2)) pk.f0 |= 0x10;
+            if (o[0x23]) pk.f0 |= 0x200;
+            if (o[0x24]) pk.f0 |= 0x100;
+            if (o[0x25]) {
+                pk.f0 = (pk.f0 & ~0x10) | 0x2000;
+                func_00320210(pk.f30 = m, D_005566A0, q = a + 0x10);
+            } else {
+                pk.f30 = 0;
+                q = a + 0x10;
+            }
+            pk.f4 = D_003543C8;
+            if (o[0x20] == 0xFF) pk.x8 = *(u16 *)(tex + 0x16);
+            else pk.x8 = *(u16 *)(o + 0x20);
+
+            pk.xA = 0;
+            pk.x10 = p[1] * 65536.0f;
+            pk.x14 = p[4] * 65536.0f;
+            pk.f20 = a + 0x50;
+            pk.f24 = D_00556860;
+            pk.f28 = D_00556820;
+            pk.f2C = q;
+            pk.f34 = D_005568C8;
+            pk.f38 = *(s32 *)(a + 0x90);
+            pk.f3C = *(s32 *)(a + 0x94);
+            pk.fC = 0;
+            pk.f1C = 0;
+            pk.f44 = 0;
+            pk.f40 = 0;
+
+            D_005568C8 = func_002C0D18((s32)tex, &pk);
+        }
+    }
+}
 
 void func_0026BF30(s32 arg0, u8 *arg1) {
     f32 z = 0.0f;
@@ -134358,7 +134582,57 @@ void func_0026D510(u8 *arg0, u8 *arg1) {
     *(s16 *)(p + 2) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0026D538);
+/* MATCH func_0026D538 */
+typedef struct { u16 x0; u16 flags; u8 col[4]; u64 x8; u8 *x10; s32 x14; u8 x18; u8 pad19[3]; u8 *x1C; u8 pad20[0x10]; } Pk_282708_0026D538;
+typedef struct { u8 pad0[4]; s32 x4; u16 x8; u8 pad0A[2]; u8 xC; u8 xD; u8 xE; } Ent_282708_0026D538;
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; s32 x10; } Ofs_282708_0026D538;
+typedef struct { u8 pad0[4]; u16 x4; u8 pad6[6]; Ofs_282708_0026D538 *xC; } C_282708_0026D538;
+typedef struct { u8 pad0[0xC]; s32 hidden : 1; u8 pad10[0x10]; s32 x20; } B_282708_0026D538;
+typedef struct { u8 init; u16 x0; u16 x2; } Anim_282708_0026D538;
+static inline void ColorMul_0026D538(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+void func_0026D538(u8 *a, Ent_282708_0026D538 *e, C_282708_0026D538 *c) {
+    Pk_282708_0026D538 pk;
+    u16 k;
+    Ofs_282708_0026D538 *o = c->xC;
+    Anim_282708_0026D538 *anim = (Anim_282708_0026D538 *)(a + (o->x0 + 0xA0));
+    u8 *col = a + (o->xC + 0xA0);
+    if (e->x4 != 0xFFFF) {
+        u8 **ent;
+        u8 *tex;
+        u8 *f;
+        if (!anim->init) func_0026D458((u8 *)e, (u8 *)anim);
+        func_0026D328(a, (s32)e, (u8 *)c);
+        pk.flags = 0x80;
+        ent = &(*(u8 ***)((u8 *)D_00556614 + 0x24))[e->x4];
+        if (e->xC) pk.flags = 0x880;
+        if (e->xD) pk.flags |= 0x400;
+        if (e->xE) pk.x1C = a + (c->xC->x10 + 0xA0); else pk.x1C = 0;
+        pk.x10 = a + 0x50;
+        pk.x8 = 0;
+        pk.x18 = 0;
+        ColorMul_0026D538(pk.col, col, D_00556610 + 0xD0);
+        tex = *ent;
+        f = tex + (anim->x2 * 8 + 0x10);
+        D_005568C8 = ((s32 (*)(u8 *, void *))func_002DC4F0)(tex + *(s16 *)f, (pk.x14 = D_005568C8, &pk));
+        if (D_005568B4 == 0) {
+            anim->x0 += e->x8;
+            if (anim->x0 >= *(s16 *)(f + 2)) {
+                anim->x0 -= *(u16 *)(f + 2);
+                k = anim->x2;
+                anim->x2 = k + 1;
+                if (anim->x2 >= *(s16 *)(tex + 6)) {
+                    if (*(s8 *)(f + 4) & 0x80) {
+                        anim->x2 = 0; anim->x0 = 0;
+                    } else {
+                        anim->x2 = k; anim->x0 = 0;
+                    }
+                }
+            }
+        }
+    }
+}
 
 s32 func_0026D728(u8 *a0, u8 *a1, u8 *a2) {
     u8 *p = a0 + (**(s32 **)(a2 + 0xC) + 0xA0);
@@ -134692,7 +134966,92 @@ void func_0026EFB0(u8 *arg0, u8 *arg1) {
 void func_0026EFD8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0026EFE0);
+/* MATCH func_0026EFE0 */
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; s32 x10; s32 x14; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_26EFE0;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_0026EFE0;
+typedef struct { u8 pad[0x20]; SprEnt_0026EFE0 *e; } SprTab_0026EFE0;
+static inline void ColorMul_0026EFE0(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+extern u8 D_00556650[];
+void func_0026EFE0(u8 *a, u8 *o, u8 *c) {
+    Spr_26EFE0 pk;
+    f32 m0[16];
+    f32 m1[16];
+    f32 m2[16];
+    f32 m3[16];
+    u8 *tex;
+    f32 *p;
+    p = (f32 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0));
+    if (*(s32 *)(o + 4) != 0xFFFF) {
+        tex = ((SprTab_0026EFE0 *)D_00556614)->e[*(s32 *)(o + 4)].tex;
+        if (*(s32 *)p == 0) func_0026EF68(o, (u8 *)p);
+        if (D_005568B4 == 0) {
+            if (*(s32 *)o == *(s32 *)(a + 0xC)) {
+                p[2] += *(f32 *)(o + 0xC);
+                p[3] += *(f32 *)(o + 0x10);
+                p[5] += *(f32 *)(o + 0x18);
+                p[6] += *(f32 *)(o + 0x1C);
+            }
+            p[2] += p[3];
+            p[5] += p[6];
+            p[1] += p[2];
+            p[4] += p[5];
+            p[1] = func_0032C548(p[1], 32768.0);
+            p[4] = func_0032C548(p[4], 32768.0);
+        }
+        { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = a + off; ColorMul_0026EFE0(pk.col, col, D_00556610 + 0xD0); }
+        if (pk.col[3] != 0) {
+            func_00320500(m2);
+            ((void (*)(f32 *, u8 *))func_00320488)(&m2[12], D_00556650);
+            m2[12] = -m2[12];
+            m2[13] = -m2[13];
+            m2[14] = -m2[14];
+            func_00320210(m0, m2, a + 0x10);
+            func_00320210(m1, D_005567A0, m0);
+            pk.f0 = 0;
+            if (o[0x22] & 2) {
+                pk.f0 = 4;
+            } else {
+                if (o[0x22] & 1) pk.f0 = 0x80;
+            }
+            if (!(*(s32 *)tex & 1)) pk.f0 |= 8;
+            if (!(*(s32 *)tex & 2)) pk.f0 |= 0x10;
+            if (o[0x23]) pk.f0 |= 0x200;
+            if (o[0x24]) pk.f0 |= 0x100;
+            if (o[0x25]) {
+                pk.f0 = (pk.f0 & ~0x10) | 0x2000;
+                func_00320210(pk.f30 = m3, D_005566A0, m0);
+            } else {
+                pk.f30 = 0;
+            }
+            pk.f4 = D_003543C8;
+            if (o[0x20] == 0xFF) pk.x8 = *(u16 *)(tex + 0x16);
+            else pk.x8 = *(u16 *)(o + 0x20);
+
+            pk.x10 = p[1] * 65536.0f;
+            pk.x14 = p[4] * 65536.0f;
+            pk.xA = 0;
+            pk.fC = 0;
+            if (o[0x26]) pk.f44 = a + (*(s32 *)(*(u8 **)(c + 0xC) + 0xC) + 0xA0);
+            else pk.f44 = 0;
+            pk.f20 = (u8 *)m1;
+            pk.f24 = D_00556860;
+            pk.f28 = D_00556820;
+            pk.f2C = (u8 *)m0;
+            pk.f34 = D_005568C8;
+            pk.f38 = *(s32 *)(a + 0x90);
+            pk.f3C = *(s32 *)(a + 0x94);
+            pk.f1C = 0;
+            pk.f40 = 0;
+
+            D_005568C8 = func_002C0D18((s32)tex, &pk);
+        }
+    }
+}
 
 s32 func_0026F3B8(u8 *a, u8 *b, u8 *c) {
     u8 *v = a + (**(s32 **)(c + 0xC) + 0xA0);
@@ -136230,7 +136589,65 @@ void func_00275AA8(s32 a, s32 b, u8 *c, f32 t) {
     func_002BB730(0x20);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00275D88);
+/* MATCH func_00275D88 */
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; u16 xC; u16 xE; s32 x10; s32 x14; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; s32 f44; u8 pad48[0x28]; } Spr_275D88;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_00275D88;
+typedef struct { u8 pad[0x20]; SprEnt_00275D88 *e; } SprTab_00275D88;
+static inline void ColorMul_00275D88(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+void func_00275D88(u8 *a, s32 idx, u8 *col, s32 x, s32 y, s32 z, s32 flags, s32 mtx, u8 *unused, s32 v) {
+    f32 m[16];
+    Spr_275D88 pk;
+    u8 *tex;
+    u8 *q;
+    u8 k = flags;
+    ColorMul_00275D88(pk.col, col, D_00556610 + 0xD0);
+    if (pk.col[3] != 0) {
+        pk.f0 = 0;
+        { SprEnt_00275D88 *e = &((SprTab_00275D88 *)D_00556614)->e[idx]; tex = e->tex; }
+        if (k & 2) {
+            pk.f0 = 4;
+            if (!(*(s32 *)tex & 1)) pk.f0 = 0xC;
+        } else {
+            if (k & 1) pk.f0 = 0x80;
+            if (!(*(s32 *)tex & 1)) pk.f0 |= 8;
+        }
+        if (!(*(s32 *)tex & 2)) pk.f0 |= 0x10;
+        if (k & 4) pk.f0 |= 0x200;
+        if (k & 8) pk.f0 |= 0x100;
+        if (k & 0x10) {
+pk.f30 = m;
+pk.f0 |= 0x2000;
+func_00320210(m, D_005566A0, q = a + 0x10);
+        } else {
+            q = a + 0x10;
+        }
+        if (k & 0x20) pk.f44 = mtx; else pk.f44 = 0;
+
+        pk.x8 = *(u16 *)(tex + 0x16);
+        pk.f1C = v;
+        pk.f38 = *(s32 *)(a + 0x90);
+        pk.xC = 0;
+        pk.f3C = *(s32 *)(a + 0x94);
+        pk.f40 = 0;
+        pk.xA = 0;
+        pk.f4 = D_003543C8;
+        pk.xE = x;
+        pk.x10 = y << 16;
+        pk.x14 = z << 16;
+        pk.f20 = a + 0x50;
+        pk.f24 = D_00556860;
+        pk.f28 = D_00556820;
+        pk.f2C = q;
+        pk.f34 = D_005568C8;
+
+        D_005568C8 = func_002C0D18((s32)tex, &pk);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00275FC0);
 
@@ -139022,7 +139439,57 @@ void func_00280D38(u8 *a, u8 *p, u8 *c) {
     func_00320210(t, D_00556760, t);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00280E58);
+/* MATCH func_00280E58 */
+/* MATCH. ld/ld/sw and fixed $8/$9 inside the hand-written MMI block (brief update 2). */
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; u64 f10; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_280E58_00280E58;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_00280E58;
+typedef struct { u8 pad[0x20]; SprEnt_00280E58 *e; } SprTab_00280E58;
+static inline void ColorMul_00280E58(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+typedef struct { s32 a; s32 idx; u8 flags; } Item;
+void func_00280E58(u8 *o, u8 *item, u8 *c) {
+    Spr_280E58_00280E58 pk;
+    u8 *tex;
+    Item *it = (Item *)item;
+    if (it->idx != 0xFFFF) {
+        { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = o + off; ColorMul_00280E58(pk.col, col, D_00556610 + 0xD0); }
+        if (pk.col[3] != 0) {
+            { SprEnt_00280E58 *e = &((SprTab_00280E58 *)D_00556614)->e[it->idx]; tex = e->tex; }
+            pk.f0 = 0;
+            if (it->flags & 2) {
+                pk.f0 = 4;
+                if (!(*(s32 *)tex & 1)) pk.f0 = 0xC;
+            } else {
+                if (it->flags & 1) pk.f0 = 0x80;
+                if (!(*(s32 *)tex & 1)) pk.f0 |= 8;
+            }
+            if (it->flags == 4) pk.f0 = 8;
+            if (!(*(s32 *)tex & 2)) pk.f0 |= 0x10;
+
+            pk.x8 = *(u16 *)(tex + 0x16);
+            pk.xA = 0;
+            pk.f1C = *(s32 *)(D_00556610 + 0xD8);
+            pk.f38 = *(s32 *)(o + 0x90);
+            pk.f3C = *(s32 *)(o + 0x94);
+            pk.fC = 0;
+            pk.f10 = 0;
+            pk.f40 = 0;
+            pk.f4 = D_003543C8;
+            pk.f44 = o + 0x50;
+            pk.f20 = o + 0x50;
+            pk.f24 = D_00556860;
+            pk.f28 = D_00556820;
+            pk.f2C = o + 0x10;
+            pk.f34 = D_005568C8;
+
+            D_005568C8 = func_002C0D18((s32)tex, &pk);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00281008);
 
@@ -139113,7 +139580,79 @@ void func_002817A0(u8 *a, u8 *b, u8 *c) {
     VU0_MUL_MATRIX(d, D_00556760, t);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002819B0);
+/* MATCH func_002819B0 */
+typedef struct { s32 f0; s32 f4; union { u16 h; u8 b; } x8; u8 xA; u8 padB; s32 fC; u64 f10; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_2819B0;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_002819B0;
+typedef struct { u8 pad[0x20]; SprEnt_002819B0 *e; } SprTab_002819B0;
+static inline void ColorMul_002819B0(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+void func_002819B0(u8 *a, u8 *o, u8 *c) {
+    Spr_2819B0 s;
+    f32 m[16];
+    u8 *tex;
+    u8 *q;
+    s32 v;
+    if (*(s32 *)(o + 4) != 0xFFFF) {
+        { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = a + off; ColorMul_002819B0(s.col, col, D_00556610 + 0xD0); }
+        if (s.col[3] != 0) {
+            { SprEnt_002819B0 *e = &((SprTab_002819B0 *)D_00556614)->e[*(s32 *)(o + 4)]; tex = e->tex; }
+            s.f0 = 0;
+            if (o[8] & 4) goto blend;
+            if (o[8] & 2) {
+                s.f0 = 4;
+                v = *(s32 *)tex;
+                if (v & 1) goto half;
+            blend:
+                s.f0 = 0xC;
+                s.x8.b = 0x44;
+                v = *(s32 *)tex;
+            } else {
+                if (o[8] & 1) s.f0 = 0x80;
+                v = *(s32 *)tex;
+                if (!(v & 1)) {
+                    s.f0 |= 8;
+                    v = *(s32 *)tex;
+                }
+            half:
+                s.x8.h = *(u16 *)(tex + 0x16);
+            }
+            if (!(v & 2)) s.f0 |= 0x10;
+            if (o[9]) s.f0 |= 0x200;
+            if (o[0xB]) s.f0 |= 0x100;
+            if (o[0xA]) {
+                s.f0 |= 0x2000;
+                s.f30 = m;
+                func_00320210(m, D_005566A0, q = a + 0x10);
+            } else {
+                q = a + 0x10;
+            }
+            if (o[0xC]) s.f44 = a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0);
+            else s.f44 = 0;
+            s.xA = 0;
+            s.f1C = *(s32 *)(D_00556610 + 0xD8);
+            s.f38 = *(s32 *)(a + 0x90);
+            s.f3C = *(s32 *)(a + 0x94);
+            s.f4 = D_003543C8;
+            s.f20 = a + 0x50;
+            s.f24 = D_00556860;
+            s.f28 = D_00556820;
+            s.f2C = q;
+            s.f34 = D_005568C8;
+            s.fC = 0;
+            s.f10 = 0;
+            s.f40 = 0;
+            if (o[8] & 4) {
+                ((void (*)(u8 *, void *, s32, u32))func_002D4AF0)(tex, &s, 0, 0xFFFFFFFF);
+            } else {
+                D_005568C8 = func_002C0D18((s32)tex, &s);
+            }
+        }
+    }
+}
 
 typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; u64 f10; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_28F628_00281C38;
 typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_00281C38;
@@ -139183,7 +139722,79 @@ void func_00281E80(u8 *arg0, u8 *arg1) {
     *(f32 *)(p + 0x0) = z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00281EB0);
+/* MATCH func_00281EB0 */
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; s32 x10; s32 x14; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_281EB0;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_00281EB0;
+typedef struct { u8 pad[0x20]; SprEnt_00281EB0 *e; } SprTab_00281EB0;
+static inline void ColorMul_00281EB0(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+void func_00281EB0(u8 *a, u8 *o, u8 *c) {
+    Spr_281EB0 pk;
+    f32 m[16];
+    u8 *tex;
+    u8 *q;
+    f32 *p;
+    p = (f32 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0));
+    if (D_005568B4 == 0) {
+        p[1] += p[2];
+        p[4] += p[5];
+        p[0] += p[1];
+        p[3] += p[4];
+        if (*(s32 *)o == *(s32 *)(a + 0xC)) {
+            p[0] += *(f32 *)(o + 8);
+            p[1] += *(f32 *)(o + 0xC);
+            p[2] += *(f32 *)(o + 0x10);
+            p[3] += *(f32 *)(o + 0x14);
+            p[4] += *(f32 *)(o + 0x18);
+            p[5] += *(f32 *)(o + 0x1C);
+        }
+    }
+    if (*(s32 *)(o + 4) != 0xFFFF) {
+        { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = a + off; ColorMul_00281EB0(pk.col, col, D_00556610 + 0xD0); }
+        if (pk.col[3] != 0) {
+            { SprEnt_00281EB0 *e = &((SprTab_00281EB0 *)D_00556614)->e[*(s32 *)(o + 4)]; tex = e->tex; }
+            pk.f0 = 0;
+            if (o[0x20] & 2) {
+                pk.f0 = 4;
+                if (!(*(s32 *)tex & 1)) pk.f0 = 0xC;
+            } else {
+                if (o[0x20] & 1) pk.f0 = 0x80;
+                if (!(*(s32 *)tex & 1)) pk.f0 |= 8;
+            }
+            if (!(*(s32 *)tex & 2)) pk.f0 |= 0x10;
+            if (o[0x21]) pk.f0 |= 0x200;
+            if (o[0x23]) pk.f0 |= 0x100;
+            if (o[0x22]) {
+                pk.f0 |= 0x2000;
+                func_00320210(pk.f30 = m, D_005566A0, q = a + 0x10);
+            } else {
+                q = a + 0x10;
+            }
+            if (o[0x24]) pk.f44 = a + (*(s32 *)(*(u8 **)(c + 0xC) + 0xC) + 0xA0);
+            else pk.f44 = 0;
+            pk.x8 = *(u16 *)(tex + 0x16);
+            pk.xA = 0;
+            pk.f1C = *(s32 *)(D_00556610 + 0xD8);
+            pk.x10 = p[0] * 65536.0f;
+            pk.x14 = p[3] * 65536.0f;
+            pk.f38 = *(s32 *)(a + 0x90);
+            pk.f3C = *(s32 *)(a + 0x94);
+            pk.f4 = D_003543C8;
+            pk.f20 = a + 0x50;
+            pk.f24 = D_00556860;
+            pk.f28 = D_00556820;
+            pk.f2C = q;
+            pk.f34 = D_005568C8;
+            pk.fC = 0;
+            pk.f40 = 0;
+            D_005568C8 = func_002C0D18((s32)tex, &pk);
+        }
+    }
+}
 
 void func_002821C8(u8 *a, u8 *b, u8 *c) {
     f32 *q;
@@ -139301,7 +139912,73 @@ void func_002826E8(u8 *arg0, u8 *arg1) {
     *(s16 *)(p + 0x0) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00282708);
+/* MATCH func_00282708 */
+typedef struct { u16 x0; u16 flags; u8 col[4]; u64 x8; u8 *x10; s32 x14; u8 x18; u8 pad19[3]; u8 *x1C; u8 pad20[0x10]; } Pk_282708;
+typedef struct { u8 pad0[4]; s32 x4; u16 x8; u8 pad0A[2]; u8 xC; u8 xD; u8 xE; } Ent_282708;
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } Ofs_282708;
+typedef struct { u8 pad0[4]; u16 x4; u8 pad6[6]; Ofs_282708 *xC; } C_282708;
+typedef struct { u8 pad0[0xC]; s32 hidden : 1; u8 pad10[0x10]; s32 x20; } B_282708;
+typedef struct { u16 x0; u16 x2; } Anim_282708;
+static inline void ColorMul_00282708(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+void func_00282708(u8 *a, B_282708 *b, C_282708 *c, s32 d) {
+    Pk_282708 pk;
+    u16 k;
+    u8 *node;
+    s32 n;
+    node = *(u8 **)(a + 4);
+    if (b->hidden) return;
+    n = *(u16 *)(a + 0xC);
+    do {
+        Ent_282708 **slot = (Ent_282708 **)(node + b->x20 + d * 4);
+        Ent_282708 *e = *slot;
+        u8 *q = (u8 *)e + c->x4;
+        Ofs_282708 *o;
+        Anim_282708 *anim;
+        u8 *col;
+        if (*(s32 *)q == *(s32 *)(node + 0xC)) {
+            e = (Ent_282708 *)q;
+            *slot = e;
+        }
+        o = c->xC;
+        anim = (Anim_282708 *)(node + (o->x0 + 0xA0));
+        col = node + (o->x4 + 0xA0);
+        if (e->x4 != 0xFFFF) {
+            u8 **ent;
+            u8 *tex;
+            u8 *f;
+            pk.flags = 0x80;
+            ent = &(*(u8 ***)((u8 *)D_00556614 + 0x24))[e->x4];
+            if (e->xC) pk.flags = 0x880;
+            if (e->xD) pk.flags |= 0x400;
+            if (e->xE) pk.x1C = node + (o->xC + 0xA0); else pk.x1C = 0;
+            pk.x10 = node + 0x50;
+            pk.x8 = 0;
+            pk.x18 = 0;
+            ColorMul_00282708(pk.col, col, D_00556610 + 0xD0);
+            tex = *ent;
+            f = tex + (anim->x2 * 8 + 0x10);
+            D_005568C8 = ((s32 (*)(u8 *, void *))func_002DC4F0)(tex + *(s16 *)f, (pk.x14 = D_005568C8, &pk));
+            if (D_005568B4 == 0) {
+                anim->x0 += e->x8;
+                if (anim->x0 >= *(s16 *)(f + 2)) {
+                    anim->x0 -= *(u16 *)(f + 2);
+                    k = anim->x2;
+                    anim->x2 = k + 1;
+                    if (anim->x2 >= *(s16 *)(tex + 6)) {
+                        if (*(s8 *)(f + 4) & 0x80) {
+anim->x2 = 0; anim->x0 = 0;
+                        } else {
+anim->x2 = k; anim->x0 = 0;
+                        }
+                    }
+                }
+            }
+        }
+        node = *(u8 **)node;
+    } while (--n);
+}
 
 void func_00282950(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
@@ -139699,7 +140376,57 @@ void func_00285DC0(f32 *a, f32 *b, s32 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00285F18);
+/* MATCH func_00285F18 */
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; u64 f10; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[4]; u8 x4C; u8 x4D; u8 pad4E[0x22]; } Spr_280E58_00285F18;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_00285F18;
+typedef struct { u8 pad[0x20]; SprEnt_00285F18 *e; } SprTab_00285F18;
+static inline void ColorMul_00285F18(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+void func_00285F18(u8 *a, u8 *item, u8 *c) {
+    Spr_280E58_00285F18 pk;
+    u8 *tex;
+    u8 *p;
+    if (*(s32 *)(item + 4) != 0xFFFF) {
+        { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = a + off; ColorMul_00285F18(pk.col, col, D_00556610 + 0xD0); }
+        if (pk.col[3] != 0) {
+            
+            { SprEnt_00285F18 *e = &((SprTab_00285F18 *)D_00556614)->e[*(s32 *)(item + 4)]; tex = e->tex; }
+            if (*(s32 *)tex & 1) pk.f0 = 0xC0; else pk.f0 = 0x4C;
+            if (!(*(s32 *)tex & 2)) pk.f0 |= 0x10;
+            pk.x8 = *(u16 *)(tex + 0x16);
+            pk.xA = 0;
+            pk.f1C = *(s32 *)(D_00556610 + 0xD8);
+            pk.f38 = *(s32 *)(a + 0x90);
+            pk.f3C = *(s32 *)(a + 0x94);
+            if (*(u32 *)(item + 0x28) != 0xFFFFFFFF) {
+                p = *(u8 **)(*(u8 **)(D_00556610 + 0x3C) + *(s32 *)(item + 0x28) * 16 + 4) + (*(s32 *)(item + 0x2C) + 0xA0);
+                pk.x4D = *(f32 *)(p + 8) * 128.0;
+                pk.x4C = *(f32 *)(p + 0x14) * 128.0;
+                func_00285DC0((f32 *)D_00556820, (f32 *)D_00556860, (s32 *)(item + 8));
+                func_00285DC0((f32 *)(D_00556820 + 0x10), (f32 *)(D_00556860 + 0x10), (s32 *)(item + 0x10));
+                func_00285DC0((f32 *)(D_00556820 + 0x20), (f32 *)(D_00556860 + 0x20), (s32 *)(item + 0x18));
+                func_00285DC0((f32 *)(D_00556820 + 0x30), (f32 *)(D_00556860 + 0x30), (s32 *)(item + 0x20));
+            }
+
+            pk.f4 = D_003543C8;
+            pk.fC = 0;
+            pk.f10 = 0;
+            pk.f40 = 0;
+            pk.f20 = a + 0x50;
+            pk.f44 = 0;
+            pk.f24 = D_00556860;
+            pk.f28 = D_00556820;
+            pk.f2C = a + 0x10;
+            pk.f34 = D_005568C8;
+
+            D_005568C8 = func_002C0D18((s32)tex, &pk);
+        }
+    }
+}
 
 void func_00286178(f32 *a, f32 *b, s32 *c) {
     u8 *p;
@@ -139724,7 +140451,56 @@ void func_00286178(f32 *a, f32 *b, s32 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002862D0);
+/* MATCH func_002862D0 */
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; u64 f10; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[4]; u8 x4C; u8 x4D; u8 pad4E[0x22]; } Spr_280E58_002862D0;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_002862D0;
+typedef struct { u8 pad[0x20]; SprEnt_002862D0 *e; } SprTab_002862D0;
+static inline void ColorMul_002862D0(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+void func_002862D0(u8 *a, u8 *item, u8 *c) {
+    Spr_280E58_002862D0 pk;
+    u8 *tex;
+    u8 *p;
+    if (*(s32 *)(item + 4) != 0xFFFF) {
+        { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = a + off; ColorMul_002862D0(pk.col, col, D_00556610 + 0xD0); }
+        if (pk.col[3] != 0) {
+            pk.f0 = 0xC0;
+            { SprEnt_002862D0 *e = &((SprTab_002862D0 *)D_00556614)->e[*(s32 *)(item + 4)]; tex = e->tex; }
+            if (!(*(s32 *)tex & 2)) pk.f0 = 0xD0;
+            pk.xA = 0;
+            pk.x8 = *(u16 *)(item + 8);
+            pk.f1C = *(s32 *)(D_00556610 + 0xD8);
+            pk.f38 = *(s32 *)(a + 0x90);
+            pk.f3C = *(s32 *)(a + 0x94);
+            if (*(u32 *)(item + 0x2C) != 0xFFFFFFFF) {
+                p = *(u8 **)(*(u8 **)(D_00556610 + 0x3C) + *(s32 *)(item + 0x2C) * 16 + 4) + (*(s32 *)(item + 0x30) + 0xA0);
+                pk.x4D = *(f32 *)(p + 8) * 128.0;
+                pk.x4C = *(f32 *)(p + 0x14) * 128.0;
+                func_00286178((f32 *)D_00556820, (f32 *)D_00556860, (s32 *)(item + 0xC));
+                func_00286178((f32 *)(D_00556820 + 0x10), (f32 *)(D_00556860 + 0x10), (s32 *)(item + 0x14));
+                func_00286178((f32 *)(D_00556820 + 0x20), (f32 *)(D_00556860 + 0x20), (s32 *)(item + 0x1C));
+                func_00286178((f32 *)(D_00556820 + 0x30), (f32 *)(D_00556860 + 0x30), (s32 *)(item + 0x24));
+            }
+
+            pk.fC = 0;
+            pk.f10 = 0;
+            pk.f40 = 0;
+            pk.f20 = a + 0x50;
+            pk.f4 = D_003543C8;
+            pk.f44 = a + 0x50;
+            pk.f24 = D_00556860;
+            pk.f28 = D_00556820;
+            pk.f2C = a + 0x10;
+            pk.f34 = D_005568C8;
+
+            D_005568C8 = func_002C0D18((s32)tex, &pk);
+        }
+    }
+}
 
 void func_00286520(u8 *arg0, u8 *arg1) {
     f32 z = 0.0f;
