@@ -154855,7 +154855,63 @@ void func_002F6CD0(void) {
     D_0046B400 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F6CE0);
+extern u8 D_004897C0[];
+extern u8 D_004897F0[];
+extern u8 D_00489820[];
+void func_002F72E0(s32, s32, s32, s32 *, s32 *, s32 *);
+u8 *func_002EA9F8(s32);
+typedef struct { s32 x0[3]; u8 padC[8]; void *x14; u8 pad18[4]; s32 x1C[64]; u8 pad11C[0x130 - 0x11C]; s32 x130[3]; u8 pad13C[0x17C - 0x13C]; s32 x17C[64]; } G_002F6CE0;
+
+void func_002F6CE0(void) {
+    s32 ids[3];
+    s32 size;
+    s32 i;
+    s32 total;
+    s32 b;
+    s32 n;
+    s32 x;
+    s32 k;
+    G_002F6CE0 *g;
+    G_002F6CE0 *h;
+    func_002F7F68(0);
+    for (i = 0x3F; i >= 0; i--) ((G_002F6CE0 *)D_0046B3F0)->x1C[i] = 0;
+    func_0033ED50(D_004897C0);
+    g = (G_002F6CE0 *)D_0046B3F0;
+    total = ((s32 (*)(s32))func_002F8EE8)(0);
+    b = ((s32 (*)(s32))func_002F8EE8)(1);
+    func_002F72E0(total, b, ((s32 (*)(s32))func_002F8EE8)(2), &ids[0], &ids[1], &ids[2]);
+    n = func_001E17D0(&size);
+    func_0033ED50(D_004897F0, size);
+    func_002EA908(n);
+    ((s32 (*)(s32))*(void **)((u8 *)func_00172340() + 0x10))(7);
+    n = ((s32 (*)(s32))*(void **)((u8 *)func_00172340() + 0x14))(2);
+    g->x14 = func_002EA9F8(n);
+    total = n;
+    ((s32 (*)(s32, void *, s32, s32))*(void **)((u8 *)func_00172340() + 0))(2, g->x14, 0, 0);
+    for (i = 0; i < 3; i++) {
+        n = ((s32 (*)(s32))*(void **)((u8 *)func_00172340() + 0x14))(ids[i] + 3);
+        total += n;
+        x = (s32)func_002EA9F8(n);
+        ((G_002F6CE0 *)D_0046B3F0)->x0[i] = x;
+        k = ids[i];
+        ((G_002F6CE0 *)D_0046B3F0)->x17C[k] = n;
+        ((G_002F6CE0 *)D_0046B3F0)->x130[i] = k;
+        ((G_002F6CE0 *)D_0046B3F0)->x1C[k] = x;
+        ((s32 (*)(s32, s32, s32, s32))*(void **)((u8 *)func_00172340() + 0))(ids[i] + 3, ((G_002F6CE0 *)D_0046B3F0)->x0[i], 0, 0);
+    }
+    func_0033ED50(D_00489820, size - total - 0x4000);
+    h = (G_002F6CE0 *)D_0046B3F0;
+    ((s32 (*)(s32))*(void **)((u8 *)func_00172340() + 8))(0);
+    func_002BCFD8(h->x14);
+    total = (s32)h->x0;
+    i = 2;
+loop3:
+    i--;
+    func_002BCFD8(*(void **)total);
+    total += 4;
+    if (i >= 0) goto loop3;
+    func_0033ED50(D_004897C0);
+}
 
 s32 func_002F6F38(void) {
     return D_0046B404;
