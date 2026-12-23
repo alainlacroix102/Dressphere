@@ -112,7 +112,7 @@ def align_jumps(lines):
 
 # Functions where gas's delay-slot filling also has to be imitated for a following `b`
 # (applying that everywhere changes other functions).
-CVT_IN_B_SLOT = {"func_001CBEA8", "func_001CAE78", "func_002DA488"}
+CVT_IN_B_SLOT = {"func_003115A0", "func_001CBEA8", "func_001CAE78", "func_002DA488"}
 MTC1_ZERO_LOOP = {"func_001B6788", "func_0012A808"}
 
 

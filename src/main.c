@@ -160593,7 +160593,85 @@ void func_00311338(s32 *a, s32 b, s32 c) {
     func_00312658(c);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003115A0);
+// MATCH. Needs "func_003115A0" added to CVT_IN_B_SLOT in tools/fix_cc_asm.py (test: OUTDIR/try_dec23.py, which uses OUTDIR/fix_dec23.py).
+
+extern u16 D_0046F518[][9];
+extern u8 D_0048B918[];
+extern u8 D_0048B950[];
+extern u8 D_0048B988[];
+void func_00311B28();
+void func_00311BC8();
+
+s32 func_003115A0(u8 *a, u8 *b, s32 c, s32 d, s32 *e, u16 **f) {
+    u16 tmp[9];
+    s32 x;
+    f32 t = 0.0f;
+    u8 *p;
+    u8 *q;
+    s32 i;
+    s32 j;
+    s32 k;
+    u32 n;
+
+    if (((*(u32 *)(a + 8) >> 12) & 0xF) != 0) func_0033C8F8(D_0048B6C0, 0x370, D_0048B918);
+    if (((*(u32 *)(b + 8) >> 12) & 0xF) != 1) func_0033C8F8(D_0048B6C0, 0x371, D_0048B950);
+    p = (u8 *)func_0030FEC8(1, *(u32 *)(b + 8) & 0xFFF, &x);
+    for (k = 0; k < 8; k++) {
+        for (j = 8; j >= 0; j--) D_0046F518[k][j] = 0;
+    }
+    *f = D_0046F518[0];
+    switch (c) {
+    case 0:
+        t = *(u32 *)(b + 0x24);
+        break;
+    case 1:
+        if ((s32)((func_001BCD10() - 1.0f) * 100.0f) < p[0x5D]) return 0;
+        t = (s32)((f32)(*(s32 *)(p + 0x58) * p[0x5E]) * 0.01f + 0.99f);
+        if ((f32)*(u32 *)(b + 0x24) < t) t = *(u32 *)(b + 0x24);
+        *(u32 *)(b + 0x24) = func_0033A0C8((f32)*(u32 *)(b + 0x24) - t);
+        break;
+    case 2:
+        t = (s32)((f32)(d * 10) * 0.01f + 0.99f);
+        break;
+    }
+    if ((*(u32 *)(b + 0x5C) >> 3) & 1) t = (f32)(s32)(t * 200.0f * 0.01f) + 0.99f;
+    if ((*(u32 *)(a + 0x94) >> 2) & 1) t += t;
+    *(u32 *)(a + 0x7C) = func_0033A0C8((f32)*(u32 *)(a + 0x7C) + t);
+    *(u32 *)(a + 0x24) = func_0033A0C8((f32)*(u32 *)(a + 0x24) + t);
+    i = 0;
+    while (i < 99) {
+        q = (u8 *)func_0030FEC8(0xB, *(u32 *)(a + 0x10), &x);
+        func_0033ED50(D_0048B988, *(u32 *)(a + 0x10), *(u32 *)(a + 0x7C), *(u16 *)(q + 2));
+        if (*(u32 *)(a + 0x7C) < *(u16 *)(q + 2)) break;
+        if (++*(u32 *)(a + 0x10) >= 100) {
+            *(u32 *)(a + 0x10) = 99;
+            break;
+        }
+        *(u32 *)(a + 0x7C) -= *(u16 *)(q + 2);
+        if (i < 8) {
+            u16 *r = D_0046F518[i];
+            func_00311B28(a, r);
+            func_00311BC8(a, r);
+            r[0]++;
+        } else {
+            for (j = 8; j >= 0; j--) tmp[j] = 0;
+            func_00311B28(a, tmp);
+            func_00311BC8(a, tmp);
+            D_0046F518[7][0]++;
+            for (j = 1; j < 9; j++) D_0046F518[7][j] += tmp[j];
+        }
+        i++;
+    }
+    if (i >= 9) {
+        for (k = 1; k < 8; k++) {
+            for (j = 0; j < 9; j++) D_0046F518[0][j] += D_0046F518[k][j];
+            D_0046F518[k][0] = 0;
+        }
+        i = 1;
+    }
+    *e = i;
+    return (s32)t;
+}
 
 extern u8 D_0048B9A8[];
 
