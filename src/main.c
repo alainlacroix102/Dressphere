@@ -132396,7 +132396,78 @@ void func_0028E780(s32 a, u8 *b, s32 c) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0028E840);
+void func_0028E500(s32 a, u8 *b);
+void func_0028E6B8(s32 a, f32 *b, f32 c);
+
+void func_0028E840(u8 *obj, u8 *b, u8 *c) {
+    f32 v[2][4];
+    f32 *p = (f32 *)(obj + (**(s32 **)(c + 0xC) + 0xA0));
+    s32 i;
+    s32 n;
+    s32 k;
+    if (D_005568B4 == 0) {
+        s32 same;
+        do {
+            same = *(s32 *)b == *(s32 *)(obj + 0xC);
+        } while (0);
+        if (same) {
+            p[2] += *(f32 *)(b + 0xC);
+            p[1] += *(f32 *)(b + 8);
+            p[0] += *(f32 *)(b + 4);
+            p[3] += *(f32 *)(b + 4);
+            p[4] += *(f32 *)(b + 0x14);
+        } else {
+            p[1] += p[2];
+            p[0] += p[1];
+            p[4] += *(f32 *)(b + 0x14);
+        }
+        k = *(s16 *)(b + 0x1A);
+        if (k >= 0) {
+            register s32 ent __asm__("$5"); /* entry pointer, built in a1 */
+            s32 h;
+            register s32 tab __asm__("$2"); /* table base, in v0 */
+            /* the do-while keeps the D_003543C8 load below the address arithmetic */
+            do { ent = k * 8; tab = *(s32 *)(D_00556614 + 0x28); ent = tab + ent; } while (0);
+            h = D_003543C8;
+            func_0028E500(h, (u8 *)ent);
+            switch (b[0x18]) {
+            case 0:
+                {
+                    f32 t = p[0];
+                    if (t != p[3]) {
+                        f32 step = *(f32 *)(b + 0x10);
+                        f32 d;
+                        f32 q;
+                        f32 r;
+                        if (step <= 0.0f) step = 1.0f;
+                        d = t - p[3];
+                        p[3] = t;
+                        if (d >= 0.0f) q = d / step;
+                        else q = -d / step;
+                        n = (s32)q;
+                        if (n == 0) n = 1;
+                        r = -(d / (f32)n);
+                        d = t;
+                        for (i = 0; i < n; i++) {
+                            func_0028E6B8(h, v[1], d);
+                            d += r;
+                            func_0028E780((s32)obj, b, (s32)v[1]);
+                        }
+                    }
+                }
+                break;
+            case 1:
+                n = (s32)p[4];
+                p[4] -= (f32)n;
+                for (i = 0; i < n; i++) {
+                    func_0028E6B8(h, v[1], func_002BBBE8(1.0f));
+                    func_0028E780((s32)obj, b, (s32)v[1]);
+                }
+                break;
+            }
+        }
+    }
+}
 
 void func_0028EAD0(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (**(s32 **)(arg1 + 0xC) + 0xA0);
