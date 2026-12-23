@@ -37770,7 +37770,47 @@ void func_0016E338(u8 *src) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0016E4C0);
+void func_0016E4C0(u8 *src, u8 *dst, s32 size) {
+    u8 unused[16];
+    s32 i;
+    s16 *out;
+    s16 prev;
+    s32 hi;
+
+    prev = *src++;
+    hi = *src++;
+    prev = prev | (hi << 8);
+    out = (s16 *)dst;
+    i = 0;
+    while (i < size) {
+        s32 d;
+        s32 c = src[i];
+
+        if (c & 0x80) {
+            do {
+                d = (c << 25) >> 25;
+            } while (0);
+            i++;
+        } else {
+            s32 h;
+
+            do {
+                h = c << 25;
+                c = src[i + 1];
+                h >>= 17;
+            } while (0);
+            i += 2;
+            d = c | h;
+        }
+        d += prev;
+        {
+            s16 v = d;
+
+            *out++ = v;
+            prev = v;
+        }
+    }
+}
 
 void func_0016E548(u8 *p) {
     typedef struct { u8 b[0x200]; } Blk200;
