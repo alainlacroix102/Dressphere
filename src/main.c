@@ -71938,7 +71938,13 @@ s32 func_001D0160(s32 a) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D01B8);
+static inline u8 *ent_001D01B8(u8 *b) { return b + 0x398; }
+s32 func_001D01B8(s32 a) {
+    u8 *b = ent_001D01B8(D_0037907C);
+    s32 r = 0;
+    if (func_001C5198(a)) r = (s32)(a * 0x28 + b);
+    return r;
+}
 
 s32 func_001D0210(void) {
     return 40;
