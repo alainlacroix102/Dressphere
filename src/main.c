@@ -74286,7 +74286,21 @@ s32 func_001D58E0(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D58E8);
+s32 func_001D58E8(s32 a, s32 b, s32 c, s32 d, s32 e) {
+    s32 out[4];
+    switch ((u32)func_001D52C0(d, e, out)) {
+    case 0:
+        break;
+    case 1:
+    case 2:
+        c = b;
+        break;
+    case 3:
+        c &= 1 << a;
+        break;
+    }
+    return c;
+}
 
 void func_001D5968(s32 a, s32 n) {
     s32 *p = (s32 *)a;
@@ -79172,7 +79186,12 @@ s32 func_001DEC48(s32 a, u16 *p, u32 c, s32 d) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DECA8);
+typedef struct { u8 pad[0x32C]; s32 a[2]; s32 b[2]; } T_001DECA8;
+void func_001DECA8(s32 a, u8 *p, s32 i) {
+    s32 d = ((T_001DECA8 *)p)->b[i] / 4 + 1;
+    ((T_001DECA8 *)p)->a[i] = func_001BCDA0(func_001FC0D8(a, 0)) % d;
+}
+__asm__(".balign 8");
 
 s32 func_001CAD20(s32, s32, s32, s32);
 
@@ -82512,7 +82531,14 @@ s32 func_001E6CD0(s32 a, s32 b, s32 c) {
     return v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001E6D70);
+s32 func_001E6D70(s32 a, s32 b, s32 c) {
+    u8 id = *(u8 *)func_00151A50(a);
+    s32 v = func_0014A470(a, c);
+    f32 x = func_0014A538(a, c);
+    if (id != 0xFF) ((void (*)(s32, f32, s32))func_001C6FB0)(id, x, v);
+    return id;
+}
+__asm__(".balign 8");
 
 s32 func_001E6DF0(s32 a, s32 b, s32 c) {
     s32 id = *(u8 *)func_00151A50(a);
@@ -91345,7 +91371,14 @@ s32 func_001FF750(s32 a) {
     return i;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FF7E0);
+s32 func_001FF7E0(s32 id, s32 n) {
+    s32 r = 0;
+    u8 *p = (u8 *)func_001CE5B8(id & 0xFF, 0);
+    if (p != 0 && n < 0x63) {
+        r = (n * p[5] + (p[5] + p[6])) * (n * n) / 10;
+    }
+    return r;
+}
 
 void func_001FF860(s32 a, s32 *b, s32 c) {
     s32 i;
@@ -113976,7 +114009,16 @@ s32 func_00240ED0(void) {
     return (D_0037C9A8 + 0x3FF) / 1024 + 0x3B;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00240EF8);
+typedef struct { s8 a[2]; } C_00240EF8;
+void func_00240EF8(u8 *dst, s32 v) {
+    u8 buf[0x40];
+    func_0033FF08(buf, (s32)D_0037CBC8, v);
+    *(C_00240EF8 *)dst = *(C_00240EF8 *)D_00484BA0;
+    func_0034022C(dst, buf);
+    func_0034022C(dst, D_00484BA0);
+    func_0034022C(dst, buf);
+}
+__asm__(".balign 8");
 
 typedef struct {
     s8 c[2];
