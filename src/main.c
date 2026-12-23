@@ -73395,7 +73395,33 @@ s32 func_001DEC48(s32 a, u16 *p, u32 c, s32 d) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001DECA8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DED28);
+s32 func_001CAD20(s32, s32, s32, s32);
+
+static inline void copy_001DED28(u8 *o) {
+    u8 *d = o + 0x1A8;
+    u8 *s = o + 0x1E0;
+    s32 i;
+    for (i = 0; i < 0x18; i++) d[i] = s[i];
+}
+
+s32 func_001DED28(u8 *a, s32 b) {
+    u8 *p = a + 0x110;
+    s32 ret = 0;
+    s32 r = func_001FAE00(*(s32 *)(p + 0x5C), *(s32 *)(p + 0x2C));
+    s8 *dst;
+    if (b || r != p[0x316]) {
+        *(s32 *)(p + 0x1A4) = *(s32 *)(p + 0x1DC);
+        ret = 1;
+        copy_001DED28(p);
+        dst = (s8 *)(a + 0x2B8);
+        if (r == 1) {
+            *(s32 *)(p + 0x1A4) |= *(s32 *)(p + 0x1C0);
+            { s32 i; s8 *s = (s8 *)(p + 0x1C4); for (i = 0; i < 0x18; i++) dst[i] = func_001CAD20(dst[i], s[i], -0x7D, 0x7D); }
+        }
+        p[0x316] = r;
+    }
+    return ret;
+}
 
 void func_001DEE40(u8 *arg0) {
     u32 i = *(u32 *)(arg0 + 0xC);
