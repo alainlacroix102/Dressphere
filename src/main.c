@@ -176664,7 +176664,12 @@ s64 func_00335700(s64 u, s64 v) {
     return w;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00335DF0);
+typedef void NoRet_00335DF0(void);
+void func_0033C8D8(void);
+
+void func_00335DF0(void) {
+    ((volatile NoRet_00335DF0 *)func_0033C8D8)();
+}
 
 void func_00335E00(void) {
     ((void (*)(void))D_0047621C)();
