@@ -132593,7 +132593,96 @@ void func_0025E230(s32 a, u8 *b, u16 c) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025E2C0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025E450);
+typedef struct { s32 n; u8 pad[0x10]; u8 *data; u8 pad2[8]; } E_0025E450;
+
+void func_0025E450(u8 *a, u8 *b, u8 *c) {
+    f32 *p = (f32 *)(a + (*(s32 *)*(u8 **)(c + 0xC) + 0xA0));
+    s32 x;
+    s32 y;
+    u8 *tbl;
+    u8 *g;
+    E_0025E450 *e1;
+    E_0025E450 *e2;
+    u8 *buf;
+    u8 *s;
+    u8 *t;
+    u8 *d;
+    f32 w;
+    s32 n;
+
+    if (D_005568B4 == 0) {
+        p[1] += p[2];
+        p[0] += p[1];
+        if (*(s32 *)b == *(s32 *)(a + 0xC)) {
+            p[0] += *(f32 *)(b + 0xC);
+            p[1] += *(f32 *)(b + 0x10);
+            p[2] += *(f32 *)(b + 0x14);
+        }
+    }
+    x = *(s32 *)(b + 4);
+    if (x == 0xFFFF) {
+        if ((y = *(s32 *)(b + 8)) == x) return;
+    } else {
+        y = *(s32 *)(b + 8);
+    }
+    g = (u8 *)D_00556614;
+    tbl = *(u8 **)(g + 0x20);
+    buf = *(u8 **)((u8 *)p + 0xC);
+    w = p[0];
+    x = (x << 5) + (s32)tbl;
+    e1 = (E_0025E450 *)x;
+    e2 = (E_0025E450 *)((y << 5) + (s32)tbl);
+    t = e2->data;
+    n = e1->n;
+    s = e1->data;
+    if (buf == 0) {
+        u8 *r = (u8 *)func_002581E8((s32)g, (s32)(g + 0x10), n * 8);
+        *(u8 **)((u8 *)p + 0xC) = r;
+        if (r == 0) {
+            return;
+        }
+        buf = r;
+    }
+    d = buf;
+    __asm__ volatile("mfc1 $2, %0\n\tqmtc2.ni $2, $vf6" : : "f"(w) : "$2");
+    n--;
+    while (n != -1) {
+        __asm__ volatile(
+            "lh $8, 0x0(%0)\n\t"
+            "lh $9, 0x2(%0)\n\t"
+            "lh $10, 0x4(%0)\n\t"
+            "pextlw $8, $10, $8\n\t"
+            "pextlw $10, $11, $9\n\t"
+            "pextlw $8, $9, $8\n\t"
+            "qmtc2 $8, $vf4\n\t"
+            ".word 0x4BC4213C\n\t" /* vitof0.xyz $vf4, $vf4 */
+            "lh $8, 0x0(%1)\n\t"
+            "lh $9, 0x2(%1)\n\t"
+            "lh $10, 0x4(%1)\n\t"
+            "pextlw $8, $10, $8\n\t"
+            "pextlw $10, $11, $9\n\t"
+            "pextlw $8, $9, $8\n\t"
+            "qmtc2 $8, $vf5\n\t"
+            ".word 0x4BC5293C\n\t" /* vitof0.xyz $vf5, $vf5 */
+            ".word 0x4BC4296C\n\t" /* vsub.xyz $vf5, $vf5, $vf4 */
+            ".word 0x4BC62958\n\t" /* vmulx.xyz $vf5, $vf5, $vf6x */
+            "addi %0, %0, 0x6\n\t"
+            "addi %1, %1, 0x6\n\t"
+            ".word 0x4BC42968\n\t" /* vadd.xyz $vf5, $vf5, $vf4 */
+            ".word 0x4BC5297C\n\t" /* vftoi0.xyz $vf5, $vf5 */
+            "qmfc2 $8, $vf5\n\t"
+            "sh $8, 0x0(%2)\n\t"
+            "prot3w $8, $8\n\t"
+            "sh $8, 0x2(%2)\n\t"
+            "prot3w $8, $8\n\t"
+            "sh $8, 0x4(%2)\n\t"
+            "addi %2, %2, 0x6"
+            /* the p, p, n inputs are unreferenced: they only give p and n the original register priority */
+            : "+r"(s), "+r"(t), "+r"(d) : "r"(p), "r"(p), "r"(n) : "$8", "$9", "$10", "memory");
+        n--;
+    }
+    *(u8 **)(a + 0x90) = buf;
+}
 
 void func_0025E620(u8 *arg0, u8 *arg1) {
     f32 z = 0.0f;
@@ -152516,7 +152605,83 @@ s32 func_0029A5E8(u8 *a) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029A628);
+typedef int q0029A628 __attribute__((mode(TI)));
+extern u8 *D_004559C4;
+extern u8 D_00487B20[];
+extern u8 D_00487B40[];
+extern u8 D_00487B78[];
+extern u8 D_00487BB0[];
+extern s32 D_00459FA0;
+
+void func_0029A628(s32 id) {
+    u8 *w = D_004559C4;
+    u8 *e;
+    long i;
+    long j;
+    u32 a;
+
+    if (w) {
+        u32 n;
+        u64 ones;
+        u8 *p10;
+        u8 *p14;
+        u8 *p18;
+        u8 *p1C;
+    /* i is zeroed inside the asm only to reproduce the original loop entry test */
+        __asm__ ("daddu %1, $0, $0\n\taddiu %0, $0, -0x1\n\tpcpyld %0, %0, $0\n\taddiu %0, $0, -0x1" : "=r"(ones), "=r"(i));
+        n = *(u16 *)(w + 0x34);
+        __asm__ volatile("" : : "r"(i)); /* unreferenced operand: register priority only */
+        if (i < (n >> 3)) {
+            p10 = *(u8 **)(w + 0x10);
+            p14 = *(u8 **)(w + 0x14);
+            p18 = *(u8 **)(w + 0x18);
+            p1C = *(u8 **)(w + 0x1C);
+            do {
+                __asm__ volatile(
+                    "sq %4, 0x0(%0)\n\tsq %4, 0x0(%1)\n\tsq %4, 0x0(%2)\n\tsq %4, 0x0(%3)\n\t"
+                    "addi %0, %0, 0x10\n\taddi %1, %1, 0x10\n\taddi %2, %2, 0x10\n\taddi %3, %3, 0x10"
+                    : "+r"(p10), "+r"(p14), "+r"(p18), "+r"(p1C) : "r"(ones) : "memory");
+                i++;
+            } while (i < (n >> 3));
+        }
+    }
+    if (id >= 0) {
+        e = D_00455A00 + id * 32;
+    } else {
+        for (j = 0, e = D_00455A00; j < 0x200; e += 0x20) {
+            j++;
+            if (*(u32 *)e != 0 && *(u32 *)(e + 4) > 0x1AFFFFF) {
+                goto found;
+            }
+        }
+        func_0034B160(D_00487B20);
+        return;
+    }
+found:
+    if (*(u32 *)(e + 4) - 0x1B00000 > 0x400000) {
+        return;
+    }
+    if (e[0x1D] == 0) {
+        func_0034B160(D_00487B40, *(u32 *)e, e);
+        if (func_002FEB30() == 0) {
+            func_001D6190(*(s32 *)e);
+        } else {
+            a = *(u32 *)e & 0xFFFFFF;
+            func_001D6190(a);
+            func_002FDA90(D_00459FA0);
+            func_0034B160(D_00487B78, D_00459FA0, a);
+        }
+        e[0x1D] |= 1;
+    } else {
+        func_0034B160(D_00487BB0, a, e);
+    }
+    func_0029A1A8(*(s32 *)e);
+    for (j = 0; j < 16; j++) {
+        if (((u32 *)&D_004559C0)[(s32)j] > 0x1AFFFFF) {
+            ((u32 *)&D_004559C0)[(s32)j] = 0;
+        }
+    }
+}
 
 extern u8 D_00487BF8[];
 
@@ -165675,7 +165840,52 @@ void func_002C1320(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f3
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002C1328);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002C13B0);
+void func_002C13B0(u8 *obj, void *a, f32 *min, f32 *max) {
+    u8 m[0x40];
+    u8 *q;
+    s32 n;
+
+    min[2] = 16777216.0f;
+    min[1] = 16777216.0f;
+    min[0] = 16777216.0f;
+    max[2] = -16777216.0f;
+    max[1] = -16777216.0f;
+    max[0] = -16777216.0f;
+    __asm__ volatile("lqc2 $vf16, 0x0(%0)\n\tlqc2 $vf17, 0x0(%1)" : : "r"(min), "r"(max));
+    q = obj + 0x10;
+    for (n = *(u16 *)(obj + 4); n > 0; n--) {
+u8 *g = *(u8 **)q;
+ u8 *v; s32 c;
+ void *mm = *(void **)(q + 4);
+ c = *(s16 *)(g + 0x12);
+ v = *(u8 **)(g + 8) + (s32)g;
+ func_002BDDB8(m, a, mm);
+        __asm__ volatile(
+            "lqc2 $vf28, 0x0(%2)\n\t"
+            "lqc2 $vf29, 0x10(%2)\n\t"
+            "lqc2 $vf30, 0x20(%2)\n\t"
+            "lqc2 $vf31, 0x30(%2)\n\t"
+            ".set noreorder\n\t"
+            "1:\n\t"
+            "blez %0, 2f\n\t"
+            "addi %0, %0, -0x1\n\t"
+            "lqc2 $vf24, 0x0(%1)\n\t"
+            ".word 0x4BF8E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf24x */
+            ".word 0x4BF8E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf24y */
+            ".word 0x4BF8F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf24z */
+            ".word 0x4BE0FE0B\n\t" /* vmaddw.xyzw $vf24, $vf31, $vf0w */
+            ".word 0x4BD8842F\n\t" /* vmini.xyz $vf16, $vf16, $vf24 */
+            ".word 0x4BD88C6B\n\t" /* vmax.xyz $vf17, $vf17, $vf24 */
+            "b 1b\n\t"
+            "addiu %1, %1, 0x10\n\t"
+            "nop\n\t"
+            "2:\n\t"
+            ".set reorder"
+            : "+r"(c), "+r"(v) : "r"(m), "r"(g) : "memory"); /* g: unreferenced, keeps it in a saved register as in the original */
+        q += 0x10;
+    }
+    __asm__ volatile("sqc2 $vf16, 0x0(%0)\n\tsqc2 $vf17, 0x0(%1)" : : "r"(min), "r"(max) : "memory");
+}
 
 extern void func_001243C0(f32 *, f32, f32);
 extern void func_002DBEC0();
@@ -168404,9 +168614,230 @@ void func_002E25F8(u8 *a, u8 *b, u8 *c) {
         : "$2", "$3", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E28C0);
+void func_002E28C0(u8 *a, u8 *b, s32 c, u8 *d, s32 e, s32 f, s32 g) {
+    u8 *m;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E2B70);
+    /* unreferenced operand: only there to reproduce the original's prologue scheduling */
+    __asm__("" : : "r"(b));
+    ((void (*)(u8 *, u8 *))func_003202A0)(d, *(u8 **)(b + 0x2C));
+    m = d + 0x40;
+    ((void (*)(u8 *, u8 *))func_003202A0)(d + 0x10, *(u8 **)(b + 0x2C) + 0x10);
+    ((void (*)(u8 *, u8 *))func_003202A0)(d + 0x20, *(u8 **)(b + 0x2C) + 0x20);
+    /* unreferenced operands: only give m the register priority of the original */
+    __asm__ volatile("" : : "r"(m), "r"(m), "r"(m), "r"(m), "r"(m));
+    ((void (*)(u8 *, f32))func_002BDF08)(m, (f32)e * (1.0f / 4096.0f));
+    func_002BDDB8(m, d, m);
+    *(f32 *)(d + 0x70) = 1048576.0f;
+    *(f32 *)(d + 0x74) = 1048576.0f;
+    /* c (%5) and the scratchpad address (%6) are unreferenced operands: the original saves/loads
+       them and never reads them. */
+    /* clobbers $5-$7, $24, $25 are not used by the block: they make the compiler put the scratchpad
+       address in $16 as the original does */
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "lqc2 $vf28, 0x0(%0)\n\t"
+        "lqc2 $vf29, 0x10(%0)\n\t"
+        "lqc2 $vf30, 0x20(%0)\n\t"
+        "lqc2 $vf31, 0x30(%0)\n\t"
+        "lqc2 $vf24, 0x40(%0)\n\t"
+        "lqc2 $vf25, 0x50(%0)\n\t"
+        "lqc2 $vf26, 0x60(%0)\n\t"
+        "lqc2 $vf27, 0x70(%0)\n\t"
+        "lui $2, (0x40400000 >> 16)\n\t"
+        "lui $3, (0x3F000000 >> 16)\n\t"
+        "pextlw $2, $3, $2\n\t"
+        "qmtc2.ni $2, $vf18\n\t"
+        "pextlw $2, %4, %3\n\t"
+        "qmtc2.ni $2, $vf19\n\t"
+        ".word 0x4BF3993C\n\t" /* vitof0.xyzw $vf19, $vf19 */
+        "pcpyld $14, %4, %3\n\t"
+        "addiu $2, $0, 0x1000\n\t"
+        "pextlw $2, $2, $2\n\t"
+        "pextlw $2, $2, $2\n\t"
+        "pdivw $2, $14\n\t"
+        "pmflo $15\n\t"
+        "lw $9, 0x38(%1)\n\t"
+        "lw $11, 0x3C(%1)\n\t"
+        "lw $12, 0x1C(%2)\n\t"
+        "beqz $12, 5f\n\t"
+        "nop\n\t"
+        "add $12, $12, %2\n\t" /* handwritten instruction */
+        "addiu $12, $12, 0x10\n\t"
+        "lhu $8, 0x12(%2)\n\t"
+        "1:\n\t"
+        "blez $8, 2f\n\t"
+        "nop\n\t"
+        "addi $8, $8, -0x1\n\t" /* handwritten instruction */
+        "lqc2 $vf1, 0x0($9)\n\t"
+        ".word 0x4BE1C1BC\n\t" /* vmulax.xyzw ACC, $vf24, $vf1x */
+        ".word 0x4BE1C8BD\n\t" /* vmadday.xyzw ACC, $vf25, $vf1y */
+        ".word 0x4BE1D0BE\n\t" /* vmaddaz.xyzw ACC, $vf26, $vf1z */
+        ".word 0x4BE1004B\n\t" /* vmaddw.xyzw $vf1, $vf0, $vf1w */
+        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+        "qmfc2.ni $2, $vf1\n\t"
+        "prot3w $3, $2\n\t"
+        "dsll32 $2, $2, 0\n\t"
+        "dsll32 $3, $3, 0\n\t"
+        "dsra32 $2, $2, 0\n\t"
+        "dsra32 $3, $3, 0\n\t"
+        "pcpyld $2, $3, $2\n\t"
+        "pdivw $2, $14\n\t"
+        "pmfhi $13\n\t"
+        "pmultw $13, $13, $15\n\t"
+        "pmflo $13\n\t"
+        "pexcw $13, $13\n\t"
+        "lhu $10, 0x0($12)\n\t"
+        "beqz $10, 4f\n\t"
+        "addiu $12, $12, 0x2\n\t"
+        "3:\n\t"
+        "lhu $2, 0x0($12)\n\t"
+        "dsll $2, $2, 4\n\t"
+        "add $3, $2, $11\n\t" /* handwritten instruction */
+        "lqc2 $vf1, 0x0($3)\n\t"
+        ".word 0x4A21033C\n\t" /* vmove.w $vf1, $vf0 */
+        ".word 0x4BE1E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf1x */
+        ".word 0x4BE1E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf1y */
+        ".word 0x4BE1F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf1z */
+        ".word 0x4BE1044B\n\t" /* vmaddw.xyzw $vf17, $vf0, $vf1w */
+        ".word 0x4B928C40\n\t" /* vaddx.xy $vf17, $vf17, $vf18x */
+        ".word 0x4B928C59\n\t" /* vmuly.xy $vf17, $vf17, $vf18y */
+        ".word 0x4BF1897E\n\t" /* vftoi12.xyzw $vf17, $vf17 */
+        "qmfc2.ni $4, $vf17\n\t"
+        "paddw $4, $4, $13\n\t"
+        "add $2, $2, %0\n\t" /* handwritten instruction */
+        "addi $10, $10, -0x1\n\t" /* handwritten instruction */
+        "sq $4, 0x0($2)\n\t"
+        "bgtz $10, 3b\n\t"
+        "addiu $12, $12, 0x2\n\t"
+        "4:\n\t"
+        "addiu $9, $9, 0x10\n\t"
+        "b 1b\n\t"
+        "nop\n\t"
+        "5:\n\t"
+        "lhu $8, 0x12(%2)\n\t"
+        "6:\n\t"
+        "blez $8, 2f\n\t"
+        "nop\n\t"
+        "addi $8, $8, -0x1\n\t" /* handwritten instruction */
+        "lqc2 $vf1, 0x0($9)\n\t"
+        ".word 0x4BE1C1BC\n\t" /* vmulax.xyzw ACC, $vf24, $vf1x */
+        ".word 0x4BE1C8BD\n\t" /* vmadday.xyzw ACC, $vf25, $vf1y */
+        ".word 0x4BE1D0BE\n\t" /* vmaddaz.xyzw ACC, $vf26, $vf1z */
+        ".word 0x4BE1004B\n\t" /* vmaddw.xyzw $vf1, $vf0, $vf1w */
+        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+        "qmfc2.ni $2, $vf1\n\t"
+        "prot3w $3, $2\n\t"
+        "dsll32 $2, $2, 0\n\t"
+        "dsll32 $3, $3, 0\n\t"
+        "dsra32 $2, $2, 0\n\t"
+        "dsra32 $3, $3, 0\n\t"
+        "pcpyld $2, $3, $2\n\t"
+        "pdivw $2, $14\n\t"
+        "pmfhi $13\n\t"
+        "pmultw $13, $13, $15\n\t"
+        "pmflo $13\n\t"
+        "pexcw $13, $13\n\t"
+        "lqc2 $vf1, 0x0($11)\n\t"
+        ".word 0x4A21033C\n\t" /* vmove.w $vf1, $vf0 */
+        ".word 0x4BE1E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf1x */
+        ".word 0x4BE1E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf1y */
+        ".word 0x4BE1F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf1z */
+        ".word 0x4BE1044B\n\t" /* vmaddw.xyzw $vf17, $vf0, $vf1w */
+        ".word 0x4B928C40\n\t" /* vaddx.xy $vf17, $vf17, $vf18x */
+        ".word 0x4B928C59\n\t" /* vmuly.xy $vf17, $vf17, $vf18y */
+        ".word 0x4BF1897E\n\t" /* vftoi12.xyzw $vf17, $vf17 */
+        "qmfc2.ni $4, $vf17\n\t"
+        "paddw $4, $4, $13\n\t"
+        "sq $4, 0x0(%0)\n\t"
+        "addiu %0, %0, 0x10\n\t"
+        "addiu $9, $9, 0x10\n\t"
+        "b 6b\n\t"
+        "addiu $11, $11, 0x10\n\t"
+        "nop\n\t"
+        "2:\n\t"
+        ".set reorder"
+        : "+r"(d)
+        : "r"(b), "r"(a), "r"(f), "r"(g), "r"(c), "r"((u8 *)0x70003F00)
+        : "$5", "$6", "$7", "$2", "$3", "$4", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+}
+
+void func_002E2B70(u8 *a, u8 *b, s32 c, u8 *s, u8 *d) {
+    /* unreferenced operand: only there to reproduce the original's prologue scheduling */
+    __asm__("" : : "r"(d));
+    ((void (*)(u8 *, u8 *))func_003202A0)(d, *(u8 **)(b + 0x2C));
+    ((void (*)(u8 *, u8 *))func_003202A0)(d + 0x10, *(u8 **)(b + 0x2C) + 0x10);
+    ((void (*)(u8 *, u8 *))func_003202A0)(d + 0x20, *(u8 **)(b + 0x2C) + 0x20);
+    ((void (*)(u8 *, u8 *))func_003202A0)(d + 0x40, s);
+    /* c is an unreferenced operand (%3): only there to reproduce the original's saved register.
+       The "$16" load of the scratchpad address is never read by the original either. */
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "lui $16, (0x70003F00 >> 16)\n\t"
+        "ori $16, $16, (0x70003F00 & 0xFFFF)\n\t"
+        "lqc2 $vf28, 0x0(%0)\n\t"
+        "lqc2 $vf29, 0x10(%0)\n\t"
+        "lqc2 $vf30, 0x20(%0)\n\t"
+        "lui $14, (0xFFFF0000 >> 16)\n\t"
+        "dsrl32 $14, $14, 0\n\t"
+        "lqc2 $vf18, 0x40(%0)\n\t"
+        ".word 0x4BD204AC\n\t" /* vsub.xyz $vf18, $vf0, $vf18 */
+        "lui $2, (0x40000000 >> 16)\n\t"
+        "lui $3, (0x3F800000 >> 16)\n\t"
+        "lui $4, (0x3F000000 >> 16)\n\t"
+        "dsll32 $3, $3, 0\n\t"
+        "or $2, $3, $2\n\t"
+        "pextlw $2, $4, $2\n\t"
+        "qmtc2.ni $2, $vf19\n\t"
+        "lhu $10, 0x14(%1)\n\t"
+        "lw $11, 0x3C(%2)\n\t"
+        ".align 3\n\t"
+        "1:\n\t"
+        "blez $10, 2f\n\t"
+        "lh $2, 0x4($11)\n\t"
+        "and $2, $2, $14\n\t"
+        "lh $3, 0x2($11)\n\t"
+        "lh $4, 0x0($11)\n\t"
+        "and $4, $4, $14\n\t"
+        "dsll32 $3, $3, 0\n\t"
+        "or $3, $3, $4\n\t"
+        "pcpyld $2, $2, $3\n\t"
+        "qmtc2.ni $2, $vf4\n\t"
+        ".word 0x4BC4213E\n\t" /* vitof12.xyz $vf4, $vf4 */
+        ".word 0x4BE4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf4x */
+        ".word 0x4BE4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf4y */
+        ".word 0x4BE4F10A\n\t" /* vmaddz.xyzw $vf4, $vf30, $vf4z */
+        ".word 0x4BD2216A\n\t" /* vmul.xyz $vf5, $vf4, $vf18 */
+        ".word 0x4B052941\n\t" /* vaddy.x $vf5, $vf5, $vf5y */
+        ".word 0x4B052942\n\t" /* vaddz.x $vf5, $vf5, $vf5z */
+        ".word 0x4B13296A\n\t" /* vmul.x $vf5, $vf5, $vf19 */
+        ".word 0x4BC52158\n\t" /* vmulx.xyz $vf5, $vf4, $vf5x */
+        ".word 0x4BD2296C\n\t" /* vsub.xyz $vf5, $vf5, $vf18 */
+        ".word 0x4BC62B3C\n\t" /* vmove.xyz $vf6, $vf5 */
+        ".word 0x4A4599A8\n\t" /* vadd.z $vf6, $vf19, $vf5 */
+        ".word 0x4BC631AA\n\t" /* vmul.xyz $vf6, $vf6, $vf6 */
+        ".word 0x4B063181\n\t" /* vaddy.x $vf6, $vf6, $vf6y */
+        ".word 0x4B063182\n\t" /* vaddz.x $vf6, $vf6, $vf6z */
+        ".word 0x4A0603BD\n\t" /* vsqrt Q, $vf6x */
+        "vwaitq\n\t"
+        ".word 0x4B0001A0\n\t" /* vaddq.x $vf6, $vf0, Q */
+        ".word 0x4B1331AA\n\t" /* vmul.x $vf6, $vf6, $vf19 */
+        ".word 0x4A6603BC\n\t" /* vdiv Q, $vf0w, $vf6x */
+        ".word 0x4A469B3C\n\t" /* vmove.z $vf6, $vf19 */
+        "vwaitq\n\t"
+        ".word 0x4B80299C\n\t" /* vmulq.xy $vf6, $vf5, Q */
+        ".word 0x4B933181\n\t" /* vaddy.xy $vf6, $vf6, $vf19y */
+        "sqc2 $vf6, 0x0(%0)\n\t"
+        "addiu %0, %0, 0x10\n\t"
+        "addi $10, $10, -0x1\n\t"
+        "b 1b\n\t"
+        "addiu $11, $11, 0x6\n\t"
+        ".align 3\n\t"
+        "2:\n\t"
+        ".set reorder"
+        : "+r"(d)
+        : "r"(a), "r"(b), "r"(c)
+        : "$2", "$3", "$4", "$10", "$11", "$14", "$16", "memory");
+}
 
 void func_002E2CE0(u8 *a, u8 *b, u8 *c, f32 x0, f32 x1) {
     __asm__ volatile(
