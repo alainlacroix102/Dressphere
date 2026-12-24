@@ -133999,7 +133999,213 @@ void func_002647B8(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002648A0);
+typedef struct {
+    u16 x0;
+    u16 flags;
+    u32 color;
+    u64 q8;
+    f32 *x10;
+    s32 x14;
+    u8 x18;
+    u8 pad19[3];
+    f32 *x1C;
+    u8 pad20[0x10];
+} Pkt002648A0;
+
+static inline void MulMatrix_002648A0(f32 *d, void *a, void *b) {
+    __asm__ __volatile__(
+        "lqc2 $vf27, 0x0(%1)\n\t"
+        "lqc2 $vf28, 0x10(%1)\n\t"
+        "lqc2 $vf29, 0x20(%1)\n\t"
+        "lqc2 $vf30, 0x30(%1)\n\t"
+        "lqc2 $vf31, 0x0(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x0(%0)\n\t"
+        "lqc2 $vf31, 0x10(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x10(%0)\n\t"
+        "lqc2 $vf31, 0x20(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x20(%0)\n\t"
+        "lqc2 $vf31, 0x30(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x30(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+/* Same body as above: the last multiply of case 2 is a separate helper so that jump2 does not
+   cross-jump it with the end of case 1 (asm statements from one source line compare equal). */
+static inline void MulMatrix2_002648A0(f32 *d, void *a, void *b) {
+    __asm__ __volatile__(
+        "lqc2 $vf27, 0x0(%1)\n\t"
+        "lqc2 $vf28, 0x10(%1)\n\t"
+        "lqc2 $vf29, 0x20(%1)\n\t"
+        "lqc2 $vf30, 0x30(%1)\n\t"
+        "lqc2 $vf31, 0x0(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x0(%0)\n\t"
+        "lqc2 $vf31, 0x10(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x10(%0)\n\t"
+        "lqc2 $vf31, 0x20(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x20(%0)\n\t"
+        "lqc2 $vf31, 0x30(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x30(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+static inline void SetTrans_002648A0(f32 *m, f32 x, f32 y, f32 z) {
+    m[12] = x;
+    m[13] = y;
+    m[14] = z;
+}
+
+static inline void MulColor_002648A0(u32 *d, void *a, void *b) {
+    __asm__ __volatile__(
+        "ld $8, 0x0(%1)\n\t"
+        "ld $9, 0x0(%2)\n\t"
+        "pextlh $8, $0, $8\n\t"
+        "pextlh $9, $0, $9\n\t"
+        "pmulth $8, $8, $9\n\t"
+        "psrlw $8, $8, 19\n\t"
+        "ppach $8, $0, $8\n\t"
+        "ppacb $8, $0, $8\n\t"
+        "sw $8, 0x0(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "$8", "$9", "memory");
+}
+
+void func_002648A0(u8 *a, u8 *b, u8 *c, u8 *e) {
+    Pkt002648A0 pkt;
+    f32 m30[16];
+    f32 m70[16];
+    f32 mB0[16];
+    f32 mF0[16];
+    f32 m130[16];
+    f32 m170[16];
+    f32 m1B0[16];
+    f32 m1F0[16];
+    u8 *frame;
+    u8 *tex;
+    u8 **slot;
+    u8 *p;
+    f32 *pos;
+    s32 i;
+    u8 *col;
+    s32 n;
+    f32 zero;
+
+    if (*(s32 *)(b + 4) == 0xFFFF)
+        return;
+    slot = (u8 **)(*(u8 **)(D_00556614 + 0x24) + *(s32 *)(b + 4) * 4);
+    pkt.flags = 0x80;
+    if (b[0xC2])
+        pkt.flags = 0x880;
+    if (b[0xC3])
+        pkt.flags |= 0x400;
+    if (b[0xC4])
+        pkt.x1C = m70;
+    else
+        pkt.x1C = 0;
+    pkt.x18 = 0;
+    tex = *slot;
+    pkt.q8 = 0;
+    pkt.x10 = m30;
+    zero = 0.0f;
+    func_00320498((s32)mF0, D_00556660);
+    mF0[12] = mF0[13] = mF0[14] = zero;
+    func_00320320(mF0, mF0);
+    func_00320498((s32)m170, D_00556620);
+    func_003202A0((s32)m170, (s32)m170);
+    func_003202A0((s32)&m170[4], (s32)&m170[4]);
+    func_003202A0((s32)&m170[8], (s32)&m170[8]);
+    m170[12] = m170[13] = m170[14] = zero;
+    func_00320320(m170, m170);
+    ((void (*)(f32 *, f32 *, f32 *))func_00320210)(mF0, m170, mF0);
+    func_00320500(m170);
+    if (*(f32 *)(b + 0xE0) != zero || *(f32 *)(b + 0xE4) != zero || *(f32 *)(b + 0xE8) != zero) {
+        m170[0] = *(f32 *)(b + 0xE0);
+        m170[5] = *(f32 *)(b + 0xE4);
+        m170[10] = *(f32 *)(b + 0xE8);
+    } else {
+        m170[0] = m170[5] = m170[10] = 1.0f;
+    }
+    SetTrans_002648A0(m170, *(f32 *)(b + 0xD0), *(f32 *)(b + 0xD4), *(f32 *)(b + 0xD8));
+    func_00320500(m130);
+    MulMatrix_002648A0(m1B0, D_00556760, D_00556660);
+    MulMatrix_002648A0(m1F0, m1B0, D_00556620);
+    p = *(u8 **)(e + 0x40);
+    pos = (f32 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0));
+    n = *(s32 *)(b + 8);
+    for (i = 0; i < n; i++, p += 0xA0) {
+        if (!(*(s32 *)p & 1))
+            continue;
+        frame = tex + *(s16 *)(tex + *(u16 *)(p + 6) * 8 + 0x10);
+        col = *(u8 **)(e + 0x50) + *(s32 *)(p + 8) * 8;
+        MulColor_002648A0(&pkt.color, col, D_00556610 + 0xD0);
+        func_00320500(mB0);
+        mB0[0] = *(f32 *)(p + 0x30);
+        mB0[5] = *(f32 *)(p + 0x34);
+        mB0[10] = *(f32 *)(p + 0x38);
+        MulMatrix_002648A0(mB0, p + 0x60, mB0);
+        m130[12] = *(f32 *)(p + 0x10) + pos[0];
+        m130[13] = *(f32 *)(p + 0x14) + pos[1];
+        m130[14] = *(f32 *)(p + 0x18) + pos[2];
+        MulMatrix_002648A0(m30, mF0, mB0);
+        MulMatrix_002648A0(m30, m130, m30);
+        MulMatrix_002648A0(m30, m1F0, m30);
+        if (b[0xC4]) {
+            MulMatrix_002648A0(m70, mF0, mB0);
+            switch (b[0xF0]) {
+            case 0:
+                MulMatrix_002648A0(m70, m170, m70);
+                MulMatrix_002648A0(m70, m130, m70);
+                MulMatrix_002648A0(m70, m1F0, m70);
+                break;
+            case 1:
+                MulMatrix_002648A0(m70, m130, m70);
+                MulMatrix_002648A0(m70, D_00556620, m70);
+                MulMatrix_002648A0(m70, D_00556660, m70);
+                MulMatrix_002648A0(m70, m170, m70);
+                MulMatrix_002648A0(m70, D_00556760, m70);
+                break;
+            case 2:
+                MulMatrix_002648A0(m70, m130, m70);
+                MulMatrix_002648A0(m70, D_00556620, m70);
+                MulMatrix_002648A0(m70, m170, m70);
+                MulMatrix2_002648A0(m70, m1B0, m70);
+                break;
+            }
+        }
+        pkt.x14 = D_005568C8;
+        D_005568C8 = ((s32 (*)(u8 *, Pkt002648A0 *))func_002DC4F0)(frame, &pkt);
+    }
+}
 
 typedef struct PT_002654D8 { u32 flags; u16 t; u16 frame; u32 age; s32 padC; f32 pos[4]; f32 v20[4]; f32 v30[4]; f32 v40[4]; u8 pad50[0x50]; } PT_002654D8;
 
@@ -136782,7 +136988,213 @@ void func_0026F908(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0026F9F0);
+typedef struct {
+    u16 x0;
+    u16 flags;
+    u32 color;
+    u64 q8;
+    f32 *x10;
+    s32 x14;
+    u8 x18;
+    u8 pad19[3];
+    f32 *x1C;
+    u8 pad20[0x10];
+} Pkt0026F9F0;
+
+static inline void MulMatrix_0026F9F0(f32 *d, void *a, void *b) {
+    __asm__ __volatile__(
+        "lqc2 $vf27, 0x0(%1)\n\t"
+        "lqc2 $vf28, 0x10(%1)\n\t"
+        "lqc2 $vf29, 0x20(%1)\n\t"
+        "lqc2 $vf30, 0x30(%1)\n\t"
+        "lqc2 $vf31, 0x0(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x0(%0)\n\t"
+        "lqc2 $vf31, 0x10(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x10(%0)\n\t"
+        "lqc2 $vf31, 0x20(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x20(%0)\n\t"
+        "lqc2 $vf31, 0x30(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x30(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+/* Same body as above: the last multiply of case 2 is a separate helper so that jump2 does not
+   cross-jump it with the end of case 1 (asm statements from one source line compare equal). */
+static inline void MulMatrix2_0026F9F0(f32 *d, void *a, void *b) {
+    __asm__ __volatile__(
+        "lqc2 $vf27, 0x0(%1)\n\t"
+        "lqc2 $vf28, 0x10(%1)\n\t"
+        "lqc2 $vf29, 0x20(%1)\n\t"
+        "lqc2 $vf30, 0x30(%1)\n\t"
+        "lqc2 $vf31, 0x0(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x0(%0)\n\t"
+        "lqc2 $vf31, 0x10(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x10(%0)\n\t"
+        "lqc2 $vf31, 0x20(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x20(%0)\n\t"
+        "lqc2 $vf31, 0x30(%2)\n\t"
+        ".word 0x4BFFD9BC /* vmulax.xyzw ACC, $vf27, $vf31x */\n\t"
+        ".word 0x4BFFE0BD /* vmadday.xyzw ACC, $vf28, $vf31y */\n\t"
+        ".word 0x4BFFE8BE /* vmaddaz.xyzw ACC, $vf29, $vf31z */\n\t"
+        ".word 0x4BFFF68B /* vmaddw.xyzw $vf26, $vf30, $vf31w */\n\t"
+        "sqc2 $vf26, 0x30(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+static inline void SetTrans_0026F9F0(f32 *m, f32 x, f32 y, f32 z) {
+    m[12] = x;
+    m[13] = y;
+    m[14] = z;
+}
+
+static inline void MulColor_0026F9F0(u32 *d, void *a, void *b) {
+    __asm__ __volatile__(
+        "ld $8, 0x0(%1)\n\t"
+        "ld $9, 0x0(%2)\n\t"
+        "pextlh $8, $0, $8\n\t"
+        "pextlh $9, $0, $9\n\t"
+        "pmulth $8, $8, $9\n\t"
+        "psrlw $8, $8, 19\n\t"
+        "ppach $8, $0, $8\n\t"
+        "ppacb $8, $0, $8\n\t"
+        "sw $8, 0x0(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "$8", "$9", "memory");
+}
+
+void func_0026F9F0(u8 *a, u8 *b, u8 *c, u8 *e) {
+    Pkt0026F9F0 pkt;
+    f32 m30[16];
+    f32 m70[16];
+    f32 mB0[16];
+    f32 mF0[16];
+    f32 m130[16];
+    f32 m170[16];
+    f32 m1B0[16];
+    f32 m1F0[16];
+    u8 *frame;
+    u8 *tex;
+    u8 **slot;
+    u8 *p;
+    f32 *pos;
+    s32 i;
+    u8 *col;
+    s32 n;
+    f32 zero;
+
+    if (*(s32 *)(b + 4) == 0xFFFF)
+        return;
+    slot = (u8 **)(*(u8 **)(D_00556614 + 0x24) + *(s32 *)(b + 4) * 4);
+    pkt.flags = 0x80;
+    if (b[0xB2])
+        pkt.flags = 0x880;
+    if (b[0xB3])
+        pkt.flags |= 0x400;
+    if (b[0xB4])
+        pkt.x1C = m70;
+    else
+        pkt.x1C = 0;
+    pkt.x18 = 0;
+    tex = *slot;
+    pkt.q8 = 0;
+    pkt.x10 = m30;
+    zero = 0.0f;
+    func_00320498((s32)mF0, D_00556660);
+    mF0[12] = mF0[13] = mF0[14] = zero;
+    func_00320320(mF0, mF0);
+    func_00320498((s32)m170, D_00556620);
+    func_003202A0((s32)m170, (s32)m170);
+    func_003202A0((s32)&m170[4], (s32)&m170[4]);
+    func_003202A0((s32)&m170[8], (s32)&m170[8]);
+    m170[12] = m170[13] = m170[14] = zero;
+    func_00320320(m170, m170);
+    ((void (*)(f32 *, f32 *, f32 *))func_00320210)(mF0, m170, mF0);
+    func_00320500(m170);
+    if (*(f32 *)(b + 0xD0) != zero || *(f32 *)(b + 0xD4) != zero || *(f32 *)(b + 0xD8) != zero) {
+        m170[0] = *(f32 *)(b + 0xD0);
+        m170[5] = *(f32 *)(b + 0xD4);
+        m170[10] = *(f32 *)(b + 0xD8);
+    } else {
+        m170[0] = m170[5] = m170[10] = 1.0f;
+    }
+    SetTrans_0026F9F0(m170, *(f32 *)(b + 0xC0), *(f32 *)(b + 0xC4), *(f32 *)(b + 0xC8));
+    func_00320500(m130);
+    MulMatrix_0026F9F0(m1B0, D_00556760, D_00556660);
+    MulMatrix_0026F9F0(m1F0, m1B0, D_00556620);
+    p = *(u8 **)(e + 0x40);
+    pos = (f32 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0));
+    n = *(s32 *)(b + 8);
+    for (i = 0; i < n; i++, p += 0xA0) {
+        if (!(*(s32 *)p & 1))
+            continue;
+        frame = tex + *(s16 *)(tex + *(u16 *)(p + 6) * 8 + 0x10);
+        col = *(u8 **)(e + 0x50) + *(s32 *)(p + 8) * 8;
+        MulColor_0026F9F0(&pkt.color, col, D_00556610 + 0xD0);
+        func_00320500(mB0);
+        mB0[0] = *(f32 *)(p + 0x30);
+        mB0[5] = *(f32 *)(p + 0x34);
+        mB0[10] = *(f32 *)(p + 0x38);
+        MulMatrix_0026F9F0(mB0, p + 0x60, mB0);
+        m130[12] = *(f32 *)(p + 0x10) + pos[0];
+        m130[13] = *(f32 *)(p + 0x14) + pos[1];
+        m130[14] = *(f32 *)(p + 0x18) + pos[2];
+        MulMatrix_0026F9F0(m30, mF0, mB0);
+        MulMatrix_0026F9F0(m30, m130, m30);
+        MulMatrix_0026F9F0(m30, m1F0, m30);
+        if (b[0xB4]) {
+            MulMatrix_0026F9F0(m70, mF0, mB0);
+            switch (b[0xE0]) {
+            case 0:
+                MulMatrix_0026F9F0(m70, m170, m70);
+                MulMatrix_0026F9F0(m70, m130, m70);
+                MulMatrix_0026F9F0(m70, m1F0, m70);
+                break;
+            case 1:
+                MulMatrix_0026F9F0(m70, m130, m70);
+                MulMatrix_0026F9F0(m70, D_00556620, m70);
+                MulMatrix_0026F9F0(m70, D_00556660, m70);
+                MulMatrix_0026F9F0(m70, m170, m70);
+                MulMatrix_0026F9F0(m70, D_00556760, m70);
+                break;
+            case 2:
+                MulMatrix_0026F9F0(m70, m130, m70);
+                MulMatrix_0026F9F0(m70, D_00556620, m70);
+                MulMatrix_0026F9F0(m70, m170, m70);
+                MulMatrix2_0026F9F0(m70, m1B0, m70);
+                break;
+            }
+        }
+        pkt.x14 = D_005568C8;
+        D_005568C8 = ((s32 (*)(u8 *, Pkt0026F9F0 *))func_002DC4F0)(frame, &pkt);
+    }
+}
 
 typedef struct {
     u32 flags;
