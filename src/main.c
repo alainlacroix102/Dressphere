@@ -21188,7 +21188,13 @@ s32 func_00139730(void) {
     return func_003194D0() != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00139750);
+s32 func_00139750(void) {
+    if (func_003194D0() == 0) {
+        __asm__ volatile(""); /* only to stop if-conversion (movn), as in the original */
+        return 1;
+    }
+    return 0;
+}
 
 void func_00139778(s32 arg0, s32 *arg1, s32 arg2) {
     *arg1 = func_0014A470(arg0, arg2);
@@ -31110,7 +31116,31 @@ void func_00151710(u8 **pp) {
 }
 __asm__(".balign 8");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00151770);
+typedef struct { u16 a; u16 b; u8 c; u8 pad[3]; } E_00151770;
+void func_00151770(u8 **a) {
+    s32 k = **a;
+    if (k >= 7) return;
+    if (k < 5) return;
+    {
+        u8 *q = *(u8 **)((u8 *)a + 0x2E4);
+        if (q) {
+            E_00151770 *e;
+            s32 i;
+            s32 m = 0xFFFF;
+            s32 t = 3;
+            /* only steering: e is a separate copy of q, as in the original */
+            __asm__("" : "=r"(e) : "0"(q));
+            q += 2;
+            for (i = 7; i >= 0; i--) {
+                e->a = m;
+                *(u16 *)q = 0;
+                e->c = t;
+                q += 8;
+                e++;
+            }
+        }
+    }
+}
 
 typedef struct {
     u16 unk0;
@@ -96237,7 +96267,24 @@ void func_001FEA20(s32 a0, u8 *a1, s32 a2) {
     func_001FAE38(a0, -1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001FEAF0);
+extern void v_001D1910(s32, s32) __asm__("func_001D1910");
+extern void v_001C6C10(s32, s32) __asm__("func_001C6C10");
+
+void func_001FEAF0(s32 a, u8 *p, s32 c, s32 d) {
+    if (c) {
+        __asm__("" : : : "$5"); /* only steering: p is kept in $3, as in the original */
+        p[0x152C] = 0;
+        p[0x153A] = 1;
+        if (d) {
+            v_001D1910(a, 2);
+        }
+    } else {
+        __asm__("" : : : "$5"); /* only steering */
+        p[0x153A] = 0;
+        p[0x152C] = 1;
+        v_001C6C10(a, 1);
+    }
+}
 
 s32 func_001FEB30(s32 a0, u8 *p, s32 c) {
     s32 ret;
@@ -124847,7 +124894,11 @@ void func_0024B310(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0024B340);
+void func_0024B340(void) {
+    func_00246308();
+    __asm__ volatile("" : : : "$2"); /* only steering: the original loads D_005416F4 via $3 */
+    if (D_005416F4) func_0024CD88((u8 *)D_005416F4);
+}
 
 void func_0024B370(void *arg) {
     M_0024B370 *p = arg;
@@ -132248,7 +132299,23 @@ void func_0025CFB8(u8 *a) {
     } while (p != 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025D010);
+void func_0025D010(u8 *a, s32 b, s32 c) {
+    s32 *l = (s32 *)a;
+    s32 *p = (s32 *)b;
+    s32 *q = (s32 *)(b + c - 0x10);
+    p[1] = 0;
+    p[2] = 0;
+    p[0] = (s32)q;
+    q[2] = 1;
+    q[1] = (s32)p;
+    q[0] = 0;
+    l[3] = 0;
+    /* only steering: keeps l[0] = 0 in the jr delay slot */
+    __asm__ volatile("");
+    l[1] = (s32)p;
+    l[2] = (s32)q;
+    l[0] = 0;
+}
 
 typedef struct Blk_0025D048 {
     struct Blk_0025D048 *next;
@@ -163345,7 +163412,26 @@ void func_002BB350(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BB5F8);
+extern u8 D_00488808[];
+extern void quit_002BB5F8(s32) __asm__("func_00336D60");
+
+s32 func_002BB5F8(s32 a) {
+    s32 idx = D_00405174;
+    s32 p;
+    s32 end;
+    if (idx >= 0x1F || (p = ((s32 *)D_00588540)[idx], end = p + a, D_00588790[D_00405300] < end)) {
+        *(s32 *)0x70003FE0 = a;
+        __asm__ volatile(""); /* only steering: keeps the store ahead of the next lui */
+        __asm__ volatile ("sw $31, 0(%0)" : : "r"(0x70003FF0) : "memory");
+        func_0034B160(D_00488808);
+        quit_002BB5F8(1);
+    } else {
+        idx++;
+        D_00405174 = idx;
+        ((s32 *)D_00588540)[idx] = end;
+        return p;
+    }
+}
 
 extern u8 D_00488820[];
 s32 func_002BB6A8(s32 a) {
@@ -188269,7 +188355,21 @@ s32 func_00317880(void) {
     return D_005B4A18;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00317890);
+/* .set nomove: only steering, to keep daddu for register moves as in the original */
+__asm__(".set nomove");
+void func_00317890(s32 v) {
+    s32 found = -1;
+    s32 i = 0;
+    do {
+        s32 x = (&D_005B4A18)[i];
+        if (x < 0) found = i;
+        if (v == x) return;
+        i++;
+    } while (i < 1);
+    if (found < 0) found = 0;
+    (&D_005B4A18)[found] = v;
+}
+__asm__(".set move");
 
 void func_003178E8(void) {
     s32 v = -1;
