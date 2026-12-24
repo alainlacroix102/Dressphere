@@ -61015,7 +61015,15 @@ s32 func_001A3FF0(s32 a) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A4050);
+extern s32 *func_001A8820(u8 *p, s32 v, s32 k);
+static inline s32 *mgr_1A4050(void) { if (D_00366490) return *(s32 **)D_00366490; return 0; }
+static inline s32 *cur_1A4050_s0(void) { s32 *g = 0; s32 e = 0; if (D_00366490 && (g = *(s32 **)D_00366490)) e = g[2]; else { g = 0; e = 0; } return (s32 *)e; }
+s32 func_001A4050(s32 a, s32 b) {
+ s32 *g = mgr_1A4050();
+ s32 r = 0;
+ if (g) { s32 *q = cur_1A4050_s0(); if (q) r = ((s32 (*)(s32 *, s32, s32))func_001A8820)(q, a, b); }
+ return r;
+}
 
 typedef struct { u8 x[0x120]; } Ent001A40B0;
 typedef struct { s32 n; Ent001A40B0 *arr; u8 *cur; } List001A40B0;
@@ -74026,7 +74034,7 @@ s32 func_001C5DA0(s32 a) {
 void func_001C57F0();
 u16 *func_001E1FF0(u8 *a, s32 b);
 void func_001C61F8();
-void func_001CAA30();
+s32 func_001CAA30();
 void func_001C6E80();
 
 
@@ -75765,7 +75773,7 @@ s32 func_001CA780(s32 a) {
 
 void func_001CAB68();
 u8 *func_001CC070(s32, s32);
-void func_001CAA30();
+s32 func_001CAA30();
 
 s32 func_001CA7D0(s32 a) {
     u8 *p;
@@ -75834,7 +75842,19 @@ s32 func_001CA928(s32 a0, s32 a1, s32 a2, u32 a3) {
     } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CAA30);
+typedef struct { s16 id; u8 pad[0x1FE]; } Ent_1CAA30; typedef struct { u8 p0[0xF94]; s8 n; u8 p1[0x1F]; Ent_1CAA30 *list; } G_1CAA30;
+typedef struct { u8 p[0x157C]; Ent_1CAA30 *cur; } Ob_1CAA30;
+extern G_1CAA30 gg_1CAA30 __asm__("D_0036A8D0");
+s32 func_001CAA30(Ob_1CAA30 *o, s32 id) {
+ G_1CAA30 *g = &gg_1CAA30;
+ Ent_1CAA30 *e = g->list;
+ s32 n;
+ s32 i;
+ n = g->n;
+ if (e) {
+ for (i = 0; i < n; i++, e++) { if (id == e->id) { o->cur = e; break; } } }
+ return (s32)o->cur;
+}
 
 s16 *func_001CAA80(s32 a, s32 b) {
     s16 *r = 0;
@@ -136686,7 +136706,11 @@ void func_00263AD0(Pkt_00263AD0 *a) {
     a->start->w[0] = ((u32)n >> 4) - 2 | 0x10000000;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00263B90);
+void func_00263B90() {
+    /* a0 is passed through: callers are declared without arguments */
+    register s32 *a __asm__("$4");
+    func_00263B98(*a);
+}
 
 void func_00263B98(s32 a) {
     s32 h = func_0031E5F0(2);
@@ -163774,7 +163798,23 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002B4270);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B44D8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B4760);
+extern void t47E0_2B4760(u8 *, u8 *) __asm__("func_002B47E0");
+extern void t4908_2B4760(u8 *, u8 *) __asm__("func_002B4908");
+extern void t4A58_2B4760(u8 *, u8 *) __asm__("func_002B4A58");
+extern void t4C38_2B4760(u8 *, u8 *) __asm__("func_002B4C38");
+extern void t4FD8_2B4760(u8 *, u8 *) __asm__("func_002B4FD8");
+void func_002B4760(u8 *o, u8 *p) {
+ if (D_005892B0) {
+ s32 k = *(s16 *)*(u8 **)(*(u8 **)(o + 0x220) + 0xA8);
+  switch ((s16)(k - 1)) {
+  case 0: t47E0_2B4760(o, p); break;
+  case 1: t4908_2B4760(o, p); break;
+  case 2: t4A58_2B4760(o, p); break;
+  case 3: t4C38_2B4760(o, p); break;
+  case 4: t4FD8_2B4760(o, p); break;
+  }
+ }
+}
 
 void func_002B47E0(u8 *a0, u8 *a1) {
     u8 *o = *(u8 **)(a0 + 0x220);
