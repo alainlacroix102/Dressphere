@@ -130669,7 +130669,122 @@ void func_00257948(void) {
     D_005B7E28_257948[0x4 / 4] = (s32)func_00256E18;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002579C0);
+/* hand-written routine */
+__asm__(
+    ".set noreorder\n"
+    ".set noat\n"
+    ".globl func_002579C0\n"
+    ".ent func_002579C0\n"
+    "func_002579C0:\n"
+    "    addu $12, $0, $4\n"
+    "    addiu $4, $4, 0x5\n"
+    "    addiu $10, $5, 0x7FF\n"
+    "    addu $11, $0, $5\n"
+    ".L002579D0:\n"
+    "    lbu $25, 0x0($4)\n"
+    "    addiu $4, $4, 0x1\n"
+    "    andi $1, $25, 0x80\n"
+    "    bnez $1, .L00257A5C\n"
+    "    addiu $1, $25, -0x7E\n"
+    "    bltz $1, .L00257AFC\n"
+    "    nop\n"
+    "    beqz $1, .L00257A2C\n"
+    "    nop\n"
+    "    lbu $15, 0x1($4)\n"
+    "    lbu $24, 0x0($4)\n"
+    "    sll $15, $15, 8\n"
+    "    or $15, $15, $24\n"
+    "    lbu $14, 0x2($4)\n"
+    ".L00257A08:\n"
+    "    addiu $15, $15, -0x1\n"
+    "    sb $14, 0x0($5)\n"
+    "    addiu $5, $5, 0x1\n"
+    "    nop\n"
+    "    nop\n"
+    "    bnez $15, .L00257A08\n"
+    "    nop\n"
+    "    j .L002579D0\n"
+    "    addiu $4, $4, 0x3\n"
+    ".L00257A2C:\n"
+    "    lbu $15, 0x0($4)\n"
+    "    lbu $14, 0x1($4)\n"
+    "    addiu $15, $15, 0x4\n"
+    ".L00257A38:\n"
+    "    addiu $15, $15, -0x1\n"
+    "    sb $14, 0x0($5)\n"
+    "    addiu $5, $5, 0x1\n"
+    "    nop\n"
+    "    nop\n"
+    "    bnez $15, .L00257A38\n"
+    "    nop\n"
+    "    j .L002579D0\n"
+    "    addiu $4, $4, 0x2\n"
+    ".L00257A5C:\n"
+    "    srl $15, $25, 3\n"
+    "    andi $15, $15, 0xF\n"
+    "    addiu $15, $15, 0x3\n"
+    "    andi $1, $25, 0x7\n"
+    "    lbu $14, 0x0($4)\n"
+    "    addiu $4, $4, 0x1\n"
+    "    sll $1, $1, 8\n"
+    "    or $14, $14, $1\n"
+    "    addiu $14, $14, 0x1\n"
+    "    sltu $1, $10, $5\n"
+    "    beqz $1, .L00257AB4\n"
+    "    nop\n"
+    "    subu $13, $5, $14\n"
+    ".L00257A90:\n"
+    "    lbu $1, 0x0($13)\n"
+    "    addiu $15, $15, -0x1\n"
+    "    addiu $13, $13, 0x1\n"
+    "    sb $1, 0x0($5)\n"
+    "    addiu $5, $5, 0x1\n"
+    "    bnez $15, .L00257A90\n"
+    "    nop\n"
+    "    j .L002579D0\n"
+    "    nop\n"
+    ".L00257AB4:\n"
+    "    addu $1, $14, $11\n"
+    "    sltu $1, $5, $1\n"
+    "    bnez $1, .L00257AE4\n"
+    "    nop\n"
+    "    subu $13, $5, $14\n"
+    "    lbu $1, 0x0($13)\n"
+    "    addiu $15, $15, -0x1\n"
+    "    sb $1, 0x0($5)\n"
+    "    bnez $15, .L00257AB4\n"
+    "    addiu $5, $5, 0x1\n"
+    "    j .L002579D0\n"
+    "    nop\n"
+    ".L00257AE4:\n"
+    "    sb $0, 0x0($5)\n"
+    "    addiu $15, $15, -0x1\n"
+    "    bnez $15, .L00257AB4\n"
+    "    addiu $5, $5, 0x1\n"
+    "    j .L002579D0\n"
+    "    nop\n"
+    ".L00257AFC:\n"
+    "    beqz $25, .L00257B28\n"
+    "    nop\n"
+    ".L00257B04:\n"
+    "    lbu $1, 0x0($4)\n"
+    "    addiu $4, $4, 0x1\n"
+    "    addiu $25, $25, -0x1\n"
+    "    sb $1, 0x0($5)\n"
+    "    addiu $5, $5, 0x1\n"
+    "    bnez $25, .L00257B04\n"
+    "    nop\n"
+    "    j .L002579D0\n"
+    "    nop\n"
+    ".L00257B28:\n"
+    "    subu $1, $5, $11\n"
+    "    sw $1, 0x0($6)\n"
+    "    jr $31\n"
+    "    subu $2, $4, $12\n"
+    ".end func_002579C0\n"
+    ".set at\n"
+    ".set reorder\n"
+);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00257B38);
 
@@ -164108,7 +164223,24 @@ s32 func_002BB6A8(s32 a) {
     *(s32 *)0 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BB730);
+extern u8 D_00488840[];
+
+void func_002BB730(s32 x) {
+    s32 n = D_00405174;
+    s32 m;
+    if (n > 0) {
+        m = n - 1;
+        if (((s32 *)D_00588540)[n] - ((s32 *)D_00588540)[m] == x) goto ok;
+    }
+    *(s32 *)0x70003FE0 = x;
+    /* crash trace: $ra to the scratchpad */
+    __asm__ volatile ("lui $2, 0x7000\n\tori $2, $2, 0x3FF0\n\tsw $31, 0x0($2)" : : : "$2", "memory");
+    func_0034B160(D_00488840);
+    func_00336D60(1);
+    return;
+ok:
+    D_00405174 = m;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BB7B8);
 
