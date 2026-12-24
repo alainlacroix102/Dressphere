@@ -46229,13 +46229,96 @@ void func_001757A8(s32 *a) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001758B0);
+/* Hand-written routine (whole-function asm). */
+__asm__(
+    "\t.section .text\n"
+    "\t.set noat\n"
+    "\t.set noreorder\n"
+    "\t.align 3\n"
+    "\t.globl func_001758B0\n"
+    "\t.type func_001758B0, @function\n"
+    "\t.ent func_001758B0\n"
+    "func_001758B0:\n"
+    "\tlui $8, %hi(D_004974B8)\n"
+    "\taddiu $8, $8, %lo(D_004974B8)\n"
+    "\tlw $8, 0x0($8)\n"
+    "\tlui $9, %hi(D_004974BC)\n"
+    "\taddiu $9, $9, %lo(D_004974BC)\n"
+    "\tlw $9, 0x0($9)\n"
+    ".L001758C8:\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\taddiu $8, $8, -0x1\n"
+    "\tsq $0, 0xB0($9)\n"
+    "\taddiu $9, $9, 0x1310\n"
+    "\tbnez $8, .L001758C8\n"
+    "\tnop\n"
+    "\tjr $31\n"
+    "\tnop\n"
+    "\t.end func_001758B0\n"
+    "\t.size func_001758B0, . - func_001758B0\n"
+    "\t.set reorder\n"
+    "\t.set at\n"
+);
 
 void func_001758EC(u8 *a) {
     __asm__ volatile("sq $0, 0xB0(%0)" : : "r"(a) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001758F8);
+/* Hand-written routine (whole-function asm). */
+__asm__(
+    "\t.section .text\n"
+    "\t.set noat\n"
+    "\t.set noreorder\n"
+    "\t.align 3\n"
+    "\t.globl func_001758F8\n"
+    "\t.type func_001758F8, @function\n"
+    "\t.ent func_001758F8\n"
+    "func_001758F8:\n"
+    "\tlui $10, %hi(D_004974B8)\n"
+    "\taddiu $10, $10, %lo(D_004974B8)\n"
+    "\tlw $8, 0x0($10)\n"
+    "\tlui $2, %hi(D_004974BC)\n"
+    "\taddiu $2, $2, %lo(D_004974BC)\n"
+    "\tlw $2, 0x0($2)\n"
+    ".L00175910:\n"
+    "\tlq $10, 0xB0($2)\n"
+    "\taddiu $8, $8, -0x1\n"
+    "\tbeqz $10, .L0017594C\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\taddiu $2, $2, 0x1310\n"
+    "\tbnez $8, .L00175910\n"
+    "\tnop\n"
+    "\t.globl func_00175930\n"
+    "func_00175930:\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\tj func_00175930\n"
+    "\tnop\n"
+    ".L0017594C:\n"
+    "\tlui $8, %hi(func_00175984)\n"
+    "\taddiu $8, $8, %lo(func_00175984)\n"
+    "\tsq $8, 0xB0($2)\n"
+    "\tsq $4, 0x30($2)\n"
+    "\tsq $5, 0x10($2)\n"
+    "\tsq $6, 0x20($2)\n"
+    "\tsq $28, 0xE0($2)\n"
+    "\tsq $30, 0xD0($2)\n"
+    "\taddiu $8, $0, 0x1\n"
+    "\tsq $8, 0x300($2)\n"
+    "\taddiu $8, $2, 0x12F0\n"
+    "\tsq $8, 0xC0($2)\n"
+    "\tjr $31\n"
+    "\tnop\n"
+    "\t.end func_001758F8\n"
+    "\t.size func_001758F8, . - func_001758F8\n"
+    "\t.set reorder\n"
+    "\t.set at\n"
+);
 
 __asm__(
     ".section .text\n"
@@ -54361,7 +54444,72 @@ void func_0018B1D0(u8 *fmt, ...) {
 /* the original block is followed by 0x100 bytes of zero padding up to func_0018B308 */
 __asm__(".section .text\n\t.space 0x100");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0018B308);
+/* Not code: an 8x8 1bpp font (63 glyphs) linked into .text. */
+u8 func_0018B308[504] __attribute__((section(".text"), aligned(8))) = {
+    0x1C, 0x1C, 0x1C, 0x18, 0x18, 0x00, 0x18, 0x00,
+    0x36, 0x36, 0x24, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x13, 0x33, 0x7E, 0x36, 0x37, 0x7E, 0x24, 0x00,
+    0x3C, 0x6E, 0x68, 0x3E, 0x0B, 0x6B, 0x3E, 0x00,
+    0x21, 0x52, 0x24, 0x08, 0x12, 0x25, 0x42, 0x00,
+    0x18, 0x24, 0x34, 0x38, 0x4D, 0x46, 0x39, 0x00,
+    0x30, 0x30, 0x10, 0x20, 0x00, 0x00, 0x00, 0x00,
+    0x04, 0x08, 0x18, 0x10, 0x18, 0x08, 0x04, 0x00,
+    0x10, 0x08, 0x0C, 0x04, 0x0C, 0x08, 0x10, 0x00,
+    0x00, 0x12, 0x0C, 0x3F, 0x0C, 0x12, 0x00, 0x00,
+    0x00, 0x08, 0x08, 0x3E, 0x08, 0x08, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x18, 0x18, 0x30, 0x00,
+    0x00, 0x00, 0x00, 0x3E, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x30, 0x30, 0x00,
+    0x00, 0x02, 0x04, 0x08, 0x10, 0x20, 0x00, 0x00,
+    0x1C, 0x26, 0x63, 0x63, 0x63, 0x32, 0x1C, 0x00,
+    0x0C, 0x1C, 0x0C, 0x0C, 0x0C, 0x0C, 0x3F, 0x00,
+    0x3E, 0x63, 0x07, 0x1E, 0x3C, 0x70, 0x7F, 0x00,
+    0x3F, 0x06, 0x0C, 0x1E, 0x03, 0x63, 0x3E, 0x00,
+    0x0E, 0x1E, 0x36, 0x66, 0x7F, 0x06, 0x06, 0x00,
+    0x7E, 0x60, 0x7E, 0x03, 0x03, 0x63, 0x3E, 0x00,
+    0x1E, 0x30, 0x60, 0x7E, 0x63, 0x63, 0x3E, 0x00,
+    0x7F, 0x03, 0x06, 0x0C, 0x18, 0x18, 0x18, 0x00,
+    0x3C, 0x62, 0x72, 0x3C, 0x4F, 0x43, 0x3E, 0x00,
+    0x3E, 0x63, 0x63, 0x3F, 0x03, 0x06, 0x3C, 0x00,
+    0x00, 0x18, 0x18, 0x00, 0x18, 0x18, 0x00, 0x00,
+    0x00, 0x18, 0x18, 0x00, 0x18, 0x18, 0x30, 0x00,
+    0x06, 0x0C, 0x18, 0x30, 0x18, 0x0C, 0x06, 0x00,
+    0x00, 0x00, 0x3E, 0x00, 0x3E, 0x00, 0x00, 0x00,
+    0x30, 0x18, 0x0C, 0x06, 0x0C, 0x18, 0x30, 0x00,
+    0x3E, 0x7F, 0x63, 0x06, 0x1C, 0x00, 0x1C, 0x00,
+    0x3C, 0x42, 0x99, 0xA1, 0xA1, 0x99, 0x42, 0x3C,
+    0x1C, 0x36, 0x63, 0x63, 0x7F, 0x63, 0x63, 0x00,
+    0x7E, 0x61, 0x61, 0x7E, 0x61, 0x61, 0x7E, 0x00,
+    0x1E, 0x33, 0x60, 0x60, 0x60, 0x33, 0x1E, 0x00,
+    0x7C, 0x66, 0x63, 0x63, 0x63, 0x66, 0x7C, 0x00,
+    0x7F, 0x60, 0x60, 0x7E, 0x60, 0x60, 0x7F, 0x00,
+    0x7F, 0x60, 0x60, 0x7E, 0x60, 0x60, 0x60, 0x00,
+    0x1F, 0x30, 0x60, 0x67, 0x63, 0x33, 0x1F, 0x00,
+    0x63, 0x63, 0x63, 0x7F, 0x63, 0x63, 0x63, 0x00,
+    0x3F, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x3F, 0x00,
+    0x03, 0x03, 0x03, 0x03, 0x03, 0x63, 0x3E, 0x00,
+    0x63, 0x66, 0x6C, 0x78, 0x7C, 0x66, 0x63, 0x00,
+    0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x3F, 0x00,
+    0x63, 0x77, 0x7F, 0x6B, 0x63, 0x63, 0x63, 0x00,
+    0x63, 0x73, 0x7B, 0x7F, 0x6F, 0x67, 0x63, 0x00,
+    0x3E, 0x63, 0x63, 0x63, 0x63, 0x63, 0x3E, 0x00,
+    0x7E, 0x63, 0x63, 0x63, 0x7E, 0x60, 0x60, 0x00,
+    0x3E, 0x63, 0x63, 0x63, 0x6F, 0x66, 0x3D, 0x00,
+    0x7E, 0x63, 0x63, 0x67, 0x7C, 0x6E, 0x67, 0x00,
+    0x3C, 0x66, 0x60, 0x3E, 0x03, 0x63, 0x3E, 0x00,
+    0x3F, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x0C, 0x00,
+    0x63, 0x63, 0x63, 0x63, 0x63, 0x63, 0x3E, 0x00,
+    0x63, 0x63, 0x63, 0x77, 0x3E, 0x1C, 0x08, 0x00,
+    0x63, 0x63, 0x63, 0x6B, 0x7F, 0x77, 0x63, 0x00,
+    0x63, 0x77, 0x3E, 0x1C, 0x3E, 0x77, 0x63, 0x00,
+    0x33, 0x33, 0x33, 0x1E, 0x0C, 0x0C, 0x0C, 0x00,
+    0x7F, 0x07, 0x0E, 0x1C, 0x38, 0x70, 0x7F, 0x00,
+    0x1E, 0x18, 0x18, 0x18, 0x18, 0x18, 0x1E, 0x00,
+    0x00, 0x10, 0x08, 0x04, 0x02, 0x01, 0x00, 0x00,
+    0x1E, 0x06, 0x06, 0x06, 0x06, 0x06, 0x1E, 0x00,
+    0x00, 0x22, 0x14, 0x08, 0x14, 0x22, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x30, 0x6B, 0x06, 0x00, 0x00,
+};
 
 void func_0018B500(s32 a, char *d, char *n, char *e) {
     char *s = (char *)a;
@@ -131480,7 +131628,127 @@ __asm__(
     ".set reorder\n"
 );
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00257B38);
+/* Hand-written routine (whole-function asm). */
+__asm__(
+    "\t.section .text\n"
+    "\t.set noat\n"
+    "\t.set noreorder\n"
+    "\t.align 3\n"
+    "\t.globl func_00257B38\n"
+    "\t.type func_00257B38, @function\n"
+    "\t.ent func_00257B38\n"
+    "func_00257B38:\n"
+    "\taddu $12, $0, $4\n"
+    "\taddiu $4, $4, 0x5\n"
+    "\taddiu $10, $5, 0xFFF\n"
+    "\taddu $11, $0, $5\n"
+    "\t.globl func_00257B48\n"
+    "func_00257B48:\n"
+    "\tlbu $25, 0x0($4)\n"
+    "\taddiu $4, $4, 0x1\n"
+    "\tandi $1, $25, 0x80\n"
+    "\tbnez $1, .L00257BD4\n"
+    "\taddiu $1, $25, -0x7E\n"
+    "\tbltz $1, .L00257C74\n"
+    "\tnop\n"
+    "\tbeqz $1, .L00257BA4\n"
+    "\tnop\n"
+    "\tlbu $15, 0x1($4)\n"
+    "\tlbu $24, 0x0($4)\n"
+    "\tsll $15, $15, 8\n"
+    "\tor $15, $15, $24\n"
+    "\tlbu $14, 0x2($4)\n"
+    ".L00257B80:\n"
+    "\taddiu $15, $15, -0x1\n"
+    "\tsb $14, 0x0($5)\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\tbnez $15, .L00257B80\n"
+    "\tnop\n"
+    "\tj func_00257B48\n"
+    "\taddiu $4, $4, 0x3\n"
+    ".L00257BA4:\n"
+    "\tlbu $15, 0x0($4)\n"
+    "\tlbu $14, 0x1($4)\n"
+    "\taddiu $15, $15, 0x4\n"
+    ".L00257BB0:\n"
+    "\taddiu $15, $15, -0x1\n"
+    "\tsb $14, 0x0($5)\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\tbnez $15, .L00257BB0\n"
+    "\tnop\n"
+    "\tj func_00257B48\n"
+    "\taddiu $4, $4, 0x2\n"
+    ".L00257BD4:\n"
+    "\tsrl $15, $25, 4\n"
+    "\tandi $15, $15, 0x7\n"
+    "\taddiu $15, $15, 0x3\n"
+    "\tandi $1, $25, 0xF\n"
+    "\tlbu $14, 0x0($4)\n"
+    "\taddiu $4, $4, 0x1\n"
+    "\tsll $1, $1, 8\n"
+    "\tor $14, $14, $1\n"
+    "\taddiu $14, $14, 0x1\n"
+    "\tsltu $1, $10, $5\n"
+    "\tbeqz $1, .L00257C2C\n"
+    "\tnop\n"
+    "\tsubu $13, $5, $14\n"
+    ".L00257C08:\n"
+    "\tlbu $1, 0x0($13)\n"
+    "\taddiu $15, $15, -0x1\n"
+    "\taddiu $13, $13, 0x1\n"
+    "\tsb $1, 0x0($5)\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tbnez $15, .L00257C08\n"
+    "\tnop\n"
+    "\tj func_00257B48\n"
+    "\tnop\n"
+    ".L00257C2C:\n"
+    "\taddu $1, $14, $11\n"
+    "\tsltu $1, $5, $1\n"
+    "\tbnez $1, .L00257C5C\n"
+    "\tnop\n"
+    "\tsubu $13, $5, $14\n"
+    "\tlbu $1, 0x0($13)\n"
+    "\taddiu $15, $15, -0x1\n"
+    "\tsb $1, 0x0($5)\n"
+    "\tbnez $15, .L00257C2C\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tj func_00257B48\n"
+    "\tnop\n"
+    ".L00257C5C:\n"
+    "\tsb $0, 0x0($5)\n"
+    "\taddiu $15, $15, -0x1\n"
+    "\tbnez $15, .L00257C2C\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tj func_00257B48\n"
+    "\tnop\n"
+    ".L00257C74:\n"
+    "\tbeqz $25, .L00257CA0\n"
+    "\tnop\n"
+    ".L00257C7C:\n"
+    "\tlbu $1, 0x0($4)\n"
+    "\taddiu $4, $4, 0x1\n"
+    "\taddiu $25, $25, -0x1\n"
+    "\tsb $1, 0x0($5)\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tbnez $25, .L00257C7C\n"
+    "\tnop\n"
+    "\tj func_00257B48\n"
+    "\tnop\n"
+    ".L00257CA0:\n"
+    "\tsubu $1, $5, $11\n"
+    "\tsw $1, 0x0($6)\n"
+    "\tjr $31\n"
+    "\tsubu $2, $4, $12\n"
+    "\t.end func_00257B38\n"
+    "\t.size func_00257B38, . - func_00257B38\n"
+    "\t.set reorder\n"
+    "\t.set at\n"
+);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00257CB0);
 
@@ -131499,7 +131767,140 @@ void func_00257E5C(s32 a, s32 b, s32 c, s32 d, s32 e) {
         : "+r"(a) : "r"(c), "r"(d), "r"(e) : "$9");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00257E80);
+/* Hand-written routine (whole-function asm). */
+__asm__(
+    "\t.section .text\n"
+    "\t.set noat\n"
+    "\t.set noreorder\n"
+    "\t.align 3\n"
+    "\t.globl func_00257E80\n"
+    "\t.type func_00257E80, @function\n"
+    "\t.ent func_00257E80\n"
+    "func_00257E80:\n"
+    "\taddu $12, $0, $31\n"
+    "\taddu $6, $6, $4\n"
+    "\taddu $8, $0, $0\n"
+    "\taddiu $4, $4, 0x5\n"
+    "\taddiu $10, $5, 0xFFF\n"
+    "\taddu $11, $0, $5\n"
+    "\t.globl func_00257E98\n"
+    "func_00257E98:\n"
+    "\tlbu $25, 0x0($4)\n"
+    "\tjal func_0025802C\n"
+    "\taddiu $4, $4, 0x1\n"
+    "\tandi $1, $25, 0x80\n"
+    "\tbnez $1, .L00257F50\n"
+    "\taddiu $1, $25, -0x7E\n"
+    "\tbltz $1, .L00257FF4\n"
+    "\tnop\n"
+    "\tbeqz $1, .L00257F10\n"
+    "\tnop\n"
+    "\tlbu $24, 0x0($4)\n"
+    "\tjal func_0025802C\n"
+    "\taddiu $4, $4, 0x1\n"
+    "\tlbu $15, 0x0($4)\n"
+    "\tjal func_0025802C\n"
+    "\taddiu $4, $4, 0x1\n"
+    "\tsll $15, $15, 8\n"
+    "\tor $15, $15, $24\n"
+    "\tlbu $14, 0x0($4)\n"
+    "\tjal func_0025802C\n"
+    "\taddiu $4, $4, 0x1\n"
+    ".L00257EEC:\n"
+    "\taddiu $15, $15, -0x1\n"
+    "\tsb $14, 0x0($5)\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\tbnez $15, .L00257EEC\n"
+    "\tnop\n"
+    "\tj func_00257E98\n"
+    "\tnop\n"
+    ".L00257F10:\n"
+    "\tlbu $15, 0x0($4)\n"
+    "\tjal func_0025802C\n"
+    "\taddiu $4, $4, 0x1\n"
+    "\tlbu $14, 0x0($4)\n"
+    "\tjal func_0025802C\n"
+    "\taddiu $4, $4, 0x1\n"
+    "\taddiu $15, $15, 0x4\n"
+    ".L00257F2C:\n"
+    "\taddiu $15, $15, -0x1\n"
+    "\tsb $14, 0x0($5)\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tnop\n"
+    "\tnop\n"
+    "\tbnez $15, .L00257F2C\n"
+    "\tnop\n"
+    "\tj func_00257E98\n"
+    "\tnop\n"
+    ".L00257F50:\n"
+    "\tsrl $15, $25, 4\n"
+    "\tandi $15, $15, 0x7\n"
+    "\taddiu $15, $15, 0x3\n"
+    "\tandi $1, $25, 0xF\n"
+    "\tlbu $14, 0x0($4)\n"
+    "\tjal func_0025802C\n"
+    "\taddiu $4, $4, 0x1\n"
+    "\tsll $1, $1, 8\n"
+    "\tor $14, $14, $1\n"
+    "\taddiu $14, $14, 0x1\n"
+    "\tsltu $1, $10, $5\n"
+    "\tbeqz $1, .L00257FAC\n"
+    "\tnop\n"
+    "\tsubu $13, $5, $14\n"
+    ".L00257F88:\n"
+    "\tlbu $1, 0x0($13)\n"
+    "\taddiu $15, $15, -0x1\n"
+    "\taddiu $13, $13, 0x1\n"
+    "\tsb $1, 0x0($5)\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tbnez $15, .L00257F88\n"
+    "\tnop\n"
+    "\tj func_00257E98\n"
+    "\tnop\n"
+    ".L00257FAC:\n"
+    "\taddu $1, $14, $11\n"
+    "\tsltu $1, $5, $1\n"
+    "\tbnez $1, .L00257FDC\n"
+    "\tnop\n"
+    "\tsubu $13, $5, $14\n"
+    "\tlbu $1, 0x0($13)\n"
+    "\taddiu $15, $15, -0x1\n"
+    "\tsb $1, 0x0($5)\n"
+    "\tbnez $15, .L00257FAC\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tj func_00257E98\n"
+    "\tnop\n"
+    ".L00257FDC:\n"
+    "\tsb $0, 0x0($5)\n"
+    "\taddiu $15, $15, -0x1\n"
+    "\tbnez $15, .L00257FAC\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tj func_00257E98\n"
+    "\tnop\n"
+    ".L00257FF4:\n"
+    "\tbeqz $25, .L00258020\n"
+    "\tnop\n"
+    ".L00257FFC:\n"
+    "\tlbu $1, 0x0($4)\n"
+    "\tjal func_0025802C\n"
+    "\taddiu $4, $4, 0x1\n"
+    "\taddiu $25, $25, -0x1\n"
+    "\tsb $1, 0x0($5)\n"
+    "\tbnez $25, .L00257FFC\n"
+    "\taddiu $5, $5, 0x1\n"
+    "\tj func_00257E98\n"
+    "\tnop\n"
+    ".L00258020:\n"
+    "\taddu $31, $0, $12\n"
+    "\tjr $31\n"
+    "\tnop\n"
+    "\t.end func_00257E80\n"
+    "\t.size func_00257E80, . - func_00257E80\n"
+    "\t.set reorder\n"
+    "\t.set at\n"
+);
 
 void func_0025802C(s32 a, s32 b, s32 c, s32 d, s32 e) {
     __asm__ volatile(
