@@ -136733,7 +136733,37 @@ void func_00270D68(u8 *a, u8 *b) {
     func_002BD8B8(a + 0x70, a + 0x70, *(f32 *)(a + 0x68) * 4096.0f / 360.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00270E90);
+extern u8 D_00556650[];
+static inline void Vu0Copy_00270E90(void *d, void *s) {
+    __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
+}
+void func_00270E90(u8 *a, u8 *p, u8 *c) {
+    u8 *s = a + (**(s32 **)(c + 0xC) + 0xA0);
+    s32 t = *(s32 *)(s + 0x44);
+    if (t != 0) {
+        *(s32 *)(s + 0x44) = t - 1;
+    } else {
+        f32 m[4][4];
+        s32 i;
+        func_00320498((s32)m, D_00556620);
+        {
+            f32 z = 0.0f;
+            m[3][2] = z;
+            m[3][1] = z;
+            m[3][0] = z;
+        }
+        for (i = 0; i < *(u8 *)(p + 0xC0); i++) {
+            u8 *e = *(u8 **)(s + 0x40) + *(s32 *)(s + 0x48) * 0xB0;
+            ((void (*)(u8 *, u8 *, u8 *))func_00270D68)(e, p, s);
+            Vu0Copy_00270E90(e + 0x10, D_00556650);
+            func_00263D58(e + 0x10, p + 0x10, *(u8 *)(p + 0x20));
+            func_003201E0(e + 0x20, m, e + 0x20);
+            func_003201E0(e + 0x30, m, e + 0x30);
+            if (++*(u32 *)(s + 0x48) >= *(u32 *)(p + 8)) *(u32 *)(s + 0x48) = 0;
+        }
+        *(s32 *)(s + 0x44) = *(u8 *)(p + 0xC1) - 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00270FC8);
 
@@ -152854,7 +152884,28 @@ void func_002A4028(s32 x, s32 b, s32 c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A4180);
+void func_002A4180(s32 a, s32 col, s32 flag) {
+    f32 v[256];
+    s32 idx;
+    f32 *p = v;
+    u8 *o;
+
+    idx = ((S20_453BB0 *)D_00453BB0)[func_00298080(a, 0, 0)].hE;
+    __asm__ volatile("pextlb $2, $0, %1\n\tpextlh $2, $0, $2\n\tqmtc2.ni $2, $vf31\n\t.word 0x4BFFF93C /* vitof0.xyzw $vf31, $vf31 */\n\tsqc2 $vf31, 0x0(%0)" : : "r"(p), "r"(col) : "$2", "memory");
+    __asm__ volatile(".set noreorder\n\tlui $2, 0x437F\n\tlui $3, 0x3C00\n\tctc2.ni $2, $vi21\n\tqmtc2.ni $3, $vf29\n\tlqc2 $vf31, 0x0(%0)\n\t.word 0x4BFDFFD8 /* vmulx.xyzw $vf31, $vf31, $vf29x */\n\t.word 0x4BE007AC /* vsub.xyzw $vf30, $vf0, $vf0 */\n\t.word 0x4BE0FFDF /* vminii.xyzw $vf31, $vf31, I */\n\t.word 0x4BFEFFEB /* vmax.xyzw $vf31, $vf31, $vf30 */\n\tsqc2 $vf31, 0x0(%0)\n\t.set reorder" : : "r"(p) : "$2", "$3", "memory");
+    if (flag != 0 && idx < 0x20) {
+        o = (u8 *)func_001C6338(idx, 0);
+        if (o != 0) {
+            func_00117E18(o, 0, v[0], v[1], v[2]);
+            func_00118008(o, v[3], 0);
+        }
+        o = (u8 *)func_001C6338(idx, 0);
+        if (o != 0) {
+            func_00117E18(o, 0, v[0], v[1], v[2]);
+            func_00118008(o, v[3], 0);
+        }
+    }
+}
 
 void func_002A42A0(s32 a, s32 b) {
     f32 v[256];
