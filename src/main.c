@@ -62215,9 +62215,41 @@ void func_001A9A88(s32 p) {
     func_0019F1F8(p);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A9AA8);
+extern void t_001A94D8(u8 *) __asm__("func_001A94D8");
+extern void D_001A9C40(u8 *);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A9B10);
+
+void func_001A9AA8(s32 a) {
+    u8 *p = (u8 *)a;
+    *(s32 *)(p + 8) = 0;
+    *(s16 *)(p + 0x12) = 0;
+    *(s16 *)(p + 0x10) = 0;
+    *(u64 *)(p + 0x18) = 0;
+    *(s32 *)p = 0x20003;
+    *(u8 **)(p + 4) = (u8 *)func_001A9A40 + 0x40;
+    *(u8 **)(p + 0xC) = (u8 *)D_001A9C40;
+    *(s32 *)(p + 0x14) = -1;
+    t_001A94D8(p + 0x20);
+    t_001A94D8(p + 0x60);
+}
+
+extern void t_001A9528(u8 *) __asm__("func_001A9528");
+extern void t_001A9738(u8 *, s32) __asm__("func_001A9738");
+
+void func_001A9B10(s32 a) {
+    u8 *p = (u8 *)a;
+    t_001A9528(p + 0x20);
+    t_001A9528(p + 0x60);
+}
+
+void func_001A9B40(void) {
+}
+
+void func_001A9B48(s32 b, s32 a) {
+    u8 *p = (u8 *)b;
+    t_001A9738(p + 0x20, a);
+    t_001A9738(p + 0x60, a);
+}
 
 s32 func_001A9B88(u8 *p) {
     s32 r = func_001A9740(p + 0x20);
@@ -63377,8 +63409,9 @@ s32 func_001AC5A8(s32 arg0) {
     return r;
 }
 
+extern void t_001A9B48(void) __asm__("func_001A9B48"); /* alias: keeps the no-argument tail call */
 void func_001AC5D0(void) {
-    func_001A9B48();
+    t_001A9B48();
 }
 
 extern s32 func_001A9B88_0(void) __asm__("func_001A9B88");
@@ -74318,7 +74351,17 @@ s32 func_001C8970(void) {
 void func_001C8990(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C8998);
+s32 func_001C8998(s32 a, s32 *out) {
+    u8 x = a;
+    s32 r = 0;
+    if (func_001C5188(x)) {
+        u8 *p = func_001C5200(x);
+        r = 1;
+        __asm__ volatile("lq $8,0x0(%0)\n\tsq $8,0x0(%1)" : : "r"(p + 0xD0), "r"(out) : "$8", "memory");
+        ((f32 *)out)[1] += *(f32 *)(p + 0xF8);
+    }
+    return r;
+}
 
 s32 func_001C8A08(u8 a, u8 *out) {
     s32 r = 0;
@@ -193076,7 +193119,8 @@ s32 func_0031F1E8(void) {
     return (f & 1) << 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F228);
+/* hand-written VU0 micro-call stub (vcallmsr in the jr delay slot): whole routine in asm */
+__asm__(".text\n\t.align 3\n\t.globl func_0031F228\n\t.ent func_0031F228\nfunc_0031F228:\n\t.set noreorder\n\tandi $4, $4, 0xFFFF\n\tctc2.ni $4, $vi27\n\tjr $31\n\t.word 0x4A00D839 /* vcallmsr $vi27 */\n\t.set reorder\n\t.end func_0031F228");
 
 s32 func_0031F238(void) {
     s32 r;
