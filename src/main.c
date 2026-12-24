@@ -12982,7 +12982,20 @@ void func_00124F48(u8 *a) {
     } };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00124FA0);
+extern u8 D_0047A678[];
+s32 func_00124FA0(u8 *a) {
+    u32 *h = (u32 *)(a - 0x10);
+    if (!D_00473A54) {
+none:
+        return (s32)D_0047A678;
+    }
+    if (a && (h[2] & 0x7FF0000)) {
+        u32 r = (h[2] >> 11) & 0xFFE0;
+        __asm__("" : "+r"(r)); /* steering only: keep andi before lui */
+        return r | 0x5FB0000;
+    }
+    goto none;
+}
 
 extern u8 D_0047A680[];
 extern u8 D_0047A688[];
@@ -66356,7 +66369,17 @@ void func_001B61C0(s32 a) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B6208);
+void func_001B6208(s32 a, s32 b) {
+    u8 *t = D_00367600;
+    u8 *p;
+    s32 i;
+    t += 0xEE4;
+    p = t + (a & 0xFF) * 0x1050;
+    for (i = 0; i < 5; i++, p += 8) {
+        if (*(s32 *)(p - 4) == a) *p = b & 1;
+ __asm__ volatile(""); /* steering only: keeps i-- out of the branch delay slot, as in the original */
+    }
+}
 
 typedef struct { u32 v; u32 pad; } Ent_001B6250;
 typedef struct { u8 pad[0xEE0]; Ent_001B6250 e[5]; u8 pad2[0x1050 - 0xEE0 - 0x28]; } Chr_001B6250;
@@ -114745,7 +114768,16 @@ void func_00234CF0(void) {
     if ((u32)D_0053F4B0 % 5 == 0) D_0053F4B0 = D_0053F4B0 + 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00234D50);
+typedef struct { s32 x0, x4, x8, xC, x10, x14, x18, x1C; } E_00234D50;
+/* asm-label alias only: typed view of D_0053F858 to reproduce the original addressing */
+extern E_00234D50 T_00234D50[] __asm__("D_0053F858");
+void func_00234D50(s32 i) {
+    T_00234D50[i].x4 = func_00234E50(i);
+    T_00234D50[i].x8 = func_00234EC8(i);
+    T_00234D50[i].xC = func_00234E50(i);
+    T_00234D50[i].x10 = func_00235350(i);
+    T_00234D50[i].x14 = 0;
+}
 
 s32 func_00234DD0(void) {
     return D_00379E80;
@@ -157499,7 +157531,22 @@ void func_002A7E00(void *a, s32 b, s32 i, s32 j, s32 k, u8 *out) {
     __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x20(%0)" : : "r" (out), "r" (t + k) : "$2", "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A7E88);
+s32 func_002A7E88(void *a, void *b, void *c, void *m) {
+    u128 v0, v1, v2;
+    u64 r;
+    s32 z;
+    func_002BE068(&v0, m, a);
+    func_002BE068(&v1, m, b);
+    func_002BE068(&v2, m, c);
+    __asm__ volatile("lqc2 $vf15, 0x0(%1)\n\tlqc2 $vf16, 0x0(%2)\n\tlqc2 $vf17, 0x0(%3)\n\t"
+        ".word 0x4BF079EC /* vsub.xyzw $vf7, $vf15, $vf16 */\n\t.word 0x4BF08A2C /* vsub.xyzw $vf8, $vf17, $vf16 */\n\t"
+        ".word 0x4BC83AFE /* vopmula.xyz ACC, $vf7, $vf8 */\n\t.word 0x4BC7426E /* vopmsub.xyz $vf9, $vf8, $vf7 */\n\t"
+        ".word 0x4A49497D /* vftoi4.z $vf9, $vf9 */\n\tqmfc2.ni %0, $vf9"
+        : "=r"(r) : "r"(&v0), "r"(&v1), "r"(&v2) : "memory", "$2", "$3", "$4", "$5"); /* steer */
+    /* sll belongs to the hand-written MMI sequence; the clobbers above and the & exist only to reproduce the original registers */
+    __asm__ volatile("pextuw %0, $0, %1\n\tsll %0, %0, 0" : "=r"(z) : "r"(r));
+    return z;
+}
 
 u8 *func_002A7F30(u8 *p, u8 *s) {
     u8 *t = *(u8 **)(p + 0x220);
@@ -179486,7 +179533,12 @@ u8 *func_002FEC60(s32 id) {
 }
 __asm__(".balign 8");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FECB8);
+/* the empty asm statements exist only to reproduce the original register allocation */
+void func_002FECB8(s32 *a) {
+    u8 *p = (u8 *)a;
+    __asm__("" ::: "$2");{ s32 t = *(s32 *)(p + 0x18) + (s32)p; *(s32 *)(p + 0x18) = t; __asm__(""); }
+    __asm__("" ::: "$2");{ s32 t = *(s32 *)(p + 0x1C) + (s32)p; s32 q; __asm__("" : "=r"(q) : "0"(t)); *(s32 *)(p + 0x1C) = t; t = *(s32 *)(t + 0xC); t += (s32)p; *(s32 *)(q + 0xC) = t; }
+}
 
 typedef struct { s16 h[4]; s16 m; s16 n; s32 p; } Slot_002FECE8;
 typedef struct { u8 pad[6]; s16 id; u8 pad8[8]; } Ent_002FECE8;
