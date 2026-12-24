@@ -106320,7 +106320,12 @@ s32 func_0021B0C0(s32 arg0, s32 arg1) {
     return b[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0021B0E8);
+void func_0021B0E8(s32 a, s32 b, s32 c, s32 d) {
+    register s32 e asm("$16") = d; /* steering: the original keeps d in a saved register it never reads */
+    ((void (*)(void))func_00218E40)();
+    func_0021B148(a, (s32 *)c, 0, b);
+    __asm__("" :: "r"(e));
+}
 
 /* MATCH 1/1 with the func_0021B148 PAD_BEFORE_BRANCH entry in tools/fix_cc_asm.py (see fix_pad.py). */
 
@@ -202608,7 +202613,24 @@ void func_00334080(s32 a) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00334108);
+typedef struct { u8 *buf; u16 *x4; u8 pad[0x138]; } E_00334108;
+typedef struct { E_00334108 e[2]; s32 cur; } S_00334108;
+extern S_00334108 A_00475EF8 __asm__("D_00475EF8");
+extern s32 D_004758C8;
+
+void func_00334108(void) {
+    u8 *p, *a, *b, *c;
+    func_0032ED98(1);
+    p = (u8 *)D_004758C8;
+    c = p + 0x3300;
+    a = p + 0x1800;
+    b = p + 0x1B00;
+    A_00475EF8.cur = 0;
+    A_00475EF8.e[1].buf = b;
+    A_00475EF8.e[1].x4 = (u16 *)c;
+    A_00475EF8.e[0].x4 = (u16 *)a;
+    A_00475EF8.e[0].buf = p;
+}
 
 s32 func_00325D30(s32, s32);
 
