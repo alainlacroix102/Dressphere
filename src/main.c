@@ -21826,7 +21826,13 @@ s32 func_00139D58(s32 arg0, s32 arg1, s32 arg2) {
     return v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00139D90);
+/* returns the flag (s32); no prototype exists in functions.h before this */
+
+typedef struct { u32 pad : 11; u32 f : 1; } B_00139D90;
+s32 func_00139D90(s32 a, s32 b, s32 c) {
+    B_00139D90 *p = (B_00139D90 *)func_00147A80();
+    s32 r = ((s32 (*)(s32, s32))func_0014A470)(a, c) != 0; p->f = r; return r;
+}
 
 s32 func_00139DF8(s32 a, s32 b, s32 c) {
     s32 x = func_0014A470(a, c);
@@ -51166,7 +51172,36 @@ void func_00180878(s32 a0, s32 a1, s32 a2) {
     func_00320130((s32 **)a0, a2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001808D0);
+typedef struct { s32 x0; u8 pad4[0x40]; } R_001808D0;
+
+void func_001808D0(u8 *q, s32 a, u8 *b, u8 *c, u8 *d, u8 *e, s32 n) {
+    volatile s32 *h = (volatile s32 *)q;
+    s32 i;
+    h[7] = 0;
+    i = 0;
+    h[0] = a;
+    h[6] = 0;
+    h[1] = (s32)b;
+    h[2] = (s32)c;
+    h[3] = (s32)d;
+    h[4] = (s32)e;
+    h[5] = (s32)b;
+    /* steering only: reproduces the original register order */
+    __asm__("" : "+r"(q));
+    ((s32 *)q)[8] = n;
+    if (i < n) {
+        u8 *bb;
+        /* steering only: loop copy of b */
+        __asm__("" : "=r"(bb) : "0"(b));
+    loop:
+        ((R_001808D0 *)bb)[i].x0 = 0;
+        ((R_001808D0 *)c)[i].x0 = 0;
+        ((R_001808D0 *)d)[i].x0 = 0;
+        ((R_001808D0 *)e)[i].x0 = 0;
+        i++;
+        if (i < n) goto loop;
+    }
+}
 
 void func_00180940(void) {
 }
@@ -166443,7 +166478,29 @@ void func_002BBF40(void) {
     func_00320210(D_00405280, D_00405200, D_004051C0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BC0B0);
+extern char D_004888B8[];
+extern char D_004888E0[];
+
+void func_002BC0B0(s32 arg0, s32 arg1, s32 arg2) {
+    s32 *p = (s32 *)arg0;
+    s32 n = arg2 / 32;
+    func_0034B160(D_004888B8, arg2, arg1, p);
+    while (n > 0) {
+        s32 a0 = p[0];
+        s32 a1 = p[1];
+        s32 a2 = p[2];
+        s32 a3 = p[3];
+        s32 a4 = p[4];
+        s32 a5 = p[5];
+        s32 a6 = p[6];
+        s32 a7 = p[7];
+        func_0034B160(D_004888E0, a0, a1, a2, a3, a4, a5, a6, a7);
+        p += 8;
+        n--;
+        /* steering only: keeps p += 8 ahead of the outgoing stack store */
+        __asm__("" :: "r"(p));
+    }
+}
 
 void func_002BC158(s32 arg0, s32 arg1) {
     func_002BC0B0(arg0, arg1, 0x100);
