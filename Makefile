@@ -4,6 +4,7 @@ CROSS    ?= mips-linux-gnu-
 # (991111 gives identical code except that it does not pad div.s with nops.)
 COMPILER ?= ee-gcc2.9-991111-01
 CC1      := $(firstword $(wildcard tools/compilers/$(COMPILER)/lib/gcc-lib/ee/*/cc1))
+CC1PLUS  := $(firstword $(wildcard tools/compilers/$(COMPILER)/lib/gcc-lib/ee/*/cc1plus))
 CPP      := cpp
 AS       := $(CROSS)as
 LD       := $(CROSS)ld
@@ -33,7 +34,7 @@ check: $(ROM)
 	  { echo "MISMATCH: $(ROM) differs from $(BASEROM)"; exit 1; }
 
 NONMATCH := $(shell find asm/nonmatchings -name '*.s' 2>/dev/null)
-$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc tools/fix_cc_asm.py config/align_jumps.txt tools/splice_eh.py config/eh_functions.txt
+$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc tools/fix_cc_asm.py config/align_jumps.txt tools/splice_eh.py config/eh_functions.txt src/cxx.cpp config/cxx_splice.txt
 
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
@@ -41,6 +42,8 @@ $(BUILD)/%.o: %.c
 	$(CC1) $(CC1FLAGS) $(BUILD)/$*.i -o $(BUILD)/$*.s
 	$(CC1) $(CC1FLAGS) -fexceptions $(BUILD)/$*.i -o $(BUILD)/$*.eh.s >/dev/null 2>&1
 	python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.eh.s config/eh_functions.txt
+	$(if $(filter src/main,$*),$(CC1PLUS) $(CC1FLAGS) -fexceptions src/cxx.cpp -o $(BUILD)/$*.cxx.s)
+	$(if $(filter src/main,$*),python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.cxx.s config/cxx_splice.txt 8000000)
 	python3 tools/fix_cc_asm.py $(BUILD)/$*.s
 	$(AS) $(ASFLAGS) $(BUILD)/$*.s -o $@
 

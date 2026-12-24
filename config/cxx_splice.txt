@@ -1,0 +1,4 @@
+# Built from src/cxx.cpp with cc1plus -fexceptions and spliced over stubs in main.c.
+func_0012E500
+func_0033B2E8
+func_0033B360

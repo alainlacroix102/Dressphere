@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-FRAME_LABEL = re.compile(r"^\$L(CFI|FB|FE)\d+:$")
+FRAME_LABEL = re.compile(r"^\$L(CFI|FB|FE|EHB|EHE)\d+:$")
 LABEL = re.compile(r"\$L(\d+)\b")
 
 
@@ -22,7 +22,7 @@ def span(lines, name):
     return start, end + 1
 
 
-def main(out_path, eh_path, list_path):
+def main(out_path, eh_path, list_path, offset="9000000"):
     out = Path(out_path).read_text().split("\n")
     eh = Path(eh_path).read_text().split("\n")
     names = [l.split()[0] for l in Path(list_path).read_text().split("\n") if l.strip() and l[0] != "#"]
@@ -36,7 +36,7 @@ def main(out_path, eh_path, list_path):
         if missing or "$LC" in text:
             sys.exit("splice_eh: %s refers to data outside the function" % name)
         # keep the spliced labels distinct from the normal build's
-        body = LABEL.sub(lambda m: "$L%d" % (int(m[1]) + 9000000), text).split("\n")
+        body = LABEL.sub(lambda m: "$L%d" % (int(m[1]) + int(offset)), text).split("\n")
         c, d = span(out, name)
         out[c:d] = body
     Path(out_path).write_text("\n".join(out))

@@ -16544,7 +16544,9 @@ void func_0012E468(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012E500);
+/* C++ (exceptions): body comes from src/cxx.cpp, see tools/splice_eh.py. */
+s32 func_0012E500(s32 type, f32 x, f32 y, f32 z) {
+}
 
 typedef struct N_0012E6E0 { struct N_0012E6E0 *next; } N_0012E6E0;
 typedef struct { N_0012E6E0 *head; N_0012E6E0 *x4; s32 x8; s32 count; } L_0012E6E0;
@@ -204698,9 +204700,13 @@ void func_0033B2B8(s32 *a, s32 b) {
     if (b & 1) ((s32 (*)(s32 *))func_0033B2E8)(a);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033B2E8);
+/* C++ (exceptions): body comes from src/cxx.cpp, see tools/splice_eh.py. */
+void func_0033B2E8(s32 *p) {
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033B360);
+/* C++ (exceptions): body comes from src/cxx.cpp, see tools/splice_eh.py. */
+void *func_0033B360(u32 sz) {
+}
 
 // MATCH only with cc1 -fexceptions (test: python3 wip/_agent/func_00336998/tryexc.py exc_big1.c)
 
