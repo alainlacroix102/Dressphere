@@ -14084,9 +14084,21 @@ void func_00127560(s32 v) {
 }
 __asm__(".balign 8");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00127590);
+typedef struct { u64 d; u64 a; } Gs_00127590; typedef union { u64 d; s32 w[2]; } Cnt_00127590;
+void func_00127590(s32 r, s32 g, s32 b, s32 a) {
+    Gs_00127590 *q = (Gs_00127590 *)((D_0049B240 << 4) + D_0049B248);
+    q->d = (u64)r | ((u64)g << 8) | ((u64)b << 16) | ((u64)a << 24);
+    q->a = 1;
+    ((Cnt_00127590 *)&D_0049B240)->w[0]++;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001275D8);
+typedef struct { u64 d; u64 a; } Gs_001275D8; typedef union { u64 d; s32 w[2]; } Cnt_001275D8;
+void func_001275D8(s32 r, s32 g, s32 b, s32 a, u32 q2) {
+    Gs_001275D8 *q = (Gs_001275D8 *)((D_0049B240 << 4) + D_0049B248);
+    q->d = (u64)r | ((u64)g << 8) | ((u64)b << 16) | ((u64)a << 24) | ((u64)q2 << 32);
+    q->a = 1;
+    ((Cnt_001275D8 *)&D_0049B240)->w[0]++;
+}
 
 typedef struct { u64 d; u64 a; } Gs_00127628;
 typedef union { u64 d; s32 w[2]; } Cnt_00127628;
@@ -202919,9 +202931,22 @@ void func_00334C50(void *a) {
 /* alignment padding present in the original after this function */
 __asm__("nop\n\tnop\n\tnop");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00334C68);
+/* matches with cc1 -O1 -fno-omit-frame-pointer: list in config/fp_functions.txt (s2_apply.patch) */
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00334CA0);
+extern u8 D_004761D0[];
+extern u8 D_005B7210[];
+
+void func_00334C68(void) {
+    ((void (*)(u8 *, u8 *))func_0033ADF8)(D_004761D0, D_005B7210);
+}
+
+/* matches with cc1 -O1 -fno-omit-frame-pointer: list in config/fp_functions.txt (s2_apply.patch) */
+
+extern u8 D_004761D0[];
+
+void func_00334CA0(void) {
+    ((void (*)(u8 *))func_0033AE50)(D_004761D0);
+}
 
 typedef struct { u64 data; s64 addr; } GsReg_00334CD0;
 typedef struct { GsReg_00334CD0 texflush; GsReg_00334CD0 tex1; GsReg_00334CD0 tex0; GsReg_00334CD0 clamp; } TexEnv_00334CD0;
