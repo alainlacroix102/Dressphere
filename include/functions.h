@@ -7735,7 +7735,7 @@ void func_002634E8(u8 *, u8 *, u8 *);
 s8 func_002635F8(s16, f32);
 f32 func_00263620(u8);
 void func_002636A0(u8 *, u8 *, u8 *);
-void func_00263B90(void);
+void func_00263B90();
 void func_00263B98(s32);
 void func_00263D58(u8 *, u8 *, s32);
 void func_00263E00(f32 *, f32 *, s32);

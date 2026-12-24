@@ -53946,7 +53946,20 @@ void func_00189108(u8 *p) {
     } func_00189168(p);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00189168);
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; s32 x10[4]; u8 pad[0x20]; } P_00189168;
+void func_00189168(u8 *a) {
+ P_00189168 p; s32 *q;
+ p.xC = 0;
+ q = (s32 *)&p.x10;
+ q[0] = 0;
+ p.x4 = 0x10000000;
+ p.x8 = 0xE;
+ q[2] = 0x3F;
+ q[1] = 0;
+ q[3] = 0;
+ p.x0 = 0x8001;
+ ((void (*)(P_00189168 *, s32))func_00189000)(&p, 2);
+}
 
 void func_001891C0(u8 *p) {
     Q64 m;
