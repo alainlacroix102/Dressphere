@@ -140487,7 +140487,200 @@ func_00320210(m, D_005566A0, q = a + 0x10);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00275FC0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00276210);
+extern f32 D_00556AF0[];
+
+s32 func_00276210(void *a, s32 b) {
+    s32 tmp[4] __attribute__((aligned(16)));
+    u8 *p;
+    s32 flag;
+    p = *(u8 **)((u8 *)a + 0x24);
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "lqc2 $vf8, 0x0(%1)\n\t"
+        ".word 0x4BE821BC\n\t" /* vmulax.xyzw ACC, $vf4, $vf8x */
+        ".word 0x4BE828BD\n\t" /* vmadday.xyzw ACC, $vf5, $vf8y */
+        ".word 0x4BE830BE\n\t" /* vmaddaz.xyzw ACC, $vf6, $vf8z */
+        ".word 0x4BE83B0B\n\t" /* vmaddw.xyzw $vf12, $vf7, $vf8w */
+        ".word 0x4BEC03BC\n\t" /* vdiv Q, $vf0w, $vf12w */
+        "vwaitq\n\t"
+        ".word 0x4BC0631C\n\t" /* vmulq.xyz $vf12, $vf12, Q */
+        ".word 0x4A807BDC\n\t" /* vmulq.y $vf15, $vf15, Q */
+        ".word 0x4B80841C\n\t" /* vmulq.xy $vf16, $vf16, Q */
+        ".word 0x4B008C5C\n\t" /* vmulq.x $vf17, $vf17, Q */
+        ".word 0x4A6A633C\n\t" /* vmove.zw $vf10, $vf12 */
+        ".word 0x4B1162AC\n\t" /* vsub.x $vf10, $vf12, $vf17 */
+        ".word 0x4A8F62AC\n\t" /* vsub.y $vf10, $vf12, $vf15 */
+        ".word 0x4B118B68\n\t" /* vadd.x $vf13, $vf17, $vf17 */
+        ".word 0x4A8F7B68\n\t" /* vadd.y $vf13, $vf15, $vf15 */
+        ".word 0x4B8DE36C\n\t" /* vsub.xy $vf13, $vf28, $vf13 */
+        "ctc2.ni $0, $vi16\n\t"
+        ".word 0x4BA0502C\n\t" /* vsub.xyw $vf0, $vf10, $vf0 */
+        ".word 0x4B8A682C\n\t" /* vsub.xy $vf0, $vf13, $vf10 */
+        "vnop\n\t"
+        "vnop\n\t"
+        "vnop\n\t"
+        "vnop\n\t"
+        "vnop\n\t"
+        "cfc2.ni %0, $vi16\n\t"
+        "andi %0, %0, 0x80\n\t"
+        ".set noreorder\n\t"
+        "bnez %0, 4f\n\t"
+        "nop\n\t"
+        "vnop\n\t"
+        ".word 0x4B80959C\n\t" /* vmulq.xy $vf22, $vf18, Q */
+        ".word 0x4B809DDC\n\t" /* vmulq.xy $vf23, $vf19, Q */
+        ".word 0x4B800FDC\n\t" /* vmulq.xy $vf31, $vf1, Q */
+        ".word 0x4B9F5AE8\n\t" /* vadd.xy $vf11, $vf11, $vf31 */
+        "lqc2 $vf31, 0x10(%1)\n\t"
+        ".word 0x4BFFF97C\n\t" /* vftoi0.xyzw $vf31, $vf31 */
+        "sqc2 $vf31, 0x70(%2)\n\t"
+        "lb $2, 0x3C(%1)\n\t"
+        "andi $2, $2, 0x1\n\t"
+        "bnez $2, 1f\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        ".word 0x4A2007EC\n\t" /* vsub.w $vf31, $vf0, $vf0 */
+        "1:\n\t"
+        "sqc2 $vf25, 0x0(%2)\n\t"
+        "sqc2 $vf27, 0x10(%2)\n\t"
+        "sqc2 $vf29, 0x20(%2)\n\t"
+        "sqc2 $vf21, 0x30(%2)\n\t"
+        "sqc2 $vf14, 0x40(%2)\n\t"
+        "sqc2 $vf20, 0x50(%2)\n\t"
+        "sqc2 $vf31, 0xA0(%2)\n\t"
+        "sqc2 $vf31, 0xD0(%2)\n\t"
+        "sqc2 $vf31, 0x100(%2)\n\t"
+        "sqc2 $vf31, 0x130(%2)\n\t"
+        "sqc2 $vf31, 0x160(%2)\n\t"
+        "sqc2 $vf31, 0x190(%2)\n\t"
+        "sqc2 $vf31, 0x1C0(%2)\n\t"
+        "sqc2 $vf31, 0x1F0(%2)\n\t"
+        "sqc2 $vf31, 0x220(%2)\n\t"
+        "sqc2 $vf9, 0x240(%2)\n\t"
+        "sqc2 $vf3, 0x250(%2)\n\t"
+        "bne $0, %4, 2f\n\t"
+        "lqc2 $vf4, 0x0(%3)\n\t"
+        ".word 0x4B86233C\n\t" /* vmove.xy $vf6, $vf4 */
+        "lui $3, (0x3F800000 >> 16)\n\t"
+        "pextlw $3, $3, $3\n\t"
+        "b 3f\n\t"
+        "qmtc2.ni $3, $vf5\n\t"
+        "2:\n\t"
+        "lqc2 $vf5, 0x10(%3)\n\t"
+        "lqc2 $vf6, 0x20(%3)\n\t"
+        "lui $3, (0x3F000000 >> 16)\n\t"
+        "qmtc2.ni $3, $vf7\n\t"
+        ".word 0x4B872118\n\t" /* vmulx.xy $vf4, $vf4, $vf7x */
+        ".word 0x4B873198\n\t" /* vmulx.xy $vf6, $vf6, $vf7x */
+        "3:\n\t"
+        ".word 0x4BDE617D\n\t" /* vftoi4.xyz $vf30, $vf12 */
+        "sqc2 $vf30, 0x80(%2)\n\t"
+        ".word 0x4B8B67AC\n\t" /* vsub.xy $vf30, $vf12, $vf11 */
+        ".word 0x4B98F698\n\t" /* vmulx.xy $vf26, $vf30, $vf24x */
+        ".word 0x4B84D6AC\n\t" /* vsub.xy $vf26, $vf26, $vf4 */
+        ".word 0x4B85D6AA\n\t" /* vmul.xy $vf26, $vf26, $vf5 */
+        ".word 0x4B86D6A8\n\t" /* vadd.xy $vf26, $vf26, $vf6 */
+        "sqc2 $vf26, 0x60(%2)\n\t"
+        ".word 0x4B8F62A8\n\t" /* vadd.xy $vf10, $vf12, $vf15 */
+        ".word 0x4BDE517D\n\t" /* vftoi4.xyz $vf30, $vf10 */
+        "sqc2 $vf30, 0xB0(%2)\n\t"
+        "sqc2 $vf30, 0x230(%2)\n\t"
+        ".word 0x4B8B57AC\n\t" /* vsub.xy $vf30, $vf10, $vf11 */
+        ".word 0x4A96F7A8\n\t" /* vadd.y $vf30, $vf30, $vf22 */
+        ".word 0x4B98F698\n\t" /* vmulx.xy $vf26, $vf30, $vf24x */
+        ".word 0x4B84D6AC\n\t" /* vsub.xy $vf26, $vf26, $vf4 */
+        ".word 0x4B85D6AA\n\t" /* vmul.xy $vf26, $vf26, $vf5 */
+        ".word 0x4B86D6A8\n\t" /* vadd.xy $vf26, $vf26, $vf6 */
+        "sqc2 $vf26, 0x90(%2)\n\t"
+        "sqc2 $vf26, 0x210(%2)\n\t"
+        ".word 0x4B9062A8\n\t" /* vadd.xy $vf10, $vf12, $vf16 */
+        ".word 0x4BDE517D\n\t" /* vftoi4.xyz $vf30, $vf10 */
+        "sqc2 $vf30, 0xE0(%2)\n\t"
+        ".word 0x4B8B57AC\n\t" /* vsub.xy $vf30, $vf10, $vf11 */
+        ".word 0x4B97F7A8\n\t" /* vadd.xy $vf30, $vf30, $vf23 */
+        ".word 0x4B98F698\n\t" /* vmulx.xy $vf26, $vf30, $vf24x */
+        ".word 0x4B84D6AC\n\t" /* vsub.xy $vf26, $vf26, $vf4 */
+        ".word 0x4B85D6AA\n\t" /* vmul.xy $vf26, $vf26, $vf5 */
+        ".word 0x4B86D6A8\n\t" /* vadd.xy $vf26, $vf26, $vf6 */
+        "sqc2 $vf26, 0xC0(%2)\n\t"
+        ".word 0x4B9162A8\n\t" /* vadd.xy $vf10, $vf12, $vf17 */
+        ".word 0x4BDE517D\n\t" /* vftoi4.xyz $vf30, $vf10 */
+        "sqc2 $vf30, 0x110(%2)\n\t"
+        ".word 0x4B8B57AC\n\t" /* vsub.xy $vf30, $vf10, $vf11 */
+        ".word 0x4B16F7A8\n\t" /* vadd.x $vf30, $vf30, $vf22 */
+        ".word 0x4B98F698\n\t" /* vmulx.xy $vf26, $vf30, $vf24x */
+        ".word 0x4B84D6AC\n\t" /* vsub.xy $vf26, $vf26, $vf4 */
+        ".word 0x4B85D6AA\n\t" /* vmul.xy $vf26, $vf26, $vf5 */
+        ".word 0x4B86D6A8\n\t" /* vadd.xy $vf26, $vf26, $vf6 */
+        "sqc2 $vf26, 0xF0(%2)\n\t"
+        ".word 0x4B1062A8\n\t" /* vadd.x $vf10, $vf12, $vf16 */
+        ".word 0x4A9062AC\n\t" /* vsub.y $vf10, $vf12, $vf16 */
+        ".word 0x4BDE517D\n\t" /* vftoi4.xyz $vf30, $vf10 */
+        "sqc2 $vf30, 0x140(%2)\n\t"
+        ".word 0x4B8B57AC\n\t" /* vsub.xy $vf30, $vf10, $vf11 */
+        ".word 0x4B17F7A8\n\t" /* vadd.x $vf30, $vf30, $vf23 */
+        ".word 0x4A97F7AC\n\t" /* vsub.y $vf30, $vf30, $vf23 */
+        ".word 0x4B98F698\n\t" /* vmulx.xy $vf26, $vf30, $vf24x */
+        ".word 0x4B84D6AC\n\t" /* vsub.xy $vf26, $vf26, $vf4 */
+        ".word 0x4B85D6AA\n\t" /* vmul.xy $vf26, $vf26, $vf5 */
+        ".word 0x4B86D6A8\n\t" /* vadd.xy $vf26, $vf26, $vf6 */
+        "sqc2 $vf26, 0x120(%2)\n\t"
+        ".word 0x4B8F62AC\n\t" /* vsub.xy $vf10, $vf12, $vf15 */
+        ".word 0x4BDE517D\n\t" /* vftoi4.xyz $vf30, $vf10 */
+        "sqc2 $vf30, 0x170(%2)\n\t"
+        ".word 0x4B8B57AC\n\t" /* vsub.xy $vf30, $vf10, $vf11 */
+        ".word 0x4A96F7AC\n\t" /* vsub.y $vf30, $vf30, $vf22 */
+        ".word 0x4B98F698\n\t" /* vmulx.xy $vf26, $vf30, $vf24x */
+        ".word 0x4B84D6AC\n\t" /* vsub.xy $vf26, $vf26, $vf4 */
+        ".word 0x4B85D6AA\n\t" /* vmul.xy $vf26, $vf26, $vf5 */
+        ".word 0x4B86D6A8\n\t" /* vadd.xy $vf26, $vf26, $vf6 */
+        "sqc2 $vf26, 0x150(%2)\n\t"
+        ".word 0x4B9062AC\n\t" /* vsub.xy $vf10, $vf12, $vf16 */
+        ".word 0x4BDE517D\n\t" /* vftoi4.xyz $vf30, $vf10 */
+        "sqc2 $vf30, 0x1A0(%2)\n\t"
+        ".word 0x4B8B57AC\n\t" /* vsub.xy $vf30, $vf10, $vf11 */
+        ".word 0x4B97F7AC\n\t" /* vsub.xy $vf30, $vf30, $vf23 */
+        ".word 0x4B98F698\n\t" /* vmulx.xy $vf26, $vf30, $vf24x */
+        ".word 0x4B84D6AC\n\t" /* vsub.xy $vf26, $vf26, $vf4 */
+        ".word 0x4B85D6AA\n\t" /* vmul.xy $vf26, $vf26, $vf5 */
+        ".word 0x4B86D6A8\n\t" /* vadd.xy $vf26, $vf26, $vf6 */
+        "sqc2 $vf26, 0x180(%2)\n\t"
+        ".word 0x4B9162AC\n\t" /* vsub.xy $vf10, $vf12, $vf17 */
+        ".word 0x4BDE517D\n\t" /* vftoi4.xyz $vf30, $vf10 */
+        "sqc2 $vf30, 0x1D0(%2)\n\t"
+        ".word 0x4B8B57AC\n\t" /* vsub.xy $vf30, $vf10, $vf11 */
+        ".word 0x4B16F7AC\n\t" /* vsub.x $vf30, $vf30, $vf22 */
+        ".word 0x4B98F698\n\t" /* vmulx.xy $vf26, $vf30, $vf24x */
+        ".word 0x4B84D6AC\n\t" /* vsub.xy $vf26, $vf26, $vf4 */
+        ".word 0x4B85D6AA\n\t" /* vmul.xy $vf26, $vf26, $vf5 */
+        ".word 0x4B86D6A8\n\t" /* vadd.xy $vf26, $vf26, $vf6 */
+        "sqc2 $vf26, 0x1B0(%2)\n\t"
+        ".word 0x4B1062AC\n\t" /* vsub.x $vf10, $vf12, $vf16 */
+        ".word 0x4A9062A8\n\t" /* vadd.y $vf10, $vf12, $vf16 */
+        ".word 0x4BDE517D\n\t" /* vftoi4.xyz $vf30, $vf10 */
+        "sqc2 $vf30, 0x200(%2)\n\t"
+        ".word 0x4B8B57AC\n\t" /* vsub.xy $vf30, $vf10, $vf11 */
+        ".word 0x4B17F7AC\n\t" /* vsub.x $vf30, $vf30, $vf23 */
+        ".word 0x4A97F7A8\n\t" /* vadd.y $vf30, $vf30, $vf23 */
+        ".word 0x4B98F698\n\t" /* vmulx.xy $vf26, $vf30, $vf24x */
+        ".word 0x4B84D6AC\n\t" /* vsub.xy $vf26, $vf26, $vf4 */
+        ".word 0x4B85D6AA\n\t" /* vmul.xy $vf26, $vf26, $vf5 */
+        ".word 0x4B86D6A8\n\t" /* vadd.xy $vf26, $vf26, $vf6 */
+        "sqc2 $vf26, 0x1E0(%2)\n\t"
+        "sqc2 $vf12, 0x0($29)\n\t"
+        "add %0, $0, $0\n\t"
+        "4:\n\t"
+        ".set reorder"
+        : "=&r"(flag)
+        : "r"(a), "r"(p), "r"(D_00556AF0), "r"(b)
+        : "$2", "$3", "memory");
+    if (flag != 0x80) {
+        *(u8 **)((u8 *)a + 0x24) = p + 0x260;
+        *(s32 *)((u8 *)a + 0x2C) = tmp[2];
+        return 1;
+    }
+    return 0;
+}
 
 void func_002764F8(u8 *a, u8 *b, u8 *c) {
     u8 *p = a + (**(s32 **)(c + 0xC) + 0xA0);
