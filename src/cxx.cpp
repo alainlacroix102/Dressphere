@@ -116,3 +116,75 @@ void *func_0033B360(size_t sz) throw (bad_alloc) {
     }
     return p;
 }
+
+// libgcc cp/exception.cc: __check_eh_spec, __throw_bad_cast, __throw_bad_typeid,
+// __uncaught_exception (one splat block, func_003391F0).
+class bad_exception : public exception {
+  public:
+    bad_exception() {}
+    virtual ~bad_exception() {}
+};
+class bad_cast : public exception {
+  public:
+    bad_cast() {}
+    virtual ~bad_cast() {}
+};
+class bad_typeid : public exception {
+  public:
+    bad_typeid() {}
+    virtual ~bad_typeid() {}
+};
+struct cp_eh_info {
+    void *match_info;
+    s32 x4;
+    void *value;
+    void *type;
+    void *cleanup;
+    s32 caught;
+};
+namespace std { void unexpected() __attribute__((noreturn)); void terminate() __attribute__((noreturn)); }
+extern "C" cp_eh_info **func_00335EE0(void);
+extern "C" void *func_0033BB80(const void *, const void *, void *);
+extern "C" const void *func_00339550(void);
+extern "C" void func_00338F18(void) __attribute__((noreturn));
+
+extern "C" void func_003391F0(s32 n, const void **spec);
+void func_003391F0(s32 n, const void **spec) {
+    cp_eh_info *p = *func_00335EE0();
+    s32 i;
+    for (i = 0; i < n; ++i)
+        if (func_0033BB80(spec[i], p->type, p->value))
+            throw;
+    try {
+        func_00338F18();
+    } catch (...) {
+        cp_eh_info *q = (cp_eh_info *)__exception_info;
+        if (p != q) {
+            p = q;
+            for (i = 0; i < n; ++i)
+                if (func_0033BB80(spec[i], p->type, p->value))
+                    throw;
+        }
+        const void *bad = func_00339550();
+        for (i = 0; i < n; ++i)
+            if (func_0033BB80(spec[i], bad, p->value))
+                throw bad_exception();
+        terminate();
+    }
+}
+
+extern "C" void func_003393A8(void);
+void func_003393A8(void) {
+    throw bad_cast();
+}
+
+extern "C" void func_00339428(void);
+void func_00339428(void) {
+    throw bad_typeid();
+}
+
+extern "C" s32 func_003394A8(void);
+s32 func_003394A8(void) {
+    cp_eh_info *p = *func_00335EE0();
+    return p && !p->caught;
+}

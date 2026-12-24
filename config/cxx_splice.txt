@@ -2,3 +2,7 @@
 func_0012E500
 func_0033B2E8
 func_0033B360
+func_003391F0
+func_003393A8
+func_00339428
+func_003394A8
