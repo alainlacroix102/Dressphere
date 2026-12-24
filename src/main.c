@@ -17041,7 +17041,84 @@ void func_0012FA40(u8 *a) {
 }
 __asm__(".balign 8");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012FA58);
+u8 *func_0012FA58(u8 *out, u8 *data) {
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "lui $15, %%hi(D_0049B760)\n\t"
+        "lw $15, %%lo(D_0049B760)($15)\n\t"
+        "lui $24, %%hi(D_0049B764)\n\t"
+        "lw $24, %%lo(D_0049B764)($24)\n\t"
+        "lui $8, (0x70003F00 >> 16)\n\t"
+        "ori $8, $8, (0x70003F00 & 0xFFFF)\n\t"
+        "sd $16, 0x10($8)\n\t"
+        "sd $17, 0x20($8)\n\t"
+        "daddu $9, %1, $0\n\t"
+        "addi $7, $9, 0x4\n\t"
+        "lbu $8, 0x1($9)\n\t"
+        "addu %1, $9, $8\n\t"
+        "lbu $8, 0x2($9)\n\t"
+        "add $6, $7, $8\n\t"
+        "lui $16, (0x7FFF0 >> 16)\n\t"
+        "ori $16, $16, (0x7FFF0 & 0xFFFF)\n\t"
+        "lui $17, (0x80000 >> 16)\n\t"
+        "1:\n\t"
+        "lbu $12, 0x0($7)\n\t"
+        "sw $12, 0xC(%0)\n\t"
+        "sll $12, $12, 3\n\t"
+        "add $12, $12, %1\n\t"
+        "2:\n\t"
+        "ld $3, 0x0(%1)\n\t"
+        "sll $8, $3, 4\n\t"
+        "srl $2, $3, 12\n\t"
+        "and $9, $8, $17\n\t"
+        "and $10, $2, $17\n\t"
+        "bnez $9, 3f\n\t"
+        "and $13, $8, $16\n\t"
+        "addu $9, $13, $15\n\t"
+        "b 4f\n\t"
+        "lq $11, 0x0($9)\n\t"
+        "3:\n\t"
+        "sub $9, %0, $13\n\t"
+        "lq $11, 0x20($9)\n\t"
+        "4:\n\t"
+        "bnez $10, 5f\n\t"
+        "and $14, $2, $16\n\t"
+        "addu $10, $14, $24\n\t"
+        "b 6f\n\t"
+        "lq $10, 0x0($10)\n\t"
+        "5:\n\t"
+        "sub $10, %0, $14\n\t"
+        "lq $10, 0x0($10)\n\t"
+        "6:\n\t"
+        "dsrl32 $9, $3, 0\n\t"
+        "dsrl32 $13, $3, 16\n\t"
+        "andi $14, $9, 0xFFFF\n\t"
+        "dsll32 $8, $13, 0\n\t"
+        "dadd $9, $14, $8\n\t"
+        "sq $11, 0x20(%0)\n\t"
+        "sq $10, 0x10(%0)\n\t"
+        "sd $9, 0x0(%0)\n\t"
+        "addi %1, %1, 0x8\n\t"
+        "addi %0, %0, 0x30\n\t"
+        "bne %1, $12, 2b\n\t"
+        "nop\n\t"
+        "addi $7, $7, 0x1\n\t"
+        "bne $6, $7, 1b\n\t"
+        "nop\n\t"
+        "lui $8, (0x70003F00 >> 16)\n\t"
+        "ori $8, $8, (0x70003F00 & 0xFFFF)\n\t"
+        "ld $16, 0x10($8)\n\t"
+        "ld $17, 0x20($8)\n\t"
+        "lui $8, (0x17000000 >> 16)\n\t"
+        "sd $0, 0x8(%0)\n\t"
+        "sd $8, 0x0(%0)\n\t"
+        "addi %0, %0, 0x10\n\t"
+        ".set reorder\n\t"
+        : "+r"(out), "+r"(data)
+        :
+        : "$2", "$3", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "memory");
+    return out;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0012FB5C);
 
@@ -208239,7 +208316,9 @@ INCLUDE_ASM("asm/nonmatchings/main", ResetEE);
 
 INCLUDE_ASM("asm/nonmatchings/main", SetGsCrt);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00348C70);
+void func_00348C70(void) {
+    __asm__ volatile("addiu $3, $0, 0x3\n\tsyscall 0" : : : "$3");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", KExit);
 
@@ -208271,7 +208350,9 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00348D50);
 
 INCLUDE_ASM("asm/nonmatchings/main", RemoveIntcHandler);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00348D70);
+s32 func_00348D70(s32 a, void *b, s32 c) {
+    __asm__ volatile("addiu $3, $0, 0x12\n\tsyscall 0" : : : "$3");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00348D80);
 
@@ -208297,7 +208378,9 @@ INCLUDE_ASM("asm/nonmatchings/main", _iEnableDmac);
 
 INCLUDE_ASM("asm/nonmatchings/main", _iDisableDmac);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00348E40);
+void func_00348E40(void) {
+    __asm__ volatile("addiu $3, $0, -0xFE\n\tsyscall 0" : : : "$3");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", iReleaseAlarm);
 
@@ -208403,7 +208486,9 @@ INCLUDE_ASM("asm/nonmatchings/main", DeleteEventFlag);
 
 INCLUDE_ASM("asm/nonmatchings/main", SetEventFlag);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349190);
+void func_00349190(void) {
+    __asm__ volatile("addiu $3, $0, -0x53\n\tsyscall 0" : : : "$3");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", xlaunch);
 
@@ -208477,7 +208562,9 @@ INCLUDE_ASM("asm/nonmatchings/main", SetPgifHandler);
 
 INCLUDE_ASM("asm/nonmatchings/main", SetVSyncFlag);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003493E0);
+void func_003493E0(void) {
+    __asm__ volatile("addiu $3, $0, 0x74\n\tsyscall 0" : : : "$3");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", _print);
 
@@ -208622,7 +208709,55 @@ s32 func_003497E0(void) {
     return -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349808);
+void func_00349808(u32 a, u32 b) {
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "lui $7, (0xFFFFF000 >> 16)\n\t"
+        "daddu $6, $0, $0\n\t"
+        "ori $7, $7, (0xFFFFF000 & 0xFFFF)\n\t"
+        "nop\n\t"
+        "1:\n\t"
+        "sync\n\t"
+        "cache 0x10, 0x0($6)\n\t"
+        "sync\n\t"
+        "mfc0 $2, $28\n\t"
+        "and $2, $2, $7\n\t"
+        "addu $2, $2, $6\n\t"
+        "sltu $3, $5, $2\n\t"
+        "sltu $2, $2, $4\n\t"
+        "bnez $2, 2f\n\t"
+        "nop\n\t"
+        "bnez $3, 2f\n\t"
+        "nop\n\t"
+        "sync\n\t"
+        "cache 0x14, 0x0($6)\n\t"
+        "sync\n\t"
+        "2:\n\t"
+        "sync\n\t"
+        "cache 0x10, 0x1($6)\n\t"
+        "sync\n\t"
+        "mfc0 $2, $28\n\t"
+        "and $2, $2, $7\n\t"
+        "addu $2, $2, $6\n\t"
+        "sltu $3, $5, $2\n\t"
+        "sltu $2, $2, $4\n\t"
+        "bnez $2, 3f\n\t"
+        "nop\n\t"
+        "bnez $3, 3f\n\t"
+        "nop\n\t"
+        "sync\n\t"
+        "cache 0x14, 0x1($6)\n\t"
+        "sync\n\t"
+        "3:\n\t"
+        "sync\n\t"
+        "addiu $6, $6, 0x40\n\t"
+        "slti $2, $6, 0x1000\n\t"
+        "bnez $2, 1b\n\t"
+        "nop\n\t"
+        ".set reorder\n\t"
+    );
+}
+__asm__(".balign 16");
 
 void func_003498B0(void *a, void *b) {
     s32 eie;
@@ -211842,9 +211977,31 @@ s32 func_003510F0(u8 *a) {
     return func_00350F50(buf, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00351200);
+s32 func_00351200(void) {
+    s32 stat;
+    s32 ret;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00351248);
+    __asm__ volatile("mfc0 %0, $12" : "=r"(stat));
+    /* lui/and kept in asm only to reproduce the original's register choice */
+    __asm__("lui $2, (0x10000 >> 16)\n\tand %0, %0, $2" : "+r"(stat) : : "$2");
+    ret = stat != 0;
+    if (stat) {
+        /* the mask is reloaded every iteration, so the loop is one asm block */
+        __asm__ volatile(".set noreorder\n\t.p2align 3\n1:\n\tdi\n\tsync.p\n\tmfc0 $2, $12\n\tlui $3, (0x10000 >> 16)\n\tand $2, $2, $3\n\tbnez $2, 1b\n\tnop\n\t.set reorder" : : : "$2", "$3");
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
+
+s32 func_00351248(void) {
+    s32 stat;
+
+    __asm__ volatile("mfc0 %0, $12" : "=r"(stat));
+    stat &= 0x10000;
+    __asm__ volatile("ei");
+    return stat != 0;
+}
 
 void func_00351260(void) {
     s32 a[8], b[8];
