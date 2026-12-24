@@ -41682,7 +41682,14 @@ s32 func_0016AF18(s32 a, s32 b, s32 c) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0016AF88);
+void func_0016AF88(s32 a, s32 unused, s32 c) {
+    f32 v[4];
+    f32 *x = (f32 *)func_001482A8((u8 **)a, func_0014A470(a, c));
+    f32 *y = (f32 *)func_001482A8((u8 **)a, func_0014A470(a, c));
+    f32 *z = (f32 *)func_001482A8((u8 **)a, func_0014A470(a, c));
+    ((f32 (*)(f32 *))func_0030BEE0)(v);
+*z = v[1]; *y = v[0]; *x = v[2];
+}
 
 s32 func_0016B038(s32 arg0, s32 arg1, s32 arg2) {
     func_0030B9D8(func_0014A538(arg0, arg2));
@@ -140779,7 +140786,16 @@ void func_00275868(void *d, void *s) {
     __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\t.word 0x4B810FEA\n\t.word 0x4B1FFFC1\n\t.word 0x4A1F03BD\n\tvwaitq\n\t.word 0x4B0007E0\n\t.word 0x4A7F03BC\n\tvwaitq\n\t.word 0x4B800FDC\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00275898);
+/* cfc2.ni is emitted as a .word (fixed $2) so gas adds no hazard nop and can fill the jr delay slot */
+s32 func_00275898(void *d, void *m, void *p) {
+    s32 f;
+    __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)\n\tlqc2 $vf5, 0x0(%1)\n\t.word 0x4BE509BC /* vmulax.xyzw ACC, $vf1, $vf5x */\n\t.word 0x4BE510BD /* vmadday.xyzw ACC, $vf2, $vf5y */\n\t.word 0x4BE518BE /* vmaddaz.xyzw ACC, $vf3, $vf5z */\n\t.word 0x4BE5214B /* vmaddw.xyzw $vf5, $vf4, $vf5w */\n\t.word 0x4BE503BC /* vdiv Q, $vf0w, $vf5w */" : : "r"(m), "r"(p) : "memory");
+    __asm__ volatile("qmtc2.ni %0, $vf29" : : "r"(0x4580000045800000UL));
+    __asm__ volatile("vwaitq\n\t.word 0x4BC0295C /* vmulq.xyz $vf5, $vf5, Q */\n\tvnop\n\tvnop\n\tvnop\n\t.set noreorder\n\tctc2.ni $0, $vi16\n\t.word 0x4BA0282C /* vsub.xyw $vf0, $vf5, $vf0 */\n\t.word 0x4B85E82C /* vsub.xy $vf0, $vf29, $vf5 */\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\t.set reorder\n\t.word 0x48428000 /* cfc2.ni %0, $vi16 */" : "=r"(f));
+    f &= 0xC0;
+    __asm__ volatile("sqc2 $vf5, 0x0(%0)" : : "r"(d) : "memory");
+    return f;
+}
 
 void func_00275918(void *d, void *s) {
     __asm__ volatile("lqc2 $vf10, 0x0(%1)\n\t.word 0x4BEA03BC\n\tvwaitq\n\t.word 0x4BC0525C\n\t.word 0x4B89497D\n\t.word 0x4A49497C\n\t.word 0x4A29517C\n\tsqc2 $vf9, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
@@ -151650,7 +151666,32 @@ s32 func_00297D78(s32 arg0) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00297D98);
+typedef struct { u8 pad0[0xE]; u16 hE; u8 pad10[0x10]; } E_00297D98;
+
+s32 func_00297D98(s32 a, s32 mode) {
+    s32 k = func_00298080(a, 0, 0);
+    E_00297D98 *e;
+    s32 h;
+    u8 *p;
+    u8 v;
+    if (k < 0) return 0;
+    e = (E_00297D98 *)D_00453BB0;
+    e += k;
+    h = e->hE;
+    p = D_00459EB0 + h;
+    v = *p;
+    if (mode == 0) {
+        s32 h2 = h; u8 t;
+        /* empty asm with duplicated operands: steering only, keeps h2 a separate copy of h as in the original */
+        __asm__("" : "=r"(h2), "=r"(h) : "0"(h2), "1"(h));
+        t = D_00459DC0[h]; D_00459DC0[h2] = 0;
+        *p = t | 0x80;
+    } else {
+        *p = 0;
+        D_00459DC0[h] = v & 0x7F;
+    }
+    return v;
+}
 
 s32 func_00297E40(s32 arg0) {
     s32 r = func_00297D98(arg0, 0);
