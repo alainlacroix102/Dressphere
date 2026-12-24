@@ -132620,7 +132620,27 @@ void func_0025D6A0(u8 *a, u8 *c) {
     __asm__ volatile("sd $0, 0x0(%0)" : : "r"(a) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025D6B8);
+static inline u8 *Bone(u8 *a, s8 *c, s32 n) {
+return a + ((*(s32 **)(c + 0xC))[n] + 0xA0);
+}
+static inline void paddh_0025D6B8(s32 *d, u8 *s) {
+__asm__ __volatile__( "ld $2, 0x0(%0)\n\t" "ld $3, 0x0(%1)\n\t" "paddh $2, $2, $3\n\t" "sd $2, 0x0(%0)" : : "r"(d), "r"(s) : "$2", "$3", "memory");
+}
+void func_0025D6B8(u8 *a, u8 *b, s8 *c) {
+s32 f;
+u8 *d;
+u32 *e;
+f = D_005568B4;
+e = Bone(a, c, 0);
+d = Bone(a, c, 1);
+if (0 == f) {
+__asm__("" : "=r"(d) : "0"(d)); /* steering only: reproduces the original scheduling */
+if (*(s32 *)b == *(s32 *)(a + 0xC)) {
+paddh_0025D6B8(d, b + 8);
+}
+paddh_0025D6B8(e, d);
+}
+}
 
 void func_0025D720(u8 *a, u8 *c) {
     a += ((s32 *)*(s32 *)(c + 0xC))[1] + 0xA0;
@@ -167188,7 +167208,13 @@ void func_002DFCB0(u8 *obj, s16 a, s32 b) {
     func_002BB730(obj[9] << 10);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002DFDC8);
+s32 func_002DFDC8(u8 *o, s32 a) {
+s32 v = *(s32 *)o;
+u16 h = *(s32 *)o;
+o[0x1F] = 1;
+*(s32 *)o = (v & 0xFFFFC000) | (a & 0x3FFF);
+return h & 0x3FFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002DFDF8);
 
