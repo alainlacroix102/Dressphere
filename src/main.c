@@ -163732,7 +163732,94 @@ s32 func_002E1CC0(void) {
 void func_002E1CD0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E1CD8);
+extern void func_002E1C00();
+extern void func_002E17E8();
+void func_002E1CD8(u8 *a, u8 *b, u8 *c, s32 d) {
+    u8 *p = *(u8 **)(c + 0x390);
+    u8 *p2 = p + 0xC0;
+
+    ((void (*)(u8 *, u8 *))func_002E1C00)(p + 0x80, p2);
+    ((void (*)(u8 *, s32, s32))func_002E17E8)(p + 0x40, *(s32 *)(b + 0x28), *(s32 *)(b + 0x2C));
+    ((void (*)(u8 *, u8 *, s32))func_002E17E8)(p2, p2, *(s32 *)(b + 0x2C));
+    if (d) {
+        func_00112460((u8 *)d, (f32 *)(p + 0x110), (f32 *)(p + 0x114), (f32 *)(p + 0x118));
+    } else {
+        *(f32 *)(p + 0x118) = 1.0f;
+        *(f32 *)(p + 0x114) = 1.0f;
+        *(f32 *)(p + 0x110) = 1.0f;
+    }
+    __asm__ volatile(
+        "lui $4, 0x7000\n\t"
+        "ori $4, $4, 0x3F00\n\t"
+        "lw $2, 0x24(%0)\n\t"
+        "lqc2 $vf20, 0x0($2)\n\t"
+        "lqc2 $vf21, 0x10($2)\n\t"
+        "lqc2 $vf22, 0x20($2)\n\t"
+        "lqc2 $vf23, 0x30($2)\n\t"
+        "lqc2 $vf24, 0x40(%1)\n\t"
+        "lqc2 $vf25, 0x50(%1)\n\t"
+        "lqc2 $vf26, 0x60(%1)\n\t"
+        "lqc2 $vf27, 0x70(%1)\n\t"
+        "lqc2 $vf12, 0x80(%1)\n\t"
+        "lqc2 $vf13, 0x90(%1)\n\t"
+        "lqc2 $vf14, 0xA0(%1)\n\t"
+        "lqc2 $vf15, 0xB0(%1)\n\t"
+        "lqc2 $vf16, 0xC0(%1)\n\t"
+        "lqc2 $vf17, 0xD0(%1)\n\t"
+        "lqc2 $vf18, 0xE0(%1)\n\t"
+        "lqc2 $vf19, 0xF0(%1)\n\t"
+        "lqc2 $vf9, 0x110(%1)\n\t"
+        "lbu $2, 0x4C(%0)\n\t"
+        "lbu $3, 0x4D(%0)\n\t"
+        "pextlw $2, $3, $2\n\t"
+        "lui $3, 0x3C00\n\t"
+        "qmtc2 $2, $vf11\n\t"
+        "qmtc2 $3, $vf31\n\t"
+        ".word 0x4BEB593C\n\t" /* vitof0.xyzw $vf11, $vf11 */
+        ".word 0x4BFF5AD8\n\t" /* vmulx.xyzw $vf11, $vf11, $vf31x */
+        ".word 0x4BEA52AC\n\t" /* vsub.xyzw $vf10, $vf10, $vf10 */
+        "lhu $8, 0x14(%2)\n\t"
+        "lw $9, 0x3C(%0)\n\t"
+        "lw $10, 0x390(%3)\n\t"
+        ".set noreorder\n\t"
+        "1:\n\t"
+        "beqz $8, 2f\n\t"
+        "lqc2 $vf30, 0x0($9)\n\t"
+        ".word 0x4BDE07AC\n\t" /* vsub.xyz $vf30, $vf0, $vf30 */
+        ".word 0x4A3E033C\n\t" /* vmove.w $vf30, $vf0 */
+        ".word 0x4BFEC1BC\n\t" /* vmulax.xyzw ACC, $vf24, $vf30x */
+        ".word 0x4BFEC8BD\n\t" /* vmadday.xyzw ACC, $vf25, $vf30y */
+        ".word 0x4BFED0BE\n\t" /* vmaddaz.xyzw ACC, $vf26, $vf30z */
+        ".word 0x4BFEDF4B\n\t" /* vmaddw.xyzw $vf29, $vf27, $vf30w */
+        ".word 0x4BEAEF6B\n\t" /* vmax.xyzw $vf29, $vf29, $vf10 */
+        ".word 0x4BFDA1BC\n\t" /* vmulax.xyzw ACC, $vf20, $vf29x */
+        ".word 0x4BFDA8BD\n\t" /* vmadday.xyzw ACC, $vf21, $vf29y */
+        ".word 0x4BFDB0BE\n\t" /* vmaddaz.xyzw ACC, $vf22, $vf29z */
+        ".word 0x4BFDBF4B\n\t" /* vmaddw.xyzw $vf29, $vf23, $vf29w */
+        ".word 0x4BEAEF6B\n\t" /* vmax.xyzw $vf29, $vf29, $vf10 */
+        ".word 0x4BFE81BC\n\t" /* vmulax.xyzw ACC, $vf16, $vf30x */
+        ".word 0x4BFE88BD\n\t" /* vmadday.xyzw ACC, $vf17, $vf30y */
+        ".word 0x4BFE90BE\n\t" /* vmaddaz.xyzw ACC, $vf18, $vf30z */
+        ".word 0x4BFE9F0B\n\t" /* vmaddw.xyzw $vf28, $vf19, $vf30w */
+        ".word 0x4BEAE72B\n\t" /* vmax.xyzw $vf28, $vf28, $vf10 */
+        ".word 0x4BFC61BC\n\t" /* vmulax.xyzw ACC, $vf12, $vf28x */
+        ".word 0x4BFC68BD\n\t" /* vmadday.xyzw ACC, $vf13, $vf28y */
+        ".word 0x4BFC70BE\n\t" /* vmaddaz.xyzw ACC, $vf14, $vf28z */
+        ".word 0x4BE07F0B\n\t" /* vmaddw.xyzw $vf28, $vf15, $vf0w */
+        ".word 0x4BC9E72A\n\t" /* vmul.xyz $vf28, $vf28, $vf9 */
+        ".word 0x4BEAE72B\n\t" /* vmax.xyzw $vf28, $vf28, $vf10 */
+        ".word 0x4BEBEF59\n\t" /* vmuly.xyzw $vf29, $vf29, $vf11y */
+        ".word 0x4BEBE718\n\t" /* vmulx.xyzw $vf28, $vf28, $vf11x */
+        ".word 0x4BFCEF68\n\t" /* vadd.xyzw $vf29, $vf29, $vf28 */
+        "addi $8, $8, -0x1\n\t"
+        "addiu $9, $9, 0x10\n\t"
+        "sqc2 $vf29, 0x0($10)\n\t"
+        "b 1b\n\t"
+        "addiu $10, $10, 0x10\n\t"
+        "2:\n\t"
+        ".set reorder\n\t"
+        : : "r"(b), "r"(p), "r"(a), "r"(c) : "$2", "$3", "$4", "$8", "$9", "$10", "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002E1E98);
 
