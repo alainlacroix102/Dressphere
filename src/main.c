@@ -10805,7 +10805,18 @@ void func_0011F670(s32 arg0) {
     func_00100C38(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011F678);
+typedef struct {
+    u8 pad[0x1A8];
+    u64 lo52 : 52;
+    u64 flag : 1;
+} S_11F678;
+
+u64 func_0011F678(u8 *p, s32 v) {
+    S_11F678 *s = (S_11F678 *)p;
+    u64 old = s->flag;
+    s->flag = v;
+    return old;
+}
 
 s32 func_0011F6B8(void *arg0) {
     return (s32)(*(u64 *)((u8 *)arg0 + 0x1A8) >> 52) & 1;
@@ -76786,7 +76797,13 @@ void func_001D1B38(s32 a, s32 v) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001D1BA8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D1C08);
+s32 func_001D1C08(s32 a) {
+    u8 x = a;
+    s32 r = 0xFF;
+    u8 *p = (u8 *)func_001D0A70(x);
+    if (p) r = *(u16 *)(p + 0x38);
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001D1C40);
 
@@ -114895,7 +114912,13 @@ void func_00236C08(s32 a) {
     if (func_0023A030(2)) func_002EB1B8(a);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00236C48);
+s32 func_00236C48(s32 a, s32 b) {
+    if (func_0023A030(2) != 0) {
+        a = ((s32 (*)(s32, s32, s32, s32, s32, f32))func_00236A40)(3, 6, a, b, 0, 1.0f);
+        func_00318AA0(0x54);
+        return a;
+    }
+}
 
 typedef struct {
     s32 unk0[8];
@@ -169527,7 +169550,7 @@ void func_002F80B0(s32 a, s32 b) {
 }
 
 s32 func_002F80B8(void) {
-    s32 r = func_002F94D0();
+    s32 r = ((s32 (*)(void))func_002F94D0)();
     return r;
 }
 
@@ -169869,7 +169892,7 @@ void func_002F8EE0(void) {
 }
 
 s32 func_002F8EE8(void) {
-    s32 r = func_001D1C08();
+    s32 r = ((s32 (*)(void))func_001D1C08)();
     return r;
 }
 
@@ -169984,7 +170007,9 @@ void func_002F9488(s32 a, s32 b, s32 v) {
     *(u64 *)(D_005AC850 + (((i << 2) >> 6) << 3)) = (*(u64 *)(D_005AC850 + (((i << 2) >> 6) << 3)) & ~((u64)0xF << ((i << 2) & 0x3F))) | ((u64)v << ((i << 2) & 0x3F));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F94D0);
+s32 func_002F94D0(s32 a, s32 b) {
+    return (*(u64 *)(D_005AC850 + ((((b + (a << 5)) << 2) >> 6) << 3)) >> (((b + (a << 5)) << 2) & 0x3F)) & 0xF;
+}
 
 s32 func_002F9510(s32 a, s32 b, s32 c) {
     s32 i = c + (b << 6) + (a << 12);
@@ -184338,7 +184363,13 @@ void func_0031F4C8(u16 i, u128 *p) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0031F508);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F550);
+void func_0031F550(void) {
+    __asm__ volatile(
+        "cfc2.ni $2, $vi28\n\t"
+        "ori $2, $2, 0x200\n\t"
+        "ctc2.ni $2, $vi28"
+        : : : "$2");
+}
 
 extern s32 func_0031F698(void);
 
