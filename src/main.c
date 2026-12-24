@@ -130982,7 +130982,27 @@ void func_0025D3E0(u8 *a, u8 *b) {
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(a + (**(s32 **)(b + 0xC) + 0xA0)) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025D3F8);
+typedef int q_25D3F8 __attribute__((mode(TI)));
+
+static inline void addw_25D3F8(void *d, void *s, void *t) {
+    __asm__ volatile("lq $2, 0x0(%1)\n\tlq $3, 0x0(%2)\n\tpaddw $2, $2, $3\n\tsq $2, 0x0(%0)" : : "r"(d), "r"(s), "r"(t) : "$2", "$3", "memory");
+}
+
+void func_0025D3F8(u8 *a, s32 *b, u8 *c) {
+    s32 *t = *(s32 **)(c + 0xC);
+    s32 v = D_005568B4;
+    s32 x = t[0] + 0xA0;
+    s32 y = t[1] + 0xA0;
+    u8 *p = a + y;
+    u8 *o = a + x;
+
+    if (v == 0) {
+        if (b[0] == *(s32 *)(a + 0xC)) {
+            addw_25D3F8(p, p, b + 4);
+        }
+        addw_25D3F8(o, o, p);
+    }
+}
 
 void func_0025D460(u8 *a, u8 *c) {
     a += ((s32 *)*(s32 *)(c + 0xC))[1] + 0xA0;
