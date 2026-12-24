@@ -6860,7 +6860,15 @@ void func_00112C18(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00112F18);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00113478);
+extern u8 D_00479BB8[];
+void func_0012FDFC();
+
+s32 func_00113478(void) {
+    func_00128BB0((s32 *)0x1100C000, 0x4000, (s32)D_00479BB8);
+    __asm__ volatile(".set noreorder\n\tsync\n\tei\n\t.set reorder");
+    func_0012FDFC();
+    return 0;
+}
 
 extern s32 D_00354564;
 void func_00100BC0(void);
@@ -166149,7 +166157,152 @@ void func_002C0CB8(s32 a, s32 b, s32 c, s32 d, s32 e) {
     func_002C62A0(a, &s);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002C0D18);
+extern u32 D_00405570;
+void func_002CB558();
+void func_002C9C00();
+void func_002C46A8();
+void func_002C16E0();
+void func_002D18B0();
+void func_002CFA58();
+
+/* Packet fields are stored through this struct so that the qword copies order against them as in the original. */
+typedef struct { s32 f0; s32 f4; u8 pad8[0x1C]; s32 x24; s32 x28; s32 x2C; s32 x30; } Pk_002C0D18;
+
+s32 func_002C0D18(s32 a, void *b) {
+    u8 *o = (u8 *)a;
+    u32 *w = b;
+    u32 f;
+
+    __asm__ volatile("sw $31, 0(%0)" : : "r"(&D_00405570) : "memory");
+    f = w[0];
+    if (f & 4) goto other;
+    if (f & 0x80) {
+        if (!(f & 1)) goto other;
+    }
+    {
+        u8 *q = *(u8 **)((u8 *)b + 0x34);
+        u8 *m2 = *(u8 **)((u8 *)b + 0x44);
+        u128 *p = (u128 *)(q + 0x20);
+        s32 *pk = (s32 *)p;
+        s32 v;
+        u128 *s;
+        u8 *m1;
+
+        p[0] = ((u128 *)b)[0];
+        p[1] = ((u128 *)b)[1];
+        p[2] = ((u128 *)b)[2];
+        p[3] = ((u128 *)b)[3];
+        p[4] = ((u128 *)b)[4];
+        p[5] = ((u128 *)b)[5];
+        p[6] = ((u128 *)b)[6];
+        p[7] = ((u128 *)b)[7];
+        if (m2 == 0) {
+            m1 = *(u8 **)((u8 *)b + 0x20);
+            __asm__ volatile(
+                "lqc2 $vf28, 0x0(%0)\n\t"
+                "lqc2 $vf29, 0x10(%0)\n\t"
+                "lqc2 $vf30, 0x20(%0)\n\t"
+                "lqc2 $vf31, 0x30(%0)\n\t"
+                "sqc2 $vf28, 0x80(%1)\n\t"
+                "sqc2 $vf29, 0x90(%1)\n\t"
+                "sqc2 $vf30, 0xA0(%1)\n\t"
+                "sqc2 $vf31, 0xB0(%1)\n\t"
+                "addi $2, %1, 0x80\n\t"
+                "sw $2, 0x20(%1)"
+                : : "r"(m1), "r"(p) : "$2", "memory");
+            p = (u128 *)(q + 0xE0);
+        } else {
+            m1 = *(u8 **)((u8 *)b + 0x20);
+            __asm__ volatile(
+                "lqc2 $vf28, 0x0(%0)\n\t"
+                "lqc2 $vf29, 0x10(%0)\n\t"
+                "lqc2 $vf30, 0x20(%0)\n\t"
+                "lqc2 $vf31, 0x30(%0)\n\t"
+                "sqc2 $vf28, 0x80(%2)\n\t"
+                "sqc2 $vf29, 0x90(%2)\n\t"
+                "sqc2 $vf30, 0xA0(%2)\n\t"
+                "sqc2 $vf31, 0xB0(%2)\n\t"
+                "lqc2 $vf28, 0x0(%1)\n\t"
+                "lqc2 $vf29, 0x10(%1)\n\t"
+                "lqc2 $vf30, 0x20(%1)\n\t"
+                "lqc2 $vf31, 0x30(%1)\n\t"
+                "sqc2 $vf28, 0xC0(%2)\n\t"
+                "sqc2 $vf29, 0xD0(%2)\n\t"
+                "sqc2 $vf30, 0xE0(%2)\n\t"
+                "sqc2 $vf31, 0xF0(%2)\n\t"
+                "addi $2, %2, 0x80\n\t"
+                "addi $3, %2, 0xC0\n\t"
+                "sw $2, 0x20(%2)\n\t"
+                "sw $3, 0x44(%2)"
+                : : "r"(m1), "r"(m2), "r"(p) : "$2", "$3", "memory");
+            p = (u128 *)(q + 0x120);
+        }
+        /* "$2"/"$3" clobbers are steering only: they put the 0x3000 divisor in $4 as in the original. */
+        __asm__(
+            ".word 0x4BE0E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf0x */
+            ".word 0x4BE0E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf0y */
+            ".word 0x4BE0F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf0z */
+            ".word 0x4BE0FECB\n\t" /* vmaddw.xyzw $vf27, $vf31, $vf0w */
+            ".word 0x4BFB03BC\n\t" /* vdiv Q, $vf0w, $vf27w */
+            "vwaitq\n\t"
+            ".word 0x4BC0DEDC\n\t" /* vmulq.xyz $vf27, $vf27, Q */
+            ".word 0x4BFBD97D\n\t" /* vftoi4.xyzw $vf27, $vf27 */
+            "qmfc2.ni %0, $vf27\n\t"
+            "pextuw %0, $0, %0"
+            : "=r"(v) : : "$2", "$3");
+        func_002BA2A8(q, v / 0x3000, 0, 0, 0);
+        ((Pk_002C0D18 *)pk)->f4 = D_00405170;
+        *(u8 **)(q + 0x1C) = o;
+        ((Pk_002C0D18 *)pk)->f0 = (((Pk_002C0D18 *)pk)->f0 | 4) & ~0x81;
+        if (*(s16 *)(o + 0x14) != 0) {
+            u128 *d = (u128 *)p;
+            u128 *d1 = p + 4;
+            u128 *d2 = p + 8;
+            s = (u128 *)*(s32 *)((u8 *)b + 0x24);
+            d[0] = s[0];
+            d[1] = s[1];
+            d[2] = s[2];
+            d[3] = s[3];
+            s = (u128 *)*(s32 *)((u8 *)b + 0x28);
+            d[4] = s[0];
+            d[5] = s[1];
+            d[6] = s[2];
+            d[7] = s[3];
+            s = (u128 *)*(s32 *)((u8 *)b + 0x2C);
+            ((Pk_002C0D18 *)pk)->x24 = (s32)p;
+            ((Pk_002C0D18 *)pk)->x28 = (s32)d1;
+            ((Pk_002C0D18 *)pk)->x2C = (s32)d2;
+            d[8] = s[0];
+            d[9] = s[1];
+            d[10] = s[2];
+            d[11] = s[3];
+            p += 12;
+        }
+        if (w[0] & 0x2000) {
+            u128 *d = (u128 *)p;
+            s = (u128 *)*(s32 *)((u8 *)b + 0x30);
+            ((Pk_002C0D18 *)pk)->x30 = (s32)p;
+            d[0] = s[0];
+            d[1] = s[1];
+            d[2] = s[2];
+            d[3] = s[3];
+            p += 4;
+        }
+        return (s32)p;
+    }
+other:
+    if (w[0] & 0x2000) return ((s32 (*)(s32, void *))func_002CB558)(a, b);
+    if (w[0] & 4) {
+        if (w[0] & 0x300) return ((s32 (*)(s32, void *))func_002C9C00)(a, b);
+        return ((s32 (*)(s32, void *))func_002C62A0)(a, b);
+    }
+    if (w[0] & 0x80) {
+        if (w[0] & 0x300) return ((s32 (*)(s32, void *))func_002C46A8)(a, b);
+        return ((s32 (*)(s32, void *))func_002C16E0)(a, b);
+    }
+    if (w[0] & 0x300) return ((s32 (*)(s32, void *))func_002D18B0)(a, b);
+    return ((s32 (*)(s32, void *))func_002CFA58)(a, b);
+}
 
 typedef struct {
     u8 m0[0x40];
@@ -167118,7 +167271,37 @@ void func_002DF140(s32 arg0, s32 arg1) {
     func_002DEFA0((u8 *)arg0, arg1, 0, 0x4000);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002DF150);
+/* Hand-written: replaces the two 14-bit fields of the 64-bit register value and tail-jumps to func_002DEFA0. */
+__asm__(
+    ".section .text\n"
+    ".align 3\n"
+    ".set noreorder\n"
+    ".globl func_002DF150\n"
+    ".ent func_002DF150\n"
+    "func_002DF150:\n"
+    "andi $10, $7, 0xFFFF\n"
+    "lh $9, 0x10($4)\n"
+    "andi $7, $8, 0xFFFF\n"
+    "andi $6, $6, 0xFFFF\n"
+    "andi $8, $5, 0xFFFF\n"
+    "addu $9, $4, $9\n"
+    "ld $5, 0x10($9)\n"
+    "addi $2, $0, -0x1\n"
+    "addiu $3, $0, 0x3FFF\n"
+    "dsll32 $3, $3, 5\n"
+    "ori $3, $3, 0x3FFF\n"
+    "xor $3, $3, $2\n"
+    "and $5, $5, $3\n"
+    "andi $2, $8, 0x3FFF\n"
+    "andi $3, $6, 0x3FFF\n"
+    "dsll32 $3, $3, 5\n"
+    "or $2, $2, $3\n"
+    "or $5, $5, $2\n"
+    "j func_002DEFA0\n"
+    "daddu $6, $10, $0\n"
+    ".end func_002DF150\n"
+    ".set reorder\n"
+);
 
 void func_002DF1A0(s32 arg0, s32 arg1, s32 arg2) {
     func_002DF150(arg0, arg1 & 0xFFFF, arg2 & 0xFFFF, 0, 0x4000);
@@ -208344,7 +208527,10 @@ INCLUDE_ASM("asm/nonmatchings/main", SetVCommonHandler);
 
 INCLUDE_ASM("asm/nonmatchings/main", SetVInterruptHandler);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00348D40);
+/* Kernel syscall stub (hand-written). */
+s32 func_00348D40(s32 a, s32 b, s32 c) {
+    __asm__ volatile("addiu $3, $0, 0x10\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00348D50);
 
@@ -208354,7 +208540,10 @@ s32 func_00348D70(s32 a, void *b, s32 c) {
     __asm__ volatile("addiu $3, $0, 0x12\n\tsyscall 0" : : : "$3");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00348D80);
+/* Kernel syscall stub (hand-written). */
+void func_00348D80(void) {
+    __asm__ volatile("addiu $3, $0, 0x12\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", RemoveDmacHandler);
 
@@ -208446,7 +208635,10 @@ INCLUDE_ASM("asm/nonmatchings/main", RFU061);
 
 INCLUDE_ASM("asm/nonmatchings/main", EndOfHeap);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349050);
+/* Kernel syscall stub (hand-written). */
+void func_00349050(void) {
+    __asm__ volatile("addiu $3, $0, 0x3F\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", CreateSema);
 
@@ -208502,7 +208694,10 @@ INCLUDE_ASM("asm/nonmatchings/main", iProbeTLBEntry);
 
 INCLUDE_ASM("asm/nonmatchings/main", ExpandScratchPad);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349200);
+/* Kernel syscall stub (hand-written). */
+void func_00349200(void) {
+    __asm__ volatile("addiu $3, $0, -0x5A\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00349210);
 
@@ -208773,7 +208968,54 @@ void func_00349930(u32 arg0, u32 arg1) {
     func_00349808(arg0 & ~0x3Fu, arg1 & ~0x3Fu);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349948);
+/* Hand-written data-cache writeback over [start, end] (both ways of the 8 KB cache). */
+void func_00349948(u32 start, u32 end) {
+    __asm__ volatile(
+        ".set noreorder\n"
+        "lui $7, 0xFFFF\n"
+        "daddu $6, $0, $0\n"
+        "ori $7, $7, 0xF000\n"
+        "nop\n"
+        "1:\n"
+        "sync\n"
+        "cache 0x10, 0($6)\n"
+        "sync\n"
+        "mfc0 $2, $28\n"
+        "and $2, $2, $7\n"
+        "addu $2, $2, $6\n"
+        "sltu $3, $5, $2\n"
+        "sltu $2, $2, $4\n"
+        "bnez $2, 2f\n"
+        "nop\n"
+        "bnez $3, 2f\n"
+        "nop\n"
+        "sync\n"
+        "cache 0x16, 0($6)\n"
+        "sync\n"
+        "2:\n"
+        "sync\n"
+        "cache 0x10, 1($6)\n"
+        "sync\n"
+        "mfc0 $2, $28\n"
+        "and $2, $2, $7\n"
+        "addu $2, $2, $6\n"
+        "sltu $3, $5, $2\n"
+        "sltu $2, $2, $4\n"
+        "bnez $2, 3f\n"
+        "nop\n"
+        "bnez $3, 3f\n"
+        "nop\n"
+        "sync\n"
+        "cache 0x16, 1($6)\n"
+        "sync\n"
+        "3:\n"
+        "sync\n"
+        "addiu $6, $6, 0x40\n"
+        "slti $2, $6, 0x1000\n"
+        "bnez $2, 1b\n"
+        "nop\n"
+        ".set reorder\n");
+}
 
 void func_003499F0(void *a, void *b) {
     s32 eie;
@@ -208877,7 +209119,10 @@ s32 func_00349C88(s32 a) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00349CA8);
+/* Kernel syscall stub (hand-written). */
+void func_00349CA8(s32 a, s32 b) {
+    __asm__ volatile("addiu $3, $0, 0x74\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", Copy);
 
