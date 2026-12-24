@@ -45951,7 +45951,33 @@ INCLUDE_ASM("asm/nonmatchings/main", func_001758EC);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001758F8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00175984);
+__asm__(
+    ".section .text\n"
+    ".set noreorder\n"
+    ".globl func_00175984\n"
+    ".ent func_00175984\n"
+    "func_00175984:\n"
+    "lw $4, 0x0($9)\n"
+    "lw $5, 0x4($9)\n"
+    "lw $6, 0x8($9)\n"
+    "lw $7, 0xC($9)\n"
+    "lui $31, %hi(D_001759A4)\n"
+    "addiu $31, $31, %lo(D_001759A4)\n"
+    "jr $16\n"
+    "nop\n"
+    ".globl D_001759A4\n"
+    "D_001759A4:\n"
+    "lui $8, %hi(D_004974B0)\n"
+    "addiu $8, $8, %lo(D_004974B0)\n"
+    "lw $8, 0x0($8)\n"
+    "nop\n"
+    "lq $9, 0x2D0($8)\n"
+    "nop\n"
+    "sq $0, 0xB0($9)\n"
+    "j func_00175D20\n"
+    "nop\n"
+    ".end func_00175984\n"
+    ".set reorder\n");
 
 void func_001759C8(void) {
     __asm__ volatile(
@@ -46259,7 +46285,20 @@ INCLUDE_ASM("asm/nonmatchings/main", func_00175E24);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00175E5C);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00175EB4);
+__asm__(
+    ".section .text\n"
+    ".set noreorder\n"
+    ".globl func_00175EB4\n"
+    ".ent func_00175EB4\n"
+    "func_00175EB4:\n"
+    "nop\n"
+    "nop\n"
+    "nop\n"
+    "nop\n"
+    "j func_0033ED50\n"
+    "nop\n"
+    ".end func_00175EB4\n"
+    ".set reorder\n");
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00175ECC);
 
