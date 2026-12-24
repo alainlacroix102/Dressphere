@@ -155594,7 +155594,13 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002B21B8);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B2688);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B2D28);
+extern s32 func_002BA738();
+void func_002B2D28(u8 *a, u8 *b) {
+    u8 *p = *(u8 **)(a + 0x220);
+    u64 col;
+    __asm__ volatile (".set noreorder\n\tlqc2 $vf31, 0x40(%1)\n\tlui $2, 0x437F\n\tctc2.ni $2, $vi21\n\t.word 0x4BE007AC\n\t.word 0x4BE0FFDF\n\t.word 0x4BFEFFEB\n\t.word 0x4BFFF97C\n\tqmfc2.ni $6, $vf31\n\tppach $6, $0, $6\n\tppacb $6, $0, $6\n\tdaddu %0, $6, $0\n\t.set reorder" : "=r" (col) : "r" (p) : "$2", "$6");
+    *(s32 *)(b + 0x54) = func_002BA738(*(s32 *)(b + 0x54), col, p[0xA8], p[0xA9]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B2D90);
 
