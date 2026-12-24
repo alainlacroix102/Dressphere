@@ -131303,7 +131303,28 @@ void func_0025AE40(u8 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025AFA8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025B1F8);
+typedef struct { u128 a, b, c; u128 m[4]; u128 pad[16]; u128 out; } S_0025B1F8;
+void func_0025B1F8(void) {
+    S_0025B1F8 s;
+    u8 *q;
+    func_00320320(s.m, D_00556660);
+    ((void (*)(void *, void *))func_00320488)(&s.a, &s.m[3]);
+    ((f32 *)&s.a)[3] = 0;
+    q = (u8 *)func_0011D300();
+    if (q != 0) {
+        func_00117068(q, (f32 *)&s.b, (f32 *)&s.b + 1, (f32 *)&s.b + 2);
+        ((s32 *)&s.b)[3] = 0;
+    } else {
+        f32 z = 0.0f;
+        ((f32 *)&s.b)[3] = z;
+        ((f32 *)&s.b)[2] = z;
+        ((f32 *)&s.b)[1] = z;
+        ((f32 *)&s.b)[0] = z;
+    }
+    ((void (*)(void *, void *, void *))func_00320410)(&s.c, &s.b, &s.a);
+/* An unused register clobber exists only to reproduce the original register use */
+    __asm__ __volatile__("lqc2 $vf10, 0x0(%1)\n\t.word 0x4BCA52AA /* vmul.xyz $vf10, $vf10, $vf10 */\n\t.word 0x4BC9533C /* vmove.xyz $vf9, $vf10 */\n\t.word 0x4A894A40 /* vaddx.y $vf9, $vf9, $vf9x */\n\t.word 0x4A494A41 /* vaddy.z $vf9, $vf9, $vf9y */\n\t.word 0x4B0903BD /* vsqrt Q, $vf9z */\n\tvwaitq\n\t.word 0x4B0002A0 /* vaddq.x $vf10, $vf0, Q */\n\tsqc2 $vf10, 0x0(%0)" : : "r"(&s.out), "r"(&s.c) : "$2", "memory");
+}
 
 typedef struct { u8 pad[4]; u16 n; u8 pad2[0xA]; s32 *tbl; } H_562B80;
 typedef struct { u8 pad[0x34]; s32 x34; u8 pad2[0xC]; u16 x44; u8 pad3[0xA]; } Q_259DE8;
@@ -155350,7 +155371,55 @@ u8 *func_002A1390(u8 *a, u8 *b) {
 
 f32 func_002BBC28(f32, f32);
 typedef union { f32 f; s32 i; } U_2A1490;
-INCLUDE_ASM("asm/nonmatchings/main", func_002A1490);
+typedef union { f32 f; s32 i; } U_2A1490_002A1490;
+u8 *func_002A1490(u8 *a, u8 *b) {
+    u8 *d = *(u8 **)(a + 0x220);
+    f32 t;
+    f32 u;
+    f32 v;
+    u8 *s;
+
+    switch (*(s16 *)(a + 0x21A) & 0xF000) {
+    case 0:
+        func_002BDEE0(a);
+        s = d + 0x40;
+        *(f32 *)(a + 0x80) = func_002BBBA0(4096.0f);
+        *(f32 *)(a + 0x84) = func_002BBBA0(4096.0f);
+        *(f32 *)(a + 0x88) = func_002BBBA0(4096.0f);
+        func_002BDA28(a, a, a + 0x80, s);
+        { s32 i = *(u16 *)(b + 2) & 0xF; f32 *p = (f32 *)(d + 0x30);
+/* A duplicated asm operand exists only to reproduce the original register use */
+        __asm__ volatile("sq $0, 0x90(%0)" : : "r"(a) : "memory");
+        *(f32 *)(a + 0x98) = p[i]; }
+        b += 4;
+        ((void (*)(u8 *, u8 *, u8 *))func_002BDFB8)(s, a, a + 0x90);
+        func_002BE1C0(d + 0x90, 0.0625f, s);
+        break;
+    case 0x1000:
+        *(f32 *)(a + 0) = func_002BBBA0(*(f32 *)(d + 0x30)) + *(f32 *)(d + 0x40);
+        b += 2;
+        *(f32 *)(a + 4) = func_002BBBA0(*(f32 *)(d + 0x34)) + *(f32 *)(d + 0x44);
+        *(f32 *)(a + 8) = func_002BBBA0(*(f32 *)(d + 0x38)) + *(f32 *)(d + 0x48);
+        func_002BE1C0(d + 0x90, 0.0625f, a);
+        break;
+    case 0x2000:
+        t = *(s16 *)(b + 0xA);
+        u = *(s16 *)(b + 0xC);
+        v = *(s16 *)(b + 8);
+        v *= 0.00390625f;
+        t *= 0.00390625f;
+        u *= 0.00390625f;
+        *(f32 *)(a + 0) = func_002BBC28(*(s16 *)(b + 2), v);
+        *(f32 *)(a + 4) = func_002BBC28(*(s16 *)(b + 4), t);
+        ((U_2A1490_002A1490 *)(a + 8))->f = func_002BBC28(*(s16 *)(b + 6), u);
+        ((void (*)(u8 *, u8 *, f32))func_002BF050)(a, a, *(f32 *)(d + ((u16 *)b)[7]));
+        __asm__ volatile("lqc2 $vf31, 0x40(%0)\n\tlqc2 $vf30, 0x0(%1)\n\t.word 0x4BDFF7E8 /* vadd.xyz $vf31, $vf30, $vf31 */\n\tqmfc2.ni $2, $vf31\n\tsd $2, 0x40(%2)\n\tpexew $2, $2\n\tsw $2, 0x48(%2)" : : "r"(d), "r"(a), "r"(d) : "$2", "memory");
+        func_002BE1C0(d + 0x90, 0.0625f, d + 0x40);
+        b += 0x10;
+        break;
+    }
+    return b;
+}
 
 s16 *func_002A16E0(u8 *p, s16 *q) {
     u8 *o = *(u8 **)(p + 0x220);
@@ -161411,7 +161480,50 @@ s32 func_002B6710(Pkt_002B6710 *p, u8 *a0, Work_002B6710 *w, Src_002B6710 *m, s3
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B67E0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B69B8);
+static inline s32 cl_s(f32 f) {
+    s32 r = f;
+    s32 t = r / 2;
+    r = t;
+    if (t >= 0x80) r = 0x80;
+    r = -1 < r ? r : 0;
+    return r;
+}
+
+void func_002B69B8(u8 *a, u8 *b, u8 *c, u8 *d, s16 *e) {
+    u8 *p;
+    u8 *q;
+    u8 *m;
+    s32 i;
+    s16 *s;
+    s32 v;
+    s32 z;
+    s32 z2;
+
+    s = e + 1;
+    p = *(u8 **)(a + 0x24);
+    q = *(u8 **)(a + 0x28);
+/* Asm operands the block never reads exists only to reproduce the original register use */
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(p));
+    __asm__ volatile("sq $0, 0x10(%0)" : : "r"(p));
+    __asm__ volatile("sq $0, 0x20(%0)" : : "r"(p));
+    __asm__ volatile("sq $0, 0x30(%0)" : : "r"(p));
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(q));
+    __asm__ volatile("sq $0, 0x10(%0)" : : "r"(q));
+    __asm__ volatile("sq $0, 0x20(%0)" : : "r"(q));
+    __asm__ volatile("sq $0, 0x30(%0)" : : "r"(q));
+    z = 0;
+    for (i = 0; i < 4; i++) {
+        if (*s != 0) {
+            m = func_00294A40(c, d, *s);
+            __asm__ volatile("lqc2 $vf30, 0x90(%0)\n\tsqc2 $vf30, 0x0(%1)\n\tlw $2, 0x4C(%0)\n\tqmtc2.ni $2, $vf28\n\tlui $2, 0x3D80\n\tqmtc2.ni $2, $vf26\n\t.word 0x4B1AE718 /* vmulx.x $vf28, $vf28, $vf26x */\n\tqmfc2.ni $2, $vf28\n\tsw $2, 0xC(%1)\n\tlw $2, 0xC8(%0)\n\tpextlb $2, $0, $2\n\tpextlh $2, $0, $2\n\tqmtc2.ni $2, $vf31\n\tlw $3, 0x3C(%0)\n\tqmtc2.ni $3, $vf29\n\t.word 0x4BFFF93C /* vitof0.xyzw $vf31, $vf31 */\n\tlui $2, 0x3B80\n\tqmtc2.ni $2, $vf30\n\tlui $3, 0x3800\n\tqmtc2.ni $3, $vf28\n\t.word 0x4A3EFFD8 /* vmulx.w $vf31, $vf31, $vf30x */\n\t.word 0x4BDDFFD8 /* vmulx.xyz $vf31, $vf31, $vf29x */\n\t.word 0x4BDCFFD8 /* vmulx.xyz $vf31, $vf31, $vf28x */\n\tsqc2 $vf31, 0x0(%2)" : : "r"(m), "r"(q), "r"(p), "r"(0x70003F00), "r"(z) : "$2", "$3", "memory");
+        }
+        p += 0x10;
+        q += 0x10;
+        s++;
+    }
+    a[0x4C] = cl_s(*(f32 *)(d + 0x30));
+    a[0x4D] = cl_s(*(f32 *)(d + 0x4C));
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B6B58);
 
@@ -162834,7 +162946,26 @@ s32 func_002BBA88(s32 a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BBB00);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BBB58);
+static inline s32 rand0(s32 n) {
+    s32 r;
+/* Unused register clobbers exists only to reproduce the original register use */
+    __asm__ __volatile__(
+        "qmtc2.ni %1, $vf30\n\t"
+        "lui $3, 0x3F80\n\t"
+        "lui $5, 0x3FF1\n\t"
+        "ori $5, $5, 0x9120\n\t"
+        ".word 0x4BFF043C\n\t.word 0x4B1EF13C\n\t"
+        "qmtc2.ni $3, $vf29\n\t"
+        "qmtc2.ni $5, $vf27\n\t"
+        ".word 0x4B1DFFEC\n\t.word 0x4A3BFE44\n\t.word 0x4B1EFFAA\n\t.word 0x4B1EF17C\n\t"
+        "qmfc2.ni %0, $vf30\n\t"
+        ".word 0x4A60CC3E"
+        : "=&r"(r) : "r"(n) : "$2", "$3", "$4", "$5");
+    return r;
+}
+s32 func_002BBB58(s32 n) {
+    return rand0(n);
+}
 
 f32 func_002BBBA0(f32 x) {
     f32 r;
