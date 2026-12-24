@@ -841,3 +841,16 @@ def short_loop_pads(lines):
 
 
 p.write_text("\n".join(short_loop_pads(p.read_text().split("\n"))))
+
+
+# Functions whose original address is 4 mod 8 (hand-written and library objects are only
+# 4-byte aligned): they must not get cc1's 8-byte function alignment. Listed explicitly:
+# some func_XXXXXXXX names inside multi-function blocks do not equal their address.
+ALIGN_4 = {
+    "func_0034B904", "func_0012FDFC", "func_001758EC", "func_00223384", "func_00175EB4",
+    "func_00257E5C", "func_0025802C", "func_0012F9D4", "func_00175E24", "func_00175984",
+    "func_0012FD3C", "func_00175E5C", "func_00175ECC", "func_0033EA2C", "func_0033EADC",
+    "func_0034062C", "func_0034022C", "func_00130054", "func_0012FB5C",
+}
+p.write_text(re.sub(r"\.p2align 3(?=\n\t\.globl\t(\w+)\n)",
+                    lambda m: ".p2align 2" if m.group(1) in ALIGN_4 else m.group(0), p.read_text()))
