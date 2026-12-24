@@ -159086,7 +159086,166 @@ u8 *func_002A50D0(u8 *a, u8 *p) {
     return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A5148);
+/* func_002A5148: match */
+
+s32 func_002DFF98(s32, s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_002A5A50(u8 *, u8 *, s32);
+void func_002A5910(void);
+void func_002B8D68(void);
+void func_002B8C88(s32, s32, s32);
+
+typedef struct { u8 pad[0x360]; s32 x[1]; } SA;
+
+static inline s32 rd_002A5148(s32 l, s32 h) { return (h << 16) | l; }
+u8 *func_002A5148(u8 *a, u8 *p) {
+    u8 *o = *(u8 **)(a + 0x220);
+    u8 *base = a + 0x300;
+    u16 flags = *(u16 *)(a + 0x21A);
+    s32 v;
+
+    switch (*(s16 *)(a + 0x21A) & 0xF000) {
+    case 0: {
+        s32 *r;
+        u8 *q;
+        v = *(u16 *)(p + 4);
+        if (v & 0x8000) v = (v & 0x3FFF) + 0x1A00;
+        r = func_002BCFF8(((SA *)a)->x[o[0x1E]], 2, *(s16 *)(p + 2));
+        q = p + *(u16 *)(p + 6);
+        *(s32 *)(a + 0x354) = func_002DFF98(*(s32 *)(a + 0x354), r, v,
+            rd_002A5148(*(u16 *)q, *(u16 *)(q + 2)), *(s16 *)(p + 8),
+            (s32)*(f32 *)(o + 0x40), (s32)*(f32 *)(o + 0x44), *(s32 *)(o + 0xC8), o[0xC2], o[0xC3]);
+        p += 0xA;
+        break;
+    }
+    case 0x1000:
+        func_002A5A50(a, o, *(s16 *)(p + 2));
+        p += 4;
+        break;
+    case 0x2000:
+        func_002A6248();
+        p += 2;
+        break;
+    case 0x3000:
+        if (!(flags & 0x800)) {
+            func_002B92F8(0);
+            func_002A4738();
+        } else {
+            func_002B8EC0(func_002E0F18(3, 1), 0xD00);
+        }
+        p += 2;
+        break;
+    case 0x6000:
+        func_002BA658((s32)func_002B92F8, 0, 0, 1);
+        p += 2;
+        break;
+    case 0x7000:
+        func_002B92F8((s32)*(f32 *)(o + *(s16 *)(p + 2)) << 8);
+        p += 4;
+        break;
+    case 0x4000:
+        ((void (*)(u8 *, s32))func_002DF3F8)(p + 4, *(s16 *)(p + 2) << 16);
+        p += 0x12;
+        break;
+    case 0x5000:
+        func_002DF610((s16 *)(p + 4), *(s16 *)(p + 2) << 16);
+        p += 0x12;
+        break;
+    case 0x8000:
+        func_002BA658((s32)func_002A5910, (s32)o, 0, 1);
+        p += 2;
+        break;
+    case 0x9000:
+        func_002B9588(*(s16 *)(p + 2), *(s16 *)(p + 4), 0x80808080);
+        p += 6;
+        break;
+    case 0xA000: {
+        if (!(flags & 0x800)) {
+            func_00291D30(*(s32 *)(base + 0xA8), *(s32 *)(o + 0xBC));
+            v = (s32)(*(u8 **)(o + 0xBC) = func_00291BC8(*(s32 *)(base + 0xA8), 0x9C000));
+        } else {
+            v = *(u16 *)(p + 4) << 16;
+        }
+        *(s16 *)(a + 0) = func_002E0F18(*(s16 *)(p + 2), 1);
+        *(s16 *)(a + 2) = 8;
+        *(s16 *)(a + 4) = 1;
+        *(s16 *)(a + 6) = 0;
+        *(s16 *)(a + 0xA) = 0x200;
+        *(s16 *)(a + 8) = 0;
+        *(s16 *)(a + 0xC) = 0x1A0;
+        ((s32 (*)(s16 *, s32))func_002DF610)((s16 *)a, v);
+if (!(*(u16 *)(a + 0x21A) & 0x800)) { p += 4; a4: __asm__ volatile("" : : "r"(p)); /* steering only: unreferenced operand, keeps the original block layout */ } else p += 6; break; }
+        break;
+    case 0xB000: {
+        *(s16 *)(a + 0) = func_002E0F18(*(s16 *)(p + 2), 1);
+        *(s16 *)(a + 2) = 8;
+        *(s16 *)(a + 4) = 1;
+        *(s16 *)(a + 0xA) = 0x200;
+        *(s16 *)(a + 0xC) = 0x1A0;
+        *(s16 *)(a + 6) = 0;
+        *(s16 *)(a + 8) = 0;
+        if (!(*(s16 *)(a + 0x21A) & 0x800)) {
+            v = *(s32 *)(func_00294A40(base, o, *(s16 *)(p + 4)) + 0xBC);
+        } else {
+            v = *(u16 *)(p + 4) << 16;
+        }
+        ((void (*)(u8 *, s32))func_002DF3F8)(a, v);
+        p += 6;
+        break;
+    }
+    case 0xC000:
+        func_002B98A0(*(s16 *)(p + 2), *(s16 *)(o + 0xC2), *(s32 *)(o + 0xC8));
+        p += 4;
+        break;
+    case 0xD000:
+        *(s16 *)(a + 0) = func_002E0F18(*(s16 *)(p + 4), 1);
+        *(s16 *)(a + 2) = 8;
+        *(s16 *)(a + 4) = 0x1B;
+        *(s16 *)(a + 0xA) = 0x200;
+        *(s16 *)(a + 0xC) = 0x1A0;
+        *(s16 *)(a + 6) = 0;
+        *(s16 *)(a + 8) = 0;
+        if (*(s16 *)(p + 2) != 0) {
+            u8 *m;
+            func_00291D30(*(s32 *)(base + 0xA8), *(s32 *)(o + 0xBC));
+            m = func_00291BC8(*(s32 *)(base + 0xA8), 0x34000);
+            *(u8 **)(o + 0xBC) = m;
+            func_002DF610((s16 *)a, (s32)m);
+        } else {
+            u8 *t = func_00294A40(base, o, *(s16 *)(p + 6));
+            ((void (*)(u8 *, s32))func_002DF3F8)(a, *(s32 *)(t + 0xBC));
+            func_00291D30(*(s32 *)(base + 0xA8), *(s32 *)(t + 0xBC));
+            *(s32 *)(t + 0xBC) = 0;
+        }
+        p += 8;
+        break;
+    case 0xE000:
+        if (*(s16 *)(p + 2) == 0) {
+            ((void (*)(s32))func_002B8D68)(0);
+            p += 4;
+        } else {
+            func_002B8C88(func_002E0F18(0, 0), 8, 0);
+            __asm__ volatile("" : : "r"(p)); /* steering only: unreferenced operand, keeps the original block layout */
+            p += 4;
+            goto a4;
+        }
+        break;
+    case 0xF000:
+        switch ((flags & 0xE00) >> 9) {
+        case 0:
+            func_002B9390(func_002E0F18(2, 1), 0x3A);
+            break;
+        case 1:
+            func_002B9390(func_002E0F18(3, 1), 0x31);
+            break;
+        case 2:
+            func_002BA658((s32)func_002A5710, 0, 0, 1);
+            break;
+        }
+        p += 2;
+        break;
+    }
+    return p;
+}
 
 void func_002A5710(void) {
     func_002B9390(func_002E0F18(3, 1), 0x31);
