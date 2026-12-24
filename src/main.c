@@ -77513,7 +77513,17 @@ void func_001D33B8(void) {
     i++) func_001D30E0(i);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D33F0);
+void func_001D33F0(u8 *src, s32 dst, s32 n) {
+    u8 *d = (u8 *)dst;
+    s32 i;
+    for (i = 0; i < n; i++) {
+        if (src[i]) d[i] = src[i];
+        else break;
+    }
+    for (; i < n; i++) {
+        d[i] = 0;
+    }
+}
 
 s32 func_001D3468(void) {
     s32 r = func_001CA608(D_0036C11C, 0);
