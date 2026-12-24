@@ -26632,7 +26632,23 @@ void func_00146AB0(s32 a, s32 b) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00146C08);
+void func_00146C08(s32 a, s32 b, s32 c) {
+    if (a > 0) {
+        if (c) {
+            if (b) {
+                func_00182EE0(a, 0);
+            } else {
+                func_00182EE0(a, 0);
+            }
+        } else {
+            if (b) {
+                func_00182E98(a, 0);
+            } else {
+                func_00182E98(a, 0);
+            }
+        }
+    }
+}
 
 void func_00146C50(s32 arg0) {
     func_00130DA8(arg0, 0);
@@ -77667,7 +77683,13 @@ s32 func_001D1C08(s32 a) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D1C40);
+s32 func_001D1C40(s32 a, s32 v) {
+    u8 x = a;
+    s32 r = v;
+    u8 *p = (u8 *)func_001D0A70(x);
+    if (p) *(s16 *)(p + 0x38) = r;
+    return r;
+}
 
 s32 func_001D1C78(s32 arg0, s32 b) {
     u8 a = arg0;
@@ -177810,8 +177832,8 @@ void func_002F8E90(s32 a, s32 b, s32 c, s32 v) {
     ((u64 *)D_005AD148)[i >> 6] = (((u64 *)D_005AD148)[i >> 6] & ~((u64)1 << (i & 0x3F))) | ((u64)v << (i & 0x3F));
 }
 
-void func_002F8EE0(void) {
-    func_001D1C40();
+void func_002F8EE0(s32 a, s32 v) {
+    func_001D1C40(a, v);
 }
 
 s32 func_002F8EE8(void) {
@@ -200367,7 +200389,11 @@ void func_00334C40(void *arg0) {
     func_00325AF8(*(u8 **)((u8 *)arg0 + 0x40) + 0x4C);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00334C50);
+void func_00334C50(void *a) {
+    func_00325BE0(*(u8 **)((u8 *)a + 0x40) + 0x4C);
+}
+/* alignment padding present in the original after this function */
+__asm__("nop\n\tnop\n\tnop");
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00334C68);
 
