@@ -814,3 +814,30 @@ p.write_text("\n".join(no_mflo_in_slot(p.read_text().split("\n"))))
 
 
 p.write_text("\n".join(pin_unaligned_store(p.read_text().split("\n"))))
+
+
+# R5900 short-loop padding the original compiler added before one jump that our cc1 leaves
+# unpadded: its mips_r5900_lengthen_loops pass (md_reorg, before delay-slot filling) only pads a
+# jump whose target label it saw since the last call, which no C form found reproduces here.
+# Opt-in per function: the callee of the call that precedes the jump.
+SHORT_LOOP_PADS = {"func_00243260": "func_00240EF8"}
+
+
+def short_loop_pads(lines):
+    out, cur, after_call = [], None, False
+    for i, l in enumerate(lines):
+        m = re.match(r"\s*\.ent\s+(\w+)", l)
+        if m:
+            cur, after_call = m.group(1), False
+        if cur in SHORT_LOOP_PADS:
+            if re.match(r"\tjal\t", l):
+                after_call = l.split("\t")[2] == SHORT_LOOP_PADS[cur]
+            elif (after_call and l == "\t.set\tnoreorder" and i + 2 < len(lines)
+                    and re.match(r"\t(b|j)\t\$L\d+$", lines[i + 2])):
+                out += ["\t.set\tnoreorder"] + ["\tnop"] * 4 + ["\t.set\treorder"]
+                after_call = False
+        out.append(l)
+    return out
+
+
+p.write_text("\n".join(short_loop_pads(p.read_text().split("\n"))))
