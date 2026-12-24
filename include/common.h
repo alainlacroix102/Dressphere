@@ -255,6 +255,27 @@ typedef struct { s8 c[18]; } S18;
 typedef struct LNode { struct LNode *next; } LNode;
 typedef struct { LNode *head; LNode *iter; s32 x8; s32 count; } LList;
 
+/* VU0: transform the four row vectors of v by matrix m into d. A macro: each use needs its own asm
+   statement, or the identical tails of the switch cases get cross-jumped. */
+#define VU0_MUL_ROWS(d, m, v) __asm__ volatile( \
+        "lqc2 $vf27, 0x0(%1)\n\t" \
+        "lqc2 $vf28, 0x10(%1)\n\t" \
+        "lqc2 $vf29, 0x20(%1)\n\t" \
+        "lqc2 $vf30, 0x30(%1)\n\t" \
+        "lqc2 $vf31, 0x0(%2)\n\t" \
+        ".word 0x4BFFD9BC\n\t.word 0x4BFFE0BD\n\t.word 0x4BFFE8BE\n\t.word 0x4BFFF68B\n\t" \
+        "sqc2 $vf26, 0x0(%0)\n\t" \
+        "lqc2 $vf31, 0x10(%2)\n\t" \
+        ".word 0x4BFFD9BC\n\t.word 0x4BFFE0BD\n\t.word 0x4BFFE8BE\n\t.word 0x4BFFF68B\n\t" \
+        "sqc2 $vf26, 0x10(%0)\n\t" \
+        "lqc2 $vf31, 0x20(%2)\n\t" \
+        ".word 0x4BFFD9BC\n\t.word 0x4BFFE0BD\n\t.word 0x4BFFE8BE\n\t.word 0x4BFFF68B\n\t" \
+        "sqc2 $vf26, 0x20(%0)\n\t" \
+        "lqc2 $vf31, 0x30(%2)\n\t" \
+        ".word 0x4BFFD9BC\n\t.word 0x4BFFE0BD\n\t.word 0x4BFFE8BE\n\t.word 0x4BFFF68B\n\t" \
+        "sqc2 $vf26, 0x30(%0)" \
+        : : "r"(d), "r"(m), "r"(v) : "memory")
+
 /* VU0 macro-mode 4x4 matrix multiply: d = b * a (vf24-31, ACC). */
 #define VU0_MUL_MATRIX(d, a, b) __asm__ __volatile__( \
     "lqc2 $vf28, 0x0(%1)\n" \

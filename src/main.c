@@ -134786,7 +134786,129 @@ void func_00268E20(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00268F28);
+typedef struct {
+    u16 x0;
+    u16 flags;
+    u8 col[4];
+    u64 f8;
+    f32 *verts;
+    s32 f14;
+    u8 f18;
+    f32 *uv;
+    s32 pad20[4];
+} Pk_268F28;
+
+/* VU0: transform the four row vectors of v by matrix m into d. A macro: each use needs its own asm
+   statement, or the identical tails of the switch cases get cross-jumped. */
+
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+static inline void ColorMul_268F28(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+
+void func_00268F28(u8 *o, u8 *item, u8 *c, u8 *p) {
+    Pk_268F28 pk;
+    f32 verts[16] __attribute__((aligned(16)));
+    f32 uv[16] __attribute__((aligned(16)));
+    f32 local[16] __attribute__((aligned(16)));
+    f32 view[16] __attribute__((aligned(16)));
+    f32 pos[16] __attribute__((aligned(16)));
+    f32 scl[16] __attribute__((aligned(16)));
+    f32 proj[16] __attribute__((aligned(16)));
+    f32 screen[16] __attribute__((aligned(16)));
+    u8 *data;
+    u8 *tex;
+    f32 *base;
+    u8 *q;
+    s32 i;
+    s32 n;
+
+    if (*(s32 *)(item + 4) != 0xFFFF) {
+        u8 **e = &(*(u8 ***)((u8 *)D_00556614 + 0x24))[*(s32 *)(item + 4)];
+        pk.flags = 0x80;
+        if (item[0xB2]) pk.flags = 0x880;
+        if (item[0xB3]) pk.flags |= 0x400;
+        if (item[0xB4]) pk.uv = uv;
+        else pk.uv = 0;
+        pk.f18 = 0;
+        pk.f8 = 0;
+        pk.verts = verts;
+        tex = *e;
+        func_00320498((s32)view, D_00556660);
+        view[12] = view[13] = view[14] = 0.0f;
+        func_00320320(view, view);
+        func_00320498((s32)scl, D_00556620);
+        func_003202A0((s32)scl, (s32)scl);
+        func_003202A0((s32)(scl + 4), (s32)(scl + 4));
+        func_003202A0((s32)(scl + 8), (s32)(scl + 8));
+        scl[12] = scl[13] = scl[14] = 0.0f;
+        func_00320320(scl, scl);
+        func_00320210(view, scl, view);
+        func_00320500(scl);
+        if (*(f32 *)(item + 0xD0) != 0.0f || *(f32 *)(item + 0xD4) != 0.0f || *(f32 *)(item + 0xD8) != 0.0f) {
+            scl[0] = *(f32 *)(item + 0xD0);
+            scl[5] = *(f32 *)(item + 0xD4);
+            scl[10] = *(f32 *)(item + 0xD8);
+        } else {
+            scl[0] = scl[5] = scl[10] = 1.0f;
+        }
+        scl[12] = *(f32 *)(item + 0xC0);
+        scl[13] = *(f32 *)(item + 0xC4);
+        scl[14] = *(f32 *)(item + 0xC8);
+        func_00320500(pos);
+        VU0_MUL_ROWS(proj, D_00556760, D_00556660);
+        VU0_MUL_ROWS(screen, proj, D_00556620);
+
+        q = *(u8 **)(p + 0x40);
+        base = (f32 *)(o + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0));
+        n = *(s32 *)(item + 8);
+        for (i = 0; i < n; i++, q += 0xA0) {
+            if (*(s32 *)q & 1) {
+                {
+                    u8 *col = *(u8 **)(p + 0x4C) + *(s32 *)(q + 8) * 8;
+                    data = tex + *(s16 *)(tex + *(u16 *)(q + 6) * 8 + 0x10);
+                    ColorMul_268F28(pk.col, col, D_00556610 + 0xD0);
+                }
+                func_00320500(local);
+                local[0] = *(f32 *)(q + 0x30);
+                local[5] = *(f32 *)(q + 0x34);
+                local[10] = *(f32 *)(q + 0x38);
+                VU0_MUL_ROWS(local, q + 0x60, local);
+                pos[12] = *(f32 *)(q + 0x10) + base[0];
+                pos[13] = *(f32 *)(q + 0x14) + base[1];
+                pos[14] = *(f32 *)(q + 0x18) + base[2];
+                VU0_MUL_ROWS(verts, view, local);
+                VU0_MUL_ROWS(verts, pos, verts);
+                VU0_MUL_ROWS(verts, screen, verts);
+                if (item[0xB4]) {
+                    VU0_MUL_ROWS(uv, view, local);
+                    switch (item[0xE0]) {
+                    case 0:
+                        VU0_MUL_ROWS(uv, scl, uv);
+                        VU0_MUL_ROWS(uv, pos, uv);
+                        VU0_MUL_ROWS(uv, screen, uv);
+                        break;
+                    case 1:
+                        VU0_MUL_ROWS(uv, pos, uv);
+                        VU0_MUL_ROWS(uv, D_00556620, uv);
+                        VU0_MUL_ROWS(uv, D_00556660, uv);
+                        VU0_MUL_ROWS(uv, scl, uv);
+                        VU0_MUL_ROWS(uv, D_00556760, uv);
+                        break;
+                    case 2:
+                        VU0_MUL_ROWS(uv, pos, uv);
+                        VU0_MUL_ROWS(uv, D_00556620, uv);
+                        VU0_MUL_ROWS(uv, scl, uv);
+                        VU0_MUL_ROWS(uv, proj, uv);
+                        break;
+                    }
+                }
+                pk.f14 = D_005568C8;
+                D_005568C8 = ((s32 (*)(u8 *, void *))func_002DC4F0)(data, &pk);
+            }
+        }
+    }
+}
 
 typedef struct PT_00269B60 { u32 flags; u16 t; u16 frame; u32 age; s32 padC; f32 pos[4]; f32 v20[4]; f32 v30[4]; f32 v40[4]; u8 pad50[0x50]; } PT_00269B60;
 
@@ -134970,7 +135092,134 @@ void func_0026A1C0(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0026A2C8);
+typedef struct {
+    u16 x0;
+    u16 flags;
+    u8 col[4];
+    u64 f8;
+    f32 *verts;
+    s32 f14;
+    u8 f18;
+    f32 *uv;
+    s32 pad20[4];
+} Pk_26A2C8;
+
+/* VU0: transform the four row vectors of v by matrix m into d. A macro: each use needs its own asm
+   statement, or the identical tails of the switch cases get cross-jumped. */
+
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+static inline void ColorMul_26A2C8(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+
+void func_0026A2C8(u8 *o, u8 *item, u8 *c, u8 *p) {
+    Pk_26A2C8 pk;
+    f32 verts[16] __attribute__((aligned(16)));
+    f32 uv[16] __attribute__((aligned(16)));
+    f32 local[16] __attribute__((aligned(16)));
+    f32 view[16] __attribute__((aligned(16)));
+    f32 pos[16] __attribute__((aligned(16)));
+    f32 scl[16] __attribute__((aligned(16)));
+    f32 proj[16] __attribute__((aligned(16)));
+    f32 screen[16] __attribute__((aligned(16)));
+    f32 diff[4] __attribute__((aligned(16)));
+    u8 *data;
+    u8 *tex;
+    f32 *base;
+    u8 *q;
+    s32 i;
+    s32 n;
+
+    if (*(s32 *)(item + 4) != 0xFFFF) {
+        u8 **e = &(*(u8 ***)((u8 *)D_00556614 + 0x24))[*(s32 *)(item + 4)];
+        pk.flags = 0x80;
+        if (item[0xB2]) pk.flags = 0x880;
+        if (item[0xB3]) pk.flags |= 0x400;
+        if (item[0xB4]) pk.uv = uv;
+        else pk.uv = 0;
+        pk.f18 = 0;
+        pk.f8 = 0;
+        pk.verts = verts;
+        tex = *e;
+        func_00320498((s32)view, D_00556660);
+        view[12] = view[13] = view[14] = 0.0f;
+        func_00320320(view, view);
+        func_00320498((s32)scl, D_00556620);
+        func_003202A0((s32)scl, (s32)scl);
+        func_003202A0((s32)(scl + 4), (s32)(scl + 4));
+        func_003202A0((s32)(scl + 8), (s32)(scl + 8));
+        scl[12] = scl[13] = scl[14] = 0.0f;
+        func_00320320(scl, scl);
+        func_00320210(view, scl, view);
+        func_00320500(scl);
+        if (*(f32 *)(item + 0xD0) != 0.0f || *(f32 *)(item + 0xD4) != 0.0f || *(f32 *)(item + 0xD8) != 0.0f) {
+            scl[0] = *(f32 *)(item + 0xD0);
+            scl[5] = *(f32 *)(item + 0xD4);
+            scl[10] = *(f32 *)(item + 0xD8);
+        } else {
+            scl[0] = scl[5] = scl[10] = 1.0f;
+        }
+        scl[12] = *(f32 *)(item + 0xC0);
+        scl[13] = *(f32 *)(item + 0xC4);
+        scl[14] = *(f32 *)(item + 0xC8);
+        func_00320500(pos);
+        VU0_MUL_ROWS(proj, D_00556760, D_00556660);
+        VU0_MUL_ROWS(screen, proj, D_00556620);
+
+        base = (f32 *)(o + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0));
+        diff[0] = base[0] - ((f32 *)D_00556620)[12];
+        diff[1] = base[1] - ((f32 *)D_00556620)[13];
+        diff[2] = base[2] - ((f32 *)D_00556620)[14];
+        q = *(u8 **)(p + 0x40);
+        diff[3] = 0.0f;
+        n = *(s32 *)(item + 8);
+        for (i = 0; i < n; i++, q += 0xA0) {
+            if (*(s32 *)q & 1) {
+                {
+                    u8 *col = *(u8 **)(p + 0x4C) + *(s32 *)(q + 8) * 8;
+                    data = tex + *(s16 *)(tex + *(u16 *)(q + 6) * 8 + 0x10);
+                    ColorMul_26A2C8(pk.col, col, D_00556610 + 0xD0);
+                }
+                func_00320500(local);
+                local[0] = *(f32 *)(q + 0x30);
+                local[5] = *(f32 *)(q + 0x34);
+                local[10] = *(f32 *)(q + 0x38);
+                VU0_MUL_ROWS(local, q + 0x60, local);
+                pos[12] = *(f32 *)(q + 0x10) + diff[0];
+                pos[13] = *(f32 *)(q + 0x14) + diff[1];
+                pos[14] = *(f32 *)(q + 0x18) + diff[2];
+                VU0_MUL_ROWS(verts, view, local);
+                VU0_MUL_ROWS(verts, pos, verts);
+                VU0_MUL_ROWS(verts, screen, verts);
+                if (item[0xB4]) {
+                    VU0_MUL_ROWS(uv, view, local);
+                    switch (item[0xE0]) {
+                    case 0:
+                        VU0_MUL_ROWS(uv, scl, uv);
+                        VU0_MUL_ROWS(uv, pos, uv);
+                        VU0_MUL_ROWS(uv, screen, uv);
+                        break;
+                    case 1:
+                        VU0_MUL_ROWS(uv, pos, uv);
+                        VU0_MUL_ROWS(uv, D_00556620, uv);
+                        VU0_MUL_ROWS(uv, D_00556660, uv);
+                        VU0_MUL_ROWS(uv, scl, uv);
+                        VU0_MUL_ROWS(uv, D_00556760, uv);
+                        break;
+                    case 2:
+                        VU0_MUL_ROWS(uv, pos, uv);
+                        VU0_MUL_ROWS(uv, D_00556620, uv);
+                        VU0_MUL_ROWS(uv, scl, uv);
+                        VU0_MUL_ROWS(uv, proj, uv);
+                        break;
+                    }
+                }
+                pk.f14 = D_005568C8;
+                D_005568C8 = ((s32 (*)(u8 *, void *))func_002DC4F0)(data, &pk);
+            }
+        }
+    }
+}
 
 typedef struct PT_0026AF28 { u32 flags; u16 t; u16 frame; u32 age; s32 padC; f32 pos[4]; f32 v20[4]; f32 v30[4]; f32 v40[4]; u8 pad50[0x50]; } PT_0026AF28;
 
