@@ -76896,7 +76896,21 @@ s32 func_001D1E88(s32 a0, s32 b, s32 val) {
     } } return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D1F78);
+s32 func_001D1F78(s32 a0, s32 b, s32 n) {
+    u8 a = a0;
+    s32 r = 0;
+    s32 max;
+    s32 t;
+    if (func_001C51A8(a)) { max = func_001D2070(a, b); t = b >> 12;
+    b &= 0xFFF;
+    switch (t) { case 3: if (b < 0x250) { u8 *q = D_0036C710; u16 *p; q += 0x8BB0; q -= -(b * 2 + a * 0x6A0); p = (u16 *)q; r = *p; r = func_001CAD08(r + n, 0, max);
+    *p = r; }
+    break;
+    case 8: if (b < 0x100) { u8 *q = D_0036C710; u16 *p; q += 0x9050; q -= -(b * 2 + a * 0x6A0); p = (u16 *)q; r = *p; r = func_001CAD08(r + n, 0, max);
+    *p = r; }
+    break;
+    } } return r;
+}
 
 s32 func_001D2070(s32 a0, s32 b) {
     u8 a = a0;

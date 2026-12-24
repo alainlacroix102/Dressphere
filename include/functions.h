@@ -4829,7 +4829,7 @@ s32 func_001D1D28();
 s32 func_001D1D60(s32, s32);
 s32 func_001D1DC8(s32, s32);
 s32 func_001D1E88(s32, s32, s32);
-void func_001D1F78(s32, s32, s32);
+s32 func_001D1F78(s32, s32, s32);
 s32 func_001D2070(s32, s32);
 s32 func_001D2108(s32, s32);
 s32 func_001D2198(s32, s32, s32);
