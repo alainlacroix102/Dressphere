@@ -211442,7 +211442,16 @@ void func_0034B858(void *addr, s32 size) {
         ".set reorder\n");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034B904);
+/* A lone `jr $31`: its delay slot is the next function's first instruction. */
+__asm__(
+    ".section .text\n"
+    ".set noreorder\n"
+    ".globl func_0034B904\n"
+    ".ent func_0034B904\n"
+    "func_0034B904:\n"
+    "jr $31\n"
+    ".end func_0034B904\n"
+    ".set reorder\n");
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034B908);
 
