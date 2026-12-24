@@ -139634,9 +139634,47 @@ void func_00273C78() {
         : "$2", "$3", "$4", "$5", "$7", "$8", "$10", "$11", "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00273EE0);
+void func_00273EE0(void) {
+    u32 sp0;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00273F20);
+    __asm__ volatile(
+        "daddu $5, $2, $0\n\t"
+        "sw $2, %0\n\t"
+        "lw $4, 0x0($5)\n\t"
+        "lw $2, 0x4($4)\n\t"
+        "lqc2 $vf11, 0x0($2)\n\t"
+        "lw $3, 0x14($4)\n\t"
+        "addu $2, $2, $3\n\t"
+        "sw $2, 0x4($4)\n\t"
+        "lw $3, 0x0($5)\n\t"
+        "lw $2, 0x1C($3)\n\t"
+        "addiu $2, $2, -0x1\n\t"
+        "sw $2, 0x1C($3)\n\t"
+        : "=m"(sp0)
+        :
+        : "$2", "$3", "$4", "$5", "memory");
+}
+
+void func_00273F20(void) {
+    u32 sp0;
+
+    __asm__ volatile(
+        "daddu $5, $2, $0\n\t"
+        "sw $2, %0\n\t"
+        "lw $4, 0x0($5)\n\t"
+        "lw $2, 0x4($4)\n\t"
+        "lqc2 $vf12, 0x0($2)\n\t"
+        "lw $3, 0x14($4)\n\t"
+        "addu $2, $2, $3\n\t"
+        "sw $2, 0x4($4)\n\t"
+        "lw $3, 0x0($5)\n\t"
+        "lw $2, 0x1C($3)\n\t"
+        "addiu $2, $2, -0x1\n\t"
+        "sw $2, 0x1C($3)\n\t"
+        : "=m"(sp0)
+        :
+        : "$2", "$3", "$4", "$5", "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00273F60);
 
