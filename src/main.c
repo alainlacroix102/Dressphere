@@ -210640,15 +210640,24 @@ void func_00348C40(void) {
     __asm__ volatile("addiu $3, $0, 0x0\n\tsyscall");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", ResetEE);
+/* Kernel syscall stub (hand-written). */
+void ResetEE(void) {
+    __asm__ volatile("addiu $3, $0, 0x1\n\tsyscall");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", SetGsCrt);
+/* Kernel syscall stub (hand-written). */
+void SetGsCrt(s32 inter, s32 mode, s32 field) {
+    __asm__ volatile("addiu $3, $0, 0x2\n\tsyscall");
+}
 
 void func_00348C70(void) {
     __asm__ volatile("addiu $3, $0, 0x3\n\tsyscall 0" : : : "$3");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", KExit);
+/* Kernel syscall stub (hand-written). */
+void KExit(s32 code) {
+    __asm__ volatile("addiu $3, $0, 0x4\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", ResumeIntrDispatch);
 
@@ -210660,15 +210669,24 @@ INCLUDE_ASM("asm/nonmatchings/main", ResumeT3IntrDispatch);
 
 INCLUDE_ASM("asm/nonmatchings/main", RFU009);
 
-INCLUDE_ASM("asm/nonmatchings/main", AddSbusIntcHandler);
+/* Kernel syscall stub (hand-written). */
+void AddSbusIntcHandler(void) {
+    __asm__ volatile("addiu $3, $0, 0xA\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", RemoveSbusIntcHandler);
 
 INCLUDE_ASM("asm/nonmatchings/main", Interrupt2Iop);
 
-INCLUDE_ASM("asm/nonmatchings/main", SetVTLBRefillHandler);
+/* Kernel syscall stub (hand-written). */
+void SetVTLBRefillHandler(void) {
+    __asm__ volatile("addiu $3, $0, 0xD\n\tsyscall");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", SetVCommonHandler);
+/* Kernel syscall stub (hand-written). */
+void SetVCommonHandler(void) {
+    __asm__ volatile("addiu $3, $0, 0xE\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", SetVInterruptHandler);
 
@@ -210692,11 +210710,17 @@ void func_00348D80(void) {
     __asm__ volatile("addiu $3, $0, 0x12\n\tsyscall");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", RemoveDmacHandler);
+/* Kernel syscall stub (hand-written). */
+s32 RemoveDmacHandler(s32 channel, s32 id) {
+    __asm__ volatile("addiu $3, $0, 0x13\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", _EnableIntc);
 
-INCLUDE_ASM("asm/nonmatchings/main", _DisableIntc);
+/* Kernel syscall stub (hand-written). */
+s32 _DisableIntc(s32 cause) {
+    __asm__ volatile("addiu $3, $0, 0x15\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", _EnableDmac);
 
@@ -210712,7 +210736,10 @@ INCLUDE_ASM("asm/nonmatchings/main", _iEnableIntc);
 
 INCLUDE_ASM("asm/nonmatchings/main", _iDisableIntc);
 
-INCLUDE_ASM("asm/nonmatchings/main", _iEnableDmac);
+/* Kernel syscall stub (hand-written). */
+s32 _iEnableDmac(s32 channel) {
+    __asm__ volatile("addiu $3, $0, -0x1C\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", _iDisableDmac);
 
@@ -210726,11 +210753,17 @@ INCLUDE_ASM("asm/nonmatchings/main", CreateThread);
 
 INCLUDE_ASM("asm/nonmatchings/main", DeleteThread);
 
-INCLUDE_ASM("asm/nonmatchings/main", StartThread);
+/* Kernel syscall stub (hand-written). */
+s32 StartThread(s32 tid, void *arg) {
+    __asm__ volatile("addiu $3, $0, 0x22\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", ExitThread);
 
-INCLUDE_ASM("asm/nonmatchings/main", ExitDeleteThread);
+/* Kernel syscall stub (hand-written). */
+void ExitDeleteThread(void) {
+    __asm__ volatile("addiu $3, $0, 0x24\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", TerminateThread);
 
@@ -210756,7 +210789,10 @@ INCLUDE_ASM("asm/nonmatchings/main", GetThreadId);
 
 INCLUDE_ASM("asm/nonmatchings/main", ReferThreadStatus);
 
-INCLUDE_ASM("asm/nonmatchings/main", iReferThreadStatus);
+/* Kernel syscall stub (hand-written). */
+void iReferThreadStatus(void) {
+    __asm__ volatile("addiu $3, $0, -0x31\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", SleepThread);
 
@@ -210766,17 +210802,32 @@ INCLUDE_ASM("asm/nonmatchings/main", _iWakeupThread);
 
 INCLUDE_ASM("asm/nonmatchings/main", CancelWakeupThread);
 
-INCLUDE_ASM("asm/nonmatchings/main", iCancelWakeupThread);
+/* Kernel syscall stub (hand-written). */
+void iCancelWakeupThread(void) {
+    __asm__ volatile("addiu $3, $0, -0x36\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", SuspendThread);
 
-INCLUDE_ASM("asm/nonmatchings/main", _iSuspendThread);
+/* Kernel syscall stub (hand-written). */
+s32 _iSuspendThread(s32 tid) {
+    __asm__ volatile("addiu $3, $0, -0x38\n\tsyscall");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", ResumeThread);
+/* Kernel syscall stub (hand-written). */
+void ResumeThread(void) {
+    __asm__ volatile("addiu $3, $0, 0x39\n\tsyscall");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", iResumeThread);
+/* Kernel syscall stub (hand-written). */
+void iResumeThread(void) {
+    __asm__ volatile("addiu $3, $0, -0x3A\n\tsyscall");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", RFU059);
+/* Kernel syscall stub (hand-written). */
+void RFU059(void) {
+    __asm__ volatile("addiu $3, $0, 0x3B\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", RFU060);
 
@@ -210789,7 +210840,10 @@ void func_00349050(void) {
     __asm__ volatile("addiu $3, $0, 0x3F\n\tsyscall");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", CreateSema);
+/* Kernel syscall stub (hand-written). */
+s32 CreateSema(s32 *sema) {
+    __asm__ volatile("addiu $3, $0, 0x40\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", DeleteSema);
 
@@ -210797,13 +210851,19 @@ INCLUDE_ASM("asm/nonmatchings/main", SignalSema);
 
 INCLUDE_ASM("asm/nonmatchings/main", iSignalSema);
 
-INCLUDE_ASM("asm/nonmatchings/main", WaitSema);
+/* Kernel syscall stub (hand-written). */
+s32 WaitSema(s32 sid) {
+    __asm__ volatile("addiu $3, $0, 0x44\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", PollSema);
 
 INCLUDE_ASM("asm/nonmatchings/main", iPollSema);
 
-INCLUDE_ASM("asm/nonmatchings/main", ReferSemaStatus);
+/* Kernel syscall stub (hand-written). */
+s32 ReferSemaStatus(s32 sid, void *status) {
+    __asm__ volatile("addiu $3, $0, 0x47\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", iReferSemaStatus);
 
@@ -210811,13 +210871,19 @@ void func_003490F0(void) {
     __asm__ volatile("addiu $3, $0, 0x49\n\tsyscall");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", SetOsdConfigParam);
+/* Kernel syscall stub (hand-written). */
+void SetOsdConfigParam(void) {
+    __asm__ volatile("addiu $3, $0, 0x4A\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", GetOsdConfigParam);
 
 INCLUDE_ASM("asm/nonmatchings/main", GetGsHParam);
 
-INCLUDE_ASM("asm/nonmatchings/main", GetGsVParam);
+/* Kernel syscall stub (hand-written). */
+void GetGsVParam(void) {
+    __asm__ volatile("addiu $3, $0, 0x4D\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", SetGsHParam);
 
@@ -210825,7 +210891,10 @@ INCLUDE_ASM("asm/nonmatchings/main", SetGsVParam);
 
 INCLUDE_ASM("asm/nonmatchings/main", CreateEventFlag);
 
-INCLUDE_ASM("asm/nonmatchings/main", DeleteEventFlag);
+/* Kernel syscall stub (hand-written). */
+void DeleteEventFlag(void) {
+    __asm__ volatile("addiu $3, $0, 0x51\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", SetEventFlag);
 
@@ -210833,15 +210902,24 @@ void func_00349190(void) {
     __asm__ volatile("addiu $3, $0, -0x53\n\tsyscall 0" : : : "$3");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", xlaunch);
+/* Kernel syscall stub (hand-written). */
+void xlaunch(void) {
+    __asm__ volatile("addiu $3, $0, 0x54\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", iPutTLBEntry);
 
-INCLUDE_ASM("asm/nonmatchings/main", _SetTLBEntry);
+/* Kernel syscall stub (hand-written). */
+void _SetTLBEntry(void) {
+    __asm__ volatile("addiu $3, $0, 0x56\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", GetTLBEntry);
 
-INCLUDE_ASM("asm/nonmatchings/main", iProbeTLBEntry);
+/* Kernel syscall stub (hand-written). */
+void iProbeTLBEntry(void) {
+    __asm__ volatile("addiu $3, $0, -0x58\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", ExpandScratchPad);
 
@@ -210856,29 +210934,47 @@ void func_00349210(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", EnableIntcHandler);
 
-INCLUDE_ASM("asm/nonmatchings/main", iEnableIntcHandler);
+/* Kernel syscall stub (hand-written). */
+void iEnableIntcHandler(void) {
+    __asm__ volatile("addiu $3, $0, -0x5C\n\tsyscall");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", DisableIntcHandler);
+/* Kernel syscall stub (hand-written). */
+void DisableIntcHandler(void) {
+    __asm__ volatile("addiu $3, $0, 0x5D\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", iDisableIntcHandler);
 
-INCLUDE_ASM("asm/nonmatchings/main", EnableDmacHandler);
+/* Kernel syscall stub (hand-written). */
+void EnableDmacHandler(void) {
+    __asm__ volatile("addiu $3, $0, 0x5E\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", iEnableDmacHandler);
 
 INCLUDE_ASM("asm/nonmatchings/main", DisableDmacHandler);
 
-INCLUDE_ASM("asm/nonmatchings/main", iDisableDmacHandler);
+/* Kernel syscall stub (hand-written). */
+void iDisableDmacHandler(void) {
+    __asm__ volatile("addiu $3, $0, -0x5F\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", KSeg0);
 
 INCLUDE_ASM("asm/nonmatchings/main", EnableCache);
 
-INCLUDE_ASM("asm/nonmatchings/main", DisableCache);
+/* Kernel syscall stub (hand-written). */
+void DisableCache(void) {
+    __asm__ volatile("addiu $3, $0, 0x62\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", GetCop0);
 
-INCLUDE_ASM("asm/nonmatchings/main", FlushCache);
+/* Kernel syscall stub (hand-written). */
+s32 FlushCache(s32 op) {
+    __asm__ volatile("addiu $3, $0, 0x64\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", CpuConfig);
 
@@ -210892,15 +210988,27 @@ INCLUDE_ASM("asm/nonmatchings/main", sceSifStopDma);
 
 INCLUDE_ASM("asm/nonmatchings/main", SetCPUTimerHandler);
 
-INCLUDE_ASM("asm/nonmatchings/main", SetCPUTimer);
+/* Kernel syscall stub (hand-written). */
+void SetCPUTimer(void) {
+    __asm__ volatile("addiu $3, $0, 0x6D\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", SetOsdConfigParam2);
 
-INCLUDE_ASM("asm/nonmatchings/main", GetOsdConfigParam2);
+/* Kernel syscall stub (hand-written). */
+void GetOsdConfigParam2(void) {
+    __asm__ volatile("addiu $3, $0, 0x6F\n\tsyscall");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", GsGetIMR);
+/* Kernel syscall stub (hand-written). */
+s32 GsGetIMR(void) {
+    __asm__ volatile("addiu $3, $0, 0x70\n\tsyscall");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", iGsGetIMR);
+/* Kernel syscall stub (hand-written). */
+s32 iGsGetIMR(void) {
+    __asm__ volatile("addiu $3, $0, -0x70\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", GsPutIMR);
 
@@ -210916,11 +211024,20 @@ void func_003493E0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", _print);
 
-INCLUDE_ASM("asm/nonmatchings/main", sceSifDmaStat);
+/* Kernel syscall stub (hand-written). */
+s32 sceSifDmaStat(s32 id) {
+    __asm__ volatile("addiu $3, $0, 0x76\n\tsyscall");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", isceSifDmaStat);
+/* Kernel syscall stub (hand-written). */
+s32 isceSifDmaStat(s32 id) {
+    __asm__ volatile("addiu $3, $0, -0x76\n\tsyscall");
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", sceSifSetDma);
+/* Kernel syscall stub (hand-written). */
+s32 sceSifSetDma(void *d, s32 n) {
+    __asm__ volatile("addiu $3, $0, 0x77\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", isceSifSetDma);
 
@@ -210932,11 +211049,17 @@ INCLUDE_ASM("asm/nonmatchings/main", sceSifSetReg);
 
 INCLUDE_ASM("asm/nonmatchings/main", sceSifGetReg);
 
-INCLUDE_ASM("asm/nonmatchings/main", _ExecOSD);
+/* Kernel syscall stub (hand-written). */
+void _ExecOSD(void) {
+    __asm__ volatile("addiu $3, $0, 0x7B\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", Deci2Call);
 
-INCLUDE_ASM("asm/nonmatchings/main", PSMode);
+/* Kernel syscall stub (hand-written). */
+void PSMode(void) {
+    __asm__ volatile("addiu $3, $0, 0x7D\n\tsyscall");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", MachineType);
 
@@ -211277,7 +211400,10 @@ void func_00349CA8(s32 a, s32 b) {
     __asm__ volatile("addiu $3, $0, 0x74\n\tsyscall");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", Copy);
+/* Kernel syscall stub (hand-written). */
+void Copy(void *dst, void *src, s32 n) {
+    __asm__ volatile("addiu $3, $0, 0x5A\n\tsyscall");
+}
 
 s32 func_00349CC8(s32 *d, s32 *s, u32 n) {
     u32 i;
