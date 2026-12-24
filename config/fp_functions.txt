@@ -1,0 +1,3 @@
+# Built with cc1 -O1 -fno-omit-frame-pointer and spliced into the normal build (tools/splice_eh.py).
+func_00334C68
+func_00334CA0
