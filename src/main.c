@@ -157921,7 +157921,58 @@ u8 *func_002AA360(u8 *a, u8 *b) {
     return b;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002AA4B8);
+u8 *func_002AA4B8(u8 *a, u8 *b) {
+    u8 *p = *(u8 **)(a + 0x220);
+    s32 t = D_00459A00[p[0x18]];
+    s32 n;
+
+    switch (*(s16 *)(a + 0x21A) & 0xF000) {
+    case 0:
+        ((s32 (*)(u8 *, u8 *))func_002953A0)(a, b);
+        n = *(s16 *)(b + 2);
+        break;
+    case 0x1000:
+        ((s32 (*)(u8 *, u8 *))func_002953A0)(a, b);
+        n = *(f32 *)(b[2] + p);
+        break;
+    default:
+        return b;
+    }
+    ((void (*)(u8 *, s32))func_002AAA08)(a, t);
+    func_002AA938(a + 0x40, t, n);
+    func_002BDDB8(a, a, a + 0x40);
+    func_002BDF08(a + 0x80, 999.999939f);
+    func_002BE1C0(a + 0xC0, 999.999939f, p + 0x90);
+    func_002BDA28(a + 0x80, a + 0x80, p + 0x30, a + 0xC0);
+    func_002BDDB8(a, a, a + 0x80);
+    {
+        u8 *q = a;
+        __asm__ volatile(
+            "addiu $3, $0, 0x3\n\t"
+            ".set noreorder\n\t"
+            "1:\n\t"
+            "lqc2 $vf31, 0x0(%0)\n\t"
+            ".word 0x4BDFFFAA\n\t" /* vmul.xyz $vf30, $vf31, $vf31 */
+            ".word 0x4B1EF781\n\t" /* vaddy.x $vf30, $vf30, $vf30y */
+            ".word 0x4B1EF782\n\t" /* vaddz.x $vf30, $vf30, $vf30z */
+            ".word 0x4A1E03BD\n\t" /* vsqrt Q, $vf30x */
+            "vwaitq\n\t"
+            ".word 0x4B0007A0\n\t" /* vaddq.x $vf30, $vf0, Q */
+            ".word 0x4A7E03BC\n\t" /* vdiv Q, $vf0w, $vf30x */
+            "vwaitq\n\t"
+            ".word 0x4BC0FF5C\n\t" /* vmulq.xyz $vf29, $vf31, Q */
+            "sqc2 $vf29, 0x0(%0)\n\t"
+            "addi $3, $3, -0x1\n\t"
+            "bnez $3, 1b\n\t"
+            "addiu %0, %0, 0x10\n\t"
+            "nop\n\t"
+            ".set reorder"
+            : "+r"(q) : : "$3", "memory");
+    }
+    b += 4;
+    func_002BDDB8(p + 0xC0, a + 0x280, a);
+    return b;
+}
 
 void func_002AB050(s32, s32, s32, s32);
 void func_002AB360(s32);
