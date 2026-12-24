@@ -7875,7 +7875,7 @@ void func_002756E8(u8 *, u8 *);
 void func_00275760(u8 *, void *, void *);
 f32 func_00275940(s32, f32);
 f32 func_00275978(f32);
-s32 func_002759A0(s32 *);
+f32 func_002759A0(s32 *);
 s32 func_00275A00(s32, s32);
 void func_00275A60(u8 *, u16 *, u16);
 void func_00275AA8(s32, s32, u8 *, f32);
