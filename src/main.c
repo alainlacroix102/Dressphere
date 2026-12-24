@@ -59862,7 +59862,56 @@ void func_001A5590(u8 *a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001A5668);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A5790);
+extern u8 D_00366510[];
+extern s32 func_001A5668();
+extern void func_0019FC80(f32 *, f32, f32, f32, f32);
+extern void func_001A01D8(s32, f32, f32, f32);
+
+static inline void Vu0Copy_001A5790(void *d, void *s) {
+    __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
+}
+
+void func_001A5790(u8 *a, f32 *p, f32 *v, f32 *q, f32 unused, f32 alpha) {
+    f32 c[4][4];
+    f32 r[4];
+    f32 d[4];
+    f32 col[4];
+    f32 ang, s;
+    f32 x0 = q[0], y0 = q[1], x1 = q[2], y1 = q[3];
+    u8 *tbl;
+
+    c[0][0] = x0; c[0][1] = y0; c[0][2] = 0; c[0][3] = 0;
+    c[1][0] = x1; c[1][1] = y0; c[1][2] = 0; c[1][3] = 0;
+    c[2][0] = x0; c[2][1] = y1; c[2][2] = 0; c[2][3] = 0;
+    c[3][0] = x1; c[3][1] = y1; c[3][2] = 0; c[3][3] = 0;
+    {
+        s32 hit;
+        if (func_001A5668(p, v, c[0], c[1], r)) hit = 1;
+        else if (func_001A5668(p, v, c[2], c[3], r)) hit = 1;
+        else if (func_001A5668(p, v, c[0], c[2], r)) hit = 1;
+        else hit = func_001A5668(p, v, c[1], c[3], r) != 0;
+        if (!hit) Vu0Copy_001A5790(r, v);
+    }
+    { f32 z = 0.0f;
+    d[0] = v[0] - p[0];
+    d[1] = v[1] - p[1];
+    d[3] = z;
+    d[2] = z; }
+    func_0019E728((u8 *)d);
+    ang = func_0032CBA8(d[0]);
+    if (0.0f < d[1]) ang = 6.2831855f - ang;
+    s = (f32)(*(s32 *)(a + 0x74) & 0xF) / 15.0f;
+    tbl = D_00366510;
+    col[0] = (*(f32 *)(tbl + 0x10) - 204.0f) * s + 204.0f;
+    col[1] = (*(f32 *)(tbl + 0x14) - 96.0f) * s + 96.0f;
+    col[2] = (*(f32 *)(tbl + 0x18) - 32.0f) * s + 32.0f;
+    col[3] = alpha * 128.0f;
+    func_0019FC80(col, r[0], r[1], 6.0f, ang);
+    s *= 10.0f;
+    Vu0Copy_001A5790(col, tbl + 0x50);
+    col[3] *= alpha;
+    func_001A01D8((s32)col, r[0], r[1], s);
+}
 
 void func_001A5A30(s32 a) {
     if (a) {
@@ -63246,7 +63295,63 @@ void func_001AF768(u8 *a, u8 *b, s32 c) {
     *(s32 *)(a + 0x200) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001AF798);
+extern u8 D_00366A70[];
+extern u8 D_00481868[];
+
+static inline void Vu0Copy_001AF798(void *d, void *s) {
+    __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
+}
+
+void func_001AF798(u8 *a, void *b, void *c, s32 d) {
+    *(s32 *)(a + 0x1C0) = 1;
+    Vu0Copy_001AF798(a + 0x1D0, b);
+    Vu0Copy_001AF798(a + 0x1E0, c);
+    *(s32 *)(a + 0x1FC) = 1;
+    *(s32 *)(a + 0x1F0) = d;
+    *(s32 *)(a + 0x1F4) = 0;
+}
+
+void func_001AF7C8(u8 *a) {
+    u128 t;
+    Vu0Copy_001AF798(&t, a + 0x1E0);
+    Vu0Copy_001AF798(a + 0x1E0, a + 0x1D0);
+    Vu0Copy_001AF798(a + 0x1D0, &t);
+    *(s32 *)(a + 0x1F4) = 0;
+    *(s32 *)(a + 0x1FC) = 1;
+}
+
+s32 func_001AF800(s32 id) {
+    s32 r = -1;
+    s32 i;
+    ((void (*)(u8 *))func_0033ED50)(D_00481868);
+    for (i = 0; i < 3; i++) {
+        if (((s32 (*)(s32))func_001C6300)(i) == id) {
+            r = i;
+            break;
+        }
+    }
+    if (r == -1) {
+        for (i = 0xF; i < 0x1F; i++) {
+            if (((s32 (*)(s32))func_001C6300)(i) == id) {
+                r = i;
+                break;
+            }
+        }
+    }
+    return r;
+}
+
+void func_001AF8A0(void) {
+    func_001AF8D0(D_00366A70);
+}
+
+typedef struct { u8 pad0[0x1C0]; s32 x1C0; u8 pad1[0x3C]; s32 x200; } S_001AF8B0;
+
+void func_001AF8B0(s32 x) {
+    S_001AF8B0 *p = (S_001AF8B0 *)D_00366A70;
+    p->x200 = x;
+    if (x != 0) p->x1C0 = 3;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_001AF8D0);
 
@@ -132940,7 +133045,48 @@ void func_002637E0(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002638C8);
+static inline f32 Vu0Norm_002638C8(f32 *v) {
+    f32 r;
+    __asm__ volatile("lqc2 $vf10, 0x0(%1)\n\t.word 0x4BCA0228\n\t.word 0x4BCA52AA\n\t.word 0x4BC9533C\n\t.word 0x4A894A40\n\t.word 0x4A494A41\n\t.word 0x4B0903BD\n\tvwaitq\n\t.word 0x4B0002A0\n\tqmfc2.ni $2, $vf10\n\t.word 0x4A6A03BC\n\tvwaitq\n\t.word 0x4BC0425C\n\tsqc2 $vf9, 0x0(%1)\n\tmtc1 $2, %0" : "=f"(r) : "r"(v) : "$2", "memory");
+    return r;
+}
+
+void func_002638C8(u8 *o, s32 *item, u8 *c) {
+    f32 d[4];
+    u8 *p = o + ((*(s32 **)(c + 0xC))[0] + 0xA0);
+    u8 *q;
+    f32 *r;
+    f32 len, f, g;
+
+    if ((u32)item[1] != 0xFFFFFFFF) {
+        q = *(u8 **)(*(u8 **)(D_00556610 + 0x3C) + item[1] * 16 + 4) + (item[2] + 0xA0);
+    } else {
+        q = D_00566840;
+    }
+    if ((u32)item[3] != 0xFFFFFFFF) {
+        r = (f32 *)(*(u8 **)(*(u8 **)(D_00556610 + 0x3C) + item[3] * 16 + 4) + (item[4] + 0xA0));
+    } else {
+        r = (f32 *)D_00566840;
+    }
+    d[0] = ((f32 *)p)[0] - r[0];
+    d[1] = ((f32 *)p)[1] - r[1];
+    d[2] = ((f32 *)p)[2] - r[2];
+    len = Vu0Norm_002638C8(d);
+    f = *(f32 *)(q + 0x10);
+    if (len < f) {
+        f = func_00320278(q, d);
+        g = *(f32 *)(q + 0x18);
+        if (g < f) {
+            f32 t = (f - g) / (1.0f - g);
+            f32 s = (*(f32 *)(q + 0x10) - len) / *(f32 *)(q + 0x10);
+            f32 k = *(f32 *)(q + 0x1C) * t * s / ((f32 *)item)[5];
+            f32 *w = (f32 *)(o + ((*(s32 **)(c + 0xC))[1] + 0xA0));
+            w[0] += d[0] * k;
+            w[1] += d[1] * k;
+            w[2] += d[2] * k;
+        }
+    }
+}
 
 typedef union { u128 q; u64 d[2]; u32 w[4]; } Qw_00263AD0;
 typedef struct { Qw_00263AD0 *start; Qw_00263AD0 *cur; s32 limit; } Pkt_00263AD0;
@@ -139979,7 +140125,68 @@ void func_002811B8(u8 *arg0, u8 *arg1) {
     *(f32 *)(p + 0x0) = z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002811E8);
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; s32 x10; s32 y14; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_002811E8;
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_002811E8;
+typedef struct { u8 pad[0x20]; SprEnt_002811E8 *e; } SprTab_002811E8;
+static inline void ColorMul_002811E8(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+
+void func_002811E8(u8 *o, u8 *item, u8 *c) {
+    Spr_002811E8 pk;
+    u8 *tex;
+    s32 *idx = *(s32 **)(c + 0xC);
+    f32 *q = (f32 *)(o + (idx[2] + 0xA0));
+    if (D_005568B4 == 0) {
+        q[1] += q[2];
+        q[4] += q[5];
+        q[0] += q[1];
+        q[3] += q[4];
+        if (*(s32 *)item == *(s32 *)(o + 0xC)) {
+            q[0] += *(f32 *)(item + 0x8);
+            q[1] += *(f32 *)(item + 0xC);
+            q[2] += *(f32 *)(item + 0x10);
+            q[3] += *(f32 *)(item + 0x14);
+            q[4] += *(f32 *)(item + 0x18);
+            q[5] += *(f32 *)(item + 0x1C);
+        }
+    }
+    if (*(s32 *)(item + 4) != 0xFFFF) {
+        { s32 off = idx[0] + 0xA0; u8 *col = o + off; ColorMul_002811E8(pk.col, col, D_00556610 + 0xD0); }
+        if (pk.col[3] != 0) {
+            { SprEnt_002811E8 *e = &((SprTab_002811E8 *)D_00556614)->e[*(s32 *)(item + 4)]; tex = e->tex; }
+            pk.f0 = 0;
+            if (item[0x20] & 2) {
+                pk.f0 = 4;
+                if (!(*(s32 *)tex & 1)) pk.f0 = 0xC;
+            } else {
+                if (item[0x20] & 1) pk.f0 = 0x80;
+                if (!(*(s32 *)tex & 1)) pk.f0 |= 8;
+            }
+            if (!(*(s32 *)tex & 2)) pk.f0 |= 0x10;
+
+            pk.x8 = *(u16 *)(tex + 0x16);
+            pk.xA = 0;
+            pk.f1C = *(s32 *)(D_00556610 + 0xD8);
+            pk.fC = 0;
+            pk.f40 = 0;
+            pk.f38 = *(s32 *)(o + 0x90);
+            pk.x10 = (s32)(q[0] * 65536.0f);
+            pk.y14 = (s32)(q[3] * 65536.0f);
+            pk.f3C = *(s32 *)(o + 0x94);
+            pk.f4 = D_003543C8;
+            pk.f20 = pk.f44 = o + 0x50;
+            pk.f24 = D_00556860;
+            pk.f28 = D_00556820;
+            pk.f2C = o + 0x10;
+            pk.f34 = D_005568C8;
+
+            D_005568C8 = func_002C0D18((s32)tex, &pk);
+        }
+    }
+}
 
 static inline void Vu0ScaleRows_00281448(f32 *d, u8 *s, u8 *m) {
     __asm__ volatile("lqc2 $vf9, 0x0(%1)\n\tlqc2 $vf10, 0x0(%2)\n\tlqc2 $vf11, 0x10(%2)\n\tlqc2 $vf12, 0x20(%2)\n\t.word 0x4BC95298 /* vmulx.xyz $vf10, $vf10, $vf9x */\n\t.word 0x4BC95AD9 /* vmuly.xyz $vf11, $vf11, $vf9y */\n\t.word 0x4BC9631A /* vmulz.xyz $vf12, $vf12, $vf9z */\n\tsqc2 $vf10, 0x0(%0)\n\tsqc2 $vf11, 0x10(%0)\n\tsqc2 $vf12, 0x20(%0)" : : "r"(d), "r"(s), "r"(m) : "memory");
@@ -151201,7 +151408,11 @@ u8 *func_002A3048(u8 *a, u8 *b) {
     return b + 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A3150);
+void func_002A3150(u8 *p, u8 *b) {
+    s32 col;
+    __asm__ volatile(".set\tnoreorder\n\tlqc2 $vf31, 0x40(%1)\n\tlui $2, 0x437F\n\tctc2.ni $2, $vi21\n\t.word 0x4BE007AC\n\t.word 0x4BE0FFDF\n\t.word 0x4BFEFFEB\n\t.word 0x4BFFF97C\n\tqmfc2.ni %0, $vf31\n\tppach %0, $0, %0\n\tppacb %0, $0, %0\n\t.set\treorder" : "=&r" (col) : "r" (p) : "$2");
+    func_002BA7F8(col, b[2], b[3]);
+}
 
 u8 *func_00291BC8(s32, s32);
 void func_002BBC98(u8 *, s32, s32, s32);
@@ -163095,7 +163306,16 @@ u8 *func_002EA9F8(s32 n) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EAA60);
+void func_002EAA60(u32 x) {
+    u64 tag = (u64)(u32)(((s32)(x + 0xFE100000) >> 4) - 1 | 0x70000000) | ((u64)0x8000 << 48);
+    u64 *d = (u64 *)0x1F00000;
+    d[0] = tag;
+    d[1] = 0;
+    FlushCache(0);
+    func_0031EE90(*(s32 *)0x70000000, 0, 0);
+    func_0031E940(*(s32 *)0x70000000, 0x1F00000);
+    func_0031D4C8(0, 0);
+}
 
 /* union member access aliases s32, forcing the reload of idx between the two stores */
 typedef union {
@@ -178951,7 +179171,92 @@ void func_003161A8(s32 a, f32 len, f32 yaw, f32 pitch) {
     out[2] = func_00315668(yaw) * len;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003162A0);
+static inline void Vu0Blend_003162A0(f32 *d, f32 *w, f32 *m) {
+    __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf1, 0x0(%2)\n\tlqc2 $vf2, 0x10(%2)\n\tlqc2 $vf3, 0x20(%2)\n\t.word 0x4BE409BC\n\t.word 0x4BE410BD\n\t.word 0x4BE4194A\n\tsqc2 $vf5, 0x0(%0)" : : "r"(d), "r"(w), "r"(m) : "memory");
+}
+static inline void Vu0BlendNorm_003162A0(f32 *d, f32 *w, f32 *m) {
+    __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf1, 0x0(%2)\n\tlqc2 $vf2, 0x10(%2)\n\tlqc2 $vf3, 0x20(%2)\n\t.word 0x4BE409BC\n\t.word 0x4BE410BD\n\t.word 0x4BE4194A\n\t.word 0x4BE529AA\n\t.word 0x4B063181\n\t.word 0x4B063182\n\t.word 0x4A6603BE\n\tvwaitq\n\t.word 0x4BC0299C\n\t.word 0x4A200180\n\tsqc2 $vf6, 0x0(%0)" : : "r"(d), "r"(w), "r"(m) : "memory");
+}
+
+void func_003162A0(f32 *out, f32 (*p)[4], s32 n, s32 flag, f32 t) {
+    f32 w[4];
+    f32 h, u, x;
+    f32 (*q)[4];
+    s32 i;
+
+    if (t < 0.0f) x = 0.0f;
+    else if (1.0f < t) x = 1.0f;
+    else x = t;
+
+    if (flag != 0) {
+        switch (n) {
+        case 0:
+        case 1:
+            return;
+        case 2:
+            if (x != 0.0f && x != 1.0f) {
+                f32 s = 1.0f - x;
+                out[0] = s * p[0][0] + x + p[1][0];
+                out[1] = s * p[0][1] + x + p[1][1];
+                out[2] = s * p[0][2] + x + p[1][2];
+                out[3] = s * p[0][3] + x + p[1][3];
+            }
+            return;
+        }
+    } else {
+        switch (n) {
+        case 0:
+        case 1:
+            out[0] = 1.0f;
+            out[1] = 0;
+            out[2] = 0;
+            out[3] = 1.0f;
+            return;
+        case 2:
+            out[0] = p[1][0] - p[0][0];
+            out[1] = p[1][1] - p[0][1];
+            out[2] = p[1][2] - p[0][2];
+            out[3] = 0;
+            ((void (*)(f32 *))func_00315718)(out);
+            out[3] = 1.0f;
+            return;
+        }
+    }
+    n -= 2;
+    h = 1.0f / n;
+    i = (s32)(x / h);
+    u = (x - (f32)i * h) * (f32)n;
+    while (u < 0.0f) {
+        u += 1.0f;
+        i--;
+    }
+    while (1.0f < u) {
+        u -= 1.0f;
+        i++;
+    }
+    if (i < 0) {
+        u = 0.0f;
+        i = 0;
+    }
+    if (i >= n) {
+        u = 1.0f;
+        i = n - 1;
+    }
+    q = p;
+    if (flag != 0) {
+        q += i;
+        w[2] = u * u * 0.5f;
+        w[1] = u * (1.0f - u) + 0.5f;
+        w[0] = (1.0f - u) * (1.0f - u) * 0.5f;
+        Vu0Blend_003162A0(out, w, (f32 *)q);
+    } else {
+        q += i;
+        w[2] = u;
+        w[0] = u - 1.0f;
+        w[1] = 1.0f - (u + u);
+        Vu0BlendNorm_003162A0(out, w, (f32 *)q);
+    }
+}
 
 void func_003165D0(s32 arg0, s32 arg1, s32 arg2, f32 x) {
     func_003162A0(arg0, arg1, arg2, 1, x);
