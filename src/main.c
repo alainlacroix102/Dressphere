@@ -81518,7 +81518,20 @@ f32 func_001DA120(s32 a, s32 b, s32 c) {
     return func_001BBCD0(v0) - s;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DA1C0);
+void func_001DA1C0(s32 a) {
+    f32 v0[4];
+    f32 v1[4];
+    f32 r[4];
+    f32 x;
+    f32 y;
+    func_001C8BC8(a, (s32)v1);
+    func_001C7CA8(a, (s32)v0);
+    func_001BC208((u8 *)v1, (u8 *)v0, (s32)r, 0, 0);
+    x = func_001B5850(0.0f, r[0]);
+    /* empty asm with an unreferenced $f0 clobber: steering only, reproduces the copy of the result to $f1 */
+    __asm__("" : "=f"(y) : "0"(x) : "$f0");
+    r[0] = y;
+}
 
 void func_001DA230(void) {
 }
@@ -165804,7 +165817,12 @@ void func_002BDF08(u8 *m, f32 s) {
     __asm__("" : : "r"(one));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BDF30);
+void func_002BDF30(u8 *m, u8 *v) {
+    s32 one = 0x3F800000;
+    /* hand-written quadword clear of the matrix with the diagonal loaded from v */
+    __asm__ volatile("lw $8, 0x0(%1)\n\tlw $9, 0x4(%1)\n\tlw $10, 0x8(%1)\n\tsq $0, 0x0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)\n\tsw $8, 0x0(%0)\n\tsw $9, 0x14(%0)\n\tsw $10, 0x28(%0)" : : "r"(m), "r"(v) : "$8", "$9", "$10", "memory");
+    ((s32 *)m)[15] = one;
+}
 
 void func_002BDF68(s32 d, s32 s) {
     u128 a, b, c, e;
@@ -178920,7 +178938,19 @@ s32 func_002F9840(u8 *a, u8 *b) {
     return r[1][0xA] < r[0][0xA];
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F98B8);
+typedef struct { s16 v[16]; } R002F98B8;
+typedef struct { s32 n; R002F98B8 r[1]; } H002F98B8;
+s32 func_002F98B8(s32 a, s32 i) {
+    H002F98B8 *h = (H002F98B8 *)func_002BCFF8(func_002EA780(a), 9, 0);
+    if (i < h->n) {
+        R002F98B8 *p = h->r;
+        /* empty asm: steering only, keeps the +4 array base as a separate add */
+        __asm__("" : "=r"(p) : "0"(p));
+        p += i;
+        return p->v[1];
+    }
+    return 0;
+}
 
 s32 func_002F9918(s32 a) {
     s32 hi = 0;
