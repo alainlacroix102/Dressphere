@@ -154151,16 +154151,424 @@ u8 *func_0029F420(u8 *a, u8 *p) {
     } return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029F698);
+u8 * func_0029F698(u8 *a, u8 *b) {
+    u8 * ret;
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "daddu $11, %1, $0\n\t"
+        "lui $6, %%hi(D_00384160)\n\t"
+        "lhu $8, 0x21A($11)\n\t"
+        "addiu $6, $6, %%lo(D_00384160)\n\t"
+        "lui %1, %%hi(D_00384170)\n\t"
+        "lw $13, 0x220($11)\n\t"
+        "andi $8, $8, 0x1FF\n\t"
+        "addiu %1, %1, %%lo(D_00384170)\n\t"
+        "addiu $8, $8, -0xA\n\t"
+        "lui $10, %%hi(jtbl_00383050)\n\t"
+        "sll $8, $8, 16\n\t"
+        "addiu $12, %2, 0x2\n\t"
+        "sra $8, $8, 16\n\t"
+        "addiu $10, $10, %%lo(jtbl_00383050)\n\t"
+        "sll %0, $8, 1\n\t"
+        "sll $3, $8, 4\n\t"
+        "addu %0, %0, $6\n\t"
+        "addu $3, $3, %1\n\t"
+        "lh $6, 0x0(%0)\n\t"
+        "lq $9, 0x0($3)\n\t"
+        "addu $6, $13, $6\n\t"
+        "lh $7, 0x21A($11)\n\t"
+        "lh %0, 0x0($12)\n\t"
+        "lh $3, 0x2($12)\n\t"
+        "lh %1, 0x4($12)\n\t"
+        "lh %2, 0x6($12)\n\t"
+        "pextlw %0, %1, %0\n\t"
+        "pextlw $3, %2, $3\n\t"
+        "pextlw %0, $3, %0\n\t"
+        "pmulth %0, %0, $9\n\t"
+        "qmtc2.ni %0, $vf31\n\t"
+        ".word 0x4BFFF93E\n\t" /* vitof12.xyzw $vf31, $vf31 */
+        "andi %0, $7, 0x1000\n\t"
+        "beqz %0, 1f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "sw %2, 0x0($6)\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "addiu $12, $12, 0x2\n\t"
+        "1:\n\t"
+        "addiu $6, $6, 0x4\n\t"
+        "andi %0, $7, 0x2000\n\t"
+        "beqz %0, 2f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "sw %2, 0x0($6)\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "addiu $12, $12, 0x2\n\t"
+        "2:\n\t"
+        "addiu $6, $6, 0x4\n\t"
+        "andi %0, $7, 0x4000\n\t"
+        "beqz %0, 3f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "sw %2, 0x0($6)\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "addiu $12, $12, 0x2\n\t"
+        "3:\n\t"
+        "addiu $6, $6, 0x4\n\t"
+        "andi %0, $7, 0x8000\n\t"
+        "beqz %0, 4f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "sw %2, 0x0($6)\n\t"
+        "addiu $12, $12, 0x2\n\t"
+        "4:\n\t"
+        "daddu %0, $12, $0\n\t"
+        "andi $3, $7, 0x200\n\t"
+        "beqz $3, 5f\n\t"
+        "daddu %1, $11, $0\n\t"
+        "daddu %2, $12, $0\n\t"
+        "lbu %0, 0xBA($13)\n\t"
+        "dsll %0, %0, 2\n\t"
+        "addu %0, %0, $10\n\t"
+        "lwu %0, 0x0(%0)\n\t"
+        "jr %0\n\t"
+        "5:\n\t"
+        "nop\n\t"
+        ".set reorder"
+        : "=r"(ret), "+r"(a), "+r"(b)
+        : 
+        : "$3", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "hi", "lo", "memory");
+    return ret;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029F7B8);
+u8 * func_0029F7B8(u8 *a, u8 *b) {
+    u8 * ret;
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "daddu $11, %1, $0\n\t"
+        "lui $6, %%hi(D_00384160)\n\t"
+        "lhu $7, 0x21A($11)\n\t"
+        "addiu $6, $6, %%lo(D_00384160)\n\t"
+        "lui %1, %%hi(D_003841D0)\n\t"
+        "lw $13, 0x220($11)\n\t"
+        "andi $7, $7, 0xE00\n\t"
+        "addiu %1, %1, %%lo(D_003841D0)\n\t"
+        "srl $7, $7, 9\n\t"
+        "lui $10, %%hi(jtbl_00383050)\n\t"
+        "sll %0, $7, 1\n\t"
+        "sll $3, $7, 4\n\t"
+        "addu %0, %0, $6\n\t"
+        "addu $3, $3, %1\n\t"
+        "lh $8, 0x0(%0)\n\t"
+        "addiu $12, %2, 0x2\n\t"
+        "lq $9, 0x0($3)\n\t"
+        "addiu $10, $10, %%lo(jtbl_00383050)\n\t"
+        "addu $8, $13, $8\n\t"
+        "lh $6, 0x21A($11)\n\t"
+        "lh %0, 0x0($12)\n\t"
+        "lh $3, 0x2($12)\n\t"
+        "lh %1, 0x4($12)\n\t"
+        "lh %2, 0x6($12)\n\t"
+        "pextlw %0, %1, %0\n\t"
+        "pextlw $3, %2, $3\n\t"
+        "pextlw %0, $3, %0\n\t"
+        "pmulth %0, %0, $9\n\t"
+        "qmtc2.ni %0, $vf31\n\t"
+        ".word 0x4BFFF93E\n\t" /* vitof12.xyzw $vf31, $vf31 */
+        "andi %0, $6, 0x1000\n\t"
+        "beqz %0, 1f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "sw %2, 0x0($8)\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "addiu $12, $12, 0x2\n\t"
+        "1:\n\t"
+        "addiu $8, $8, 0x4\n\t"
+        "andi %0, $6, 0x2000\n\t"
+        "beqz %0, 2f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "sw %2, 0x0($8)\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "addiu $12, $12, 0x2\n\t"
+        "2:\n\t"
+        "addiu $8, $8, 0x4\n\t"
+        "andi %0, $6, 0x4000\n\t"
+        "beqz %0, 3f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "sw %2, 0x0($8)\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "addiu $12, $12, 0x2\n\t"
+        "3:\n\t"
+        "addiu $8, $8, 0x4\n\t"
+        "andi %0, $6, 0x8000\n\t"
+        "beqz %0, 4f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "sw %2, 0x0($8)\n\t"
+        "addiu $12, $12, 0x2\n\t"
+        "4:\n\t"
+        "daddu %0, $12, $0\n\t"
+        "andi $3, $6, 0x200\n\t"
+        "beqz $3, 5f\n\t"
+        "daddu %1, $11, $0\n\t"
+        "daddu %2, $12, $0\n\t"
+        "lbu %0, 0xBA($13)\n\t"
+        "dsll %0, %0, 2\n\t"
+        "addu %0, %0, $10\n\t"
+        "lwu %0, 0x0(%0)\n\t"
+        "jr %0\n\t"
+        "5:\n\t"
+        "nop\n\t"
+        ".set reorder"
+        : "=r"(ret), "+r"(a), "+r"(b)
+        : 
+        : "$3", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "hi", "lo", "memory");
+    return ret;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029F8D0);
+u8 * func_0029F8D0(u8 *a, u8 *b) {
+    u8 * ret;
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "daddu $11, %1, $0\n\t"
+        "lui $6, %%hi(D_00384160)\n\t"
+        "lhu $8, 0x21A($11)\n\t"
+        "addiu $6, $6, %%lo(D_00384160)\n\t"
+        "lui %1, %%hi(D_00384170)\n\t"
+        "lw $13, 0x220($11)\n\t"
+        "andi $8, $8, 0x1FF\n\t"
+        "addiu %1, %1, %%lo(D_00384170)\n\t"
+        "addiu $8, $8, -0xD6\n\t"
+        "lui $10, %%hi(jtbl_00383050)\n\t"
+        "sll $8, $8, 16\n\t"
+        "addiu $12, %2, 0x2\n\t"
+        "sra $8, $8, 16\n\t"
+        "addiu $10, $10, %%lo(jtbl_00383050)\n\t"
+        "sll %0, $8, 1\n\t"
+        "sll $3, $8, 4\n\t"
+        "addu %0, %0, $6\n\t"
+        "addu $3, $3, %1\n\t"
+        "lh $6, 0x0(%0)\n\t"
+        "lq $9, 0x0($3)\n\t"
+        "addu $6, $13, $6\n\t"
+        "lh $7, 0x21A($11)\n\t"
+        "lh %0, 0x0($12)\n\t"
+        "lh $3, 0x2($12)\n\t"
+        "lh %1, 0x4($12)\n\t"
+        "lh %2, 0x6($12)\n\t"
+        "pextlw %0, %1, %0\n\t"
+        "pextlw $3, %2, $3\n\t"
+        "pextlw %0, $3, %0\n\t"
+        "pmulth %0, %0, $9\n\t"
+        "qmtc2.ni %0, $vf31\n\t"
+        ".word 0x4BFFF93E\n\t" /* vitof12.xyzw $vf31, $vf31 */
+        "andi %0, $7, 0x1000\n\t"
+        "beqz %0, 1f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "mtc1 %2, $f12\n\t"
+        "lwc1 $f13, 0x0($6)\n\t"
+        ".set noreorder\n\t"
+        "add.s $f12, $f12, $f13\n\t"
+        "swc1 $f12, 0x0($6)\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "addiu $12, $12, 0x2\n\t"
+        "1:\n\t"
+        "addiu $6, $6, 0x4\n\t"
+        "andi %0, $7, 0x2000\n\t"
+        "beqz %0, 2f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "mtc1 %2, $f12\n\t"
+        "lwc1 $f13, 0x0($6)\n\t"
+        ".set noreorder\n\t"
+        "add.s $f12, $f12, $f13\n\t"
+        "swc1 $f12, 0x0($6)\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "addiu $12, $12, 0x2\n\t"
+        "2:\n\t"
+        "addiu $6, $6, 0x4\n\t"
+        "andi %0, $7, 0x4000\n\t"
+        "beqz %0, 3f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "mtc1 %2, $f12\n\t"
+        "lwc1 $f13, 0x0($6)\n\t"
+        ".set noreorder\n\t"
+        "add.s $f12, $f12, $f13\n\t"
+        "swc1 $f12, 0x0($6)\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "addiu $12, $12, 0x2\n\t"
+        "3:\n\t"
+        "addiu $6, $6, 0x4\n\t"
+        "andi %0, $7, 0x8000\n\t"
+        "beqz %0, 4f\n\t"
+        "qmfc2.ni %2, $vf31\n\t"
+        "mtc1 %2, $f12\n\t"
+        "lwc1 $f13, 0x0($6)\n\t"
+        ".set noreorder\n\t"
+        "add.s $f12, $f12, $f13\n\t"
+        "swc1 $f12, 0x0($6)\n\t"
+        "addiu $12, $12, 0x2\n\t"
+        "4:\n\t"
+        "daddu %0, $12, $0\n\t"
+        "andi $3, $7, 0x200\n\t"
+        "beqz $3, 5f\n\t"
+        "daddu %1, $11, $0\n\t"
+        "daddu %2, $12, $0\n\t"
+        "lbu %0, 0xBA($13)\n\t"
+        "dsll %0, %0, 2\n\t"
+        "addu %0, %0, $10\n\t"
+        "lwu %0, 0x0(%0)\n\t"
+        "jr %0\n\t"
+        "5:\n\t"
+        "nop\n\t"
+        ".set reorder"
+        : "=r"(ret), "+r"(a), "+r"(b)
+        : 
+        : "$3", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$f13", "hi", "lo", "memory");
+    return ret;
+}
 
 void func_0029FA20(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029FA28);
+u8 * func_0029FA28(u8 *a, u8 *b) {
+    u8 * ret;
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "daddu $12, %1, $0\n\t"
+        "lui $6, %%hi(D_00384160)\n\t"
+        "lhu $9, 0x21A($12)\n\t"
+        "addiu $6, $6, %%lo(D_00384160)\n\t"
+        "lui %1, %%hi(D_00384170)\n\t"
+        "lw $14, 0x220($12)\n\t"
+        "andi $9, $9, 0x1FF\n\t"
+        "addiu %1, %1, %%lo(D_00384170)\n\t"
+        "addiu $9, $9, -0x12\n\t"
+        "lui $11, %%hi(jtbl_00383050)\n\t"
+        "sll $9, $9, 16\n\t"
+        "addiu $13, %2, 0x2\n\t"
+        "sra $9, $9, 16\n\t"
+        "addiu $11, $11, %%lo(jtbl_00383050)\n\t"
+        "sll %0, $9, 1\n\t"
+        "sll $3, $9, 4\n\t"
+        "addu %0, %0, $6\n\t"
+        "addu $3, $3, %1\n\t"
+        "lh $7, 0x0(%0)\n\t"
+        "lq $10, 0x0($3)\n\t"
+        "addu $7, $14, $7\n\t"
+        "lh $8, 0x21A($12)\n\t"
+        "lui $3, (0x3FF19120 >> 16)\n\t"
+        "ori $3, $3, (0x3FF19120 & 0xFFFF)\n\t"
+        "daddu $6, $13, $0\n\t"
+        "qmtc2.ni $3, $vf27\n\t"
+        ".word 0x4BFE043C\n\t" /* vrnext.xyzw $vf30, R */
+        ".word 0x4B1BF644\n\t" /* vsubx.x $vf25, $vf30, $vf27x */
+        ".word 0x4A00CC3E\n\t" /* vrinit R, $vf25x */
+        ".word 0x4A9E043C\n\t" /* vrnext.y $vf30, R */
+        ".word 0x4A9BF644\n\t" /* vsubx.y $vf25, $vf30, $vf27x */
+        ".word 0x4A20CC3E\n\t" /* vrinit R, $vf25y */
+        ".word 0x4A5E043C\n\t" /* vrnext.z $vf30, R */
+        ".word 0x4A5BF644\n\t" /* vsubx.z $vf25, $vf30, $vf27x */
+        ".word 0x4A40CC3E\n\t" /* vrinit R, $vf25z */
+        ".word 0x4A3E043C\n\t" /* vrnext.w $vf30, R */
+        ".word 0x4A3BF644\n\t" /* vsubx.w $vf25, $vf30, $vf27x */
+        ".word 0x4A40CC3E\n\t" /* vrinit R, $vf25z */
+        "lui %0, (0x40000000 >> 16)\n\t"
+        "lui $3, (0x40400000 >> 16)\n\t"
+        "qmtc2.ni %0, $vf29\n\t"
+        "qmtc2.ni $3, $vf28\n\t"
+        ".word 0x4BFDF798\n\t" /* vmulx.xyzw $vf30, $vf30, $vf29x */
+        ".word 0x4BFCF784\n\t" /* vsubx.xyzw $vf30, $vf30, $vf28x */
+        "lh %0, 0x0($13)\n\t"
+        "lh $3, 0x2($13)\n\t"
+        "lh %1, 0x4($13)\n\t"
+        "lh %2, 0x6($13)\n\t"
+        "pextlw %0, %1, %0\n\t"
+        "pextlw $3, %2, $3\n\t"
+        "pextlw %0, $3, %0\n\t"
+        "pmulth %0, %0, $10\n\t"
+        "qmtc2.ni %0, $vf31\n\t"
+        ".word 0x4BFFF93E\n\t" /* vitof12.xyzw $vf31, $vf31 */
+        ".word 0x4BFEFFEA\n\t" /* vmul.xyzw $vf31, $vf31, $vf30 */
+        "lqc2 $vf29, 0x0($7)\n\t"
+        ".word 0x4BFCE72C\n\t" /* vsub.xyzw $vf28, $vf28, $vf28 */
+        ".word 0x4BFAFB3C\n\t" /* vmove.xyzw $vf26, $vf31 */
+        "andi %0, $8, 0x1000\n\t"
+        "beqz %0, 1f\n\t"
+        "nop\n\t"
+        ".word 0x4B1CFB3C\n\t" /* vmove.x $vf28, $vf31 */
+        "addiu $13, $13, 0x2\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "1:\n\t"
+        "andi %0, $8, 0x2000\n\t"
+        "beqz %0, 2f\n\t"
+        ".word 0x4BFCE33D\n\t" /* vmr32.xyzw $vf28, $vf28 */
+        ".word 0x4B1CFB3C\n\t" /* vmove.x $vf28, $vf31 */
+        "addiu $13, $13, 0x2\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "2:\n\t"
+        "andi %0, $8, 0x4000\n\t"
+        "beqz %0, 3f\n\t"
+        ".word 0x4BFCE33D\n\t" /* vmr32.xyzw $vf28, $vf28 */
+        ".word 0x4B1CFB3C\n\t" /* vmove.x $vf28, $vf31 */
+        "addiu $13, $13, 0x2\n\t"
+        ".word 0x4BFFFB3D\n\t" /* vmr32.xyzw $vf31, $vf31 */
+        "3:\n\t"
+        "andi %0, $8, 0x8000\n\t"
+        "beqz %0, 4f\n\t"
+        ".word 0x4BFCE33D\n\t" /* vmr32.xyzw $vf28, $vf28 */
+        ".word 0x4B1CFB3C\n\t" /* vmove.x $vf28, $vf31 */
+        "addiu $13, $13, 0x2\n\t"
+        "4:\n\t"
+        ".word 0x4BFCE33D\n\t" /* vmr32.xyzw $vf28, $vf28 */
+        "andi %0, $8, 0x800\n\t"
+        "beqz %0, 8f\n\t"
+        "andi $3, $8, 0x1000\n\t"
+        "beq $0, $3, 5f\n\t"
+        "nop\n\t"
+        ".word 0x4B1AEF40\n\t" /* vaddx.x $vf29, $vf29, $vf26x */
+        "5:\n\t"
+        "andi $3, $8, 0x2000\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "beq $0, $3, 5b\n\t"
+        "nop\n\t"
+        ".word 0x4A9AEF40\n\t" /* vaddx.y $vf29, $vf29, $vf26x */
+        "6:\n\t"
+        "andi $3, $8, 0x4000\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "nop\n\t"
+        "beq $0, $3, 6b\n\t"
+        "nop\n\t"
+        ".word 0x4A5AEF40\n\t" /* vaddx.z $vf29, $vf29, $vf26x */
+        "andi $3, $8, 0x8000\n\t"
+        "beq $0, $3, 7f\n\t"
+        "nop\n\t"
+        ".word 0x4A3AEF40\n\t" /* vaddx.w $vf29, $vf29, $vf26x */
+        "7:\n\t"
+        "sqc2 $vf29, 0x0($7)\n\t"
+        "addi %0, $6, 0x2\n\t"
+        "b 9f\n\t"
+        "nop\n\t"
+        "8:\n\t"
+        ".word 0x4BFCEF68\n\t" /* vadd.xyzw $vf29, $vf29, $vf28 */
+        "sqc2 $vf29, 0x0($7)\n\t"
+        "daddu %0, $13, $0\n\t"
+        "9:\n\t"
+        "nop\n\t"
+        "andi $3, $8, 0x200\n\t"
+        "beqz $3, 10f\n\t"
+        "daddu %1, $12, $0\n\t"
+        "daddu %2, %0, $0\n\t"
+        "lbu %0, 0xBA($14)\n\t"
+        "dsll %0, %0, 2\n\t"
+        "addu %0, %0, $11\n\t"
+        "lwu %0, 0x0(%0)\n\t"
+        "jr %0\n\t"
+        "10:\n\t"
+        "nop\n\t"
+        ".set reorder"
+        : "=r"(ret), "+r"(a), "+r"(b)
+        : 
+        : "$3", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "hi", "lo", "memory");
+    return ret;
+}
 
 extern void (*jtbl_00383050[])(u8 *, u8 *); /* function-pointer table in .data */
 u8 *func_0029FC28(u8 *a, u8 *b) {
