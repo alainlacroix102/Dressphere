@@ -134769,7 +134769,47 @@ void func_0025D8D8(u8 *a, u8 *b, s16 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025D9D0);
+void func_0025D8D8(u8 *, u8 *, s16 *);
+typedef struct { s16 a; s16 b; s16 c; } R_25D9D0;
+static inline f32 rand_25D9D0(void) {
+    f32 rnd;
+    __asm__ volatile("lui $2, 0x3F80\n\tqmtc2.ni $2, $vf2\n\tlui $2, 0x3FF1\n\tori $2, $2, 0x9120\n\tqmtc2.ni $2, $vf4\n\t.word 0x4BE1043C /* vrnext.xyzw $vf1, R */\n\t.word 0x4A2408C4 /* vsubx.w $vf3, $vf1, $vf4x */\n\t.word 0x4B02086C /* vsub.x $vf1, $vf1, $vf2 */\n\tqmfc2.ni %0, $vf1\n\t.word 0x4A601C3E /* vrinit R, $vf3w */" : "=r"(rnd) : : "$2", "$3" /* $3 is unused; only to reproduce the original register allocation */);
+    return rnd;
+}
+void func_0025D9D0(u8 *obj, u8 *e, u8 *ctx) {
+    R_25D9D0 r;
+    u8 *d = obj + (**(s32 **)(ctx + 0xC) + 0xA0);
+    u8 *p;
+    u8 *tbl;
+    s32 n;
+    f32 rnd;
+
+    if (D_005568B4 == 0 && *(s16 *)(e + 4) >= 0) {
+        if (*(u16 *)(d + 2) == 0) {
+            tbl = *(u8 **)(obj + 0x90);
+            p = *(u8 **)(*(u8 **)&D_00556614 + 0x28) + *(s16 *)(e + 4) * 8;
+            if (tbl == 0) tbl = *(u8 **)(*(u8 **)(*(u8 **)&D_00556614 + 0x20) + *(s16 *)p * 32 + 0x14);
+            n = e[6];
+            switch (e[8]) {
+            case 0:
+                while (--n != -1) {
+                    if (*(u16 *)d >= *(s16 *)(p + 2)) *(u16 *)d = 0;
+                    { s32 k = (*(u16 *)d)++; r = *(R_25D9D0 *)(tbl + (*(u16 **)(p + 4))[k] * 6); }
+                    func_0025D8D8(obj, e, (s16 *)&r);
+                }
+                break;
+            case 1:
+                while (--n != -1) {
+                    r = *(R_25D9D0 *)(tbl + (*(u16 **)(p + 4))[(s32)(rand_25D9D0() * *(s16 *)(p + 2))] * 6);
+                    func_0025D8D8(obj, e, (s16 *)&r);
+                }
+                break;
+            }
+            *(u16 *)(d + 2) = e[7];
+        }
+        (*(u16 *)(d + 2))--;
+    }
+}
 
 void func_0025DBF8(void) {
 }
@@ -134868,7 +134908,47 @@ void func_0025DF28(u8 *a, u8 *b, s32 c) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025DFE8);
+void func_0025DF28(u8 *, u8 *, s32);
+typedef struct { s16 a; s16 b; s16 c; } R_25DFE8;
+static inline f32 rand_25DFE8(void) {
+    f32 rnd;
+    __asm__ volatile("lui $2, 0x3F80\n\tqmtc2.ni $2, $vf2\n\tlui $2, 0x3FF1\n\tori $2, $2, 0x9120\n\tqmtc2.ni $2, $vf4\n\t.word 0x4BE1043C /* vrnext.xyzw $vf1, R */\n\t.word 0x4A2408C4 /* vsubx.w $vf3, $vf1, $vf4x */\n\t.word 0x4B02086C /* vsub.x $vf1, $vf1, $vf2 */\n\tqmfc2.ni %0, $vf1\n\t.word 0x4A601C3E /* vrinit R, $vf3w */" : "=r"(rnd) : : "$2", "$3" /* $3 is unused; only to reproduce the original register allocation */);
+    return rnd;
+}
+void func_0025DFE8(u8 *obj, u8 *e, u8 *ctx) {
+    R_25DFE8 r;
+    u8 *d = obj + (**(s32 **)(ctx + 0xC) + 0xA0);
+    u8 *p;
+    u8 *tbl;
+    s32 n;
+    f32 rnd;
+
+    if (D_005568B4 == 0 && *(s16 *)(e + 4) >= 0) {
+        if (*(u16 *)(d + 2) == 0) {
+            tbl = *(u8 **)(obj + 0x90);
+            p = *(u8 **)(*(u8 **)&D_00556614 + 0x28) + *(s16 *)(e + 4) * 8;
+            if (tbl == 0) tbl = *(u8 **)(*(u8 **)(*(u8 **)&D_00556614 + 0x20) + *(s16 *)p * 32 + 0x14);
+            n = e[6];
+            switch (e[8]) {
+            case 0:
+                while (--n != -1) {
+                    if (*(u16 *)d >= *(s16 *)(p + 2)) *(u16 *)d = 0;
+                    { s32 k = (*(u16 *)d)++; r = *(R_25DFE8 *)(tbl + (*(u16 **)(p + 4))[k] * 6); }
+                    ((void (*)(u8 *, u8 *, s16 *))func_0025DF28)(obj, e, (s16 *)&r);
+                }
+                break;
+            case 1:
+                while (--n != -1) {
+                    r = *(R_25DFE8 *)(tbl + (*(u16 **)(p + 4))[(s32)(rand_25DFE8() * *(s16 *)(p + 2))] * 6);
+                    ((void (*)(u8 *, u8 *, s16 *))func_0025DF28)(obj, e, (s16 *)&r);
+                }
+                break;
+            }
+            *(u16 *)(d + 2) = e[7];
+        }
+        (*(u16 *)(d + 2))--;
+    }
+}
 
 void func_0025E210(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
@@ -139398,7 +139478,46 @@ void func_0026CB38(u8 *a, u8 *b, s16 *c) {
     d[2] = ((f32 *)v)[2] - *(f32 *)(m + 0x38);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0026CC50);
+typedef struct { s16 a; s16 b; s16 c; } R_26CC50;
+static inline f32 rand_26CC50(void) {
+    f32 rnd;
+    __asm__ volatile("lui $2, 0x3F80\n\tqmtc2.ni $2, $vf2\n\tlui $2, 0x3FF1\n\tori $2, $2, 0x9120\n\tqmtc2.ni $2, $vf4\n\t.word 0x4BE1043C /* vrnext.xyzw $vf1, R */\n\t.word 0x4A2408C4 /* vsubx.w $vf3, $vf1, $vf4x */\n\t.word 0x4B02086C /* vsub.x $vf1, $vf1, $vf2 */\n\tqmfc2.ni %0, $vf1\n\t.word 0x4A601C3E /* vrinit R, $vf3w */" : "=r"(rnd) : : "$2", "$3" /* $3 is unused; only to reproduce the original register allocation */);
+    return rnd;
+}
+void func_0026CC50(u8 *obj, u8 *e, u8 *ctx) {
+    R_26CC50 r;
+    u8 *d = obj + (**(s32 **)(ctx + 0xC) + 0xA0);
+    u8 *p;
+    u8 *tbl;
+    s32 n;
+    f32 rnd;
+
+    if (D_005568B4 == 0 && *(s16 *)(e + 4) >= 0) {
+        if (*(u16 *)(d + 2) == 0) {
+            tbl = *(u8 **)(obj + 0x90);
+            p = *(u8 **)(*(u8 **)&D_00556614 + 0x28) + *(s16 *)(e + 4) * 8;
+            if (tbl == 0) tbl = *(u8 **)(*(u8 **)(*(u8 **)&D_00556614 + 0x20) + *(s16 *)p * 32 + 0x14);
+            n = e[6];
+            switch (e[8]) {
+            case 0:
+                while (--n != -1) {
+                    if (*(u16 *)d >= *(s16 *)(p + 2)) *(u16 *)d = 0;
+                    { s32 k = (*(u16 *)d)++; r = *(R_26CC50 *)(tbl + (*(u16 **)(p + 4))[k] * 6); }
+                    func_0026CB38(obj, e, (s16 *)&r);
+                }
+                break;
+            case 1:
+                while (--n != -1) {
+                    r = *(R_26CC50 *)(tbl + (*(u16 **)(p + 4))[(s32)(rand_26CC50() * *(s16 *)(p + 2))] * 6);
+                    func_0026CB38(obj, e, (s16 *)&r);
+                }
+                break;
+            }
+            *(u16 *)(d + 2) = e[7];
+        }
+        (*(u16 *)(d + 2))--;
+    }
+}
 
 extern u8 D_005567A0[];
 static inline void Vu0Scale_0026CE78(u8 *d, f32 k) {
