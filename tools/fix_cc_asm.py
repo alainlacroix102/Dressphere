@@ -553,7 +553,7 @@ def original_jtbls():
                     last = None
                     continue
                 if cur is not None:
-                    m = re.search(r"\.word (L[0-9A-F]+)", l)
+                    m = re.search(r"\.word (L[0-9A-F]+|func_[0-9A-F]{8})\b", l)
                     if m:
                         cur.append(m.group(1))
                     elif l.startswith("enddlabel"):
