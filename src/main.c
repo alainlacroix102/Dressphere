@@ -16991,13 +16991,42 @@ f32 *func_0012F9C0(f32 *arg0, f32 arg1, f32 arg2, f32 arg3) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0012F9D4);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012FA08);
+/* The original stores through the assembler's `sw reg,symbol` macro (lui $at):
+   .sdata makes cc1 emit the macro form; the space in the asm label keeps
+   fix_cc_asm.py from turning it into a %gp_rel access. */
+extern s32 D_0049B760_m __asm__(" D_0049B760") __attribute__((section(".sdata")));
+extern volatile s32 D_0049B764_m __asm__(" D_0049B764") __attribute__((section(".sdata")));
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012FA20);
+void func_0012FA08(s32 a, s32 b) {
+    D_0049B760_m = a;
+    D_0049B764_m = b;
+}
+__asm__(".balign 8");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012FA30);
+/* Steering: .sdata makes cc1 emit the assembler-macro load; the space in the
+   asm label (exists only to reproduce the original) keeps fix_cc_asm.py from
+   turning it into a %gp_rel access. */
+extern volatile s32 D_0049B760_v __asm__(" D_0049B760") __attribute__((section(".sdata")));
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012FA40);
+s32 func_0012FA20(void) {
+    return D_0049B760_v;
+}
+__asm__(".balign 16");
+
+/* See func_0012FA08: .sdata makes cc1 emit the assembler-macro load; the space in
+   the asm label keeps fix_cc_asm.py from turning it into a %gp_rel access. */
+extern volatile s32 D_0049B764_m __asm__(" D_0049B764") __attribute__((section(".sdata")));
+
+s32 func_0012FA30(void) {
+    return D_0049B764_m;
+}
+__asm__(".balign 16");
+
+void func_0012FA40(u8 *a) {
+    /* Fixed-register asm block: exists only to reproduce the original qword copy. */
+    __asm__ volatile("lq $8, 0(%0)\n\tlui $9, %%hi(D_0049B750)\n\taddiu $9, $9, %%lo(D_0049B750)\n\tsq $8, 0($9)" : : "r"(a) : "$8", "$9");
+}
+__asm__(".balign 8");
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0012FA58);
 
@@ -131301,7 +131330,62 @@ void func_0025AE40(u8 a) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025AFA8);
+void func_0025ACE0(u8 *a, u8 n);
+static inline void Vu0Scale_0025AFA8(f32 *d, s32 k) {
+    __asm__ volatile("qmtc2.ni %1, $vf9\n\tlqc2 $vf10, 0x0(%0)\n\t.word 0x4BC95298 /* vmulx.xyz $vf10, $vf10, $vf9x */\n\tsqc2 $vf10, 0x0(%0)" : : "r"(d), "r"(k) : "memory");
+}
+static inline void Vu0Len_0025AFA8(f32 *out, u8 *in) {
+    __asm__ volatile("lqc2 $vf10, 0x0(%1)\n\t.word 0x4BCA52AA /* vmul.xyz $vf10, $vf10, $vf10 */\n\t.word 0x4BC9533C /* vmove.xyz $vf9, $vf10 */\n\t.word 0x4A894A40 /* vaddx.y $vf9, $vf9, $vf9x */\n\t.word 0x4A494A41 /* vaddy.z $vf9, $vf9, $vf9y */\n\t.word 0x4B0903BD /* vsqrt Q, $vf9z */\n\tvwaitq\n\t.word 0x4B0002A0 /* vaddq.x $vf10, $vf0, Q */\n\tsqc2 $vf10, 0x0(%0)" : : "r"(out), "r"(in) : "$2" /* unused; only to reproduce the original register allocation */);
+}
+void func_0025AFA8(u8 *a, u32 *e, u8 *q) {
+    f32 m[16];
+    f32 len[4];
+    func_0025ACE0(a, q[0x4B]);
+    if (e[0] & 0xF) {
+        f32 *t = (f32 *)D_00556620;
+        f32 z = 0.0f;
+        t[14] = z;
+        t[13] = z;
+        t[12] = z;
+        func_00320500(m);
+        if (e[1]) {
+            if (e[0] & 1) {
+                func_00109E98((u8 *)e[1], e[2], m);
+                Vu0Scale_0025AFA8(m, 0x447A0000);
+                Vu0Scale_0025AFA8(&m[4], 0x447A0000);
+                Vu0Scale_0025AFA8(&m[8], 0x447A0000);
+            } else if (e[0] & 2) {
+                func_00184168(e[1], m);
+            } else if (e[0] & 8) {
+                func_001840D8(e[1], m);
+            }
+        }
+        if (e[0] & 0x20) {
+            func_003202A0((s32)m, (s32)m);
+            func_003202A0((s32)&m[4], (s32)&m[4]);
+            func_003202A0((s32)&m[8], (s32)&m[8]);
+        }
+        if (e[0] & 0x40) {
+            func_00320498((s32)D_00556620, (u8 *)e + 0x10);
+            func_00320210(D_00556620, m, D_00556620);
+            Vu0Len_0025AFA8(len, D_00556620);
+            *(f32 *)(a + 0x60) = len[0];
+            Vu0Len_0025AFA8(len, D_00556620 + 0x10);
+            *(f32 *)(a + 0x64) = len[0];
+            Vu0Len_0025AFA8(len, D_00556620 + 0x20);
+            *(f32 *)(a + 0x68) = len[0];
+        } else {
+            func_00320210(D_00556620, (u8 *)e + 0x10, D_00556620);
+            func_00320210(D_00556620, m, D_00556620);
+        }
+    } else if (e[0] & 0x100) {
+        func_00320498((s32)D_00556620, (u8 *)e + 0x10);
+    } else {
+        func_0025ACE0(a, q[0x4B]);
+    }
+    func_0025AE40(q[0x4A]);
+    func_002588F0(a);
+}
 
 typedef struct { u128 a, b, c; u128 m[4]; u128 pad[16]; u128 out; } S_0025B1F8;
 void func_0025B1F8(void) {
@@ -131331,7 +131415,7 @@ typedef struct { u8 pad[0x34]; s32 x34; u8 pad2[0xC]; u16 x44; u8 pad3[0xA]; } Q
 extern s32 D_00566790;
 extern u8 D_004859F8[];
 s32 func_0025A640(u8 *m, u8 *src, f32 a, f32 b, f32 c);
-void func_0025AFA8(void);
+void func_0025AFA8();
 void func_00258AF0(void);
 void func_0025C8C8(void);
 void func_0025AC00(void);
@@ -132310,11 +132394,19 @@ void func_0025D658(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025D6A0);
+void func_0025D6A0(u8 *a, u8 *c) {
+    a += ((s32 *)*(s32 *)(c + 0xC))[0] + 0xA0;
+    /* sd $0 in asm: exists only to reproduce the original. */
+    __asm__ volatile("sd $0, 0x0(%0)" : : "r"(a) : "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025D6B8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025D720);
+void func_0025D720(u8 *a, u8 *c) {
+    a += ((s32 *)*(s32 *)(c + 0xC))[1] + 0xA0;
+    /* sd $0 in asm: exists only to reproduce the original. */
+    __asm__ volatile("sd $0, 0x0(%0)" : : "r"(a) : "memory");
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0025D738);
 
@@ -132415,7 +132507,47 @@ void func_0025DC28(u8 *a, u8 *b, s16 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025DCE0);
+void func_0025DC28(u8 *a, u8 *b, s16 *c);
+typedef struct { s16 a; s16 b; s16 c; } R_25DCE0;
+static inline f32 rand_25DCE0(void) {
+    f32 rnd;
+    __asm__ volatile("lui $2, 0x3F80\n\tqmtc2.ni $2, $vf2\n\tlui $2, 0x3FF1\n\tori $2, $2, 0x9120\n\tqmtc2.ni $2, $vf4\n\t.word 0x4BE1043C /* vrnext.xyzw $vf1, R */\n\t.word 0x4A2408C4 /* vsubx.w $vf3, $vf1, $vf4x */\n\t.word 0x4B02086C /* vsub.x $vf1, $vf1, $vf2 */\n\tqmfc2.ni %0, $vf1\n\t.word 0x4A601C3E /* vrinit R, $vf3w */" : "=r"(rnd) : : "$2", "$3" /* $3 is unused; only to reproduce the original register allocation */);
+    return rnd;
+}
+void func_0025DCE0(u8 *obj, u8 *e, u8 *ctx) {
+    R_25DCE0 r;
+    u8 *d = obj + (**(s32 **)(ctx + 0xC) + 0xA0);
+    u8 *p;
+    u8 *tbl;
+    s32 n;
+    f32 rnd;
+
+    if (D_005568B4 == 0 && *(s16 *)(e + 4) >= 0) {
+        if (*(u16 *)(d + 2) == 0) {
+            tbl = *(u8 **)(obj + 0x90);
+            p = *(u8 **)(*(u8 **)&D_00556614 + 0x28) + *(s16 *)(e + 4) * 8;
+            if (tbl == 0) tbl = *(u8 **)(*(u8 **)(*(u8 **)&D_00556614 + 0x20) + *(s16 *)p * 32 + 0x14);
+            n = e[6];
+            switch (e[8]) {
+            case 0:
+                while (--n != -1) {
+                    if (*(u16 *)d >= *(s16 *)(p + 2)) *(u16 *)d = 0;
+                    { s32 k = (*(u16 *)d)++; r = *(R_25DCE0 *)(tbl + (*(u16 **)(p + 4))[k] * 6); }
+                    func_0025DC28(obj, e, (s16 *)&r);
+                }
+                break;
+            case 1:
+                while (--n != -1) {
+                    r = *(R_25DCE0 *)(tbl + (*(u16 **)(p + 4))[(s32)(rand_25DCE0() * *(s16 *)(p + 2))] * 6);
+                    func_0025DC28(obj, e, (s16 *)&r);
+                }
+                break;
+            }
+            *(u16 *)(d + 2) = e[7];
+        }
+        (*(u16 *)(d + 2))--;
+    }
+}
 
 void func_0025DF08(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
@@ -186454,9 +186586,21 @@ s32 func_00315248(void) {
     return D_005B2C6C;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00315258);
+/* .set nomove: exists only to reproduce the original unfilled delay slot / move form. */
+__asm__(".set nomove");
+void func_00315258(void) {
+    (*(volatile s64 *)&D_005B2C50)++;
+    (*(volatile s32 *)&D_005B2C40)++;
+}
+__asm__(".set move");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00315280);
+s32 func_00315280(void) {
+    s32 r = D_005B2C40;
+/* .set nomove: exists only to reproduce the original unfilled delay slot / move form. */
+    __asm__ volatile(".set nomove" : : "r"(r));
+    return r;
+}
+__asm__(".set move");
 
 extern void func_00314C88(void);
 void func_00315290(void) {
@@ -186554,7 +186698,14 @@ s32 func_00315440(s32 a) {
     return c;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00315568);
+extern s32 D_005B2C70;
+s32 func_00315568(void) {
+    s32 r = D_005B2C70;
+/* .set nomove: exists only to reproduce the original unfilled delay slot / move form. */
+    __asm__ volatile(".set nomove" : : "r"(r));
+    return r;
+}
+__asm__(".set move");
 
 s32 func_00315578(void) {
     return *(volatile s32 *)&D_005B2C60;
@@ -189472,14 +189623,19 @@ void func_0031C630(s32 a) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031C658);
+void func_0031C658(s32 v) {
+    D_004761C4 = v;
+/* .set nomove: exists only to reproduce the original unfilled delay slot / move form. */
+    __asm__ volatile(".set nomove");
+}
+__asm__(".set move");
 
 s32 func_0031C668(void) {
     return (s8)*(volatile u8 *)&D_004761C4;
 }
 
-void func_0031C680(void) {
-    func_0031C658();
+void func_0031C680(s32 a) {
+    func_0031C658(a);
 }
 
 s32 func_0031C688(void) {
@@ -189502,9 +189658,22 @@ s32 func_0031C720(void) {
     return (s8)*(volatile u8 *)&D_004761C5;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031C738);
+extern u8 D_004761C9;
+s32 func_0031C738(void) {
+    s32 r = D_004761C9;
+/* .set nomove: exists only to reproduce the original unfilled delay slot / move form. */
+    __asm__ volatile(".set nomove" : : "r"(r));
+    return r;
+}
+__asm__(".set move");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031C748);
+extern u8 D_004761C9;
+void func_0031C748(s32 v) {
+    D_004761C9 = v;
+/* .set nomove: exists only to reproduce the original unfilled delay slot / move form. */
+    __asm__ volatile(".set nomove");
+}
+__asm__(".set move");
 
 s32 func_0031C758(void) {
     return 1;
