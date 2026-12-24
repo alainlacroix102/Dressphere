@@ -50968,7 +50968,14 @@ s32 func_001818E8(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00181930);
+void func_00181930(s32 a) {
+    while (func_0031D430(0) == a) {
+    }
+    *(volatile s32 *)&D_004973FC = 1;
+    D_004974D4 = 0;
+    *(volatile s32 *)&D_00497400 = 0;
+    D_00497494 = 0;
+}
 
 void func_00181970(void) {
     D_004973FC = 0;
@@ -108888,9 +108895,25 @@ void func_00223190(s32 a0) {
     p[0x20] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00223308);
+void func_00223308(void) {
+    D_0053D1A4--;
+    switch (D_0053D180[D_0053D1A4][0x21]) {
+    case 0:
+    case 1:
+        func_0022AB00();
+        break;
+    case 10:
+    case 20:
+        func_0022AE58(*(u16 *)(D_0053D180[D_0053D1A4 - 1] + 0x24));
+        break;
+    case 25:
+        break;
+    default:
+        func_0022AB00();
+        break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00223384);
 
 void func_00223390(s32 a) {
     u8 *p;
@@ -148316,7 +148339,12 @@ void func_0028E1C8(u8 *a0, u8 *a1, u8 *a2) {
     *(s16 *)(s + 6) = v;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0028E380);
+void func_0028E380(u8 *a, u8 *b) {
+    u8 *p = a + (**(s32 **)(b + 0xC) + 0xA0);
+    /* steering: plain s64 store is scheduled after the float setup */
+    __asm__ volatile("sd $0, %0" : "=m"(*(s64 *)p));
+    *(f32 *)(p + 0x14) = *(f32 *)(p + 0x18) = *(f32 *)(p + 0x1C) = *(f32 *)(p + 0x20) = *(f32 *)(p + 8) = *(f32 *)(p + 0xC) = *(f32 *)(p + 0x10) = 0.0f;
+}
 
 void func_0028E3B8(u8 *a0, u8 *a1, u8 *a2) {
     u8 *q;
@@ -164252,7 +164280,19 @@ ok:
     D_00405174 = m;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BB7B8);
+extern u8 D_00488858[];
+
+void func_002BB7B8(s32 v) {
+    s32 n = D_00405300;
+    if (n > 0 && D_00588790[n - 1] - D_00588790[n] == v) {
+        D_00405300 = n - 1;
+        return;
+    }
+    /* saves $ra to the scratchpad (original error-report macro); trailing nop as in the original */
+    __asm__ volatile("sw $31, 0(%0)\n\tnop" : : "r"(0x70003F00));
+    func_0034B160(D_00488858);
+    *(s32 *)0 = 0;
+}
 
 s32 func_002BB838(s32 a) {
     return D_00588790[D_00405300 + 1] < (s32)(D_00588540 + a) ? -1 : 0;
@@ -164320,7 +164360,28 @@ s32 func_002BBA88(s32 a) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BBB00);
+static inline s32 rands(s32 n) {
+    s64 r;
+    __asm__ __volatile__(
+        "qmtc2.ni %1, $vf30\n\t"
+        "lui $3, 0x4000\n\t"
+        "lui $4, 0x4040\n\t"
+        "lui $5, 0x3FF1\n\t"
+        "ori $5, $5, 0x9120\n\t"
+        ".word 0x4BFF043C\n\t.word 0x4BFEF13C\n\t"
+        "qmtc2.ni $3, $vf29\n\t"
+        "qmtc2.ni $4, $vf28\n\t"
+        "qmtc2.ni $5, $vf27\n\t"
+        ".word 0x4B1DFFEA\n\t.word 0x4A3BFE44\n\t.word 0x4B1CFFEC\n\t.word 0x4B1EFFAA\n\t.word 0x4B1EF17C\n\t"
+        "qmfc2.ni %0, $vf30\n\t"
+        ".word 0x4A60CC3E"
+        : "=&r"(r) : "r"(n) : "$2", "$3", "$4", "$5");
+    /* steering: sign-extend in place and keep $2/$6 busy, as in the original */
+    { s32 x = r; __asm__("" : : : "$2", "$6"); return x; }
+}
+s32 func_002BBB00(s32 n) {
+    return rands(n);
+}
 
 static inline s32 rand0(s32 n) {
     s32 r;
@@ -164388,7 +164449,44 @@ f32 func_002BBBE8(f32 x) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BBC28);
+/* hand-written as a whole: fixed $2-$5/$f0-$f2, no c.lt.s hazard nop */
+f32 func_002BBC28(f32 a, f32 b) {
+    f32 r;
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "mtc1 $0, $f0\n\t"
+        "lui $2, (0x3F800000 >> 16)\n\t"
+        "mtc1 $2, $f1\n\t"
+        "sub.s $f1, $f1, $f13\n\t"
+        "lui $3, (0x40000000 >> 16)\n\t"
+        "lui $4, (0x40400000 >> 16)\n\t"
+        "lui $5, (0x3FF19120 >> 16)\n\t"
+        "ori $5, $5, (0x3FF19120 & 0xFFFF)\n\t"
+        ".word 0x4BFF043C\n\t" /* vrnext.xyzw $vf31, R */
+        "qmtc2.ni $3, $vf29\n\t"
+        "qmtc2.ni $4, $vf28\n\t"
+        "qmtc2.ni $5, $vf27\n\t"
+        ".word 0x4B1DFFEA\n\t" /* vmul.x $vf31, $vf31, $vf29 */
+        ".word 0x4A3BFE44\n\t" /* vsubx.w $vf25, $vf31, $vf27x */
+        ".word 0x4B1CFFEC\n\t" /* vsub.x $vf31, $vf31, $vf28 */
+        "qmfc2.ni $2, $vf31\n\t"
+        "mtc1 $2, $f2\n\t"
+        ".set noreorder\n\t"
+        "c.lt.s $f2, $f0\n\t"
+        "bc1t 1f\n\t"
+        "mul.s $f1, $f1, $f2\n\t"
+        "add.s $f0, $f1, $f13\n\t"
+        "b 2f\n\t"
+        "nop\n"
+        "1:\n\t"
+        "sub.s $f0, $f1, $f13\n"
+        "2:\n\t"
+        "mul.s $f0, $f0, $f12\n\t"
+        ".word 0x4A60CC3E\n\t" /* vrinit R, $vf25w */
+        ".set reorder"
+        : "=f"(r) : : "$2", "$3", "$4", "$5", "$f1", "$f2");
+    return r;
+}
 
 void func_002BBC98(u8 *o, s32 a, s32 b, s32 c) {
     u16 x = a;
@@ -165693,7 +165791,18 @@ void func_002BDEE0(void *m) {
     ((s32 *)m)[0] = one;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BDF08);
+typedef struct { u128 q[4]; } M2BD;
+
+void func_002BDF08(u8 *m, f32 s) {
+    s32 one = 0x3F800000;
+    __asm__ volatile("sq $0, 0x0(%1)\n\tsq $0, 0x10(%1)\n\tsq $0, 0x20(%1)\n\tsq $0, 0x30(%1)" : "=m"(*(M2BD *)m) : "r"(m));
+    ((f32 *)m)[5] = s;
+    ((f32 *)m)[10] = s;
+    ((s32 *)m)[15] = one;
+    ((f32 *)m)[0] = s;
+    /* steering: keeps `one` live so the 0x3C store is not hoisted */
+    __asm__("" : : "r"(one));
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BDF30);
 
@@ -193180,7 +193289,14 @@ void func_0031F648(s32 on) {
     __asm__ volatile("ctc2.ni %0, $vi28" : : "r"(r));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F678);
+// only diff: hazard nop gas inserts after cfc2 (needs fix_cc_asm rule)
+
+u32 func_0031F678(void) {
+    u32 r;
+
+    __asm__ volatile(".set noreorder\n\tcfc2.ni %0, $vi28\n\t.set noreorder" : "=r"(r)); /* noreorder again: fix_cc_asm resets it; no hazard nop before the srl */
+    return (r >> 10) & 1;
+}
 
 s32 func_0031F688(void) {
     u32 f;
