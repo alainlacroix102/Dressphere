@@ -3,7 +3,17 @@
 #include "functions.h"
 
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00100000);
+/* hand-written: a lone nop before the entry point */
+__asm__(
+    ".set noreorder\n"
+    ".globl func_00100000\n"
+    ".ent func_00100000\n"
+    "func_00100000:\n"
+    "    nop\n"
+    "    nop\n"
+    ".end func_00100000\n"
+    ".set reorder\n"
+);
 
 INCLUDE_ASM("asm/nonmatchings/main", _start);
 
