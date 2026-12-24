@@ -137883,7 +137883,126 @@ void func_002683F0(u8 *arg0, u8 *arg1) {
 void func_00268418(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00268420);
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; s32 x10; s32 y14; u8 col[4]; s32 f1C; f32 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; s32 f44; u8 pad48[0x28]; } Spr_00268420;
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_00268420;
+typedef struct { u8 pad[0x20]; SprEnt_00268420 *e; } SprTab_00268420;
+static inline void ColorMul_00268420(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+static inline void Vu0Unit_00268420(f32 *d) {
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(d) : "memory");
+}
+static inline f32 Vu0Len_00268420(u8 *v, f32 *t) {
+    __asm__("lqc2 $vf10, 0x0(%0)\n\t.word 0x4BCA52AA\n\t.word 0x4BC9533C\n\t.word 0x4A894A40\n\t.word 0x4A494A41\n\t.word 0x4B0903BD\n\tvwaitq\n\t.word 0x4B0002A0\n\tsqc2 $vf10, 0x0(%1)" : : "r"(v), "r"(t) : "$2"); /* "$2" clobber only reproduces the original registers */
+    return t[0];
+}
+extern void func_002682E8();
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+
+void func_00268420(u8 *o, u8 *item, u8 *c) {
+    Spr_00268420 pk;
+    f32 a[4];
+    f32 b[4];
+    f32 s[4];
+    f32 m1[16];
+    f32 m2[16];
+    f32 tmp[4];
+    f32 m3[16];
+    f32 m4[16];
+    u8 *q = o + ((*(s32 **)(c + 0xC))[2] + 0xA0);
+    u8 *tex;
+    u8 *tex2;
+
+    if (*(s32 *)(item + 4) == 0xFFFF) return;
+    tex = ((SprTab_00268420 *)D_00556614)->e[*(s32 *)(item + 4)].tex;
+    if (tex == 0) return;
+    if (*(s32 *)(q + 0x88) == 0) ((void (*)(u8 *, u8 *))func_002682E8)(item, q);
+    if (D_005568B4 == 0) {
+        if (q[0x8F] == 0) {
+            if (*(s32 *)item == *(s32 *)(o + 0xC)) {
+                *(f32 *)(q + 0x70) += *(f32 *)(item + 0x8);
+                *(f32 *)(q + 0x74) += *(f32 *)(item + 0xC);
+                *(f32 *)(q + 0x78) += *(f32 *)(item + 0x10);
+                *(f32 *)(q + 0x7C) += *(f32 *)(item + 0x14);
+                *(f32 *)(q + 0x80) += *(f32 *)(item + 0x18);
+                *(f32 *)(q + 0x84) += *(f32 *)(item + 0x1C);
+            }
+            *(f32 *)(q + 0x74) += *(f32 *)(q + 0x78);
+            *(f32 *)(q + 0x80) += *(f32 *)(q + 0x84);
+            *(f32 *)(q + 0x70) += *(f32 *)(q + 0x74);
+            *(f32 *)(q + 0x7C) += *(f32 *)(q + 0x80);
+        } else {
+            *(f32 *)(q + 0x70) += *(f32 *)(q + 0x60);
+            *(f32 *)(q + 0x7C) += *(f32 *)(q + 0x64);
+        }
+        *(f32 *)(q + 0x70) = func_00338E78(((s64 (*)(s64, double))func_0032C548)(func_0033A1C8(*(f32 *)(q + 0x70)), 32768.0));
+        *(f32 *)(q + 0x7C) = func_00338E78(((s64 (*)(s64, double))func_0032C548)(func_0033A1C8(*(f32 *)(q + 0x7C)), 32768.0));
+        if (item[0x21] != 0) {
+            q[0x8C]++;
+            if (q[0x8C] >= item[0x21]) {
+                tex2 = (u8 *)func_001AC5A8(item[0x20]);
+                if (tex2 != 0) {
+                    q[0x8D]++;
+                    q[0x8C] = 0;
+                    if (q[0x8D] >= q[0x8E]) q[0x8D] = 0;
+                    ((void (*)(u8 *, s32))func_001AC5D0)(tex2, q[0x8D]);
+                }
+            }
+        }
+    }
+    a[0] = *(f32 *)(q + 0x50) * 651.898620f;
+    a[1] = *(f32 *)(q + 0x54) * 651.898620f;
+    a[2] = *(f32 *)(q + 0x58) * 651.898620f;
+    a[3] = 0;
+    Vu0Unit_00268420(b);
+    s[0] = Vu0Len_00268420(o + 0x10, tmp);
+    s[1] = Vu0Len_00268420(o + 0x20, tmp);
+    s[2] = Vu0Len_00268420(o + 0x30, tmp);
+    s[3] = 1.0f;
+    func_00320500(m1);
+    {
+        s32 off = (*(s32 **)(c + 0xC))[0] + 0xA0;
+        u8 *col = o + off;
+        ColorMul_00268420(pk.col, col, D_00556610 + 0xD0);
+    }
+    if (pk.col[3] == 0) return;
+    pk.f0 = 0;
+    if (item[0x29] & 2) pk.f0 = 4;
+    else if (item[0x29] & 1) pk.f0 = 0x80;
+    if (item[0x24] != 0) pk.f0 |= 0x10;
+    if (item[0x25] != 0) pk.f0 = (pk.f0 & ~0x10) | 0x2000;
+    if (item[0x26] != 0) pk.f0 |= 0x200;
+    if (item[0x27] != 0) pk.f0 |= 8;
+    if (item[0x28] == 0) pk.f0 |= 0x20;
+    pk.f4 = D_003543C8;
+    if (item[0x22] == 0xFF) pk.x8 = *(u16 *)(tex + 0x16);
+    else pk.x8 = *(u16 *)(item + 0x22);
+    pk.x10 = (s32)(*(f32 *)(q + 0x70) * 65536.0f);
+    pk.xA = 0;
+    pk.y14 = (s32)(*(f32 *)(q + 0x7C) * 65536.0f);
+    pk.fC = 0;
+    pk.f1C = 0;
+    pk.f20 = m3;
+    pk.f44 = 0;
+    pk.f24 = D_00556860;
+    pk.f28 = D_00556820;
+    pk.f2C = o + 0x10;
+    pk.f30 = m4;
+    pk.f38 = *(s32 *)(o + 0x90);
+    pk.f3C = *(s32 *)(o + 0x94);
+    pk.f40 = 0;
+    func_00320320(m2, D_00556660);
+    m1[12] = m2[12] + *(f32 *)(q + 0x40);
+    m1[13] = m2[13] + *(f32 *)(q + 0x44);
+    m1[14] = m2[14] + *(f32 *)(q + 0x48);
+    ((void (*)(u8 *, f32 *, f32 *, f32 *))func_002BDBC0)(q, m1, a, b);
+    func_00320210(m4, q, o + 0x10);
+    func_00320210(m4, D_00556660, m4);
+    func_00320210(m3, D_00556760, m4);
+    pk.f34 = D_005568C8;
+    D_005568C8 = func_002C0D18((s32)tex, &pk);
+}
 
 s32 func_00268988(u8 *a, u8 *b, u8 *c) {
     u8 *e = a + (**(s32 **)(c + 0xC) + 0xA0);
@@ -148871,7 +148990,83 @@ void func_0028A698(s32 a0, u8 *a1, u8 *a2, s32 a3, u8 *p, u8 *q, u8 *r) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0028B620);
+#define F(b, o) (*(f32 *)((b) + (o)))
+#define I(b, o) (*(s32 *)((b) + (o)))
+
+typedef struct { u8 pad0[0x48]; s32 pos[3]; s32 vel[3]; u8 pad60[0xC]; f32 rot[3]; f32 rotv[3]; } P_0028B620;
+
+static inline void Vu0Move_0028B620(f32 *d, f32 *v, f32 *s, f32 *w, f32 *t) {
+    __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x0(%1)\n\tlw $8, 0x0(%2)\n\tqmtc2 $8, $vf3\n\tlqc2 $vf4, 0x0(%3)\n\tlw $9, 0x0(%4)\n\tqmtc2 $9, $vf5\n\t.word 0x4BC31098\n\t.word 0x4BC52118\n\t.word 0x4BC20868\n\t.word 0x4BC40868\n\tsqc2 $vf1, 0x0(%0)" : : "r"(d), "r"(v), "r"(s), "r"(w), "r"(t) : "$8", "$9", "memory");
+}
+
+void func_0028B620(u8 *o, u8 *a, u8 *p, s32 a3, u8 *r) {
+    s32 c = (s16)*(u16 *)((u8 *)a3 + 6) >> 7;
+    s32 i;
+
+    if (r) {
+        f32 *v = (f32 *)r;
+        f32 x = v[4], y = v[5], z = v[6], w = v[7];
+        v[0] += x;
+        v[1] += y;
+        v[2] += z;
+        v[3] += w;
+        c += (s32)v[3];
+        if (c >= 0x100) c = 0xFF;
+        v[4] = x + F(a, 0x3C);
+        v[5] = y + F(a, 0x40);
+        v[6] = z + F(a, 0x44);
+        v[7] = w + F(a, 0x48);
+    }
+    for (i = 0; i < 3; i++) {
+        ((P_0028B620 *)p)->pos[i] += ((P_0028B620 *)p)->vel[i];
+    }
+    if (a[0x143] & 0x10) {
+        I(p, 0x54) += I(a, 0x70) + I(p, 0x60);
+        I(p, 0x58) += I(a, 0x74) + I(p, 0x64);
+        I(p, 0x5C) += I(a, 0x78) + I(p, 0x68);
+    } else {
+        I(p, 0x54) += I(a, 0x70);
+        I(p, 0x58) += I(a, 0x74);
+        I(p, 0x5C) += I(a, 0x78);
+    }
+    for (i = 0; i < 3; i++) {
+        while (((P_0028B620 *)p)->pos[i] > 0x7FFF) ((P_0028B620 *)p)->pos[i] -= 0x10000;
+    }
+    for (i = 0; i < 3; i++) {
+        ((P_0028B620 *)p)->rot[i] += ((P_0028B620 *)p)->rotv[i];
+    }
+    if (a[0x142] & 0x10) {
+        F(p, 0x78) += F(a, 0xB0) + F(p, 0x84);
+        F(p, 0x7C) += F(a, 0xB4) + F(p, 0x88);
+        F(p, 0x80) += F(a, 0xB8) + F(p, 0x8C);
+    } else {
+        F(p, 0x78) += F(a, 0xB0);
+        F(p, 0x7C) += F(a, 0xB4);
+        F(p, 0x80) += F(a, 0xB8);
+    }
+    F(p, 0x90) += F(a, 0x114);
+    if (a[0x14B] == 0) {
+        if (F(a, 0x110) > 0.0f && F(a, 0x114) < 0.0f) {
+            if (F(p, 0x90) < 0.0f) F(p, 0x90) = 0.0f;
+        } else if (F(a, 0x110) < 0.0f && F(a, 0x114) > 0.0f) {
+            if (F(p, 0x90) > 0.0f) F(p, 0x90) = 0.0f;
+        }
+    }
+    F(p, 0x94) += F(a, 0x120);
+    Vu0Move_0028B620((f32 *)(p + 0x30), (f32 *)(p + 0x10), (f32 *)(p + 0x90), (f32 *)o, (f32 *)(p + 0x94));
+    F(p, 0x98) += F(p, 0xA0);
+    F(p, 0x9C) += F(p, 0xA4);
+    F(p, 0xA0) += F(a, 0xD8);
+    F(p, 0xA4) += F(a, 0xE4);
+    if (*(u16 *)(a + 0x26)) *(u16 *)(p + 0x40) -= 1;
+    p[0xAC]++;
+    if (p[0xAD] != 0 && p[0xAD] >= p[0xAC]) {
+        F(p, 0xA8) -= (f32)c / (f32)p[0xAD];
+    }
+    if (p[0xAE] != 0 && p[0xAE] >= *(u16 *)(p + 0x40)) {
+        F(p, 0xA8) += (f32)c / (f32)a[0x29];
+    }
+}
 
 void func_0028BA70(s32 a0, u8 *a1, u8 *a2, s32 a3) {
     s32 n = *(s32 *)(a1 + 0x1C);
@@ -172393,7 +172588,33 @@ void func_002E2CE0(u8 *a, u8 *b, u8 *c, f32 x0, f32 x1) {
         : "$2", "$3", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$f0", "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E3140);
+void func_002E3140(f32 *m, void *v, f32 *p) {
+    f32 n[4];
+    f32 d, x, y, z;
+    func_003202A0((s32)n, (s32)v);
+    /* one VU0 block: scale n by 2048.0 (noreorder keeps gas from padding li.s before lqc2) */
+    __asm__ volatile(".set noreorder\n\tli.s $f0, 2048.0\n\tlqc2 $vf31, 0x0(%0)\n\tmfc1 $2, $f0\n\tqmtc2.ni $2, $vf30\n\t.word 0x4BFEFFD8 /* vmulx.xyzw $vf31, $vf31, $vf30x */\n\tsqc2 $vf31, 0x0(%0)\n\t.set reorder" : : "r"(n) : "$2", "$f0", "memory");
+    d = p[0] * n[0] + p[1] * n[1] + p[2] * n[2] + p[3];
+    x = -n[0];
+    y = -n[1];
+    z = -n[2];
+    m[0] = d - p[0] * n[0];
+    m[1] = y * p[0];
+    m[2] = z * p[0];
+    m[3] = -p[0];
+    m[4] = x * p[1];
+    m[5] = d - n[1] * p[1];
+    m[6] = z * p[1];
+    m[7] = -p[1];
+    m[8] = x * p[2];
+    m[9] = y * p[2];
+    m[10] = d - n[2] * p[2];
+    m[11] = -p[2];
+    m[12] = x * p[3];
+    m[13] = y * p[3];
+    m[14] = z * p[3];
+    m[15] = d - p[3];
+}
 
 typedef struct {
     u8 pad[0x24];

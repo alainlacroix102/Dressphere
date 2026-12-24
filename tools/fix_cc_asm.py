@@ -823,12 +823,19 @@ p.write_text("\n".join(pin_unaligned_store(p.read_text().split("\n"))))
 SHORT_LOOP_PADS = {"func_00243260": "func_00240EF8"}
 
 
+# Same padding, one nop, before a short inner loop's conditional branch (delay slot empty).
+SHORT_LOOP_PAD1 = {"func_0028B620"}
+
+
 def short_loop_pads(lines):
     out, cur, after_call = [], None, False
     for i, l in enumerate(lines):
         m = re.match(r"\s*\.ent\s+(\w+)", l)
         if m:
             cur, after_call = m.group(1), False
+        if (cur in SHORT_LOOP_PAD1 and l == "\t.set\tnoreorder" and i + 3 < len(lines)
+                and re.match(r"\tbne\t\$\d+,\$0,\$L\d+$", lines[i + 2]) and lines[i + 3] == "\tnop"):
+            out += ["\t.set\tnoreorder", "\tnop", "\t.set\treorder"]
         if cur in SHORT_LOOP_PADS:
             if re.match(r"\tjal\t", l):
                 after_call = l.split("\t")[2] == SHORT_LOOP_PADS[cur]
