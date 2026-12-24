@@ -140485,7 +140485,89 @@ func_00320210(m, D_005566A0, q = a + 0x10);
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00275FC0);
+extern struct { s32 x, y; } D_00577150;
+typedef struct { u64 x0 : 11; u64 p0 : 5; u64 x1 : 11; u64 p1 : 5; u64 y0 : 11; u64 p2 : 5; u64 y1 : 11; u64 p3 : 5; } Sc_00275FC0;
+
+void func_00275FC0(void *a0) {
+    u8 *a = a0;
+    u64 t;
+    u64 *p = (u64 *)func_002BB5F8(0x90);
+    Sc_00275FC0 *s;
+
+    p[0] = 0x4000000000000001;
+    p[1] = 0xEEEE;
+    p[2] = (*(u64 *)(a + 0x40) & 0xFFFFFFFC03FFFFFF) | 0x2A8000000;
+    p[3] = 6;
+    if (*(s32 *)(a + 0x3C) & 4) {
+        p[4] = 0x31001;
+    } else {
+        p[4] = 0x71001;
+    }
+    p[5] = 0x47;
+    p[6] = 0x44;
+    p[7] = 0x42;
+    s = (Sc_00275FC0 *)(a + 0x48);
+    p[8] = ((((((u64)s->x0 << 4) | 0xA) | (((u64)s->x1 - 1) << 14)) | ((u64)s->y0 << 24)) | (((u64)s->y1 - 1) << 34));
+    p[9] = 8;
+    p[10] = 0x302EC0000000000A;
+    p[11] = 0x412;
+    p[12] = 0x1000000000008001;
+    p[13] = 0xE;
+    ((s32 *)p)[28] = D_00577150.x;
+    ((s32 *)p)[29] = D_00577150.y;
+    p[15] = 0x47;
+    t = *(u64 *)(a + 0x50);
+    ((s32 *)p)[32] = (s32)((t & 0xFFFF) - 8);
+    ((s32 *)p)[33] = (s32)(((t >> 32) & 0xFFFF) - 8);
+    __asm__ volatile(
+        "lqc2 $vf25, 0x0(%0)\n\t"
+        "lqc2 $vf27, 0x10(%0)\n\t"
+        "lqc2 $vf29, 0x20(%0)\n\t"
+        "lqc2 $vf21, 0x30(%0)\n\t"
+        "lqc2 $vf14, 0x40(%0)\n\t"
+        "lqc2 $vf20, 0x50(%0)\n\t"
+        "lqc2 $vf9, 0x60(%0)\n\t"
+        "lqc2 $vf3, 0x70(%0)\n\t"
+        "lqc2 $vf2, 0x0(%2)\n\t"
+        "lqc2 $vf31, 0x10(%2)\n\t"
+        ".word 0x4A9F00A8 /* vadd.y $vf2, $vf0, $vf31 */\n\t"
+        "lui $2, 0x3A80\n\t"
+        "qmtc2.ni $2, $vf24\n\t"
+        "lqc2 $vf4, 0x0(%1)\n\t"
+        "lqc2 $vf5, 0x10(%1)\n\t"
+        "lqc2 $vf6, 0x20(%1)\n\t"
+        "lqc2 $vf7, 0x30(%1)\n\t"
+        "lqc2 $vf11, 0x80(%0)\n\t"
+        ".word 0x4BEB593D /* vitof4.xyzw $vf11, $vf11 */\n\t"
+        "lqc2 $vf31, 0x50(%3)\n\t"
+        ".word 0x4B0F033C /* vmove.x $vf15, $vf0 */\n\t"
+        ".word 0x4A9F03C3 /* vaddw.y $vf15, $vf0, $vf31w */\n\t"
+        ".word 0x4B1F0442 /* vaddz.x $vf17, $vf0, $vf31z */\n\t"
+        ".word 0x4A91033C /* vmove.y $vf17, $vf0 */\n\t"
+        "lui $2, 0x3F35\n\t"
+        "ori $2, $2, 0x04F3\n\t"
+        "dsll $2, $2, 16\n\t"
+        "ori $2, $2, 0x3F35\n\t"
+        "dsll $2, $2, 16\n\t"
+        "ori $2, $2, 0x4F3\n\t"
+        "qmtc2.ni $2, $vf16\n\t"
+        ".word 0x4B82842A /* vmul.xy $vf16, $vf16, $vf2 */\n\t"
+        "lqc2 $vf1, 0x30(%3)\n\t"
+        ".word 0x4B81106A /* vmul.xy $vf1, $vf2, $vf1 */\n\t"
+        ".word 0x4B81149A /* vmulz.xy $vf18, $vf2, $vf1z */\n\t"
+        ".word 0x4B8184DA /* vmulz.xy $vf19, $vf16, $vf1z */\n\t"
+        ".word 0x4B11842A /* vmul.x $vf16, $vf16, $vf17 */\n\t"
+        ".word 0x4A8F842A /* vmul.y $vf16, $vf16, $vf15 */\n\t"
+        ".word 0x4A827BEA /* vmul.y $vf15, $vf15, $vf2 */\n\t"
+        ".word 0x4B028C6A /* vmul.x $vf17, $vf17, $vf2 */\n\t"
+        "lui $2, 0x4580\n\t"
+        "qmtc2.ni $2, $vf28\n\t"
+        ".word 0x4A9C0700 /* vaddx.y $vf28, $vf0, $vf28x */\n\t"
+        ".word 0x4A400683 /* vaddw.z $vf26, $vf0, $vf0w */\n\t"
+        ".word 0x4A200787 /* vsubw.w $vf30, $vf0, $vf0w */\n\t"
+        : : "r"(p), "r"(*(u8 **)(a + 0x28)), "r"(*(u8 **)(a + 0x20)), "r"(a) : "$2", "memory");
+    func_002BB730(0x90);
+}
 
 extern f32 D_00556AF0[];
 
