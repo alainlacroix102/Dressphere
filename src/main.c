@@ -12020,7 +12020,36 @@ s32 func_00121D70(void) {
     return D_0049B0CE;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00121D80);
+/* alias: src/main.c declares this later with another type */
+extern u8 t_0049B0C8 __asm__("D_0049B0C8");
+
+void func_00121D80(s32 vol, s32 time) {
+    /* pins and empty asm only reproduce register allocation */
+    u8 *p = &t_0049B0C8;
+    register s32 cur asm("$3");
+    s16 v;
+    register s32 q asm("$2");
+    s32 d;
+    p[0] = 0;
+    D_0049B118 |= 1;
+    *(s16 *)(p + 4) = time;
+    if (time != 0) {
+        cur = *(s16 *)(p + 6);
+        v = (s16)vol;
+        *(s16 *)(p + 8) = vol;
+        d = cur - v;
+        vol = cur;
+        if (d >= 0) q = d / time;
+        else q = (v - cur) / time;
+        __asm__("" : "+r"(q));
+        time = q;
+        *(s16 *)(p + 0xA) = time;
+        if ((s16)time == 0) *(s16 *)(p + 0xA) = 1;
+    } else {
+        *(s16 *)(p + 6) = vol;
+    }
+    if ((s16)vol != 0 && *(s16 *)(p + 4) == 0) *(s16 *)(p + 4) = 1;
+}
 
 void func_00121E30(s32 a, s32 b, s32 c, s32 d) {
     u8 *p = &D_0049B0F8;
@@ -135144,7 +135173,30 @@ void func_0025D720(u8 *a, u8 *c) {
     __asm__ volatile("sd $0, 0x0(%0)" : : "r"(a) : "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0025D738);
+static inline void paddh_0025D738(u8 *d, u8 *s) {
+    __asm__ __volatile__("ld $2, 0x0(%0)\n\tld $3, 0x0(%1)\n\tpaddh $2, $2, $3\n\tsd $2, 0x0(%0)" : : "r"(d), "r"(s) : "$2", "$3", "memory");
+}
+
+/* register pins and empty asms only steer allocation and load order */
+void func_0025D738(u8 *a, u8 *b, u8 *c) {
+    s32 *p = *(s32 **)(c + 0xC);
+    register s32 x asm("$3"), y asm("$2");
+    register u8 *d asm("$6"), *e asm("$7");
+    register s32 g asm("$4");
+     g = D_005568B4;
+    x = p[1];
+    __asm__("" : "+r"(x) : "r"(g));
+    y = p[0];
+    __asm__("" : "+r"(y) : "r"(x));
+    x += 0xA0;
+    y += 0xA0;
+    d = a + x;
+    e = a + y;
+    if (g == 0) {
+    if (*(s32 *)b == *(s32 *)(a + 0xC)) paddh_0025D738(d, b + 8);
+    paddh_0025D738(e, d);
+    }
+}
 
 void func_0025D7A0(u8 *a, u8 *c) {
     s32 off = *(s32 *)(*(u8 **)(c + 0xC) + 4);
@@ -166245,7 +166297,34 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002BA150);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BA1A0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BA1F8);
+typedef struct { u32 x0, x4, tail, pad; } Ot_002BA1F8;
+extern u8 D_00587FF0[];
+/* register pins, empty asms and volatile are steering only (allocation and schedule) */
+void func_002BA1F8(u8 *p, s32 size, s32 z, s32 unused) {
+    register s32 v asm("$3");
+    register s32 k asm("$7");
+    register s32 m asm("$3");
+    register Ot_002BA1F8 *e asm("$2");
+    register u32 t2 asm("$5");
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(p) : "memory");
+    v = z;
+    __asm__("" : "+r"(v));
+    *(u32 *)p = (size - 1) | 0x20000000;
+    __asm__ volatile("" :: "r"(p));
+    m = 0 < v;
+    k = 0xE;
+    if (!m) z = 0;
+    v = z;
+    if (v >= 0xF) v = k;
+    e = (Ot_002BA1F8 *)D_00587FF0;
+    v <<= 4;
+    e = (Ot_002BA1F8 *)(v + (u32)e);
+    t2 = e->tail;
+    *(volatile u32 *)(t2 + 4) = (u32)p;
+    __asm__ volatile("");
+    *(volatile u32 *)(p + 4) = (u32)(e + 1);
+    e->tail = (u32)p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BA250);
 
