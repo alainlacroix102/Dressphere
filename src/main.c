@@ -109036,7 +109036,18 @@ s32 func_0021E540(u8 *a) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0021E600);
+s32 func_0021E600(s32 a) {
+    s32 r = func_001CF7F8();
+    register s32 one __asm__("$3") = 1; /* pin only to reproduce the original register for the constant */
+    if (r != one) return 0;
+    {
+        s32 q = r;
+        s32 c = *(s16 *)(D_0053A630[a] + 0xB4) < 1;
+        __asm__("" : "+r"(c), "+r"(q)); /* only to keep gcc from merging the copy into the conditional move */
+        if (c) q = 0;
+        return q;
+    }
+}
 
 void func_0021E658(void) {
     func_0033EBE0((s32)D_0037BAF0, 0, 0x1E);
@@ -147940,7 +147951,51 @@ void func_00280E58(u8 *o, u8 *item, u8 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00281008);
+/* stores ordered to reproduce the original schedule */
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; u64 f10; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_28F628_00281008;
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_00281008;
+typedef struct { u8 pad[0x20]; SprEnt_00281008 *e; } SprTab_00281008;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+static inline void ColorMul_00281008(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+void func_00281008(u8 *o, u8 *item, u8 *c) {
+    Spr_28F628_00281008 s;
+    u8 *tex;
+    s32 k;
+    u8 *p;
+    if (*(s32 *)(item + 4) == 0xFFFF) return;
+    { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = o + off; s.col[3] = (*(s16 *)(col + 6) * *(u16 *)(D_00556610 + 0xD6)) >> 19; ColorMul_00281008(s.col, col, D_00556610 + 0xD0); }
+    if (s.col[3] == 0) return;
+    { SprEnt_00281008 *e = &((SprTab_00281008 *)D_00556614)->e[*(s32 *)(item + 4)]; k = item[0xA]; s.f0 = 0; tex = e->tex; }
+    if (k & 2) {
+        s.f0 = 4;
+        if (!(*(s32 *)tex & 1)) s.f0 = 0xC;
+    } else {
+        if (k & 1) s.f0 = 0x80;
+        if (!(*(s32 *)tex & 1)) s.f0 |= 8;
+    }
+    if (!(*(s32 *)tex & 2)) s.f0 |= 0x10;
+    s.xA = 0;
+    s.x8 = *(u16 *)(item + 8);
+    s.f1C = *(s32 *)(D_00556610 + 0xD8);
+    s.fC = 0;
+    s.f10 = 0;
+    s.f40 = 0;
+    s.f38 = *(s32 *)(o + 0x90);
+    s.f3C = *(s32 *)(o + 0x94);
+    p = o + 0x50;
+    s.f44 = p;
+    s.f4 = D_003543C8;
+    s.f20 = p;
+    s.f24 = D_00556860;
+    s.f28 = D_00556820;
+    s.f2C = o + 0x10;
+    s.f34 = D_005568C8;
+    D_005568C8 = func_002C0D18((s32)tex, &s);
+}
 
 void func_002811B8(u8 *arg0, u8 *arg1) {
     f32 z = 0.0f;
