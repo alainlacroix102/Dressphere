@@ -60861,7 +60861,208 @@ s32 func_00198F90(u8 *a, s32 b, s32 c) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00199020);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001991F8);
+typedef struct { s32 x0; u8 pad4[0x18]; } WS_00199370;
+typedef struct { u32 flags; s32 cur; u8 pad8[0x20]; WS_00199370 sub[63]; u8 pad[0x14]; } WG_00199370;
+typedef struct { u8 pad[0xB40]; u32 n; s32 x; union { u8 *tbl; f32 f; } u; u8 pad2[0x1588 - 0xB4C]; u32 active; u8 pad3[0x2090 - 0x158C]; u8 *anim[64]; u32 cnt[64]; u8 pad4[0x2490 - 0x2290]; u32 n2; WG_00199370 grp[1]; } W_00199370;
+void func_00198260(f32 *, f32 *, f32 *, f32 *, f32 *, f32);
+void func_00198300(f32 *, f32 *, f32 *, f32 *, f32 *, f32);
+void func_00199020(u8 *, u8 *, u32);
+
+typedef struct { u16 x0; u16 x2; u16 x4; u16 x6; u16 x8; u16 xA; u8 *xC; s32 x10; u32 x14; u32 x18; s32 x1C; s32 x20; u8 * x24; } E_00199370;
+void func_001991F8(u8 *a, E_00199370 *e, u32 t) {
+    u8 *p;
+    u32 s;
+    u32 n;
+    if (func_00100AA0() != 0 || (*(s32 *)(a + 0x27EA0) & 0x4000000)) {
+        e->x14 += t - e->x18;
+        e->x18 = t;
+        return;
+    }
+    s = e->x14;
+    if (t < s) {
+        e->x14 = t;
+        s = t;
+    }
+    p = ((W_00199370 *)(a + 0x28000))->anim[e->x8];
+    p += e->xA * 32;
+    e->x18 = t;
+    while (*(u32 *)(p + 4) * 2 + e->x14 <= t) {
+        if (++e->xA < ((W_00199370 *)(a + 0x28000))->cnt[e->x8]) {
+            e->x14 = *(u32 *)(p + 4) * 2 + e->x14; e->x18 = t;
+        } else {
+            if (e->x2 != 0) {
+                e->x14 = t;
+                e->x18 = t;
+                e->x0 = 0;
+                e->x8 = 0;
+                e->xA = 0;
+                e->x6 = 0;
+                e->x24 = 0;
+                ((W_00199370 *)(a + 0x28000))->active--;
+                return;
+            }
+            e->x14 = *(u32 *)(p + 4) * 2 + e->x14; e->x18 = t; e->xA = 0;
+        }
+    }
+}
+
+typedef struct { u8 pad[0x60]; f32 v60[4]; u8 pad2[0x50]; } E_t_001991F8;
+void func_00199370(void *arg) {
+    u8 *a = arg;
+    S64x8 m0;
+    S64x8 m1;
+    S64x8 m2;
+    f32 v0[4];
+    S64x8 m3;
+    f32 v1[4];
+    S64x8 m4;
+    f32 v2[4];
+    f32 pad[16];
+    f32 w[4];
+    s32 pad1;
+    s32 i;
+    u32 now;
+    u8 *e;
+    u8 *p;
+    u8 *q;
+    u8 *k;
+    f32 *t;
+    u8 *d;
+    f32 r;
+    f32 s;
+    s32 j;
+    s32 x;
+    s32 z;
+    s32 y;
+    /* the dead initialisers and pad1 only reproduce the original's stack slot order */
+    q = 0;
+    k = 0;
+    t = 0;
+    d = 0;
+    y = D_00518598;
+    *(s32 *)(a + 0x46EAC) = *(s32 *)(a + 0x46EA8);
+    if (y == 0) now = func_00185538();
+    else now = func_00185528();
+    {
+        /* steering: register pin, only to reproduce the original's register choice in this empty loop */
+        register u32 nn asm("$3");
+        for (i = 0; nn = ((W_00199370 *)(a + 0x28000))->n, i < nn; i++);
+    }
+    for (i = 0; i < 64; i++) {
+        e = a + 0x2958C + i * 0x28;
+        if (!(*(u16 *)e & 1)) continue;
+        p = (u8 *)&pad1;
+        p = *(u8 **)(e + 0x24);
+        k = p;
+        if (p != 0) {
+            r = (f32)(*(u32 *)(e + 0x18) - *(u32 *)(e + 0x14)) / (f32)*(u32 *)(p + 4);
+            if (1.0f < r) r = 1.0f;
+        }
+        if (*(u16 *)(e + 4) == 3 && p != 0) {
+            z = 0;
+            x = 0;
+            p = k;
+        }
+        switch (*(u16 *)(e + 4)) {
+        case 4:
+            func_00109E98(*(u8 **)(e + 0xC), *(s32 *)(e + 0x10), &m0);
+            func_00320500(&m1);
+            s = 1.0f / func_0011AAD8(*(u8 **)(e + 0xC)) * 100.0f;
+            ((f32 *)&m1)[10] = s;
+            ((f32 *)&m1)[5] = s;
+            ((f32 *)&m1)[0] = s;
+            func_00320210(&m0, &m0, &m1);
+            *(S64x8 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x10) = m0;
+            break;
+        case 5:
+            if (*(u16 *)(e + 6) >= ((W_00199370 *)(a + 0x28000))->n) break;
+            q = ((W_00199370 *)(a + 0x28000))->anim[*(u16 *)(e + 8)] + *(u16 *)(e + 0xA) * 32;
+            func_00320500(&m2);
+            t = (f32 *)(q + 0x14);
+            v0[3] = 1.0f;
+            for (j = 0; j < 3; j++) v0[j] = ((f32 *)(q + 8))[j];
+            ((s32 (*)(s32, f32 *, u32))func_00198918)((s32)&m2, v0, *(u16 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x86));
+            for (j = 0; j < 3; j++) v0[j] = t[j] + ((E_t_001991F8 *)((W_00199370 *)(a + 0x28000))->u.tbl)[*(u16 *)(e + 6)].v60[j];
+            func_00320458((s32)&m2, (s32)&m2, (s32)v0);
+            *(S64x8 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x10) = m2;
+            func_001991F8(a, (E_00199370 *)e, now);
+            break;
+        case 0:
+            if (*(u16 *)(e + 6) >= ((W_00199370 *)(a + 0x28000))->n) break;
+            switch (*(u16 *)(p + 2)) {
+            case 0:
+                ((void (*)(f32, f32 *, f32 *, f32 *))func_001983B0)(r, (f32 *)(k + 0x30), (f32 *)(k + 0x40), v1);
+                break;
+            case 1:
+                ((void (*)(f32, f32 *, f32 *, f32 *, f32 *, f32 *))func_00198260)(r, (f32 *)(k + 0x30), (f32 *)(k + 0x40), (f32 *)(k + 0x10), (f32 *)(k + 0x20), v1);
+                break;
+            case 2:
+                func_00320488(v1, k + 0x40);
+                break;
+            }
+            v1[3] = 1.0f;
+            func_00320488((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x60, v1);
+            func_00320500(&m3);
+            ((s32 (*)(s32, f32 *, u32))func_00198918)((s32)&m3, (f32 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x50), *(u16 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x86));
+            func_00320458((s32)&m3, (s32)&m3, (s32)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x60));
+            *(S64x8 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x10) = m3;
+            func_00199020(a, e, now);
+            break;
+        case 1:
+            if (*(u16 *)(e + 6) >= ((W_00199370 *)(a + 0x28000))->n) break;
+            switch (*(u16 *)(p + 2)) {
+            case 0:
+                ((void (*)(f32, f32 *, f32 *, f32 *))func_001983B0)(r, (f32 *)(k + 0x30), (f32 *)(k + 0x40), v2);
+                break;
+            case 1:
+                ((void (*)(f32, f32 *, f32 *, f32 *, f32 *, f32 *))func_00198260)(r, (f32 *)(k + 0x30), (f32 *)(k + 0x40), (f32 *)(k + 0x10), (f32 *)(k + 0x20), v2);
+                break;
+            case 2:
+                func_00320488(v2, k + 0x40);
+                break;
+            }
+            v2[3] = 1.0f;
+            func_00320488((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x50, v2);
+            func_00198430((f32 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x50));
+            func_00320500(&m4);
+            ((s32 (*)(s32, f32 *, u32))func_00198918)((s32)&m4, (f32 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x50), *(u16 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x86));
+            func_00320458((s32)&m4, (s32)&m4, (s32)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x60));
+            *(S64x8 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x10) = m4;
+            func_00199020(a, e, now);
+            break;
+        case 2:
+            if (*(u16 *)(e + 6) >= ((W_00199370 *)(a + 0x28000))->n) break;
+            switch (*(u16 *)(p + 2)) {
+            case 0:
+                func_001983F0((f32 *)(k + 0x30), (f32 *)(k + 0x40), w, r);
+                break;
+            case 1:
+                ((void (*)(f32, f32 *, f32 *, f32 *, f32 *, f32 *))func_00198300)(r, (f32 *)(k + 0x30), (f32 *)(k + 0x40), (f32 *)(k + 0x10), (f32 *)(k + 0x20), w);
+                break;
+            case 2:
+                func_00320488(w, k + 0x40);
+                break;
+            }
+            *(f32 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0x9C) = w[0];
+            *(f32 *)((((W_00199370 *)(a + 0x28000))->u.tbl + *(u16 *)(e + 6) * 0xC0) + 0xA0) = w[1];
+            func_00199020(a, e, now);
+            break;
+        case 3:
+            if (*(u16 *)(e + 6) >= ((W_00199370 *)(a + 0x28000))->n2) break;
+            if (z == 0) {
+                x = (s32)*(f32 *)(p + 0x40);
+                if (((W_00199370 *)(a + 0x28000))->grp[*(u16 *)(e + 6)].sub[x].x0 != 0) {
+                    ((W_00199370 *)(a + 0x28000))->grp[*(u16 *)(e + 6)].flags |= 1;
+                    ((W_00199370 *)(a + 0x28000))->grp[*(u16 *)(e + 6)].cur = x;
+                }
+            }
+            func_00199020(a, e, now);
+            break;
+        default:
+            __asm__ volatile("break 0");
+        }
+    }
+}
 
 typedef struct {
     u8 dir : 1;

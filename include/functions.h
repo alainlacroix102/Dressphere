@@ -3723,7 +3723,7 @@ void func_0018BCC8(u8 *, u8 *);
 void func_0018BF20(s32 *, s32 *);
 void func_0018BF60(s32 *, s32 *);
 void func_0018BFA0(u8 *, u8 *);
-void func_0018C108(u8 *, s32);
+s32 func_0018C108(u8 *, s32);
 void func_0018DCB8(s32);
 s32 func_0018EB38(s32);
 s32 func_0018EB60(s32);
