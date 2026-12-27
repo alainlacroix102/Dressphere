@@ -117039,7 +117039,27 @@ void func_0021F498(f32 *p) {
     func_002207C0((s32)D_00483BC8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0021F5F8);
+extern u8 *D_0053BAEC;
+extern u8 *D_0053BB08;
+extern s32 D_0053BB0C;
+typedef struct { u8 pad0[0x10]; s32 ofs[6]; u8 pad28[0xC]; u16 n[6]; } H_0021F5F8;
+
+void func_0021F5F8(s32 a) {
+    H_0021F5F8 *h = (H_0021F5F8 *)a;
+    D_0053BAEC = (u8 *)a;
+    D_0053BAF0 = (u8 *)(a + h->ofs[0]);
+    D_0053BAF4 = h->n[0];
+    D_0053BAF8 = (u8 *)(a + h->ofs[1]);
+    D_0053BB04 = h->n[1]; /* original bug: meant for D_0053BAFC, which is never set; overwritten below */
+    D_0053BB00 = (u8 *)(a + h->ofs[2]);
+    D_0053BB04 = h->n[2];
+    D_0053BB08 = (u8 *)(a + h->ofs[3]);
+    D_0053BB0C = h->n[3];
+    D_0053BB10 = (u8 *)(a + h->ofs[4]);
+    D_0053BB14 = h->n[4];
+    D_0053BB18 = (u8 *)(a + h->ofs[5]);
+    D_0053BB1C = h->n[5];
+}
 
 s32 func_0021F6E8(s32 id, s32 *a, s32 *b, s32 *c, s32 *d) {
     s16 *e;
