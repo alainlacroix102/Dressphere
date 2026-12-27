@@ -152884,7 +152884,40 @@ void func_0028F120(u8 *arg0, u8 *arg1) {
     *(s32 *)(p + 4) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0028F148);
+
+void func_0028F148(u8 *a, u8 *b, u8 *c) {
+    u64 v;
+    s32 col;
+    s32 mode;
+    u8 *p = a + (*(s32 *)(*(u8 **)(c + 0xC) + 4) + 0xA0);
+
+    if (D_005568B4 != 0) return;
+    v = *(u64 *)p;
+    if (!(v & 0xFFFFFFFFFFFFULL)) return;
+    if (!(v & 0xFFFF000000000000ULL)) return;
+    switch (b[4]) {
+    case 0:
+        mode = 0x48;
+        break;
+    case 1:
+        mode = 0x42;
+        break;
+    }
+    __asm__("psrlh %0, %1, 7\n\tppacb %0, %0, %0" : "=r"(col) : "r"(v));
+    if (b[5]) {
+        s32 k;
+        s32 h;
+
+        /* Matching only: keeps the constant loads after the branch, in the original order. */
+        __asm__ volatile("");
+        k = 0x808080;
+        __asm__("" : : "r"(k));
+        h = 0xFF000000;
+        col &= h;
+        col |= k;
+    }
+    D_005568C8 = func_002BA738(D_005568C8, col, (u8)mode, 0);
+}
 
 void func_0028F210(void) {
 }
