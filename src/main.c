@@ -145417,7 +145417,59 @@ void func_00260220(u8 *arg0, u8 *arg1) {
     *(f32 *)(p + 0x0) = z;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00260250);
+/* NOT MATCHED: 55 diff lines (tail scheduling / registers). */
+typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; union { u64 d; s32 uv[2]; } f10; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_260250;
+typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_260250;
+typedef struct { u8 pad[0x20]; SprEnt_260250 *e; } SprTab_260250;
+/* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
+static inline void ColorMul_260250(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+void func_00260250(u8 *a, u8 *o, u8 *c) {
+    Spr_260250 s;
+    u8 *tex;
+    f32 *p = (f32 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0));
+    if (D_005568B4 == 0) {
+        p[1] += p[2];
+        p[4] += p[5];
+        p[0] += p[1];
+        p[3] += p[4];
+        if (*(s32 *)o == *(s32 *)(a + 0xC)) {
+            p[0] += *(f32 *)(o + 8);
+            p[1] += *(f32 *)(o + 0xC);
+            p[2] += *(f32 *)(o + 0x10);
+            p[3] += *(f32 *)(o + 0x14);
+            p[4] += *(f32 *)(o + 0x18);
+            p[5] += *(f32 *)(o + 0x1C);
+        }
+    }
+    if (*(s32 *)(o + 4) == 0xFFFF) return;
+    { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = a + off; ColorMul_260250(s.col, col, D_00556610 + 0xD0); }
+    if (s.col[3] == 0) return;
+    { SprEnt_260250 *e = ((SprTab_260250 *)D_00556614)->e; e += *(s32 *)(o + 4); tex = e->tex; }
+    if (*(s32 *)tex & 1) s.f0 = 1;
+    else s.f0 = 0xC;
+    if (!(*(s32 *)tex & 2)) s.f0 |= 0x10;
+    s.x8 = *(u16 *)(tex + 0x16);
+    s.xA = 0;
+    s.f1C = *(s32 *)(D_00556610 + 0xD8);
+    s.f38 = *(s32 *)(a + 0x90);
+    s.f3C = *(s32 *)(a + 0x94);
+    s.f4 = D_003543C8;
+    s.f10.uv[0] = p[0] * 65536.0f;
+    s.f10.uv[1] = p[3] * 65536.0f;
+    s.f20 = a + 0x50;
+    s.f24 = D_00556860;
+    s.f28 = D_00556820;
+    s.f2C = a + 0x10;
+    s.f34 = D_005568C8;
+    s.fC = 0;
+    s.f40 = 0;
+    s.f44 = 0;
+    D_005568C8 = func_002C0D18((s32)tex, &s);
+}
 
 void func_00260470(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
@@ -222087,7 +222139,72 @@ s32 func_002DFE70(u8 *a, u8 *b, u8 *c) {
     return ret;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002DFF98);
+s32 func_002DFE70(u8 *a, u8 *b, u8 *c);
+
+static inline u128 Widen_002DFF98(s32 v) {
+    u128 q;
+    __asm__("por %0, $0, %1" : "=&r"(q) : "r"(v));
+    return q;
+}
+static inline void StoreRgba_002DFF98(u128 *d, s32 c) {
+    __asm__ volatile("pextlb %1, $0, %1\n\tpextlh %1, $0, %1\n\tsq %1, %0" : "=m"(*d) : "r"(c));
+}
+/* *d = q + (1.0f, 1.0f, 0, 0) */
+static inline void AddOne_002DFF98(u128 *d, u128 q) {
+    s64 one;
+    __asm__ volatile("pextlw %0, %2, %2\n\tqmtc2.ni %3, $vf31\n\tqmtc2.ni %0, $vf30\n\t.word 0x4BFEFFE8 /* vadd.xyzw $vf31, $vf31, $vf30 */\n\tsqc2 $vf31, %1" : "=r"(one), "=m"(*d) : "r"(0x3F800000), "r"(q));
+}
+
+/* old-style definition: func_002A5148 calls it through a prototype with promoted (s32) arguments */
+s32 func_002DFF98(pkt, sprite, x, clut, e, f, g, col, f9, f10) s32 pkt; s32 *sprite; s32 x; u16 clut; s32 e; s32 f; s32 g; s32 col; u8 f9; u8 f10; {
+    u8 *p = (u8 *)pkt;
+    u8 *b = (u8 *)sprite;
+    u8 *m = D_005770F0;
+    s32 t = b[0xA];
+    s32 u = b[0xB];
+    s32 w = t << 4;
+    s32 h = u << 4;
+    s32 px = *(s32 *)(m + 0x40);
+    s32 py = *(s32 *)(m + 0x44);
+    u128 q = Widen_002DFF98(((s32 (*)(u64, s32, s32))func_002DFE70)(*(u64 *)b, f, g));
+
+    *(u64 *)(p + 0x10) = 0xC02B400000000001;
+    *(u64 *)(p + 0x18) = 0x42412EEEEEEE;
+    *(u64 *)(p + 0x20) = (u64)(x / 32) | ((u64)(w / 64) << 16);
+    *(u64 *)(p + 0x28) = 0x4C;
+    *(u64 *)(p + 0x30) = ((s64)(w - 1) << 16) | ((s64)(h - 1) << 48);
+    *(u64 *)(p + 0x38) = 0x40;
+    *(u64 *)(p + 0x40) = clut;
+    *(u64 *)(p + 0x48) = 0x47;
+    *(u64 *)(p + 0x50) = 1;
+    *(u64 *)(p + 0x58) = 0x14;
+    *(u64 *)(p + 0x60) = 0;
+    *(u64 *)(p + 0x68) = 8;
+    p[0x70] = f9;
+    p[0x74] = f10;
+    *(u64 *)(p + 0x78) = 0x42;
+    *(u64 *)(p + 0x80) = *(u64 *)b;
+    *(u64 *)(p + 0x88) = 6;
+    *(u128 *)(p + 0x90) = q;
+    StoreRgba_002DFF98((u128 *)(p + 0xA0), col);
+    *(s32 *)(p + 0xB0) = px;
+    *(s32 *)(p + 0xB4) = py;
+    *(u64 *)(p + 0xB8) = 0xFFFFFFFE;
+    /* steering: emits nothing; keeps the vector code below the stores and t, u ahead of b in allocation */
+    __asm__ volatile("" : : "r"(t), "r"(u));
+    AddOne_002DFF98((u128 *)(p + 0xC0), q);
+    *(u128 *)(p + 0xF0) = *(u128 *)(m + 0x20);
+    *(s32 *)(p + 0xD0) = px + (t << 8);
+    *(s32 *)(p + 0xD4) = py + (u << 8);
+    *(u64 *)(p + 0xD8) = 0xFFFFFFFE;
+    *(u64 *)(p + 0xE0) = 0x4000000000008001;
+    *(u64 *)(p + 0xE8) = 0xEEEE;
+    *(u128 *)(p + 0x100) = *(u128 *)(m + 0x50);
+    *(u128 *)(p + 0x110) = *(u128 *)(m + 0x60);
+    *(u128 *)(p + 0x120) = *(u128 *)(m + 0x70);
+    func_002BA1A0(p, 0x13, e, 0);
+    return (s32)(p + 0x130);
+}
 
 typedef struct { u32 total; s32 clutSize; s32 imageSize; u8 pad0C[7]; u8 type; u16 w; u16 h; u16 tex0lo; u16 pad1A; u32 tex0hi; u8 pad20[8]; u8 sw; u8 pad29; u8 ox; u8 oy; } Pic_002E01E8;
 extern u8 D_00405AD0[];
