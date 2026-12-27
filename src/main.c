@@ -59729,7 +59729,163 @@ void func_0019C980(f32 *dst, u32 *src, s32 count) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019CB80);
+// MATCH (y8). Register pins and the empty volatile asm in the first loop are steering only (Updates 6, 7).
+
+extern u8 D_00366350[];
+extern u8 D_00366360[];
+
+void func_0019CB80(f32 *dst, u32 *src, s32 n) {
+    s32 i;
+    u32 c;
+    f32 *out;
+    s32 in[4];
+    f32 sat[4];
+    f32 val[4];
+    f32 hue[4];
+    f32 x;
+    f32 y;
+    f32 z;
+
+    /* pins only reproduce the original register choice */
+    register u8 *p0 asm("$3") = D_00366350;
+    register u8 *p1 asm("$2") = D_00366360;
+    __asm__ volatile(
+        "lqc2 $vf1, 0x0(%0)\n\t"
+        "ld $8, 0x0(%1)\n\t"
+        "ctc2.ni $8, $vi21"
+        : : "r"(p0), "r"(p1) : "$8");
+    out = dst;
+    for (i = 0; i < n; i++) {
+        c = *src;
+        /* register pins and the empty asm only reproduce the original allocation and order */
+        { register u32 a asm("$3"), b asm("$4"); register u32 d asm("$2"); a = (c << 4) & 0xFF0; b = (c >> 4) & 0xFF0; in[0] = a; __asm__ volatile(""); d = c >> 12; in[1] = b; d &= 0xFF0; in[2] = d; }
+        /* &x, &y, &z are unused by the code; they exist only to reproduce the original address setup */
+        __asm__ volatile(
+            ".set noreorder\n\t"
+            "lqc2 $vf4, %0\n\t"
+            ".word 0x4BC4213E\n\t" /* vitof12.xyz $vf4, $vf4 */
+            ".word 0x4B042211\n\t" /* vmaxy.x $vf8, $vf4, $vf4y */
+            ".word 0x4B042255\n\t" /* vminiy.x $vf9, $vf4, $vf4y */
+            ".word 0x4B044212\n\t" /* vmaxz.x $vf8, $vf8, $vf4z */
+            ".word 0x4B044A56\n\t" /* vminiz.x $vf9, $vf9, $vf4z */
+            "sqc2 $vf8, 0x0(%1)\n\t"
+            ".word 0x4B0942AC\n\t" /* vsub.x $vf10, $vf8, $vf9 */
+            ".word 0x4A0853BC\n\t" /* vdiv Q, $vf10x, $vf8x */
+            "vwaitq\n\t"
+            ".word 0x4B0002E0\n\t" /* vaddq.x $vf11, $vf0, Q */
+            "sqc2 $vf11, 0x0(%2)\n\t"
+            ".word 0x4A6A03BC\n\t" /* vdiv Q, $vf0w, $vf10x */
+            ".word 0x4B044004\n\t" /* vsubx.x $vf0, $vf8, $vf4x */
+            ".word 0x4B044005\n\t" /* vsuby.x $vf0, $vf8, $vf4y */
+            ".word 0x4B044006\n\t" /* vsubz.x $vf0, $vf8, $vf4z */
+            "vnop\n\t"
+            "vnop\n\t"
+            "cfc2.ni $8, $vi17\n\t"
+            "cfc2.ni $9, $vi17\n\t"
+            "cfc2.ni $10, $vi17\n\t"
+            "andi $8, $8, 0x8\n\t"
+            "andi $9, $9, 0x8\n\t"
+            "andi $10, $9, 0x8\n\t"
+            "bne $0, $8, 1f\n\t"
+            "nop\n\t"
+            "nop\n\t"
+            "bne $0, $9, 2f\n\t"
+            "nop\n\t"
+            "nop\n\t"
+            ".word 0x4B042305\n\t" /* vsuby.x $vf12, $vf4, $vf4y */
+            ".word 0x4B00631C\n\t" /* vmulq.x $vf12, $vf12, Q */
+            ".word 0x4B016303\n\t" /* vaddw.x $vf12, $vf12, $vf1w */
+            "b 3f\n\t"
+            "nop\n\t"
+            "nop\n"
+            "1:\n\t"
+            ".word 0x4A842306\n\t" /* vsubz.y $vf12, $vf4, $vf4z */
+            ".word 0x4B0C0301\n\t" /* vaddy.x $vf12, $vf0, $vf12y */
+            ".word 0x4B00631C\n\t" /* vmulq.x $vf12, $vf12, Q */
+            "b 3f\n\t"
+            "nop\n\t"
+            "nop\n"
+            "2:\n\t"
+            ".word 0x4A442304\n\t" /* vsubx.z $vf12, $vf4, $vf4x */
+            ".word 0x4B0C0302\n\t" /* vaddz.x $vf12, $vf0, $vf12z */
+            ".word 0x4B00631C\n\t" /* vmulq.x $vf12, $vf12, Q */
+            ".word 0x4B016302\n" /* vaddz.x $vf12, $vf12, $vf1z */
+            "3:\n\t"
+            ".word 0x4B016318\n\t" /* vmulx.x $vf12, $vf12, $vf1x */
+            "sqc2 $vf12, 0x0(%3)\n\t"
+            ".set reorder"
+            : : "m"(*(u128 *)in), "r"(val), "r"(sat), "r"(hue), "r"(&x), "r"(&y), "r"(&z)
+            : "$8", "$9", "$10", "memory");
+        out[0] = hue[0];
+        out[1] = sat[0];
+        out[2] = val[0];
+        out[3] = (f32)(c >> 24);
+        src++;
+        out += 4;
+    }
+}
+
+void func_0019CD28(f32 *dst, u32 *src, s32 n) {
+    u32 c;
+    u32 col;
+    f32 r;
+    f32 g;
+    f32 b;
+    f32 max;
+    f32 min;
+    f32 d;
+    f32 h;
+    f32 s;
+    f32 l;
+    f32 rc;
+    f32 gc;
+    f32 bc;
+
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        col = *src;
+        r = (f32)(col & 0xFF);
+        g = (f32)((col >> 8) & 0xFF);
+        b = (f32)((col >> 16) & 0xFF);
+        r /= 255.0f;
+        g /= 255.0f;
+        b /= 255.0f;
+        min = (r < g && r < b) ? r : (g < b ? g : b);
+        max = (g < r && b < r) ? r : (b < g ? g : b);
+        l = (max + min) * 0.5f;
+        if (max == min) {
+            h = -1.0f;
+            s = 0.0f;
+            d = max - min;
+        } else {
+            d = max - min;
+            s = d / (max + min);
+        }
+        rc = (max - r) / d;
+        gc = (max - g) / d;
+        bc = (max - b) / d;
+        if (r == max) {
+            h = bc - gc;
+        }
+        if (g == max) {
+            h = (rc + 2.0f) - bc;
+        }
+        if (b == max) {
+            h = (gc + 4.0f) - rc;
+        }
+        h *= 60.0f;
+        if (h < 0.0f) {
+            h += 360.0f;
+        }
+        dst[1] = s;
+        dst[2] = l;
+        dst[0] = h;
+        dst[3] = (f32)(*src >> 24);
+        src++;
+        dst += 4;
+    }
+}
 
 typedef struct {
     f32 h;
