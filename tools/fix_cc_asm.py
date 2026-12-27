@@ -48,6 +48,8 @@
 Usage: tools/fix_cc_asm.py file.s   (edits in place)
 """
 import codecs
+import bisect
+import os
 import re
 import struct
 import sys
@@ -456,6 +458,18 @@ def pin_gprel_before_jump(lines):
 ASM_DIR = Path(__file__).resolve().parent.parent / "asm/nonmatchings/main"
 
 
+_alabel_lines = None
+
+
+def alabel_lines():
+    """(file, line) of every alabel in the split asm, searched once, in grep's file order."""
+    global _alabel_lines
+    if _alabel_lines is None:
+        r = subprocess.run(["grep", "-F", "alabel ", "-r", str(ASM_DIR)], capture_output=True, text=True)
+        _alabel_lines = [l.split(":", 1) for l in r.stdout.splitlines()]
+    return _alabel_lines
+
+
 def literal_pool(name):
     """Symbols the original function loads through $at (`lui $1,%hi(D_x)`), in order:
     the old assembler's literal pool for li.d constants it could not build inline."""
@@ -465,8 +479,7 @@ def literal_pool(name):
     else:
         # a function that is only an `alabel` inside another function's .s file
         # (one INCLUDE_ASM covering several functions, e.g. func_00199F78)
-        hits = subprocess.run(["grep", "-l", "-F", f"alabel {name}", "-r", str(ASM_DIR)],
-                              capture_output=True, text=True).stdout.split()
+        hits = [f for f, l in alabel_lines() if f"alabel {name}" in l]
         if not hits:
             return []
         t = Path(hits[0]).read_text()
@@ -581,6 +594,18 @@ def original_jtbls():
     return _jtbls
 
 
+_func_addrs = None
+
+
+def func_addrs():
+    """Sorted addresses of the func_XXXXXXXX.s files, listed once (the folder is large)."""
+    global _func_addrs
+    if _func_addrs is None:
+        _func_addrs = sorted(int(n[5:13], 16) for n in os.listdir(ASM_DIR)
+                             if re.fullmatch(r"func_[0-9A-F]{8}\.s", n))
+    return _func_addrs
+
+
 def func_asm_text(name):
     """The original asm of one function: its own .s, or, for a function inside a
     multi-function block (one INCLUDE_ASM covering several functions), the part of the
@@ -592,14 +617,10 @@ def func_asm_text(name):
     if not m:
         return ""
     addr = int(m.group(1), 16)
-    best = None
-    for g in ASM_DIR.glob("func_*.s"):
-        a = int(g.stem[5:], 16) if re.fullmatch(r"func_[0-9A-F]{8}", g.stem) else -1
-        if a < addr and (best is None or a > best[0]):
-            best = (a, g)
-    if best is None:
+    k = bisect.bisect_left(func_addrs(), addr)
+    if k == 0:
         return ""
-    t = best[1].read_text()
+    t = (ASM_DIR / ("func_%08X.s" % func_addrs()[k - 1])).read_text()
     k = t.find(" %08X " % addr)
     return t[k:] if k >= 0 else ""
 

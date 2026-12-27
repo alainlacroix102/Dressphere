@@ -39,14 +39,16 @@ $(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc tool
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CPP) $(CPPFLAGS) $< -o $(BUILD)/$*.i
-	$(CC1) $(CC1FLAGS) $(BUILD)/$*.i -o $(BUILD)/$*.s
-	$(CC1) $(CC1FLAGS) -fexceptions $(BUILD)/$*.i -o $(BUILD)/$*.eh.s >/dev/null 2>&1
+	@# independent compiles of the same file, run together; each must succeed
+	$(CC1) $(CC1FLAGS) $(BUILD)/$*.i -o $(BUILD)/$*.s & a=$$!; \
+	$(CC1) $(CC1FLAGS) -fexceptions $(BUILD)/$*.i -o $(BUILD)/$*.eh.s >/dev/null 2>&1 & b=$$!; \
+	$(CC1) -quiet -O1 -G0 -fno-omit-frame-pointer $(BUILD)/$*.i -o $(BUILD)/$*.fp.s >/dev/null 2>&1 & c=$$!; \
+	$(CC1) -quiet -O1 -G0 -fschedule-insns2 $(BUILD)/$*.i -o $(BUILD)/$*.o1.s >/dev/null 2>&1 & d=$$!; \
+	r=0; for p in $$a $$b $$c $$d; do wait $$p || r=1; done; exit $$r
 	python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.eh.s config/eh_functions.txt
 	$(if $(filter src/main,$*),$(CC1PLUS) $(CC1FLAGS) -fexceptions src/cxx.cpp -o $(BUILD)/$*.cxx.s)
 	$(if $(filter src/main,$*),python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.cxx.s config/cxx_splice.txt 8000000)
-	$(CC1) -quiet -O1 -G0 -fno-omit-frame-pointer $(BUILD)/$*.i -o $(BUILD)/$*.fp.s >/dev/null 2>&1
 	python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.fp.s config/fp_functions.txt 7000000
-	$(CC1) -quiet -O1 -G0 -fschedule-insns2 $(BUILD)/$*.i -o $(BUILD)/$*.o1.s >/dev/null 2>&1
 	python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.o1.s config/o1_functions.txt 6000000
 	python3 tools/fix_cc_asm.py $(BUILD)/$*.s
 	$(AS) $(ASFLAGS) $(BUILD)/$*.s -o $@
