@@ -106856,7 +106856,31 @@ void func_0020D468(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0020D3B8(arg0, arg1, arg0 + arg2, arg1 + arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0020D478);
+static inline s32 tag_0020D478(s32 p, u64 lo, u64 hi) {
+    ((u64 *)p)[0] = lo;
+    ((u64 *)p)[1] = hi;
+    return p + 0x10;
+}
+
+void func_0020D478(s32 x0, s32 y0, s32 x1, s32 y1) {
+    s32 cl, ct, cr, cb;
+    s32 l, t, r, b;
+
+    cl = (u32)x0 < 0x200;
+    x0 = cl ? x0 : 0;
+    ct = (u32)y0 < 0x1A0;
+    y0 = ct ? y0 : 0;
+    cr = (u32)x1 < 0x200;
+    x1 = cr ? x1 : 0x1FF;
+    cb = (u32)y1 < 0x1A0;
+    y1 = cb ? y1 : 0x19F;
+    l = x0;
+    t = y0;
+    r = x1;
+    b = y1;
+    D_0051BE74 = tag_0020D478(D_0051BE74, 0x1100000000008001, 0xE);
+    func_0020C840(l, r, t, b);
+}
 
 void func_0020D4D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0020D478(arg0, arg1, arg0 + arg2, arg1 + arg3);
@@ -123560,7 +123584,23 @@ void func_0023A840(s32 x0, s32 y0, s32 x1, s32 y1) {
     D_00540FE0 = scissor2_0023A840(D_00540FE0, x0, x1, y0, y1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023A8F8);
+void func_0023A8F8(s32 a, s32 b, s32 c, s32 d) {
+    s32 ca = (u32)a < 0x200;
+    s32 cb = (u32)b < 0x1A0;
+    s32 cc = (u32)c < 0x200;
+    s32 cd = (u32)d < 0x1A0;
+    s32 y1 = 0x19F;
+    s32 x1 = 0x1FF;
+    s32 x0 = 0;
+    s32 y0 = 0;
+    if (ca) x0 = a;
+    if (cb) y0 = b;
+    if (cc) x1 = c;
+    if (cd) y1 = d;
+    ((void (*)(s32, s32, s32, s32))func_0023A768)(a, b, c, d);
+    func_0023A840(x0, y0, x1, y1);
+    func_0023A7B0();
+}
 
 void func_0023A978(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0023A8F8(arg0, arg1, arg0 + arg2, arg1 + arg3);
@@ -133415,7 +133455,21 @@ u16 *func_0024FDC8(void) {
     return (u16 *)D_0037D120;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0024FE00);
+void func_0024FE00(void) {
+    u8 unused[16];
+    u8 *d = (u8 *)func_001D0160(D_00541A60);
+    s32 i = 0;
+    u8 c;
+
+    while ((c = D_00541A88[i * 4]) != 0) {
+        *d++ = c;
+        if (c >= 6 && c < 0x30) {
+            *d++ = D_00541A88[i * 4 + 1];
+        }
+        i++;
+    }
+    *d = 0;
+}
 
 void func_0024FE70(s32 a) {
     u8 *p = (u8 *)a;
