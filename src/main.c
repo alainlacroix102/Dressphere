@@ -168731,7 +168731,23 @@ end:
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BA0E8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BA150);
+typedef unsigned int u128x2BA150 __attribute__((mode(TI)));
+typedef union { u128x2BA150 q; struct { s32 a; u8 *n; u8 *s; s32 d; } f; } N2BA150;
+extern u32 D_00577EB0[];
+extern u8 D_005880E0[];
+void func_002BA150(void) {
+    N2BA150 *p = (N2BA150 *)D_00577EB0;
+    s32 i;
+    for (i = 0; i < 0x1023; i++, p++) {
+        p->q = 0x20000000;
+        p->f.n = (u8 *)(p + 1);
+        p->f.s = (u8 *)p;
+        /* Empty statement block: only steers instruction scheduling to match the original. */
+        do { } while (0);
+    }
+    *(u128x2BA150 *)D_005880E0 = 0x70000000;
+}
+__asm__(".balign 8");
 
 typedef struct { u32 x0, x4, tail, pad; } Ot_002BA1A0;
 extern u32 D_00577EB0[];
