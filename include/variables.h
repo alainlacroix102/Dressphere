@@ -1783,6 +1783,7 @@ extern u8 D_0048CA30[];
 extern u8 D_0048CA48[];
 extern u8 D_0048CA60[];
 extern u8 D_0048CA78[];
+extern u8 D_0048CA88[];
 extern u8 D_0048CC30[];
 extern u8 D_0048CC60[];
 extern u8 D_0048CC98[];
