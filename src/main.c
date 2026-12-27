@@ -119398,7 +119398,22 @@ void func_0023A598(s32 a, s32 b, s32 c, s32 x, s32 y) {
     func_00230E68();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0023A768);
+typedef int Q_0023A768 __attribute__((mode(TI)));
+
+void func_0023A768(void) {
+    s32 r = func_0031E5F0(2);
+    s32 *p = (s32 *)0x70000000;
+    {
+        /* asm and register pin only to reproduce the original allocation */
+        register Q_0023A768 z asm("$7");
+        __asm__("por %0, $0, $0" : "=r"(z));
+        *(volatile Q_0023A768 *)p = z;
+    }
+    D_00540FDC = r;
+    *(volatile s32 *)&D_00540FE0 = (s32)(p + 4);
+    *p = (s32)p;
+}
+__asm__(".balign 8");
 
 void func_0023A7B0(void) {
     s32 n = ((D_00540FE0 - 0x70000000) >> 4) - 1;
@@ -152004,7 +152019,23 @@ void func_00291648(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00291B70);
+s32 func_00291B70(s32 p, s32 n) {
+    /* register pins only to reproduce the original allocation */
+    register s32 q asm("$7") = p;
+    register s32 i asm("$6");
+    register s32 e asm("$3");
+    if (n == 0) return 0;
+    i = n - 0x10;
+    e = q + n;
+    while (i >= 0) {
+        *(u128 *)(q + i) = 0;
+        i -= 0x10;
+    }
+    __asm__ volatile("sq $0, -0x10(%0)\n\tsq $0, -0x20(%0)" : : "r"(e) : "memory");
+    *(s32 *)(e - 0xC) = q;
+    *(s32 *)(e - 0x10) = q;
+    return e;
+}
 
 /* MATCH only with a tools/fix_cc_asm.py PAD_BEFORE_BRANCH entry (2 short-loop nops), see tryp.py / fix_cc_asm_pad.py:
  * "func_00291BC8": [(r"#nop$", r"bnel\t\$3,\$0,", 2)], */
@@ -165571,7 +165602,38 @@ u8 *func_002B7070(u8 *a, u8 *c) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B7128);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B71D8);
+u8 *func_002B71D8(u8 *out, u8 *ret) {
+    u8 *p = *(u8 **)(out + 0x220);
+    u8 *r = func_00294A40(out + 0x300, p, *(s16 *)(p + 0xA0));
+    f32 *o = (f32 *)out;
+    /* register pins only to reproduce the original allocation */
+    register u8 *d asm("$6");
+    register u8 *q asm("$5");
+    register u8 *w asm("$4");
+
+    w = p + 0x40;
+    o[0] = *(f32 *)(p + 0xA4);
+    o[1] = *(f32 *)(p + 0x44);
+    o[2] = *(f32 *)(p + 0x48);
+    d = p + 0x90;
+    q = r + 0x90;
+    __asm__ volatile(
+        "lui $2, 0x3B80\n\t"
+        "lqc2 $vf20, 0x0(%0)\n\t"
+        "lqc2 $vf22, 0x0(%1)\n\t"
+        "lqc2 $vf23, 0x0(%2)\n\t"
+        "qmtc2.ni $2, $vf31\n\t"
+        ".word 0x4BD6BFAC\n\t" /* vsub.xyz $vf30, $vf23, $vf22 */
+        ".word 0x4BD4F798\n\t" /* vmulx.xyz $vf30, $vf30, $vf20x */
+        ".word 0x4BDFF798\n\t" /* vmulx.xyz $vf30, $vf30, $vf31x */
+        ".word 0x4BD6F7A8\n\t" /* vadd.xyz $vf30, $vf30, $vf22 */
+        "qmfc2.ni $2, $vf30\n\t"
+        "sd $2, 0x0(%3)\n\t"
+        "pextuw $2, $0, $2\n\t"
+        "sw $2, 0x8(%3)"
+        : : "r"(w), "r"(out), "r"(q), "r"(d) : "$2", "memory");
+    return ret;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B7280);
 
@@ -201958,7 +202020,41 @@ void func_0032ECD8(s32 a, s32 b, s32 c) {
         : "$2", "$8", "$9", "$11", "$12", "$13", "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032ED38);
+/* hand-written routine: packs 16-bit samples to bytes, clamped with the
+   mask table D_0032ED80 that sits inside the routine */
+__asm__(
+    ".set noreorder\n"
+    ".align 3\n"
+    ".globl func_0032ED38\n"
+    ".ent func_0032ED38\n"
+    "func_0032ED38:\n"
+    "    li $12, 0x18\n"
+    "    lui $10, %hi(D_0032ED80)\n"
+    "    addiu $10, $10, %lo(D_0032ED80)\n"
+    "    lq $11, 0x0($10)\n"
+    ".L0032ED48:\n"
+    "    lq $8, 0x0($5)\n"
+    "    addi $12, $12, -1\n"
+    "    pminh $8, $8, $11\n"
+    "    lq $9, 0x10($5)\n"
+    "    pmaxh $8, $8, $0\n"
+    "    pminh $9, $9, $11\n"
+    "    addiu $5, $5, 0x20\n"
+    "    pmaxh $9, $9, $0\n"
+    "    addiu $4, $4, 0x10\n"
+    "    ppacb $10, $9, $8\n"
+    "    bnez $12, .L0032ED48\n"
+    "    sq $10, -0x10($4)\n"
+    "    nop\n"
+    "    nop\n"
+    ".globl D_0032ED80\n"
+    "D_0032ED80:\n"
+    ".word 0x00FF00FF, 0x00FF00FF, 0x00FF00FF, 0x00FF00FF\n"
+    "    jr $31\n"
+    "    nop\n"
+    ".end func_0032ED38\n"
+    ".set reorder\n"
+);
 
 void func_0032ED98(s32 arg0) {
     *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFF7FFFFF) | (arg0 << 23);
