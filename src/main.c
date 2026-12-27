@@ -202342,7 +202342,7 @@ void func_003324B8(void *p, s32 buf, s32 pos, s32 len) {
     bs->ptr = pos;
     bs->end = pos + len;
     bs->start = buf;
-    func_00332510((u64 *)bs, 0);
+    func_00332510((Bs_00332510 *)bs, 0);
 }
 __asm__(".balign 8");
 
@@ -202350,17 +202350,29 @@ s32 func_003324F0(u64 *arg0, s32 arg1) {
     return *arg0 >> (64 - arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00332510);
+/* Drop n bits from a bitstream reader and refill it from its ring buffer. */
+void func_00332510(Bs_00332510 *bs, s32 n) {
+    bs->cache <<= n;
+    bs->bits -= n;
+    while (bs->bits <= 0x38) {
+        bs->cache |= (u64)*bs->cur++ << (0x38 - bs->bits);
+        if (bs->cur >= bs->end) {
+            bs->cur = bs->start;
+        }
+        bs->bits += 8;
+    }
+    bs->pos += n;
+}
 
 s32 func_003325A8(u64 *a, s32 b) {
     s32 r = func_003324F0(a, b);
-    func_00332510(a, b);
+    func_00332510((Bs_00332510 *)a, b);
     return r;
 }
 
 s32 func_003325F8(u64 *a) {
     s32 r = func_003324F0(a, 1);
-    func_00332510(a, 1);
+    func_00332510((Bs_00332510 *)a, 1);
     return r;
 }
 
@@ -202376,7 +202388,7 @@ void func_00332640(u64 *a, s32 n) {
     p = bs->buf + (u32)(pos >> 3);
     bs->cur = p;
     if (p >= bs->end) bs->cur = p - bs->len;
-    func_00332510((u64 *)bs, 0);
+    func_00332510((Bs_00332510 *)bs, 0);
 }
 __asm__(".balign 8");
 
