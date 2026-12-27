@@ -68344,7 +68344,17 @@ void func_001B5010(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B5850);
+f32 func_001B5850(f32 a, f32 b) {
+    /* register pins only to reproduce the original allocation */
+    register f32 x asm("$f3") = a;
+    register f32 k asm("$f4") = 6.2831855f;
+    register f32 r asm("$f12");
+    r = b - x;
+    r = r - (f32)(s32)(r / k) * k;
+    if (r < 0.0f) { r += k; }
+    if (r < 3.1415927f) { return x + r; }
+    return x - k + r;
+}
 
 typedef struct { s16 type; s16 x2; s16 div; s16 a; s16 b; s16 c; s16 dur; s16 t; } S_001B58C8;
 
@@ -110487,7 +110497,16 @@ void func_00222D10(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00222EC0);
+typedef struct { s32 pad[2]; void (*f)(void); } O222EC0;
+void func_00222EC0(void) {
+    s32 i;
+    for (i = 0; i <= D_0053D1A4; i++) {
+        /* register pins only to reproduce the original allocation */
+        register u8 **b asm("$3") = D_0053D180;
+        register O222EC0 *o asm("$4") = (O222EC0 *)b[i];
+        if (o->f) o->f();
+    }
+}
 
 typedef struct W_00222F40 { u8 pad0[0x20]; u8 x20; u8 x21; u8 x22; u8 pad23; s16 x24; s32 x28; } W_00222F40;
 
@@ -167315,7 +167334,34 @@ void func_002BA730(s32 arg0) {
     func_002BA678(arg0, 0x60);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BA738);
+
+static inline u128 unpack_002BA738(u32 c) {
+    u128 r;
+    __asm__ volatile("pextlb %0, $0, %1\n\tpextlh %0, $0, %0" : "=r"(r) : "r"(c));
+    return r;
+}
+
+s32 func_002BA738(s32 pa, u32 col, s32 a, s32 b) {
+    u8 *p = (u8 *)pa;
+    /* register pins only to reproduce the original allocation */
+    register u64 t asm("$3") = 0x40A3400000008001ULL;
+    register u64 v asm("$2") = 0x441E;
+    a &= 0xFF;
+    b &= 0xFF;
+    *(u64 *)(p + 0x10) = t;
+    *(u64 *)(p + 0x18) = v;
+    __asm__ volatile("sq $0, 0x20(%0)" : : "r"(p) : "memory");
+    p[0x20] = a;
+    p[0x24] = b;
+    *(u64 *)(p + 0x28) = 0x42;
+    *(u128 *)(p + 0x30) = unpack_002BA738(col);
+    /* empty asm only to reproduce the original scheduling */
+    __asm__ volatile("");
+    *(u128 *)(p + 0x40) = 0x00000000FFFFFFFE0000700000007000ULL;
+    *(u128 *)(p + 0x50) = 0x00000000FFFFFFFE0000900000009000ULL;
+    func_002BA1F8(p, 6, 0x17, 0);
+    return (s32)(p + 0x60);
+}
 
 void func_002BA7F8(s32 col, u8 b, u8 c) {
     u8 *d = (u8 *)func_002BB5F8(0x100);
