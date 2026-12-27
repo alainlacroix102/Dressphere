@@ -182607,36 +182607,7 @@ f32 func_002BEDC0(u8 *out, f32 x1, f32 y1, f32 x2, f32 y2) {
 extern f32 D_00405310[];
 extern f32 D_00405320[];
 
-/* Steering, only to reproduce the original: n is pinned to $7, the empty asm keeps `n = 0` after the test value
-   (so it lands in the branch delay slot), the two "nop" stand for padding the original has around n++, and the
-   nested do/while (0) only weights the register allocation. */
-void func_002BEE60(s32 out, s32 pos, f32 *dir) {
-    f32 m[4][4];
-    f32 tmp[4];
-    register s32 n asm("$7");
-    do {
-        do {
-            s32 t = ((s32 *)dir)[0] | ((s32 *)dir)[2];
-            __asm__("" : "+r"(t) : "r"(n));
-            n = 0;
-            if (t) {
-                __asm__ volatile("nop" : "+r"(n));
-                n++;
-            }
-            __asm__ volatile("nop");
-        } while (0);
-    } while (0);
-    if (n) {
-        func_00320258((s32)tmp, D_00405310, dir);
-    } else {
-        func_00320258((s32)tmp, D_00405320, dir);
-    }
-    func_00320500(m);
-    func_003202A0((s32)m[0], (s32)tmp);
-    func_003202A0((s32)m[2], (s32)dir);
-    func_00320258((s32)m[1], m[2], m[0]);
-    func_00320458(out, (s32)m, pos);
-}
+INCLUDE_ASM("asm/nonmatchings/main", func_002BEE60);
 
 void func_002BEF40(u8 *d, u8 *a, u8 *b) {
     f32 v[4];
