@@ -60171,7 +60171,244 @@ void func_0019D670(u32 *dst, u32 *src, s32 n, f32 k) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019D968);
+/* MATCH (y13). Three functions of one block (the third has no splat label). The volatile col/source pointers only
+ * reproduce the per-component stores and reloads. */
+/* M34_19D400, D_00480BC0 and D_00480BF0 come from func_0019D400, already in src/main.c. */
+typedef struct { f32 f[4]; } __attribute__((aligned(8))) V4_19D968;
+typedef struct { u8 hdr[0x60]; u32 col[0x100]; } E19DB28;
+typedef struct { u8 p0[0x10]; E19DB28 src[0x48]; u8 p1[0x20]; E19DB28 dst[0x48]; } A19DB28;
+extern const V4_19D968 D_00480C80;
+
+s32 func_0019D968(u32 *dst, u32 *src, s32 n, f32 k) {
+    volatile s32 col[5][4];
+    V4_19D968 v = D_00480C80;
+    volatile u32 *s;
+    u32 *d;
+    volatile s32 *p;
+    volatile s32 *q;
+    s32 i;
+    /* register pin only reproduces the original allocation of the pre-loop guard (Update 7) */
+    register s32 g asm("$2");
+    s32 cnt;
+    s32 j;
+    v.f[0] = k;
+    __asm__ volatile("lqc2 $vf12, 0x0(%0)" : : "r"(&v));
+    i = 0;
+    g = n / 4;
+    s = src;
+    d = dst;
+    if (g > 0) {
+        cnt = g;
+        do {
+        for (j = 0; j < 4; j++) {
+            p = col[j];
+            p[0] = *s & 0xFF;
+            p[1] = (*s >> 8) & 0xFF;
+            p[2] = (*s >> 16) & 0xFF;
+            p[3] = *s >> 24;
+            s++;
+        }
+        __asm__ volatile(
+            "lqc2 $vf16, %0\n\t"
+            "lqc2 $vf17, %1\n\t"
+            "lqc2 $vf18, %2\n\t"
+            "lqc2 $vf19, %3\n\t"
+            ".word 0x4BD0813C\n\t" /* vitof0.xyz $vf16, $vf16 */
+            ".word 0x4BD1893C\n\t" /* vitof0.xyz $vf17, $vf17 */
+            ".word 0x4BD2913C\n\t" /* vitof0.xyz $vf18, $vf18 */
+            ".word 0x4BD3993C\n\t" /* vitof0.xyz $vf19, $vf19 */
+            ".word 0x4BCC8406\n\t" /* vsubz.xyz $vf16, $vf16, $vf12z */
+            ".word 0x4BCC8C46\n\t" /* vsubz.xyz $vf17, $vf17, $vf12z */
+            ".word 0x4BCC9486\n\t" /* vsubz.xyz $vf18, $vf18, $vf12z */
+            ".word 0x4BCC9CC6\n\t" /* vsubz.xyz $vf19, $vf19, $vf12z */
+            ".word 0x4BCC8418\n\t" /* vmulx.xyz $vf16, $vf16, $vf12x */
+            ".word 0x4BCC8C58\n\t" /* vmulx.xyz $vf17, $vf17, $vf12x */
+            ".word 0x4BCC9498\n\t" /* vmulx.xyz $vf18, $vf18, $vf12x */
+            ".word 0x4BCC9CD8\n\t" /* vmulx.xyz $vf19, $vf19, $vf12x */
+            ".word 0x4BCC8402\n\t" /* vaddz.xyz $vf16, $vf16, $vf12z */
+            ".word 0x4BCC8C42\n\t" /* vaddz.xyz $vf17, $vf17, $vf12z */
+            ".word 0x4BCC9482\n\t" /* vaddz.xyz $vf18, $vf18, $vf12z */
+            ".word 0x4BCC9CC2\n\t" /* vaddz.xyz $vf19, $vf19, $vf12z */
+            ".word 0x4BC08410\n\t" /* vmaxx.xyz $vf16, $vf16, $vf0x */
+            ".word 0x4BC08C50\n\t" /* vmaxx.xyz $vf17, $vf17, $vf0x */
+            ".word 0x4BC09490\n\t" /* vmaxx.xyz $vf18, $vf18, $vf0x */
+            ".word 0x4BC09CD0\n\t" /* vmaxx.xyz $vf19, $vf19, $vf0x */
+            ".word 0x4BCC8415\n\t" /* vminiy.xyz $vf16, $vf16, $vf12y */
+            ".word 0x4BCC8C55\n\t" /* vminiy.xyz $vf17, $vf17, $vf12y */
+            ".word 0x4BCC9495\n\t" /* vminiy.xyz $vf18, $vf18, $vf12y */
+            ".word 0x4BCC9CD5\n\t" /* vminiy.xyz $vf19, $vf19, $vf12y */
+            ".word 0x4BD0817C\n\t" /* vftoi0.xyz $vf16, $vf16 */
+            ".word 0x4BD1897C\n\t" /* vftoi0.xyz $vf17, $vf17 */
+            ".word 0x4BD2917C\n\t" /* vftoi0.xyz $vf18, $vf18 */
+            ".word 0x4BD3997C\n\t" /* vftoi0.xyz $vf19, $vf19 */
+            "sqc2 $vf16, %0\n\t"
+            "sqc2 $vf17, %1\n\t"
+            "sqc2 $vf18, %2\n\t"
+            "sqc2 $vf19, %3"
+            : "+m"(*(u128 *)col[0]), "+m"(*(u128 *)col[1]), "+m"(*(u128 *)col[2]), "+m"(*(u128 *)col[3]));
+        for (j = 0; j < 4; j++) {
+            q = col[j];
+            *d++ = (q[0] & 0xFF) | ((q[3] << 24) & 0xFF000000) | (((q[2] << 16) & 0xFF0000) | ((q[1] << 8) & 0xFF00));
+        }
+            i++;
+        } while (i < cnt);
+    }
+}
+
+void func_0019DB28(u8 *a) {
+    volatile s32 col[5][4];
+    volatile f32 mul[4];
+    volatile f32 add[4];
+    M34_19D400 to = D_00480BC0;
+    M34_19D400 from = D_00480BF0;
+    f32 lim[4];
+    volatile u32 *s;
+    u32 *d;
+    volatile s32 *p;
+    volatile s32 *q;
+    s32 i;
+    s32 j;
+    s32 x;
+    func_0033EBE0((s32)lim, 0, 0x10);
+    lim[1] = 255.0f;
+    mul[0] = *(f32 *)(a + 0x46EE4);
+    mul[1] = *(f32 *)(a + 0x46EE8);
+    mul[2] = *(f32 *)(a + 0x46EEC);
+    add[0] = *(f32 *)(a + 0x46EF0);
+    add[1] = *(f32 *)(a + 0x46EF4);
+    add[2] = *(f32 *)(a + 0x46EF8);
+    __asm__ volatile("lqc2 $vf4, 0x0(%0)\n\tlqc2 $vf5, 0x10(%0)\n\tlqc2 $vf6, 0x20(%0)" : : "r"(&to));
+    __asm__ volatile("lqc2 $vf8, 0x0(%0)\n\tlqc2 $vf9, 0x10(%0)\n\tlqc2 $vf10, 0x20(%0)" : : "r"(&from));
+    __asm__ volatile("lqc2 $vf12, 0x0(%0)" : : "r"(lim));
+    __asm__ volatile("lqc2 $vf13, 0x0(%0)" : : "r"(mul));
+    __asm__ volatile("lqc2 $vf14, 0x0(%0)" : : "r"(add));
+    for (i = 0; i < 0x48; i++) {
+        s = ((A19DB28 *)a)->src[i].col;
+        d = ((A19DB28 *)a)->dst[i].col;
+        for (x = 0; x < 0x40; x++) {
+        p = col[0];
+        for (j = 0; j < 4; j++) {
+            p[0] = *s & 0xFF;
+            p[1] = (*s >> 8) & 0xFF;
+            p[2] = (*s >> 16) & 0xFF;
+            p[3] = *s >> 24;
+            s++;
+            p += 4;
+        }
+        __asm__ volatile(
+            "lqc2 $vf16, %0\n\t"
+            "lqc2 $vf17, %1\n\t"
+            "lqc2 $vf18, %2\n\t"
+            "lqc2 $vf19, %3\n\t"
+            ".word 0x4BD0813C\n\t" /* vitof0.xyz $vf16, $vf16 */
+            ".word 0x4BD1893C\n\t" /* vitof0.xyz $vf17, $vf17 */
+            ".word 0x4BD2913C\n\t" /* vitof0.xyz $vf18, $vf18 */
+            ".word 0x4BD3993C\n\t" /* vitof0.xyz $vf19, $vf19 */
+            ".word 0x4BD021BC\n\t" /* vmulax.xyz ACC, $vf4, $vf16x */
+            ".word 0x4BD028BD\n\t" /* vmadday.xyz ACC, $vf5, $vf16y */
+            ".word 0x4BD0340A\n\t" /* vmaddz.xyz $vf16, $vf6, $vf16z */
+            ".word 0x4BD121BC\n\t" /* vmulax.xyz ACC, $vf4, $vf17x */
+            ".word 0x4BD128BD\n\t" /* vmadday.xyz ACC, $vf5, $vf17y */
+            ".word 0x4BD1344A\n\t" /* vmaddz.xyz $vf17, $vf6, $vf17z */
+            ".word 0x4BD221BC\n\t" /* vmulax.xyz ACC, $vf4, $vf18x */
+            ".word 0x4BD228BD\n\t" /* vmadday.xyz ACC, $vf5, $vf18y */
+            ".word 0x4BD2348A\n\t" /* vmaddz.xyz $vf18, $vf6, $vf18z */
+            ".word 0x4BD321BC\n\t" /* vmulax.xyz ACC, $vf4, $vf19x */
+            ".word 0x4BD328BD\n\t" /* vmadday.xyz ACC, $vf5, $vf19y */
+            ".word 0x4BD334CA\n\t" /* vmaddz.xyz $vf19, $vf6, $vf19z */
+            ".word 0x4BCD842A\n\t" /* vmul.xyz $vf16, $vf16, $vf13 */
+            ".word 0x4BCD8C6A\n\t" /* vmul.xyz $vf17, $vf17, $vf13 */
+            ".word 0x4BCD94AA\n\t" /* vmul.xyz $vf18, $vf18, $vf13 */
+            ".word 0x4BCD9CEA\n\t" /* vmul.xyz $vf19, $vf19, $vf13 */
+            ".word 0x4BCE8428\n\t" /* vadd.xyz $vf16, $vf16, $vf14 */
+            ".word 0x4BCE8C68\n\t" /* vadd.xyz $vf17, $vf17, $vf14 */
+            ".word 0x4BCE94A8\n\t" /* vadd.xyz $vf18, $vf18, $vf14 */
+            ".word 0x4BCE9CE8\n\t" /* vadd.xyz $vf19, $vf19, $vf14 */
+            ".word 0x4BD041BC\n\t" /* vmulax.xyz ACC, $vf8, $vf16x */
+            ".word 0x4BD048BD\n\t" /* vmadday.xyz ACC, $vf9, $vf16y */
+            ".word 0x4BD0540A\n\t" /* vmaddz.xyz $vf16, $vf10, $vf16z */
+            ".word 0x4BD141BC\n\t" /* vmulax.xyz ACC, $vf8, $vf17x */
+            ".word 0x4BD148BD\n\t" /* vmadday.xyz ACC, $vf9, $vf17y */
+            ".word 0x4BD1544A\n\t" /* vmaddz.xyz $vf17, $vf10, $vf17z */
+            ".word 0x4BD241BC\n\t" /* vmulax.xyz ACC, $vf8, $vf18x */
+            ".word 0x4BD248BD\n\t" /* vmadday.xyz ACC, $vf9, $vf18y */
+            ".word 0x4BD2548A\n\t" /* vmaddz.xyz $vf18, $vf10, $vf18z */
+            ".word 0x4BD341BC\n\t" /* vmulax.xyz ACC, $vf8, $vf19x */
+            ".word 0x4BD348BD\n\t" /* vmadday.xyz ACC, $vf9, $vf19y */
+            ".word 0x4BD354CA\n\t" /* vmaddz.xyz $vf19, $vf10, $vf19z */
+            ".word 0x4BC08410\n\t" /* vmaxx.xyz $vf16, $vf16, $vf0x */
+            ".word 0x4BC08C50\n\t" /* vmaxx.xyz $vf17, $vf17, $vf0x */
+            ".word 0x4BC09490\n\t" /* vmaxx.xyz $vf18, $vf18, $vf0x */
+            ".word 0x4BC09CD0\n\t" /* vmaxx.xyz $vf19, $vf19, $vf0x */
+            ".word 0x4BCC8415\n\t" /* vminiy.xyz $vf16, $vf16, $vf12y */
+            ".word 0x4BCC8C55\n\t" /* vminiy.xyz $vf17, $vf17, $vf12y */
+            ".word 0x4BCC9495\n\t" /* vminiy.xyz $vf18, $vf18, $vf12y */
+            ".word 0x4BCC9CD5\n\t" /* vminiy.xyz $vf19, $vf19, $vf12y */
+            ".word 0x4BD0817C\n\t" /* vftoi0.xyz $vf16, $vf16 */
+            ".word 0x4BD1897C\n\t" /* vftoi0.xyz $vf17, $vf17 */
+            ".word 0x4BD2917C\n\t" /* vftoi0.xyz $vf18, $vf18 */
+            ".word 0x4BD3997C\n\t" /* vftoi0.xyz $vf19, $vf19 */
+            "sqc2 $vf16, %0\n\t"
+            "sqc2 $vf17, %1\n\t"
+            "sqc2 $vf18, %2\n\t"
+            "sqc2 $vf19, %3"
+            : "+m"(*(u128 *)col[0]), "+m"(*(u128 *)col[1]), "+m"(*(u128 *)col[2]), "+m"(*(u128 *)col[3]));
+        for (j = 0; j < 4; j++) {
+            q = col[j];
+            *d++ = (q[0] & 0xFF) | ((q[3] << 24) & 0xFF000000) | (((q[2] << 16) & 0xFF0000) | ((q[1] << 8) & 0xFF00));
+        }
+        }
+    }
+}
+
+static inline s32 clutSize19D968(s32 type) {
+    switch (type) {
+    case 0x14:
+    case 0x24:
+    case 0x2C:
+        return 0x10;
+    case 0x13:
+    case 0x1B:
+        return 0x100;
+    default:
+        return 0;
+    }
+}
+
+s32 func_0019DE60(u8 *a) {
+    u32 pal[0x100];
+    f32 v0[4];
+    f32 v1[4];
+    s32 i;
+    for (i = 0; i < 4; i++) {
+        v0[i] = 1.0f;
+        v1[i] = 0.0f;
+    }
+    for (i = 0; (u32)i < *(u32 *)(a + 0x28B58); i++) {
+        u32 base = *(u32 *)(a + 0x28B5C);
+        u8 *e = (u8 *)(i * 0x178 + base);
+        if (*(u32 *)(e + 0x124) != 0xFFFFFFFF && *(f32 *)(*(u8 **)(a + 0x28B48) + *(s32 *)(e + 0x124) * 0xC0 + 0xB4) != 1.0f) {
+            s32 n = clutSize19D968(*(u16 *)(e + 0x10C));
+            if (n > 0) {
+                u8 *table = *(u8 **)(a + 0x28B48);
+                u8 *e2 = (u8 *)(i * 0x178 + *(u32 *)(a + 0x28B5C));
+                v0[0] = *(f32 *)(table + *(s32 *)(e2 + 0x124) * 0xC0 + 0xB4);
+                func_0019D968(pal, *(u32 **)(e2 + 0x148), n, *(f32 *)(table + *(s32 *)(e2 + 0x124) * 0xC0 + 0xB4));
+                switch (*(u16 *)(*(u8 **)(a + 0x28B5C) + i * 0x178 + 0x10C)) {
+                case 0x14:
+                case 0x24:
+                case 0x2C:
+                    func_0019C4E0((s32)a, (s32)pal, *(u16 *)(*(u8 **)(a + 0x28B5C) + i * 0x178 + 0x138), *(u16 *)(*(u8 **)(a + 0x28B5C) + i * 0x178 + 0x134));
+                    break;
+                case 0x13:
+                case 0x1B:
+                    func_0019C490((s32)a, (s32)pal, *(u16 *)(*(u8 **)(a + 0x28B5C) + i * 0x178 + 0x138));
+                    break;
+                }
+            }
+        }
+    }
+}
 
 typedef struct {
     s32 x0;
