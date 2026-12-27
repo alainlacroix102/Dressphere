@@ -104,3 +104,13 @@ __uncatch_exception = 0x003391C0;
 L00339370 = 0x00339370;
 "L00339260" = 0x00339260;
 "L00339268" = 0x00339268;
+/* overlay-region functions called by func_00197170 */
+func_203C380 = 0x203C380;
+func_203C378 = 0x203C378;
+func_203C3C0 = 0x203C3C0;
+func_203C738 = 0x203C738;
+func_203C710 = 0x203C710;
+func_203BEB0 = 0x203BEB0;
+func_203F4D0 = 0x203F4D0;
+func_203F498 = 0x203F498;
+func_203F950 = 0x203F950;

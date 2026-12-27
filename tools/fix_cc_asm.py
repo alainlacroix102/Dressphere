@@ -604,18 +604,38 @@ def func_asm_text(name):
     return t[k:] if k >= 0 else ""
 
 
+# Switch tables that sit inside an unsplit rodata blob (no jtbl_ symbol, raw addresses):
+# func -> the tables' addresses in code order. The raw entries match once the code does.
+RAW_JTBLS = {
+    "func_00197170": ["D_00480958+0x88", "D_00480958+0xD8", "D_00480958+0x138"],
+}
+
+
 def map_jump_tables(lines):
     """A switch compiled to a jump table: point it at the original table (jtbl_X in the
     split rodata) and define that table's labels at our matching case labels, instead of
     emitting a new table into .rdata."""
     out, i, func, orig = [], 0, None, []
     renames = {}
+    raw = []
     while i < len(lines):
         l = lines[i]
         m = re.match(r"\s*\.ent\s+(\w+)", l)
         if m:
             func = m.group(1)
             orig = list(dict.fromkeys(re.findall(r"%hi\((jtbl_[0-9A-F]+)\)", func_asm_text(func))))
+            raw = list(RAW_JTBLS.get(func, []))
+        if l.strip() == ".rdata" and raw and i + 2 < len(lines):
+            j = i + 1
+            while j < len(lines) and not SECTION.match(lines[j]):
+                j += 1
+            block = lines[i + 1:j]
+            labels = [m.group(1) for m in (re.match(r"(\$L\d+):", b) for b in block) if m]
+            if len(labels) == 1 and any(re.match(r"\s+\.word\s+\$L\d+", b) for b in block):
+                renames[labels[0]] = raw.pop(0)
+                out.append(lines[j])
+                i = j + 1
+                continue
         if l.strip() == ".rdata" and orig and i + 2 < len(lines):
             j = i + 1
             while j < len(lines) and not SECTION.match(lines[j]):

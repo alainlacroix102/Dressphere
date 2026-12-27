@@ -53104,9 +53104,9 @@ void func_00182FD8(void) {
 }
 
 extern void func_203C818(s32, s32, s32, s32, s32, void *);
-extern u8 D_00197170[];
+s32 func_00197170(void *, s32, s32);
 void func_00182FE8(void) {
-    func_203C818(5, 5, 0xA0, 0x60, 0xE, D_00197170);
+    func_203C818(5, 5, 0xA0, 0x60, 0xE, func_00197170);
 }
 
 s32 func_00183008(void) {
@@ -53446,12 +53446,13 @@ s32 func_00183B58(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
 }
 
 s32 func_00183BF8(s32 a, s32 b, s32 c, s32 d, s32 e, s32 g) {
-    s32 r = func_00196DB0(D_004BBC00, a, b, c, d, e, g);
+    /* the float argument is passed through in $f12 */
+    s32 r = ((s32 (*)(u8 *, s32, s32, s32, s32, s32, s32))func_00196DB0)(D_004BBC00, a, b, c, d, e, g);
     return r;
 }
 
 s32 func_00183C40(s32 a, s32 b, s32 c, s32 d, s32 e) {
-    s32 r = func_00196DB0(D_004BBC00, a, b, c, 0x100, d, e);
+    s32 r = ((s32 (*)(u8 *, s32, s32, s32, s32, s32, s32))func_00196DB0)(D_004BBC00, a, b, c, 0x100, d, e);
     return r;
 }
 
@@ -59210,7 +59211,416 @@ void func_001965A8(u8 *data, f32 *min, f32 *max, s32 height, u64 frame, u64 scis
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00196DB0);
+typedef struct { u64 x0 : 11; u64 p0 : 5; u64 x1 : 11; u64 p1 : 5; u64 y0 : 11; u64 p2 : 5; u64 y1 : 11; u64 p3 : 5; } Sci_00196DB0;
+
+s32 func_001964C0(u8 *data, f32 *min, f32 *max);
+void func_00195F38();
+void func_002C0CB8();
+void func_002C0C58();
+void func_001965A8();
+void func_001963F0(void);
+
+static inline s32 is_00196DB0(s32 v) {
+    s32 r = 0;
+    if (v == 0x448) r = 1;
+    if (v == 0x44E) r = 1;
+    return r;
+}
+
+s32 func_00196DB0(u8 *ctx, u8 *data, f32 *bmin, f32 *bmax, s32 height, u64 frame, u64 scissor, f32 scale) {
+    f32 min[4];
+    f32 max[4];
+    f32 s[4];
+    f32 m[4][4];
+    Sci_00196DB0 *sc;
+    s32 w, h;
+    s32 i, j;
+    f32 t;
+    f32 dx, dz;
+
+    if (scissor != 0) {
+        sc = (Sci_00196DB0 *)&scissor;
+        w = (s32)sc->x1 - (s32)sc->x0 + 1;
+        h = (s32)sc->y1 - (s32)sc->y0 + 1;
+    } else {
+        w = 256;
+        h = 256;
+    }
+    if (!bmin || !bmax) {
+        func_001964C0(data, min, max);
+    } else {
+        func_001964C0(data, min, max);
+        if (bmin[0] < bmax[0]) {
+            min[0] = bmin[0];
+            max[0] = bmax[0];
+        } else {
+            min[0] = bmax[0];
+            max[0] = bmin[0];
+        }
+        if (bmin[2] < bmax[2]) {
+            min[2] = bmin[2];
+            max[2] = bmax[2];
+        } else {
+            min[2] = bmax[2];
+            max[2] = bmin[2];
+        }
+    }
+    t = min[2];
+    min[2] = -max[2];
+    max[2] = -t;
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 4; j++) {
+            m[i][j] = 0.0f;
+        }
+    }
+    dz = max[2] - min[2];
+    dx = max[0] - min[0];
+    m[1][2] = -1.0f;
+    s[0] = w / dx * scale;
+    s[2] = h / dz * scale;
+    m[0][0] = s[0];
+    m[2][1] = -s[2];
+    m[3][0] = (f32)(((s32)sc->x0 >> 1) + 2048) - (dx * 0.5f + min[0]) * s[0];
+    m[3][1] = (f32)(((s32)sc->y0 >> 1) + 2048) - (dz * 0.5f + min[2]) * s[2];
+    m[3][2] = 1000.0f - min[1];
+    m[3][3] = 1.0f;
+    func_0031D4C8(0, 0);
+    func_002B8AA0();
+    func_0031D4C8(0, 0);
+    ((void (*)(u64, u64, s32, s32))func_00195F38)(frame, scissor, w, h);
+    func_001890B8(ctx);
+    func_00189108(ctx);
+    if (is_00196DB0(*(s32 *)(ctx + 0x27EC8) + 0x400)) {
+        ((void (*)(u8 *, void *, s32, s32, s32))func_002C0CB8)(data, m, func_00105830(), 0x44, 0);
+    } else {
+        ((void (*)(u8 *, void *, s32))func_002C0C58)(data, m, func_00105830());
+    }
+    func_0031D4C8(0, 0);
+    func_001963F0();
+    ((void (*)(u8 *, f32 *, f32 *, s32, f32, u64, u64))func_001965A8)(data, min, max, height, scale, frame, scissor);
+    return 0;
+}
+
+typedef struct { u8 pad0[0x2F0]; u8 r; u8 g; u8 b; u8 pad2F3; f32 limit; f32 nearv; f32 farv; } Fog_00197170;
+void func_203C380();
+void func_203C378();
+void func_203C3C0();
+void func_203C738();
+void func_203C710();
+void func_203BEB0();
+void func_203F4D0();
+void func_203F498();
+void func_203F950();
+/* Strings inside the unsplit D_00480958 rodata blob; asm-label aliases keep each address a separate symbol, as in the original. */
+extern char s_00480960[] __asm__("D_00480958+0x8");
+extern char s_00480970[] __asm__("D_00480958+0x18");
+extern char s_00480978[] __asm__("D_00480958+0x20");
+extern char s_00480980[] __asm__("D_00480958+0x28");
+extern char s_00480988[] __asm__("D_00480958+0x30");
+extern char s_00480990[] __asm__("D_00480958+0x38");
+extern char s_00480998[] __asm__("D_00480958+0x40");
+extern char s_004809A0[] __asm__("D_00480958+0x48");
+extern char s_004809A8[] __asm__("D_00480958+0x50");
+extern char s_004809B0[] __asm__("D_00480958+0x58");
+extern char s_004809B8[] __asm__("D_00480958+0x60");
+extern char s_004809C0[] __asm__("D_00480958+0x68");
+extern char s_004809C8[] __asm__("D_00480958+0x70");
+extern char s_004809D0[] __asm__("D_00480958+0x78");
+
+s32 func_00197170(void *obj, s32 msg, s32 item) {
+    s32 v;
+    u8 unused[0x100];
+
+    /* comma form: reproduces the original's register choice for the switch index */
+    switch (((s32 (*)(void *, s32, s32))func_203C380)(obj, msg, item), msg) {
+    case 0x8001:
+        msg = func_00127270(0x54);
+        memset((void *)msg, 0, 0x54);
+        func_203C378(obj, msg);
+        func_203C3C0(obj, s_00480960);
+        func_203C738(obj, 1, s_00480970, 0, 0, 0x30, 10);
+        func_203C710(obj, 2, s_00480978, 0x40, 0, 0x10, 10);
+        func_203C710(obj, 3, s_00480980, 0x80, 0, 0x10, 10);
+        func_203C738(obj, 5, s_00480988, 0, 11, 0x30, 10);
+        func_203C710(obj, 6, s_00480978, 0x40, 11, 0x10, 10);
+        func_203C710(obj, 7, s_00480980, 0x80, 11, 0x10, 10);
+        func_203C738(obj, 9, s_00480990, 0, 22, 0x30, 10);
+        func_203C710(obj, 10, s_00480978, 0x40, 22, 0x10, 10);
+        func_203C710(obj, 11, s_00480980, 0x80, 22, 0x10, 10);
+        func_203C738(obj, 13, s_00480998, 0, 33, 0x30, 10);
+        func_203C710(obj, 14, s_00480978, 0x40, 33, 0x10, 10);
+        func_203C710(obj, 15, s_00480980, 0x80, 33, 0x10, 10);
+        func_203C738(obj, 17, s_004809A0, 0, 44, 0x30, 10);
+        func_203C710(obj, 18, s_00480978, 0x40, 44, 0x10, 10);
+        func_203C710(obj, 19, s_00480980, 0x80, 44, 0x10, 10);
+        func_203C738(obj, 21, s_004809A8, 0, 55, 0x30, 10);
+        func_203C710(obj, 22, s_00480978, 0x40, 55, 0x10, 10);
+        func_203C710(obj, 23, s_00480980, 0x80, 55, 0x10, 10);
+        func_203C710(obj, 25, s_004809B0, 0, 66, 0x80, 10);
+        {
+            u8 *p = D_004BBC00;
+            if (*(u32 *)(p + 0x27EA0) & 8) func_203BEB0(obj, 25, s_004809B8);
+            else func_203BEB0(obj, 25, s_004809C0);
+            }
+        break;
+    case 0x8006:
+        if (item == 25) {
+            u8 *p = D_004BBC00;
+            u32 flags = *(u32 *)(p + 0x27EA0);
+            if (flags & 8) *(u32 *)(p + 0x27EA0) = flags ^ 8;
+            else *(u32 *)(p + 0x27EA0) = flags | 8;
+        }
+        {
+            u8 *p = D_004BBC00;
+            if (*(u32 *)(p + 0x27EA0) & 8) func_203BEB0(obj, 25, s_004809B8);
+            else func_203BEB0(obj, 25, s_004809C0);
+            }
+        break;
+    case 0x8005:
+        switch (item) {
+        case 2: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->r) f->r--;
+            break;
+        }        case 3: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->r < 255) f->r++;
+            break;
+        }        case 6: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->g) f->g--;
+            break;
+        }        case 7: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->g < 255) f->g++;
+            break;
+        }        case 10: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->b) f->b--;
+            break;
+        }        case 11: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->b < 255) f->b++;
+            break;
+        }        case 14: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->limit;
+            if (v > 0) v--;
+            f->limit = v;
+            break;
+        }
+        case 15: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->limit;
+            if (v < 255) v++;
+            f->limit = v;
+            break;
+        }
+        case 18: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->nearv;
+            if (v > 0) v--;
+            f->nearv = v;
+            break;
+        }
+        case 19: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->nearv;
+            if (v < 9999) v++;
+            f->nearv = v;
+            break;
+        }
+        case 22: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->farv;
+            if (v > 0) v--;
+            f->farv = v;
+            break;
+        }
+        case 23: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->farv;
+            if (v < 9999) v++;
+            f->farv = v;
+            break;
+        }
+        }
+        func_001855E8(D_004BBC00);
+        func_001887F8(D_004BBC00);
+        break;
+    case 0x8009:
+        switch (item) {
+        case 2: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->r > 10) f->r -= 10;
+            else f->r = 0;
+            break;
+        }        case 3: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->r < 245) f->r += 10;
+            else f->r = 255;
+            break;
+        }        case 6: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->g > 10) f->g -= 10;
+            else f->g = 0;
+            break;
+        }        case 7: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->g < 245) f->g += 10;
+            else f->g = 255;
+            break;
+        }        case 10: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->b > 10) f->b -= 10;
+            else f->b = 0;
+            break;
+        }        case 11: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            if (f->b < 245) f->b += 10;
+            else f->b = 255;
+            break;
+        }        case 14: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->limit;
+            if (v > 10) v -= 10; else v = 0;
+            f->limit = v;
+            break;
+        }
+        case 15: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->limit;
+            if (v < 245) v += 10; else v = 255;
+            f->limit = v;
+            break;
+        }
+        case 18: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->nearv;
+            if (v > 10) v -= 10; else v = 0;
+            f->nearv = v;
+            break;
+        }
+        case 19: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->nearv;
+            if (v < 9989) v += 10; else v = 9999;
+            f->nearv = v;
+            break;
+        }
+        case 22: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->farv;
+            if (v > 10) v -= 10; else v = 0;
+            f->farv = v;
+            break;
+        }
+        case 23: {
+            u8 *p = D_004BBC00;
+            Fog_00197170 *f;
+            f = (Fog_00197170 *)(p + 0x28000);
+            v = f->farv;
+            if (v < 9989) v += 10; else v = 9999;
+            f->farv = v;
+            break;
+        }
+        }
+        func_001855E8(D_004BBC00);
+        func_001887F8(D_004BBC00);
+        break;
+    case 0x8011:
+        func_203F4D0(2);
+        func_203F498(0x54);
+        {
+        s32 w;
+        u8 *p = D_004BBC00;
+        Fog_00197170 *f = (Fog_00197170 *)(p + 0x28000);
+        func_203F950(s_004809C8, f->r);
+        func_203F4D0(13);
+        func_203F498(0x54);
+        func_203F950(s_004809C8, f->g);
+        func_203F4D0(24);
+        func_203F498(0x54);
+        func_203F950(s_004809C8, f->b);
+        w = f->limit;
+        func_203F4D0(35);
+        func_203F498(0x54);
+        func_203F950(s_004809D0, w);
+        w = f->nearv;
+        func_203F4D0(46);
+        func_203F498(0x54);
+        func_203F950(s_004809D0, w);
+        w = f->farv;
+        func_203F4D0(57);
+        func_203F498(0x54);
+        func_203F950(s_004809D0, w);
+        }
+        break;
+    }
+    return 0;
+}
+
+/* Debug font (D_00197C00) stored in .text between the two functions; taken from the user's own ROM image. */
+__asm__(".section .text\n"
+        "\t.incbin \"iso/SLUS_206.72.rom\", 0x97B94, 0x6C\n"
+        "\t.globl D_00197C00\n"
+        "D_00197C00:\n"
+        "\t.incbin \"iso/SLUS_206.72.rom\", 0x97C00, 0x600\n");
+
+f32 func_00198200(f32 t, f32 p0, f32 p1, f32 m0, f32 m1) {
+    f32 h0 = (t - 1.0f) * (t - 1.0f) * (t + t + 1.0f);
+    f32 h1 = t * t * (3.0f - (t + t));
+    f32 h2 = (1.0f - t) * (1.0f - t) * t;
+    f32 h3 = (t - 1.0f) * (t * t);
+
+    return p0 * h0 + p1 * h1 + m0 * h2 + m1 * h3;
+}
 
 void func_00198260(f32 *p0, f32 *p1, f32 *m0, f32 *m1, f32 *out, f32 t) {
     f32 h0 = (t - 1.0f) * (t - 1.0f) * (t + t + 1.0f);
