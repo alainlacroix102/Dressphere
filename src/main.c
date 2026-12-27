@@ -215384,7 +215384,50 @@ __asm__(
     ".end func_0034B904\n"
     ".set reorder\n");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034B908);
+typedef struct { s32 pid; void *pkt; s32 npkt; s32 unused1; s32 unused2; void *rdata; s32 nrdata; void *client; s32 nclient; s32 idx; } RD_0034B908;
+extern u8 D_005BC200[];
+extern u8 D_005BCA00[];
+extern u8 D_005BD200[];
+void func_0034B238(void);
+s32 sceSifGetReg(u32);
+s32 sceSifSetReg(u32, s32);
+void func_0034BEC8();
+void func_0034C0B8();
+void func_0034BCC0();
+void func_0034B520();
+void func_0034B908(s32 arg0) {
+    u8 *pk;
+    func_00351200();
+    if (D_004784A8 != 0) {
+        func_00351248();
+        return;
+    }
+    D_004784A8 = 1;
+    func_00351248();
+    func_0034B238();
+    func_00351200();
+    ((RD_0034B908 *)D_005BDA00)->pkt = (void *)((u32)D_005BC200 | 0x20000000);
+    ((RD_0034B908 *)D_005BDA00)->npkt = 32;
+    ((RD_0034B908 *)D_005BDA00)->unused1 = 0;
+    ((RD_0034B908 *)D_005BDA00)->unused2 = 0;
+    ((RD_0034B908 *)D_005BDA00)->rdata = (void *)((u32)D_005BCA00 | 0x20000000);
+    ((RD_0034B908 *)D_005BDA00)->nrdata = 32;
+    ((RD_0034B908 *)D_005BDA00)->idx = 0;
+    ((RD_0034B908 *)D_005BDA00)->client = (void *)((u32)D_005BD200 | 0x20000000);
+    ((RD_0034B908 *)D_005BDA00)->nclient = 32;
+    ((RD_0034B908 *)D_005BDA00)->pid = 1;
+    ((void (*)(u32, void *, void *))func_0034B520)(0x80000008, func_0034BC08, D_005BDA00);
+    ((void (*)(u32, void *, void *))func_0034B520)(0x80000009, func_0034BEC8, D_005BDA00);
+    ((void (*)(u32, void *, void *))func_0034B520)(0x8000000A, func_0034C0B8, D_005BDA00);
+    ((void (*)(u32, void *, void *))func_0034B520)(0x8000000C, func_0034BCC0, D_005BDA00);
+    func_00351248();
+    if (sceSifGetReg(0x80000002) != 0) return;
+    pk = D_005BC200 + 0x40;
+    *(s32 *)(pk + 0xC) = 1;
+    func_0034B6B0(0x80000002, (s32)pk, 0x10, 0, 0, 0);
+    while (func_0034B1F0(0) == 0);
+    sceSifSetReg(0x80000002, 1);
+}
 
 void func_0034BAA8(void) {
     func_0034B4B8();
