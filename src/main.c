@@ -13592,7 +13592,22 @@ void func_00125FF8(u8 *a, s32 b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00126048);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001260C8);
+typedef struct H_001260C8 { struct H_001260C8 *next; struct H_001260C8 *prev; u32 x8; u32 flags; } H_001260C8;
+
+
+s32 *func_001260C8(s32 *a) {
+    H_001260C8 *h = (H_001260C8 *)a;
+    if (h->flags & 0xF) return (s32 *)h;
+    while (!(h->prev->flags & 0xF)) h = h->prev;
+    if (h->flags & 0xF) {
+        s32 ra;
+        SAVE_RA(ra);
+        func_0012A130(1, D_0047AAE0, D_0047A6C0, 0x2CC, 0, ra);
+    }
+    while (!(h->flags & 0xF) && !(h->next->flags & 0xF)) h->next = h->next->next;
+    h->next->prev = h;
+    return (s32 *)h;
+}
 
 void func_001261C0(s32 a0, s32 *a1, s32 *a2, s32 *a3) {
     s32 ra0;

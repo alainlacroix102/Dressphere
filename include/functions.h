@@ -745,7 +745,7 @@ s32 func_00125AF0(s32, s32, s32, s32, s32);
 s32 func_00125EF0(s32, s32, s32, s32);
 void func_00125FF8(u8 *, s32);
 void func_00126048(u8 *);
-void func_001260C8(s32 *);
+s32 *func_001260C8(s32 *);
 void func_001261C0(s32 a0, s32 *a1, s32 *a2, s32 *a3);
 s32 func_001263C8(u8 *);
 void func_001263E8(s32, s32 b);
