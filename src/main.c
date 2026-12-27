@@ -153890,7 +153890,286 @@ void func_00279B40(Pkt279820 *pkt, s32 xform) {
     func_002BB730(0x120);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0027A340);
+typedef struct {
+    f32 f[8];
+    s32 v0[4];
+    s32 v1[4];
+    s32 v2[4];
+} Sp_0027A340;
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+} V3_0027A340;
+
+typedef struct {
+    f32 out[3];
+    u16 i0;
+    u16 i1;
+    u16 i2;
+    u16 pad;
+    u16 u0;
+    u16 t0;
+    u16 u1;
+    u16 t1;
+    u16 u2;
+    u16 t2;
+} Tri_0027A340;
+
+typedef struct {
+    f32 *mat;
+    u8 *x4;
+    s32 x8;
+    u8 *xC;
+    u8 *x10;
+    s32 x14;
+    f32 *x18;
+    f32 *x1C;
+    f32 *x20;
+    s32 x24;
+} Args_0027A340;
+
+typedef struct {
+    u8 pad0[0x1C];
+    u8 *x1C;
+} Ent_0027A340;
+
+typedef struct {
+    s32 x0;
+    u8 *x4;
+    u8 pad8[8];
+} Src_0027A340;
+
+extern char D_004862C0[], D_004862D0[], D_004862E0[], D_004862F0[], D_004862F8[], D_00486300[], D_00486308[];
+void func_0027AC38(); /* defined below with its own argument type */
+
+static inline double Abs_0027A340(double x) {
+    if (x < 0) x = 0 - x;
+    return x;
+}
+
+void func_0027A340(u8 *a, u8 *b, u8 *c) {
+    Args_0027A340 args;
+    f32 mat[16];
+    f32 v70[4];
+    f32 v80[4];
+    f32 m90[16];
+    Ent_0027A340 *tb;
+
+    if (D_005568B4 == 0 && *(s32 *)(a + 0xC) == *(s32 *)b && *(s32 *)(a + 0xC) == 0) {
+        Sp_0027A340 *s;
+        u8 *e;
+        V3_0027A340 *verts;
+        u8 *p;
+
+        if (*(s32 *)(b + 0x24) == 0xFFFF) return;
+        if (*(s32 *)(b + 0x28) == 0xFFFF) return;
+        s = (Sp_0027A340 *)func_002BB5F8(0x50);
+        e = (*(Ent_0027A340 **)(D_00556614 + 0x20))[*(s32 *)(b + 0x24)].x1C;
+        verts = (V3_0027A340 *)(e + *(s32 *)(e + 8));
+        e = (*(Ent_0027A340 **)(D_00556614 + 0x20))[*(s32 *)(b + 0x28)].x1C;
+        p = e + *(s32 *)(e + 4);
+        do {
+            s32 count;
+            Tri_0027A340 *q;
+
+            q = (Tri_0027A340 *)(p + 0x10);
+            count = *(s16 *)(p + 2);
+            if ((s8)p[1] != 2) {
+                func_002BB730(0x50);
+                return;
+            }
+            p = (u8 *)(q + count);
+            for (; count > 0; count--, q++) {
+                u16 t0, t1, t2;
+                V3_0027A340 *v;
+                s32 w;
+
+                s->f[0] = q->u2 - q->u1;
+                s->f[4] = q->u0 - (t2 = q->u2);
+                s->v0[0] = (f32)((t1 = q->u1) - (t0 = q->u0));
+                s->f[1] = Abs_0027A340(s->f[0]);
+                s->f[5] = Abs_0027A340(s->f[4]);
+                w = s->v0[0];
+                s->v0[1] = Abs_0027A340(w);
+                if (s->f[5] > s->f[1]) {
+                    if (s->f[5] < s->v0[1]) goto z;
+                    s->f[0] = s->f[4];
+                    s->f[1] = q->t0 - q->t2;
+                    s->f[4] = t1 - t2;
+                    s->f[6] = q->t1 - q->t2;
+                    s->f[5] = s->f[4] * s->f[1] / s->f[0];
+                    v = &verts[q->i1];
+                    s->v0[0] = v->x;
+                    s->v0[1] = v->y;
+                    s->v0[2] = v->z;
+                    v = &verts[q->i0];
+                    s->v1[0] = v->x;
+                    s->v1[1] = v->y;
+                    s->v1[2] = v->z;
+                    v = &verts[q->i2];
+                    s->v2[0] = v->x;
+                    s->v2[1] = v->y;
+                    s->v2[2] = v->z;
+                    if (count == *(s32 *)(b + 0x3C)) func_0033ED50(D_004862F0);
+                } else if (s->f[1] < s->v0[1]) {
+                z:
+                    s->f[0] = w;
+                    s->f[1] = q->t1 - q->t0;
+                    s->f[4] = t2 - t0;
+                    s->f[6] = q->t2 - q->t0;
+                    s->f[5] = s->f[4] * s->f[1] / s->f[0];
+                    v = &verts[q->i2];
+                    s->v0[0] = v->x;
+                    s->v0[1] = v->y;
+                    s->v0[2] = v->z;
+                    v = &verts[q->i1];
+                    s->v1[0] = v->x;
+                    s->v1[1] = v->y;
+                    s->v1[2] = v->z;
+                    v = &verts[q->i0];
+                    s->v2[0] = v->x;
+                    s->v2[1] = v->y;
+                    s->v2[2] = v->z;
+                    if (count == *(s32 *)(b + 0x3C)) func_0033ED50(D_004862F8);
+                } else {
+                    s->f[1] = q->t2 - q->t1;
+                    s->f[4] = t0 - t1;
+                    s->f[6] = q->t0 - q->t1;
+                    s->f[5] = s->f[4] * s->f[1] / s->f[0];
+                    v = &verts[q->i0];
+                    s->v0[0] = v->x;
+                    s->v0[1] = v->y;
+                    s->v0[2] = v->z;
+                    v = &verts[q->i2];
+                    s->v1[0] = v->x;
+                    s->v1[1] = v->y;
+                    s->v1[2] = v->z;
+                    v = &verts[q->i1];
+                    s->v2[0] = v->x;
+                    s->v2[1] = v->y;
+                    s->v2[2] = v->z;
+                    if (count == *(s32 *)(b + 0x3C)) func_0033ED50(D_00486300);
+                }
+                if (count == *(s32 *)(b + 0x3C)) {
+                    __asm__ volatile(""); /* only to reproduce the original: keeps the branch delay slot empty */
+                    func_0033ED50(D_004862C0, q->u0, q->t0);
+                    func_0033ED50(D_004862D0, q->u1, q->t1);
+                    func_0033ED50(D_004862E0, q->u2, q->t2);
+                }
+                __asm__ volatile(
+                    ".set noreorder\n\t"
+                    "lqc2 $vf30, 0x0(%0)\n\t"
+                    ".word 0x4B9EF72A\n\t" /* vmul.xy $vf28, $vf30, $vf30 */
+                    ".word 0x4B1CE701\n\t" /* vaddy.x $vf28, $vf28, $vf28y */
+                    ".word 0x4A1C03BD\n\t" /* vsqrt Q, $vf28x */
+                    "lqc2 $vf31, 0x10(%0)\n\t"
+                    ".word 0x4B9FFEEA\n\t" /* vmul.xy $vf27, $vf31, $vf31 */
+                    ".word 0x4B1BDEC1\n\t" /* vaddy.x $vf27, $vf27, $vf27y */
+                    ".word 0x4BEBFB3C\n\t" /* vmove.xyzw $vf11, $vf31 */
+                    "vwaitq\n\t"
+                    ".word 0x4B000760\n\t" /* vaddq.x $vf29, $vf0, Q */
+                    ".word 0x4A1B03BD\n\t" /* vsqrt Q, $vf27x */
+                    "lqc2 $vf20, 0x20(%0)\n\t"
+                    "lqc2 $vf21, 0x30(%0)\n\t"
+                    "lqc2 $vf22, 0x40(%0)\n\t"
+                    ".word 0x4BF4A13C\n\t" /* vitof0.xyzw $vf20, $vf20 */
+                    ".word 0x4BF5A93C\n\t" /* vitof0.xyzw $vf21, $vf21 */
+                    ".word 0x4BF6B13C\n\t" /* vitof0.xyzw $vf22, $vf22 */
+                    "vwaitq\n\t"
+                    ".word 0x4A800760\n\t" /* vaddq.y $vf29, $vf0, Q */
+                    ".word 0x4A3DEBBC\n\t" /* vdiv Q, $vf29y, $vf29x */
+                    "vwaitq\n\t"
+                    ".word 0x4A400760\n\t" /* vaddq.z $vf29, $vf0, Q */
+                    ".word 0x4A7D03BC\n\t" /* vdiv Q, $vf0w, $vf29x */
+                    ".word 0x4BD6AD6C\n\t" /* vsub.xyz $vf21, $vf21, $vf22 */
+                    ".word 0x4BDDAD5A\n\t" /* vmulz.xyz $vf21, $vf21, $vf29z */
+                    "vwaitq\n\t"
+                    ".word 0x4B80F79C\n\t" /* vmulq.xy $vf30, $vf30, Q */
+                    ".word 0x4AFD03BC\n\t" /* vdiv Q, $vf0w, $vf29y */
+                    "vwaitq\n\t"
+                    ".word 0x4B80FFDC\n\t" /* vmulq.xy $vf31, $vf31, Q */
+                    ".word 0x4B9FF7AA\n\t" /* vmul.xy $vf30, $vf30, $vf31 */
+                    ".word 0x4B1EF781\n\t" /* vaddy.x $vf30, $vf30, $vf30y */
+                    ".word 0x4BDEAD58\n\t" /* vmulx.xyz $vf21, $vf21, $vf30x */
+                    ".word 0x4BD5B568\n\t" /* vadd.xyz $vf21, $vf22, $vf21 */
+                    ".word 0x4BD4ADAC\n\t" /* vsub.xyz $vf22, $vf21, $vf20 */
+                    ".word 0x4A8B5806\n\t" /* vsubz.y $vf0, $vf11, $vf11z */
+                    "vnop\n\t"
+                    "vnop\n\t"
+                    "vnop\n\t"
+                    "vnop\n\t"
+                    "vnop\n\t"
+                    "cfc2.ni $2, $vi17\n\t"
+                    ".set noreorder\n\t"
+                    "andi $2, $2, 0x40\n\t"
+                    "beqz $2, 1f\n\t"
+                    "nop\n\t"
+                    "vnop\n\t"
+                    ".word 0x4B0007C7\n\t" /* vsubw.x $vf31, $vf0, $vf0w */
+                    ".word 0x4BDFB598\n" /* vmulx.xyz $vf22, $vf22, $vf31x */
+                    "1:\n\t"
+                    ".word 0x4BD6B56A\n\t" /* vmul.xyz $vf21, $vf22, $vf22 */
+                    ".word 0x4B15AD41\n\t" /* vaddy.x $vf21, $vf21, $vf21y */
+                    ".word 0x4B15AD42\n\t" /* vaddz.x $vf21, $vf21, $vf21z */
+                    ".word 0x4A1503BD\n\t" /* vsqrt Q, $vf21x */
+                    "vwaitq\n\t"
+                    ".word 0x4B000560\n\t" /* vaddq.x $vf21, $vf0, Q */
+                    ".word 0x4A7503BC\n\t" /* vdiv Q, $vf0w, $vf21x */
+                    "vwaitq\n\t"
+                    ".word 0x4BC0B59C\n\t" /* vmulq.xyz $vf22, $vf22, Q */
+                    "sqc2 $vf22, 0x20(%0)\n\t"
+                    ".set reorder"
+                    : : "r"(s) : "$2");
+                q->out[0] = *(f32 *)&s->v0[0];
+                q->out[1] = *(f32 *)&s->v0[1];
+                q->out[2] = *(f32 *)&s->v0[2];
+                if (count == *(s32 *)(b + 0x3C)) func_0033ED50(D_00486308, (double)q->out[0], (double)q->out[1], (double)q->out[2]);
+            }
+        } while ((s8)p[1] != -1);
+        func_002BB730(0x50);
+    }
+
+    if (*(s32 *)(b + 0x24) != 0xFFFF && *(s32 *)(b + 0x28) != 0xFFFF) {
+        u8 *src;
+        u32 n = *(u32 *)(b + 0x2C);
+
+        if (n != 0xFFFFFFFF) {
+            src = (*(Src_0027A340 **)(D_00556610 + 0x3C))[n].x4 + (*(s32 *)(b + 0x30) + 0xA0);
+        } else {
+            src = D_00566840;
+        }
+        if (src != D_00566840) {
+            s16 *h;
+
+            h = (s16 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 4) + 0xA0));
+            v70[0] = h[0] >> 7;
+            v70[1] = h[1] >> 7;
+            v70[2] = h[2] >> 7;
+            v70[3] = h[3] >> 7;
+            func_00320440(v70, v70, 1.0f / 128);
+            func_00320210(mat, D_00556620, a + 0x10);
+            func_00320410((s32 *)v80, (s32)(mat + 12), (s32)src);
+            func_003202A0((s32)v80, (s32)v80);
+            tb = *(Ent_0027A340 **)(D_00556614 + 0x20);
+            args.mat = mat;
+            args.xC = tb[*(s32 *)(b + 0x24)].x1C;
+            args.x4 = a + 0x50;
+            args.x10 = tb[*(s32 *)(b + 0x28)].x1C;
+            args.x18 = v70;
+            args.x1C = v70;
+            args.x8 = D_005568C8;
+            func_00320320(m90, mat);
+            func_003201E0(v80, m90, v80);
+            func_003202A0((s32)v80, (s32)v80);
+            args.x20 = v80;
+            args.x24 = *(s32 *)(b + 0x3C);
+            func_0027AC38(&args);
+            D_005568C8 = args.x8;
+        }
+    }
+}
 
 void func_0027AC28(void) {
 }
@@ -154560,7 +154839,296 @@ void func_0027BBF0(u8 *a, s32 b, u8 *c) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0027BCD0);
+typedef struct {
+    u16 x0;
+    u16 x2;
+    u8 col[4];
+    s32 x8;
+    s16 xC;
+    s16 xE;
+    f32 *mtx;
+    s32 buf;
+    u8 x18;
+    u8 pad19[3];
+    s32 x1C;
+    u8 pad20[0x10];
+} Prim_27BCD0;
+
+typedef struct { u8 n; u8 head; u16 time; u16 frame; u8 pad6[0xA]; f32 pts[1][4]; } R_27BCD0;
+typedef struct { u8 pad[0xA6]; s16 xA6; } E_27BCD0;
+typedef struct { s16 off; s16 len; s8 flags; u8 pad5[3]; } AnimEnt_27BCD0;
+typedef struct { u8 pad0[6]; s16 cnt; u8 pad8[8]; AnimEnt_27BCD0 e[1]; } Anim_27BCD0;
+
+static inline void scale_27BCD0(f32 *dst, f32 *src, f32 s) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "lqc2 $vf29, 0x0(%0)\n\t"
+        "mfc1 $2, %2\n\t"
+        "qmtc2.ni $2, $vf30\n\t"
+        ".word 0x4BDEFF58\n\t" /* vmulx.xyz $vf29, $vf31, $vf30x */
+        "sqc2 $vf29, 0x0(%0)"
+        : : "r"(dst), "r"(src), "f"(s) : "$2", "memory");
+}
+
+static inline void apply_27BCD0(f32 *dst, void *m, f32 *v) {
+    __asm__ volatile(
+        "lqc2 $vf27, 0x0(%1)\n\t"
+        "lqc2 $vf28, 0x10(%1)\n\t"
+        "lqc2 $vf29, 0x20(%1)\n\t"
+        "lqc2 $vf30, 0x30(%1)\n\t"
+        "lqc2 $vf31, 0x0(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF6CB\n\t" /* vmaddw.xyzw $vf27, $vf30, $vf31w */
+        "sqc2 $vf27, 0x0(%0)"
+        : : "r"(dst), "r"(m), "r"(v) : "memory");
+}
+
+static inline void mmul3_27BCD0(void *dst, void *m, void *src) {
+    __asm__ volatile(
+        "lqc2 $vf27, 0x0(%1)\n\t"
+        "lqc2 $vf28, 0x10(%1)\n\t"
+        "lqc2 $vf29, 0x20(%1)\n\t"
+        "lqc2 $vf30, 0x30(%1)\n\t"
+        "lqc2 $vf31, 0x0(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x0(%0)\n\t"
+        "lqc2 $vf31, 0x10(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x10(%0)\n\t"
+        "lqc2 $vf31, 0x20(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x20(%0)\n\t"
+        "lqc2 $vf31, 0x30(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x30(%0)"
+        : : "r"(dst), "r"(m), "r"(src) : "memory");
+}
+
+static inline void pack_27BCD0(u8 *dst, f32 *src) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%0)\n\t"
+        ".word 0x4BFFF97C\n\t" /* vftoi0.xyzw $vf31, $vf31 */
+        "qmfc2.ni $2, $vf31\n\t"
+        "sb $2, 0x0(%1)\n\t"
+        "mtsab $0, 0x4\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x1(%1)\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x2(%1)\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x3(%1)"
+        : : "r"(src), "r"(dst) : "$2", "memory");
+}
+
+static inline void vsub_27BCD0(f32 *d, f32 *a, f32 *b) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "lqc2 $vf30, 0x0(%2)\n\t"
+        ".word 0x4BFEFFEC\n\t" /* vsub.xyzw $vf31, $vf31, $vf30 */
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+static inline void vadd_27BCD0(f32 *d, f32 *a, f32 *b) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "lqc2 $vf30, 0x0(%2)\n\t"
+        ".word 0x4BFEFFE8\n\t" /* vadd.xyzw $vf31, $vf31, $vf30 */
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+static inline void vcopy_27BCD0(f32 *d, f32 *s) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(s) : "memory");
+}
+
+static inline void vscale_27BCD0(f32 *d, f32 *a, f32 s) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "mfc1 $2, %2\n\t"
+        "qmtc2.ni $2, $vf30\n\t"
+        ".word 0x4BFEFFD8\n\t" /* vmulx.xyzw $vf31, $vf31, $vf30x */
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(a), "f"(s) : "$2", "memory");
+}
+
+static inline f32 vlen_27BCD0(f32 *v) {
+    f32 r;
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        ".word 0x4BDFFFEA\n\t" /* vmul.xyz $vf31, $vf31, $vf31 */
+        ".word 0x4B1FFFC1\n\t" /* vaddy.x $vf31, $vf31, $vf31y */
+        ".word 0x4B1FFFC2\n\t" /* vaddz.x $vf31, $vf31, $vf31z */
+        ".word 0x4A1F03BD\n\t" /* vsqrt Q, $vf31x */
+        "vwaitq\n\t"
+        ".word 0x4B0007E0\n\t" /* vaddq.x $vf31, $vf0, Q */
+        "qmfc2.ni $2, $vf31\n\t"
+        "mtc1 $2,%0"
+        : "=f"(r) : "r"(v) : "$2");
+    return r;
+}
+
+void func_0027BCD0(u8 *a, u8 *b, u8 *c) {
+    f32 m[4][4];
+    f32 m2[4][4];
+    f32 p1[4];
+    f32 p0[4];
+    f32 dir[4];
+    f32 p[4];
+    f32 col[4];
+    f32 dcol[4];
+    Prim_27BCD0 prim;
+    u8 *img;
+    u8 *anim;
+    AnimEnt_27BCD0 *frame;
+    s32 head;
+    s32 last;
+    u8 *info = D_00556610;
+    R_27BCD0 *q;
+    f32 (*pts)[4];
+    u8 **slot;
+    f32 fn;
+    f32 wd;
+    f32 dw;
+    f32 len;
+    f32 rest;
+    f32 seg;
+    f32 total;
+    s32 n;
+    s32 i;
+    s32 old;
+    s16 *src;
+
+    if (*(s32 *)(b + 4) == 0xFFFF) {
+        return;
+    }
+    src = (s16 *)(a + ((*(s32 **)(c + 0xC))[1] + 0xA0));
+    col[0] = (src[0] * *(u16 *)(info + 0xD0)) >> 19;
+    col[1] = (src[1] * *(u16 *)(info + 0xD2)) >> 19;
+    col[2] = (src[2] * *(u16 *)(info + 0xD4)) >> 19;
+    col[3] = (src[3] * *(u16 *)(info + 0xD6)) >> 19;
+    p1[0] = (*(s16 *)(b + 0x10) * *(u16 *)(info + 0xD0)) >> 19;
+    p1[1] = (*(s16 *)(b + 0x12) * *(u16 *)(info + 0xD2)) >> 19;
+    p1[2] = (*(s16 *)(b + 0x14) * *(u16 *)(info + 0xD4)) >> 19;
+    p1[3] = (*(s16 *)(b + 0x16) * *(u16 *)(info + 0xD6)) >> 19;
+    n = *(u16 *)(b + 0x20) - 1;
+    fn = n;
+    func_00320410((s32 *)p0, (s32)col, (s32)p1);
+    func_00320390(fn, dcol, p0);
+    q = (R_27BCD0 *)(a + (**(s32 **)(c + 0xC) + 0xA0));
+    slot = &(*(u8 ***)((u8 *)D_00556614 + 0x24))[*(s32 *)(b + 4)];
+    prim.x2 = 0x80;
+    prim.x18 = 0;
+    anim = *slot;
+    prim.mtx = m2[0];
+    prim.x8 = 0;
+    prim.x1C = 0;
+    prim.xC = 0;
+    prim.xE = 0;
+    frame = &((Anim_27BCD0 *)anim)->e[q->frame];
+    img = anim + frame->off;
+    func_00320498((s32)m, a + 0x10);
+    scale_27BCD0(m[0], m[0], *(f32 *)(info + 0x60));
+    scale_27BCD0(m[1], m[1], *(f32 *)(info + 0x64));
+    func_00320500(m2);
+    len = 1.0f;
+    wd = *(f32 *)(b + 0x1C);
+    dw = (len - *(f32 *)(b + 0x18)) / fn;
+    rest = wd * dw;
+    if (wd == 0.0f) {
+        n = -1;
+    }
+    i = q->head;
+    last = q->n - 1;
+    pts = q->pts;
+    head = i;
+    seg = wd;
+    func_00320488(p1, pts[i]);
+    i++;
+    func_00320488(p0, p1);
+    if (head == last) {
+        i = 0;
+    }
+    func_00320488(p, pts[i]);
+    func_00320410((s32 *)dir, (s32)p, (s32)p0);
+    total = func_002759A0((s32 *)dir);
+    fn = total;
+    for (;;) {
+        pack_27BCD0(prim.col, col);
+        scale_27BCD0(m2[0], m[0], len);
+        scale_27BCD0(m2[1], m[1], len);
+        apply_27BCD0(m2[3], D_005566A0, p1);
+        mmul3_27BCD0(m2, D_00556760, m2);
+        prim.buf = D_005568C8;
+        D_005568C8 = ((s32 (*)(u8 *, Prim_27BCD0 *))func_002DC4F0)(img, &prim);
+        if (n == 0) goto end;
+        vsub_27BCD0(col, col, dcol);
+        wd -= rest;
+        len -= dw;
+        if (wd <= 0.0f) {
+            goto end;
+        }
+        for (;;) {
+            if (wd <= total) {
+                vscale_27BCD0(p1, dir, seg / fn);
+                vadd_27BCD0(p1, p0, p1);
+                seg += wd;
+                total -= wd;
+                break;
+            }
+            old = i;
+            i++;
+            if (old == last) {
+                i = 0;
+            }
+            if (i == head) {
+                goto end;
+            }
+            vcopy_27BCD0(p0, p);
+            vcopy_27BCD0(p, pts[i]);
+            vsub_27BCD0(dir, p, p0);
+            seg -= fn;
+            fn = vlen_27BCD0(dir);
+            total += fn;
+        }
+        n--;
+    }
+end:
+    if (D_005568B4 == 0) {
+        q->time += *(u16 *)(b + 8);
+        if (q->time >= frame->len) {
+            s32 k = q->frame;
+            q->time -= frame->len;
+            q->frame = k + 1;
+            if (q->frame >= ((Anim_27BCD0 *)anim)->cnt) {
+                if (frame->flags & 0x80) {
+                    q->frame = 0;
+                    q->time = 0;
+                } else {
+                    q->frame = k;
+                    q->time = 0;
+                }
+            }
+        }
+    }
+}
 
 void func_0027C338(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (**(s32 **)(arg1 + 0xC) + 0xA0);
@@ -154593,7 +155161,296 @@ void func_0027C360(u8 *a, s32 b, u8 *c) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0027C440);
+typedef struct {
+    u16 x0;
+    u16 x2;
+    u8 col[4];
+    s16 x8;
+    s16 xA;
+    s16 xC;
+    s16 xE;
+    f32 *mtx;
+    s32 buf;
+    u8 x18;
+    u8 pad19[3];
+    s32 x1C;
+    u8 pad20[0x10];
+} Prim_27C440;
+
+typedef struct { u8 n; u8 head; u16 time; u16 frame; u8 pad6[0xA]; f32 pts[1][4]; } R_27C440;
+typedef struct { u8 pad[0xA6]; s16 xA6; } E_27C440;
+typedef struct { s16 off; s16 len; s8 flags; u8 pad5[3]; } AnimEnt_27C440;
+typedef struct { u8 pad0[6]; s16 cnt; u8 pad8[8]; AnimEnt_27C440 e[1]; } Anim_27C440;
+
+static inline void scale_27C440(f32 *dst, f32 *src, f32 s) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "lqc2 $vf29, 0x0(%0)\n\t"
+        "mfc1 $2, %2\n\t"
+        "qmtc2.ni $2, $vf30\n\t"
+        ".word 0x4BDEFF58\n\t" /* vmulx.xyz $vf29, $vf31, $vf30x */
+        "sqc2 $vf29, 0x0(%0)"
+        : : "r"(dst), "r"(src), "f"(s) : "$2", "memory");
+}
+
+static inline void apply_27C440(f32 *dst, void *m, f32 *v) {
+    __asm__ volatile(
+        "lqc2 $vf27, 0x0(%1)\n\t"
+        "lqc2 $vf28, 0x10(%1)\n\t"
+        "lqc2 $vf29, 0x20(%1)\n\t"
+        "lqc2 $vf30, 0x30(%1)\n\t"
+        "lqc2 $vf31, 0x0(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF6CB\n\t" /* vmaddw.xyzw $vf27, $vf30, $vf31w */
+        "sqc2 $vf27, 0x0(%0)"
+        : : "r"(dst), "r"(m), "r"(v) : "memory");
+}
+
+static inline void mmul3_27C440(void *dst, void *m, void *src) {
+    __asm__ volatile(
+        "lqc2 $vf27, 0x0(%1)\n\t"
+        "lqc2 $vf28, 0x10(%1)\n\t"
+        "lqc2 $vf29, 0x20(%1)\n\t"
+        "lqc2 $vf30, 0x30(%1)\n\t"
+        "lqc2 $vf31, 0x0(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x0(%0)\n\t"
+        "lqc2 $vf31, 0x10(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x10(%0)\n\t"
+        "lqc2 $vf31, 0x20(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x20(%0)\n\t"
+        "lqc2 $vf31, 0x30(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x30(%0)"
+        : : "r"(dst), "r"(m), "r"(src) : "memory");
+}
+
+static inline void pack_27C440(u8 *dst, f32 *src) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        ".word 0x4BFFF97C\n\t" /* vftoi0.xyzw $vf31, $vf31 */
+        "qmfc2.ni $2, $vf31\n\t"
+        "sb $2, 0x0(%0)\n\t"
+        "mtsab $0, 0x4\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x1(%0)\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x2(%0)\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x3(%0)"
+        : : "r"(dst), "r"(src) : "$2", "memory");
+}
+
+static inline void vsub_27C440(f32 *d, f32 *a, f32 *b) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "lqc2 $vf30, 0x0(%2)\n\t"
+        ".word 0x4BFEFFEC\n\t" /* vsub.xyzw $vf31, $vf31, $vf30 */
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+static inline void vadd_27C440(f32 *d, f32 *a, f32 *b) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "lqc2 $vf30, 0x0(%2)\n\t"
+        ".word 0x4BFEFFE8\n\t" /* vadd.xyzw $vf31, $vf31, $vf30 */
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+static inline void vcopy_27C440(f32 *d, f32 *s) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(s) : "memory");
+}
+
+static inline void vscale_27C440(f32 *d, f32 *a, f32 s) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "mfc1 $2, %2\n\t"
+        "qmtc2.ni $2, $vf30\n\t"
+        ".word 0x4BFEFFD8\n\t" /* vmulx.xyzw $vf31, $vf31, $vf30x */
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(a), "f"(s) : "$2", "memory");
+}
+
+static inline f32 vlen_27C440(f32 *v) {
+    f32 r;
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        ".word 0x4BDFFFEA\n\t" /* vmul.xyz $vf31, $vf31, $vf31 */
+        ".word 0x4B1FFFC1\n\t" /* vaddy.x $vf31, $vf31, $vf31y */
+        ".word 0x4B1FFFC2\n\t" /* vaddz.x $vf31, $vf31, $vf31z */
+        ".word 0x4A1F03BD\n\t" /* vsqrt Q, $vf31x */
+        "vwaitq\n\t"
+        ".word 0x4B0007E0\n\t" /* vaddq.x $vf31, $vf0, Q */
+        "qmfc2.ni $2, $vf31\n\t"
+        "mtc1 $2,%0"
+        : "=f"(r) : "r"(v) : "$2");
+    return r;
+}
+
+void func_0027C440(u8 *a, u8 *b, u8 *c) {
+    f32 m[4][4];
+    f32 m2[4][4];
+    f32 p1[4];
+    f32 p0[4];
+    f32 dir[4];
+    f32 p[4];
+    f32 col[4];
+    f32 dcol[4];
+    Prim_27C440 prim;
+    u8 *img;
+    u8 *anim;
+    AnimEnt_27C440 *frame;
+    s32 head;
+    s32 last;
+    u8 *info = D_00556610;
+    R_27C440 *q;
+    f32 (*pts)[4];
+    u8 **slot;
+    f32 fn;
+    f32 wd;
+    f32 dw;
+    f32 len;
+    f32 rest;
+    f32 seg;
+    f32 total;
+    s32 n;
+    s32 i;
+    s32 old;
+
+    if (*(s32 *)(b + 4) == 0xFFFF) {
+        return;
+    }
+    wd = ((E_27C440 *)((*(s32 **)(c + 0xC))[1] + (s32)a))->xA6 * (1.0f / 16384.0f);
+    col[0] = (b[0x14] * *(u16 *)(info + 0xD0)) >> 12;
+    col[1] = (b[0x15] * *(u16 *)(info + 0xD2)) >> 12;
+    col[2] = (b[0x16] * *(u16 *)(info + 0xD4)) >> 12;
+    col[3] = (f32)((b[0x17] * *(u16 *)(info + 0xD6)) >> 12) * wd;
+    p1[0] = (b[0x18] * *(u16 *)(info + 0xD0)) >> 12;
+    p1[1] = (b[0x19] * *(u16 *)(info + 0xD2)) >> 12;
+    p1[2] = (b[0x1A] * *(u16 *)(info + 0xD4)) >> 12;
+    p1[3] = (f32)((b[0x1B] * *(u16 *)(info + 0xD6)) >> 12) * wd;
+    n = *(u16 *)(b + 0x20) - 1;
+    fn = n;
+    func_00320410((s32 *)p0, (s32)col, (s32)p1);
+    func_00320390(fn, dcol, p0);
+    q = (R_27C440 *)(a + (**(s32 **)(c + 0xC) + 0xA0));
+    slot = &(*(u8 ***)((u8 *)D_00556614 + 0x24))[*(s32 *)(b + 4)];
+    prim.x2 = 0x80;
+    prim.x18 = 0;
+    anim = *slot;
+    prim.x8 = prim.xA = prim.xC = prim.xE = 0;
+    prim.mtx = m2[0];
+    prim.x1C = 0;
+    frame = &((Anim_27C440 *)anim)->e[q->frame];
+    img = anim + frame->off;
+    func_00320498((s32)m, a + 0x10);
+    scale_27C440(m[0], m[0], *(f32 *)(info + 0x60));
+    scale_27C440(m[1], m[1], *(f32 *)(info + 0x64));
+    func_00320500(m2);
+    len = *(f32 *)(b + 0xC);
+    wd = *(f32 *)(b + 0x1C);
+    dw = (len - *(f32 *)(b + 0x10)) / fn;
+    rest = wd * (dw / len);
+    if (wd == 0.0f) {
+        n = -1;
+    }
+    i = q->head;
+    last = q->n - 1;
+    pts = q->pts;
+    head = i;
+    seg = wd;
+    func_00320488(p1, pts[i]);
+    i++;
+    func_00320488(p0, p1);
+    if (head == last) {
+        i = 0;
+    }
+    func_00320488(p, pts[i]);
+    func_00320410((s32 *)dir, (s32)p, (s32)p0);
+    total = func_002759A0((s32 *)dir);
+    fn = total;
+    if (!b[0x22]) goto skip;
+    for (;;) {
+        pack_27C440(prim.col, col);
+        scale_27C440(m2[0], m[0], len);
+        scale_27C440(m2[1], m[1], len);
+        apply_27C440(m2[3], D_005566A0, p1);
+        mmul3_27C440(m2, D_00556760, m2);
+        prim.buf = D_005568C8;
+        D_005568C8 = ((s32 (*)(u8 *, Prim_27C440 *))func_002DC4F0)(img, &prim);
+    skip:
+        if (n == 0) goto end;
+        vsub_27C440(col, col, dcol);
+        wd -= rest;
+        len -= dw;
+        if (wd <= 0.0f) {
+            goto end;
+        }
+        for (;;) {
+            if (wd <= total) {
+                vscale_27C440(p1, dir, seg / fn);
+                vadd_27C440(p1, p0, p1);
+                seg += wd;
+                total -= wd;
+                break;
+            }
+            old = i;
+            i++;
+            if (old == last) {
+                i = 0;
+            }
+            if (i == head) {
+                goto end;
+            }
+            vcopy_27C440(p0, p);
+            vcopy_27C440(p, pts[i]);
+            vsub_27C440(dir, p, p0);
+            seg -= fn;
+            fn = vlen_27C440(dir);
+            total += fn;
+        }
+        n--;
+    }
+end:
+    if (D_005568B4 == 0) {
+        q->time += *(u16 *)(b + 8);
+        if (q->time >= frame->len) {
+            u16 k = q->frame;
+            q->time -= frame->len;
+            q->frame = k + 1;
+            if (q->frame >= ((Anim_27C440 *)anim)->cnt) {
+                if (frame->flags & 0x80) {
+                    q->frame = 0;
+                    q->time = 0;
+                } else {
+                    q->frame = k;
+                    q->time = 0;
+                }
+            }
+        }
+    }
+}
 
 void func_0027CAC0(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (**(s32 **)(arg1 + 0xC) + 0xA0);
@@ -154675,7 +155532,365 @@ void func_0027CAE8(u8 *a, u8 *b, u8 *c) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0027CE48);
+typedef struct {
+    u16 x0;
+    u16 x2;
+    u8 col[4];
+    s16 x8;
+    s16 xA;
+    s16 xC;
+    s16 xE;
+    f32 *mtx;
+    s32 buf;
+    u8 x18;
+    u8 pad19[3];
+    s32 x1C;
+    u8 pad20[0x10];
+} Prim_27CE48;
+
+typedef struct { s16 off; s16 len; s8 flags; u8 pad5[3]; } AnimEnt_27CE48;
+typedef struct { u8 pad0[6]; s16 cnt; u8 pad8[8]; AnimEnt_27CE48 e[1]; } Anim_27CE48;
+typedef union { u128 q; f32 f[4]; } V_27CE48;
+typedef struct { s16 col[8]; u8 pad[0x20]; f32 pts[0x1C][4]; s32 x1F0; s16 x1F4; u16 x1F6; u8 x1F8; } O_27CE48;
+typedef struct { V_27CE48 view[4]; V_27CE48 proj[4]; f32 ax[4]; f32 ay[4]; u8 padA0[0x20]; f32 mtx[4][4]; u128 save[3]; u8 pad130[0x50]; } S_27CE48;
+
+
+static inline void setup_27CE48(S_27CE48 *s, void *m, void *g) {
+    s->mtx[0][3] = 0.0f;
+    s->mtx[1][3] = 0.0f;
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%2)\n\t"
+        "lqc2 $vf30, 0x0(%1)\n\t"
+        "lqc2 $vf29, 0x10(%1)\n\t"
+        ".word 0x4BDFF718\n\t" /* vmulx.xyz $vf28, $vf30, $vf31x */
+        ".word 0x4BDFEED9\n\t" /* vmuly.xyz $vf27, $vf29, $vf31y */
+        "sqc2 $vf28, 0x80(%0)\n\t"
+        "sqc2 $vf27, 0x90(%0)\n\t"
+        "lqc2 $vf10, 0x0(%0)\n\t"
+        "lqc2 $vf11, 0x10(%0)\n\t"
+        "lqc2 $vf12, 0x20(%0)\n\t"
+        "lqc2 $vf13, 0x30(%0)\n\t"
+        "lqc2 $vf14, 0x40(%0)\n\t"
+        "lqc2 $vf15, 0x50(%0)\n\t"
+        "lqc2 $vf16, 0x60(%0)\n\t"
+        "lqc2 $vf17, 0x70(%0)\n\t"
+        "lqc2 $vf6, 0x80(%0)\n\t"
+        "lqc2 $vf7, 0x90(%0)\n\t"
+        "lqc2 $vf26, 0x100(%0)\n\t"
+        "lqc2 $vf27, 0x110(%0)\n\t"
+        "lqc2 $vf28, 0x120(%0)"
+        : : "r"(s), "r"(m), "r"(g) : "memory");
+}
+
+static inline void points_27CE48(f32 *p1, f32 *p0, f32 *dir, f32 *p) {
+    __asm__ volatile(
+        "lqc2 $vf29, 0x0(%0)\n\t"
+        "lqc2 $vf28, 0x0(%1)\n\t"
+        "lqc2 $vf27, 0x0(%2)\n\t"
+        "lqc2 $vf26, 0x0(%3)"
+        : : "r"(p1), "r"(p0), "r"(dir), "r"(p));
+}
+
+static inline void scale_27CE48(f32 *v) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%0)\n\t"
+        ".word 0x4BDF3098\n\t" /* vmulx.xyz $vf2, $vf6, $vf31x */
+        ".word 0x4BDF38D8\n\t" /* vmulx.xyz $vf3, $vf7, $vf31x */
+        ".word 0x4BFD51BC\n\t" /* vmulax.xyzw ACC, $vf10, $vf29x */
+        ".word 0x4BFD58BD\n\t" /* vmadday.xyzw ACC, $vf11, $vf29y */
+        ".word 0x4BFD60BE\n\t" /* vmaddaz.xyzw ACC, $vf12, $vf29z */
+        ".word 0x4BE0694B" /* vmaddw.xyzw $vf5, $vf13, $vf0w */
+        : : "r"(v));
+}
+
+static inline void rot_27CE48(f32 *v) {
+    __asm__ volatile(
+        "lqc2 $vf22, 0x0(%0)\n\t"
+        ".word 0x4BF7133C\n\t" /* vmove.xyzw $vf23, $vf2 */
+        ".word 0x4BF611BD\n\t" /* vmulay.xyzw ACC, $vf2, $vf22y */
+        ".word 0x4BF61888\n\t" /* vmaddx.xyzw $vf2, $vf3, $vf22x */
+        ".word 0x4BF619BD\n\t" /* vmulay.xyzw ACC, $vf3, $vf22y */
+        ".word 0x4BF6B8CC" /* vmsubx.xyzw $vf3, $vf23, $vf22x */
+        : : "r"(v));
+}
+
+static inline void project_27CE48(void) {
+    __asm__ volatile(
+        ".word 0x4BE271BC\n\t" /* vmulax.xyzw ACC, $vf14, $vf2x */
+        ".word 0x4BE278BD\n\t" /* vmadday.xyzw ACC, $vf15, $vf2y */
+        ".word 0x4BE280BE\n\t" /* vmaddaz.xyzw ACC, $vf16, $vf2z */
+        ".word 0x4BE2888B\n\t" /* vmaddw.xyzw $vf2, $vf17, $vf2w */
+        ".word 0x4BE371BC\n\t" /* vmulax.xyzw ACC, $vf14, $vf3x */
+        ".word 0x4BE378BD\n\t" /* vmadday.xyzw ACC, $vf15, $vf3y */
+        ".word 0x4BE380BE\n\t" /* vmaddaz.xyzw ACC, $vf16, $vf3z */
+        ".word 0x4BE388CB\n\t" /* vmaddw.xyzw $vf3, $vf17, $vf3w */
+        ".word 0x4BE471BC\n\t" /* vmulax.xyzw ACC, $vf14, $vf4x */
+        ".word 0x4BE478BD\n\t" /* vmadday.xyzw ACC, $vf15, $vf4y */
+        ".word 0x4BE480BE\n\t" /* vmaddaz.xyzw ACC, $vf16, $vf4z */
+        ".word 0x4BE4890B\n\t" /* vmaddw.xyzw $vf4, $vf17, $vf4w */
+        ".word 0x4BE571BC\n\t" /* vmulax.xyzw ACC, $vf14, $vf5x */
+        ".word 0x4BE578BD\n\t" /* vmadday.xyzw ACC, $vf15, $vf5y */
+        ".word 0x4BE580BE\n\t" /* vmaddaz.xyzw ACC, $vf16, $vf5z */
+        ".word 0x4BE5894B" /* vmaddw.xyzw $vf5, $vf17, $vf5w */
+        );
+}
+
+static inline void save_27CE48(S_27CE48 *s) {
+    __asm__ volatile(
+        "sqc2 $vf2, 0xC0(%0)\n\t"
+        "sqc2 $vf3, 0xD0(%0)\n\t"
+        "sqc2 $vf4, 0xE0(%0)\n\t"
+        "sqc2 $vf5, 0xF0(%0)\n\t"
+        "sqc2 $vf26, 0x100(%0)\n\t"
+        "sqc2 $vf27, 0x110(%0)\n\t"
+        "sqc2 $vf28, 0x120(%0)"
+        : : "r"(s) : "memory");
+}
+
+static inline void load_27CE48(S_27CE48 *s) {
+    __asm__ volatile(
+        "lqc2 $vf10, 0x0(%0)\n\t"
+        "lqc2 $vf11, 0x10(%0)\n\t"
+        "lqc2 $vf12, 0x20(%0)\n\t"
+        "lqc2 $vf13, 0x30(%0)\n\t"
+        "lqc2 $vf14, 0x40(%0)\n\t"
+        "lqc2 $vf15, 0x50(%0)\n\t"
+        "lqc2 $vf16, 0x60(%0)\n\t"
+        "lqc2 $vf17, 0x70(%0)\n\t"
+        "lqc2 $vf6, 0x80(%0)\n\t"
+        "lqc2 $vf7, 0x90(%0)\n\t"
+        "lqc2 $vf26, 0x100(%0)\n\t"
+        "lqc2 $vf27, 0x110(%0)\n\t"
+        "lqc2 $vf28, 0x120(%0)"
+        : : "r"(s));
+}
+
+static inline void next_27CE48(f32 *v) {
+    __asm__ volatile(
+        ".word 0x4BFCD33C\n\t" /* vmove.xyzw $vf28, $vf26 */
+        "lqc2 $vf26, 0x0(%0)\n\t"
+        ".word 0x4BFCD6EC" /* vsub.xyzw $vf27, $vf26, $vf28 */
+        : : "r"(v));
+}
+
+static inline void len_27CE48(f32 *d) {
+    __asm__ volatile(
+        ".word 0x4BDBDFEA\n\t" /* vmul.xyz $vf31, $vf27, $vf27 */
+        ".word 0x4B1FFF81\n\t" /* vaddy.x $vf30, $vf31, $vf31y */
+        ".word 0x4B1FF7C2\n\t" /* vaddz.x $vf31, $vf30, $vf31z */
+        ".word 0x4A1F03BD\n\t" /* vsqrt Q, $vf31x */
+        "vwaitq\n\t"
+        ".word 0x4B0007E0\n\t" /* vaddq.x $vf31, $vf0, Q */
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d) : "memory");
+}
+
+static inline void lerp_27CE48(f32 *v) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%0)\n\t"
+        ".word 0x4BFFDF58\n\t" /* vmulx.xyzw $vf29, $vf27, $vf31x */
+        ".word 0x4BFDE768" /* vadd.xyzw $vf29, $vf28, $vf29 */
+        : : "r"(v));
+}
+
+static inline void alloc_27CE48(S_27CE48 **p, s32 size) {
+    *p = (S_27CE48 *)func_002BB5F8(size);
+}
+
+static inline void copy_27CE48(V_27CE48 *d, V_27CE48 *s) {
+    d->q = s->q;
+}
+
+static inline void pack_27CE48(u8 *dst, f32 *src) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        ".word 0x4BFFF97C\n\t" /* vftoi0.xyzw $vf31, $vf31 */
+        "qmfc2.ni $2, $vf31\n\t"
+        "sb $2, 0x0(%0)\n\t"
+        "mtsab $0, 0x4\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x1(%0)\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x2(%0)\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x3(%0)"
+        : : "r"(dst), "r"(src) : "$2", "memory");
+}
+
+static inline void vsub_27CE48(f32 *d, f32 *a, f32 *b) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "lqc2 $vf30, 0x0(%2)\n\t"
+        ".word 0x4BFEFFEC\n\t" /* vsub.xyzw $vf31, $vf31, $vf30 */
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+/* the volatile parameters are only to reproduce the original (the pointers are reloaded for every row) */
+static inline void begin_27CE48(S_27CE48 *volatile *s, u8 *volatile *a, u8 *volatile *info) {
+    copy_27CE48(&(*s)->view[0], (V_27CE48 *)D_005566A0 + 0);
+    copy_27CE48(&(*s)->view[1], (V_27CE48 *)D_005566A0 + 1);
+    copy_27CE48(&(*s)->view[2], (V_27CE48 *)D_005566A0 + 2);
+    copy_27CE48(&(*s)->view[3], (V_27CE48 *)D_005566A0 + 3);
+    copy_27CE48(&(*s)->proj[0], (V_27CE48 *)D_00556760 + 0);
+    copy_27CE48(&(*s)->proj[1], (V_27CE48 *)D_00556760 + 1);
+    copy_27CE48(&(*s)->proj[2], (V_27CE48 *)D_00556760 + 2);
+    copy_27CE48(&(*s)->proj[3], (V_27CE48 *)D_00556760 + 3);
+    setup_27CE48(*s, *a + 0x10, *info + 0x60);
+}
+typedef struct { u8 pad[0xA6]; s16 xA6; } E_27CE48;
+void func_0027CE48(u8 *a, u8 *b, u8 *c) {
+    f32 m[4][4];
+    f32 m2[4][4];
+    f32 p1[4];
+    f32 p0[4];
+    f32 dir[4];
+    f32 p[4];
+    f32 tmp[4];
+    f32 col[4];
+    f32 dcol[4];
+    Prim_27CE48 prim;
+    S_27CE48 *s;
+    O_27CE48 *q;
+    u8 *img;
+    f32 *v;
+    u8 **slot;
+    f32 fn;
+    f32 t;
+    f32 wd;
+    f32 dw;
+    f32 len;
+    f32 rest;
+    f32 seg;
+    f32 total;
+    s32 n;
+    s32 i;
+    s32 old;
+    u32 seed;
+    s32 cnt;
+    s32 dur;
+    u8 *info = D_00556610;
+    f32 (*pts)[4];
+    u8 *anim;
+    s32 head;
+    s32 time;
+
+    if (D_005568B4 != 0) {
+        return;
+    }
+    if (*(s32 *)(b + 4) == 0xFFFF) {
+        return;
+    }
+    q = (O_27CE48 *)(a + (**(s32 **)(c + 0xC) + 0xA0));
+    s = (S_27CE48 *)func_002BB5F8(0x180);
+    total = 1.0f / 524288.0f;
+    wd = ((E_27CE48 *)((*(s32 **)(c + 0xC))[1] + (s32)a))->xA6 * (1.0f / 16384.0f);
+    col[0] = (f32)(q->col[0] * *(u16 *)(D_00556610 + 0xD0)) * total;
+    col[1] = (f32)(q->col[1] * *(u16 *)(D_00556610 + 0xD2)) * total;
+    col[2] = (f32)(q->col[2] * *(u16 *)(D_00556610 + 0xD4)) * total;
+    col[3] = (f32)(q->col[3] * *(u16 *)(D_00556610 + 0xD6)) * total * wd;
+    p1[0] = (f32)(q->col[4] * *(u16 *)(D_00556610 + 0xD0)) * total;
+    p1[1] = (f32)(q->col[5] * *(u16 *)(D_00556610 + 0xD2)) * total;
+    p1[2] = (f32)(q->col[6] * *(u16 *)(D_00556610 + 0xD4)) * total;
+    p1[3] = (f32)(q->col[7] * *(u16 *)(D_00556610 + 0xD6)) * total * wd;
+    n = b[0x1C] - 1;
+    fn = n;
+    func_00320410((s32 *)p0, (s32)col, (s32)p1);
+    func_00320390(fn, dcol, p0);
+    prim.mtx = s->mtx[0];
+    slot = &(*(u8 ***)((u8 *)D_00556614 + 0x24))[*(s32 *)(b + 4)];
+    prim.x2 = 0x80;
+    prim.x18 = 0;
+    anim = *slot;
+    prim.x8 = prim.xA = prim.xC = prim.xE = 0;
+    prim.x1C = 0;
+    func_00320498((s32)m, a + 0x10);
+    func_00320500(m2);
+    len = *(f32 *)(b + 0xC);
+    wd = *(f32 *)(b + 0x18);
+    dw = (len - *(f32 *)(b + 0x10)) / fn;
+    rest = wd * (dw / len);
+    if (wd == 0.0f) {
+        n = -1;
+    }
+    i = q->x1F8;
+    pts = q->pts;
+    head = i;
+    seg = wd;
+    func_00320488(p1, pts[i]);
+    i++;
+    func_00320488(p0, p1);
+    if (head == 0x1B) {
+        i = 0;
+    }
+    func_00320488(p, pts[i]);
+    func_00320410((s32 *)dir, (s32)p, (s32)p0);
+    total = func_002759A0((s32 *)dir);
+    fn = total;
+    dur = *(s16 *)(anim + 0x12);
+    cnt = *(s16 *)(anim + 6);
+    time = q->x1F0;
+    seed = q->x1F6;
+    begin_27CE48(&s, &a, &info);
+    points_27CE48(p1, p0, dir, p);
+    if (!b[0x1D]) goto skip;
+    for (;;) {
+        seed = (seed * 0x80D + 7) & 0xFFFF;
+        t = seed / 65535.0f;
+        img = anim + ((Anim_27CE48 *)anim)->e[((u32)(time + seed) / dur) % cnt].off;
+        pack_27CE48(prim.col, col);
+        t = 1.0f - t * *(f32 *)(b + 0x14);
+        tmp[0] = len * t;
+        scale_27CE48(tmp);
+        if (*(u16 *)(b + 0x1E)) {
+            tmp[0] = D_00405C20[seed >> 4];
+            tmp[1] = D_00405C20[((seed + 0x4000) >> 4) & 0xFFF];
+            rot_27CE48(tmp);
+        }
+        project_27CE48();
+        prim.buf = D_005568C8;
+        save_27CE48(s);
+        D_005568C8 = ((s32 (*)(u8 *, Prim_27CE48 *))func_002DC4F0)(img, &prim);
+        load_27CE48(s);
+    skip:
+        if (n == 0) goto end;
+        vsub_27CE48(col, col, dcol);
+        wd -= rest;
+        len -= dw;
+        if (wd <= 0.0f) {
+            goto end;
+        }
+        for (;;) {
+            if (wd <= total) {
+                tmp[0] = seg / fn;
+                lerp_27CE48(tmp);
+                seg += wd;
+                total -= wd;
+                break;
+            }
+            old = i;
+            i++;
+            if (old == 0x1B) {
+                i = 0;
+            }
+            if (i == head) {
+                goto end;
+            }
+            v = pts[i];
+            next_27CE48(v);
+            seg -= fn;
+            len_27CE48(tmp);
+            fn = tmp[0];
+            total += fn;
+        }
+        n--;
+    }
+end:
+    func_002BB730(0x180);
+    if (D_005568B4 == 0) {
+        q->x1F0 += *(s32 *)(b + 8);
+    }
+}
 
 void func_0027D5D0(u8 *a, u8 *b) {
     u8 *p = a + (**(s32 **)(b + 0xC) + 0xA0);
