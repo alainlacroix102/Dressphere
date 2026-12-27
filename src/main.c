@@ -159638,7 +159638,39 @@ u8 *func_002A0210(u8 *a, u8 *p) {
     return p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A04A0);
+/* The register pins and empty asm statements exist only to reproduce the original register
+   allocation and instruction order. */
+u8 *func_002A04A0(u8 *a, u8 *p) {
+    u8 *s = *(u8 **)(a + 0x220);
+    register u8 *x asm("$17");
+    register u8 *d asm("$5");
+    register u8 *z asm("$4");
+    register u64 r asm("$2");
+    register s32 h asm("$2");
+    { register u8 *c asm("$5"); register u8 *m asm("$4"); s32 k = *(s16 *)(p + 2); c = s; __asm__("" : "+r"(c)); m = a + 0x300; x = func_00294A40(m, c, k); }
+    { register u8 *c asm("$5"); register u8 *m asm("$4"); s32 k; k = *(s16 *)(p + 4); __asm__("" : "+r"(k)); c = s; __asm__ volatile("" : "+r"(c)); m = a + 0x300; z = func_00294A40(m, c, k); }
+    __asm__ volatile("");
+    d = s + 0x90;
+    __asm__("" : "+r"(d));
+    x += 0x90;
+    __asm__ volatile("");
+    z += 0x90;
+    s += 0x40;
+    __asm__ __volatile__(
+        "lqc2 $vf20, 0x0(%1)\n\t"
+        "lqc2 $vf22, 0x0(%2)\n\t"
+        "lqc2 $vf23, 0x0(%3)\n\t"
+        "qmtc2.ni %4, $vf31\n\t"
+        "vsub.xyz $vf30xyz, $vf23xyz, $vf22xyz\n\t"
+        "vmulx.xyz $vf30xyz, $vf30xyz, $vf20x\n\t"
+        "vmulx.xyz $vf30xyz, $vf30xyz, $vf31x\n\t"
+        "vadd.xyz $vf30xyz, $vf30xyz, $vf22xyz\n\t"
+        "qmfc2.ni %0, $vf30" : "=r"(r) : "r"(s), "r"(x), "r"(z), "r"(0x3B800000));
+    *(u64 *)d = r;
+    __asm__ __volatile__("pextuw %0, $0, %1" : "=r"(h) : "r"(r));
+    *(s32 *)(d + 8) = h;
+    return p + 6;
+}
 
 u8 *func_002A0550(u8 *a, u8 *s) {
     u8 *o = *(u8 **)(a + 0x220);
