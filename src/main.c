@@ -220695,7 +220695,110 @@ void func_002FA130(s32 a) {
     func_0033ED50(D_004899C0, a);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002FA1E8);
+extern u8 D_004899D8[];
+extern u8 D_004899F8[];
+extern u8 D_0046BC38[];
+extern u8 D_0046BE38[];
+void func_002FB9F8(s32, s16 *);
+void func_002FB518(s32, s16 *);
+void func_002FB8B0(s32 a0, s16 *p, s32 idx);
+void func_002FD430(u8 *p);
+void func_002FB010(s32 a);
+
+typedef struct { u8 pad[0x34]; s32 x34; s32 x38; s32 x3C; s32 x40; } W_002FA1E8;
+
+void func_002FA1E8(s32 a0) {
+    u8 *s;
+    u8 *m = D_0046B3F0;
+    u8 *g = D_0046C038;
+    u8 *d;
+    s32 n;
+    s32 i;
+
+    func_0033ED50(D_004899D8, a0);
+    s = (u8 *)&D_005AD4F0;
+    *(s32 *)(s + 0x2C) = 1;
+    *(s32 *)(m + 0x294) = 0;
+    *(s32 *)(m + 0x158) = ((s32 (*)(s32))func_002F8EE8)(a0);
+    *(s32 *)(m + 0x164) = func_002F7548(a0);
+    *(s32 *)(m + 0x160) = a0;
+    *(s32 *)(m + 0x15C) = 0;
+    *(s32 *)(m + 0x28C) = func_001D3BD0(a0, 0);
+    *(s32 *)(m + 0x290) = func_001D3BD0(a0, 1);
+    *(s32 *)(s + 0x18) = ((s32 (*)(s32))func_002F8EE8)(a0);
+    func_0033ED50(D_004899F8, *(s32 *)(m + 0x28C), *(s32 *)(m + 0x290));
+    func_002EF670(1);
+    ((void (*)(void))func_002F86A0)();
+    d = D_0046BC38;
+    func_002F52D0(0xD8, 0x5C, 1, g, (s32)d);
+    *(s16 *)(g + 0x24) = 0x120;
+    *(s16 *)(g + 0x26) = 0x60;
+    *(s16 *)(g + 0x12) = 0x10;
+    *(s32 *)(g + 0x30) = (s32)func_002FB9F8;
+    func_002F52D0(0x158, 0xBC, 1, g + 0x60, (s32)(d + 0x10));
+    *(s32 *)(g + 0x90) = (s32)func_002FB518;
+    *(s16 *)(g + 0x86) = 0xC0;
+    *(s16 *)(g + 0x84) = 0xA0;
+    func_002F52D0(8, 0x14C, 0, g + 0x120, (s32)(d + 0x20));
+    *(s16 *)(g + 0x144) = 0xC0;
+    *(s16 *)(g + 0x146) = 0x30;
+    *(s16 *)(g + 0x132) = 0x24;
+    *(s32 *)(g + 0x150) = (s32)func_002FB728;
+    *(s16 *)(g + 0xDC) = 9;
+    *(s16 *)(g + 0xC8) = 0;
+    *(s16 *)(g + 0xDE) = 9;
+    *(s16 *)(g + 0xE0) = 0xD8;
+    *(s16 *)(g + 0xE2) = 0xCC;
+    *(s16 *)(g + 0xE4) = 0x80;
+    *(s16 *)(g + 0xE6) = 0x16;
+    *(s16 *)(g + 0xD6) = 0;
+    *(s32 *)(g + 0xF4) = 0;
+    *(s32 *)(g + 0xF8) = 0;
+    *(s32 *)(g + 0xEC) = (s32)(d + 0x30);
+    *(s16 *)(g + 0xD8) = 5;
+    *(s32 *)(g + 0xFC) = 0;
+    *(s32 *)(g + 0x100) = 0;
+    *(s32 *)(g + 0x104) = 0;
+    *(s32 *)(g + 0xF0) = (s32)func_002FB8B0;
+    n = func_002F51C0(8, 0x5C, 0xB, g + 0x180, d + 0x100, 2);
+    *(s32 *)(g + 0x1B4) = (s32)func_002FD430;
+    *(s32 *)(g + 0x1B8) = (s32)func_002FD3A8;
+    *(s32 *)(g + 0x1BC) = (s32)func_002FD4E0;
+    *(s32 *)(g + 0x1C4) = (s32)func_002FD398;
+    *(s32 *)(g + 0x1C8) = (s32)func_002FB010;
+    for (i = 0; i < n; i++) {
+        if (D_0046B3F0[0x164] == func_002F8488(i)) {
+            {
+                u8 *p = D_0046C038;
+                *(s16 *)(p + 0x188) = i;
+            }
+            break;
+        }
+    }
+    {
+        u8 *h;
+        u8 *q;
+        W_002FA1E8 *w;
+        s32 *t;
+
+        /* D_0046BC38 + 0x200 is D_0046BE38 and D_0046BE38 + 0x200 is D_0046C038. The compiler numbers these
+           addresses by a hash of their symbol names, so the base chosen here decides which register each gets. */
+        h = D_0046BE38 + 0x3E0;
+        d = D_0046BC38 + 0x200;
+        func_002F52D0(8, 0x5C, 1, h, (s32)d);
+        h = D_0046BE38 + 0x200;
+        *(s16 *)(h + 0x204) = 0x80;
+        *(s16 *)(h + 0x206) = 0x16;
+        *(s32 *)(h + 0x210) = 0;
+        q = D_0046B3F0;
+        t = (s32 *)((u8 *)&D_005AD4F0 + 0x3C);
+        w = (W_002FA1E8 *)&D_005AD4F0;
+        w->x34 = (s32)func_001CF8B8((s32)*(u8 **)(q + 0x160), 0x20, t);
+        w->x38 = (s32)func_001CF8B8(*(s32 *)(q + 0x160), 0x1F, t + 1);
+        func_002FD1D8();
+        D_005AD4F0 = 0;
+    }
+}
 
 void func_002FA500(s32 arg0, s32 arg1) {
     func_0033ED50(D_00489A10, arg1);
