@@ -199596,7 +199596,7 @@ extern E_003092B8 A_003092B8[][16] __asm__("D_0046CB40");
 extern s32 D_0046CADC;
 extern s32 D_0046CAEC;
 f32 func_0030D358(f32);
-void func_003097C0(f32 *, s8 *, s8, s32);
+f32 func_003097C0(f32 *, s8 *, s32, s32);
 void func_0030B5F0(s32, u8 *, u8 *);
 void func_0030A620(f32 (*)[16][12]);
 void func_0030A328(f32 (*)[16][12]);
@@ -199697,7 +199697,347 @@ u32 func_003092B8(s32 flag, u8 *pos, s32 start, s32 count, s8 *a4, s32 a5, s32 a
     return mask;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003097C0);
+/* MATCH (y13). The register pins and empty asm statements in the max() of ext[] are steering only (Updates 6, 7):
+ * they reproduce the original register copies and load order. Needs y13_apply.patch (prototype). */
+typedef struct { u64 d[2]; } Q_3097C0;
+extern Q_3097C0 D_0048A880;
+extern s32 D_0046CAE0;
+extern s32 D_0046CAE4;
+extern s32 D_0046CAE8;
+extern s32 D_0046CAF0;
+extern f32 func_0030A980();
+
+f32 func_003097C0(f32 *out, s8 *str, s32 len, s32 flags) {
+    f32 dir[4];
+    f32 mtx[4][4];
+    f32 view[4][4];
+    f32 cam[4][4];
+    f32 ext[8];
+    f32 quad[8][4];
+    f32 ofs[4];
+    f32 c[4];
+    f32 pos[4];
+    f32 tmp[4];
+    Q_3097C0 up;
+    s32 i;
+    f32 lo[len][4];
+    f32 hi[len][4];
+    f32 u0;
+    f32 sc;
+    s32 t0;
+    f32 ky;
+    f32 ikx;
+    f32 kx;
+    f32 w;
+    f32 h;
+    f32 u1;
+    f32 size;
+    f32 iky;
+    sc = ((f32 (*)(s32))func_001B9760)(((s32 (*)(s32, s32, s32))func_00167420)(4, 2, 0));
+    up = D_0048A880;
+    ky = 214.293365f / sc;
+    kx = 320.0f / sc;
+    func_00320410((s32 *)dir, (s32)out, (s32)(out + 4));
+    dir[3] = 1.0f;
+    func_003202A0((s32)dir, (s32)dir);
+    iky = 1.0f / ky;
+    func_00320810(view, out, dir, &up);
+    ikx = 1.0f / kx;
+    ext[0] = -63356.0f;
+    ext[1] = -63356.0f;
+    ext[2] = -63356.0f;
+    ext[3] = -63356.0f;
+    ext[4] = 63356.0f;
+    ext[5] = 63356.0f;
+
+    ext[6] = 63356.0f;
+    ext[7] = 63356.0f;
+    t0 = *(volatile s32 *)0x10000000;
+    for (i = 0; i < len; i++) {
+        s32 ch = str[i];
+        w = ((f32 (*)(s32))func_001C78A0)(ch);
+        h = ((f32 (*)(s32))func_001C7858)(ch);
+        u0 = func_0030B9E8(0);
+        u1 = func_0030B9E8(1);
+        if (w > 30.0f) {
+            u1 = (u1 - 1.0f) * (10.0f / w) + 1.0f;
+        }
+        if (h > 40.0f) {
+            h *= 0.4f;
+        } else if (h < 4.0f) {
+            h *= 0.8f;
+        } else {
+            h *= 0.8f - (h - 4.0f) * 0.0111111114f;
+        }
+        if ((flags & 4) || func_00308B48(ch)) {
+            f32 *a = lo[i];
+            f32 *b = hi[i];
+f32 y0;
+f32 y1 = -w;
+f32 t;
+y0 = y1 * u1;
+y1 *= u0;
+            quad[0][0] = h;
+            quad[0][2] = h;
+            quad[0][1] = y1;
+            quad[0][3] = 1.0f;
+            quad[1][0] = -h;
+            quad[1][2] = h;
+            quad[1][3] = 1.0f;
+            quad[3][1] = y1;
+            quad[1][1] = y1;
+            quad[2][0] = -h;
+            quad[2][2] = -h;
+            quad[2][3] = 1.0f;
+            quad[3][0] = h;
+            quad[2][1] = y1;
+            quad[3][2] = -h;
+            quad[3][3] = 1.0f;
+            quad[4][0] = h;
+            quad[4][1] = y0;
+            quad[4][2] = h;
+            quad[3][1] = y1;
+            quad[4][3] = 1.0f;
+            quad[5][0] = -h;
+            quad[5][1] = y0;
+            quad[5][2] = h;
+            quad[5][3] = 1.0f;
+            quad[6][0] = -h;
+            quad[6][1] = y0;
+            quad[6][2] = -h;
+            quad[7][0] = h;
+            quad[6][3] = 1.0f;
+            quad[7][2] = -h;
+            quad[7][1] = y0;
+            quad[7][3] = 1.0f;
+            a[0] = 65536.0f;
+            a[1] = 65536.0f;
+            a[2] = 65536.0f;
+            a[3] = 1.0f;
+            b[0] = -65536.0f;
+            b[1] = -65536.0f;
+            b[2] = -65536.0f;
+            b[3] = 1.0f;
+            func_001C8998(ch, (s32 *)pos);
+            pos[3] = 0.0f;
+            __asm__ volatile(
+                "lqc2 $vf1, 0x0(%0)\n\t"
+                "lqc2 $vf2, 0x10(%0)\n\t"
+                "lqc2 $vf3, 0x20(%0)\n\t"
+                "lqc2 $vf4, 0x30(%0)\n\t"
+                "lqc2 $vf5, 0x0(%1)\n\t"
+                "lqc2 $vf6, 0x0(%2)\n\t"
+                "lqc2 $vf7, 0x0(%3)\n\t"
+                "lqc2 $vf8, 0x0(%4)\n\t"
+                "lqc2 $vf9, 0x10(%4)\n\t"
+                "lqc2 $vf10, 0x20(%4)\n\t"
+                "lqc2 $vf11, 0x30(%4)\n\t"
+                "lqc2 $vf12, 0x40(%4)\n\t"
+                "lqc2 $vf13, 0x50(%4)\n\t"
+                "lqc2 $vf14, 0x60(%4)\n\t"
+                "lqc2 $vf15, 0x70(%4)\n\t"
+                ".word 0x4BE54228\n\t" /* vadd.xyzw $vf8, $vf8, $vf5 */
+                ".word 0x4BE54A68\n\t" /* vadd.xyzw $vf9, $vf9, $vf5 */
+                ".word 0x4BE552A8\n\t" /* vadd.xyzw $vf10, $vf10, $vf5 */
+                ".word 0x4BE55AE8\n\t" /* vadd.xyzw $vf11, $vf11, $vf5 */
+                ".word 0x4BE56328\n\t" /* vadd.xyzw $vf12, $vf12, $vf5 */
+                ".word 0x4BE56B68\n\t" /* vadd.xyzw $vf13, $vf13, $vf5 */
+                ".word 0x4BE573A8\n\t" /* vadd.xyzw $vf14, $vf14, $vf5 */
+                ".word 0x4BE57BE8\n\t" /* vadd.xyzw $vf15, $vf15, $vf5 */
+                ".word 0x4A80422F\n\t" /* vmini.y $vf8, $vf8, $vf0 */
+                ".word 0x4A804A6F\n\t" /* vmini.y $vf9, $vf9, $vf0 */
+                ".word 0x4A8052AF\n\t" /* vmini.y $vf10, $vf10, $vf0 */
+                ".word 0x4A805AEF\n\t" /* vmini.y $vf11, $vf11, $vf0 */
+                ".word 0x4A80632F\n\t" /* vmini.y $vf12, $vf12, $vf0 */
+                ".word 0x4A806B6F\n\t" /* vmini.y $vf13, $vf13, $vf0 */
+                ".word 0x4A8073AF\n\t" /* vmini.y $vf14, $vf14, $vf0 */
+                ".word 0x4A807BEF\n\t" /* vmini.y $vf15, $vf15, $vf0 */
+                ".word 0x4BE809BC\n\t" /* vmulax.xyzw ACC, $vf1, $vf8x */
+                ".word 0x4BE810BD\n\t" /* vmadday.xyzw ACC, $vf2, $vf8y */
+                ".word 0x4BE818BE\n\t" /* vmaddaz.xyzw ACC, $vf3, $vf8z */
+                ".word 0x4BE8220B\n\t" /* vmaddw.xyzw $vf8, $vf4, $vf8w */
+                ".word 0x4BE909BC\n\t" /* vmulax.xyzw ACC, $vf1, $vf9x */
+                ".word 0x4BE910BD\n\t" /* vmadday.xyzw ACC, $vf2, $vf9y */
+                ".word 0x4BE918BE\n\t" /* vmaddaz.xyzw ACC, $vf3, $vf9z */
+                ".word 0x4BE9224B\n\t" /* vmaddw.xyzw $vf9, $vf4, $vf9w */
+                ".word 0x4BEA09BC\n\t" /* vmulax.xyzw ACC, $vf1, $vf10x */
+                ".word 0x4BEA10BD\n\t" /* vmadday.xyzw ACC, $vf2, $vf10y */
+                ".word 0x4BEA18BE\n\t" /* vmaddaz.xyzw ACC, $vf3, $vf10z */
+                ".word 0x4BEA228B\n\t" /* vmaddw.xyzw $vf10, $vf4, $vf10w */
+                ".word 0x4BEB09BC\n\t" /* vmulax.xyzw ACC, $vf1, $vf11x */
+                ".word 0x4BEB10BD\n\t" /* vmadday.xyzw ACC, $vf2, $vf11y */
+                ".word 0x4BEB18BE\n\t" /* vmaddaz.xyzw ACC, $vf3, $vf11z */
+                ".word 0x4BEB22CB\n\t" /* vmaddw.xyzw $vf11, $vf4, $vf11w */
+                ".word 0x4BEC09BC\n\t" /* vmulax.xyzw ACC, $vf1, $vf12x */
+                ".word 0x4BEC10BD\n\t" /* vmadday.xyzw ACC, $vf2, $vf12y */
+                ".word 0x4BEC18BE\n\t" /* vmaddaz.xyzw ACC, $vf3, $vf12z */
+                ".word 0x4BEC230B\n\t" /* vmaddw.xyzw $vf12, $vf4, $vf12w */
+                ".word 0x4BED09BC\n\t" /* vmulax.xyzw ACC, $vf1, $vf13x */
+                ".word 0x4BED10BD\n\t" /* vmadday.xyzw ACC, $vf2, $vf13y */
+                ".word 0x4BED18BE\n\t" /* vmaddaz.xyzw ACC, $vf3, $vf13z */
+                ".word 0x4BED234B\n\t" /* vmaddw.xyzw $vf13, $vf4, $vf13w */
+                ".word 0x4BEE09BC\n\t" /* vmulax.xyzw ACC, $vf1, $vf14x */
+                ".word 0x4BEE10BD\n\t" /* vmadday.xyzw ACC, $vf2, $vf14y */
+                ".word 0x4BEE18BE\n\t" /* vmaddaz.xyzw ACC, $vf3, $vf14z */
+                ".word 0x4BEE238B\n\t" /* vmaddw.xyzw $vf14, $vf4, $vf14w */
+                ".word 0x4BEF09BC\n\t" /* vmulax.xyzw ACC, $vf1, $vf15x */
+                ".word 0x4BEF10BD\n\t" /* vmadday.xyzw ACC, $vf2, $vf15y */
+                ".word 0x4BEF18BE\n\t" /* vmaddaz.xyzw ACC, $vf3, $vf15z */
+                ".word 0x4BEF23CB\n\t" /* vmaddw.xyzw $vf15, $vf4, $vf15w */
+                ".word 0x4BE831AF\n\t" /* vmini.xyzw $vf6, $vf6, $vf8 */
+                ".word 0x4BE931AF\n\t" /* vmini.xyzw $vf6, $vf6, $vf9 */
+                ".word 0x4BEA31AF\n\t" /* vmini.xyzw $vf6, $vf6, $vf10 */
+                ".word 0x4BEB31AF\n\t" /* vmini.xyzw $vf6, $vf6, $vf11 */
+                ".word 0x4BEC31AF\n\t" /* vmini.xyzw $vf6, $vf6, $vf12 */
+                ".word 0x4BED31AF\n\t" /* vmini.xyzw $vf6, $vf6, $vf13 */
+                ".word 0x4BEE31AF\n\t" /* vmini.xyzw $vf6, $vf6, $vf14 */
+                ".word 0x4BEF31AF\n\t" /* vmini.xyzw $vf6, $vf6, $vf15 */
+                ".word 0x4BE839EB\n\t" /* vmax.xyzw $vf7, $vf7, $vf8 */
+                ".word 0x4BE939EB\n\t" /* vmax.xyzw $vf7, $vf7, $vf9 */
+                ".word 0x4BEA39EB\n\t" /* vmax.xyzw $vf7, $vf7, $vf10 */
+                ".word 0x4BEB39EB\n\t" /* vmax.xyzw $vf7, $vf7, $vf11 */
+                ".word 0x4BEC39EB\n\t" /* vmax.xyzw $vf7, $vf7, $vf12 */
+                ".word 0x4BED39EB\n\t" /* vmax.xyzw $vf7, $vf7, $vf13 */
+                ".word 0x4BEE39EB\n\t" /* vmax.xyzw $vf7, $vf7, $vf14 */
+                ".word 0x4BEF39EB\n\t" /* vmax.xyzw $vf7, $vf7, $vf15 */
+                ""
+                "sqc2 $vf6, 0x0(%2)\n\t"
+                "sqc2 $vf7, 0x0(%3)"
+                : : "r"(view), "r"(pos), "r"(a), "r"(b), "r"(quad) : "memory");
+            b[2] = a[2];
+            a[3] = 1.0f;
+            b[3] = 1.0f;
+            t = -a[0] * ikx - a[2];
+            if (ext[0] < t) {
+                ext[0] = t;
+                ext[4] = a[2];
+            }
+            t = b[0] * ikx - b[2];
+            if (ext[1] < t) {
+                ext[1] = t;
+                ext[5] = b[2];
+            }
+            t = -a[1] * iky - a[2];
+            if (ext[2] < t) {
+                ext[2] = t;
+                ext[6] = a[2];
+            }
+            t = b[1] * iky - b[2];
+            if (ext[3] < t) {
+                ext[3] = t;
+                ext[7] = b[2];
+            }
+            D_0046CAE0++;
+        }
+    }
+    D_0046CAE4 += *(volatile s32 *)0x10000000 - t0;
+    {
+        f32 v3f;
+        f32 x0;
+        register f32 m asm("$f3");
+        register f32 v0f asm("$f0");
+        f32 x1;
+        register f32 v1f asm("$f8");
+        f32 n;
+        v0f = ext[0];
+        x0 = v0f;
+        m = x0;
+        v1f = ext[1];
+        x1 = v1f;
+        if (x0 < v1f) {
+            m = v1f;
+        }
+        v0f = m;
+        __asm__("" : "+f"(m));
+        if (m < ext[2]) {
+            v0f = ext[2];
+        }
+        v3f = ext[3];
+        m = v0f;
+        __asm__("" : "+f"(v0f));
+        size = m;
+        __asm__("" : "+f"(size));
+        if (m < v3f) {
+            size = v3f;
+        }
+    c[0] = 0.0f;
+    c[3] = 1.0f;
+    c[1] = 0.0f;
+    c[2] = 0.0f;
+    if (!(flags & 1)) {
+        f32 d = (size * 2064.0f - size * 2048.0f) / (sc * 0.933300018f);
+        f32 sx = (x0 + v1f) * 0.5f;
+        f32 sy = (ext[2] + ext[3]) * 0.5f;
+        f32 tx;
+        f32 ty;
+        if (v1f < x0) {
+            tx = sx - x0;
+            c[0] = tx * kx;
+        } else {
+            tx = sx - x1;
+            c[0] = -tx * kx;
+        }
+        if (ext[3] < ext[2]) {
+            ty = sy - ext[2];
+            c[1] = ty * ky + d;
+        } else {
+            ty = sy - ext[3];
+            c[1] = -ty * ky + d;
+        }
+        if (sy < sx) {
+            size += tx;
+        } else {
+            size += ty;
+        }
+        func_00320500(cam);
+        func_00320320(cam, view);
+        cam[3][0] = 0.0f;
+        cam[3][1] = 0.0f;
+        cam[3][2] = 0.0f;
+        cam[3][3] = 1.0f;
+        func_003201E0(ofs, cam, c);
+        func_003203F8((s32)out, (s32)out, ofs);
+        out[3] = 1.0f;
+    }
+    }
+    func_00320440(ofs, dir, -size);
+    func_003203F8((s32)(out + 4), (s32)ofs, out);
+    out[8] = size;
+    out[7] = 1.0f;
+    if (!(flags & 2)) {
+        t0 = *(volatile s32 *)0x10000000;
+        func_001BA528((s32)mtx);
+        c[0] = -c[0];
+        c[2] = size;
+        c[1] = -c[1];
+        c[3] = 0.0f;
+        for (i = 0; i < len; i++) {
+            if (func_00308B48(str[i])) {
+                f32 *a = lo[i];
+                f32 *b;
+                func_003203F8((s32)a, (s32)a, c);
+                b = hi[i];
+                func_003203F8((s32)b, (s32)b, c);
+                func_00320CD8(tmp, mtx, a, 0);
+                func_003204E0(a, tmp);
+                a[0] -= 1792.0f;
+                a[1] -= 1840.0f;
+                func_00320CD8(tmp, mtx, b, 0);
+                func_003204E0(b, tmp);
+                b[0] -= 1792.0f;
+                b[1] -= 1840.0f;
+            }
+        }
+        D_0046CAE8 += *(volatile s32 *)0x10000000 - t0;
+        t0 = *(volatile s32 *)0x10000000;
+        out[9] = func_0030A980(lo, hi, str, len);
+        if (out[9] < 0.0f) {
+            out[10] -= 100.0f;
+        }
+        D_0046CAF0 += *(volatile s32 *)0x10000000 - t0;
+    }
+    return size;
+}
 
 typedef struct { f32 x0[4]; f32 x10[4]; f32 x20; f32 x24; f32 x28; f32 x2C; } Elem_0030A1A8;
 extern s32 D_0046CAD4;
@@ -200635,7 +200975,7 @@ s32 func_0030C978(void) {
 typedef struct { s16 x0; s16 state; s16 timer; s16 pad6; s32 x8; s32 xC; s32 id; s32 n; s32 pad18[2]; f32 angle; f32 step; f32 h; f32 pad2C; f32 a30[4]; f32 a40[4]; f32 a50[4]; } E_0030C980;
 extern s8 D_005AD5C0[];
 s32 func_0030BA28(s32, s8 *);
-void func_003097C0(f32 *, s8 *, s8, s32);
+f32 func_003097C0(f32 *, s8 *, s32, s32);
 
 s32 func_0030C980(u8 *a0) {
     E_0030C980 *p = (E_0030C980 *)a0;
