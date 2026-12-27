@@ -17467,7 +17467,106 @@ void func_0012D368(s32 verts, Ent_0012D368 *entry, void *m, s32 pkt, s32 arg4) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0012D6A8);
+extern s32 D_0049B72C;
+extern u8 *D_0049B730;
+void func_0012D368();
+
+typedef struct {
+    u64 nloop : 15;
+    u64 rest : 49;
+} GifLoop_0012D6A8;
+
+typedef union {
+    u128 q;
+    u64 d[2];
+    u32 w[4];
+} Qw_0012D6A8;
+
+static inline void set3_0012D6A8(f32 *d, f32 x, f32 y, f32 z) {
+    d[0] = x;
+    d[1] = y;
+    d[2] = z;
+}
+
+static inline void col_0012D6A8(Qw_0012D6A8 *q, u32 c) {
+    q->w[0] = (c & 3) << 6;
+    q->w[1] = (c << 4) & 0xC0;
+    q->w[2] = (c >> 4) << 6;
+    q->w[3] = 0x80;
+}
+
+typedef struct { s32 x0; s32 x4; s16 n; s16 xA; u8 *tris; } Ent_0012D6A8;
+void func_0012D6A8(s32 verts, s32 entry, void *m, s32 pkt, s32 arg4) {
+    u8 *p;
+    s16 *s;
+    u8 *t;
+    s32 count;
+    Qw_0012D6A8 *tag;
+    f32 v[3][4];
+    s32 col[4];
+    Qw_0012D6A8 *q;
+    s32 n;
+    u32 c;
+    s32 i;
+    s32 nn;
+
+    D_003596DC = 0;
+    switch (D_003596D4) {
+    case 1:
+        break;
+    case 2:
+        D_003596DC = 1;
+        break;
+    case 3:
+        if (func_0012CD10() != 0) {
+            func_0012D368(verts, entry, m, pkt, arg4);
+            return;
+        }
+        break;
+    }
+    D_0049B72C = 1;
+    D_0049B730 = (u8 *)pkt;
+    *(volatile u128 *)&((Qw_0012D6A8 *)(pkt + 0x10))->q = 0;
+    ((Qw_0012D6A8 *)(pkt + 0x10))->d[0] = 0x1000000000000001UL;
+    ((Qw_0012D6A8 *)(pkt + 0x10))->d[1] = 0xEEEEEE;
+    D_0049B72C = 2;
+    tag = (Qw_0012D6A8 *)(pkt + 0x30);
+    *(volatile u128 *)&((Qw_0012D6A8 *)(pkt + 0x20))->q = 0;
+    ((Qw_0012D6A8 *)(pkt + 0x20))->d[0] = 0x707FA;
+    ((Qw_0012D6A8 *)(pkt + 0x20))->d[1] = 0x47;
+    D_0049B72C = 3;
+    tag->d[0] = 0x4001C00000008000UL;
+    tag->d[1] = 0x4441;
+    nn = *(s16 *)(entry + 8);
+    t = ((Ent_0012D6A8 *)entry)->tris;
+    v[2][3] = 1.0f;
+    D_0049B72C = 4;
+    col[3] = 0x80;
+    v[1][3] = 1.0f;
+    v[0][3] = 1.0f;
+    count = 0;
+    i = 0;
+    if (i < nn) do {
+        set3_0012D6A8(v[0], ((s16 *)verts)[*(s16 *)(t + 0) * 4], ((s16 *)verts)[*(s16 *)(t + 0) * 4 + 1], ((s16 *)verts)[*(s16 *)(t + 0) * 4 + 2]);
+        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x10), v[0], m)) continue;
+        set3_0012D6A8(v[1], ((s16 *)verts)[*(s16 *)(t + 2) * 4], ((s16 *)verts)[*(s16 *)(t + 2) * 4 + 1], ((s16 *)verts)[*(s16 *)(t + 2) * 4 + 2]);
+        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x20), v[1], m)) continue;
+        set3_0012D6A8(v[2], ((s16 *)verts)[*(s16 *)(t + 4) * 4], ((s16 *)verts)[*(s16 *)(t + 4) * 4 + 1], ((s16 *)verts)[*(s16 *)(t + 4) * 4 + 2]);
+        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x30), v[2], m)) continue;
+        if (D_003596DC != 0) c = *(s32 *)(t + 0xC) & 0x3F;
+        else c = i & 0x3F;
+        col_0012D6A8((Qw_0012D6A8 *)(D_0049B730 + D_0049B72C * 16), c);
+        D_0049B72C += 4;
+        count++;
+    } while (i++, t += 0x10, i < *(s16 *)(entry + 8));
+    ((GifLoop_0012D6A8 *)tag)->nloop = count;
+    p = D_0049B730;
+    {
+        u32 n = (D_0049B72C - 1) | 0x70000000;
+        ((Qw_0012D6A8 *)p)->q = 0;
+        ((Qw_0012D6A8 *)p)->w[0] = n;
+    }
+}
 
 void func_0012DA38(void) {
     f32 m[16];
@@ -183937,7 +184036,99 @@ void func_002B8E18(s32 a0) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B8EC0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B90C0);
+/* Steering: the empty asms only stop the scheduler from mixing the steps, as in func_002DF7C8 (same strict statement
+ * order and same dead "li $3, 4" in the DMA start). The pins and the h/x operands only reproduce the register choice. */
+void func_002B90C0(s32 x, s32 h, s32 color, s32 d) {
+    u8 unused[0xC0];
+    u8 *p;
+    u8 *q;
+    u8 *buf;
+    u32 img;
+    register u32 tag __asm__("$2");
+    u32 addr;
+    u8 *reg;
+    s32 i;
+    s32 lim;
+    register s32 j __asm__("$3");
+    s8 r;
+    s8 g;
+    s8 b;
+    register s32 mode __asm__("$3");
+    register s32 chcr __asm__("$4");
+
+    p = (u8 *)func_002BB5F8(0xC00);
+    func_0031D7E0(p, (s16)x, 1, (s16)d, 0, 0, 0x10, 0x10);
+    img = (u32)p + 0x80000800;
+    __asm__("" : "=r"(img) : "0"(img));
+    __asm__("" : "=r"(img) : "0"(img));
+    tag = 0x30000005;
+    q = p + 0x100;
+    __asm__("" : "=r"(q) : "0"(q));
+    __asm__("" : "=r"(tag) : "0"(tag));
+    *(u32 *)q = tag;
+    __asm__ volatile("");
+    *(volatile u32 *)(q + 4) = (s32)p - (s32)0x80000000;
+    __asm__ volatile("");
+    buf = (u8 *)(img & 0x7FFFFFFF);
+    r = color;
+    g = color >> 8;
+    b = color >> 16;
+    for (i = 0; i < 0x400; i += 9) {
+        buf[i + 0] = buf[i + 3] = buf[i + 6] = r;
+        buf[i + 1] = buf[i + 4] = buf[i + 7] = g;
+        buf[i + 2] = buf[i + 5] = buf[i + 8] = b;
+    }
+    i = 0;
+    if (i < h / 32) do {
+        func_0031D4C8(0, 0);
+        q = p + 0x110;
+        for (j = 7; j >= 0; j--) {
+            __asm__ volatile("sq $0, 0(%0)" : : "r"(q) : "memory");
+            tag = 0x10000004; *(u32 *)q = tag;
+            __asm__ volatile("");
+            *(u128 *)(q + 0x20) = *(u128 *)(p + 0x10);
+            *(u64 *)(q + 0x10) = 0x2000000000000001;
+            *(u64 *)(q + 0x18) = 0xEEEE;
+            __asm__ volatile("");
+            *(u128 *)(q + 0x30) = *(u128 *)(p + 0x40);
+            __asm__ volatile("");
+            *(u16 *)(q + 0x24) = x;
+            __asm__ volatile("");
+            *(u128 *)(q + 0x40) = *(u128 *)(p + 0x50);
+            __asm__ volatile("sq $0, 0x50(%0)" : : "r"(q) : "memory");
+            tag = 0x30000030; *(u32 *)(q + 0x50) = tag;
+            __asm__ volatile("");
+            *(u32 *)(q + 0x54) = img;
+            __asm__ volatile("" : : "r"(h), "r"(x));
+            x += 4;
+            q += 0x60;
+        }
+        __asm__ volatile("sq $0, 0(%0)" : : "r"(q) : "memory");
+        *(u32 *)q = 0x70000000;
+        __asm__ volatile("");
+        addr = (u32)p + 0x80000100;
+        __asm__ volatile("");
+        reg = (u8 *)0x10008000;
+        __asm__ volatile("");
+        mode = 4;
+        chcr = mode | 0x101;
+        __asm__ volatile("" : : "r"(mode), "r"(chcr)); /* keeps the dead constant 4 */
+        *(volatile u32 *)(reg + 0x2020) = 0;
+        *(volatile u32 *)(reg + 0x2030) = addr;
+        *(volatile u32 *)(reg + 0x2000) = chcr;
+        __asm__ volatile("");
+        i++;
+        { /* lim = h / 32, written out so that the sign test uses $6 */
+            register s32 m1 __asm__("$6") = -1;
+            lim = h;
+            m1 = m1 < h;
+            if (!m1) lim = h + 0x1F;
+            lim >>= 5;
+        }
+    } while (i < lim);
+    func_0031D4C8(0, 0);
+    func_002BB730(0xC00);
+}
 
 void func_002B92F8(s32 a) {
     func_002B90C0(func_002E0F18(3, 1), 0xD00, a, 0x31);
