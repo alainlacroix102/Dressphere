@@ -55385,7 +55385,569 @@ void func_001869D8(u8 *p) {
     func_001867B0(p, buf, 3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00186A80);
+typedef struct Node186A80 {
+    f32 pos[4];
+    u8 pad10[0x10];
+    f32 ext[4];
+    u16 flags;
+    u8 pad32[2];
+    u16 idx;
+    u16 group;
+    f32 radius;
+    f32 depth;
+    s32 cnt;
+    u32 addr;
+    u32 qwc;
+    struct Node186A80 *next;
+    u8 pad50[4];
+    struct Node186A80 *link;
+    struct Node186A80 *prev;
+} Node186A80;
+
+typedef struct {
+    u8 pad0[0x80];
+    u16 flags;
+    u16 type;
+    u16 bit;
+    u8 pad86[0x9C - 0x86];
+    s32 x9C;
+    s32 xA0;
+    u8 colA[4];
+    u8 colB[4];
+    Node186A80 *nodes;
+    u8 padB0[0x10];
+} Obj186A80;
+
+typedef struct {
+    u8 pad0[8];
+    u32 addr;
+    u32 qwc;
+    u8 pad10[0xC];
+} Fr186A80;
+
+typedef struct {
+    u32 flags;
+    u32 cur;
+    u8 pad8[0x18];
+    Fr186A80 f[64];
+} Anim186A80;
+
+typedef struct {
+    u8 pad0[0x13B10];
+    u32 x13B10;
+    u8 pad13B14[0x13B20 - 0x13B14];
+    u8 x13B20[0x27630 - 0x13B20];
+    u8 *x27630;
+    u8 pad27634[0x27640 - 0x27634];
+    u32 x27640[0x40];
+    u32 x27740[0x100];
+    u16 x27B40[0x30];
+    u8 x27BA0[0x60];
+    u8 x27C00[0x60];
+    u8 x27C60[0xC0];
+    u8 x27D20[0x10];
+    u8 x27D30[0x50];
+    u8 x27D80[0x60];
+    u8 x27DE0[0x60];
+    u8 x27E40[0x60];
+    s32 flags;
+    u32 mask;
+    u8 pad27EA8[4];
+    s32 verts;
+    s32 parts;
+    u8 pad27EB4[0x27EC8 - 0x27EB4];
+    s32 x27EC8;
+    s32 x27ECC;
+    u8 x27ED0[0x40];
+    u8 x27F10[0x40];
+    u8 pad27F50[0x28190 - 0x27F50];
+    f32 x28190;
+    f32 x28194;
+    f32 x28198;
+    u8 pad2819C[0x28310 - 0x2819C];
+    f32 x28310;
+    u8 pad28314[4];
+    f32 x28318;
+    u8 pad2831C[0x28324 - 0x2831C];
+    f32 x28324;
+    u8 pad28328[0x28B40 - 0x28328];
+    u32 nobj;
+    u8 pad28B44[4];
+    Obj186A80 *objs;
+    u8 pad28B4C[0x2A490 - 0x28B4C];
+    u32 nanim;
+    Anim186A80 anim[1];
+    u8 pad2ABB4[0x46EAC - 0x2ABB4];
+    u32 cur;
+    u32 end;
+    u8 pad46EB4[4];
+    u32 *base;
+    u32 *tag;
+    u8 pad46EC0[4];
+    u32 num;
+    u32 max;
+    u8 pad46ECC[0x55998 - 0x46ECC];
+    s32 x55998;
+} Ctx186A80;
+
+typedef struct {
+    u64 a;
+    u64 b;
+} Col186A80;
+
+extern const Col186A80 D_0047FDF0;
+void func_00186450(f32 a, f32 b);
+void func_00186680();
+void func_001885D0(u8 *p);
+void func_001887F8(u8 *p);
+void func_001869D8(u8 *p);
+void func_0019C5B8(u8 *p);
+void func_00185468();
+extern u32 D_00361DA0[];
+extern u32 D_00361DC0[];
+extern u32 D_00361DE0[];
+extern u32 D_00361E40[];
+extern u32 D_00494180[];
+extern Node186A80 *D_005135B0[];
+extern const f32 D_0047FE00;
+extern const f32 D_0047FE04;
+extern f32 D_00513DB0;
+extern f32 D_00513DB4;
+extern f32 D_00513DC0;
+extern f32 D_00513DC4;
+
+static inline void add186A80(Ctx186A80 *c, void *addr, u32 qwc) {
+    u32 *t;
+    if (!(c->num < c->max)) {
+        __asm__ volatile("break 0");
+    }
+    t = c->tag;
+    t[0] = (qwc & 0xFFFF) | 0x30000000;
+    t[1] = (u32)addr;
+    t[2] = 0;
+    t[3] = 0;
+    c->tag = t + 4;
+    c->num++;
+}
+
+static inline void ref186A80(Ctx186A80 *c, u32 *blob) {
+    u32 *t;
+    if (!(c->num < c->max)) {
+        __asm__ volatile("break 0");
+    }
+    t = c->tag;
+    t[0] = (u16)blob[0] | 0x30000000;
+    t[1] = (u32)(blob + 4);
+    t[2] = 0;
+    t[3] = 0;
+    c->tag = t + 4;
+    c->num++;
+}
+
+static inline f32 cull186A80(f32 *pos, f32 *ext, f32 *col, f32 *out40, f32 *out30) {
+    f32 root[4];
+    f32 t;
+
+    __asm__ volatile(
+        "lqc2 $vf5, 0x0(%0)\n\t"
+        "lqc2 $vf6, 0x0(%1)\n\t"
+        "lqc2 $vf7, 0x0(%2)\n\t"
+        ".word 0x4BE509BC\n\t" /* vmulax.xyzw ACC, $vf1, $vf5x */
+        ".word 0x4BE510BD\n\t" /* vmadday.xyzw ACC, $vf2, $vf5y */
+        ".word 0x4BE518BE\n\t" /* vmaddaz.xyzw ACC, $vf3, $vf5z */
+        ".word 0x4BE5214B\n\t" /* vmaddw.xyzw $vf5, $vf4, $vf5w */
+        ".word 0x4BE73198\n\t" /* vmulx.xyzw $vf6, $vf6, $vf7x */
+        ".word 0x4B8529FD\n\t" /* vabs.xy $vf5, $vf5 */
+        "sqc2 $vf5, 0x0(%3)\n\t"
+        "sqc2 $vf6, 0x0(%4)" : : "r"(pos), "r"(ext), "r"(col), "r"(out40), "r"(out30));
+    if (out40[2] + out30[3] < 0.0f
+        || (t = D_00513DC0 * (D_00513DB0 * out40[2] + out40[0] * -1.0f), out30[3] < t)
+        || (t = D_00513DC4 * (D_00513DB4 * out40[2] + out40[1] * -1.0f), out30[3] < t)) {
+        return -1.0f;
+    }
+    __asm__ volatile(
+        ".word 0x4BC5296A\n\t" /* vmul.xyz $vf5, $vf5, $vf5 */
+        ".word 0x4A852942\n\t" /* vaddz.y $vf5, $vf5, $vf5z */
+        ".word 0x4B052941\n\t" /* vaddy.x $vf5, $vf5, $vf5y */
+        ".word 0x4A0503BD\n\t" /* vsqrt Q, $vf5x */
+        "vwaitq\n\t"
+        ".word 0x4B000160\n\t" /* vaddq.x $vf5, $vf0, Q */
+        "sqc2 $vf5, 0x0(%0)" : : "r"(root));
+    return root[0];
+}
+
+void func_00186A80(void *arg0, s32 sel) {
+    Ctx186A80 *ctx = (Ctx186A80 *)arg0;
+    u32 data[4];
+    f32 vec[4];
+    Col186A80 col = D_0047FDF0;
+    f32 out30[4];
+    f32 out40[4];
+    f32 m0[4][4];
+    f32 m1[4][4];
+    f32 m2[4][4];
+    f32 m3[4][4];
+    f32 unused[4];
+    s32 i;
+    s32 last;
+    Node186A80 *n;
+    Node186A80 *head;
+    Node186A80 *tail;
+    Node186A80 *other;
+    f32 min;
+    f32 max;
+    f32 d;
+    f32 range;
+    s32 useFar; /* always 1; only keeps the compiler from sharing an address across the range test */
+    f32 *p;
+
+    if (ctx->nobj == 0 || !(ctx->flags & 1)) {
+        return;
+    }
+    ctx->num = 0;
+    ctx->tag = ctx->base;
+    if (sel == 0) {
+        func_00185ED8((u8 *)ctx);
+        func_001887F8((u8 *)ctx);
+        func_001885D0((u8 *)ctx);
+        if (ctx->x27EC8 == ctx->x27ECC) {
+            for (i = 0; i < ctx->nanim; i++) {
+                if (ctx->anim[i].flags & 1) {
+                    add186A80(ctx, (void *)ctx->anim[i].f[ctx->anim[i].cur].addr, ctx->anim[i].f[ctx->anim[i].cur].qwc);
+                    ctx->anim[i].flags ^= 1;
+                    func_00188FC0((s32)ctx, (u8 *)&ctx->anim[i].f[ctx->anim[i].cur]);
+                }
+            }
+        }
+    }
+    ref186A80(ctx, D_00361DC0);
+    ctx->x55998 = 0x400;
+    if (ctx->x27630) {
+        add186A80(ctx, ctx->x27630, 0x4008);
+    }
+    if (ctx->flags & 0x100) {
+        func_0019C5B8((u8 *)ctx);
+        add186A80(ctx, ctx->x13B20, ctx->x13B10);
+    } else if (ctx->flags & 0x200) {
+        add186A80(ctx, ctx->x13B20, ctx->x13B10);
+    } else {
+        add186A80(ctx, ctx, ctx->x13B10);
+    }
+    ((s32 (*)())func_00185468)(ctx);
+    ctx->num = 0;
+    ctx->tag = ctx->base;
+    func_00320210(m0, ctx->x27ED0, ctx->x27F10);
+    func_00186450(ctx->x28310, ctx->x28324);
+    func_00320500(m1);
+    m1[0][0] = ctx->x28190;
+    m1[1][1] = ctx->x28194;
+    m1[2][2] = ctx->x28198;
+    func_00320210(m1, ctx->x27F10, m1);
+    __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)" : : "r"(m1));
+    func_00320500(m1);
+    m1[0][0] = ctx->x28190;
+    m1[1][1] = ctx->x28194;
+    m1[2][2] = ctx->x28198;
+    func_00320210(m3, ctx->x27F10, m1);
+    ref186A80(ctx, D_00361DC0);
+    ref186A80(ctx, D_00494180);
+    ref186A80(ctx, ctx->x27740 + sel * 0x40);
+    ref186A80(ctx, ctx->x27640);
+    add186A80(ctx, ctx->x27B40, 5);
+    add186A80(ctx, ctx->x27D20, 5);
+    add186A80(ctx, ctx->x27D80, 5);
+    add186A80(ctx, ctx->x27DE0, 5);
+    add186A80(ctx, ctx->x27E40, 5);
+    ref186A80(ctx, D_00361DA0);
+    data[0] = 0xFFFF;
+    if (ctx->flags & 4) {
+        data[1] = 1;
+    } else {
+        data[1] = 0;
+    }
+    data[2] = 0;
+    data[3] = 0;
+    ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+    last = -1;
+    func_00186680(ctx, 0x2C, D_00361E40, 1);
+    if (ctx->flags & 0x10) {
+        if (ctx->flags & 4) {
+            for (i = 0; i < ctx->nobj; i++) {
+                if (ctx->objs[i].flags & 0x2000) continue;
+                if (ctx->objs[i].type != 1) continue;
+                if (!(((s32)ctx->mask >> ctx->objs[i].bit) & 1)) continue;
+                n = ctx->objs[i].nodes;
+                while (n) {
+                    if (n->group != sel) {
+                        n = n->next;
+                        continue;
+                    }
+                    if (last != n->idx) {
+                        if (ctx->objs[i].flags & 0x40) {
+                            add186A80(ctx, ctx->x27C60, 5);
+                        } else if (ctx->objs[i].flags & 0x80) {
+                            add186A80(ctx, ctx->x27BA0, 5);
+                        } else {
+                            add186A80(ctx, ctx->x27C00, 5);
+                        }
+                        data[2] = ctx->objs[n->idx].xA0;
+                        data[3] = ctx->objs[n->idx].x9C;
+                        last = n->idx;
+                        if ((ctx->objs[last].flags & 0x800) && !(ctx->flags & 0x40000)) {
+                            data[1] = 0;
+                        } else {
+                            data[1] = 1;
+                        }
+                        ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                        add186A80(ctx, &ctx->objs[last], 5);
+                        if (ctx->flags & 0x40000) {
+                            vec[0] = ctx->objs[last].colA[0] - 128.0f;
+                            vec[1] = ctx->objs[last].colA[1] - 128.0f;
+                            vec[2] = ctx->objs[last].colA[2] - 128.0f;
+                            vec[3] = ctx->objs[last].colA[3] - 128.0f;
+                            ((s32 (*)())func_00186680)(ctx, 7, vec, 1);
+                            vec[0] = ctx->objs[last].colB[0] * 0.0078125f;
+                            vec[1] = ctx->objs[last].colB[1] * 0.0078125f;
+                            vec[2] = ctx->objs[last].colB[2] * 0.0078125f;
+                            vec[3] = ctx->objs[last].colB[3] * 0.0078125f;
+                            ((s32 (*)())func_00186680)(ctx, 6, vec, 1);
+                        }
+                    }
+                    add186A80(ctx, (void *)n->addr, n->qwc);
+                    ctx->verts += n->cnt;
+                    ctx->parts++;
+                    n = n->next;
+                }
+            }
+        } else {
+            for (i = 0; i < ctx->nobj; i++) {
+                if (ctx->objs[i].flags & 0x2000) continue;
+                if (ctx->objs[i].type != 1) continue;
+                if (!(((s32)ctx->mask >> ctx->objs[i].bit) & 1)) continue;
+                n = ctx->objs[i].nodes;
+                while (n) {
+                    if (n->group != sel) {
+                        n = n->next;
+                        continue;
+                    }
+                    if (last != n->idx) {
+                        if (ctx->objs[i].flags & 0x40) {
+                            add186A80(ctx, ctx->x27C60, 5);
+                        } else if (ctx->objs[i].flags & 0x80) {
+                            add186A80(ctx, ctx->x27BA0, 5);
+                        } else {
+                            add186A80(ctx, ctx->x27C00, 5);
+                        }
+                        data[2] = ctx->objs[n->idx].xA0;
+                        data[3] = ctx->objs[n->idx].x9C;
+                        ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                        last = n->idx;
+                        add186A80(ctx, &ctx->objs[last], 5);
+                    }
+                    add186A80(ctx, (void *)n->addr, n->qwc);
+                    ctx->verts += n->cnt;
+                    ctx->parts++;
+                    n = n->next;
+                }
+            }
+        }
+    }
+    add186A80(ctx, ctx->x27BA0, 5);
+    useFar = 1;
+    tail = 0;
+    head = 0;
+    min = D_0047FE00;
+    max = D_0047FE04;
+    p = (f32 *)&col;
+    for (i = 3; i >= 0; i--) {
+        *p++ = ctx->x28190;
+    }
+    for (i = 0; i < ctx->nobj; i++) {
+        if (ctx->objs[i].flags & 0x2000) continue;
+        if (ctx->objs[i].type == 1) continue;
+        if (!(((s32)ctx->mask >> ctx->objs[i].bit) & 1)) continue;
+        func_00320210(m1, (u8 *)&ctx->objs[i] + 0x10, ctx->x27D30);
+        func_00320210(m1, ctx->x27F10, m1);
+        __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)" : : "r"(m1));
+        for (n = ctx->objs[i].nodes; n; n = n->next) {
+            if (n->group != sel) continue;
+            d = cull186A80(n->pos, n->ext, (f32 *)&col, out40, out30);
+            if (d < 0.0f) continue;
+            if (useFar && 0.0f < ctx->x28318 && ctx->x28318 < d - n->radius) continue;
+
+            n->depth = out40[2];
+            if (out40[2] < min) min = out40[2];
+            if (max < out40[2]) max = out40[2];
+            n->flags &= 0xFF;
+            if (d - 128.0f - ctx->x28324 < out30[3]) {
+                n->flags |= 0x100;
+            }
+            if (!tail) {
+                head = n;
+            } else {
+                tail->link = n;
+            }
+            tail = n;
+            __asm__ volatile(""); /* only keeps the original order of the next store */
+            n->link = 0;
+        }
+    }
+    range = max - min;
+    n = head;
+    for (i = 0x1FF; i >= 0; i--) {
+        D_005135B0[i] = 0;
+    }
+    other = 0;
+    while (n) {
+        if (n->flags & 0x10) {
+            if (other) {
+                other->link = n;
+                n->prev = other;
+                other = n;
+            } else {
+                other = n;
+                n->prev = 0;
+            }
+        } else {
+            s32 k = (s32)((n->depth - min) / range * 512.0f);
+            k = k < 0x200 ? k : 0x1FF;
+            k = -1 < k ? k : 0;
+            if (D_005135B0[k]) {
+                D_005135B0[k]->link = n;
+                n->prev = D_005135B0[k];
+                D_005135B0[k] = n;
+            } else {
+                D_005135B0[k] = n;
+                n->prev = 0;
+            }
+        }
+        tail = n;
+        n = n->link;
+        tail->link = 0;
+    }
+    if (ctx->flags & 4) {
+        {
+            f32 zero[4];
+
+            func_0033EBE0((s32)zero, 0, 0x10);
+        }
+        last = -1;
+        for (i = 0x1FF; i >= 0; i--) {
+            if (D_005135B0[i]) {
+                n = D_005135B0[i];
+                while (n) {
+                    if ((*(u64 *)&n->flags & 0x108) == 0x108) {
+                        data[0] = 0xFFFF;
+                    } else {
+                        data[0] = 0;
+                    }
+                    data[2] = ctx->objs[n->idx].xA0;
+                    data[3] = ctx->objs[n->idx].x9C;
+                    if (last != n->idx) {
+                        last = n->idx;
+                        if ((ctx->objs[last].flags & 0x800) && !(ctx->flags & 0x40000)) {
+                            data[1] = 0;
+                        } else {
+                            data[1] = 1;
+                        }
+                        add186A80(ctx, &ctx->objs[last], 5);
+                        if (ctx->flags & 0x40000) {
+                            vec[0] = ctx->objs[last].colA[0] - 128.0f;
+                            vec[1] = ctx->objs[last].colA[1] - 128.0f;
+                            vec[2] = ctx->objs[last].colA[2] - 128.0f;
+                            vec[3] = ctx->objs[last].colA[3] - 128.0f;
+                            ((s32 (*)())func_00186680)(ctx, 7, vec, 1);
+                            vec[0] = ctx->objs[last].colB[0] * 0.0078125f;
+                            vec[1] = ctx->objs[last].colB[1] * 0.0078125f;
+                            vec[2] = ctx->objs[last].colB[2] * 0.0078125f;
+                            vec[3] = ctx->objs[last].colB[3] * 0.0078125f;
+                            ((s32 (*)())func_00186680)(ctx, 6, vec, 1);
+                        }
+                    }
+                    ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                    add186A80(ctx, (void *)n->addr, n->qwc);
+                    ctx->verts += n->cnt;
+                    ctx->parts++;
+                    n = n->prev;
+                }
+            }
+        }
+    } else {
+        last = -1;
+        for (i = 0x1FF; i >= 0; i--) {
+            if (D_005135B0[i]) {
+                n = D_005135B0[i];
+                while (n) {
+                    if ((*(u64 *)&n->flags & 0x108) == 0x108) {
+                        data[0] = 0xFFFF;
+                    } else {
+                        data[0] = 0;
+                    }
+                    data[2] = ctx->objs[n->idx].xA0;
+                    data[3] = ctx->objs[n->idx].x9C;
+                    ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                    if (last != n->idx) {
+                        last = n->idx;
+                        add186A80(ctx, &ctx->objs[last], 5);
+                    }
+                    add186A80(ctx, (void *)n->addr, n->qwc);
+                    ctx->verts += n->cnt;
+                    ctx->parts++;
+                    n = n->prev;
+                }
+            }
+        }
+    }
+    if (ctx->flags & 4) {
+        last = -1;
+        if (!(ctx->flags & 0x400)) {
+            if (other) for (n = other; n; n = n->prev) {
+                if ((*(u64 *)&n->flags & 0x108) == 0x108) {
+                    data[0] = 0xFFFF;
+                } else {
+                    data[0] = 0;
+                }
+                data[3] = ctx->objs[n->idx].x9C;
+                if (last != n->idx) {
+                    last = n->idx;
+                    if (ctx->objs[last].flags & 0x800) {
+                        data[1] = 0;
+                    } else {
+                        data[1] = 1;
+                    }
+                    add186A80(ctx, &ctx->objs[last], 5);
+                }
+                ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                add186A80(ctx, (void *)n->addr, n->qwc);
+                ctx->verts += n->cnt;
+                ctx->parts++;
+            }
+        }
+    } else {
+        last = -1;
+        if (!(ctx->flags & 0x400)) {
+            if (other) for (n = other; n; n = n->prev) {
+                if ((*(u64 *)&n->flags & 0x108) == 0x108) {
+                    data[0] = 0xFFFF;
+                } else {
+                    data[0] = 0;
+                }
+                data[3] = ctx->objs[n->idx].x9C;
+                ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                if (last != n->idx) {
+                    last = n->idx;
+                    add186A80(ctx, &ctx->objs[last], 5);
+                }
+                add186A80(ctx, (void *)n->addr, n->qwc);
+                ctx->verts += n->cnt;
+                ctx->parts++;
+            }
+        }
+    }
+    func_001869D8((u8 *)ctx);
+    ref186A80(ctx, D_00361DE0);
+    func_00185468(ctx);
+}
 
 typedef union D_001885D0 { u32 w[4]; u64 d[2]; } Q_001885D0;
 
