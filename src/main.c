@@ -205983,7 +205983,41 @@ void func_0033A6D8(FdeObj_0033A6D8 *ob) {
     ob->pc_end = pc_end;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033A818);
+/* libgcc2 frame.c: find_fde. The empty inline lock calls (gthr-single.h) are in the real source and affect the code. */
+typedef struct { u32 length; s32 cie_delta; u8 *pc_begin; u32 pc_range; } Fde_0033A818;
+typedef struct Object_0033A818 {
+    u8 *pc_begin;
+    u8 *pc_end;
+    s32 *fde_begin;
+    Fde_0033A818 **fde_array;
+    u32 count;
+    struct Object_0033A818 *next;
+} Object_0033A818;
+
+static s32 mutex_0033A818;
+static inline s32 lock_0033A818(s32 *m) { return 0; }
+static inline s32 unlock_0033A818(s32 *m) { return 0; }
+
+u8 *func_0033A818(u8 *pc) {
+    Object_0033A818 *ob;
+    u32 lo, hi;
+
+    lock_0033A818(&mutex_0033A818);
+    for (ob = (Object_0033A818 *)D_005BB1F0; ob; ob = ob->next) {
+        if (ob->pc_begin == 0) func_0033A6D8((FdeObj_0033A6D8 *)ob);
+        if (pc >= ob->pc_begin && pc < ob->pc_end) break;
+    }
+    unlock_0033A818(&mutex_0033A818);
+    if (ob == 0) return 0;
+    for (lo = 0, hi = ob->count; lo < hi; ) {
+        u32 i = (lo + hi) / 2;
+        Fde_0033A818 *f = ob->fde_array[i];
+        if (pc < f->pc_begin) hi = i;
+        else if (pc >= f->pc_begin + f->pc_range) lo = i + 1;
+        else return (u8 *)f;
+    }
+    return 0;
+}
 
 u8 *func_0033A900(u8 *a, s32 *o) {
     s32 t;
