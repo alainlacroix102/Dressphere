@@ -180620,7 +180620,246 @@ void func_002B2D28(u8 *a, u8 *b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B2D90);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B3020);
+typedef struct { u16 *cmd; s32 w4; u8 b8; u8 b9; u8 bA; u8 bB; s16 hC; s16 hE; f32 f10; f32 f14; u32 f18; u32 w1C; u8 pad20[0xC]; u32 w2C; u8 pad30[0xC]; s16 h3C; s16 h3E; f32 f40; f32 f44; u8 pad48[4]; u16 h4C; u8 b4E; u8 pad4F; } P_002B3020;
+typedef struct { s16 h0; s16 h2; s8 b4; s8 pad5[3]; } Key_002B3020;
+typedef struct { s32 w0; union { s16 n; u8 nb; } u4; u8 pad6[0xA]; Key_002B3020 key[1]; } Trk_002B3020;
+typedef u16 *(*Cmd_002B3020)(u8 *, u8 *, u16 *, P_002B3020 *);
+extern Cmd_002B3020 D_00384A48[];
+
+void func_002B3020(u8 *s, u8 *ctx) {
+    u8 *d;
+    P_002B3020 *p;
+    u32 saved;
+    s32 i;
+    s32 obj;
+    s32 r;
+
+    d = *(u8 **)(*(u8 **)(s + 0x220) + 0xA8);
+    s[0x210] = 0;
+    p = (P_002B3020 *)(d + 0x20);
+    r = func_002A7010(s, *(u8 **)(s + 0x220));
+    func_002BDF68((s32)(s + 0x40), r);
+    *(s32 *)(s + 8) = 0;
+    *(u16 *)(s + 2) = 0x80;
+    *(u8 **)(s + 0x10) = s + 0x80;
+    *(u8 **)(s + 0x1C) = s + 0x80;
+    *(s32 *)(s + 0xC) = *(s32 *)(d + 4);
+    s[0x18] = 0;
+    saved = *(u32 *)(ctx + 0x54);
+    for (i = 0; i < *(u16 *)d; i++, p++) {
+        u16 *cmd = p->cmd;
+        Trk_002B3020 *trk;
+        u8 *e;
+        if (!cmd) continue;
+        e = *(u8 **)(ctx + 0x20) + p->h4C * 256;
+        if (*(s16 *)(s + 0x212)) {
+            *(s32 *)(s + 4) = p->w1C;
+            __asm__ __volatile__("lqc2 $vf16, 0x10(%0)" : : "r"(p));
+        } else {
+            if (--p->b9 == 0) {
+                u32 op;
+            again:
+                op = *cmd;
+                *(u16 *)(s + 0x21A) = op;
+                cmd = D_00384A48[op & 0xFF](s, ctx, cmd, p);
+                if (!s[0x210]) goto again;
+                p->b9 = s[0x210];
+                p->cmd = cmd;
+                s[0x210] = 0;
+                if (!cmd) continue;
+            }
+            __asm__ __volatile__(
+                "lqc2 $vf16, 0x10(%0)\n\t"
+                "lqc2 $vf17, 0x20(%0)\n\t"
+                "lqc2 $vf18, 0x30(%0)\n\t"
+                "lh $2, 0xC(%0)\n\t"
+                "lh $3, 0xE(%0)\n\t"
+                "lwu $4, 0x1C(%0)\n\t"
+                "lwu $5, 0x2C(%0)\n\t"
+                "lh $6, 0x3C(%0)\n\t"
+                "lh $7, 0x3E(%0)\n\t"
+                ".word 0x4BF28C68 /* vadd.xyzw $vf17, $vf17, $vf18 */\n\t"
+                ".word 0x4BF18428 /* vadd.xyzw $vf16, $vf16, $vf17 */\n\t"
+                "add $2, $2, $3\n\t"
+                "paddb $4, $4, $5\n\t"
+                "add $6, $6, $7\n\t"
+                "sqc2 $vf17, 0x20(%0)\n\t"
+                "sqc2 $vf16, 0x10(%0)\n\t"
+                "sh $2, 0xC(%0)\n\t"
+                "sw $4, 0x1C(%0)\n\t"
+                "sw $4, 0x4(%1)\n\t"
+                "sw $5, 0x2C(%0)\n\t"
+                "sh $6, 0x3C(%0)"
+                : : "r"(p), "r"(s) : "$2", "$3", "$4", "$5", "$6", "$7", "memory");
+        }
+        switch (p->b4E) {
+        case 0:
+            __asm__ __volatile__("lui $2, 0x3D80\n\tqmtc2.ni $2, $vf31\n\t.word 0x4BFF8418 /* vmulx.xyzw $vf16, $vf16, $vf31x */" : : : "$2");
+            break;
+        case 1:
+            break;
+        case 2: {
+            u32 a = p->f18;
+            f32 t;
+            __asm__ __volatile__("qmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */" : : "r"(a));
+            __asm__("qmfc2.ni %0, $vf31" : "=r"(a));
+            a &= 0xFFF;
+            t = D_00405C20[a];
+            *(f32 *)(s + 0xC0) = t * p->f10;
+            a = (a + 0x400) & 0xFFF;
+            t = D_00405C20[a];
+            *(f32 *)(s + 0xC8) = t * p->f10;
+            *(f32 *)(s + 0xC4) = p->f14;
+            __asm__ __volatile__("lui $2, 0x3D80\n\tqmtc2.ni $2, $vf31\n\tlqc2 $vf16, 0xC0(%0)\n\tlqc2 $vf30, 0x40(%1)\n\t.word 0x4BDE8428 /* vadd.xyz $vf16, $vf16, $vf30 */\n\t.word 0x4BFF8418 /* vmulx.xyzw $vf16, $vf16, $vf31x */" : : "r"(s), "r"(p) : "$2", "memory");
+            break;
+        }
+        case 3: {
+            u32 a = p->f18;
+            f32 t;
+            __asm__ __volatile__("qmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */" : : "r"(a));
+            __asm__("qmfc2.ni %0, $vf31" : "=r"(a));
+            a &= 0xFFF;
+            t = D_00405C20[a];
+            *(f32 *)(s + 0xC0) = t * p->f10;
+            a = (a + 0x400) & 0xFFF;
+            t = D_00405C20[a];
+            *(f32 *)(s + 0xC8) = t * p->f10;
+            *(f32 *)(s + 0xC4) = p->f14;
+            __asm__ __volatile__("lui $2, 0x3D80\n\tqmtc2.ni $2, $vf31\n\tlqc2 $vf16, 0xC0(%0)\n\t.word 0x4BFF8418 /* vmulx.xyzw $vf16, $vf16, $vf31x */" : : "r"(s) : "$2", "memory");
+            break;
+        }
+        case 4: {
+            obj = D_00459A00[e[0x18]];
+            func_00109FC8(obj, (s32)p->f40, 0, (f32 *)(s + 0xC0));
+            func_00109FC8(obj, (s32)p->f44, 0, (f32 *)(s + 0xD0));
+            __asm__ __volatile__("lui $8, 0x7000\n\tlui $2, 0x3D80\n\tqmtc2.ni $2, $vf27\n\t.word 0x4BFB8418 /* vmulx.xyzw $vf16, $vf16, $vf27x */\n\tlqc2 $vf29, 0x40(%0)\n\tlqc2 $vf30, 0xC0(%1)\n\tlqc2 $vf31, 0xD0(%1)\n\t.word 0x4BDEFFEC /* vsub.xyz $vf31, $vf31, $vf30 */\n\t.word 0x4BDDFFDA /* vmulz.xyz $vf31, $vf31, $vf29z */\n\t.word 0x4BDEFFE8 /* vadd.xyz $vf31, $vf31, $vf30 */\n\t.word 0x4BD0FC28 /* vadd.xyz $vf16, $vf31, $vf16 */" : : "r"(p), "r"(s) : "$2", "$8", "memory");
+            break;
+        }
+        case 5: {
+            f32 t;
+            /* the block writes no $3-$7: listed only to reproduce the original register choice (obj index in $8) */
+            __asm__ __volatile__("sqc2 $vf16, 0xC0(%0)" : : "r"(s) : "$3", "$4", "$5", "$6", "$7", "memory");
+            obj = D_00459A00[e[0x18]];
+            t = func_0011AAD8((u8 *)obj);
+            ((void (*)(u8 *, u8 *))func_002AAA08)(s + 0x100, (u8 *)obj);
+            func_002AA938(s + 0x140, obj, (s32)p->f40);
+            func_002BDDB8(s + 0x100, s + 0x100, s + 0x140);
+            func_002BE1C0(s + 0xC0, 10.0f / t, s + 0xC0);
+            func_002BDFB8((s32)(s + 0xC0), s + 0x100, (s32)(s + 0xC0));
+            __asm__ __volatile__("lqc2 $vf16, 0xC0(%0)" : : "r"(s));
+            break;
+        }
+        }
+        {
+            __asm__ __volatile__(
+            ".set noreorder\n\t"
+            "paddw $2, $0, $0\n\t"
+            "lui $2, 0x3F80\n\t"
+            "pextlw $3, $2, $0\n\t"
+            "pextlw $4, $0, $3\n\t"
+            "pextlw $5, $3, $0\n\t"
+            "addi $10, $0, -0x1\n\t"
+            "dsrl32 $10, $10, 0\n\t"
+            "lh $6, 0x3C(%1)\n\t"
+            "dsll $6, $6, 2\n\t"
+            "andi $6, $6, 0x3FFC\n\t"
+            "add $7, $6, %2\n\t"
+            "lwu $7, 0x0($7)\n\t"
+            "mtc1 $0, $f14\n\t"
+            "mtc1 $7, $f13\n\t"
+            "sub.s $f13, $f14, $f13\n\t"
+            "mfc1 $8, $f13\n\t"
+            "and $8, $8, $10\n\t"
+            "addi $6, $6, 0x1000\n\t"
+            "andi $6, $6, 0x3FFC\n\t"
+            "add $9, $6, %2\n\t"
+            "lwu $9, 0x0($9)\n\t"
+            "pextlw $2, $7, $9\n\t"
+            "pextlw $3, $9, $8\n\t"
+            "lh $6, 0xC(%1)\n\t"
+            "lui $7, 0x3980\n\t"
+            "qmtc2.ni $6, $vf26\n\t"
+            "qmtc2.ni $7, $vf27\n\t"
+            "qmtc2.ni $2, $vf20\n\t"
+            "qmtc2.ni $3, $vf21\n\t"
+            "qmtc2.ni $4, $vf22\n\t"
+            "qmtc2.ni $5, $vf23\n\t"
+            ".word 0x4BFAD13C /* vitof0.xyzw $vf26, $vf26 */\n\t"
+            "lqc2 $vf28, 0x40(%0)\n\t"
+            "lqc2 $vf29, 0x50(%0)\n\t"
+            "lqc2 $vf30, 0x60(%0)\n\t"
+            "lqc2 $vf31, 0x70(%0)\n\t"
+            ".word 0x4B1BD698 /* vmulx.x $vf26, $vf26, $vf27x */\n\t"
+            "lqc2 $vf12, 0x2C0(%0)\n\t"
+            "lqc2 $vf13, 0x2D0(%0)\n\t"
+            "lqc2 $vf14, 0x2E0(%0)\n\t"
+            "lqc2 $vf15, 0x2F0(%0)\n\t"
+            ".word 0x4BFAA518 /* vmulx.xyzw $vf20, $vf20, $vf26x */\n\t"
+            ".word 0x4BFAAD58 /* vmulx.xyzw $vf21, $vf21, $vf26x */\n\t"
+            ".word 0x4BFAB598 /* vmulx.xyzw $vf22, $vf22, $vf26x */\n\t"
+            ".word 0x4BF0E1BC /* vmulax.xyzw ACC, $vf28, $vf16x */\n\t"
+            ".word 0x4BF0E8BD /* vmadday.xyzw ACC, $vf29, $vf16y */\n\t"
+            ".word 0x4BF0F0BE /* vmaddaz.xyzw ACC, $vf30, $vf16z */\n\t"
+            ".word 0x4BE0FDCB /* vmaddw.xyzw $vf23, $vf31, $vf0w */\n\t"
+            ".word 0x4BF461BC /* vmulax.xyzw ACC, $vf12, $vf20x */\n\t"
+            ".word 0x4BF468BD /* vmadday.xyzw ACC, $vf13, $vf20y */\n\t"
+            ".word 0x4BF470BE /* vmaddaz.xyzw ACC, $vf14, $vf20z */\n\t"
+            ".word 0x4BF47D0B /* vmaddw.xyzw $vf20, $vf15, $vf20w */\n\t"
+            ".word 0x4BF561BC /* vmulax.xyzw ACC, $vf12, $vf21x */\n\t"
+            ".word 0x4BF568BD /* vmadday.xyzw ACC, $vf13, $vf21y */\n\t"
+            ".word 0x4BF570BE /* vmaddaz.xyzw ACC, $vf14, $vf21z */\n\t"
+            ".word 0x4BF57D4B /* vmaddw.xyzw $vf21, $vf15, $vf21w */\n\t"
+            ".word 0x4BF661BC /* vmulax.xyzw ACC, $vf12, $vf22x */\n\t"
+            ".word 0x4BF668BD /* vmadday.xyzw ACC, $vf13, $vf22y */\n\t"
+            ".word 0x4BF670BE /* vmaddaz.xyzw ACC, $vf14, $vf22z */\n\t"
+            ".word 0x4BF67D8B /* vmaddw.xyzw $vf22, $vf15, $vf22w */\n\t"
+            ".word 0x4BF761BC /* vmulax.xyzw ACC, $vf12, $vf23x */\n\t"
+            ".word 0x4BF768BD /* vmadday.xyzw ACC, $vf13, $vf23y */\n\t"
+            ".word 0x4BF770BE /* vmaddaz.xyzw ACC, $vf14, $vf23z */\n\t"
+            ".word 0x4BF77DCB /* vmaddw.xyzw $vf23, $vf15, $vf23w */\n\t"
+            "sqc2 $vf20, 0x80(%0)\n\t"
+            "sqc2 $vf21, 0x90(%0)\n\t"
+            "sqc2 $vf22, 0xA0(%0)\n\t"
+            "sqc2 $vf23, 0xB0(%0)\n\t"
+            ".set reorder"
+                : : "r"(s), "r"(p), "r"(D_00405C20) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$f13", "$f14", "memory");
+            if (*(s16 *)(s + 0x212) == 0) {
+                trk = (Trk_002B3020 *)p->w4;
+                if (!trk) continue;
+                if (--p->bA == 0) {
+                    u8 idx;
+                    s32 z;
+                    p->bB++;
+                    idx = p->bB;
+                    if (idx >= trk->u4.n) {
+                        idx = trk->u4.nb - 1;
+                        z = idx * 8 + (s32)trk;
+                        z = *(s8 *)(z + 0x14) & 0x80;
+                        if (z) {
+                        restart:
+                            p->bB = 0;
+                            idx = 0;
+                        } else {
+                            if (p->b8 & 0x80) goto restart;
+                            p->cmd = 0;
+                            continue;
+                        }
+                    }
+                    p->bA = *(s16 *)((u8 *)trk + idx * 8 + 0x12) / 512;
+                }
+            }
+        }
+        if (!(D_00459DC0[e[0x18]] & e[0xB3])) {
+            trk = (Trk_002B3020 *)p->w4;
+            if (trk) {
+                u8 *t = (u8 *)(*(s16 *)((u8 *)trk + p->bB * 8 + 0x10) + (s32)trk);
+                *(u32 *)(s + 0x14) = saved;
+                saved = ((u32 (*)(u8 *, u8 *))func_002DC4F0)(t, s);
+            }
+        }
+    }
+    *(u32 *)(ctx + 0x54) = saved;
+}
 
 s32 func_002B36A0(void *arg0) {
     *((u8 *)arg0 + 0x210) = 0xFF;
