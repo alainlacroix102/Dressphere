@@ -8832,7 +8832,7 @@ void func_002EAEB8(void);
 void func_002EAEF0(void);
 s32 func_002EAF10(s32, s32, s32, s32);
 s32 func_002EAF38(s32, s32, s32, s32, s32);
-s32 func_002EB0F0();
+s32 func_002EB0F0(u32, s32, s32, f32);
 s32 func_002EB1B8(s32);
 void func_002EB2B8(void);
 void func_002EB2D8(void);

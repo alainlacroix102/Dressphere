@@ -168,7 +168,7 @@ def no_mtc1_nop(lines):
                 out += ["\t.set\tnoreorder"] + lines[i:j] + ["\t.set\treorder"]
                 i = j
                 continue
-        if cur == "func_002B6FB8" and m and i + 2 < len(lines) and is_label(lines[i + 1]) and "# cvt.w.s" in lines[i + 2]:
+        if cur in ("func_002B6FB8", "func_002B6F00") and m and i + 2 < len(lines) and is_label(lines[i + 1]) and "# cvt.w.s" in lines[i + 2]:
             # join label between the mtc1 and the cvt.w.s .word: the original has no hazard nop
             out += ["\t.set\tnoreorder"] + lines[i:i + 3] + ["\t.set\treorder"]
             i += 3
