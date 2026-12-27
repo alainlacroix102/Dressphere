@@ -153784,7 +153784,371 @@ void func_0027D660(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0027D9F8);
+typedef struct {
+    u16 x0;
+    u16 x2;
+    u8 col[4];
+    s16 x8;
+    s16 xA;
+    s16 xC;
+    s16 xE;
+    f32 *mtx;
+    s32 buf;
+    u8 x18;
+    u8 pad19[3];
+    s32 x1C;
+    u8 pad20[0x10];
+} Prim_27D9F8;
+
+typedef struct {
+    f32 pos[4];
+    f32 scale[4];
+    u8 *x20;
+    u8 *x24;
+    u8 *x28;
+    s32 x2C;
+    f32 dir[4];
+    u64 tex0;
+    u64 x48;
+    u64 x50;
+    f32 x58;
+    f32 x5C;
+} W_27D9F8;
+
+typedef struct { s16 col[2][4]; u8 pad[0x20]; f32 pts[0x1B][4]; f32 x1E0; f32 x1E4; f32 x1E8; s32 x1EC; s16 x1F0; u16 x1F2; u8 x1F4; } O_27D9F8;
+
+void func_00275FC0(void *);
+s32 func_00276210(void *, s32);
+
+typedef struct { s16 off; s16 len; s8 flags; u8 pad5[3]; } AnimEnt_27D9F8;
+typedef struct { u8 pad0[6]; s16 cnt; u8 pad8[8]; AnimEnt_27D9F8 e[1]; } Anim_27D9F8;
+
+static inline void unit_27D9F8(f32 (*m)[4]) {
+    m[0][2] = 0.0f;
+    m[0][3] = 0.0f;
+    m[1][2] = 0.0f;
+    m[1][3] = 0.0f;
+    m[2][0] = 0.0f;
+    m[2][1] = 0.0f;
+    m[2][2] = 1.0f;
+    m[2][3] = 0.0f;
+    m[3][0] = 0.0f;
+    m[3][1] = 0.0f;
+    m[3][2] = 0.0f;
+    m[3][3] = 1.0f;
+}
+
+static inline void scale_27D9F8(f32 *dst, f32 *src, f32 s) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "lqc2 $vf29, 0x0(%0)\n\t"
+        "mfc1 $2, %2\n\t"
+        "qmtc2.ni $2, $vf30\n\t"
+        ".word 0x4BDEFF58\n\t" /* vmulx.xyz $vf29, $vf31, $vf30x */
+        "sqc2 $vf29, 0x0(%0)"
+        : : "r"(dst), "r"(src), "f"(s) : "$2", "memory");
+}
+
+static inline void apply_27D9F8(f32 *dst, void *m, f32 *v) {
+    __asm__ volatile(
+        "lqc2 $vf27, 0x0(%1)\n\t"
+        "lqc2 $vf28, 0x10(%1)\n\t"
+        "lqc2 $vf29, 0x20(%1)\n\t"
+        "lqc2 $vf30, 0x30(%1)\n\t"
+        "lqc2 $vf31, 0x0(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF6CB\n\t" /* vmaddw.xyzw $vf27, $vf30, $vf31w */
+        "sqc2 $vf27, 0x0(%0)"
+        : : "r"(dst), "r"(m), "r"(v) : "memory");
+}
+
+static inline void mmul3_27D9F8(void *dst, void *m, void *src) {
+    __asm__ volatile(
+        "lqc2 $vf27, 0x0(%1)\n\t"
+        "lqc2 $vf28, 0x10(%1)\n\t"
+        "lqc2 $vf29, 0x20(%1)\n\t"
+        "lqc2 $vf30, 0x30(%1)\n\t"
+        "lqc2 $vf31, 0x0(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x0(%0)\n\t"
+        "lqc2 $vf31, 0x10(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x10(%0)\n\t"
+        "lqc2 $vf31, 0x20(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x20(%0)\n\t"
+        "lqc2 $vf31, 0x30(%2)\n\t"
+        ".word 0x4BFFD9BC\n\t" /* vmulax.xyzw ACC, $vf27, $vf31x */
+        ".word 0x4BFFE0BD\n\t" /* vmadday.xyzw ACC, $vf28, $vf31y */
+        ".word 0x4BFFE8BE\n\t" /* vmaddaz.xyzw ACC, $vf29, $vf31z */
+        ".word 0x4BFFF68B\n\t" /* vmaddw.xyzw $vf26, $vf30, $vf31w */
+        "sqc2 $vf26, 0x30(%0)"
+        : : "r"(dst), "r"(m), "r"(src) : "memory");
+}
+
+static inline void pack_27D9F8(u8 *dst, f32 *src) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        ".word 0x4BFFF97C\n\t" /* vftoi0.xyzw $vf31, $vf31 */
+        "qmfc2.ni $2, $vf31\n\t"
+        "sb $2, 0x0(%0)\n\t"
+        "mtsab $0, 0x4\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x1(%0)\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x2(%0)\n\t"
+        "qfsrv $2, $2, $2\n\t"
+        "sb $2, 0x3(%0)"
+        : : "r"(dst), "r"(src) : "$2", "memory");
+}
+
+static inline void vsub_27D9F8(f32 *d, f32 *a, f32 *b) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "lqc2 $vf30, 0x0(%2)\n\t"
+        ".word 0x4BFEFFEC\n\t" /* vsub.xyzw $vf31, $vf31, $vf30 */
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+static inline void vadd_27D9F8(f32 *d, f32 *a, f32 *b) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "lqc2 $vf30, 0x0(%2)\n\t"
+        ".word 0x4BFEFFE8\n\t" /* vadd.xyzw $vf31, $vf31, $vf30 */
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+static inline void vcopy_27D9F8(f32 *d, f32 *s) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(s) : "memory");
+}
+
+static inline void vscale_27D9F8(f32 *d, f32 *a, f32 s) {
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        "mfc1 $2, %2\n\t"
+        "qmtc2.ni $2, $vf30\n\t"
+        ".word 0x4BFEFFD8\n\t" /* vmulx.xyzw $vf31, $vf31, $vf30x */
+        "sqc2 $vf31, 0x0(%0)"
+        : : "r"(d), "r"(a), "f"(s) : "$2", "memory");
+}
+
+static inline f32 vlen_27D9F8(f32 *v) {
+    f32 r;
+    __asm__ volatile(
+        "lqc2 $vf31, 0x0(%1)\n\t"
+        ".word 0x4BDFFFEA\n\t" /* vmul.xyz $vf31, $vf31, $vf31 */
+        ".word 0x4B1FFFC1\n\t" /* vaddy.x $vf31, $vf31, $vf31y */
+        ".word 0x4B1FFFC2\n\t" /* vaddz.x $vf31, $vf31, $vf31z */
+        ".word 0x4A1F03BD\n\t" /* vsqrt Q, $vf31x */
+        "vwaitq\n\t"
+        ".word 0x4B0007E0\n\t" /* vaddq.x $vf31, $vf0, Q */
+        "qmfc2.ni %0, $vf31"
+        : "=r"(r) : "r"(v));
+    return r;
+}
+
+void func_0027D9F8(u8 *a, u8 *b, u8 *c) {
+    f32 m[4][4];
+    f32 m2[4][4];
+    f32 rot[4][4];
+    f32 p1[4];
+    f32 p0[4];
+    f32 dir[4];
+    f32 p[4];
+    f32 col[4];
+    f32 dcol[4];
+    W_27D9F8 w;
+    Prim_27D9F8 prim;
+    f32 sz[4];
+    s32 h;
+    f32 (*pts)[4];
+    u8 *anim;
+    s32 head;
+    s32 time;
+    s32 dur;
+    u8 *info = D_00556610;
+    u8 *e = a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0);
+    O_27D9F8 *q;
+    s16 *r;
+    s16 *cc;
+    u8 *img;
+    u8 **slot;
+    u8 *fp;
+    u64 frame;
+    f32 fn;
+    f32 t;
+    f32 wd;
+    f32 dw;
+    f32 len;
+    f32 rest;
+    f32 seg;
+    f32 total;
+    s32 n;
+    s32 i;
+    s32 old;
+    u32 seed;
+    s32 cnt;
+
+    if (*(s32 *)(b + 4) == 0xFFFF) {
+        return;
+    }
+    r = (s16 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 4) + 0xA0));
+    q = (O_27D9F8 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 0) + 0xA0));
+    w.scale[0] = r[0] >> 7;
+    w.scale[1] = r[1] >> 7;
+    w.scale[2] = r[2] >> 7;
+    w.scale[3] = r[3] >> 7;
+    wd = w.scale[3] * (1.0f / 128.0f);
+    col[0] = q->col[0][0] >> 7;
+    col[1] = q->col[0][1] >> 7;
+    col[2] = q->col[0][2] >> 7;
+    col[3] = (f32)(q->col[0][3] >> 7) * wd;
+    cc = q->col[1];
+    p1[0] = cc[0] >> 7;
+    p1[1] = cc[1] >> 7;
+    p1[2] = cc[2] >> 7;
+    p1[3] = (f32)(cc[3] >> 7) * wd;
+    n = b[0x60] - 1;
+    fn = n;
+    func_00320410((s32 *)p0, (s32)col, (s32)p1);
+    func_00320390(fn, dcol, p0);
+    slot = &(*(u8 ***)((u8 *)D_00556614 + 0x24))[*(s32 *)(b + 4)];
+    prim.x2 = 0x80;
+    prim.x18 = 0;
+    anim = *slot;
+    prim.x8 = prim.xA = prim.xC = prim.xE = 0;
+    prim.mtx = m2[0];
+    prim.x1C = 0;
+    func_00320498((s32)m, a + 0x10);
+    func_00320500(m2);
+    w.x28 = D_00556760;
+    w.x20 = D_00556760;
+    sz[0] = *(f32 *)(b + 0x28) * *(f32 *)(info + 0x60);
+    sz[1] = *(f32 *)(b + 0x2C) * *(f32 *)(info + 0x64);
+    fp = func_00100398(&h);
+    fp += ((h + b[0x63]) & 1) * 0x170 + 0x60;
+    frame = *(u64 *)fp;
+    w.tex0 = ((frame & 0x1FF) << 5) | ((u64)10 << 30);
+    w.tex0 |= (((frame >> 24) & 0x3F) << 20) | (((frame >> 16) & 0x3F) << 14);
+    w.tex0 |= ((u64)10 << 26);
+    w.x48 = *(u64 *)(fp + 0x30);
+    w.x50 = *(u64 *)(fp + 0x20);
+    w.dir[3] = 0.0f;
+    w.dir[1] = -q->x1E0;
+    w.dir[2] = 0.0f;
+    w.dir[0] = 0.0f;
+    func_003201E0(w.dir, e, w.dir);
+    *(s32 *)&w.dir[3] = b[0x64];
+    len = *(f32 *)(b + 0xC);
+    wd = *(f32 *)(b + 0x18);
+    dw = (len - *(f32 *)(b + 0x10)) / fn;
+    rest = wd * (dw / len);
+    if (wd == 0.0f) {
+        n = -1;
+    }
+    i = q->x1F4;
+    pts = q->pts;
+    head = i;
+    seg = wd;
+    func_00320488(p1, pts[i]);
+    i++;
+    func_00320488(p0, p1);
+    if (head == 0x1A) {
+        i = 0;
+    }
+    func_00320488(p, pts[i]);
+    func_00320410((s32 *)dir, (s32)p, (s32)p0);
+    total = func_002759A0((s32 *)dir);
+    fn = total;
+    dur = *(s16 *)(anim + 0x12);
+    cnt = *(s16 *)(anim + 6);
+    time = q->x1EC;
+    seed = q->x1F2;
+    unit_27D9F8(rot);
+    if (!b[0x61]) goto skip;
+    for (;;) {
+        seed = (seed * 0x80D + 7) & 0xFFFF;
+        t = seed / 65535.0f;
+        img = anim + ((Anim_27D9F8 *)anim)->e[((u32)(time + seed) / dur) % cnt].off;
+        pack_27D9F8(prim.col, col);
+        t = 1.0f - t * *(f32 *)(b + 0x14);
+        scale_27D9F8(m2[0], m[0], len * *(f32 *)(info + 0x60) * t);
+        scale_27D9F8(m2[1], m[1], len * *(f32 *)(info + 0x64) * t);
+        apply_27D9F8(m2[3], D_005566A0, p1);
+        *(u128 *)w.pos = *(u128 *)m2[3];
+        if (b[0x62]) {
+            f32 s = D_00405C20[seed >> 4];
+            f32 co = D_00405C20[((seed + 0x4000) >> 4) & 0xFFF];
+            rot[0][1] = s;
+            rot[1][0] = -s;
+            rot[0][0] = co;
+            rot[1][1] = co;
+            mmul3_27D9F8(m2, m2, rot);
+        }
+        mmul3_27D9F8(m2, D_00556760, m2);
+        prim.buf = D_005568C8;
+        D_005568C8 = ((s32 (*)(u8 *, Prim_27D9F8 *))func_002DC4F0)(img, &prim);
+        w.x24 = (u8 *)D_005568C8 + 0x10;
+        w.scale[3] = col[3];
+        w.x58 = sz[0] * len * t;
+        w.x5C = sz[1] * len * t;
+        func_00275FC0(&w);
+        if (func_00276210(&w, b[0x63])) {
+            func_002BA250((u8 *)D_005568C8, (u32)(w.x24 - (u8 *)D_005568C8) >> 4, w.x2C / 0x3000, 0);
+            D_005568C8 = (s32)w.x24;
+        }
+    skip:
+        if (n == 0) goto end;
+        vsub_27D9F8(col, col, dcol);
+        wd -= rest;
+        len -= dw;
+        if (wd <= 0.0f) {
+            goto end;
+        }
+        for (;;) {
+            if (wd <= total) {
+                vscale_27D9F8(p1, dir, seg / fn);
+                vadd_27D9F8(p1, p0, p1);
+                seg += wd;
+                total -= wd;
+                break;
+            }
+            old = i;
+            i++;
+            if (old == 0x1A) {
+                i = 0;
+            }
+            if (i == head) {
+                goto end;
+            }
+            vcopy_27D9F8(p0, p);
+            vcopy_27D9F8(p, pts[i]);
+            vsub_27D9F8(dir, p, p0);
+            seg -= fn;
+            fn = vlen_27D9F8(dir);
+            total += fn;
+        }
+        n--;
+    }
+end:
+    q->x1EC += *(s32 *)(b + 8);
+}
 
 typedef struct { u64 x0[6]; u8 pad[0x1B0]; f32 x1E0; f32 x1E4; f32 x1E8; s32 x1EC; s16 x1F0; s16 x1F2; u8 x1F4; } O27E330;
 void func_0027E330(u8 *a, u8 *b) {
