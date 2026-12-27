@@ -214356,7 +214356,74 @@ void func_002DF698(u8 *tex) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002DF7C8);
+void func_002B9500(void);
+/* Steering: the empty asms only stop the scheduler from mixing the steps. The original writes each step in
+ * strict order, and its DMA start has a dead "li $3, 4" with $2-$4 in fixed roles, so that part was probably
+ * hand-written inline asm. */
+void func_002DF7C8(u8 *a, s32 n, u16 tex, s32 flag) {
+    u8 unused[0xC0];
+    if (n < 0x11) {
+        u8 *p = (u8 *)func_002BB5F8(0x800);
+        u8 *q;
+        u8 *src;
+        u16 cbp;
+        u32 tag;
+        s32 i;
+        u32 addr;
+        u8 *d;
+        register s32 mode __asm__("$3");
+        register s32 chcr __asm__("$4");
+        func_0031D7E0(p, (s16)tex, 1, 0, 0, 0, 0x10, 0x10);
+        q = p + 0x100;
+        __asm__("" : "=r"(q) : "0"(q));
+        tag = 0x30000005; *(u32 *)q = tag;
+        __asm__ volatile("");
+        *(volatile u32 *)(q + 4) = (s32)p - (s32)0x80000000;
+        __asm__ volatile("");
+        src = (((u32)a & 0x70000000) == 0x70000000) ? (u8 *)((s32)a - (s32)0x80000000) : a;
+        cbp = tex;
+        q = p + 0x110;
+        func_0031D4C8(0, 0);
+        for (i = 0; i < n; i++) {
+            __asm__ volatile("sq $0, 0(%0)" : : "r"(q) : "memory");
+            tag = 0x10000003; *(u32 *)q = tag;
+            __asm__ volatile("");
+            *(u64 *)(q + 0x10) = 0x1000000000008001;
+            *(u64 *)(q + 0x18) = 0xE;
+            *(u128 *)(q + 0x20) = *(u128 *)(p + 0x10);
+            *(u16 *)(q + 0x24) = cbp;
+            __asm__ volatile("");
+            *(u128 *)(q + 0x30) = *(u128 *)(p + 0x50);
+            __asm__ volatile("sq $0, 0x40(%0)" : : "r"(q) : "memory");
+            tag = 0x30000040; *(u32 *)(q + 0x40) = tag;
+            __asm__ volatile("");
+            *(u8 **)(q + 0x44) = src;
+            __asm__ volatile("");
+            cbp += 4;
+            src += 0x400;
+            q += 0x50;
+        }
+        __asm__ volatile("sq $0, 0(%0)" : : "r"(q) : "memory");
+        *(u32 *)q = 0x70000000;
+    wait:
+        if (*(volatile u32 *)0x1000A000 & 0x100) goto wait;
+        addr = (u32)p + 0x80000100;
+        __asm__ volatile("");
+        d = (u8 *)0x10008000;
+        __asm__ volatile("");
+        mode = 4;
+        chcr = mode | 0x101;
+        __asm__ volatile("" : : "r"(mode), "r"(chcr)); /* keeps the dead constant 4 */
+        *(volatile u32 *)(d + 0x2020) = 0;
+        *(volatile u32 *)(d + 0x2030) = addr;
+        *(volatile u32 *)(d + 0x2000) = chcr;
+        if (flag) {
+            func_0031D4C8(0, 0);
+            func_002B9500();
+        }
+        func_002BB730(0x800);
+    }
+}
 
 extern u8 D_00488C70[];
 extern u8 D_00488C98[];
