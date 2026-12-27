@@ -184069,7 +184069,90 @@ void func_002B8E18(s32 a0) {
     func_002BB730(0x30);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B8EC0);
+/* Steering: same DMA packet code as func_002DF7C8. The empty asms emit nothing: they only keep the packet steps
+ * in strict order, and the one in the loop increment keeps $3-$5 occupied until the loop test. The pins give
+ * the fixed roles ($3 count/mode, $4 tag/chcr, $5 address) the original DMA start uses. */
+void func_002B8EC0(s32 tbp, s32 h, s32 unused_arg) {
+    u8 unused[0xC0];
+    u8 *p;
+    u8 *q;
+    u8 *buf;
+    u8 *img;
+    u8 *e;
+    u8 *d;
+    u16 bp;
+    s32 i;
+    s32 n;
+    register u32 id __asm__("$4");
+    register s32 j __asm__("$3");
+    register u32 addr __asm__("$5");
+    register u64 giftag __asm__("$8");
+    register u64 regs __asm__("$5");
+    register s32 t __asm__("$2") = tbp;
+    bp = t;
+    p = (u8 *)func_002BB5F8(0xC00);
+    func_0031D7E0(p, (s16)bp, 1, 0, 0, 0, 0x10, 0x10);
+    img = p + 0x80000800;
+    q = p + 0x100;
+    id = 0x30000005;
+    __asm__ volatile("" : "=r"(q), "=r"(id) : "0"(q), "1"(id));
+    *(u32 *)q = id;
+    __asm__ volatile("");
+    *(u32 *)(q + 4) = (s32)p - (s32)0x80000000;
+    __asm__ volatile("");
+    buf = (u8 *)((u32)img & 0x7FFFFFFF);
+    e = buf + 0x3F0;
+    for (j = 0x3F0; j >= 0; j -= 0x10) {
+        *(u128 *)e = 0;
+        e -= 0x10;
+    }
+    /* n = h / 32 is shared with the loop test by cse, so the division comes before the asm */
+    for (i = 0; i < h / 32; ({ n = h / 32; i++; __asm__ volatile("" : : "r"(j), "r"(id), "r"(addr)); })) {
+        func_0031D4C8(0, 0);
+        giftag = 0x2000000000000001;
+        regs = 0xEEEE;
+        q = p + 0x110;
+        for (j = 7; j >= 0; j--) {
+            __asm__ volatile("sq $0, 0(%0)" : : "r"(q) : "memory");
+            id = 0x10000004;
+            *(u32 *)q = id;
+            __asm__ volatile("");
+            *(u64 *)(q + 0x10) = giftag;
+            *(u64 *)(q + 0x18) = regs;
+            *(u128 *)(q + 0x20) = *(u128 *)(p + 0x10);
+            *(u128 *)(q + 0x30) = *(u128 *)(p + 0x40);
+            __asm__ volatile("");
+            *(u16 *)(q + 0x24) = bp;
+            __asm__ volatile("");
+            *(u128 *)(q + 0x40) = *(u128 *)(p + 0x50);
+            __asm__ volatile("sq $0, 0x50(%0)" : : "r"(q) : "memory");
+            id = 0x30000040;
+            *(u32 *)(q + 0x50) = id;
+            __asm__ volatile("");
+            *(u32 *)(q + 0x54) = (u32)img;
+            __asm__ volatile("");
+            bp += 4;
+            q += 0x60;
+        }
+        __asm__ volatile("sq $0, 0(%0)" : : "r"(q) : "memory");
+        id = 0x70000000;
+        *(u32 *)q = id;
+        __asm__ volatile("");
+        addr = (u32)p + 0x80000100;
+        __asm__ volatile("");
+        d = (u8 *)0x10008000;
+        __asm__ volatile("");
+        j = 4;
+        id = j | 0x101;
+        __asm__ volatile("" : : "r"(j), "r"(id)); /* keeps the dead constant 4 */
+        *(volatile u32 *)(d + 0x2020) = 0;
+        *(volatile u32 *)(d + 0x2030) = addr;
+        *(volatile u32 *)(d + 0x2000) = id;
+        __asm__ volatile("");
+    }
+    func_0031D4C8(0, 0);
+    func_002BB730(0xC00);
+}
 
 /* Steering: the empty asms only stop the scheduler from mixing the steps, as in func_002DF7C8 (same strict statement
  * order and same dead "li $3, 4" in the DMA start). The pins and the h/x operands only reproduce the register choice. */
