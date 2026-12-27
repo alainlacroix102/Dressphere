@@ -55793,7 +55793,60 @@ void func_00186050(s32 a) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001860B0);
+void func_001885D0(u8 *);
+void func_001887F8(u8 *);
+void func_00198688(u8 *);
+
+void func_001860B0(s32 arg0) {
+    u8 *p = (u8 *)arg0;
+    u8 *b = p + 0x28000;
+    s32 i;
+    s32 x;
+    s32 y;
+    u8 *q;
+    u8 *c;
+
+    if (*(s32 *)(b + 0x1574) != 0) {
+        func_0018EC08(*(s32 *)(b + 0x1574));
+        *(s32 *)(b + 0x1574) = 0;
+    }
+    if (*(s32 *)(b + 0xB48) != 0) {
+        func_0018EC08(*(s32 *)(b + 0xB48));
+        *(s32 *)(b + 0xB48) = 0;
+    }
+    if (*(s32 *)(b + 0xB54) != 0) {
+        func_0018EC08(*(s32 *)(b + 0xB54));
+        *(s32 *)(b + 0xB54) = 0;
+    }
+    x = *(s32 *)(p + 0x46E98);
+    y = *(s32 *)(p + 0x46EA8);
+    /* The pointer-typed stores at 0x27EA0/0x27EA4 use another alias set, which gives the original store order. */
+    *(void **)(p + 0x27EA4) = 0;
+    *(s32 *)(b + 0xB40) = 0;
+    *(s32 *)(b + 0xB44) = 0;
+    *(s32 *)(b + 0xB4C) = 0;
+    *(s32 *)(b + 0xB50) = 0;
+    *(void **)(p + 0x27EA0) = (void *)0x10000;
+    *(s32 *)(p + 0x46E9C) = x;
+    *(s32 *)(p + 0x46EAC) = y;
+    *(f32 *)(b + 0x1B0) = *(f32 *)(b + 0x1B4) = *(f32 *)(b + 0x1B8) = *(f32 *)(b + 0x1BC) = 1.0f;
+    *(f32 *)(b + 0x190) = *(f32 *)(b + 0x194) = *(f32 *)(b + 0x198) = *(f32 *)(b + 0x19C) = 1.0f;
+    q = p + 0x2832C;
+    for (i = 0; i < 3; i++) {
+        q[0] = q[1] = q[2] = q[3] = 0;
+        q += 4;
+    }
+    c = p + 0x28000;
+    *(f32 *)(c + 0x1C0) = *(f32 *)(c + 0x1C4) = *(f32 *)(c + 0x1C8) = *(f32 *)(c + 0x1CC) = 0.0f;
+    *(f32 *)(c + 0x1B0) = *(f32 *)(c + 0x1B4) = *(f32 *)(c + 0x1B8) = *(f32 *)(c + 0x1BC) = 1.0f;
+    func_00320500(p + 0x27FD0);
+    func_001885D0(p);
+    func_001887F8(p);
+    func_001985A0(p + 0x29584);
+    /* Called as returning a value: this only affects which register the next constant gets. */
+    ((s32 (*)(u8 *))func_00198688)(p);
+    *(s32 *)(p + 0x27EC8) = -1;
+}
 
 void func_00186248(s32 arg0) {
     func_001860B0(arg0);
@@ -80332,7 +80385,47 @@ void func_001C1DC8(s32 a, s32 b, s32 c, s32 d) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C1E30);
+typedef struct { s16 h0; s16 off; } Ent_001C1E30;
+
+/* The $3/$4 pins and the two empty asms only reproduce the original register choice and instruction order. */
+u8 *func_001C1E30(s32 a, s32 idx, s32 *out) {
+    u8 *p = (u8 *)a;
+    register s32 c asm("$3");
+    register s32 k asm("$4");
+    u8 *ids;
+    u8 *q;
+    s32 n;
+    Ent_001C1E30 *e;
+    s32 m;
+    s32 cnt;
+    u16 *t;
+
+    if (p) {
+        n = *out;
+        ids = p + 2;
+        q = ids + idx;
+        cnt = p[1];
+        c = *q;
+        if (c != 0xFF && idx < cnt) {
+            m = (cnt + 1) & ~1;
+            __asm__("" : "+r"(m));
+            k = c;
+            __asm__("" : "+r"(k) : "r"(q));
+            e = (Ent_001C1E30 *)(p + m + 2);
+            e += k;
+            t = (u16 *)(p + e->off);
+            if (n < *t++) {
+                if (t[n] == 0xFFFF) goto neg;
+                *out = t[n];
+                return (u8 *)e;
+            }
+neg:
+            *out = -1;
+            return (u8 *)e;
+        }
+    }
+    return 0;
+}
 
 extern u8 *func_001C1E30(s32, s32, s32 *);
 
@@ -137423,7 +137516,50 @@ void func_00250478(s32 arg0, s32 arg1) {
     D_00541A6C = arg0 + arg1 * 15;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00250490);
+void func_00250490(void) {
+    u16 *w = (u16 *)func_0024FD80();
+    u16 *t;
+    u8 *s;
+    u8 *t2;
+    s32 i;
+    s32 n;
+    u8 c;
+    s32 z;
+
+    if (func_00218E40() == 0) {
+        if (D_00541A60 == 12) t = D_0037D270[D_00541A64];
+        else t = D_0037D260[D_00541A64];
+    } else if (func_00218E40() == 0x11 || func_00218E40() == 0x12) {
+        t = D_0037D238;
+    } else {
+        t = D_0037D1F8;
+    }
+    i = D_00541A6C % 5;
+    s = (u8 *)func_00231018(t[D_00541A6C / 5]);
+    for (; i > 0; i--) {
+        c = *s++;
+        if ((u8)(c - 6) < 0x2A) s++;
+    }
+    c = *s;
+    t2 = s + 1;
+    n = 0;
+    while (1) {
+        if (!((u8 (*)[4])D_00541A88)[n][0]) goto out;
+        n++;
+    }
+out:
+    if (n >= w[1]) n = w[1] - 1;
+    /* Empty asm: only a scheduling barrier to reproduce the original instruction order. */
+    __asm__("" : : "r"(n));
+    z = ((u8 (*)[4])D_00541A88)[n][0] = c;
+    if (z >= 6 && z < 0x30) {
+        ((u8 (*)[4])D_00541A88)[n][1] = *t2;
+        ((u8 (*)[4])D_00541A88)[n][2] = 0;
+    } else {
+        ((u8 (*)[4])D_00541A88)[n][1] = 0;
+    }
+    D_00541A88[(n + 1) * 4] = 0;
+}
 
 void func_00250640(void) {
     s32 n = 0;
@@ -180528,7 +180664,27 @@ void func_002B36D8(u8 *a, u8 *b, u8 *c) {
         : "$2", "$3", "$7", "$8", "$9", "memory");
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B3728);
+u8 *func_002B3728(s32 a, u8 *b, u8 *c, u8 *d) {
+    u8 *s = *(u8 **)(b + 0x20) + (*(u16 *)(d + 0x4C) << 8);
+    s32 i = *(s16 *)(c + 2);
+    u8 *e;
+    u32 v;
+    u8 x;
+
+    b += s[0x1E] * 4;
+    e = *(u8 **)(b + 0x60);
+    v = *(u32 *)(i * 4 + (*(s32 *)(e + 0x10) + (s32)e));
+    c += 4;
+    *(u32 *)(d + 4) = v;
+    *(u32 *)(d + 8) = 0xFF010000;
+    x = s[0xB3];
+    *(s32 *)(d + 0xC) = 0x100;
+    *(f32 *)(d + 0x3C) = 0;
+    *(u32 *)(d + 0x1C) = 0x80808080;
+    *(s32 *)(d + 0x2C) = 0;
+    d[8] = x;
+    return c;
+}
 
 s32 func_002B3798(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     if (!(*(s16 *)(arg0 + 0x21A) & 0xF000)) arg3[8] |= 0x80;
@@ -183457,7 +183613,52 @@ void func_002BA250(u8 *p, s32 size, s32 z, s32 w) {
     e->tail = (u32)p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BA2A8);
+extern u32 D_00577FB0[];
+typedef struct { u32 x0, x4, tail, pad; } Ot_002BA2A8;
+typedef struct { u32 x0, x4; } Tg_002BA2A8;
+typedef struct { s32 count; u8 *head; u8 *tail; } Li_002BA2A8;
+
+/* The register pins and the empty asms exist only to reproduce the original register use and order
+   (same shape as func_002BA250). */
+void func_002BA2A8(u8 *pkt, s32 z, s32 unused, s32 a0, s32 b0) {
+    u16 a = a0;
+    u16 b = b0;
+    Ot_002BA2A8 *e;
+    register s32 y asm("$3");
+    register u32 t asm("$4");
+    s32 m;
+    u8 *p;
+    register Li_002BA2A8 *q asm("$3");
+
+    y = z;
+    __asm__("" : "+r"(y) : "r"(a), "r"(b)); /* argument masks and copy of z first */
+    p = pkt;
+    __asm__("" : "+r"(p)); /* keeps the second copy of pkt */
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(p) : "memory");
+    *(u32 *)p = 0xA0000000;
+    __asm__ volatile(""); /* keeps the store above the clamp */
+    y = y > 0;
+    m = 0xFFF;
+    if (!y) z = 0;
+    y = z;
+    if (y >= 0x1000) y = m;
+    e = (Ot_002BA2A8 *)D_00577FB0;
+    y <<= 4;
+    e = (Ot_002BA2A8 *)(y + (u32)e);
+    t = e->tail;
+    ((Tg_002BA2A8 *)t)->x4 = (u32)p;
+    __asm__ volatile(""); /* store order */
+    ((Tg_002BA2A8 *)p)->x4 = (u32)(e + 1);
+    e->tail = (u32)p;
+    __asm__ volatile(""); /* keeps the list append after the link */
+    q = (Li_002BA2A8 *)D_00453B70;
+    *(u16 *)(pkt + 0x10) = a;
+    *(u16 *)(pkt + 0x12) = b;
+    if (!q->tail) q->head = pkt;
+    else *(u8 **)(q->tail + 0x14) = pkt;
+    q->tail = pkt;
+    q->count++;
+}
 
 typedef struct { u32 x0, x4, tail, pad; } Ot_2BA338;
 typedef struct { u32 x0, x4; } Tg_2BA338;
