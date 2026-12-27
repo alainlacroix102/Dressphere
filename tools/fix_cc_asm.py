@@ -470,23 +470,26 @@ def alabel_lines():
     return _alabel_lines
 
 
+def original_text(name):
+    """The original function's disassembly ("" when it has none)."""
+    f = ASM_DIR / f"{name}.s"
+    if f.exists():
+        return f.read_text()
+    # a function that is only an `alabel` inside another function's .s file
+    # (one INCLUDE_ASM covering several functions, e.g. func_00199F78)
+    hits = [f for f, l in alabel_lines() if f"alabel {name}" in l]
+    if not hits:
+        return ""
+    t = Path(hits[0]).read_text()
+    t = t[t.find(f"alabel {name}"):]
+    e = t.find("alabel", len("alabel"))
+    return t[:e] if e > 0 else t
+
+
 def literal_pool(name):
     """Symbols the original function loads through $at (`lui $1,%hi(D_x)`), in order:
     the old assembler's literal pool for li.d constants it could not build inline."""
-    f = ASM_DIR / f"{name}.s"
-    if f.exists():
-        t = f.read_text()
-    else:
-        # a function that is only an `alabel` inside another function's .s file
-        # (one INCLUDE_ASM covering several functions, e.g. func_00199F78)
-        hits = [f for f, l in alabel_lines() if f"alabel {name}" in l]
-        if not hits:
-            return []
-        t = Path(hits[0]).read_text()
-        t = t[t.find(f"alabel {name}"):]
-        e = t.find("alabel", len("alabel"))
-        if e > 0:
-            t = t[:e]
+    t = original_text(name)
     return re.findall(r"lui\s+\$1, %hi\((D_[0-9A-F]+)\)", t)
 
 
@@ -531,14 +534,15 @@ def map_lc_refs(lines):
     the symbols the original function addresses explicitly; pick the one whose bytes in
     the ROM equal the literal and use it, so no new .rdata is emitted."""
     vals = lc_values(lines)
-    out, cand = [], []
+    out, cur, cand = [], None, []
     for l in lines:
         m = re.match(r"\s*\.ent\s+(\w+)", l)
         if m:
-            f = ASM_DIR / f"{m.group(1)}.s"
-            cand = sorted(set(re.findall(r"lui\s+\$(?!1,)\d+, %hi\((D_[0-9A-F]+)\)", f.read_text()))) if f.exists() else []
+            cur, cand = m.group(1), None
         for lc in re.findall(r"\$LC\d+", l):
             if lc in vals and not l.lstrip().startswith(lc + ":"):
+                if cand is None:
+                    cand = sorted(set(re.findall(r"lui\s+\$(?!1,)\d+, %hi\((D_[0-9A-F]+)\)", original_text(cur))))
                 hit = [s for s in cand if rom_bytes(int(s[2:], 16), len(vals[lc])) == vals[lc]]
                 if hit:
                     l = re.sub(re.escape(lc) + r"\b", hit[0], l)
