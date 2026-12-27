@@ -13504,7 +13504,19 @@ void func_00125A40(s32 arg0, u8 *b, s32 c) {
     func_00125810(D_0049B1E8 + arg0 * 0x18, (s32)b, c);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00125A58);
+extern u8 D_0047AA20[];
+extern u8 D_0047AA50[];
+extern u8 D_0047A678[];
+
+void func_00125A58(u8 *p, u8 *name) {
+    if (p) {
+        func_0012A1B8(D_0047AA20, name ? name : D_0047A678, p, *(s32 *)(p + 4), *(s32 *)p, *(u8 **)p - p - 0x10, *(s32 *)(p + 0xC) & 0xF);
+    } else {
+        /* Empty asm only steers code generation to reproduce the original. */
+        __asm__("" : "+r"(name) : "r"(name));
+        func_0012A1B8(D_0047AA50);
+    }
+}
 
 void func_00125AA8(s32 a) {
     if (a && a < 0x40) func_0012A1B8(D_0047AA60, a);
@@ -205784,7 +205796,31 @@ s32 func_003324F0(u64 *arg0, s32 arg1) {
     return *arg0 >> (64 - arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00332510);
+typedef struct { u64 buf; s32 pad8; u8 *ptr; u32 bits; s32 pad14; u64 total; u8 *base; u8 *end; } Bs_00332510;
+
+void func_00332510(u64 *a, s32 n) {
+    /* Unused locals: shift register allocation to match the original. */
+    s32 unused0;
+    s32 unused1;
+    u64 t;
+    s64 d;
+    Bs_00332510 *bs = (Bs_00332510 *)a;
+    bs->buf <<= n;
+    bs->bits -= n;
+    while (bs->bits <= 0x38) {
+        u8 *p;
+        p = bs->ptr;
+        bs->buf |= (u64)*p++ << (0x38 - bs->bits);
+        /* Empty asm only steers register allocation ($9/$10) as in the original. */
+        __asm__("" : "+r"(a) : "r"(p));
+        bs->ptr = p;
+        if (p >= bs->end) bs->ptr = bs->base;
+        bs->bits += 8;
+    }
+    t = bs->total;
+    d = n;
+    bs->total = t + d;
+}
 
 s32 func_003325A8(u64 *a, s32 b) {
     s32 r = func_003324F0(a, b);
