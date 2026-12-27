@@ -64503,7 +64503,26 @@ void func_001ABA98(s32 i, s32 v) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001ABB18);
+static inline u8 *get_001ABB18(u8 *r) {
+    register u8 *g asm("$4"); /* pinned only to reproduce the original register */
+    u8 *e;
+    g = *(u8 **)r;
+    __asm__ volatile("" : : "r"(r)); /* keeps r out of $4, only to reproduce the original */
+    e = 0;
+    if (g) e = *(u8 **)(g + 8);
+    return e;
+}
+
+void func_001ABB18(f32 a, f32 b) {
+    if (D_00366490) {
+        u8 *q = get_001ABB18((u8 *)D_00366490);
+        if (q) {
+            *(f32 *)(q + 0xC0) = a;
+            *(f32 *)(q + 0xC4) = b;
+            ((void (*)(u8 *))func_001A9258)(q);
+        }
+    }
+}
 
 f32 func_001ABB58(void) {
     f32 r = 0.0f;
@@ -86828,7 +86847,20 @@ s32 func_001DFEC0(s32 arg0) {
     return b[0] + *p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001DFEF8);
+typedef struct { u8 pad[0x8110]; u16 a[8]; } T_001DFEF8;
+
+static inline s32 bit_001DFEF8(s32 n) {
+    s32 r = 1;
+    if (!(((T_001DFEF8 *)D_0036C710)->a[n / 16] & (r << (n & 15)))) r = 0;
+    return r;
+}
+
+s32 func_001DFEF8(s32 id) {
+    register s32 r asm("$2") = 0; /* pinned only to reproduce the original register */
+    id &= 0xFFF;
+    if (id < 0x80) r = bit_001DFEF8(id);
+    return r;
+}
 
 typedef struct { u8 pad[0x8110]; u16 a[8]; } T_001DFF58;
 void func_001DFF58(s32 id) {
