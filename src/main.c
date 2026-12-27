@@ -61079,7 +61079,16 @@ void func_001A1DE0(void) {
     t_0019F410(buf);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A1E30);
+typedef struct { u64 a, b; } Q_001A1E30;
+static inline void cp_001A1E30(Q_001A1E30 *d, Q_001A1E30 *s) { register u64 x asm("$2"); /* pins only to reproduce the original registers */ register u64 y asm("$3"); x = s->a; d->a = x; y = s->b; d->b = y; }
+s32 func_001A1E30(s32 a) {
+Q_001A1E30 *q = (Q_001A1E30 *)a; Q_001A1E30 *s;
+q->a = 0x1000000000000004; q->b = 0xE; q++; __asm__("" : "+r"(q)); /* stops q++ folding */s = (Q_001A1E30 *)D_005770F0;cp_001A1E30(q,s+3); q++;__asm__("" : "+r"(q));cp_001A1E30(q,s+6); q++;__asm__("" : "+r"(q));cp_001A1E30(q,s+7); q++;__asm__("" : "+r"(q));*q = s[8]; return (s32)(q+1);
+}
+
+s32 func_001A1E90(void) {
+    return 0;
+}
 
 extern u8 D_00481220[];
 extern u8 *D_02000088; /* linker_script_extra.ld: D_02000088 = 0x02000088; */
@@ -160915,7 +160924,34 @@ void func_002A5710(void) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A5738);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A5910);
+extern u16 D_00384238[];
+extern u16 D_00384248[];
+
+/* asm-label alias: main.c declares func_002A5910(void) for its callback use */
+void d_002A5910(u8 *p) __asm__("func_002A5910");
+void d_002A5910(u8 *p) {
+    s16 h[8];
+    s32 t;
+    s32 i;
+    register u32 col asm("$21"); /* pinned only to reproduce the original register */
+
+    h[0] = (u16)(D_00577110 & 0x1FF) << 5;
+    h[1] = 8;
+    h[5] = 0x100;
+    h[6] = 0xD0;
+    h[2] = 0;
+    h[3] = 0;
+    h[4] = 0;
+    t = D_003543C8;
+    for (i = 0; i < 4; i++) {
+        h[3] = D_00384238[i * 2];
+        h[4] = D_00384248[i * 2];
+        func_002DF610(h, t);
+        __asm__ volatile(".set noreorder\n\tlqc2 $vf31, %1\n\tlui $2, 0x437F\n\tctc2.ni $2, $vi21\n\t.word 0x4BE007AC\n\t.word 0x4BE0FFDF\n\t.word 0x4BFEFFEB\n\t.word 0x4BFFF97C\n\tqmfc2.ni %0, $vf31\n\tppach %0, $0, %0\n\tppacb %0, $0, %0\n\t.set reorder" : "+r"(col) : "m"(*(u128 *)(p + 0x40)) : "$2");
+        ((void (*)(s32, s32, s32, u32, f32, f32))func_002E1230)(t, t, 0xD000, col, *(f32 *)(p + 0x3C) * 0.00390625f, *(f32 *)(p + 0x4C) * 0.00390625f);
+        func_002DF3F8(h, t);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002A5A50);
 
