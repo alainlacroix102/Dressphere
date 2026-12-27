@@ -132984,7 +132984,51 @@ void func_00255C88(s32 arg0) {
     func_00252F40(0x42, arg0, 0, 0, 0, 0, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00255CB8);
+extern u8 D_0054F020[];
+extern s32 D_0054FE40;
+
+s32 func_00255CB8(s32 a) {
+    u8 *cd = D_0054F020;
+    s32 *p;
+    s32 *q;
+    s32 i;
+
+retry:
+    if (func_0034BF78(cd, 0x1000, 0) < 0 || func_0034BF78(cd + 0x28, 0x1001, 0) < 0) {
+        return 0;
+    }
+    if (*(s32 *)(cd + 0x24) == 0 || *(s32 *)(cd + 0x4C) == 0) {
+        s32 j = 0x10000;
+
+        do {
+            j--;
+        } while (j != -1);
+        goto retry;
+    }
+    FlushCache(0);
+    D_0054F074 = D_0054F078 = 0;
+    D_0054F9CC = 0;
+    D_0054F9EC = 3;
+    D_0054FE40 = 0;
+    D_0037D318 = a;
+    q = &D_0054F080;
+    *(s32 *)D_0037D330 = a;
+    D_0054F9F4 = 0;
+    ((s32 **)D_0037D330)[1] = q;
+    func_00252D10(1, 1);
+    p = (s32 *)D_0037D338;
+    D_0054F0C0 = p[0];
+    D_0054FE50 = p[1];
+    D_0054FE54 = p[2];
+    D_0054F0C4 = p[3];
+    D_0054F0CC = p[4];
+    D_0054F0C8 = 0xC800;
+    D_0037D320 = 1;
+    for (i = 16; i != 0; i--) {
+        q[i - 1] = 0;
+    }
+    return D_0054F0C0;
+}
 
 extern f32 D_0037D370;
 extern f32 D_0037D374;
@@ -135100,7 +135144,44 @@ void func_00259D78(u8 *a, s32 *t, s32 c) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00259DE8);
+static inline u8 *get_00259DE8(u8 *p, s32 i, s32 c) {
+    u8 *q;
+    u8 *r;
+
+    if (!c) {
+        q = p + 0x40;
+        r = q + i * 0x50;
+    } else {
+        q = p + 0x40;
+        r = q + i * 0x10;
+    }
+    return r;
+}
+
+static inline u8 *getk_00259DE8(u8 *p, s32 i, s32 c) {
+    /* Pin: keeps the 0x20 offset in $3 so it is not folded into the address. */
+    register s32 k asm("$3") = 0x20;
+    u8 *q;
+    u8 *r;
+
+    if (!c) {
+        q = p + 0x40;
+        r = q + i * 0x50;
+        /* Matching only: stops the two identical tails from being cross-jumped. */
+        __asm__ volatile("" : "+r"(k));
+        return r - k;
+    }
+    q = p + 0x40;
+    r = q + i * 0x10;
+    __asm__ volatile("" : "+r"(k));
+    return r - k;
+}
+
+u8 *func_00259DE8(s32 a, s32 i, s32 c) {
+    u8 *p = (u8 *)a;
+    if (p[0] >= 0x33) return get_00259DE8(p, i, c);
+    return getk_00259DE8(p, i, c);
+}
 
 void func_00259E50(u8 *p, s32 i) {
     u8 *q = *(u8 **)(*(u8 **)(p + 0x3C) + (i << 4));
