@@ -63174,7 +63174,109 @@ s32 func_00198F90(u8 *a, s32 b, s32 c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00199020);
+/* len and unkA are read through unions: the original reloads len after every store to unkA. */
+typedef struct {
+    u16 flags;
+    u16 unk2;
+    union { u32 u; s32 s; } len;
+    u8 pad8[0x78];
+} Node199020;
+
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+    union { u16 u; s16 s; } unkA;
+    u8 padC[8];
+    u32 unk14;
+    u32 unk18;
+    u8 pad1C[8];
+    Node199020 *unk24;
+} Track199020;
+
+typedef struct {
+    u8 pad0[0x1588];
+    u32 count;
+    u8 pad158C[0x1F90 - 0x158C];
+    Node199020 *first[128];
+    u32 num[128];
+} Pool199020;
+
+void func_00199020(u8 *a, u8 *track, u32 t) {
+    Track199020 *e = (Track199020 *)track;
+    s32 i;
+    u32 end;
+    u32 len;
+    void *q; /* the pool, then the next node: one variable, as the shared register shows */
+    Node199020 *cur;
+    Node199020 *next;
+    if (func_00100AA0() || (*(u32 *)(a + 0x27EA0) & 0x4000000)) {
+        e->unk14 += t - e->unk18;
+        e->unk18 = t;
+        return;
+    }
+    if (t < e->unk14) {
+        e->unk14 = t;
+    }
+    e->unk18 = t;
+    cur = e->unk24;
+    if (t >= cur->len.u + e->unk14) {
+        if (cur->flags & 1) goto stop;
+        do { } while (0); /* aligns the label below */
+    again:
+        i = e->unk8;
+        q = a + 0x28000;
+        e->unkA.u++;
+        if (e->unkA.u < ((Pool199020 *)q)->num[i]) {
+            /* steering: the pin only keeps the next length in $3 */
+            u32 sum;
+            register u32 nlen __asm__("$3");
+            next = cur + 1;
+            sum = cur->len.u;
+            e->unk18 = t;
+            e->unk24 = next;
+            sum += e->unk14;
+            e->unk14 = sum;
+            nlen = next->len.u;
+            if (nlen == 0) return;
+        } else if (e->unk2) {
+            if (cur->len.u + e->unk14 < t) {
+                e->unk14 = t;
+                e->unk18 = t;
+                e->unk24 = 0;
+                ((Pool199020 *)q)->count--;
+                e->unk0 = 0;
+                e->unk8 = 0;
+                goto clear;
+            }
+            return;
+        } else {
+            e->unk14 = cur->len.u + e->unk14;
+            e->unk24 = next = ((Pool199020 *)q)->first[i];
+            e->unk18 = t;
+            len = next->len.u;
+            e->unkA.u = 0;
+            if (len == 0) return;
+        }
+        q = e->unk24;
+        end = ((Node199020 *)q)->len.u + e->unk14;
+        cur = q;
+        if (t < end) return;
+        if (!(((Node199020 *)q)->flags & 1)) goto again;
+        e->unk18 = t;
+    stop:
+        e->unk24 = 0;
+        e->unk0 = 0;
+        e->unk14 = t;
+        e->unk8 = 0;
+        __asm__("" : : "r"(t)); /* steering: t stays live, so the store to unk14 is not moved up */
+    clear:
+        e->unk6 = 0;
+        e->unkA.u = 0;
+    }
+}
 
 typedef struct { s32 x0; u8 pad4[0x18]; } WS_00199370;
 typedef struct { u32 flags; s32 cur; u8 pad8[0x20]; WS_00199370 sub[63]; u8 pad[0x14]; } WG_00199370;
