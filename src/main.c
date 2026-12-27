@@ -57972,7 +57972,17 @@ void func_001919B0(u32 a, s32 b, s32 c) {
     func_00191878(h);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00191A38);
+s32 func_00191A38(u8 *a, s32 b) {
+    s32 h = func_001916D0(func_00191890((u32)a, b));
+    s32 r = -1;
+    if (h >= 0) {
+        r = func_00191810(h);
+        func_00191878(h);
+    } else {
+        r = -1;
+    }
+    return r;
+}
 
 void func_00191A98(u8 *p) {
     s32 i;

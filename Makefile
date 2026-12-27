@@ -34,7 +34,7 @@ check: $(ROM)
 	  { echo "MISMATCH: $(ROM) differs from $(BASEROM)"; exit 1; }
 
 NONMATCH := $(shell find asm/nonmatchings -name '*.s' 2>/dev/null)
-$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc tools/fix_cc_asm.py config/align_jumps.txt tools/splice_eh.py config/eh_functions.txt src/cxx.cpp config/cxx_splice.txt config/fp_functions.txt
+$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc tools/fix_cc_asm.py config/align_jumps.txt tools/splice_eh.py config/eh_functions.txt src/cxx.cpp config/cxx_splice.txt config/fp_functions.txt config/o1_functions.txt
 
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
@@ -46,6 +46,8 @@ $(BUILD)/%.o: %.c
 	$(if $(filter src/main,$*),python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.cxx.s config/cxx_splice.txt 8000000)
 	$(CC1) -quiet -O1 -G0 -fno-omit-frame-pointer $(BUILD)/$*.i -o $(BUILD)/$*.fp.s >/dev/null 2>&1
 	python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.fp.s config/fp_functions.txt 7000000
+	$(CC1) -quiet -O1 -G0 -fschedule-insns2 $(BUILD)/$*.i -o $(BUILD)/$*.o1.s >/dev/null 2>&1
+	python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.o1.s config/o1_functions.txt 6000000
 	python3 tools/fix_cc_asm.py $(BUILD)/$*.s
 	$(AS) $(ASFLAGS) $(BUILD)/$*.s -o $@
 
