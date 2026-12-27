@@ -180619,7 +180619,54 @@ void func_002B5C20(u8 *p, u8 *q) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B5D68);
+/* x0 is a pointer-typed word and x18 a union member: that gives the original store order. */
+typedef struct {
+    void *x0;
+    s32 x4;
+    s16 x8;
+    u16 xA;
+    s32 xC;
+    u64 x10;
+    union { s32 i; void *p; } x18;
+    s32 x1C;
+    s32 x20;
+    s32 x24;
+    s32 x28;
+    s32 x2C;
+    s32 x30;
+    s32 x34;
+    u64 x38;
+    s32 x40;
+    s32 x44;
+    u8 x48[4];
+    u8 x4C;
+    u8 x4D;
+} Pkt_002B5D68;
+typedef struct { u8 pad0[0x28]; s32 x28; u8 pad2C[0x28]; s32 x54; u8 pad58[8]; s32 x60[1]; } Src_002B5D68;
+
+s32 func_002B5D68(u8 *e, u8 *a0, u8 *src, u8 *b, s32 n) {
+    Pkt_002B5D68 *s = (Pkt_002B5D68 *)e;
+    Src_002B5D68 *a1 = (Src_002B5D68 *)src;
+    s->x18.i = *(s32 *)(b + 0xC8);
+    s->x1C = 0;
+    s->x0 = (void *)(s32)*(u16 *)(b + 0xC0);
+    s->x4 = a1->x28;
+    s->x4C = 0x80;
+    s->x4D = 0x80;
+    s->x34 = a1->x54;
+    s->x8 = *(u16 *)(b + 0xC2);
+    s->x10 = 0;
+    s->x28 = (s32)(a0 + 0x40);
+    s->x2C = (s32)(a0 + 0x80);
+    s->xC = 0;
+    s->x40 = 0;
+    s->x38 = 0;
+    s->x24 = (s32)a0;
+    s->x20 = (s32)(a0 + 0xC0);
+    s->x44 = 0;
+    if (n >= 0) return (s32)func_002BCFF8(a1->x60[b[0x1E]], 4, n);
+    return 0;
+}
 
 static inline s32 cl_002B5E18(f32 f) {
     s32 r = f;
@@ -233574,7 +233621,46 @@ void func_003058E8(s32 x, s32 y, s32 n, s32 a) {
     ((Spr_002F62D8 *)0x70000000)->x8 = (s32)q;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00305D18);
+typedef struct { s16 a[3]; s16 b[3]; } Col_00305D18;
+extern s16 D_00489BF0[];
+extern Col_00305D18 D_00489D30[];
+void func_003050F8(s32 x, s32 y, s16 *c, s16 *d, s32 width);
+
+s32 func_00305D18(s32 x, s32 y, s32 w, s32 n, s32 flag, s32 idx) {
+    s32 w1;
+    s32 w2;
+    s32 we;
+    s32 t;
+    s32 m;
+    s32 r;
+    s32 total;
+    s32 nx;
+    t = n * 4 + 3;
+    r = n * 4 + 2;
+    if (!flag) t = n * 4;
+    m = n * 4 + 1;
+    m *= 4;
+    t *= 4;
+    r *= 4;
+    w1 = D_00489BF0[m + 2];
+    w2 = D_00489BF0[r + 2];
+    we = D_00489BF0[t + 2];
+    total = w1 + w2 + we;
+    if (w < total) w = total;
+    x -= w;
+    w -= total;
+    total = w + w1;
+    func_00304F30(x, y, &D_00489BF0[t], D_00489D30[idx].a);
+    nx = x + we;
+    x = nx;
+    func_003050F8(x, y, &D_00489BF0[m], D_00489D30[idx].a, total);
+    /* These two cancel and emit no code; they only lengthen live ranges enough to give the
+       original choice of saved registers for the two tables (last resort). */
+    x += 4;
+    x -= 4;
+    func_00304F30(x + total, y, &D_00489BF0[r], D_00489D30[idx].b);
+    return x;
+}
 
 extern const s16 D_00489CB0[];
 extern u8 D_00489E08[];
