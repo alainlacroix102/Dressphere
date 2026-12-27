@@ -5154,7 +5154,17 @@ void func_0010D818(u8 *p) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0010D908);
+typedef struct { u8 pad0; s8 b1; s8 b2; u8 pad3; f32 f4; u8 pad8[0x10]; f32 f18; u8 pad1C[0xA4]; s32 c0; } S_10D908; typedef struct { u8 p[0x420]; S_10D908 s; u8 p2[0xC]; s32 id; } A_10D908;
+s32 func_0010D908(A_10D908 *a) {
+ s32 v = a->id;
+ S_10D908 *s = &a->s;
+ if (s->c0 != v || s->b2 != s->b1) {
+ if (s->f4 == 1.0f) { s->f18 = 1.0f; 
+/* steering: the original reloads id here */
+v = *(volatile s32 *)&a->id; }
+ }
+ s->c0 = v; s->b2 = s->b1;
+}
 
 void func_0010D968(u8 *arg0, s32 arg1) {
     u8 *p = arg0 + 0x420;
@@ -12627,7 +12637,13 @@ void func_00123518(s32 a, s32 b) {
 void func_00123558(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00123560);
+void func_00123560(void) {
+    f32 x = func_001B9760();
+    /* steering: volatile orders this load after the flag byte */
+    f32 y = *(volatile f32 *)&D_0049711C;
+    if (D_0049B1C0) y = D_00497120;
+    func_001BA558(0, x, y, D_00497124, D_0049B15C, D_0049B160, 1.0f, D_00497128, 1.0f, 65536.0f);
+}
 
 s32 func_001235D0(void) {
     return D_0049B1C0;
