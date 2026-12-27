@@ -119,6 +119,9 @@ MTC1_ZERO_LOOP = {"func_001B6788", "func_0012A808"}
 CVT_IN_B_SLOT |= {"func_00283E78", "func_00284A58"}
 
 
+CVT_IN_B_SLOT.add("func_002B4FD8")
+
+
 def no_mtc1_nop(lines):
     out, i, cur = [], 0, None
     while i < len(lines):
