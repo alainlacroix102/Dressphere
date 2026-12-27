@@ -172883,7 +172883,9 @@ o[0x1F] = 1;
 return h & 0x3FFF;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002DFDF8);
+void func_002DFDF8(u8 *o, s32 a) {
+/* registers pinned only to reproduce the original allocation */
+    register s32 b __asm__("$6") = *(u16 *)o; register s32 w __asm__("$3") = *(s32 *)o; register s32 v __asm__("$2") = (a & 0x3FFF); b &= 0xFC; v += b; w &= 0xFFFFC000; w |= v; o[0x1F] = 1; *(s32 *)o = w; }
 
 s32 func_002DFE30(u16 *arg0, s32 arg1) {
     u16 old = *arg0;
@@ -196350,7 +196352,11 @@ s32 func_0031B680(s32 a, s32 *b, s32 c, s32 d) {
     return func_00322E00(a, 0, b, (s32 *)c, (s32 *)d);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031B6F0);
+extern u8 A_5B4B68[] __asm__("D_005B4B68"); /* second name only to stop address reuse, as in the original */
+void func_0031B6F0(void) {
+(*(volatile s32 *)&D_005B4B70) = D_005B4B68;
+if (func_00130650() == 0) func_0031B680(D_005B4B68, (s32 *)A_5B4B68, 0, 0);
+}
 
 void func_0031B748(void) {
     func_0031B660(0);
