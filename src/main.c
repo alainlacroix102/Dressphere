@@ -73048,7 +73048,7 @@ void func_001B0A98(s32 *p, s32 a, s32 b, s32 c, s32 d, s32 e) {
 }
 
 void func_002587F8(u8 *);
-void func_00258AF0(void);
+void func_00258AF0(u8 *, s32, s32 *, s32);
 
 static inline void h_001B0B28_kill(u8 *m, u8 *p, u8 *o) {
     D_00556614 = (s32)m;
@@ -141359,7 +141359,88 @@ void func_00258AA0(u8 *p) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00258AF0);
+// diff lines: 20 (NOT matching; register allocation only)
+
+typedef struct E_258AF0 {
+    s32 *node;
+    void *x4;
+    void *x8;
+    s16 xC;
+    u8 xE;
+} E_258AF0;
+
+extern void func_00258158();
+
+void func_00258AF0(u8 *o, s32 a, s32 *d, s32 flag) {
+    s32 *base;
+    s32 *p;
+    s32 *q;
+    s32 *node;
+    E_258AF0 *e;
+    u8 i;
+
+    D_00556610 = o;
+    func_00258158();
+    *(s32 *)(o + 0xD8) = 0;
+    *(s16 *)(o + 0xD0) = 0x1000;
+    *(s16 *)(o + 0xD2) = 0x1000;
+    *(s16 *)(o + 0xD4) = 0x1000;
+    *(s16 *)(o + 0xD6) = 0x1000;
+    base = d;
+    /* cancelling pair, no code: only lengthens live ranges (register choice) */
+    d += 4;
+    d -= 4;
+    *(s32 *)(o + 4) = *d++;
+    o[0x1C] = *(u8 *)d;
+    d++;
+    p = (s32 *)((u8 *)base + *d++);
+    q = (s32 *)((u8 *)base + *d++);
+    *(s32 *)(o + 0x14) = *p++;
+    *(s32 **)(o + 0x34) = p;
+    *(s32 *)(o + 0x18) = *q++;
+    *(s32 **)(o + 0x38) = q;
+    if (*(s32 *)(o + 0x18)) {
+        *(s32 *)(o + 0x3C) = func_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(o + 0x18) * 16);
+        if (!*(s32 *)(o + 0x3C)) {
+            *(s32 *)o = -0x1000;
+            return;
+        }
+    } else {
+        *(s32 *)(o + 0x3C) = 0;
+    }
+    node = d;
+    if (*node) *(s32 *)(o + 0x2C) = 0;
+    *(s32 *)(o + 8) = 0;
+    o[0x1D] = 0;
+    if (*(s32 *)(o + 0x18) == 0) {
+        *(s32 *)(o + 0x2C) = 0;
+    } else {
+        *(s32 **)(o + 0x2C) = node;
+    }
+    *(s32 *)(o + 0x10) = a;
+    i = 0;
+    *(s32 *)(o + 0x30) = 0;
+    e = *(E_258AF0 **)(o + 0x3C);
+    do {
+        s32 v = node[4];
+        e->node = node;
+        e->x8 = (void *)v;
+        e->x4 = 0;
+        e->xC = 0;
+        e->xE = i++;
+        node = (s32 *)*node;
+        e++;
+    } while (node);
+    if (flag) func_002582B8(o);
+    *(s32 *)(o + 0x70) = 0;
+    *(s32 *)(o + 0x78) = 0;
+    *(s32 *)(o + 0x7C) = 0;
+    *(s32 *)(o + 0xE8) = 0;
+    *(s32 *)(o + 0xEC) = 0;
+    *(s32 *)(o + 0xDC) = 0;
+    *(s16 *)(o + 0x74) = -1;
+    func_0025A0B8(o);
+}
 
 typedef struct {
     s32 index;
@@ -142522,7 +142603,7 @@ extern s32 D_00566790;
 extern u8 D_004859F8[];
 s32 func_0025A640(u8 *m, u8 *src, f32 a, f32 b, f32 c);
 void func_0025AFA8();
-void func_00258AF0(void);
+void func_00258AF0(u8 *, s32, s32 *, s32);
 void func_0025C8C8(void);
 void func_0025AC00(void);
 s32 func_0025AB60(void);
@@ -183354,7 +183435,7 @@ void func_002B82C8(u8 *o) {
 }
 
 extern u8 D_004886E0[];
-void func_00258AF0(void);
+void func_00258AF0(u8 *, s32, s32 *, s32);
 void func_00259F10();
 
 static inline void h_002B8338_set(u8 *a, u8 *b) {
