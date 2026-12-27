@@ -45064,7 +45064,308 @@ void func_0016EEE0(s32 arg0, s32 arg1) {
     *(volatile s32 *)0x1000B000 = 0x100;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0016EF10);
+extern u8 D_0047DF40[];
+extern u8 D_0047DF58[];
+extern u8 D_0047DF70[];
+extern u8 D_0047DF80[];
+extern u8 D_0047DF98[];
+extern u8 D_0047DFB0[];
+extern s32 D_004B58E0;
+extern s32 D_004B590C;
+extern s32 D_004B5908;
+extern s32 D_004B57E8[];
+extern u8 *D_004B57F8[];
+extern s32 D_004B5808[];
+extern s32 D_004B58E8;
+extern s32 D_004B5900;
+extern s32 D_0035F490;
+extern s32 D_004B5814;
+extern s32 D_004B5818;
+extern s32 D_004B5860;
+extern u8 D_004B5820[];
+extern s32 D_0035F48C;
+extern s32 D_004B58F8;
+extern s32 D_004B57D8[];
+extern s32 D_004B57C8[];
+extern s32 D_004B5878[];
+extern s32 D_004B58AC;
+void func_0016D3A0(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_0016D630(u32, u32, s32);
+s32 func_00325D30(s32, s32);
+void func_00325E00(void);
+void func_00175ECC(u32 *, u32);
+void func_0016EBE0(void);
+void func_0016EF10(void);
+
+typedef struct { u8 p0[0x1C]; s16 w; s16 h; s32 flags; s32 count; s32 total; s32 idx; } G_0016EF10;
+
+void func_0016EF10(void) {
+    u32 m;
+    s32 h;
+    u32 n;
+    u8 *p;
+    u32 sz;
+    s32 shown;
+    s32 dst;
+    u32 a;
+    s32 i;
+    u8 *data;
+    u32 b;
+    u32 q;
+    s32 counter;
+    s32 t;
+    u8 *hdr;
+    s32 k;
+    u32 buf[2];
+    s32 c; s32 t2;
+    s32 cur;
+    s32 size;
+    s32 w;
+
+    func_0016E1C8();
+    while (1) {
+        for (c = 0, i = 0; i < 3; i++) if (D_004B57E8[i] == 2) c++;
+        if (c > 0 && D_004B58FC < 0) break;
+        if (c >= 3) break;
+        func_00175C50(1);
+    }
+    ((G_0016EF10 *)D_0035F498)->flags |= 0x10;
+    while (((G_0016EF10 *)D_0035F498)->flags & 8) {
+        if (((G_0016EF10 *)D_0035F498)->flags & 2) break;
+        func_00175C50(1);
+    }
+    func_0033ED50(D_0047DF40);
+    for (i = 0; i < 4; i++) {
+        D_004B58D0[i] = 0;
+        D_004B58D8[i] = 0;
+        D_004B58B0[i] = 0;
+    }
+    /* Steering, emits nothing: keeps i out of $4, which the original gives to the array pointers. */
+    __asm__("" : : "r"(i) : "$4");
+    {
+        u8 *g = D_0035F498;
+        w = *(s16 *)(g + 0x1C);
+        h = *(s16 *)(g + 0x1E);
+    }
+    shown = 0;
+    D_004B58DC = 0;
+    cur = 0;
+    D_004B58E0 = 0;
+    D_004B58E4 = 0;
+    counter = 0;
+    D_004B58E8 = 0;
+    m = 0xFFFFFFC0;
+    t = (w / 16) * (h / 16);
+    sz = (t * 6 + 25) / 16 << 8;
+    t <<= 10;
+    buf[0] = 0;
+    q = sz;
+    buf[1] = q;
+    q += sz;
+    a = (q + 0x3F) & m;
+    q = a + t;
+    b = (q + 0x3F) & m;
+    q = ((s32 (*)(s32))D_0035F480)(b + 0x7F);
+    D_004B5900 = q;
+    q = (q + 0x3F) & m;
+    buf[0] = q;
+    q += sz;
+    buf[1] = q;
+    q += sz;
+    a = (q + 0x3F) & m;
+    q = a + t;
+    b = (q + 0x3F) & m;
+    func_0031D4C8(0, 0);
+    func_00325E00();
+    func_0016D3A0(buf[0], a, 0x400, w, h, 0, 0, D_0035F490, D_004B590C);
+    func_0016D3A0(buf[1], a, 0x400, w, h, 0, 0, D_0035F490, D_004B5908 + D_004B590C);
+    func_0033ED50(D_0047DF58);
+    do {
+        D_004B5904 = 0;
+        if (D_004B57E8[cur] != 2) {
+            D_004B5904 = 1;
+            func_0016E1D0();
+            D_004B5814 = 0;
+            D_004B5818 = 0;
+            func_0033ED50(D_0047DF70);
+            while (1) {
+                for (c = 0, i = 0; i < 3; i++) if (D_004B57E8[i] == 2) c++;
+                if (c > 0) break;
+                if (shown) func_0016D370(buf[((G_0016EF10 *)D_0035F498)->idx]);
+                func_00175C50(1);
+            }
+        }
+        p = D_004B57F8[cur];
+        D_004B5904 = 0;
+        do {
+            data = p + 0x10;
+            c = *p;
+            goto test;
+            do {
+            if (t2 == 4) {
+                switch (hdr[8]) {
+                case 0:
+                default:
+                    func_0016E338(data);
+                    break;
+                case 1:
+                case 2:
+                    break;
+                }
+                p = data + *(s32 *)(hdr + 4);
+                c = *p;
+                data = p + 0x10;
+            }
+            test:
+            do {
+            hdr = p;
+            /* Steering, emits nothing: stops gcse from treating hdr as a copy of p and moving (u8)c. */
+            __asm__("" : "=r"(p), "=r"(c) : "0"(p), "1"(c));
+            } while (0);
+            t2 = (u8)c;
+            if (t2 == 3) {
+            /* Steering, emits nothing: raises the allocation priority of hdr above data. */
+            __asm__("" : "=r"(hdr) : "0"(hdr), "r"(hdr));
+            size = *(s32 *)(hdr + 8);
+            func_0031D4C8(0, 0);
+            break;
+            }
+            } while (1);
+            p = data;
+            dst = a;
+            func_0016D630(b, (u32)p, size + 0x10);
+            do {
+            FlushCache(0);
+            *(volatile s32 *)0x10002010 = 0x40000000;
+            func_00325D30(0, 0);
+            *(volatile s32 *)0x10002000 = 0;
+            func_00325D30(0, 0);
+            func_0016EEB0(b);
+            func_00325D30(0, 0);
+            *(volatile s32 *)0x10002000 = 0x40000000;
+            func_00325D30(0, 0);
+            *(volatile s32 *)0x10002010 = *(s32 *)(hdr + 0xC);
+            n = (w / 16) * (h / 16);
+            *(volatile s32 *)0x10002000 = 0x10010000;
+            while (n != 0) {
+                k = n < 0x400 ? n : 0x3FF;
+                func_0016EEE0(dst, k);
+                {
+                    u32 rest = n - k;
+                    while ((*(volatile u32 *)0x1000B000 >> 8) & 1) {
+                    }
+                    n = rest;
+                }
+                dst += k << 10;
+            }
+            func_00325D30(0, 0);
+            if (D_0035F490 == 0) {
+                FlushCache(0);
+                func_00175ECC((u32 *)a, w * h);
+            }
+            p += size;
+            shown = 1;
+            FlushCache(0);
+            func_0016D370(buf[((G_0016EF10 *)D_0035F498)->idx]);
+            func_0031D4C8(0, 0);
+            } while (0);
+            func_0016E6B0();
+            ((G_0016EF10 *)D_0035F498)->count = counter;
+            if (D_004B5860 == 0 && counter == ((G_0016EF10 *)D_0035F498)->total - 30) {
+                func_0033ED50(D_0047DF80);
+                ((void (*)(s32, s32))func_0016E6B8)(0, 0xEF);
+                D_004B5860 = shown;
+            }
+            ((G_0016EF10 *)D_0035F498)->flags |= 1;
+            counter++;
+            func_00175C50(1);
+            if (D_004B5808[cur] < counter) {
+                D_004B57E8[cur] = 0;
+                break;
+            }
+            if (((G_0016EF10 *)D_0035F498)->flags & 4) {
+                func_0016E1D0();
+                D_004B5814 = 0;
+                D_004B5818 = 0;
+                while (!(((G_0016EF10 *)D_0035F498)->flags & 2)) {
+                    if (!(((G_0016EF10 *)D_0035F498)->flags & 4)) break;
+                    func_0016D370(buf[((G_0016EF10 *)D_0035F498)->idx]);
+                    func_00175C50(1);
+                }
+            }
+            if (((G_0016EF10 *)D_0035F498)->flags & 2) break;
+        } while (1);
+        cur = (cur + 1) % 3;
+        if (((G_0016EF10 *)D_0035F498)->flags & 2) break;
+        if (counter >= ((G_0016EF10 *)D_0035F498)->total) break;
+    } while (1);
+    *(volatile s32 *)0x10002010 = 0x40000000;
+    func_00325D30(0, 0);
+    func_0016E1D0();
+    ((G_0016EF10 *)D_0035F498)->flags |= 0x20;
+    func_0033ED50(D_0047DF98);
+    while (1) {
+        func_00175C50(1);
+        ((G_0016EF10 *)D_0035F498)->flags |= 0x40;
+    }
+}
+
+typedef struct { s32 a; s32 b; void (*fn)(void *, s32, s32); } Task_0016F6F8;
+
+void func_0016F6F8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+    s32 i;
+    s32 p;
+    s32 r;
+    s32 q;
+    Task_0016F6F8 *t;
+    u8 *g;
+    void (*fn)(void *, s32, s32);
+    func_0034062C((s32)D_004B5820, a1);
+    D_004B58F4 = a0;
+    if (a0) D_0035F48C = func_0016E190((s32)func_0016E168);
+    D_004B5910 = a2;
+    D_004B58FC = -1;
+    D_004B5908 = a3;
+    D_004B590C = a4;
+    D_004B58F8 = 0x4F000;
+    g = D_0035F498;
+    *(s32 *)(g + 0x20) = 8;
+    *(s32 *)(g + 0x2C) = 0;
+    D_0035F494 = func_0017A678(2);
+    ((Task_0016F6F8 *)D_0035F494)->fn(func_0016EBE0, 1, 0);
+    (*(void (**)(void *, s32, s32))(D_0035F494 + 8))(func_0016EF10, 2, 0);
+    for (i = 0; i < 3; i++) {
+        p = ((s32 (*)(s32))D_0035F480)(0x5003F);
+        if (p == 0) {
+            func_0033ED50(D_0047DFB0);
+            __asm__ volatile("break 0");
+        }
+        D_004B57D8[i] = p;
+        D_004B57C8[i] = (p + 0x3F) & 0xFFFFFFC0;
+    }
+    for (i = 0; i < 4; i++) {
+        p = ((s32 (*)(s32))D_0035F480)(0x5000F);
+        if (p == 0) {
+            func_0033ED50(D_0047DFB0);
+            __asm__ volatile("break 0");
+        }
+        D_004B5878[i] = p;
+        ((s32 *)&D_004B5868)[i] = (p + 0xF) & 0xFFFFFFF0;
+    }
+    p = ((s32 (*)(s32))D_0035F480)(0x640F);
+    if (p == 0) {
+        func_0033ED50(D_0047DFB0);
+        __asm__ volatile("break 0");
+    }
+    D_004B58AC = p;
+    D_004B58A8 = (u8 *)((p + 0xF) & 0xFFFFFFF0);
+    q = ((s32 (*)(s32))D_0035F480)(0x1E000);
+    D_004B58F0 = q;
+    if (q == 0) {
+        func_0033ED50(D_0047DFB0);
+        __asm__ volatile("break 0");
+    }
+}
 
 extern u8 D_0047DF30[];
 extern u8 D_0047DFC0[];
@@ -83732,7 +84033,7 @@ void func_001CDBA8(s32 a0, s32 a1, s32 v, void *out) {
     u8 *q = func_001C5200(y);
     u16 h = *(u16 *)((u8 *)v + 0xA4);
     s32 r = func_001CE088(h, 0);
-    func_001FB068(x, (s32)p, y, (s32)q, (u8 *)v, h, r, out, 1);
+    func_001FB068(x, (u8 *)p, y, (u8 *)q, (u8 *)v, h, (u8 *)r, out, 1);
 }
 
 int abs(int);
@@ -102229,7 +102530,7 @@ s32 func_001F8C98(s32 a, s32 b, s32 c, u8 *d, s32 *e, s32 f) {
 
 s32 func_001F8D40(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u8 *a6, u8 *a7, s32 a8, s32 a9) {
     s32 r = 0;
-    func_001FB068(a0, a1, a2, a3, a6, a4, a5, a7, D_0036A911);
+    func_001FB068(a0, (u8 *)a1, a2, (u8 *)a3, a6, a4, (u8 *)a5, a7, D_0036A911);
     switch (a8) {
     case 0: case 9:
         r = ((s32 (*)(s32, s32, s32, s32, u8 *, u8 *, s32, s32, s32, s32))func_001F8F20)(a0, a1, a2, a3, a7, a6, a4, a6[0xE], 1, a9);

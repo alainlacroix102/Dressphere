@@ -5817,7 +5817,7 @@ s32 func_001FAE00(s32, s32);
 s32 func_001FAE38(s32, s32);
 s32 func_001FAF30(s32);
 s32 func_001FAF90(u8 *, u8 *, s32, s32);
-s32 func_001FB068(s32, s32, s32, s32, u8 *, s32, s32, u8 *, s32);
+s32 func_001FB068(s32, u8 *, s32, u8 *, u8 *, s32, u8 *, u8 *, s32);
 s32 func_001FBA50(s32, u8 *, s32, s32, s32);
 void func_001FBAD8(s32, s32, s32);
 s32 func_001FBB68(s32, s32);
