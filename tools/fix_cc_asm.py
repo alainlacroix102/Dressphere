@@ -358,6 +358,8 @@ def no_volatile_in_slot(lines):
 # Functions whose original has `mflo; jal; nop`: the original gas never moved mflo into the
 # delay slot, modern gas does.
 NO_MFLO_IN_SLOT = {"func_003485D8"}
+# Same for one `sw` before a call (the last word of a struct copy).
+NO_SW_IN_SLOT = {("D_001A14B8", "sw\t$2,48($sp)")}
 
 
 def no_mflo_in_slot(lines):
@@ -367,7 +369,7 @@ def no_mflo_in_slot(lines):
         m = re.match(r"\.ent\s+(\w+)", s)
         if m:
             cur = m.group(1)
-        if cur in NO_MFLO_IN_SLOT and re.match(r"mflo\s", s):
+        if cur in NO_MFLO_IN_SLOT and re.match(r"mflo\s", s) or (cur, s) in NO_SW_IN_SLOT:
             pending = True
         elif pending and re.match(r"jal\s", s):
             out += ["\t.set\tnoreorder", l, "\tnop", "\t.set\treorder"]

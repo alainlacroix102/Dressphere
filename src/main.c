@@ -60357,7 +60357,7 @@ extern char D_00481188[];
 extern RcbgTags D_004811A8;
 extern u8 D_001A11D8[];
 extern u8 *D_02000088;
-extern u8 D_001A14B8[];
+void D_001A14B8(void);
 
 void D_001A0970(void);
 void func_001A41B8();
@@ -60628,7 +60628,178 @@ void func_001A1060(u8 *a, void *m, s32 c) {
 void func_001A11D8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A11E0);
+/* func_001A11E0 block: needs wip/_agent/g1_apply.patch */
+
+typedef struct { s32 w[13]; } S34_001A14B8;
+extern S34_001A14B8 D_004811E8;
+s32 func_001A1A40(f32);
+
+static inline u8 *get_001A11E0(void) {
+    if (D_00366490) {
+        u8 *q = *(u8 **)D_00366490;
+        if (q) return *(u8 **)(q + 8);
+    }
+    return 0;
+}
+
+void func_001A11E0(s32 a) {
+    s32 ctx[4];
+    s32 w;
+    s32 h;
+    s32 bw;
+    s32 x;
+    s32 y;
+    u8 *o;
+    u8 *q;
+    s32 v;
+    Q_001AFCC8 *p;
+    o = 0;
+    if (D_00366490) o = *(u8 **)D_00366490;
+    v = func_001A1A40(0.1f);
+    if (o) {
+        q = *(u8 **)(get_001A11E0() + 8) + a * 0xC0;
+        func_001A1C48(*(s32 *)(q + 4), *(s32 *)(q + 8), &w, &h, &bw);
+        func_001A9738(*(void **)(q + 0xA0), 0);
+        func_001A8240(q + 0xB0, 0);
+        func_0019F2C8(ctx);
+        func_0019F370(ctx, D_003543C8);
+        p = (Q_001AFCC8 *)ctx[1];
+        p->d[0] = 0x1000000000000007;
+        p->d[1] = 0xE;
+        p++;
+        p->d[1] = 0x3F;
+        p++;
+        p->d[0] = (u64)0x3C00 | ((u64)bw << 14) | ((u64)0x13 << 20) | ((u64)w << 26) | ((u64)h << 30) | ((u64)1 << 34) | ((u64)0x2E00 << 37) | ((u64)1 << 61);
+        p->d[1] = 6;
+        p++;
+        p->d[0] = *(u64 *)(q + 0x38);
+        p->d[1] = 0x42;
+        p++;
+        p->d[0] = (u64)q[0x40] | ((u64)q[0x41] << 8) | ((u64)q[0x42] << 16) | ((u64)q[0x43] << 24);
+        p->d[1] = 1;
+        p++;
+        p->d[0] = (u64)2 | ((u64)2 << 2) | ((u64)*(s32 *)(q + 0x24) << 4) | ((u64)(*(s32 *)(q + 0x24) + *(s32 *)(q + 4) - 1) << 14) | ((u64)*(s32 *)(q + 0x28) << 24) | ((u64)(*(s32 *)(q + 0x28) + *(s32 *)(q + 8) - 1) << 34);
+        p->d[1] = 8;
+        p++;
+        p->d[0] = 0x60;
+        p->d[1] = 0x14;
+        p++;
+        p->d[0] = 0x30000;
+        p->d[1] = 0x47;
+        p++;
+        x = *(s32 *)(q + 4);
+        y = *(s32 *)(q + 8);
+        p->d[0] = 0x408B400000000001;
+        p->d[1] = 0x5353;
+        p++;
+        p->w[0] = 0;
+        p->w[1] = 0;
+        p++;
+        p->w[0] = 0x6FF8;
+        p->w[1] = 0x7378;
+        p->w[2] = v;
+        p->w[3] = 0;
+        p++;
+        p->w[0] = x << 4;
+        p->w[1] = y << 4;
+        p++;
+        p->w[0] = x * 8 + 0x6FF8;
+        p->w[1] = y * 8 + 0x7378;
+        p->w[2] = v;
+        p->w[3] = 0;
+        p++;
+        ctx[1] = (s32)p;
+        func_0019F3B8(ctx);
+        func_0019F410(ctx);
+    }
+}
+
+extern u8 *D_02000088;
+
+void D_001A14B8(void) {
+    u8 *s = D_02000088;
+    S34_001A14B8 t = D_004811E8;
+    s32 v = func_001A1A40(0.1f);
+    s32 ctx[8];
+    Q_001AFCC8 *p;
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
+    s32 a;
+    s32 b;
+    func_0019F2C8(ctx);
+    func_0019F370(ctx, D_003543C8);
+    p = (Q_001AFCC8 *)ctx[1];
+    p->d[0] = 0x1000000000000005;
+    p->d[1] = 0xE;
+    p++;
+    p->d[1] = 0x3F;
+    p++;
+    p->d[0] = (u64)*(s32 *)(s + 0xAF0) | ((u64)*(s32 *)(s + 0xAF4) << 14) | ((u64)(u32)t.w[*(s32 *)(s + 0xAF8)] << 20) | ((u64)*(s32 *)(s + 0xAFC) << 26) | ((u64)*(s32 *)(s + 0xB00) << 30) | ((u64)1 << 34) | ((u64)*(s32 *)(s + 0xB04) << 37) | ((u64)1 << 61);
+    p->d[1] = 6;
+    p++;
+    p->d[0] = 0x44;
+    p->d[1] = 0x42;
+    p++;
+    p->d[0] = 0x80808080;
+    p->d[1] = 1;
+    p++;
+    h = 0;
+    p->d[0] = 0x30003;
+    p->d[1] = 0x47;
+    p++;
+    w = 0;
+    switch (*(s32 *)(s + 0xB10)) {
+    case 0:
+        w = *(s32 *)(s + 0xB08) << 4;
+        h = *(s32 *)(s + 0xB0C) << 4;
+        break;
+    case 1:
+        w = (*(s32 *)(s + 0xB08) << 4) + (*(s32 *)(s + 0xB08) << 3);
+        h = (*(s32 *)(s + 0xB0C) << 4) + (*(s32 *)(s + 0xB0C) << 3);
+        break;
+    case 2:
+        w = *(s32 *)(s + 0xB08) << 5;
+        h = *(s32 *)(s + 0xB0C) << 5;
+        break;
+    }
+    a = *(s32 *)(s + 0xB08);
+    b = *(s32 *)(s + 0xB0C);
+    p->d[0] = 0x408B400000000001;
+    (p++)->d[1] = 0x5353;
+    p->w[0] = 0;
+    (p++)->w[1] = 0;
+    x = 0x7FF8 - (w >> 1);
+    y = 0x7FF8 - (h >> 1);
+    p->w[0] = x;
+    p->w[1] = y;
+    p->w[2] = v;
+    p->w[3] = 0;
+    p++;
+    {
+    /* register pins: the original keeps the shifted a/b in a0/a1 instead of reusing their source regs */
+    register s32 u1 asm("$4") = a << 4;
+    register s32 v1 asm("$5") = b << 4;
+    p->w[0] = u1;
+    p->w[1] = v1;
+    }
+    p++;
+    p->w[0] = x + w;
+    p->w[1] = y + h;
+    p->w[2] = v;
+    p->w[3] = 0;
+    p++;
+    ctx[1] = (s32)p;
+    func_0019F3B8(ctx);
+    func_0019F410(ctx);
+}
+
+void func_001A1790() {
+}
+
+void func_001A1798(void) {
+}
 
 extern void t_0019E818(f32, f32, f32) __asm__("func_0019E818");
 
