@@ -169334,7 +169334,33 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002D4AF0);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002D63C0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002D6BE0);
+/* Draw c on a with the vector at *(c + 0x28) + 0x30 zeroed, then again on b with it restored. */
+s32 func_002D6BE0(s32 a, s32 b, u8 *c, f32 x, f32 y) {
+    f32 v[4] __attribute__((aligned(16)));
+    u8 *p;
+    s32 flags, old, r, bit;
+    c[0x4C] = 0x80;
+    c[0x4D] = 0x80;
+    flags = old = *(s32 *)c;
+    p = *(u8 **)(c + 0x28);
+    __asm__ volatile ("lq $2, 0x30(%1)\n\tsq $2, 0x0(%0)" : : "r" (v), "r" (p) : "$2", "memory");
+    __asm__ volatile ("sq $0, 0x30(%0)" : : "r" (p) : "memory");
+    bit = old & 8;
+    *(s32 *)c = (flags | 4) & ~8;
+    r = func_002C0D18(a, c);
+    c[8] = 0x68;
+    c[9] = 0x50;
+    *(s32 *)c = (*(s32 *)c | 0x44) & ~0x28;
+    p = *(u8 **)(c + 0x28);
+    __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x30(%0)" : : "r" (p), "r" (v) : "$2", "memory");
+    func_002D63C0(b, c, x, y);
+    c[8] = 0x62;
+    c[9] = 0x50;
+    *(s32 *)c |= bit;
+    func_002C0D18(b, c);
+    *(s32 *)c = old;
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002D6CF8);
 
