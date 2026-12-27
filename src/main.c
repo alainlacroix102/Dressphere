@@ -21874,7 +21874,14 @@ s32 func_00139DF8(s32 a, s32 b, s32 c) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00139EF0);
+void func_00139EF0(s32 a, s32 b, s32 c) {
+    s32 *p = (s32 *)func_00147A80();
+    s32 f = func_0014A470(a, c) != 0;
+    /* pinned only to reproduce the original register choice */
+    register s32 sh asm("$5");
+    sh = f << 12;
+    *p = (*p & ~0x1000) | sh;
+}
 
 s32 func_00139F58(void) {
     return (*(u32 *)func_00147A80() >> 12) & 1;
@@ -121780,7 +121787,14 @@ void func_00241EC8(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00241EE8);
+s32 func_00241EE8(s32 a, s32 b) {
+    s32 r;
+    if (D_0054144C != 0) { switch (D_00541450[b]) { case 0: case 1: case 2: case 4: r = 1;
+    break;
+    default: r = 0;
+    } } else r = D_00541450[b] == 1;
+    return r;
+}
 
 void func_00241F48(void) {
     s32 h;
