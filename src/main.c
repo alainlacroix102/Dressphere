@@ -75069,7 +75069,15 @@ void func_001C5760(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C57F0);
+s32 func_001C57F0(u8 *p) {
+    s32 r = 0; s32 h = *(s32 *)p;
+    if (*(s8 *)(p + 0x4C) && h) {
+        r = 1;
+        ((void (*)(s32))func_00101E50)(h);
+    }
+    p[0x4C] = 0;
+    return r;
+}
 
 void func_001C5840(s32 a0, s32 b) {
     u8 a = a0;
@@ -75126,7 +75134,7 @@ void func_001C59E8(s32 a0) {
     }
 }
 
-void func_001C57F0(u8 *);
+s32 func_001C57F0(u8 *);
 u16 *func_001E1FF0(u8 *a, s32 b);
 void func_001C61F8(u8 *, u8 *);
 
@@ -75219,7 +75227,7 @@ s32 func_001C5DA0(s32 a) {
 }
 
 /* MATCH 1/1. The dead "if (x) i = base[0];" keeps x live past the base[] stores during sched1; it emits no code. */
-void func_001C57F0();
+s32 func_001C57F0();
 u16 *func_001E1FF0(u8 *a, s32 b);
 void func_001C61F8();
 s32 func_001CAA30();
@@ -164408,7 +164416,56 @@ void func_002AE938(u8 *a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002AEA48);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002AED58);
+typedef struct {
+    u8 buf[0x20];
+    s32 x20;
+    u8 pad[0xC];
+} W_002AED58;
+
+void func_002AEEE8(u8 *, s32, void *, s32, u8 *);
+
+void func_002AED58(u8 *a) {
+    W_002AED58 w;
+    u8 *h;
+    u8 *q;
+    u8 *d;
+    u8 *c;
+    u8 *o;
+    s32 n;
+    f32 g;
+    register s32 w1 asm("$3"); /* pinned only to reproduce the original register choice */
+    s32 w2;
+
+    h = (u8 *)func_002BB5F8(0x400);
+    q = *(u8 **)(a + 0x10);
+    d = h + 0x100;
+    o = *(u8 **)(a + 4);
+    c = *(u8 **)(a + 0);
+    n = *(s32 *)(a + 8);
+    func_002E0D90(*(s32 *)(a + 0xC), *(s16 *)(q + 6), &w);
+    w.x20 = *(s32 *)(c + 0x28);
+    func_002AEEE8(o, n, &w, w.x20, a);
+    func_002B5D68(d, h, c, o, -1);
+    *(s32 *)(h + 0x100) = 0x44C;
+    *(s32 *)(d + 0x1C) = 0;
+    *(s32 *)(d + 4) = 0x1F80000;
+    func_002B5FF0(d, h, c, o, (s16 *)(q + 8));
+    ((volatile u8 *)d)[0x4C] = (s32)(*(f32 *)(o + 0x3C) * 0.5f);
+    w1 = 0x1FF;
+    w2 = 1;
+    g = *(volatile f32 *)(o + 0x4C) * 0.5f;
+    *(volatile s16 *)(d + 0x52) = w1;
+    *(volatile s16 *)(d + 0x54) = w2;
+    *(volatile s16 *)(d + 0x56) = 0x19F;
+    *(volatile s16 *)(d + 0x50) = w2;
+    d[0x4D] = (s32)(g);
+    func_002BDF68((s32)(h + 0x80), (s32)(a + 0x20));
+    func_002BDDB8(h + 0xC0, a + 0x60, h + 0x80);
+    func_002BDDB8(h + 0xC0, a + 0xA0, h + 0xC0);
+    func_002B92F8(0);
+    func_002C0D18(w.x20, d);
+    func_002BB730(0x400);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002AEEE8);
 
