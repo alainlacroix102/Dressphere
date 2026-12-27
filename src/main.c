@@ -149714,7 +149714,28 @@ void func_002891B8(u8 *d, u8 *o, u8 *n) {
     *(s32 *)(o + 0x54) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00289628);
+void func_00289628(u8 *a, u8 *b, f32 *c, f32 *d) {
+    f32 v[4] __attribute__((aligned(16)));
+    f32 r, t, len;
+    func_0033EBE0((s32)c, 0, 0x60);
+    if (d) func_0033EBE0((s32)d, 0, 0x20);
+    v[0] = *(f32 *)(b + 0x90);
+    v[1] = *(f32 *)(b + 0x94);
+    v[2] = *(f32 *)(b + 0x98);
+    v[3] = 1.0f;
+    func_003202A0((s32)c + 0x10, (s32)v);
+    r = *(f32 *)(b + 0xB4) + *(f32 *)(b + 0xB8);
+    t = r + r;
+    do {
+        c[0] = t * func_002890F8() - r;
+        c[1] = t * func_002890F8() - r;
+        c[2] = t * func_002890F8() - r;
+        __asm__ volatile("lqc2 $vf10, 0x0(%1)\n\t.word 0x4BCA52AA /* vmul.xyz $vf10, $vf10, $vf10 */\n\t.word 0x4A8A5280 /* vaddx.y $vf10, $vf10, $vf10x */\n\t.word 0x4A4A5281 /* vaddy.z $vf10, $vf10, $vf10y */\n\t.word 0x4B0A03BD /* vsqrt Q, $vf10z */\n\tvwaitq\n\t.word 0x4B0002A0 /* vaddq.x $vf10, $vf0, Q */\n\tqmfc2.ni %0, $vf10" : "=r"(len) : "r"(c));
+    } while (r < len);
+    c[3] = 1.0f;
+    func_003201E0(c, D_00556A40, c);
+    ((void (*)(u8 *, f32 *, f32 *))func_002891B8)(b, c, d);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00289770);
 
@@ -182191,7 +182212,20 @@ s32 func_002F8620(s32 arg0, s32 arg1) {
     return *(u8 *)(D_005AC850 + (arg0 * 64 + arg1) + 0x800);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002F8640);
+typedef struct { s16 v[16]; } R002F8640;
+typedef struct { s32 n; R002F8640 r[1]; } H002F8640;
+s32 func_002F8640(s32 a, s32 i) {
+    H002F8640 *h = (H002F8640 *)func_002BCFF8(func_002EA780(a), 9, 0);
+    if (i < h->n) {
+        R002F8640 *r = h->r;
+        /* Empty asm only keeps the +4 base as its own instruction, to reproduce the original. */
+        __asm__("" : "+r"(r));
+        r += i;
+        return r->v[0];
+    }
+    return 0;
+}
+__asm__(".balign 8");
 
 extern u8 D_005AC948[];
 extern u8 D_005AC968[];
