@@ -61,8 +61,10 @@ $(ELF): $(OBJS) $(LDSCRIPT)
 $(ROM): $(ELF)
 	$(OBJCOPY) -O binary --gap-fill=0x00 $< $@
 
+# fix_cc_asm.py and try_c.py read the original asm of decompiled functions too, from nonmatchings.
 split:
-	$(PYTHON) -m splat split ffx2.yaml
+	$(PYTHON) -m splat split ffx2.yaml --disassemble-all
+	find asm/matchings/main -name '*.s' -exec cp -n -t asm/nonmatchings/main {} +
 	python3 tools/fix_vu_asm.py asm
 	python3 tools/patch_ld.py $(LDSCRIPT)
 	sed -i 's/^\.macro jlabel label, visibility=local/.macro jlabel label, visibility=global/' include/labels.inc include/macro.inc
