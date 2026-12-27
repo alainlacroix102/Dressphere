@@ -153,6 +153,20 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
   `volatile` local gets the size right but puts the slot *before* the int slots; `(void)&pad`
   and `if (0)` tests are removed too early to create a slot.
 
+## When only registers or instruction order differ
+
+Ask the compiler why before trying variants: `tools/explain_cc.sh scratch.c outdir` writes one dump per pass.
+Find the first pass that departs from the original, then change only what drives that decision.
+
+- `t.i.greg`: registers in the order they are allocated (by references / live length; ties go to the lower pseudo
+  number), their conflicts, preferences and final registers. `t.i.lreg` has the counts.
+- `t.i.gcse`: expressions made shared (`PRE: redundant insn`) and the hash table that numbers the new pseudos. Its size
+  depends on the function's instruction count, so one needless copy (`T *s = (T *)a;` instead of a typed parameter)
+  can swap two registers (func_00332510: 480 blind variants failed, removing the copy matched).
+- `t.i.sched` / `t.i.sched2`: priorities and ready lists. Instructions that tie in `sched2` keep their `sched` order. A
+  load moves ahead of tied stores when more code depends on it, e.g. a second variable set from the same load
+  (`flags = old = *(s32 *)c;`, func_002D6BE0).
+
 ## Small data (`%gp_rel`)
 
 Globals the original accessed as `%gp_rel(D_x)($28)` live in `.sdata`/`.lit4`.
