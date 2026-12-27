@@ -163163,7 +163163,78 @@ s32 func_002AFB70(s32 a0, u8 *a, u8 *s, u8 *o, u8 *q, u8 *b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002AFF08);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B0150);
+/* MATCH (pointer-typed load of g+0x28 lets it pass the s.x0 store) */
+/* NOT MATCHING: 5 real differing instructions of 159 (dd.py prints 15; the other 10 are lui/.word/shift spelling).
+   Only the struct init differs: orig loads s.x4 (g+0x28, $2) before s.x8 (o+0xC2, $3) and stores x10,x4,x14,x8,xC;
+   this draft has lhu before lw and stores x10,x8,x14,xC,x4. Callee names checked against the .s.
+   2026-12-23 (no gain): ~5000 variants: statement order, ps/p3/p4 forms, inline init helpers, field types/bitfields,
+   union/narrowed loads for x8, temporaries. sched1 dump: lw x4 waits on the s.x0 store (same alias set), lhu does not.
+   Scripts in dec23/. The trailing .balign covers the nop after endlabel. */
+
+typedef struct { s32 x0; s32 x4; s32 x8 : 16; s32 xC; s32 x10; s32 x14; s32 x18; s32 x1C; f32 *x20; f32 *x24; f32 *x28; f32 *x2C; s32 x30; s32 x34; s32 x38; s32 x3C; s32 x40; s32 x44; u8 pad48[0x28]; } S_002B0150;
+
+void func_002B0150(u8 *a, u8 *b) {
+    f32 vec[4];
+    f32 m0[16];
+    f32 m1[16];
+    f32 m2[16];
+    f32 m3[16];
+    f32 m4[16];
+    S_002B0150 s;
+    f32 v0[4];
+    f32 v1[4];
+    u8 *e = a + 0x110;
+    f32 k = 0.001953125f;
+    u8 *g = *(u8 **)(a + 0x10);
+    u8 *h = *(u8 **)(a + 0x14);
+    s32 i = 0;
+    u8 *o = func_00294A40(g, h, *(s16 *)(b + 4));
+    s32 *r;
+    f32 fw;
+    f32 fh;
+    S_002B0150 *ps;
+    f32 *p3;
+    f32 *p4;
+    ((void (*)(f32 *))func_002A7170)(m0);
+    fw = *(f32 *)(o + 0x30);
+    s.x0 = 0x45C;
+    ps = &s;
+    p3 = m3;
+    p4 = m4;
+    ps->x4 = (s32)*(f32 **)(g + 0x28);
+    ps->x8 = *(u16 *)(o + 0xC2);
+    ps->x10 = (s32)(fw * 65536.0f);
+    fh = *(f32 *)(o + 0x34);
+    ps->x14 = (s32)(fh * 65536.0f);
+    ps->xC = 0;
+    ps->x24 = m1;
+    ps->x28 = m2;
+    ps->x18 = *(s32 *)(o + 0xC8);
+    ps->x1C = 0;
+    ps->x20 = p4;
+    ps->x2C = p3;
+    ps->x44 = 0;
+    ((s32 (*)(u8 *, s32, u8 *, u8 *, s16 *))func_002B5FF0)((u8 *)ps, 0, g, h, (s16 *)(b + *(s16 *)(b + 6) - 2));
+    g += h[0x1E] * 4;
+    r = func_002BCFF8(*(s32 *)(g + 0x60), 2, 1);
+    for (; i < *(u16 *)(a + 6); i++, e += 0x70) {
+        if (e[0]) {
+            func_002BE1C0((u8 *)v1, 0.001953125f, e + 0x10);
+            func_002BE1C0((u8 *)v0, (*(f32 *)(o + 0x3C) - 4096.0f) * 0.015625f + (f32)*(u16 *)(e + 2) * 4.0f, e + 0x50);
+            vec[0] = k;
+            vec[1] = k * 0.5f;
+            vec[2] = k;
+            func_002BDF30((u8 *)p3, (u8 *)vec);
+            func_002BDA28((u8 *)p3, (u8 *)p3, (u8 *)v0, (u8 *)v1);
+            func_002BDDB8(p4, m0, a + 0x60);
+            func_002BDDB8(p4, p4, p3);
+            ps->x38 = *(s32 *)(e + 8);
+            ps->x3C = *(s32 *)(e + 0xC);
+            ((void (*)(s32, S_002B0150 *, s32 *, f32))func_002D3748)(*(s32 *)(e + 4), ps, r, *(f32 *)(o + 0x4C) * 16.0f);
+        }
+    }
+}
+__asm__(".balign 16");
 
 typedef struct {
     f32 x, y, z;
