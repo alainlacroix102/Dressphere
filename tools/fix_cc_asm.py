@@ -876,7 +876,7 @@ SHORT_LOOP_PADS = {"func_00243260": "func_00240EF8"}
 
 
 # Same padding, one nop, before a short inner loop's conditional branch (delay slot empty).
-SHORT_LOOP_PAD1 = {"func_0028B620"}
+SHORT_LOOP_PAD1 = {"func_0028B620", "func_0028D058"}
 
 
 def short_loop_pads(lines):
