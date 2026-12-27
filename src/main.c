@@ -25783,7 +25783,167 @@ void func_00143118(void) {
     D_004AFB20 = -1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00143128);
+extern s32 D_004AFB20;
+extern f32 D_004AFB24;
+extern u8 D_004AFA90[];
+f32 func_00316F38(f32 *, f32 *, f32 *);
+
+typedef struct {
+    u16 flags;
+    u8 v2;
+    u8 v3;
+    f32 f4;
+    f32 f8;
+    f32 fC;
+    f32 f10;
+    f32 f14;
+} Snd143128Tbl;
+
+typedef struct {
+    s32 handle;
+    Snd143128Tbl *t;
+    union {
+        u16 id;
+        f32 pos[3];
+    } u;
+    f32 pos2[3];
+    u8 pan;
+    u8 vol;
+} Snd143128Ent;
+
+static inline void vec3Set143128(f32 *v, f32 x, f32 y, f32 z) {
+    v[0] = x;
+    v[1] = y;
+    v[2] = z;
+}
+
+static inline f32 unit143128(f32 x) {
+    return x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x);
+}
+
+static inline s32 byte7f143128(s32 x) {
+    return x < 0 ? 0 : (x < 0x80 ? x : 0x7F);
+}
+
+/* vf16-vf19 hold a cached matrix (D_004AFB20 says which); VU0 blocks are hand-written in the original. */
+void func_00143128(s32 a, s32 mode, s32 count) {
+    u32 raw;
+    register u32 r16 asm("$16"); /* pinned only to reproduce the original register choice */
+    f32 v0[4] __attribute__((aligned(16)));
+    f32 v1[4] __attribute__((aligned(16)));
+    f32 w[4] __attribute__((aligned(16)));
+    Snd143128Ent *e = (Snd143128Ent *)a;
+    register Snd143128Tbl *t asm("$18"); /* pinned only to reproduce the original register choice */
+    f32 angle;
+    f32 dist;
+    f32 scale;
+    s32 flags;
+    f32 lo;
+    f32 hi;
+    s32 vol;
+    s32 id;
+
+    t = e->t;
+    if (e->handle == 0) return;
+    if (t == 0) return;
+    flags = t->flags;
+    v0[3] = 1.0f;
+    if (flags & 4) {
+        if (D_004AFB20 != 1) {
+            __asm__ volatile("lqc2 $vf16, 0x0(%0)\n\tlqc2 $vf17, 0x10(%0)\n\tlqc2 $vf18, 0x20(%0)\n\tlqc2 $vf19, 0x30(%0)" : : "r"(D_004AFAA0));
+        }
+        D_004AFB20 = 1;
+    } else {
+        if (D_004AFB20 != 0) {
+            __asm__ volatile("lqc2 $vf16, 0x0(%0)\n\tlqc2 $vf17, 0x10(%0)\n\tlqc2 $vf18, 0x20(%0)\n\tlqc2 $vf19, 0x30(%0)" : : "r"(D_004AFAE0));
+        }
+        D_004AFB20 = 0;
+    }
+    if (flags & 2) {
+        /* the u32 round trip through $16 only reproduces the original register choice */
+        raw = e->u.id;
+        r16 = raw;
+        id = r16;
+        func_001508E8(id, &v0[0], &v0[1], &v0[2]);
+        switch (func_001566D0(id)) {
+        case 5:
+        case 2:
+            func_001509A8(id, &v1[0], &v1[1], &v1[2]);
+            flags |= 1;
+            break;
+        }
+    } else {
+        vec3Set143128(v0, e->u.pos[0], e->u.pos[1], e->u.pos[2]);
+        if (flags & 1) {
+            vec3Set143128(v1, e->pos2[0], e->pos2[1], e->pos2[2]);
+        }
+    }
+    __asm__ volatile("lqc2 $vf24, %0\n\t.word 0x4BF881BC /* vmulax.xyzw ACC, $vf16, $vf24x */\n\t.word 0x4BF888BD /* vmadday.xyzw ACC, $vf17, $vf24y */\n\t.word 0x4BF890BE /* vmaddaz.xyzw ACC, $vf18, $vf24z */\n\t.word 0x4BF89E0B /* vmaddw.xyzw $vf24, $vf19, $vf24w */" : : "m"(*(u128 *)v0));
+    if (flags & 1) {
+        v1[3] = 1.0f;
+        __asm__ volatile("lqc2 $vf25, 0x0(%0)\n\t.word 0x4BF981BC /* vmulax.xyzw ACC, $vf16, $vf25x */\n\t.word 0x4BF988BD /* vmadday.xyzw ACC, $vf17, $vf25y */\n\t.word 0x4BF990BE /* vmaddaz.xyzw ACC, $vf18, $vf25z */\n\t.word 0x4BF99E4B /* vmaddw.xyzw $vf25, $vf19, $vf25w */" : : "r"(v1));
+        __asm__ volatile("sqc2 $vf24, %0\n\tsqc2 $vf25, 0x0(%1)" : "=m"(*(u128 *)v0) : "r"(v1));
+        lo = ((f32 (*)(f32 *, f32 *, f32 *))func_00316F38)((f32 *)D_004AFA90, v0, v1);
+    } else {
+        __asm__ volatile(".word 0x4BE0C640 /* vaddx.xyzw $vf25, $vf24, $vf0x */");
+        lo = 0.0f;
+    }
+    __asm__ volatile("sqc2 $vf24, %0" : "=m"(*(u128 *)v0));
+    w[1] = lo;
+    w[0] = 1.0f - lo;
+    __asm__ volatile("lqc2 $vf26, 0x0(%1)\n\t.word 0x4BDAC1BC /* vmulax.xyz ACC, $vf24, $vf26x */\n\t.word 0x4BDACE09 /* vmaddy.xyz $vf24, $vf25, $vf26y */\n\tsqc2 $vf24, %0" : "=m"(*(u128 *)v0) : "r"(w));
+    if (flags & 0x8000) {
+        __asm__ volatile(".word 0x4BF8C6AA /* vmul.xyzw $vf26, $vf24, $vf24 */\n\t.word 0x4B1AD682 /* vaddz.x $vf26, $vf26, $vf26z */\n\tc2 0x1a03bd /* vsqrt Q, $vf26x */");
+    } else {
+        __asm__ volatile(".word 0x4BF8C6AA /* vmul.xyzw $vf26, $vf24, $vf24 */\n\t.word 0x4B1AD681 /* vaddy.x $vf26, $vf26, $vf26y */\n\t.word 0x4B1AD682 /* vaddz.x $vf26, $vf26, $vf26z */\n\t.word 0x4A1A03BD /* vsqrt Q, $vf26x */");
+    }
+    __asm__ volatile("vwaitq\n\t.word 0x4B0006A0 /* vaddq.x $vf26, $vf0, Q */\n\tsqc2 $vf26, 0x0(%0)" : : "r"(w) : "memory");
+    dist = w[0];
+    angle = func_00315970(0.0f, 0.0f, v0[2], v0[0]);
+    if (angle > 1.5707964f) angle = 3.1415927f - angle;
+    if (angle < -1.5707964f) angle = -3.1415927f - angle;
+    scale = 0.0f;
+    if (!(dist <= t->f10)) {
+        if (t->f14 <= dist || t->f14 == t->f10) scale = 1.0f;
+        else {
+            scale = (dist - t->f10) / (t->f14 - t->f10);
+            scale = unit143128(scale);
+        }
+    }
+    scale *= t->f4;
+    angle *= scale;
+    lo = t->f8;
+    if (dist < lo) {
+        flags = (s32)((f32)t->v3 * D_004AFB24);
+    } else if ((hi = t->fC) < dist || hi == lo) {
+        flags = (s32)((f32)t->v2 * D_004AFB24);
+    } else {
+        lo = (dist - lo) / (hi - lo);
+        lo = (f32)t->v3 * (1.0f - lo) + (f32)t->v2 * lo;
+        flags = (s32)(lo * D_004AFB24);
+        flags = byte7f143128(flags);
+    }
+    {
+        s32 p = (s32)((angle + 3.1415927f) * 127.0f / 6.2831855f);
+        if (p >= 0) {
+            id = p;
+            if (p >= 0x80) id = 0x7F;
+        } else id = 0;
+    }
+    {
+        s32 two = 2; /* variable keeps the constant in a register, as in the original */
+        if (two >= count) flags = 0;
+    }
+    if (mode == 0) {
+        func_003195C0(e->handle, flags);
+        func_00319680(e->handle, id);
+        e->vol = flags;
+    } else {
+        func_00319558(e->handle, id, flags);
+        e->vol = flags;
+    }
+    e->pan = id;
+}
 
 void func_001435F0(s32 arg0, s32 arg1) {
     func_00143128(arg0, arg1, 0x100);
