@@ -173104,7 +173104,74 @@ void func_002B4ED0(u128 *a, s32 b) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B4FD8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B5418);
+typedef struct { s32 x0; s32 x4; u8 pad8[0x14]; void *x1C; s32 x20; u8 pad24[0xC]; s32 x30; s32 x34; union { u64 d; s32 w[2]; } x38; s32 x40; s32 x44; } A_2B5418;
+typedef struct { u8 pad0[0x28]; s32 x28; u8 pad2C[0x28]; s32 x54; } G_2B5418;
+
+void func_002B5418(u8 *a, u8 *g) {
+    u8 *m = *(u8 **)(a + 0x220);
+    f32 f;
+    s8 *e;
+    s32 t3, t4;
+    u8 *p;
+    u8 *q;
+    u8 *d;
+
+    if (!(D_00459DC0[m[0x18]] & m[0xB3])) {
+        d = a;
+        *(u64 *)(a + 0x10) = 0;
+        *(s32 *)(a + 0x18) = *(s32 *)(m + 0xC8);
+        f = 256.0f;
+        e = (s8 *)(m + 0xA8);
+        switch (((s8 *)e)[0]) {
+        case 1:
+            f = *(f32 *)(m + 0x3C);
+            break;
+        case 2:
+            __asm__ volatile(".set noreorder\n\tlw $2, 0x3C(%0)\n\tlui $3, 0x437F\n\tqmtc2.ni $2, $vf31\n\tctc2.ni $3, $vi21\n\t.word 0x4BE007AC /* vsub.xyzw $vf30, $vf0, $vf0 */\n\t.word 0x4BE0FFDF /* vminii.xyzw $vf31, $vf31, I */\n\t.word 0x4BFEFFEB /* vmax.xyzw $vf31, $vf31, $vf30 */\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni $2, $vf31\n\tsb $2, 0x1B(%1)\n\t.set reorder" : : "r"(m), "r"(d) : "$2", "$3", "memory");
+            break;
+        case 3:
+            __asm__ volatile("lw $3, 0x3C(%0)\n\tlui $2, 0x4780\n\tqmtc2.ni $3, $vf31\n\tqmtc2.ni $2, $vf30\n\t.word 0x4B1FF76A /* vmul.x $vf29, $vf30, $vf31 */\n\t.word 0x4BFDE97C /* vftoi0.xyzw $vf29, $vf29 */\n\tqmfc2.ni $2, $vf29\n\tsw $2, 0x10(%1)" : : "r"(m), "r"(d) : "$2", "$3", "memory");
+            break;
+        case 4:
+            __asm__ volatile("lw $3, 0x3C(%0)\n\tlui $2, 0x4780\n\tqmtc2.ni $3, $vf31\n\tqmtc2.ni $2, $vf30\n\t.word 0x4B1FF76A /* vmul.x $vf29, $vf30, $vf31 */\n\t.word 0x4BFDE97C /* vftoi0.xyzw $vf29, $vf29 */\n\tqmfc2.ni $2, $vf29\n\tsw $2, 0x14(%1)" : : "r"(m), "r"(d) : "$2", "$3", "memory");
+            break;
+        }
+        switch (((s8 *)e)[1]) {
+        case 1:
+            f = *(f32 *)(m + 0x4C);
+            break;
+        case 2:
+            __asm__ volatile(".set noreorder\n\tlw $2, 0x4C(%0)\n\tlui $3, 0x437F\n\tqmtc2.ni $2, $vf31\n\tctc2.ni $3, $vi21\n\t.word 0x4BE007AC /* vsub.xyzw $vf30, $vf0, $vf0 */\n\t.word 0x4BE0FFDF /* vminii.xyzw $vf31, $vf31, I */\n\t.word 0x4BFEFFEB /* vmax.xyzw $vf31, $vf31, $vf30 */\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni $2, $vf31\n\tsb $2, 0x1B(%1)\n\t.set reorder" : : "r"(m), "r"(d) : "$2", "$3", "memory");
+            break;
+        case 3:
+            __asm__ volatile("lw $3, 0x4C(%0)\n\tlui $2, 0x4780\n\tqmtc2.ni $3, $vf31\n\tqmtc2.ni $2, $vf30\n\t.word 0x4B1FF76A /* vmul.x $vf29, $vf30, $vf31 */\n\t.word 0x4BFDE97C /* vftoi0.xyzw $vf29, $vf29 */\n\tqmfc2.ni $2, $vf29\n\tsw $2, 0x10(%1)" : : "r"(m), "r"(d) : "$2", "$3", "memory");
+            break;
+        case 4:
+            __asm__ volatile("lw $3, 0x4C(%0)\n\tlui $2, 0x4780\n\tqmtc2.ni $3, $vf31\n\tqmtc2.ni $2, $vf30\n\t.word 0x4B1FF76A /* vmul.x $vf29, $vf30, $vf31 */\n\t.word 0x4BFDE97C /* vftoi0.xyzw $vf29, $vf29 */\n\tqmfc2.ni $2, $vf29\n\tsw $2, 0x14(%1)" : : "r"(m), "r"(d) : "$2", "$3", "memory");
+            break;
+        }
+        *(u16 *)(a + 8) = *(u16 *)(m + 0xC2);
+        p = a + 0x80;
+        q = a + 0xC0;
+        *(s32 *)a = *(u16 *)(m + 0xC0);
+        *(s32 *)(a + 0xC) = *(s32 *)(m + 0xD0);
+        func_002BDF08(p, f * 4.76837158203125e-07f);
+        func_002BDA28(p, p, m + 0x30, m + 0x90);
+        func_002BDDB8(p, (void *)func_002A7010(a, m), p);
+        func_002BDDB8(q, a + 0x2C0, p);
+        ((A_2B5418 *)a)->x4 = ((G_2B5418 *)g)->x28;
+        ((A_2B5418 *)a)->x1C = 0;
+        t3 = *(s32 *)(m + 0xC4);
+        t4 = ((G_2B5418 *)g)->x54;
+        ((A_2B5418 *)a)->x40 = t3;
+        ((A_2B5418 *)a)->x20 = (s32)q;
+        ((A_2B5418 *)a)->x30 = (s32)p;
+        ((A_2B5418 *)a)->x34 = t4;
+        ((A_2B5418 *)a)->x38.d = 0;
+        ((A_2B5418 *)a)->x44 = 0;
+        ((G_2B5418 *)g)->x54 = func_002C0D18(*(s32 *)(m + 0xE0), a);
+    }
+}
 
 void func_002B56C8(u8 *a0, u8 *a1) {
     u8 *b;
