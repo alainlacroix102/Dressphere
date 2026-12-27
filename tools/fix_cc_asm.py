@@ -778,6 +778,11 @@ def expand_lid(lines):
 # (preceding instruction, branch, nops)
 PAD_BEFORE_BRANCH = {"func_0021B148": [(r"addu\t\$8,\$8,\$4$", r"beq\t\$3,\$2,", 1)],
                      "func_00291BC8": [(r"#nop$", r"bnel\t\$3,\$0,", 2)],
+                     # newlib memset and memcpy: apparently built by a 2.96-like compiler, which pads a
+                     # short loop with nops and still fills the branch delay slot; ours never does
+                     # both. (memset: 3 in the byte loop, 2 in the 8-byte loop; memcpy: 1)
+                     "func_0033EBE0": [(r"", r"bne\t\$6,\$2,", 3), (r"", r"beql\t\$2,\$0,", 2)],
+                     "func_0033EA2C": [(r"", r"bne\t\$6,\$4,", 1)],
                      "func_00340D20": [(r"sltu\t\$2,\$2,\$18$", r"bne\t\$2,\$0,", 4),
                                        (r"dli\t\$2,0x7fefffffffffffff\b", r"beq\t\$22,\$2,", 3)]}
 

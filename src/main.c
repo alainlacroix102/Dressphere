@@ -125482,7 +125482,7 @@ s32 func_00236A28(s32 arg0) {
 }
 
 void func_00236A40(s32 a, s32 b, s32 c, s32 d, s32 e, f32 x) {
-    if (func_0023A030(2)) ((s32 (*)(s32, s32, s32, f32, s32, s32))func_002EAF38)(c, d * 10000 / 0x2A51, a, x, b, e);
+    if (func_0023A030(2)) ((void (*)(s32, s32, s32, f32, s32, s32))func_002EAF38)(c, d * 10000 / 0x2A51, a, x, b, e);
 }
 
 void func_00236AE0(void) {
@@ -137725,7 +137725,31 @@ end:
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00250E80);
+void func_00250E80(u8 *p, s32 x, s32 y) {
+    /* The empty asm statements below exist only to reproduce the original instruction order. */
+    s32 q;
+    s32 r;
+    s32 a;
+    s32 cx;
+    s32 t;
+    func_002065B8();
+    x += 8;
+    func_0020D3A0();
+    __asm__("" : : "r"(x));
+    r = D_00541A6C%15;
+    q = D_00541A6C / 15;
+    a = *(s32 *)(p + 0x7C);
+    __asm__("" : "+r"(y));
+    t = *(s32 *)(p + 0x80) + q * 30;
+    y += t;
+    x += a + r * 0x15;
+    cx = x + r / 5 * 5;
+    if (D_00541A74 == 0) {
+        func_00235EB0(cx, y);
+        func_00214D80(cx, y, 0x2E, func_00239538());
+    }
+    func_002065E8();
+}
 
 void func_00250F60(u8 *p) {
     u16 *info;
@@ -164492,7 +164516,40 @@ void func_0028F148(u8 *a, u8 *b, u8 *c) {
 void func_0028F210(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0028F218);
+typedef struct { f32 a[6]; } Q_0028F218;
+typedef struct { s32 id; f32 x[6]; } V_0028F218;
+typedef struct { s32 qo; s32 po; } O_0028F218;
+typedef struct { s32 pad[3]; O_0028F218 *o; } C_0028F218;
+extern void func_0028F358(f32 *, s32);
+void func_0028F218(u8 *e, V_0028F218 *v, C_0028F218 *c) {
+    /* The MMI pair packs the colour (no C form); the pin on col only fixes its register. */
+    Q_0028F218 *q;
+    u64 *p;
+    u64 t;
+    register s32 col asm("$6");
+    q = (Q_0028F218 *)(e + (c->o->qo + 0xA0));
+    p = (u64 *)(e + (c->o->po + 0xA0));
+    if (D_005568B4 == 0) {
+        if (v->id == *(s32 *)(e + 0xC)) {
+            q->a[2] += v->x[2];
+            q->a[1] += v->x[1];
+            q->a[0] += v->x[0];
+            q->a[5] += v->x[5];
+            q->a[4] += v->x[4];
+            q->a[3] += v->x[3];
+        } else {
+            q->a[1] += q->a[2];
+            q->a[4] += q->a[5];
+            q->a[0] += q->a[1];
+            q->a[3] += q->a[4];
+        }
+        if (q->a[0] != 0.0f) {
+            t = *p;
+            __asm__("psrlh %0, %1, 7\n\tppacb %0, %0, %0" : "=&r"(col) : "r"(t));
+            func_002BA658((s32)func_0028F358, (s32)q, col, 1);
+        }
+    }
+}
 
 void func_0028F328(u8 *arg0, u8 *arg1) {
     f32 z = 0.0f;
@@ -224429,12 +224486,61 @@ void func_002EAEF0(void) {
     func_002BB068();
 }
 
-s32 func_002EAF10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 r = func_002EAF38(arg0, arg1, 0, arg2, arg3);
+s32 func_002EAF10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 f) {
+    s32 r = func_002EAF38(arg0, arg1, 0, f, arg2, arg3);
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EAF38);
+extern u8 D_00489208[];
+s32 func_002EAF38(s32 a, s32 b, s32 c, f32 f, s32 d, s32 e) {
+    s32 i;
+    s32 h;
+    if (D_0046B9D0 == 0) {
+        func_0033ED50(D_00489208);
+        return -1;
+    } else {
+        u8 *p = D_005AC520;
+        u8 *w = D_005AA4E0;
+        s32 x = *(s32 *)(p + 0x14);
+        s32 y = *(s32 *)(p + 0x18);
+        s32 z = *(s32 *)(p + 0x1C);
+        s32 v = *(s32 *)(p + 0x20);
+        *(s32 *)(w + 0x20) = x;
+        *(s32 *)(w + 0x24) = y;
+        *(s32 *)(w + 0x28) = z;
+        *(s32 *)(w + 0x2C) = v;
+        D_00556614 = (s32)D_005AA4E0;
+        i = 0;
+        h = -1;
+        for (; i < 0x20; i++) {
+            if (D_005AC528[i].x4 == -1) {
+                h = i;
+                D_005AC528[i].x0 = D_005AC728++;
+                if (D_005AC728 == 0x10000) D_005AC728 = 1;
+                D_005AC528[i].x4 = d;
+                D_005AC528[i].x8 = (void (*)(void))e;
+                D_005AC528[i].xC = c;
+                break;
+            }
+        }
+        if (h == -1) return -1;
+        {
+            s32 *m = *(s32 **)(D_005AC520 + 0x10);
+            u8 *q = D_005AA520 + h * 0x100;
+            D_00556614 = (s32)D_005AA4E0;
+            ((void (*)(u8 *, s32, s32, s32))func_00258AF0)(q, 0x1000, m[d], 1);
+            *(f32 *)(q + 0x40) = a;
+            *(f32 *)(q + 0x44) = b;
+            *(f32 *)(q + 0x48) = -64.0f;
+            *(f32 *)(q + 0x4C) = f;
+            *(s32 *)(q + 0x50) = 0;
+            *(s32 *)(q + 0x54) = 0;
+            *(s32 *)(q + 0x58) = 0;
+            *(s32 *)(q + 0x5C) = 1;
+            return h | (D_005AC528[h].x0 << 16);
+        }
+    }
+}
 
 extern u8 *D_005AC520;
 extern u8 D_005AA4E0[];
@@ -257702,7 +257808,64 @@ s32 func_0033E140(u8 *reent, u32 bytes) {
     return (s32)((u8 *)victim + 8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033E8B8);
+char *func_0033E8B8(char *s0, s32 c, s32 nn) {
+    /* newlib memchr. Register pins and empty asm below exist only to reproduce the original register choice and order. The MMI steps have no C form. */
+    u8 *s = (u8 *)s0;
+    u32 n = nn;
+    u64 d = c&0xFF;
+    u32 k;
+    register u64 t0 asm("$3");
+    register u64 t asm("$10");
+    register u64 o1 asm("$2");
+    register u64 e1 asm("$3");
+    register u128 h asm("$8");
+    u128 k2;
+    register u64 o asm("$4");
+    u128 k8;
+    register u128 v asm("$2");
+    u128 t1;
+    register u128 t2 asm("$10");
+    register u64 r asm("$2");
+    register u8 *p asm("$7");
+    if (n >= 16u && !((u32)s&15)) {
+        p = s;
+        t0 = d << 8;
+        __asm__ volatile("");
+        o1 = 0x0101010101010101UL;
+        __asm__("" : "+r"(o1), "+r"(t0));
+        t = t0 + d;
+        __asm__("" : "+r"(t));
+        e1 = 0x8080808080808080UL;
+        __asm__("pcpyh %0, %1" : "=r"(h) : "r"(t));
+        __asm__("pcpyld %0, %1, %1" : "=r"(k2) : "r"(h));
+        __asm__("" : : "r"(k2));
+        o = o1;
+        __asm__("pcpyld %0, %1, %1" : "=r"(k8) : "r"(e1));
+        x:
+        v = *(u128 *)p;
+        __asm__("pxor %1, %1, %4\n\tpcpyld %3, %5, %5\n\tpnor %2, $0, %1\n\tpsubb %1, %1, %3\n\tpand %1, %1, %2\n\tpand %1, %1, %6\n\tpcpyud %2, %1, %4\n\tor %0, %1, %2" : "=r"(r), "+r"(v), "=&r"(t1), "=&r"(t2) : "r"(k2), "r"(o), "r"(k8));
+        if (r != 0) {
+            s = p;
+            goto tail;
+        }
+        n -= 16;
+        p += 16;
+        if (n >= 16u) goto x;
+        s = p;
+    }
+    tail:
+    if (--n != 0xFFFFFFFFu) {
+        k = 0xFFFFFFFFu;
+        z:
+        if (*s == d) goto fnd;
+        n--;
+        s++;
+        if (n != k) goto z;
+    }
+    return 0;
+    fnd:
+    return (char *)s;
+}
 
 s32 func_0033E998(u8 *s1, u8 *s2, u32 n) {
     /* Register pins and empty asm below exist only to reproduce the original register choice and order. */
@@ -257751,11 +257914,113 @@ s32 func_0033E998(u8 *s1, u8 *s2, u32 n) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033EA2C);
+s32 func_0033EA2C(s32 m, u8 *s, s32 n) {
+    /* newlib memcpy. Apparently built by a newer compiler than the rest (short loops padded with nops, see PAD_BEFORE_BRANCH); register pins and empty asm below only reproduce its register choice and order. */
+    u8 *r = (u8 *)m;
+    u8 *d = r;
+    u128 *a;
+    register u128 q asm("$3");
+    u64 w;
+    s32 k;
+    register s32 e asm("$4");
+    u8 c;
+    if (!(n < 32u) && !(((u32)s | (u32)r)&15)) {
+        a = (u128 *)d;
+        x:
+        q = *((u128 *)s)++;
+        n -= 32;
+        *a++=q;
+        *a++=*((u128 *)s)++;
+        if (n >= 32u) goto x;
+        if (n >= 8u) {
+            y:
+            w = *((u64 *)s)++;
+            n -= 8;
+            __asm__ volatile("");
+            __asm__("" : "+r"(a));
+            *((u64 *)a)++=w;
+            if (n >= 8u) goto y;
+        }
+        d = (u8 *)a;
+    }
+    n--;
+    k = -1;
+    if (n != k) {
+        __asm__("" : "=r"(e) : "0"(k));
+        z:
+        c = *s;
+        n--;
+        s++;
+        __asm__("" : "+r"(s));
+        *d = c;
+        __asm__("" : "+r"(e) : "r"(s));
+        d++;
+        if (n != e) goto z;
+    }
+    return (s32)r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0033EADC);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033EBE0);
+s32 func_0033EBE0(s32 m, s32 c, s32 nn) {
+    /* newlib memset. Apparently built by a newer compiler than the rest (short loops padded with nops, see PAD_BEFORE_BRANCH); register pins and empty asm below only reproduce its register choice and order. The MMI steps have no C form. */
+    u8 *s = (u8 *)m;
+    u32 n = nn;
+    register u64 b asm("$8");
+    register u64 h asm("$3");
+    register u64 d asm("$9");
+    register u32 big asm("$10");
+    u32 k;
+    u128 q;
+    u64 *p;
+    if (n >= 8u && !(m&15)) {
+        p = (u64 *)m;
+        d = c&0xFF;
+        big = n < 32u;
+        __asm__("" : : "r"(d));
+        b = d;
+        __asm__("" : "+r"(n));
+        __asm__("" : "+r"(b));
+        h = b << 8;
+        b = h | d;
+        __asm__("pcpyh %0, %1" : "=r"(h) : "r"(b));
+        if (!big) {
+            __asm__("pcpyld %0, %1, %1" : "=r"(q) : "r"(h));
+            v:
+            *(u128 *)p = q;
+            n -= 32;
+            p += 2;
+            __asm__("" : "+r"(p));
+            *(u128 *)p = q;
+            p += 2;
+            if (n >= 32u) goto v;
+        }
+        goto y;
+        x:
+        *p = h;
+        __asm__ volatile("");
+        __asm__ volatile("");
+        n -= 8;
+        p++;
+        __asm__ volatile("");
+        y:
+        if (n >= 8u) goto x;
+        s = (u8 *)p;
+    }
+    if (--n != 0xFFFFFFFFu) {
+        k = 0xFFFFFFFFu;
+        z:
+        *s = c;
+        __asm__ volatile("");
+        n--;
+        __asm__ volatile("");
+        __asm__ volatile("");
+        __asm__ volatile("");
+        s++;
+        if (n != k) goto z;
+    }
+    return m;
+}
 
 void func_0033ECA0(void) {
 }
