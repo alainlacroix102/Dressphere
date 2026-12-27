@@ -10746,7 +10746,173 @@ void func_0011D988(void) {
     func_0011D6E0(0x12, 20.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0011D9D0);
+extern s32 D_0049A300;
+extern s32 D_0049A304;
+extern f32 D_0049A308;
+extern f32 D_0049A30C;
+extern s32 D_0049A310;
+extern s32 D_0049A314;
+extern u8 D_0049A330;
+extern f32 D_0049A334;
+
+void func_0011D9D0(void) {
+    f32 fx = D_00354746;
+    s32 y = D_00354747;
+    u8 *p;
+    s32 flags;
+    register s32 three __asm__("$4"); /* pinned only to reproduce the original register */
+    s32 dpad;
+    s32 moved;
+    f32 fy;
+    f32 len;
+    s32 b;
+    f32 z;
+    f32 lim;
+    f32 prev;
+    u8 unused[64];
+
+    if (fx < 168.0f) {
+        if (fx > 88.0f) fx = 128.0f;
+    }
+    if ((u32)(y - 0x59) <= 0x4E) y = 0x80;
+    D_0049A310 = (s32)fx;
+    D_0049A314 = y;
+    flags = D_0035473C;
+    p = (u8 *)D_0049A2E8;
+    if (!p) return;
+    func_001179C8(p, 1);
+    dpad = flags & 0xF000;
+    if (dpad) {
+        if (flags & 0x1000) {
+            D_0049A2EC += 0x20;
+            if (D_0049A2EC > 0x100) D_0049A2EC = 0x100;
+        } else {
+            D_0049A2EC -= 0x20;
+            if (D_0049A2EC < 0) D_0049A2EC = 0;
+        }
+        if (flags & 0x4000) {
+            D_0049A2F0 += 0x20;
+            if (D_0049A2F0 > 0x100) D_0049A2F0 = 0x100;
+        } else {
+            D_0049A2F0 -= 0x20;
+            if (D_0049A2F0 < 0) D_0049A2F0 = 0;
+        }
+        if (flags & 0x2000) {
+            D_0049A2F4 += 0x20;
+            if (D_0049A2F4 > 0x100) D_0049A2F4 = 0x100;
+        } else {
+            D_0049A2F4 -= 0x20;
+            if (D_0049A2F4 < 0) D_0049A2F4 = 0;
+        }
+        if (flags & 0x8000) {
+            D_0049A2F8 += 0x20;
+            if (D_0049A2F8 > 0x100) D_0049A2F8 = 0x100;
+        } else {
+            D_0049A2F8 -= 0x20;
+            if (D_0049A2F8 < 0) D_0049A2F8 = 0;
+        }
+    } else {
+        fy = (D_0049A314 - 0x80) * 2;
+        fx = (0x80 - D_0049A310) * 2;
+        if (fy < 96.0f) {
+            if (fy > -96.0f) fy = 0.0f;
+        }
+        if (fx < 96.0f) {
+            if (fx > -96.0f) fx = 0.0f;
+        }
+        if (fy < 0.0f) {
+            D_0049A2EC += 0x20;
+            if ((fy < 0.0f ? -fy : fy) < D_0049A2EC) D_0049A2EC = (fy < 0.0f ? -fy : fy);
+        } else {
+            D_0049A2EC -= 0x20;
+            if (D_0049A2EC < 0) D_0049A2EC = 0;
+        }
+        if (fy > 0.0f) {
+            D_0049A2F0 += 0x20;
+            if (fy < D_0049A2F0) D_0049A2F0 = fy;
+        } else {
+            D_0049A2F0 -= 0x20;
+            if (D_0049A2F0 < 0) D_0049A2F0 = 0;
+        }
+        if (fx < 0.0f) {
+            D_0049A2F4 += 0x20;
+            if ((fx < 0.0f ? -fx : fx) < D_0049A2F4) D_0049A2F4 = (fx < 0.0f ? -fx : fx);
+        } else {
+            D_0049A2F4 -= 0x20;
+            if (D_0049A2F4 < 0) D_0049A2F4 = 0;
+        }
+        if (fx > 0.0f) {
+            D_0049A2F8 += 0x20;
+            if (fx < D_0049A2F8) D_0049A2F8 = fx;
+        } else {
+            D_0049A2F8 -= 0x20;
+            if (D_0049A2F8 < 0) D_0049A2F8 = 0;
+        }
+    }
+    fx = D_0049A2F4 - D_0049A2F8;
+    fy = D_0049A2EC - D_0049A2F0;
+    len = 0.0f;
+    moved = 0;
+    if (fx != 0.0f || fy != 0.0f) moved = 1;
+    if (moved) {
+        len = sqrtf(fy * fy + fx * fx);
+        if (len > 256.0f) len = 256.0f;
+        if (len < 48.0f) len = 0.0f;
+    }
+    prev = D_0049A2FC; /* unused, but the original computes this address here */
+    z = 0.0f;
+    D_0049A308 = ((f32 (*)(double))func_00338E78)(func_0032C430(((double (*)(f32))func_0033A1C8)(fx), ((double (*)(f32))func_0033A1C8)(fy)));
+    three = 3;
+    if (*(s8 *)&D_0035472C == three) {
+        D_0049A308 = ((f32 (*)(double))func_00338E78)(func_0032C430(((double (*)(f32))func_0033A1C8)(fx), ((double (*)(f32))func_0033A1C8)(fy)));
+        D_0049A300 = dpad;
+        if (flags & 0xF000) {
+            if ((flags & 0xF000) != D_0049A304) {
+                D_0049A2FC = func_00123798();
+                D_0049A304 = D_0049A300;
+            }
+        } else {
+            if (moved) {
+                f32 d;
+                if (len == z) goto done;
+                lim = 0.34906578f;
+                /* Unused result; no instruction survives. The compiler's block layout and
+                   address loads here only come out with this kind of dead statement. */
+                do {
+                    if (p) d = D_0049A30C - *(f32 *)&D_00354738;
+                    else d = D_0049A308;
+                } while (0);
+                d = D_0049A308 - D_0049A30C;
+                if (!((d < 0.0f ? -d : d) > lim)) goto done;
+            }
+            D_0049A2FC = func_00123798();
+            D_0049A30C = D_0049A308;
+            if (moved) *(f32 *)&D_00354738 = 0.0f;
+        }
+    } else {
+        D_0049A2FC = func_00123798();
+        if (moved) *(f32 *)&D_00354738 = z;
+    }
+done:
+    b = func_0011BDD0(p) == 1;
+    b |= func_0011BDD0(p) == 4;
+    if (moved) {
+        f32 a;
+        if (!b) {
+            if (func_0010A1A0(p) == 2) {
+                func_00117160(p, ((f32 (*)(s64))func_00338E78)(func_003386A8(((s64 (*)(f32))func_0033A1C8)(D_0049A328 * len), 0x3F70000000000000L)));
+            } else {
+                func_00117160(p, ((f32 (*)(s64))func_00338E78)(func_003386A8(((s64 (*)(f32))func_0033A1C8)(D_0049A324 * len), 0x3F70000000000000L)));
+            }
+        }
+        a = D_0049A308 - *(f32 *)&D_00354738;
+        a -= *(s8 *)&D_0049A330 ? D_0049A334 : D_0049A2FC;
+        if (!b) func_00117838(p, -a);
+    } else {
+        *(f32 *)&D_00354738 = 0.0f;
+        if (!b) func_00117160(p, *(f32 *)&D_00354738);
+    }
+}
 
 s32 func_0011E150(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x76c);
