@@ -59111,8 +59111,6 @@ void func_00192358(u8 *a) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00192420);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00192B68);
-
 extern u8 D_00362280[];
 extern u32 D_00362270[];
 s32 func_00191F70(u8 *, u32 *, u32);
@@ -59140,6 +59138,396 @@ static inline s32 pkt_room(u8 *out, u8 *q, u32 *cap) {
     n = (((u32 *)q - (u32 *)out) * sizeof(u32) + (s16)((PktHdr *)out)->h12 * sizeof(PktVtx) + 0x6B0) / sizeof(u32);
     if (n >= *cap) return 0;
     return 1;
+}
+
+/* Same test as pkt_room. The register pins and the empty asm only reproduce the original register
+   allocation (matching only). */
+static inline s32 pkt_roomB(u8 *out, u8 *q, u32 *cap) {
+    register u32 n asm("$3");
+    register s32 r asm("$4");
+    n = (((u32 *)q - (u32 *)out) * sizeof(u32) + (s16)((PktHdr *)out)->h12 * sizeof(PktVtx) + 0x6B0) / sizeof(u32);
+    r = n < *cap;
+    __asm__("" : "+r"(r));
+    return r;
+}
+
+s32 func_00192B68(u8 *a0, u8 *node, u8 *outA, u8 *outB, u32 *capA, u32 *capB, s32 mtx, f32 *pa, f32 *pb, s32 flag) {
+    PktHdr h;
+    PktBlk b;
+    PktTri tr;
+    PktTriT tt;
+    PktHdr h2;
+    s32 k;
+    u8 *st;
+    f32 rect[5][4];
+    f32 tri[3][4];
+    u8 *n;
+    f32 (*rp)[4];
+    u32 size;
+    u8 *blkB;
+    u8 *blkA;
+    PktVtx *baseB;
+    PktVtx *vb_;
+    u8 *qb;
+    s32 hdrB;
+    PktVtx *baseA;
+    PktVtx *va_;
+    s32 hdrA;
+    s32 c3;
+    u8 *qa;
+    u32 *cmds;
+    s32 cnt;
+    u32 ci, ui;
+    s32 i;
+    s32 textured;
+    u32 pi;
+    PktVtx *d;
+    u32 j;
+    u8 *e;
+    s32 m3;
+    s32 hit;
+    f32 (*tp)[4];
+    u32 total;
+
+    if (mtx) {
+        __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)" : : "r" (mtx));
+    }
+    qb = outB;
+    qa = outA;
+    total = 0;
+    for (n = node; n != 0; n = *(u8 **)(n + 0x54)) {
+        total += *(s32 *)(n + 0x48);
+    }
+    size = total << 4;
+    vb_ = baseB = (PktVtx *)func_0018EBC8(size);
+    if (!baseB) {
+        h.wC = 0;
+        h.w0 = 0x400;
+        h.w8 = 0;
+        h.w4 = 0;
+        h.h14 = 0;
+        h.h12 = 0;
+        h.h10 = 0;
+        h.w1C = 0;
+        if (0x20 > *capA) __asm__ volatile("break 0");
+        *(PktHdr *)qa = h;
+        if (0x20 > *capB) __asm__ volatile("break 0");
+        *(PktHdr *)qb = h;
+        return 0;
+    }
+    va_ = baseA = (PktVtx *)func_0018EBC8(size);
+    if (!baseA) {
+        h.wC = 0;
+        h.w0 = 0x400;
+        h.w8 = 0;
+        h.w4 = 0;
+        h.h14 = 0;
+        h.h12 = 0;
+        h.h10 = 0;
+        h.w1C = 0;
+        if (*capA < 0x20) __asm__ volatile("break 0");
+        *(PktHdr *)qa = h;
+        if (*capB < 0x20) __asm__ volatile("break 0");
+        *(PktHdr *)qb = h;
+        return 0;
+    }
+    st = D_00362280;
+    func_00191A98(st);
+    h.w0 = 0x400;
+    h.w4 = 0x20;
+    h.wC = 0;
+    h.w8 = 0;
+    h.h14 = 0;
+    h.h12 = 0;
+    h.h10 = 0;
+    h.w1C = 0;
+    if (*capA < 0x20) __asm__ volatile("break 0");
+    qa = outA + 0x20;
+    *(PktHdr *)outA = h;
+    if (0x20 > *capB) __asm__ volatile("break 0");
+    *(PktHdr *)outB = h;
+    qb = outB + 0x20;
+    if (*capA < (u32)((u32 *)qa - (u32 *)outA)) __asm__ volatile("break 0");
+    if (*capA < (u32)((u32 *)qb - (u32 *)outB)) __asm__ volatile("break 0");
+    for (; node != 0; node = *(u8 **)(node + 0x54)) {
+        cmds = *(u32 **)(node + 0x44);
+        cnt = *(s32 *)(node + 0x48) * 4;
+        k = func_00191F70(st, D_00362270, 4);
+        blkA = qa;
+        cnt -= k;
+        cmds += k;
+        b.type = 0x20;
+        b.b0 = 0;
+        b.n = 0;
+        b.w[0] = 0;
+        b.w[1] = 0;
+        b.w[2] = 0;
+        b.w[3] = 0;
+        if (*capA < (u32)(qa - outA) + 0x20) __asm__ volatile("break 0");
+        ((PktHdr *)outA)->h10++;
+        *(PktBlk *)qa = b;
+        blkB = qb;
+        qa += 0x20;
+        if (*capB < (u32)(qb - outB) + 0x20) __asm__ volatile("break 0");
+        ((PktHdr *)outB)->h10++;
+        *(PktBlk *)qb = b;
+        qb += 0x20;
+        if (*capA < (u32)((u32 *)qa - (u32 *)outA)) __asm__ volatile("break 0");
+        if (*capA < (u32)((u32 *)qb - (u32 *)outB)) __asm__ volatile("break 0");
+        hdrA = 0;
+        hdrB = 0;
+        textured = 0;
+        while (0 < cnt && (flag != 0 || (pkt_room(outA, qa, capA) && pkt_roomB(outB, qb, capB)))) {
+            k = func_00191F70(st, cmds, cnt);
+            e = st + *(s32 *)(st + 0x4074) * 16;
+            cnt -= k;
+            cmds += k;
+            if (*(s32 *)(e + 0x20) != 0) {
+                b.type = 0x22;
+                b.b0 = 0;
+                b.n = 0;
+                b.w[0] = *(u32 *)(e + 0x30);
+                b.w[1] = *(u32 *)(e + 0x34);
+                if (*(s32 *)(e + 0x48) == 0) {
+                    b.w[2] = *(u32 *)(e + 0x30);
+                    b.w[3] = *(u32 *)(e + 0x34);
+                } else {
+                    b.w[2] = *(u32 *)(e + 0x40);
+                    b.w[3] = *(u32 *)(e + 0x44);
+                }
+                textured = 1;
+                hdrA = 0;
+                hdrB = 0;
+                *(u64 *)b.tex = (u64)*(u32 *)(e + 0x50) | ((u64)*(u32 *)(e + 0x54) << 32);
+            }
+            ci = 10;
+            pi = *(u32 *)e * 6 + 10;
+            ui = ((*(u32 *)e * 3 + 10));
+            if (*(u32 *)e >= 0x16 || *(u32 *)e == 0) __asm__ volatile("break 0");
+            if (textured) {
+                for (i = 0; i < *(u32 *)e; i++) {
+                    tt.pad = 0;
+                    for (j = ci; j < ci + 3; j++) ((u32 *)(e + j * 16))[3] = 0x7F;
+                    {
+                        u8 *pv;
+                        tt.c[0] = ((u32 *)(e + ci * 16))[0]; tt.c[1] = ((u32 *)(e + ci * 16))[1]; tt.c[2] = ((u32 *)(e + ci * 16))[2]; tt.c[3] = ((u32 *)(e + ci * 16))[3]; tt.c[4] = ((u32 *)(e + ci * 16))[4]; tt.c[5] = ((u32 *)(e + ci * 16))[5]; tt.c[6] = ((u32 *)(e + ci * 16))[6]; tt.c[7] = ((u32 *)(e + ci * 16))[7]; tt.c[8] = ((u32 *)(e + ci * 16))[8]; tt.c[9] = ((u32 *)(e + ci * 16))[9]; tt.c[10] = ((u32 *)(e + ci * 16))[10]; tt.c[11] = ((u32 *)(e + ci * 16))[11];
+                        ci += 3;
+                        tt.uv[0] = ((u32 *)(e + ui * 16))[0]; tt.uv[1] = ((u32 *)(e + ui * 16))[1]; tt.uv[2] = ((u32 *)(e + ui * 16))[4]; tt.uv[3] = ((u32 *)(e + ui * 16))[5]; tt.uv[4] = ((u32 *)(e + ui * 16))[8]; tt.uv[5] = ((u32 *)(e + ui * 16))[9];
+                        ui += 3;
+                        rect[0][0] = pa[0]; rect[0][2] = pa[2];
+                        rect[1][0] = pb[0]; rect[1][2] = pa[2];
+                        rect[2][0] = pb[0]; rect[2][2] = pb[2];
+                        rect[3][0] = pa[0]; rect[3][2] = pb[2];
+                        rp = rect;
+                        rect[4][0] = pa[0]; rect[4][2] = pa[2];
+                        tp = tri;
+                        pv = (u8 *)(16 * pi + (u32)e);
+                        if (mtx) {
+                            for (m3 = 0; m3 < 3; m3++) {
+                                ((u32 *)(pv + m3 * 16))[3] = 0x3F800000;
+                                func_003201E0(tp[m3], (void *)mtx, pv + m3 * 16);
+                            }
+                        } else {
+                            for (m3 = 0; m3 < 3; m3++) {
+                                ((Vec4f *)tp)[m3].x = ((u32 *)(pv + m3 * 16))[0];
+                                ((Vec4f *)tp)[m3].y = ((u32 *)(pv + m3 * 16))[1];
+                                ((Vec4f *)tp)[m3].z = ((u32 *)(pv + m3 * 16))[2];
+                                ((Vec4f *)tp)[m3].w = ((u32 *)(pv + m3 * 16))[3];
+                            }
+                        }
+                    }
+                    for (m3 = 0; m3 < 3; m3++) {
+                        if (tri_hit(rect[0], rect[1], rect[2], rp[m3 + 5])) { hit = 1; goto found; }
+                        if (tri_hit(rect[2], rect[3], rect[4], rp[m3 + 5])) { hit = 1; goto found; }
+                    }
+                    for (m3 = 0; m3 < 4; m3++) {
+                        if (tri_hit(tri[0], tri[1], tri[2], rp[m3])) { hit = 1; goto found; }
+                    }
+                    hit = 0;
+found:
+                    if (hit) {
+                        tt.i[0] = (((PktHdr *)outA)->h12)++; tt.i[1] = (((PktHdr *)outA)->h12)++; tt.i[2] = (((PktHdr *)outA)->h12)++;
+                        for (c3 = 0; c3 < 3; c3++) {
+                            va_->x = ((PktVtx *)(e + pi * 16))->x;
+                            va_->y = ((PktVtx *)(e + pi * 16))->y;
+                            va_->z = ((PktVtx *)(e + pi * 16))->z;
+                            pi++;
+                            va_++;
+                        }
+                        if (!hdrA) {
+                            blkA = qa;
+                            if (*capA < (u32)(qa - outA) + 0x20) __asm__ volatile("break 0");
+                            hdrA = 1;
+                            ((PktHdr *)outA)->h10++;
+                            *(PktBlk *)qa = b;
+                            qa += 0x20;
+                        }
+                        if (*capA < (u32)(qa - outA) + 0x20) __asm__ volatile("break 0");
+                        ((PktHdr *)outA)->h10++;
+                        ((PktBlk *)blkA)->n++;
+                        *(PktTriT *)qa = tt;
+                        qa += 0x20;
+                        if (*capA < (u32)((u32 *)qa - (u32 *)outA)) __asm__ volatile("break 0");
+
+                    } else {
+                        tt.i[0] = (((PktHdr *)outB)->h12)++; tt.i[1] = (((PktHdr *)outB)->h12)++; tt.i[2] = (((PktHdr *)outB)->h12)++;
+                        for (c3 = 0; c3 < 3; c3++) {
+                            vb_->x = ((PktVtx *)(e + pi * 16))->x;
+                            vb_->y = ((PktVtx *)(e + pi * 16))->y;
+                            vb_->z = ((PktVtx *)(e + pi * 16))->z;
+                            pi++;
+                            vb_++;
+                        }
+                        if (!hdrB) {
+                            blkB = qb;
+                            if (*capB < (u32)(qb - outB) + 0x20) __asm__ volatile("break 0");
+                            ((PktHdr *)outB)->h10++;
+                            *(PktBlk *)qb = b;
+                            hdrB = 1;
+                            qb += 0x20;
+                            k = (s32)(qb + 0x20); /* dead store: only orders the compiler's hoisted qb + 0x20 before qb - outB */
+                        }
+                        if (*capB < (u32)(qb - outB) + 0x20) __asm__ volatile("break 0");
+                        ((PktHdr *)outB)->h10++;
+                        ((PktBlk *)blkB)->n++;
+                        *(PktTriT *)qb = tt;
+                        qb += 0x20;
+                        if (*capA < (u32)((u32 *)qb - (u32 *)outB)) __asm__ volatile("break 0");
+
+                    }
+                }
+            } else {
+                for (i = 0; i < *(u32 *)e; i++) {
+                    tr.pad = 0;
+                    for (j = ci; j < ci + 3; j++) ((u32 *)(e + j * 16))[3] = 0x80;
+                    {
+                        u8 *pv;
+                        tr.c[0] = ((u32 *)(e + ci * 16))[0]; tr.c[1] = ((u32 *)(e + ci * 16))[1]; tr.c[2] = ((u32 *)(e + ci * 16))[2]; tr.c[3] = ((u32 *)(e + ci * 16))[3]; tr.c[4] = ((u32 *)(e + ci * 16))[4]; tr.c[5] = ((u32 *)(e + ci * 16))[5]; tr.c[6] = ((u32 *)(e + ci * 16))[6]; tr.c[7] = ((u32 *)(e + ci * 16))[7]; tr.c[8] = ((u32 *)(e + ci * 16))[8]; tr.c[9] = ((u32 *)(e + ci * 16))[9]; tr.c[10] = ((u32 *)(e + ci * 16))[10]; tr.c[11] = ((u32 *)(e + ci * 16))[11];
+                        rect[0][0] = pa[0]; rect[0][2] = pa[2];
+                        rect[1][0] = pb[0]; rect[1][2] = pa[2];
+                        rect[2][0] = pb[0]; rect[2][2] = pb[2];
+                        ci += 3;
+                        rect[3][0] = pa[0]; rect[3][2] = pb[2];
+                        rect[4][0] = pa[0]; rect[4][2] = pa[2];
+                        rp = rect;
+                        tp = tri;
+                        pv = (u8 *)(16 * pi + (u32)e);
+                        if (mtx) {
+                            for (m3 = 0; m3 < 3; m3++) {
+                                ((u32 *)(pv + m3 * 16))[3] = 0x3F800000;
+                                func_003201E0(tp[m3], (void *)mtx, pv + m3 * 16);
+                            }
+                        } else {
+                            Vec4f *t = (Vec4f *)tp; __asm__("" : "+r"(t)); /* empty asm: keeps t as a separate pointer, steering only (Update 6) */
+                            for (m3 = 0; m3 < 3; m3++) {
+                                t[m3].x = ((u32 *)(pv + m3 * 16))[0]; t[m3].y = ((u32 *)(pv + m3 * 16))[1]; t[m3].z = ((u32 *)(pv + m3 * 16))[2]; t[m3].w = ((u32 *)(pv + m3 * 16))[3];
+                            }
+                        }
+                    }
+                    for (m3 = 0; m3 < 3; m3++) {
+                        if (tri_hit(rect[0], rect[1], rect[2], rp[m3 + 5])) { hit = 1; goto found2; }
+                        if (tri_hit(rect[2], rect[3], rect[4], rp[m3 + 5])) { hit = 1; goto found2; }
+                    }
+                    for (m3 = 0; m3 < 4; m3++) {
+                        if (tri_hit(tri[0], tri[1], tri[2], rp[m3])) { hit = 1; goto found2; }
+                    }
+                    hit = 0;
+found2:
+                    if (hit) {
+                        tr.i[0] = (((PktHdr *)outA)->h12)++; tr.i[1] = (((PktHdr *)outA)->h12)++; tr.i[2] = (((PktHdr *)outA)->h12)++;
+                        for (c3 = 0; c3 < 3; c3++) {
+                            va_->x = ((PktVtx *)(e + pi * 16))->x;
+                            va_->y = ((PktVtx *)(e + pi * 16))->y;
+                            va_->z = ((PktVtx *)(e + pi * 16))->z;
+                            pi++;
+                            va_++;
+                        }
+                        if (*capA < (u32)(qa - outA) + 0x14) __asm__ volatile("break 0");
+                        ((PktHdr *)outA)->h10++;
+                        ((PktBlk *)blkA)->n++;
+                        *(PktTri *)qa = tr;
+                        qa += 0x14;
+                        if (*capA < (u32)((u32 *)qa - (u32 *)outA)) __asm__ volatile("break 0");
+
+                    } else {
+                        tr.i[0] = (((PktHdr *)outB)->h12)++; tr.i[1] = (((PktHdr *)outB)->h12)++; tr.i[2] = (((PktHdr *)outB)->h12)++;
+                        for (c3 = 0; c3 < 3; c3++) {
+                            vb_->x = ((PktVtx *)(e + pi * 16))->x;
+                            vb_->y = ((PktVtx *)(e + pi * 16))->y;
+                            vb_->z = ((PktVtx *)(e + pi * 16))->z;
+                            pi++;
+                            vb_++;
+                        }
+                        if (*capB < (u32)(qb - outB) + 0x14) __asm__ volatile("break 0");
+                        ((PktHdr *)outB)->h10++;
+                        ((PktBlk *)blkB)->n++;
+                        *(PktTri *)qb = tr;
+                        qb += 0x14;
+                        if (*capA < (u32)((u32 *)qb - (u32 *)outB)) __asm__ volatile("break 0");
+
+                    }
+                }
+            }
+        }
+    }
+    b.type = -1;
+    b.n = 0;
+    b.w[0] = 0;
+    b.w[1] = 0;
+    b.w[2] = 0;
+    b.w[3] = 0;
+    if (*capA < (u32)(qa - outA) + 0x20) __asm__ volatile("break 0");
+    ((PktHdr *)outA)->h10++;
+    *(PktBlk *)qa = b;
+    qa += 0x20;
+    if (*capB < (u32)(qb - outB) + 0x20) __asm__ volatile("break 0");
+    ((PktHdr *)outB)->h10++;
+    *(PktBlk *)qb = b;
+    qb += 0x20;
+    if (*capA < (u32)((u32 *)qa - (u32 *)outA)) __asm__ volatile("break 0");
+    if (*capA < (u32)((u32 *)qb - (u32 *)outB)) __asm__ volatile("break 0");
+    if (*capA < ((u32 *)qa - (u32 *)outA) + (s16)((PktHdr *)outA)->h12 * 4) __asm__ volatile("break 0");
+    ((PktHdr *)outA)->w8 = ((u32 *)qa - (u32 *)outA) * sizeof(u32);
+    d = (PktVtx *)qa;
+    va_ = baseA;
+    for (i = 0; i < (s16)((PktHdr *)outA)->h12; i++) {
+        d->x = va_->x;
+        d->y = va_->y;
+        d->z = va_->z;
+        d->w = 0x3F800000;
+        if (mtx) func_003201E0(d, (void *)mtx, d);
+        va_++;
+        d++;
+    }
+    *capA = ((u32 *)qa - (u32 *)outA) + (s16)((PktHdr *)outA)->h12 * 4;
+    if (*capB < ((u32 *)qb - (u32 *)outB) + (s16)((PktHdr *)outB)->h12 * 4) __asm__ volatile("break 0");
+    ((PktHdr *)outB)->w8 = ((u32 *)qb - (u32 *)outB) * sizeof(u32);
+    d = (PktVtx *)qb;
+    vb_ = baseB;
+    for (i = 0; i < (s16)((PktHdr *)outB)->h12; i++) {
+        d->x = vb_->x;
+        d->y = vb_->y;
+        d->z = vb_->z;
+        d->w = 0x3F800000;
+        if (mtx) func_003201E0(d, (void *)mtx, d);
+        vb_++;
+        d++;
+    }
+    *capB = ((u32 *)qb - (u32 *)outB) + (s16)((PktHdr *)outB)->h12 * 4;
+    func_0018EC08((s32)baseB);
+    func_0018EC08((s32)baseA);
+    /* dead stores: only size the gcse hash table (stack slot order) */
+    k = 6;
+    k = 7;
+    k = 8;
+    k = 4;
+    k = 73;
+    k = 70;
+    k = 37;
+    k = 9;
+    k = 84;
+    k = 10;
+    return 0;
 }
 
 static inline s32 vtx_full(PktVtx *v, PktVtx *base) {
@@ -59425,7 +59813,7 @@ s32 func_00194620(u8 *a0, u8 *node, u8 *out, u32 *cap, s32 mtx, f32 *pa, f32 *pb
     return 0;
 }
 
-void func_00192B68(u8 *, u8 *, s32, s32, u32 *, u32 *, s32, f32 *, f32 *, s32);
+s32 func_00192B68(u8 *, u8 *, u8 *, u8 *, u32 *, u32 *, s32, f32 *, f32 *, s32);
 s32 func_00194620(u8 *, u8 *, u8 *, u32 *, s32, f32 *, f32 *, s32);
 
 static inline void init_1959E8(u8 *p) {
@@ -59528,7 +59916,7 @@ s32 func_001959E8(void *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s3
     } else {
         sp70 = (u32)a2 >> 2;
         sp74 = (u32)a4 >> 2;
-        func_00192B68(self, head, a1, a3, &sp70, &sp74, a5, va, vb, a8);
+        func_00192B68(self, head, (u8 *)a1, (u8 *)a3, &sp70, &sp74, a5, va, vb, a8);
     }
     return count;
 }
