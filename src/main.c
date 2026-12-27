@@ -213779,7 +213779,58 @@ __asm__(
     ".end func_0034B904\n"
     ".set reorder\n");
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034B908);
+typedef struct {
+    s32 pid;
+    u8 *pktTable;
+    s32 pktNum;
+    s32 xC;
+    s32 x10;
+    u8 *rdataTable;
+    s32 rdataNum;
+    u8 *clientTable;
+    s32 clientNum;
+    s32 x24;
+} RpcData_0034B908;
+void sceSifSetReg_v(u32, s32) __asm__("sceSifSetReg"); /* void: the last call is a tail jump */
+void func_0034BEC8();
+void func_0034C0B8();
+void func_0034BCC0();
+
+/* sceSifInitRpc (by structure): set up the RPC tables, register the command handlers, sync with the IOP. */
+void func_0034B908(s32 mode) {
+    func_00351200();
+    if (D_004784A8) {
+        func_00351248();
+        return;
+    }
+    D_004784A8 = 1;
+    func_00351248();
+    func_0034B238();
+    func_00351200();
+    ((RpcData_0034B908 *)D_005BDA00)->pktTable = (u8 *)((u32)D_005BC200 | 0x20000000);
+    ((RpcData_0034B908 *)D_005BDA00)->pktNum = 0x20;
+    ((RpcData_0034B908 *)D_005BDA00)->xC = 0;
+    ((RpcData_0034B908 *)D_005BDA00)->x10 = 0;
+    ((RpcData_0034B908 *)D_005BDA00)->rdataTable = (u8 *)((u32)D_005BCA00 | 0x20000000);
+    ((RpcData_0034B908 *)D_005BDA00)->rdataNum = 0x20;
+    ((RpcData_0034B908 *)D_005BDA00)->clientTable = (u8 *)((u32)D_005BD200 | 0x20000000);
+    ((RpcData_0034B908 *)D_005BDA00)->clientNum = 0x20;
+    ((RpcData_0034B908 *)D_005BDA00)->pid = 1;
+    ((RpcData_0034B908 *)D_005BDA00)->x24 = 0;
+    ((void (*)(u32, void *, void *))func_0034B520)(0x80000008, (void *)func_0034BC08, D_005BDA00);
+    ((void (*)(u32, void *, void *))func_0034B520)(0x80000009, func_0034BEC8, D_005BDA00);
+    ((void (*)(u32, void *, void *))func_0034B520)(0x8000000A, func_0034C0B8, D_005BDA00);
+    ((void (*)(u32, void *, void *))func_0034B520)(0x8000000C, func_0034BCC0, D_005BDA00);
+    func_00351248();
+    if (sceSifGetReg(0x80000002)) return;
+    {
+        u8 *p = D_005BC200 + 0x40;
+        *(s32 *)(p + 0xC) = 1;
+        ((s32 (*)(u32, void *, s32, s32, s32, s32))func_0034B6B0)(0x80000002, p, 0x10, 0, 0, 0);
+        while (func_0034B1F0(0) == 0);
+        sceSifSetReg_v(0x80000002, 1);
+    }
+}
 
 void func_0034BAA8(void) {
     func_0034B4B8();
