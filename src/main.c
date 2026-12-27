@@ -14770,7 +14770,21 @@ void func_00127348(s32 a) {
     } D_0049B240 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00127390);
+typedef union { u64 d[2]; u128 q; } U_00127390;
+extern s32 D_0049B244;
+extern s32 D_0049B24C;
+void func_00127390(void) {
+    U_00127390 *q;
+    s32 n;
+    *(u128 *)((D_0049B240 << 4) + D_0049B248) = 0;
+    n = D_0049B240;
+    q = (U_00127390 *)(D_0049B248 + (n << 4));
+    D_0049B24C = (s32)q;
+    D_0049B244 = n;
+    q->d[0] = 0x10000000000004D2UL;
+    q->d[1] = 0xE;
+    D_0049B240 = n + 1;
+}
 
 void func_001273F8(void) {
     D_0049B240 = 3;
@@ -14799,12 +14813,10 @@ void func_00127480(void) {
 typedef struct { u64 nloop : 15; u64 rest : 49; } Tag_00127498;
 typedef union { u64 d[2]; u128 q; s32 w[4]; } Qu_00127498;
 typedef union { u128 q; s32 w; } Dt_00127498;
-extern s32 D_0049B244;
-extern Tag_00127498 *D_0049B24C;
 
 void func_00127498(void) {
     Qu_00127498 *q = (Qu_00127498 *)((D_0049B240 << 4) + D_0049B248);
-    D_0049B24C->nloop = D_0049B240 - D_0049B244 - 1;
+    ((Tag_00127498 *)D_0049B24C)->nloop = D_0049B240 - D_0049B244 - 1;
     q->d[0] = 0x1000000000008001;
     q->d[1] = 0xF;
     D_0049B240++;
