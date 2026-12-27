@@ -166129,7 +166129,36 @@ void func_002B69B8(u8 *a, u8 *b, u8 *c, u8 *d, s16 *e) {
     a[0x4D] = cl_s(*(f32 *)(d + 0x4C));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B6B58);
+typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; u16 h10; } Q_002B6B58;
+typedef struct { u8 pad0[0x44]; s32 f44; u8 pad48[0x60]; s32 xA8; u8 padAC[0x10]; s32 xBC; u8 padC0[2]; u16 hC2; u8 padC4[4]; s32 xC8; } M_002B6B58;
+
+void func_002B6B58(u8 *a, u8 *w) {
+    /* register pins only to reproduce the original allocation */
+    u8 *p = *(u8 **)(w + 0x54);
+    register M_002B6B58 *m asm("$3") = *(M_002B6B58 **)(a + 0x220);
+    register Q_002B6B58 *q asm("$2");
+    register s32 v asm("$6");
+    register s32 x asm("$4");
+    register s32 z asm("$11");
+    register s32 e asm("$9");
+    register s32 h asm("$10");
+
+    __asm__("addiu %0, %1, 0x20" : "=r"(q) : "r"(p));
+    v = m->f44;
+    __asm__("qmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C\n\tqmfc2.ni %0, $vf31" : "+r"(v) : : "memory");
+    x = m->xBC;
+    z = m->xA8;
+    *(s32 *)(p + 0x20) = x;
+    q->x4 = v;
+    h = m->hC2;
+    e = m->xC8;
+    q->h10 = h;
+    q->xC = z;
+    q->x8 = e;
+
+    ((void (*)(u8 *, s32, s32, s32, s32, s32, s32, s32))func_002BA2A8)(p, 0x3FF, 0, 2, 2, e, h, z);
+    *(u8 **)(w + 0x54) = p + 0x40;
+}
 
 void func_002B6BE0(void) {
 }
