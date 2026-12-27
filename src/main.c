@@ -179564,7 +179564,14 @@ s32 func_002EF760(u8 *p) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002EF7C8);
+typedef struct { u8 p0[8]; s16 cur; s16 off; u8 p1[0x10]; s16 top; s16 count; } S_2EF7C8;
+void func_002EF7C8(u8 *a) {
+    S_2EF7C8 *o = (S_2EF7C8 *)a;
+    if (o->cur < 0) o->cur = 0;
+    if (o->count - 1 < o->cur) o->cur = o->count - 1;
+    if (o->top <= o->cur) o->off = o->cur - o->top + 1;
+    else o->off = 0;
+}
 
 typedef struct E_002EF838 { s16 x; s16 y; s16 x4; s16 w; s16 h; s16 xA; s16 xC; s16 xE; } E_002EF838;
 typedef struct W_002EF838 { s32 x0; u8 x4; u8 x5; u8 x6; u8 x7; u8 pad8[4]; s16 xC; s16 xE; s16 x10; u8 pad12[6]; s16 x18; u8 pad1A[2]; s16 x1C; u8 pad1E[2]; s16 x20; s16 x22; s16 x24; s16 x26; u8 pad28[4]; E_002EF838 *x2C; } W_002EF838;
