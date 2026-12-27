@@ -170395,7 +170395,35 @@ void func_002BA1F8(u8 *p, s32 size, s32 z, s32 unused) {
     e->tail = (u32)p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BA250);
+extern u32 D_00577FB0[];
+typedef struct { u32 x0, x4, tail, pad; } Ot_2BA250;
+typedef struct { u32 x0, x4; } Tg_2BA250;
+void func_002BA250(u8 *p, s32 size, s32 z, s32 w) {
+    /* register pins and empty asm below exist only to reproduce the original */
+    register Ot_2BA250 *e __asm__("$2");
+    register s32 y __asm__("$3");
+    register u32 t __asm__("$5");
+    register s32 m __asm__("$7");
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(p) : "memory");
+    *(u32 *)p = (size - 1) | 0x20000000;
+    __asm__ volatile(""); /* keeps the store above the clamp */
+    y = z;
+    __asm__("" : "+r"(y)); /* keeps the copy */
+    y = y > 0;
+    __asm__ volatile(""); /* keeps the constant after the compare */
+    m = 0xFFF;
+    __asm__ volatile(""); /* keeps the constant before the movz */
+    if (!y) z = 0;
+    y = z;
+    if (y >= 0x1000) y = m;
+    e = (Ot_2BA250 *)D_00577FB0 + y;
+    __asm__("" : "+r"(e)); /* keeps e in $2 */
+    t = e->tail;
+    ((Tg_2BA250 *)t)->x4 = (u32)p;
+    __asm__ volatile(""); /* store order */
+    ((Tg_2BA250 *)p)->x4 = (u32)(e + 1);
+    e->tail = (u32)p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BA2A8);
 
