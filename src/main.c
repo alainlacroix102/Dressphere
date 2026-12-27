@@ -72256,7 +72256,27 @@ s32 func_001BE3A8(s32 a, s32 *out) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001BE3F8);
+/* register pins and empty asms only reproduce the original register choice and address reloads */
+s32 func_001BE3F8(void) {
+    register s32 r asm("$4") = 0;
+    u8 *b = D_0036A8D0;
+    s32 s = *(s8 *)&b[0x1009];
+    switch (s) {
+    case 1:
+    case 2:
+    case 3: {
+        u8 x = b[0x10];
+        if ((u32)(x - 0x17) < 3 || (s8)x == 1) r = 1;
+        break;
+    }
+    case 0:
+    default:
+        { u8 *c; __asm__("" : "=r"(c) : "0"(D_0036A8D0)); { register s32 t __asm__("$3"); t = *(s8 *)&c[0x1B71]; r = t != 0; } }
+        break;
+    }
+    __asm__("" : "+r"(r));
+    return r;
+}
 
 s32 func_001BE468(void) {
     return D_0036A91F;
@@ -80059,7 +80079,34 @@ void func_001D1B38(s32 a, s32 v) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D1BA8);
+/* register pins and empty asms only reproduce the original register choice and order */
+s32 func_001D1BA8(s32 a) {
+    s32 n;
+    register s32 r asm("$4");
+    n = a & 0xFFF;
+    __asm__("" : "+r"(n));
+    r = 0;
+    if (n < 0x40) {
+        s32 i = n / 32;
+        if ((u32)i < 2) {
+            register u8 *p asm("$3");
+            register u32 w asm("$2");
+            n &= 0x1F;
+            __asm__ volatile("" : "+r"(n));
+            p = D_0036C710;
+            w = i * 4;
+            r = 1;
+            __asm__ volatile("" : "+r"(r));
+            p = (u8 *)((u32)p - (u32)(-w)); /* p + w; this spelling gives the original addu operand order */
+            __asm__("" : "+r"(p));
+            n = r << n;
+            w = *(u32 *)(p + 0x7804);
+            w &= n;
+            if (!w) r = 0;
+        }
+    }
+    return r;
+}
 
 s32 func_001D1C08(s32 a) {
     u8 x = a;
