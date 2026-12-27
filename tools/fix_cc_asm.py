@@ -166,6 +166,11 @@ def no_mtc1_nop(lines):
                 out += ["\t.set\tnoreorder"] + lines[i:j] + ["\t.set\treorder"]
                 i = j
                 continue
+        if cur == "func_002B6FB8" and m and i + 2 < len(lines) and is_label(lines[i + 1]) and "# cvt.w.s" in lines[i + 2]:
+            # join label between the mtc1 and the cvt.w.s .word: the original has no hazard nop
+            out += ["\t.set\tnoreorder"] + lines[i:i + 3] + ["\t.set\treorder"]
+            i += 3
+            continue
         if (m or re.match(r"\s+li\.s\s", lines[i])) and not n and i + 1 < len(lines) and "# cvt.w.s" in lines[i + 1] \
                 and lines[i + 1].strip().startswith(".word"):
             # gas puts a hazard nop before the cvt.w.s .word after any mtc1 (func_0029EBB0)
