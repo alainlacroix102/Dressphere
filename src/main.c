@@ -62459,7 +62459,23 @@ void func_001A7A80(u8 *p, f32 f) {
     func_001B3BC8(*(s32 *)(p + 0x18), r);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A7AC0);
+extern char D_004814F0[];
+extern char D_00481520[];
+
+void func_001A7AC0(u8 *a, f32 *v) {
+    u8 *p;
+    f32 t;
+    func_0019EBA0(D_004814F0, a, func_0033A1C8(v[0]), func_0033A1C8(v[1]), func_0033A1C8(v[2]));
+    v[0] = 0.0f;
+    v[3] = 0.0f;
+    t = v[0];
+    v[1] = 1.0f;
+    v[2] = -0.1f;
+    func_0019EBA0(D_00481520, func_0033A1C8(t), func_0033A1C8(v[1]), func_0033A1C8(v[2]));
+    p = (u8 *)func_001B4B10();
+    __asm__ __volatile__("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, 0x0(%0)" : : "r"(p + 0x20), "r"(v) : "memory");
+    func_001B3BC8(*(s32 *)(a + 0x18), (s32)p);
+}
 
 extern s32 t_001B4868(void) __asm__("func_001B4868");
 extern void t_001B4938(s32, s32, s32, f32) __asm__("func_001B4938");
@@ -64273,7 +64289,21 @@ void func_001ABD20(void) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001ABD60);
+extern s32 D_00366490;
+
+void func_001ABD60(void) {
+    s32 *w = (s32 *)D_00366490;
+    if (w) {
+        u32 v = *w;
+        u32 *q = 0;
+        if (v) q = (u32 *)((s32 *)v)[2];
+        if (q) {
+            v = *q;
+            v &= ~1;
+            *q = v;
+        }
+    }
+}
 
 static inline u8 *tbl_001ABDA8(void) {
     u8 *q = 0;
@@ -65739,7 +65769,49 @@ s32 func_001AF548(s32 p, s32 a) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001AF588);
+s32 func_001B1028(s32 *, s32, s32, s32);
+/* flag word at +0xBC */
+typedef struct { u32 lo:4; u32 m:8; u32 b12:1; u32 hi:19; } F_1AF638;
+static inline void Vec4CopyVu(void *d, void *s) {
+    __asm__ __volatile__("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
+}
+void func_001AF588(u8 *a, u8 *b, s32 i, s32 x) {
+    func_001B0A98((s32 *)(b + 0x280), (*(s32 **)(a + 0x18))[i], x, (s32)(b + 0x1F0), (s32)(b + 0x160), (s32)(b + 0x170));
+}
+void func_001AF5A8(u8 *a, u8 *b) {
+    s32 r = ((s32 (*)(s32, s32))func_002BCFF8)(*(s32 *)(a + 8), 4);
+    s32 *x = (s32 *)(b + 0x3B0);
+    /* empty asm: only reproduces the original order of the argument setup */
+    __asm__("" : "=r"(x) : "0"(x));
+    func_001B0D98(x, r, (s32)(b + 0x1F0), (s32)(b + 0x170));
+}
+void func_001AF5F0(u8 *a, u8 *b) {
+    s32 r = ((s32 (*)(s32, s32))func_002BCFF8)(*(s32 *)(a + 8), 4);
+    s32 *x = (s32 *)(b + 0x440);
+    /* empty asm: only reproduces the original order of the argument setup */
+    __asm__("" : "=r"(x) : "0"(x));
+    func_001B1028(x, r, (s32)(b + 0x1F0), (s32)(b + 0x170));
+}
+void func_001AF638(u8 *a, s32 b, s32 c, s32 d, s32 e, void *f, void *g, void *h, s32 i, s32 j) {
+    u8 *q;
+    if (func_001B1660(a + 0x1C)) {
+        q = (u8 *)func_001AF500((s32)a);
+    } else {
+        q = *(u8 **)(a + 0x24);
+        if (!j && !func_001B09C8(q)) return;
+    }
+    func_001AF588(a, q, b, c);
+    func_001B0940(q, d, e);
+    Vec4CopyVu(q + 0xD0, f);
+    Vec4CopyVu(q + 0x100, g);
+    Vec4CopyVu(q + 0x130, h);
+    {
+        u32 v = *(u32 *)(q + 0xBC);
+        v &= 0xFFFFF00F;
+        v &= 0xFFFFEFFF;
+        *(u32 *)(q + 0xBC) = v | i;
+    }
+}
 
 void func_001AF768(u8 *a, u8 *b, s32 c) {
     *(s32 *)(a + 0x1C0) = 1;
@@ -108558,7 +108630,19 @@ s32 func_0021F330(s32 a) {
     return (b[1] << 16) | b[0];
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0021F360);
+static inline s32 btn_0021F360(s32 m) {
+    return (D_0037BB04 & m) != 0;
+}
+
+s32 func_0021F360(s32 a) {
+    /* register pins: only reproduce the original register choice */
+    register s32 r asm("$2");
+    register s32 k asm("$5") = 3;
+    a = *(s32 *)(D_0053A630[a] + 0x70);
+    r = 0;
+    if (a == k) r = btn_0021F360(0x20);
+    return r;
+}
 
 s32 func_0021F3A0(s32 arg0, s32 arg1) {
     return *(s32 *)(arg0 * 4 + D_00520248[arg1] - 0x4C);
@@ -165999,7 +166083,45 @@ void func_002B8AA0(void) {
     func_0031D4C8(0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B8B50);
+/* NOT MATCHED: 2 differing lines (sw zero,0x20 is scheduled before the mask ori instead of after it) */
+
+
+
+
+extern u64 D_00577120;
+
+void func_002B8B50(void) {
+    u8 *p;
+    s32 next;
+    s32 tadr;
+    u32 chcr;
+    u32 mask;
+    u64 dma;
+
+    p = (u8 *)func_002BB5F8(0x40);
+    __asm__ volatile ("sq $0, 0(%0)" : : "r" (p) : "memory");
+    *(u64 *)(p + 0x0) = 0x70000002;
+    *(u64 *)(p + 0x10) = 0x1000000000008001;
+    *(u64 *)(p + 0x18) = 0xE;
+    *(u128 *)(p + 0x20) = *(u128 *)&D_00577120;
+    next = (s32)(p - (u8 *)0x80000000);
+    dma = 0x1000A000;
+    tadr = *(s32 *)0x1000A030;
+wait:
+    chcr = *(u32 *)0x1000A000;
+    if (chcr & 0x100) goto wait;
+    if (tadr != -1) *(s32 *)0x1000A030 = next;
+    mask = 0xFFFFFFF3;
+    /* the two empty asms only reproduce the original order of the mask setup, the QWC store and the and */
+    __asm__ volatile("" :: "r"(mask));
+    ((u32 *)(u32)dma)[8] = 0;
+    __asm__ volatile("" : "=r"(mask) : "0"(mask));
+    mask &= chcr;
+    ((u32 *)(u32)dma)[0] = mask | 0x105;
+wait2:
+    if (*(volatile u32 *)0x1000A000 & 0x100) goto wait2;
+    func_002BB730(0x40);
+}
 
 void func_002B8C28(void) {
     s32 r = ((s32 (*)(void))func_0033F888)();
