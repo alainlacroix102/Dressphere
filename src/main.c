@@ -128594,7 +128594,37 @@ void func_0024F6D8(u8 *a, s32 b, s32 c, u32 d) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0024F890);
+static inline u8 *entry_0024F890(s32 i) { return D_00541938 + (i % 16) * 16; }
+
+void func_0024F890(u8 *a, s32 b, s32 c, s32 d, s32 unused) {
+    f32 t[4];
+    u8 *p;
+    s32 r;
+    s32 sel;
+    f32 f;
+    func_0033EBE0((s32)t, 0, 0x10);
+    d += *(s16 *)(a + 0x32) * 2;
+    if ((u32)d < 0x10) {
+        p = D_00541938 + (d % 16) * 16;
+        r = func_002355A8(p);
+        if (func_00235598(p) / 2 + 0x800 < 0x800) {
+            f = (f32)(func_00235598(p) / 2) * 3.1415927f * 0.00048828125f;
+        } else {
+            f = (f32)(0x800 - func_00235598(p) / 2) * -3.1415927f * 0.00048828125f;
+        }
+        t[0] = f;
+        /* p is reused for the 16-byte record at 0x1C82200: one variable keeps it in $16 */
+        p = (u8 *)0x1C82200;
+        p += d * 16;
+        if (a[0x42] == 0) sel = r; else sel = b;
+        if (func_00235598(entry_0024F890(d))) func_0023B118(sel, c, 6, 0, d / 2 * 0x18, 0);
+        if (*(s8 *)p == 1 && func_00235598(entry_0024F890(d))) {
+            func_00230E48();
+            func_0020EF50(*(s32 *)(p + 4), sel + 0xA, c + 2, 0);
+            func_00230E68();
+        }
+    }
+}
 
 void func_0024FAB0(u8 *a) {
     s32 r = 0;
@@ -165590,7 +165620,35 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002B9588);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B98A0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B9B70);
+void func_002B9B70(u16 *r) {
+    u128 buf[16];
+    u8 *a = (u8 *)buf;
+    u8 *g = D_005770F0;
+    *(u64 *)(a + 0x10) = 0x900B400000008001UL;
+    *(u64 *)(a + 0x18) = 0xE42412EEEUL;
+    *(u16 *)(a + 0x20) = r[0];
+    *(u16 *)(a + 0x22) = r[1];
+    *(u16 *)(a + 0x24) = r[2];
+    *(u16 *)(a + 0x26) = r[3];
+    *(u64 *)(a + 0x28) = 6;
+    *(u64 *)(a + 0x30) = 1;
+    *(u64 *)(a + 0x38) = 0x14;
+    *(u32 *)(a + 0x40) = 0xC8;
+    *(u32 *)(a + 0x44) = 0x80;
+    *(u64 *)(a + 0x48) = 0x42;
+    *(u128 *)(a + 0x50) = 0x3F8000000000000000000000ULL;
+    *(u128 *)(a + 0x60) = 0x00000080000000800000008000000080ULL;
+    *(u128 *)(a + 0x70) = 0x00000000FFFFFFFE0000780000007200ULL;
+    *(u128 *)(a + 0x80) = 0x000000003F8000003F8000003F800000ULL;
+    *(u128 *)(a + 0x90) = 0x00000000FFFFFFFE0000880000008000ULL;
+    *(u128 *)(a + 0xA0) = *(u128 *)(g + 0x70);
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(a) : "memory");
+    *(u32 *)a = 0x7000000A;
+    FlushCache(0);
+    func_0031D4C8(0, 0);
+    func_0031E940(D_00404BDC, (s32)a);
+    func_0031D4C8(0, 0);
+}
 
 void func_002B9D00(void) {
     func_002B92F8(0);
