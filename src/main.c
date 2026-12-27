@@ -146678,7 +146678,91 @@ void func_00267CA0(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00267ED0);
+u32 func_00320D88(f32 *);
+void func_00263AD0();
+typedef int qw_267ED0 __attribute__((mode(TI)));
+typedef union { s32 i; f32 f; } U_267ED0;
+typedef struct { u8 *start; u8 *cur; s32 limit; } Pkt_267ED0;
+typedef union { u64 d[2]; s32 w[4]; f32 f[4]; } QU_267ED0;
+typedef struct { u8 pad[0xA4]; u8 *p; } O_267ED0;
+void func_00267ED0(u8 *obj, u8 *item, u8 *c) {
+    f32 v[3][4] __attribute__((aligned(16)));
+    s32 iv0[4] __attribute__((aligned(16)));
+    s32 iv1[4] __attribute__((aligned(16)));
+    f32 m0[16] __attribute__((aligned(16)));
+    f32 m1[16] __attribute__((aligned(16)));
+    Pkt_267ED0 pk;
+    u8 *p = (u8 *)D_005568C8;
+    u8 *q;
+    u8 *list;
+    u8 *pts;
+    s16 *a;
+    u8 *g;
+    u32 i;
+    list = *(u8 **)(c + 0xC);
+    { u8 *o = *(u8 **)(list + 4) + (s32)obj; pts = *(u8 **)(o + 0xA4); }
+    a = (s16 *)(obj + (*(s32 *)list + 0xA0));
+    pk.start = p;
+    pk.cur = p + 0x10;
+    pk.limit = 0x7FFFFFFF;
+    q = pk.cur;
+    func_00263BF0(m0);
+    func_00320210(m0, m0, D_00556660);
+    func_00320210(m1, D_00556760, D_00556660);
+    g = D_00556610;
+    v[2][0] = (a[0] * *(u16 *)(g + 0xD0)) >> 19;
+    v[2][1] = (a[1] * *(u16 *)(g + 0xD2)) >> 19;
+    v[2][2] = (a[2] * *(u16 *)(g + 0xD4)) >> 19;
+    v[2][3] = (a[3] * *(u16 *)(g + 0xD6)) >> 19;
+    ((QU_267ED0 *)p)[1].d[0] = 0x1000000000000001UL;
+    ((QU_267ED0 *)q)[0].d[1] = 0xE;
+    ((QU_267ED0 *)p)[2].d[0] = 0x44;
+    ((QU_267ED0 *)p)[2].d[1] = 0x42;
+    q += 0x20;
+    for (i = 0; i < *(u32 *)(item + 8); i++, pts += 0x30) {
+        __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, %0" : "=m"(*(qw_267ED0 *)v[0]) : "r"(pts));
+        __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tlqc2 $vf30, 0x0(%2)\n\t.word 0x4BFEFFE8 /* vadd.xyzw $vf31, $vf31, $vf30 */\n\tsqc2 $vf31, 0x0(%0)" : : "r"(v[1]), "r"(pts), "r"(pts + 0x20) : "memory");
+        if (func_00263CF0((u8 *)m0, (u8 *)v[0], (u8 *)2) != 0) continue;
+        func_003201E0(v[0], m1, v[0]);
+        func_003203B0(v[0], v[0], v[0][3]);
+        func_003201E0(v[1], m1, v[1]);
+        func_003203B0(v[1], v[1], v[1][3]);
+        if (func_00320D88(v[0]) != 0) continue;
+        if (func_00320D88(v[1]) != 0) continue;
+        *(u64 *)q = 0x4024C00000000001UL;
+        *(u64 *)(q + 8) = 0x5151;
+        q += 0x10;
+        ((s32 *)q)[0] = ((QU_267ED0 *)v[2])->f[0];
+        ((s32 *)q)[1] = ((QU_267ED0 *)v[2])->f[1];
+        ((s32 *)q)[2] = ((QU_267ED0 *)v[2])->f[2];
+        ((s32 *)q)[3] = ((QU_267ED0 *)v[2])->f[3];
+        q += 0x10;
+        __asm__ volatile("lqc2 $vf31, %1\n\t.word 0x4BFFF97D /* vftoi4.xyzw $vf31, $vf31 */\n\tsqc2 $vf31, 0x0(%0)" : : "r"(iv0), "m"(*(qw_267ED0 *)v[0]) : "memory");
+        __asm__ volatile("lqc2 $vf31, %1\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tsqc2 $vf31, 0x0(%0)" : : "r"(iv1), "m"(*(qw_267ED0 *)v[0]) : "memory");
+        ((U_267ED0 *)q)[0].i = iv0[0];
+        ((U_267ED0 *)q)[1].i = iv0[1];
+        ((U_267ED0 *)q)[2].i = iv1[2];
+        ((U_267ED0 *)q)[3].i = 0;
+        q += 0x10;
+        ((U_267ED0 *)q)[0].i = v[2][0];
+        ((U_267ED0 *)q)[1].i = v[2][1];
+        ((U_267ED0 *)q)[2].i = v[2][2];
+        ((U_267ED0 *)q)[3].i = 0;
+        q += 0x10;
+        __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\t.word 0x4BFFF97D /* vftoi4.xyzw $vf31, $vf31 */\n\tsqc2 $vf31, 0x0(%0)" : : "r"(iv0), "r"(v[1]) : "memory");
+        __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tsqc2 $vf31, 0x0(%0)" : : "r"(iv1), "r"(v[1]) : "memory");
+        ((U_267ED0 *)q)[0].i = iv0[0];
+        ((U_267ED0 *)q)[1].i = iv0[1];
+        ((U_267ED0 *)q)[2].i = iv1[2];
+        ((U_267ED0 *)q)[3].i = 0;
+        q += 0x10;
+    }
+    pk.cur = q;
+    func_00263AD0(&pk);
+    pk.cur += 0x10;
+    D_005568C8 = (s32)pk.cur;
+    ((void (*)(Pkt_267ED0 *))func_00263B90)(&pk);
+}
 
 static inline void Vu0CopyVec(void *d, void *s) {
     __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
