@@ -158427,7 +158427,18 @@ void func_0029C278(s32 arg0) {
     func_00297AB0(arg0, 0x1000);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029C2B0);
+s32 func_0029C2B0(s32 a) {
+    if (a == 0x1A2 || a == 0x23C) return 1;
+    if (a == 0x1A6) return 1;
+    {
+        /* register pins (Update 7, last resort): only to reproduce the original registers */
+        register s32 r asm("$2");
+        register s32 k asm("$3") = 0x182;
+        r = 1;
+        if (a != k) r = a == 9;
+        return r;
+    }
+}
 
 s32 func_0029C2F0(s32 a) {
     if (a == 0x252) {
