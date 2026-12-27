@@ -60067,7 +60067,109 @@ void func_0019D1E0(u32 *dst, Hsva19D1E0 *src, s32 count) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019D400);
+/* MATCH (y13). RGB colour transform with VU0; second function (no splat label) builds a gamma table in VU1 memory.
+ * col and the source pointer are volatile only to reproduce the per-component stores and reloads. */
+typedef struct { f32 m[3][4]; } __attribute__((aligned(8))) M34_19D400;
+extern const M34_19D400 D_00480BC0, D_00480BF0, D_00480C20, D_00480C50;
+
+void func_0019D400(u32 *dst, u32 *src, f32 *mul, f32 *add, s32 n) {
+    volatile s32 col[8];
+    M34_19D400 a = D_00480BC0;
+    M34_19D400 b = D_00480BF0;
+    M34_19D400 c = D_00480C20;
+    M34_19D400 d = D_00480C50;
+    f32 lim[4];
+    s32 i;
+    volatile u32 *s;
+    u32 *o;
+    func_0033EBE0((s32)lim, 0, 0x10);
+    lim[1] = 255.0f;
+    __asm__ volatile("lqc2 $vf4, 0x0(%0)\n\tlqc2 $vf5, 0x10(%0)\n\tlqc2 $vf6, 0x20(%0)" : : "r"(&a));
+    __asm__ volatile("lqc2 $vf8, 0x0(%0)\n\tlqc2 $vf9, 0x10(%0)\n\tlqc2 $vf10, 0x20(%0)" : : "r"(&b));
+    __asm__ volatile("lqc2 $vf12, 0x0(%0)" : : "r"(lim));
+    __asm__ volatile("lqc2 $vf13, 0x0(%0)" : : "r"(mul));
+    __asm__ volatile("lqc2 $vf14, 0x0(%0)" : : "r"(add));
+    s = src;
+    o = dst;
+    for (i = 0; i < n; i++) {
+        col[0] = *s & 0xFF;
+        col[1] = (*s >> 8) & 0xFF;
+        col[2] = (*s >> 16) & 0xFF;
+        col[3] = 0;
+        __asm__ volatile(
+            "lqc2 $vf16, %0\n\t"
+            ".word 0x4BD0813C\n\t" /* vitof0.xyz $vf16, $vf16 */
+            ".word 0x4BD021BC\n\t" /* vmulax.xyz ACC, $vf4, $vf16x */
+            ".word 0x4BD028BD\n\t" /* vmadday.xyz ACC, $vf5, $vf16y */
+            ".word 0x4BD0340A\n\t" /* vmaddz.xyz $vf16, $vf6, $vf16z */
+            ".word 0x4BCD842A\n\t" /* vmul.xyz $vf16, $vf16, $vf13 */
+            ".word 0x4BCE8428\n\t" /* vadd.xyz $vf16, $vf16, $vf14 */
+            ".word 0x4BD041BC\n\t" /* vmulax.xyz ACC, $vf8, $vf16x */
+            ".word 0x4BD048BD\n\t" /* vmadday.xyz ACC, $vf9, $vf16y */
+            ".word 0x4BD0540A\n\t" /* vmaddz.xyz $vf16, $vf10, $vf16z */
+            ".word 0x4BC08410\n\t" /* vmaxx.xyz $vf16, $vf16, $vf0x */
+            ".word 0x4BCC8415\n\t" /* vminiy.xyz $vf16, $vf16, $vf12y */
+            ".word 0x4BF0817C\n\t" /* vftoi0.xyzw $vf16, $vf16 */
+            "sqc2 $vf16, %0"
+            : "+m"(*(u128 *)col));
+        *o = (col[0] & 0xFF) | (*s & 0xFF000000) | (((col[2] << 16) & 0xFF0000) | ((col[1] << 8) & 0xFF00));
+        s++;
+        o++;
+    }
+}
+
+void func_0019D670(u32 *dst, u32 *src, s32 n, f32 k) {
+    volatile s32 col[8];
+    f32 *t = (f32 *)0x11004000;
+    s32 i = 0;
+    M34_19D400 a = D_00480BC0;
+    M34_19D400 b = D_00480BF0;
+    M34_19D400 c = D_00480C20;
+    M34_19D400 d = D_00480C50;
+    f32 lim[4];
+    volatile u32 *s;
+    u32 *o;
+    func_0033EBE0((s32)lim, 0, 0x10);
+    lim[1] = 255.0f;
+    for (; i < 0x100; i++) {
+        f32 x = i;
+        *t = x + (__builtin_sqrtf(x) - x) * -k;
+        t += 4;
+    }
+    FlushCache(0);
+    __asm__ volatile("sync\n\tsync.p");
+    __asm__ volatile("lqc2 $vf4, 0x0(%0)\n\tlqc2 $vf5, 0x10(%0)\n\tlqc2 $vf6, 0x20(%0)" : : "r"(&a));
+    __asm__ volatile("lqc2 $vf8, 0x0(%0)\n\tlqc2 $vf9, 0x10(%0)\n\tlqc2 $vf10, 0x20(%0)" : : "r"(&b));
+    __asm__ volatile("lqc2 $vf12, 0x0(%0)" : : "r"(lim));
+    s = src;
+    o = dst;
+    for (i = 0; i < n; i++) {
+        col[0] = *s & 0xFF;
+        col[1] = (*s >> 8) & 0xFF;
+        col[2] = (*s >> 16) & 0xFF;
+        col[3] = 0;
+        __asm__ volatile(
+            "lqc2 $vf16, %0\n\t"
+            ".word 0x4BD0813C\n\t" /* vitof0.xyz $vf16, $vf16 */
+            ".word 0x4BD021BC\n\t" /* vmulax.xyz ACC, $vf4, $vf16x */
+            ".word 0x4BD028BD\n\t" /* vmadday.xyz ACC, $vf5, $vf16y */
+            ".word 0x4BD0340A\n\t" /* vmaddz.xyz $vf16, $vf6, $vf16z */
+            ".word 0x4B11817C\n\t" /* vftoi0.x $vf17, $vf16 */
+            ".word 0x4A018BFC\n\t" /* vmtir $vi1, $vf17x */
+            ".word 0x4B100B7C\n\t" /* vlqi.x $vf16, ($vi1++) */
+            ".word 0x4BD041BC\n\t" /* vmulax.xyz ACC, $vf8, $vf16x */
+            ".word 0x4BD048BD\n\t" /* vmadday.xyz ACC, $vf9, $vf16y */
+            ".word 0x4BD0540A\n\t" /* vmaddz.xyz $vf16, $vf10, $vf16z */
+            ".word 0x4BC08410\n\t" /* vmaxx.xyz $vf16, $vf16, $vf0x */
+            ".word 0x4BCC8415\n\t" /* vminiy.xyz $vf16, $vf16, $vf12y */
+            ".word 0x4BF0817C\n\t" /* vftoi0.xyzw $vf16, $vf16 */
+            "sqc2 $vf16, %0"
+            : "+m"(*(u128 *)col));
+        *o = (col[0] & 0xFF) | (*s & 0xFF000000) | (((col[2] << 16) & 0xFF0000) | ((col[1] << 8) & 0xFF00));
+        s++;
+        o++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0019D968);
 
