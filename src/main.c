@@ -180234,17 +180234,25 @@ void func_002B2688(u8 *w, u8 *o) {
         t += step;
         p--;
     }
-    __asm__ volatile(
-        ".set noreorder\n\t"
-        "lw $2, 0x50(%0)\n\t"
-        "bne $2, %2, 1f\n\t"
-        "nop\n\t"
-        "lh $3, 0x0(%1)\n\t"
-        "ori $3, $3, 1\n\t"
-        "sh $3, 0x0(%1)\n"
-        "1:\n\t"
-        ".set reorder"
-        : : "r"(w), "r"(e + 0xB0), "r"(*(u16 *)(d + 4)) : "$2", "$3");
+    {
+        /* Steering, no code: the empty asm statements keep the flag address and the limit in their own
+         * registers, stop the compiler from filling the branch delay slot, and keep the signed load.
+         * lim and bits are pinned. */
+        s16 *flag;
+        register s32 lim __asm__("$5");
+        register s32 bits __asm__("$3");
+        s32 hit;
+
+        __asm__("" : "=r"(flag), "=r"(lim) : "0"(e + 0xB0), "1"(*(u16 *)(d + 4)) : "$3");
+        hit = ((Un002B2688 *)(w + 0x50))->w;
+        if (hit == lim) {
+            __asm__ volatile("");
+            bits = *flag;
+            __asm__("" : "+r"(bits));
+            bits |= 1;
+            *flag = bits;
+        }
+    }
     rate = *(f32 *)(q + 0x30);
     v = (s32)rate;
     if (v <= 0) return;
@@ -180324,8 +180332,8 @@ void func_002B2688(u8 *w, u8 *o) {
 
                     r = 0x70003F00;
                     ofs = (n % *(u16 *)(d + 4)) * 16;
-                    /* Steering, no code: one more use of the count puts it in $6 and leaves $7 for b. */
-                    __asm__("" : : "r"(*(u16 *)(d + 4)));
+                    /* Steering, no code: extra uses of the count put it in $6 and leave $7 for b. */
+                    __asm__("" : : "r"(*(u16 *)(d + 4)), "r"(*(u16 *)(d + 4)), "r"(*(u16 *)(d + 4)));
                     a = (Pt002B2688 *)((u8 *)p + ofs);
                     __asm__ volatile(
                         "lqc2 $vf31, 0x0(%1)\n\t"
