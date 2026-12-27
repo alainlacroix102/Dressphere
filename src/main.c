@@ -60657,7 +60657,47 @@ void func_0019F818(u8 *a, f32 *verts, s32 n, f32 *col, void *m) {
     *(Q_0019F818 **)(a + 4) = p;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0019F9F0);
+static inline u64 tag_0019F9F0(u64 n, u64 pr) {
+    return n | ((u64)1 << 46) | (pr << 47) | ((u64)2 << 60);
+}
+void func_0019F9F0(s32 prim, f32 *verts, s32 n, s32 col) {
+    s32 pkt[4];
+    s32 c[4] __attribute__((aligned(16)));
+    f32 *k = (f32 *)col;
+    s32 pr = prim | 0x80;
+    s32 *p;
+    s32 i;
+    if ((s32)k[3] != 0x80) pr = prim;
+    /* Matching only: empty barrier to reproduce the original scheduling. */
+    __asm__("" ::: "memory");
+    func_0019F2C8(pkt);
+    func_0019F370(pkt, D_003543C8);
+    p = (s32 *)pkt[1];
+    ((u64 *)p)[1] = 0x51;
+    ((u64 *)p)[0] = tag_0019F9F0(n, pr);
+    p += 4;
+    for (i = 0; i < n; i++) {
+        f32 *v = (f32 *)(i * 16 + (s32)verts);
+        c[0] = (s32)(k[0] * v[2]) >> 8;
+        c[1] = (s32)(k[1] * v[2]) >> 8;
+        c[2] = (s32)(k[2] * v[2]) >> 8;
+        ((s32 *)c)[3] = (s32)k[3];
+        p[0] = c[0];
+        p[1] = c[1];
+        p[2] = c[2];
+        p[3] = c[3];
+        p += 4;
+        __asm__ volatile("lqc2 $vf31, 0x0(%0)\n\t.word 0x4BFFF97D /* vftoi4.xyzw $vf31, $vf31 */\n\tsqc2 $vf31, 0x0(%1)" : : "r"(v), "r"(c) : "memory");
+        p[0] = c[0];
+        p[1] = c[1];
+        p[2] = 0;
+        p[3] = 0;
+        p += 4;
+    }
+    pkt[1] = (s32)p;
+    func_0019F3B8(pkt);
+    func_0019F410(pkt);
+}
 
 void func_0019FB70(s32 a, f32 x, f32 y, f32 w, f32 h) {
     f32 v[4][4];
