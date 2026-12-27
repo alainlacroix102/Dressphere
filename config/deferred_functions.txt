@@ -1,8 +1,4 @@
 func_00334C50
 func_001D1C40
-func_002C0480
 func_002ECDE8
 func_0031E708
-func_001CF040
-func_001CF100
-func_0021BC98

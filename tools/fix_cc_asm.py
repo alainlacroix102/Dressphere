@@ -116,6 +116,7 @@ def align_jumps(lines):
 # (applying that everywhere changes other functions).
 CVT_IN_B_SLOT = {"func_002BAC00", "func_003115A0", "func_001CBEA8", "func_001CAE78", "func_002DA488", "func_0027CE48"}
 MTC1_ZERO_LOOP = {"func_001B6788", "func_0012A808"}
+MTC1_ZERO_LOOP.add("func_001B3E58")
 CVT_IN_B_SLOT |= {"func_00283E78", "func_00284A58"}
 
 

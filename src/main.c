@@ -14574,7 +14574,30 @@ void func_00126048(u8 *arg) {
     h->x0 = 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001260C8);
+extern u8 D_0047AAE0[];
+
+typedef struct H_001260C8 {
+    struct H_001260C8 *next;
+    struct H_001260C8 *prev;
+    u32 x8;
+    u32 flags;
+} H_001260C8;
+
+/* Merges a free heap block with the free blocks around it; returns the merged block. */
+s32 *func_001260C8(s32 *arg0) {
+    H_001260C8 *h = (H_001260C8 *)arg0;
+    s32 ra;
+
+    if (h->flags & 0xF) return (s32 *)h;
+    while (!(h->prev->flags & 0xF)) h = h->prev;
+    if (h->flags & 0xF) {
+        SAVE_RA(ra);
+        func_0012A130(1, D_0047AAE0, D_0047A6C0, 0x2CC, 0, ra);
+    }
+    while (!(h->flags & 0xF) && !(h->next->flags & 0xF)) h->next = h->next->next;
+    h->next->prev = h;
+    return (s32 *)h;
+}
 
 void func_001261C0(s32 a0, s32 *a1, s32 *a2, s32 *a3) {
     s32 ra0;
@@ -72849,7 +72872,7 @@ s32 func_001AF548(s32 p, s32 a) {
     return r;
 }
 
-s32 func_001B1028(s32 *, s32, s32, s32);
+void func_001B1028(s32 *, s32, s32, s32);
 /* flag word at +0xBC */
 typedef struct { u32 lo:4; u32 m:8; u32 b12:1; u32 hi:19; } F_1AF638;
 static inline void Vec4CopyVu(void *d, void *s) {
@@ -73668,7 +73691,62 @@ void func_001B1010(s32 a) {
     func_0033EBE0(a, 0, 0xD0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B1020);
+typedef struct {
+    s32 flags;
+    void *x4;
+    u8 x8;
+    u8 pad9[0x17];
+    u8 *mtx;
+    u8 *x24;
+    u8 *x28;
+    u8 *x2C;
+} Sub_001B1028;
+typedef struct {
+    s32 flags;
+    s32 x4;
+    u8 pad8[8];
+    Sub_001B1028 sub;
+    u8 pad40[0x40];
+    s32 x80;
+    s32 x84;
+    u8 pad88[8];
+    u8 mtx[0x40];
+} Obj_001B1028;
+extern u8 D_00556820[];
+extern u8 D_00556860[];
+void func_001B10D0(u8 *a);
+
+void func_001B1020(u8 *a) {
+}
+
+void func_001B1028(s32 *arg, s32 a, s32 b, s32 c) {
+    Obj_001B1028 *p = (Obj_001B1028 *)arg;
+    Sub_001B1028 *s;
+    s32 type = 0x1C;
+    s32 mode;
+
+    s = &p->sub;
+    p->x80 = b;
+    p->flags = 1;
+    p->x4 = a;
+    mode = 0x44;
+    p->x84 = c;
+    s->x4 = (void *)D_003543C8;
+    s->flags = type;
+    s->x8 = mode;
+    s->mtx = p->mtx;
+    s->x24 = D_00556860;
+    s->x28 = D_00556820;
+    s->x2C = (u8 *)b;
+}
+
+extern void func_001B1208_a(u8 *a) __asm__("func_001B1208");
+void func_001B1088(u8 *a) {
+    if (*(s32 *)a & 1) {
+        func_001B10D0(a);
+        func_001B1208_a(a);
+    }
+}
 
 void func_001B10D0(u8 *a) {
     u8 *q = a + 0x10;
@@ -74849,7 +74927,60 @@ void func_001B3E10(F1B3D98Obj *p) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B3E58);
+typedef struct { f32 x, y, z, w; } V_001B3E58;
+typedef struct N_001B3E58 { u8 pad0[0x14]; void (*cb)(struct N_001B3E58 *, void *); } N_001B3E58;
+typedef struct {
+    f32 x0;
+    f32 dt;
+    u8 pad8[8];
+    s32 num;
+    f32 mass;
+    V_001B3E58 *pos;
+    V_001B3E58 *x1C;
+    V_001B3E58 *vel;
+    V_001B3E58 *force;
+    s32 count;
+    N_001B3E58 **nodes;
+} O_001B3E58;
+
+static inline void vscale_001B3E58(void *d, void *s, f32 k) {
+    __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tqmtc2.ni %2, $vf30\n\t.word 0x4BDEFFD8 /* vmulx.xyz $vf31, $vf31, $vf30x */\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s), "r"(k) : "memory");
+}
+static inline void vadd_001B3E58(void *d, void *a, void *b) {
+    __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tlqc2 $vf30, 0x0(%2)\n\t.word 0x4BDEFFE8 /* vadd.xyz $vf31, $vf31, $vf30 */\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+
+/* One integration step: clear forces, run the force callbacks, then update velocity and position. */
+void func_001B3E58(void *arg) {
+    O_001B3E58 *s = arg;
+    V_001B3E58 v;
+    s32 i;
+    s32 n = s->num;
+    V_001B3E58 *f = s->force;
+    V_001B3E58 *p = s->pos;
+    V_001B3E58 *u = s->vel;
+    f32 m = s->mass;
+    f32 dt = s->dt;
+    f32 h;
+
+    for (i = 0; i < n; i++) {
+        f[i].x = f[i].y = f[i].z = f[i].w = 0.0f;
+    }
+    for (i = 0; i < s->count; i++) {
+        N_001B3E58 *e = s->nodes[i];
+        if (e->cb) {
+            e->cb(e, s);
+        }
+    }
+    h = dt / m;
+    for (i = 0; i < n; i++) {
+        vscale_001B3E58(&v, &f[i], h);
+        vadd_001B3E58(&u[i], &u[i], &v);
+        vscale_001B3E58(&v, &u[i], dt);
+        vadd_001B3E58(&p[i], &p[i], &v);
+    }
+    s->dt = dt;
+}
 
 void func_001B3FE0(f32 *p, f32 t) {
     p[2] = t;
@@ -85947,9 +86078,61 @@ void func_001CEFC8(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CF040);
+typedef struct { u8 pad[0x7930]; u16 id[0x100]; u8 v[0x44]; } T_001CF040;
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001CF100);
+/* `slot` (first free entry) is computed but never used: it leaves no code of its own. */
+void func_001CF040(void) {
+    s32 n = func_001D3468();
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        s32 id = i + 0x2000;
+        s32 slot = -1;
+        s32 j;
+
+        for (j = 0; j < 0x44; j++) {
+            if (((T_001CF040 *)D_0036C710)->id[j] == id) {
+                ((T_001CF040 *)D_0036C710)->v[j] = 99;
+                break;
+            }
+            if (((T_001CF040 *)D_0036C710)->id[j] == 0xFF && slot < 0) {
+                slot = j;
+            }
+        }
+        if (i >= 0) {
+            ((T_001CF040 *)D_0036C710)->id[i] = id;
+            ((T_001CF040 *)D_0036C710)->v[i] = 99;
+        }
+    }
+}
+
+typedef struct { u8 pad[0x7C70]; u16 id[0x80]; u8 v[0x80]; } T_001CF100;
+
+/* `slot` (first free entry) is computed but never used: it leaves no code of its own. */
+void func_001CF100(void) {
+    s32 n = func_001D38E8();
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        s32 id = i + 0x9000;
+        s32 slot = -1;
+        s32 j;
+
+        for (j = 0; j < 0x80; j++) {
+            if (((T_001CF100 *)D_0036C710)->id[j] == id) {
+                ((T_001CF100 *)D_0036C710)->v[j] = 99;
+                break;
+            }
+            if (((T_001CF100 *)D_0036C710)->id[j] == 0xFF && slot < 0) {
+                slot = j;
+            }
+        }
+        if (i >= 0) {
+            ((T_001CF100 *)D_0036C710)->id[i] = id;
+            ((T_001CF100 *)D_0036C710)->v[i] = 99;
+        }
+    }
+}
 
 typedef struct {
     u8 pad[0x7930];
@@ -115526,7 +115709,33 @@ s32 func_0021BC70(s32 arg0, s32 arg1) {
     return *(s32 *)(arg1 * 8 + D_0053B750[arg0] + 4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0021BC98);
+extern s32 *D_00520250;
+
+/* Loads the two text tables and turns their 16 section offsets into addresses. */
+void func_0021BC98(void) {
+    s32 i;
+
+    D_00520250 = (s32 *)func_00219F90(0x12, 2);
+    D_00520248[0] = (u8 *)D_00520250;
+    for (i = 0; i < 16; i++) {
+        if (D_00520250[i] > 0) {
+            ((s32 *)D_00520248[0])[i] = (s32)D_00520250 + D_00520250[i];
+        } else {
+            ((s32 *)D_00520248[0])[i] = 0;
+        }
+    }
+    if (func_00218E60() == 1) {
+        D_00520250 = (s32 *)func_00219F90(4, 2);
+        D_00520248[1] = (u8 *)D_00520250;
+        for (i = 0; i < 16; i++) {
+            if (D_00520250[i] > 0) {
+                ((s32 *)D_00520248[1])[i] = (s32)D_00520250 + D_00520250[i];
+            } else {
+                ((s32 *)D_00520248[1])[i] = 0;
+            }
+        }
+    }
+}
 
 s32 func_0021BD90(s32 arg0) {
     s32 b[4];
@@ -185651,7 +185860,39 @@ INCLUDE_ASM("asm/nonmatchings/main", func_002B9588);
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B98A0);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B9B70);
+extern s32 D_00404BDC;
+
+typedef union { u64 d[2]; u32 w[4]; u16 h[8]; u128 q; } Q_002B9B70;
+
+/* Builds a one-sprite GS packet on the stack and sends it; s holds four 16-bit values (probably r, g, b, a). */
+void func_002B9B70(u16 *s) {
+    Q_002B9B70 p[16];
+    u8 *g = D_005770F0;
+    p[1].d[0] = 0x900B400000008001;
+    p[1].d[1] = 0xE42412EEE;
+    p[2].h[0] = s[0];
+    p[2].h[1] = s[1];
+    p[2].h[2] = s[2];
+    p[2].h[3] = s[3];
+    p[2].d[1] = 6;
+    p[3].d[0] = 1;
+    p[3].d[1] = 0x14;
+    p[4].w[0] = 0xC8;
+    p[4].w[1] = 0x80;
+    p[4].d[1] = 0x42;
+    p[5].q = 0x000000003F8000000000000000000000;
+    p[6].q = 0x00000080000000800000008000000080;
+    p[7].q = 0x00000000FFFFFFFE0000780000007200;
+    p[8].q = 0x000000003F8000003F8000003F800000;
+    p[9].q = 0x00000000FFFFFFFE0000880000008000;
+    p[10].q = *(u128 *)(g + 0x70);
+    __asm__ volatile("sq $0, 0(%0)" : : "r"(p) : "memory");
+    p[0].w[0] = 0x7000000A;
+    FlushCache(0);
+    func_0031D4C8(0, 0);
+    func_0031E940(D_00404BDC, (s32)p);
+    func_0031D4C8(0, 0);
+}
 
 void func_002B9D00(void) {
     func_002B92F8(0);
@@ -189340,7 +189581,33 @@ void func_002C0450(s32 a, s32 b, s32 c, s32 d, s32 e) {
     func_002C0220_w(a, v, x, y);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002C0480);
+extern s32 D_00405330[];
+typedef struct { u8 unk0; s8 kind; s16 count; s32 unk4; s32 w8; s32 wC; } Rec_002C0480;
+
+/* The original splits the 64-bit value into words without the 32-bit truncation cc1 normally adds.
+   Steering only, no instructions: `lo` is the low word of v read through the same register ($5); the first empty
+   asm reuses the shifted 64-bit register as a 32-bit value; the second keeps `kind` out of $3 and its mask after
+   the two stores. */
+void func_002C0480(u8 *a, u64 v) {
+    register u64 full __asm__("$5") = v;
+    register s32 lo __asm__("$5");
+    Rec_002C0480 *p = (Rec_002C0480 *)(a + 0x20);
+
+    while (1) {
+        s32 kind;
+        s32 hi;
+
+        kind = *(u8 *)&p->kind;
+        if (p->kind == -1) {
+            return;
+        }
+        __asm__("" : "=r"(hi) : "0"(full >> 32));
+        p->w8 = lo;
+        p->wC = hi;
+        __asm__ volatile("" : : : "$3");
+        p = (Rec_002C0480 *)((u8 *)p + D_00405330[kind & 7] * p->count + 0x10);
+    }
+}
 
 extern s32 D_00405330[];
 typedef struct { u8 unk0; s8 kind; s16 count; s32 unk4; s32 w8; s32 wC; } Rec_002C04D8;
@@ -189514,7 +189781,118 @@ u8 *func_002C0A48(u8 *p, s32 i) {
 void func_002C0A98(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002C0AA0);
+extern u8 D_005771A0[];
+
+typedef struct {
+    u32 flags;
+    s32 addr;
+    union { s16 h; u8 b[2]; } col;
+    u8 padA[0x2E];
+    u8 *x38;
+    u8 *x3C;
+    u8 pad40[0x10];
+} St_002C0AA0;
+typedef struct {
+    u32 flags;
+    s32 x4;
+    s32 off8;
+    s32 offC;
+    s16 x10;
+    s16 x12;
+    s16 x14;
+    u8 x16;
+    u8 x17;
+} Tex_002C0AA0;
+typedef struct {
+    u8 pad0[0x100];
+    u64 x100;
+    u64 x108;
+    u64 x110;
+    u64 x118;
+    u64 x120;
+    u64 x128;
+    s32 x130;
+    s32 x134;
+    u64 x138;
+    u128 x140;
+    u64 x150;
+    u64 x158;
+    u8 pad160[0x80];
+    u128 x1E0;
+    u8 pad1F0[0x110];
+    St_002C0AA0 st;
+    u8 pad350[0x40];
+    s32 x390;
+    s32 x394;
+    s32 x398;
+    s32 x39C;
+} Pkt_002C0AA0;
+
+u8 *func_002C0AA0(u8 *a0, u8 *a1, u8 *a2) {
+    Tex_002C0AA0 *tex = (Tex_002C0AA0 *)a0;
+    Pkt_002C0AA0 *p = (Pkt_002C0AA0 *)a2;
+    St_002C0AA0 *st = &p->st;
+    u64 sc;
+    u8 *t0;
+    u8 *t1;
+    u8 *v;
+    u8 *w;
+    s32 addr;
+
+    __asm__ volatile("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r"(st), "r"(a1) : "$2", "memory");
+    __asm__ volatile("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r"(a2 + 0x310), "r"(a1 + 0x10) : "$2", "memory");
+    __asm__ volatile("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r"(a2 + 0x320), "r"(a1 + 0x20) : "$2", "memory");
+    __asm__ volatile("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r"(a2 + 0x330), "r"(a1 + 0x30) : "$2", "memory");
+    __asm__ volatile("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r"(a2 + 0x340), "r"(a1 + 0x40) : "$2", "memory");
+    __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(a2) : "memory");
+
+    if (st->x38 == 0) v = a0 + tex->off8;
+    else v = st->x38;
+    if (st->x3C == 0) w = a0 + tex->offC;
+    else w = st->x3C;
+    st->x38 = v;
+    st->x3C = w;
+    t0 = D_005770F0;
+    t1 = D_005771A0;
+    addr = st->addr;
+    p->x390 = addr + (tex->x12 << 4);
+    p->x394 = addr;
+    p->x39C = p->x390 + (tex->x14 << 4);
+    p->x100 = 0x70000005;
+    p->x108 = 0;
+    p->x110 = 0x4000000000008001;
+    p->x118 = 0xEEEEEEEE;
+    p->x128 = 6;
+
+    if (st->col.h != 0) {
+        p->x130 = st->col.b[0];
+        p->x134 = st->col.b[1];
+    } else {
+        p->x130 = tex->x16;
+        p->x134 = tex->x17;
+    }
+    p->x138 = 0x42;
+    if (st->flags & 8) {
+        p->x140 = *(u128 *)(t1 + 0x30);
+    } else {
+        p->x140 = *(u128 *)(t0 + 0x30);
+    }
+    if (tex->flags & 0x10) {
+        u64 r, g, b, a;
+        r = *(u16 *)(a1 + 0x50);
+        a = *(u16 *)(a1 + 0x56);
+        g = *(u16 *)(a1 + 0x52);
+        b = *(u16 *)(a1 + 0x54);
+        sc = 0xA | (r << 4) | (g << 14) | (b << 24) | (a << 34);
+        p->x150 = sc;
+    } else if (tex->flags & 4) {
+        p->x150 = 0;
+    } else {
+        p->x150 = 5;
+    }
+    p->x158 = 8;
+    return (u8 *)st;
+}
 
 s32 func_002C62A0();
 typedef struct { s32 w0; s32 w4; u16 h8; s32 wC; u64 d10; u32 w18; s32 w1C; s32 w20; u8 pad24[0x10]; s32 w34; u64 d38; s32 w40; s32 w44; u8 pad48[0x28]; } S_2C0C58;
