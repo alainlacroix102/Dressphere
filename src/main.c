@@ -158756,7 +158756,257 @@ s32 func_0029C708(s32 arg0, void *arg1) {
     return *(s16 *)((u8 *)arg1 + 2) + (s32)arg1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029C718);
+/* MATCH (register pins in case 0xA000 and 0xF000 only reproduce the original register choice) */
+
+extern u8 D_0058861A;
+
+typedef struct { u8 pad0[0x18]; u8 b18; u8 pad19[7]; } E_29C718;
+typedef struct { s32 w0; s32 w4; u8 pad8[0x18]; } F_29C718;
+
+u8 *func_0029C718(u8 *a, u8 *c) {
+    u8 *o = *(u8 **)(a + 0x220);
+    u16 h = *(u16 *)(a + 0x21A);
+    s32 n;
+    s32 v;
+    s32 r;
+    f32 f;
+    s32 off;
+
+    switch (h & 0xF000) {
+    case 0x0000:
+        n = *(s16 *)(c + 2);
+        if (!(func_002BBB58(0x100) < n)) {
+            c += 6;
+            break;
+        }
+        off = *(s16 *)(c + 4);
+        goto add;
+        break;
+    case 0x1000:
+        func_002953A0(a, (s32)c);
+        r = func_001D6568();
+        if (D_005892B0) {
+            n = *(s16 *)(a + 0x3B8);
+            if (n) {
+                r = n;
+            }
+        }
+        if (!(r == *(s16 *)(c + 2))) {
+            c += 6;
+            break;
+        }
+        off = *(s16 *)(c + 4);
+        goto add;
+        break;
+    case 0x2000:
+        func_002953A0(a, (s32)c);
+        r = func_001D6568();
+        if (D_005892B0) {
+            n = *(s16 *)(a + 0x3B8);
+            if (n) {
+                r = n;
+            }
+        }
+        if (!(r != *(s16 *)(c + 2))) {
+            c += 6;
+            break;
+        }
+        off = *(s16 *)(c + 4);
+        goto add;
+        break;
+    case 0x3000:
+        if (*(s8 *)(a + 0x21E)) {
+            do { do { do { r = func_001C9FF0(o[0x18]); } while (0); } while (0); } while (0);
+            if (r) {
+                off = *(s16 *)(c + 2);
+                goto add;
+            }
+        }
+        c += 4;
+        break;
+    case 0x4000:
+        if (*(s8 *)(a + 0x21E)) {
+            r = func_001CA060(o[0x18]);
+            if (r) {
+                off = *(s16 *)(c + 2);
+                goto add;
+            }
+        }
+        c += 4;
+        break;
+    case 0x5000:
+        r = func_00183008();
+    compare:
+        h = *(u16 *)(a + 0x21A);
+        v = *(u16 *)(c + 2) + (*(u16 *)(c + 4) << 16);
+        if (!(h & 0x800)) {
+            if (!(r == v)) {
+                c += 8;
+                break;
+            }
+            off = *(s16 *)(c + 6);
+            goto add;
+        } else {
+            if (!(r != v)) {
+                c += 8;
+                break;
+            }
+            off = *(s16 *)(c + 6);
+            goto add;
+        }
+        break;
+    case 0x6000:
+        r = 0;
+        if (*(s8 *)(a + 0x21E)) {
+            r = func_001BEAF8();
+        }
+        goto compare;
+    case 0x7000:
+    case 0x8000:
+        r = ((F_29C718 *)D_00453BB0)[func_00298080(D_00459A00[o[0x18]], 0, 0)].w4;
+        v = *(s16 *)(c + 2);
+        if (*(u16 *)(a + 0x21A) & 0x1000) {
+            if (!(r == v)) {
+                c += 6;
+                break;
+            }
+            off = *(s16 *)(c + 4);
+            goto add;
+        } else {
+            if (!(r != v)) {
+                c += 6;
+                break;
+            }
+            off = *(s16 *)(c + 4);
+            goto add;
+        }
+        break;
+    case 0x9000:
+        r = ((s32 (*)(s32))func_001CA110)(o[0x18]);
+        if (*(u16 *)(a + 0x21A) & 0x800) {
+            if (r == 0) {
+                c += 4;
+                break;
+            }
+            off = *(s16 *)(c + 2);
+            goto add;
+        } else {
+            if (r == 0) {
+                off = *(s16 *)(c + 2);
+                goto add;
+            }
+            c += 4;
+            break;
+        }
+    case 0xA000:
+        if (D_005892B0) {
+            /* register pins only reproduce the original register choice */
+            register u8 x asm("$5") = D_0058861A;
+            register u8 *q asm("$4") = D_2008D88;
+            s32 *w = D_0045A344;
+            if (x ? *(u16 *)(q + 0x40) & 0x10 : *(u16 *)(q + 0x40) & 1) {
+                if ((w[0] & 0xA0) != 0xA0) {
+                    goto set;
+                }
+            }
+        }
+        c += 2;
+        break;
+    set:
+        a[0x210] = 1;
+        break;
+    case 0xB000:
+        do { do { do { do { do { do { func_0010C340((u8 *)D_00459A00[o[0x18]], (f32 *)a); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
+        __asm__ volatile("lqc2 $vf31, 0x0(%0)\n\t.word 0x4BDFFFEA /* vmul.xyz $vf31, $vf31, $vf31 */\n\t.word 0x4B1FFFC1 /* vaddy.x $vf31, $vf31, $vf31y */\n\t.word 0x4B1FFFC2 /* vaddz.x $vf31, $vf31, $vf31z */\n\t.word 0x4A1F03BD /* vsqrt Q, $vf31x */\n\tvwaitq\n\t.word 0x4B0007E0 /* vaddq.x $vf31, $vf0, Q */\n\tsqc2 $vf31, 0x10(%0)" : : "r"(a) : "memory");
+        f = *(f32 *)(a + 0x10);
+        switch (*(u16 *)(a + 0x21A) & 0xF00) {
+        case 0:
+            if (f < 0.4f) {
+                off = *(s16 *)(c + 2);
+                goto add;
+            }
+            c += 4;
+            break;
+        case 0x200:
+            if (0.4f <= f && f < 1.2f) {
+                off = *(s16 *)(c + 2);
+                goto add;
+            }
+            c += 4;
+            break;
+        case 0x400:
+            if (1.2f <= f) {
+                off = *(s16 *)(c + 2);
+                goto add;
+            }
+            c += 4;
+            break;
+        }
+        break;
+    case 0xC000:
+        f = func_0010C3B8();
+        func_0010B548(D_00459A00[o[0x18]], 1, (s32)a);
+        if (f <= *(f32 *)(a + 4)) {
+            off = *(s16 *)(c + 2);
+            goto add;
+        }
+        c += 4;
+        break;
+    case 0xD000:
+        if (h & 0x800) {
+            if (D_00459DC0[o[0x18]] & o[0xB3]) {
+                c += 4;
+                break;
+            }
+            off = *(s16 *)(c + 2);
+            goto add;
+        } else {
+            if (D_00459DC0[o[0x18]] & o[0xB3]) {
+                off = *(s16 *)(c + 2);
+                goto add;
+            }
+            c += 4;
+        }
+        break;
+    case 0xE000:
+        if (((E_29C718 *)D_00455A00)[*(u16 *)(o + 0x14)].b18 == o[0x18]) {
+            off = *(s16 *)(c + 2);
+            goto add;
+        }
+        c += 4;
+        break;
+    case 0xF000:
+        {
+            s32 x = 0;
+            r = (s16)(h & 0x800);
+            if (D_005892B0) {
+                register u8 *q2 asm("$4") = D_2008D88;
+                if (*(u16 *)(q2 + 0x40) & 0x10) {
+                    x = D_0058861A != 0;
+                } else {
+                    x = D_0058861A == 0;
+                }
+            }
+            if (x) {
+                if (!r) {
+                    off = *(s16 *)(c + 2);
+                    goto add;
+                }
+                c += 4;
+                break;
+            }
+            if (!r) {
+                c += 4;
+                break;
+            }
+            off = *(s16 *)(c + 2);
+        add:
+            c += off;
+        }
+        break;
+    }
+    return c;
+}
 
 extern u8 D_0058861A;
 typedef struct { u8 pad[8]; u8 n; u8 pad9[7]; u8 ids[0x10]; } X_0029CD30;
