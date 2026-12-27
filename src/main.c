@@ -143774,7 +143774,117 @@ void func_00267610(u8 *a0, u8 *a1) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00267660);
+// (60, 30, 16)
+
+typedef struct {
+    s32 f0;
+    s32 f4;
+    union {
+        u16 h;
+        u8 b[2];
+    } f8;
+    u8 fA;
+    u8 fB;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    u8 *f20;
+    u8 *f24;
+    u8 *f28;
+    u8 *f2C;
+    f32 *f30;
+    u8 *f34;
+    u8 *f38;
+    u8 *f3C;
+    s32 f40;
+    s32 f44;
+} S_267660;
+
+extern u8 D_00556860[];
+extern u8 D_00556820[];
+extern u8 *D_00556610;
+extern s32 D_005568C8;
+s32 func_00267270();
+
+typedef union { u8 *p; s32 i; } U267;
+void func_00267660(u8 *a, u8 *e, u8 *c) {
+    f32 m[16];
+    u8 *o;
+    u8 *h;
+    u8 *t;
+    f32 *s;
+
+    o = a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0);
+    if (*(s32 *)(e + 4) == 0xFFFF) {
+        return;
+    }
+    h = *(u8 **)(*(s32 *)(e + 4) * 32 + *(s32 *)(D_00556614 + 0x20) + 0x1C);
+    if (h == 0) {
+        return;
+    }
+    if (*(s32 *)(o + 0x1C) == 0) {
+        if (!func_00267270(a, e, o)) {
+            return;
+        }
+    }
+    if (D_005568B4 == 0) {
+        s = (f32 *)o;
+        if (*(s32 *)e == *(s32 *)(a + 0xC)) {
+            s[1] += *(f32 *)(e + 8);
+            s[2] += *(f32 *)(e + 0xC);
+            s[3] += *(f32 *)(e + 0x10);
+            s[4] += *(f32 *)(e + 0x14);
+            s[5] += *(f32 *)(e + 0x18);
+            s[6] += *(f32 *)(e + 0x1C);
+        }
+        s[2] += s[3];
+        s[5] += s[6];
+        s[1] += s[2];
+        s[4] += s[5];
+        s[1] = func_0032C548(s[1], 32768.0);
+        s[4] = func_0032C548(s[4], 32768.0);
+    }
+    t = (u8 *)func_001A7DF8(*(s32 *)o);
+    __asm__ volatile("ld $8, 0x0(%0)\n\tld $9, 0x0(%1)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%2)" : : "r"(a + (**(s32 **)(c + 0xC) + 0xA0)), "r"(D_00556610 + 0xD0), "r"(t + 0x18) : "$8", "$9", "memory");
+    if (t[0x1B] != 0) {
+        S_267660 *q = (S_267660 *)t;
+        s32 v;
+
+        q->f4 = D_003543C8;
+        if (e[0x20] == 0xFF) {
+            v = *(u16 *)(h + 0x16);
+        } else {
+            v = *(u16 *)(e + 0x20);
+        }
+        q->f8.h = v;
+        q->fA = 0;
+        q->fC = 0;
+        q->f10 = *(f32 *)(o + 4) * 65536.0f;
+        q->f14 = *(f32 *)(o + 0x10) * 65536.0f;
+        { u8 *x10; if (e[0x75]) { x10 = a + 0x10; q->f30 = m; func_00320210(m, D_005566A0, x10); q->f1C = 0; } else { x10 = a + 0x10; q->f30 = 0; q->f1C = 0; }
+        {
+        s32 *w = (s32 *)t; u8 **pw = (u8 **)t; u8 *y; u8 *p; u8 *x; 
+
+p = (u8 *)*(u32 *)&D_005568C8;
+__asm__("" : "=r"(a) : "0"(a)); /* steering only: empty, stands for the no-op copy the original schedule shows */
+y = ((U267 *)(a + 0x94))->p;
+x = (u8 *)*(s32 *)(a + 0x90);
+w[13] = (s32)p;
+w[14] = (s32)x;
+w[15] = (s32)y;
+pw[11] = x10;
+((f32 *)t)[17] = 0;
+((f32 *)t)[16] = 0;
+((f32 **)t)[8] = (f32 *)(a + 0x50);
+((f32 **)t)[9] = (f32 *)D_00556860;
+((f32 **)t)[10] = (f32 *)D_00556820;
+        }}
+        func_001A7C28(*(s32 *)o);
+        D_005568C8 = func_002C0D18((s32)h, t);
+    }
+}
 
 typedef union { f32 f; s32 i; } U_00267950;
 static inline void Vu0Copy_00267950(f32 *d, f32 *s) {
