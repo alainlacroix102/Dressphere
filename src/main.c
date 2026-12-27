@@ -20440,7 +20440,31 @@ s32 func_00135BE0(s32 arg0, s32 arg1, s32 arg2) {
     return (func_00148030() >> v) & 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00135C18);
+typedef union { f32 f; s32 i; } U_00135C18;
+
+s32 func_00135C18(s32 a0, s32 a1, s32 a2) {
+    /* register pins below exist only to reproduce the original allocation */
+    U_00135C18 *r = (U_00135C18 *)func_00147BA0((u8 *)a0);
+    f32 a = func_0014A538(a0, a2);
+    f32 b = func_0014A538(a0, a2);
+    register f32 c __asm__("$f21") = func_0014A538(a0, a2);
+    register f32 d __asm__("$f22") = func_0014A538(a0, a2);
+    f32 e = func_0014A538(a0, a2);
+    f32 f = func_0014A538(a0, a2);
+    register u8 *q __asm__("$2") = *(u8 **)a0; register s32 s __asm__("$3") = *q; register s32 k __asm__("$2"); k = 2;
+    if (s == k || s == 5) {
+        r[7].f = -1.0f;
+        r[1].f = e;
+        r[2].f = d;
+        r[12].f = c;
+        r[13].f = b;
+        r[14].f = a;
+        r[0].f = f;
+        *(s32 *)(a0 + 0x34) |= 0x10080;
+        return 1;
+    }
+    return 0;
+}
 
 s32 func_00135D38(s32 a0, s32 a1, s32 a2) {
     f32 *x;
@@ -28799,7 +28823,26 @@ void func_0014A3A8(s32 a, s32 b, f32 v) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0014A408);
+s32 func_0014A408(s32 a, s32 p) {
+    /* Register pins and the empty asm barriers exist only to reproduce the original allocation. */
+    register u8 *q __asm__("$6");
+    register u8 *r __asm__("$3");
+    register u32 x __asm__("$4");
+    register u8 y __asm__("$3");
+    register s32 o __asm__("$3");
+    register s32 ret __asm__("$2");
+    o = *(s32 *)p;
+    p += 0x54;
+    q = (u8 *)(o + p);
+    r = q;
+    __asm__("" : "+r"(r));
+    x = q[-2];
+    __asm__ volatile("" : "+r"(x));
+    y = r[-1];
+    ret = 0;
+    if (y == x) ret = y == 1;
+    return ret;
+}
 
 typedef struct { s32 n; s32 v[20]; u8 f[20]; } S_0014A438;
 void func_0014A438(s32 a, s32 b, s32 v) {
@@ -51256,7 +51299,26 @@ s32 func_0017E668(u8 *p) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0017E6B0);
+extern void t_0017D5A8(u8 *) __asm__("func_0017D5A8");
+extern void t_00180948(u8 *) __asm__("func_00180948");
+extern void t_0017E720(u8 *) __asm__("func_0017E720");
+extern void t_0017E4F0(u8 *, s32) __asm__("func_0017E4F0");
+
+typedef struct { u8 pad[0x1C]; volatile s32 x1C; } S17E6B0;
+extern S17E6B0 g_8CC0 __asm__("D_005B8CC0");
+
+/* main.c declares func_0017E6B0 as returning s32; the tail call needs a void body */
+void d_0017E6B0(u8 *) __asm__("func_0017E6B0");
+void d_0017E6B0(u8 *p) {
+ /* pinned to $16 only to reproduce the original allocation */
+ register S17E6B0 *o __asm__("$16");
+ t_0017D5A8(p + 0x48);
+ o = &g_8CC0;
+ t_00180948((u8 *)o);
+ t_0017E720(p);
+ while (o->x1C);
+ t_0017E4F0(p, 3);
+}
 
 extern s32 D_00497398 __attribute__((section(".sdata")));
 extern char D_0047FB20[];
@@ -215182,7 +215244,15 @@ void func_003494D0(void) {
     D_00477CE8 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003494E0);
+void func_003494E0(void) {
+    u32 v;
+    *(volatile u32 *)0x1000F000 = 4;
+loop:
+    v = *(u32 *)0x1000F000 & 4;
+    __asm__ volatile("nop" : : "r"(v)); /* poll-loop padding, only to reproduce the original */
+    if (!v) goto loop;
+    *(u32 *)0x1000F000 = 4;
+}
 
 void SetVSyncFlag(volatile s32 *, u64 *);
 
