@@ -193202,7 +193202,56 @@ void func_00313FD8(u8 *p) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00314020);
+typedef struct { u8 pad0[0x94]; s16 h94; s16 h96; u8 pad98[8]; u16 tm[1][4]; } U_00314020;
+extern u16 D_0046F7C0[];
+/* The register pin and empty asm statements exist only to reproduce the original code. */
+s32 func_00314020(u8 *e, E20_00314340 *nw, s32 cur, s32 old, s32 idx) {
+    s32 i;
+    u16 o;
+    register u32 x asm("$2");
+    u16 b;
+    u32 a;
+    u16 res;
+    s32 bit;
+    u32 m;
+    U_00314020 *p;
+    u16 c;
+    s32 timer;
+    res = 0;
+    c = cur;
+    p = (U_00314020 *)e;
+    o = old;
+    for (i = 0; i < 4; i++) {
+        m = D_0046F7C0[i];
+        timer = p->tm[idx][i];
+        bit = 0;
+        a = c & m;
+        b = o & m;
+        x = b ^ a;
+        __asm__("" : "+r"(bit));
+        __asm__ volatile("");
+        __asm__("" : "+r"(b));
+        x = b & x;
+        if (a != 0) {
+            if (a == b) {
+                timer--;
+                if (timer <= 0) {
+                    bit = a;
+                    timer = p->h96;
+                }
+            } else {
+                timer = p->h94;
+                bit = a;
+        __asm__("" : "+r"(bit));
+        __asm__ volatile("");
+                if (x) bit = 0;
+            }
+        }
+        p->tm[idx][i] = timer;
+        res |= bit;
+    }
+    return res;
+}
 
 void func_00313EC0(u8 *e);
 
