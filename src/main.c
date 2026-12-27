@@ -74429,7 +74429,11 @@ void func_001C1870(void) {
     func_001C1808();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001C18F0);
+s32 func_001C18F0(s32 i, void *unused, s32 v) {
+register s32 off asm("$4") = i * 0x94; u8 *b = D_00518888; register u8 *s asm("$5") = (u8 *)(off + (s32)b); register s32 n asm("$3") = *(s32 *)s; register s32 r asm("$8") = 0;
+if (n < 16) { register s32 o asm("$2") = n * 4; register u8 *p asm("$4"); register u8 *q asm("$2"); r = 1; o += off; n++; p = (u8 *)((s32)b - -o); /* "- -o" only keeps the addu operand order */ *(s32 *)s = n; __asm__("" : "=r"(q) : "0"(p)); *(s32 *)(p + 0x14) = v; *(s32 *)(q + 0x54) = 0; }
+return r;
+}
 
 extern u8 D_00481DD0[];
 extern u8 D_00481DE0[];

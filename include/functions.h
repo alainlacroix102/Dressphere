@@ -4420,7 +4420,7 @@ void func_001C1690(s32, s32, s32);
 void func_001C17D8(void);
 void func_001C1808(void);
 void func_001C1870(void);
-void func_001C18F0(s32, void *, s32);
+s32 func_001C18F0(s32, void *, s32);
 void func_001C1940(s32);
 void func_001C1BA0(void *);
 void func_001C1C68(void *);
