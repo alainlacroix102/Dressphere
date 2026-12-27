@@ -28215,7 +28215,20 @@ f32 func_00148D60(void) {
     return *(f32 *)(func_00147BA0(func_00148118()) + 0x24);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00148D88);
+s32 func_00148D88(s32 a) {
+    /* register pins and empty asms only reproduce the original register choice and load order */
+    register u8 *p asm("$5") = ((u8 *(*)(void))func_00148118)();
+    register s32 st asm("$4") = p[0xAA];
+    register s32 r asm("$2") = 0;
+    if (st == 1) {
+        s32 x = *(s32 *)(p + 0x9C);
+        __asm__("" : : "r"(x));
+        r = st;
+        __asm__("" : "+r"(r));
+        if (x == 0) r = 0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00148DC8);
 
