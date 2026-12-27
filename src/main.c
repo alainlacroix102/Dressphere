@@ -179381,7 +179381,2932 @@ wait:
     return *(s32 *)(s + 0x334);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002DC4F0);
+extern u8 D_004055A0[];
+extern u32 D_00577FB0[];
+extern s32 D_00577270[];
+
+/* Register pins, empty asm barriers, unused asm operands and the statement-expression
+ * register temporaries only reproduce the original allocation and scheduling; the twelve
+ * vertex loops and the two ordering-table inserts are hand-written in the original. */
+s32 func_002DC4F0(u8 *a0, u8 *b0) {
+    register u8 *a = a0;
+    register u8 *b = b0;
+    register u8 *w asm("$17");
+    register u8 *start asm("$18");
+    register u8 *p;
+    register u8 *q;
+    register u8 *q24 asm("$24");
+    register u8 *q25 asm("$25");
+    register u32 flags;
+    register u32 type;
+    register s32 cnt asm("$9");
+
+    __asm__("" : "+r"(b));
+    flags = *(u16 *)(b + 2);
+    w = a;
+    if (flags & 4) {
+        p = (u8 *)func_002BB5F8(0x1800);
+        flags = *(u16 *)(b + 2);
+    } else {
+        register u32 v asm("$4") = *(u32 *)(b + 0x14);
+        register u32 m = 0xFFFFFFF0;
+        register u32 g = flags & 0xA0;
+        register u8 *x asm("$3");
+        v += 0xF;
+        p = (u8 *)(v & m);
+        __asm__("" : "+r"(p)); /* steering */
+        x = p - 0x10;
+        if (!g) p = x;
+    }
+   
+    start = p;
+    if (a[0xF] != 3) goto half2;
+    {
+        q = a + 0x10;
+        D_00577270[2] += *(s16 *)(a + 2);
+        __asm__ volatile("lqc2 $vf12, 0x30(%0)\n\tlqc2 $vf13, 0x40(%0)\n\tlqc2 $vf14, 0x50(%0)" : : "r"(D_004055A0));
+        p += 0x40;
+        type = *(u16 *)a;
+        {
+            register u32 f4 asm("$4") = flags & 0x18;
+            register u8 *x asm("$2") = p + 0x20;
+            __asm__("" : "+r"(f4)); /* steering */
+            if (f4) p = x;
+        }
+        if (!(type & 8)) {
+            if (!(flags & 0xC00)) {
+                if (*(s32 *)(b + 0x1C) == 0) {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lhu $15, 0x2(%3)\n\t"
+                        "daddu %2, $0, $0\n\t"
+                        "lw $2, 0x4(%4)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%4)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "lhu $2, 0xA(%4)\n\t"
+                        "lhu $3, 0x8(%4)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $11, $2, $3\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "1:\n\t"
+                        "lh $2, 0x10(%0)\n\t"
+                        "lh $3, 0x12(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 2f\n\t"
+                        "lh $2, 0x14(%0)\n\t"
+                        "lh $3, 0x16(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BC4096B\n\t" /* vmax.xyz $vf5, $vf1, $vf4 */
+                        ".word 0x4BC409AF\n\t" /* vmini.xyz $vf6, $vf1, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 2f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 2f\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "ld $2, 0x0(%0)\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%1)\n\t"
+                        "lw $2, 0xC(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%1)\n\t"
+                        "sd $3, 0x18(%1)\n\t"
+                        "lw $2, 0x8(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%1)\n\t"
+                        "lh $2, 0x18(%0)\n\t"
+                        "lh $3, 0x1A(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0x1C(%0)\n\t"
+                        "lh $3, 0x1E(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%1)\n\t"
+                        "sqc2 $vf23, 0x60(%1)\n\t"
+                        "sw $0, 0x4C(%1)\n\t"
+                        "sw $0, 0x6C(%1)\n\t"
+                        "sqc2 $vf1, 0x20(%1)\n\t"
+                        "sqc2 $vf4, 0x50(%1)\n\t"
+                        "addiu %2, %2, 0x1\n\t"
+                        "addiu %1, %1, 0x70\n\t"
+                        "2:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %0, %0, 0x20\n\t"
+                        "bgtz $15, 1b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$5", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+                } else {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lhu $15, 0x2(%3)\n\t"
+                        "daddu %2, $0, $0\n\t"
+                        "lw $2, 0x4(%4)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%4)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "lw $3, 0x1C(%4)\n\t"
+                        "bnez $3, 1f\n\t"
+                        "nop\n\t"
+                        "daddu $3, $2, $0\n\t"
+                        "1:\n\t"
+                        "lqc2 $vf8, 0x0($3)\n\t"
+                        "lqc2 $vf9, 0x10($3)\n\t"
+                        "lqc2 $vf10, 0x20($3)\n\t"
+                        "lqc2 $vf11, 0x30($3)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "lhu $2, 0xA(%4)\n\t"
+                        "lhu $3, 0x8(%4)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $11, $2, $3\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "2:\n\t"
+                        "lh $2, 0x10(%0)\n\t"
+                        "lh $3, 0x12(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        "qmtc2.ni $12, $vf24\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B98C13D\n\t" /* vitof4.xy $vf24, $vf24 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 3f\n\t"
+                        ".word 0x4BF841BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf24x */
+                        ".word 0x4BF848BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf24y */
+                        ".word 0x4BF850BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf24z */
+                        ".word 0x4BF85E0B\n\t" /* vmaddw.xyzw $vf24, $vf11, $vf24w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF803BC\n\t" /* vdiv Q, $vf0w, $vf24w */
+                        "lh $2, 0x14(%0)\n\t"
+                        "lh $3, 0x16(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40C61C\n\t" /* vmulq.z $vf24, $vf24, Q */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        ".word 0x4A54C33C\n\t" /* vmove.z $vf20, $vf24 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4A57C33C\n\t" /* vmove.z $vf23, $vf24 */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BC4096B\n\t" /* vmax.xyz $vf5, $vf1, $vf4 */
+                        ".word 0x4BC409AF\n\t" /* vmini.xyz $vf6, $vf1, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 3f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 3f\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "ld $2, 0x0(%0)\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%1)\n\t"
+                        "lw $2, 0xC(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%1)\n\t"
+                        "sd $3, 0x18(%1)\n\t"
+                        "lw $2, 0x8(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%1)\n\t"
+                        "lh $2, 0x18(%0)\n\t"
+                        "lh $3, 0x1A(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0x1C(%0)\n\t"
+                        "lh $3, 0x1E(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%1)\n\t"
+                        "sqc2 $vf23, 0x60(%1)\n\t"
+                        "sw $0, 0x4C(%1)\n\t"
+                        "sw $0, 0x6C(%1)\n\t"
+                        "sqc2 $vf1, 0x20(%1)\n\t"
+                        "sqc2 $vf4, 0x50(%1)\n\t"
+                        "addiu %2, %2, 0x1\n\t"
+                        "addiu %1, %1, 0x70\n\t"
+                        "3:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %0, %0, 0x20\n\t"
+                        "bgtz $15, 2b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$5", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+                }
+            } else {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lui $4, %%hi(D_005885C0)\n\t"
+                        "addiu $4, $4, %%lo(D_005885C0)\n\t"
+                        "lhu $15, 0x2(%3)\n\t"
+                        "daddu %2, $0, $0\n\t"
+                        "lw $2, 0x4(%4)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%4)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "lw $3, 0x1C(%4)\n\t"
+                        "bnez $3, 1f\n\t"
+                        "nop\n\t"
+                        "daddu $3, $2, $0\n\t"
+                        "1:\n\t"
+                        "lqc2 $vf8, 0x0($3)\n\t"
+                        "lqc2 $vf9, 0x10($3)\n\t"
+                        "lqc2 $vf10, 0x20($3)\n\t"
+                        "lqc2 $vf11, 0x30($3)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "lhu $2, 0xA(%4)\n\t"
+                        "lhu $3, 0x8(%4)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $11, $2, $3\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "lhu $2, 0x2(%4)\n\t"
+                        "andi $3, $2, 0x400\n\t"
+                        "lqc2 $vf19, 0x20($4)\n\t"
+                        "bnez $3, 2f\n\t"
+                        "nop\n\t"
+                        "lqc2 $vf19, 0x40($4)\n\t"
+                        "2:\n\t"
+                        "andi $3, $2, 0x800\n\t"
+                        "lqc2 $vf7, 0x10($4)\n\t"
+                        "bnez $3, 3f\n\t"
+                        "nop\n\t"
+                        "lqc2 $vf7, 0x30($4)\n\t"
+                        "3:\n\t"
+                        "lh $2, 0x10(%0)\n\t"
+                        "lh $3, 0x12(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        "qmtc2.ni $12, $vf24\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B98C13D\n\t" /* vitof4.xy $vf24, $vf24 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 4f\n\t"
+                        ".word 0x4BF841BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf24x */
+                        ".word 0x4BF848BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf24y */
+                        ".word 0x4BF850BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf24z */
+                        ".word 0x4BF85E0B\n\t" /* vmaddw.xyzw $vf24, $vf11, $vf24w */
+                        ".word 0x4BF2A33C\n\t" /* vmove.xyzw $vf18, $vf20 */
+                        ".word 0x4A27A118\n\t" /* vmulx.w $vf4, $vf20, $vf7x */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF803BC\n\t" /* vdiv Q, $vf0w, $vf24w */
+                        ".word 0x4A272128\n\t" /* vadd.w $vf4, $vf4, $vf7 */
+                        ".word 0x4A272117\n\t" /* vminiw.w $vf4, $vf4, $vf7w */
+                        ".word 0x4A272111\n\t" /* vmaxy.w $vf4, $vf4, $vf7y */
+                        "lh $2, 0x14(%0)\n\t"
+                        "lh $3, 0x16(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40C61C\n\t" /* vmulq.z $vf24, $vf24, Q */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        ".word 0x4A54C33C\n\t" /* vmove.z $vf20, $vf24 */
+                        ".word 0x4A34233C\n\t" /* vmove.w $vf20, $vf4 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4A57C33C\n\t" /* vmove.z $vf23, $vf24 */
+                        ".word 0x4A37233C\n\t" /* vmove.w $vf23, $vf4 */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BC4096B\n\t" /* vmax.xyz $vf5, $vf1, $vf4 */
+                        ".word 0x4BC409AF\n\t" /* vmini.xyz $vf6, $vf1, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 4f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 4f\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "ld $2, 0x0(%0)\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%1)\n\t"
+                        "lw $2, 0xC(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%1)\n\t"
+                        "sd $3, 0x18(%1)\n\t"
+                        "lw $2, 0x8(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf2\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A339118\n\t" /* vmulx.w $vf4, $vf18, $vf19x */
+                        ".word 0x4A332102\n\t" /* vaddz.w $vf4, $vf4, $vf19z */
+                        ".word 0x4A332117\n\t" /* vminiw.w $vf4, $vf4, $vf19w */
+                        ".word 0x4A202110\n\t" /* vmaxx.w $vf4, $vf4, $vf0x */
+                        ".word 0x4BE4085B\n\t" /* vmulw.xyzw $vf1, $vf1, $vf4w */
+                        ".word 0x4BE20858\n\t" /* vmulx.xyzw $vf1, $vf1, $vf2x */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%1)\n\t"
+                        "lh $2, 0x18(%0)\n\t"
+                        "lh $3, 0x1A(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0x1C(%0)\n\t"
+                        "lh $3, 0x1E(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%1)\n\t"
+                        "sqc2 $vf23, 0x60(%1)\n\t"
+                        "sqc2 $vf1, 0x20(%1)\n\t"
+                        "sqc2 $vf4, 0x50(%1)\n\t"
+                        "addiu %2, %2, 0x1\n\t"
+                        "addiu %1, %1, 0x70\n\t"
+                        "4:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %0, %0, 0x20\n\t"
+                        "bgtz $15, 3b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$5", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+            }
+        } else {
+            if (!(flags & 0xC00)) {
+                if (*(s32 *)(b + 0x1C) == 0) {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lhu $15, 0x2(%3)\n\t"
+                        "daddu %2, $0, $0\n\t"
+                        "lw $2, 0x4(%4)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%4)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "lhu $2, 0xA(%4)\n\t"
+                        "lhu $3, 0x8(%4)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $11, $2, $3\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "1:\n\t"
+                        "lh $2, 0x10(%0)\n\t"
+                        "lh $3, 0x12(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 2f\n\t"
+                        "lh $2, 0x14(%0)\n\t"
+                        "lh $3, 0x16(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf21\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B95A93D\n\t" /* vitof4.xy $vf21, $vf21 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF5E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf21x */
+                        ".word 0x4BF5E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf21y */
+                        ".word 0x4BF5F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf21z */
+                        ".word 0x4BF5FD4B\n\t" /* vmaddw.xyzw $vf21, $vf31, $vf21w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF503BC\n\t" /* vdiv Q, $vf0w, $vf21w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 2f\n\t"
+                        "lh $2, 0x18(%0)\n\t"
+                        "lh $3, 0x1A(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf22\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B96B13D\n\t" /* vitof4.xy $vf22, $vf22 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0AD5C\n\t" /* vmulq.xyz $vf21, $vf21, Q */
+                        ".word 0x4BF6E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf22x */
+                        ".word 0x4BF6E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf22y */
+                        ".word 0x4BF6F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf22z */
+                        ".word 0x4BF6FD8B\n\t" /* vmaddw.xyzw $vf22, $vf31, $vf22w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF603BC\n\t" /* vdiv Q, $vf0w, $vf22w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 2f\n\t"
+                        "lh $2, 0x1C(%0)\n\t"
+                        "lh $3, 0x1E(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0B59C\n\t" /* vmulq.xyz $vf22, $vf22, Q */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 2f\n\t"
+                        "nop\n\t"
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCA8AC\n\t" /* vsub.xyz $vf2, $vf21, $vf12 */
+                        ".word 0x4BCCB0EC\n\t" /* vsub.xyz $vf3, $vf22, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        ".word 0x4BC2096B\n\t" /* vmax.xyz $vf5, $vf1, $vf2 */
+                        ".word 0x4BC209AF\n\t" /* vmini.xyz $vf6, $vf1, $vf2 */
+                        ".word 0x4BC3296B\n\t" /* vmax.xyz $vf5, $vf5, $vf3 */
+                        ".word 0x4BC331AF\n\t" /* vmini.xyz $vf6, $vf6, $vf3 */
+                        ".word 0x4BC4296B\n\t" /* vmax.xyz $vf5, $vf5, $vf4 */
+                        ".word 0x4BC431AF\n\t" /* vmini.xyz $vf6, $vf6, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 2f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF5A97D\n\t" /* vftoi4.xyzw $vf21, $vf21 */
+                        ".word 0x4BF6B17D\n\t" /* vftoi4.xyzw $vf22, $vf22 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 2f\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "ld $2, 0x0(%0)\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%1)\n\t"
+                        "lw $2, 0xC(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%1)\n\t"
+                        "sd $3, 0x18(%1)\n\t"
+                        "lw $2, 0x8(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%1)\n\t"
+                        "sqc2 $vf1, 0x60(%1)\n\t"
+                        "sqc2 $vf1, 0x90(%1)\n\t"
+                        "sqc2 $vf1, 0xC0(%1)\n\t"
+                        "lh $2, 0x20(%0)\n\t"
+                        "lh $3, 0x22(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0x24(%0)\n\t"
+                        "lh $3, 0x26(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4BE20B3C\n\t" /* vmove.xyzw $vf2, $vf1 */
+                        ".word 0x4BE30B3C\n\t" /* vmove.xyzw $vf3, $vf1 */
+                        ".word 0x4B0410A8\n\t" /* vadd.x $vf2, $vf2, $vf4 */
+                        ".word 0x4A8418E8\n\t" /* vadd.y $vf3, $vf3, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%1)\n\t"
+                        "sqc2 $vf21, 0x70(%1)\n\t"
+                        "sqc2 $vf22, 0xA0(%1)\n\t"
+                        "sqc2 $vf23, 0xD0(%1)\n\t"
+                        "sw $10, 0x4C(%1)\n\t"
+                        "sw $10, 0x7C(%1)\n\t"
+                        "sw $0, 0xAC(%1)\n\t"
+                        "sw $0, 0xDC(%1)\n\t"
+                        "sqc2 $vf1, 0x20(%1)\n\t"
+                        "sqc2 $vf2, 0x50(%1)\n\t"
+                        "sqc2 $vf3, 0x80(%1)\n\t"
+                        "sqc2 $vf4, 0xB0(%1)\n\t"
+                        "addiu %2, %2, 0x1\n\t"
+                        "addiu %1, %1, 0xE0\n\t"
+                        "2:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %0, %0, 0x28\n\t"
+                        "bgtz $15, 1b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$5", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+                } else {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lhu $15, 0x2(%3)\n\t"
+                        "daddu %2, $0, $0\n\t"
+                        "lw $2, 0x4(%4)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%4)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "lw $3, 0x1C(%4)\n\t"
+                        "bnez $3, 1f\n\t"
+                        "nop\n\t"
+                        "daddu $3, $2, $0\n\t"
+                        "1:\n\t"
+                        "lqc2 $vf8, 0x0($3)\n\t"
+                        "lqc2 $vf9, 0x10($3)\n\t"
+                        "lqc2 $vf10, 0x20($3)\n\t"
+                        "lqc2 $vf11, 0x30($3)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "lhu $2, 0xA(%4)\n\t"
+                        "lhu $3, 0x8(%4)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $11, $2, $3\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "2:\n\t"
+                        "lh $2, 0x10(%0)\n\t"
+                        "lh $3, 0x12(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        "qmtc2.ni $12, $vf24\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B98C13D\n\t" /* vitof4.xy $vf24, $vf24 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 3f\n\t"
+                        ".word 0x4BF841BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf24x */
+                        ".word 0x4BF848BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf24y */
+                        ".word 0x4BF850BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf24z */
+                        ".word 0x4BF85E0B\n\t" /* vmaddw.xyzw $vf24, $vf11, $vf24w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF803BC\n\t" /* vdiv Q, $vf0w, $vf24w */
+                        "lh $2, 0x14(%0)\n\t"
+                        "lh $3, 0x16(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf21\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B95A93D\n\t" /* vitof4.xy $vf21, $vf21 */
+                        "qmtc2.ni $12, $vf25\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B99C93D\n\t" /* vitof4.xy $vf25, $vf25 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40C51C\n\t" /* vmulq.z $vf20, $vf24, Q */
+                        ".word 0x4BF5E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf21x */
+                        ".word 0x4BF5E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf21y */
+                        ".word 0x4BF5F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf21z */
+                        ".word 0x4BF5FD4B\n\t" /* vmaddw.xyzw $vf21, $vf31, $vf21w */
+                        ".word 0x4BF503BC\n\t" /* vdiv Q, $vf0w, $vf21w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 3f\n\t"
+                        ".word 0x4BF941BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf25x */
+                        ".word 0x4BF948BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf25y */
+                        ".word 0x4BF950BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf25z */
+                        ".word 0x4BF95E4B\n\t" /* vmaddw.xyzw $vf25, $vf11, $vf25w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0AD5C\n\t" /* vmulq.xyz $vf21, $vf21, Q */
+                        ".word 0x4BF903BC\n\t" /* vdiv Q, $vf0w, $vf25w */
+                        "lh $2, 0x18(%0)\n\t"
+                        "lh $3, 0x1A(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf22\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B96B13D\n\t" /* vitof4.xy $vf22, $vf22 */
+                        "qmtc2.ni $12, $vf26\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B9AD13D\n\t" /* vitof4.xy $vf26, $vf26 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40CD5C\n\t" /* vmulq.z $vf21, $vf25, Q */
+                        ".word 0x4BF6E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf22x */
+                        ".word 0x4BF6E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf22y */
+                        ".word 0x4BF6F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf22z */
+                        ".word 0x4BF6FD8B\n\t" /* vmaddw.xyzw $vf22, $vf31, $vf22w */
+                        ".word 0x4BF603BC\n\t" /* vdiv Q, $vf0w, $vf22w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 3f\n\t"
+                        ".word 0x4BFA41BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf26x */
+                        ".word 0x4BFA48BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf26y */
+                        ".word 0x4BFA50BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf26z */
+                        ".word 0x4BFA5E8B\n\t" /* vmaddw.xyzw $vf26, $vf11, $vf26w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0B59C\n\t" /* vmulq.xyz $vf22, $vf22, Q */
+                        ".word 0x4BFA03BC\n\t" /* vdiv Q, $vf0w, $vf26w */
+                        "lh $2, 0x1C(%0)\n\t"
+                        "lh $3, 0x1E(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "qmtc2.ni $12, $vf27\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B9BD93D\n\t" /* vitof4.xy $vf27, $vf27 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40D59C\n\t" /* vmulq.z $vf22, $vf26, Q */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 3f\n\t"
+                        ".word 0x4BFBE1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf27x */
+                        ".word 0x4BFBE8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf27y */
+                        ".word 0x4BFBF0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf27z */
+                        ".word 0x4BFBFECB\n\t" /* vmaddw.xyzw $vf27, $vf31, $vf27w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4BFB03BC\n\t" /* vdiv Q, $vf0w, $vf27w */
+                        "vwaitq\n\t"
+                        ".word 0x4A40DDDC\n\t" /* vmulq.z $vf23, $vf27, Q */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCA8AC\n\t" /* vsub.xyz $vf2, $vf21, $vf12 */
+                        ".word 0x4BCCB0EC\n\t" /* vsub.xyz $vf3, $vf22, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        ".word 0x4BC2096B\n\t" /* vmax.xyz $vf5, $vf1, $vf2 */
+                        ".word 0x4BC209AF\n\t" /* vmini.xyz $vf6, $vf1, $vf2 */
+                        ".word 0x4BC3296B\n\t" /* vmax.xyz $vf5, $vf5, $vf3 */
+                        ".word 0x4BC331AF\n\t" /* vmini.xyz $vf6, $vf6, $vf3 */
+                        ".word 0x4BC4296B\n\t" /* vmax.xyz $vf5, $vf5, $vf4 */
+                        ".word 0x4BC431AF\n\t" /* vmini.xyz $vf6, $vf6, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 3f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF5A97D\n\t" /* vftoi4.xyzw $vf21, $vf21 */
+                        ".word 0x4BF6B17D\n\t" /* vftoi4.xyzw $vf22, $vf22 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 3f\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "ld $2, 0x0(%0)\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%1)\n\t"
+                        "lw $2, 0xC(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%1)\n\t"
+                        "sd $3, 0x18(%1)\n\t"
+                        "lw $2, 0x8(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%1)\n\t"
+                        "sqc2 $vf1, 0x60(%1)\n\t"
+                        "sqc2 $vf1, 0x90(%1)\n\t"
+                        "sqc2 $vf1, 0xC0(%1)\n\t"
+                        "lh $2, 0x20(%0)\n\t"
+                        "lh $3, 0x22(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0x24(%0)\n\t"
+                        "lh $3, 0x26(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4BE20B3C\n\t" /* vmove.xyzw $vf2, $vf1 */
+                        ".word 0x4BE30B3C\n\t" /* vmove.xyzw $vf3, $vf1 */
+                        ".word 0x4B0410A8\n\t" /* vadd.x $vf2, $vf2, $vf4 */
+                        ".word 0x4A8418E8\n\t" /* vadd.y $vf3, $vf3, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%1)\n\t"
+                        "sqc2 $vf21, 0x70(%1)\n\t"
+                        "sqc2 $vf22, 0xA0(%1)\n\t"
+                        "sqc2 $vf23, 0xD0(%1)\n\t"
+                        "sw $10, 0x4C(%1)\n\t"
+                        "sw $10, 0x7C(%1)\n\t"
+                        "sw $0, 0xAC(%1)\n\t"
+                        "sw $0, 0xDC(%1)\n\t"
+                        "sqc2 $vf1, 0x20(%1)\n\t"
+                        "sqc2 $vf2, 0x50(%1)\n\t"
+                        "sqc2 $vf3, 0x80(%1)\n\t"
+                        "sqc2 $vf4, 0xB0(%1)\n\t"
+                        "addiu %2, %2, 0x1\n\t"
+                        "addiu %1, %1, 0xE0\n\t"
+                        "3:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %0, %0, 0x28\n\t"
+                        "bgtz $15, 2b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$5", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+                }
+            } else {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lui $4, %%hi(D_005885C0)\n\t"
+                        "addiu $4, $4, %%lo(D_005885C0)\n\t"
+                        "lhu $15, 0x2(%3)\n\t"
+                        "daddu %2, $0, $0\n\t"
+                        "lw $2, 0x4(%4)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%4)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "lw $3, 0x1C(%4)\n\t"
+                        "bnez $3, 1f\n\t"
+                        "nop\n\t"
+                        "daddu $3, $2, $0\n\t"
+                        "1:\n\t"
+                        "lqc2 $vf8, 0x0($3)\n\t"
+                        "lqc2 $vf9, 0x10($3)\n\t"
+                        "lqc2 $vf10, 0x20($3)\n\t"
+                        "lqc2 $vf11, 0x30($3)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "lhu $2, 0xA(%4)\n\t"
+                        "lhu $3, 0x8(%4)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $11, $2, $3\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "lhu $2, 0x2(%4)\n\t"
+                        "andi $3, $2, 0x400\n\t"
+                        "lqc2 $vf19, 0x20($4)\n\t"
+                        "bnez $3, 2f\n\t"
+                        "nop\n\t"
+                        "lqc2 $vf19, 0x40($4)\n\t"
+                        "2:\n\t"
+                        "andi $3, $2, 0x800\n\t"
+                        "lqc2 $vf7, 0x10($4)\n\t"
+                        "bnez $3, 3f\n\t"
+                        "nop\n\t"
+                        "lqc2 $vf7, 0x30($4)\n\t"
+                        "3:\n\t"
+                        "lh $2, 0x10(%0)\n\t"
+                        "lh $3, 0x12(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        "qmtc2.ni $12, $vf24\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B98C13D\n\t" /* vitof4.xy $vf24, $vf24 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 4f\n\t"
+                        ".word 0x4BF841BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf24x */
+                        ".word 0x4BF848BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf24y */
+                        ".word 0x4BF850BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf24z */
+                        ".word 0x4BF85E0B\n\t" /* vmaddw.xyzw $vf24, $vf11, $vf24w */
+                        ".word 0x4BF2A33C\n\t" /* vmove.xyzw $vf18, $vf20 */
+                        ".word 0x4A27A118\n\t" /* vmulx.w $vf4, $vf20, $vf7x */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF803BC\n\t" /* vdiv Q, $vf0w, $vf24w */
+                        ".word 0x4A272128\n\t" /* vadd.w $vf4, $vf4, $vf7 */
+                        ".word 0x4A272117\n\t" /* vminiw.w $vf4, $vf4, $vf7w */
+                        ".word 0x4A272111\n\t" /* vmaxy.w $vf4, $vf4, $vf7y */
+                        "lh $2, 0x14(%0)\n\t"
+                        "lh $3, 0x16(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf21\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B95A93D\n\t" /* vitof4.xy $vf21, $vf21 */
+                        "qmtc2.ni $12, $vf25\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B99C93D\n\t" /* vitof4.xy $vf25, $vf25 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40C51C\n\t" /* vmulq.z $vf20, $vf24, Q */
+                        ".word 0x4A34233C\n\t" /* vmove.w $vf20, $vf4 */
+                        ".word 0x4BF5E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf21x */
+                        ".word 0x4BF5E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf21y */
+                        ".word 0x4BF5F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf21z */
+                        ".word 0x4BF5FD4B\n\t" /* vmaddw.xyzw $vf21, $vf31, $vf21w */
+                        ".word 0x4BF503BC\n\t" /* vdiv Q, $vf0w, $vf21w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 4f\n\t"
+                        ".word 0x4BF941BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf25x */
+                        ".word 0x4BF948BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf25y */
+                        ".word 0x4BF950BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf25z */
+                        ".word 0x4BF95E4B\n\t" /* vmaddw.xyzw $vf25, $vf11, $vf25w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0AD5C\n\t" /* vmulq.xyz $vf21, $vf21, Q */
+                        ".word 0x4BF903BC\n\t" /* vdiv Q, $vf0w, $vf25w */
+                        "lh $2, 0x18(%0)\n\t"
+                        "lh $3, 0x1A(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf22\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B96B13D\n\t" /* vitof4.xy $vf22, $vf22 */
+                        "qmtc2.ni $12, $vf26\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B9AD13D\n\t" /* vitof4.xy $vf26, $vf26 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40CD5C\n\t" /* vmulq.z $vf21, $vf25, Q */
+                        ".word 0x4A35233C\n\t" /* vmove.w $vf21, $vf4 */
+                        ".word 0x4BF6E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf22x */
+                        ".word 0x4BF6E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf22y */
+                        ".word 0x4BF6F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf22z */
+                        ".word 0x4BF6FD8B\n\t" /* vmaddw.xyzw $vf22, $vf31, $vf22w */
+                        ".word 0x4BF603BC\n\t" /* vdiv Q, $vf0w, $vf22w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 4f\n\t"
+                        ".word 0x4BFA41BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf26x */
+                        ".word 0x4BFA48BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf26y */
+                        ".word 0x4BFA50BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf26z */
+                        ".word 0x4BFA5E8B\n\t" /* vmaddw.xyzw $vf26, $vf11, $vf26w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0B59C\n\t" /* vmulq.xyz $vf22, $vf22, Q */
+                        ".word 0x4BFA03BC\n\t" /* vdiv Q, $vf0w, $vf26w */
+                        "lh $2, 0x1C(%0)\n\t"
+                        "lh $3, 0x1E(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "qmtc2.ni $12, $vf27\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B9BD93D\n\t" /* vitof4.xy $vf27, $vf27 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40D59C\n\t" /* vmulq.z $vf22, $vf26, Q */
+                        ".word 0x4A36233C\n\t" /* vmove.w $vf22, $vf4 */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 4f\n\t"
+                        ".word 0x4BFBE1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf27x */
+                        ".word 0x4BFBE8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf27y */
+                        ".word 0x4BFBF0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf27z */
+                        ".word 0x4BFBFECB\n\t" /* vmaddw.xyzw $vf27, $vf31, $vf27w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4BFB03BC\n\t" /* vdiv Q, $vf0w, $vf27w */
+                        "vwaitq\n\t"
+                        ".word 0x4A40DDDC\n\t" /* vmulq.z $vf23, $vf27, Q */
+                        ".word 0x4A37233C\n\t" /* vmove.w $vf23, $vf4 */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCA8AC\n\t" /* vsub.xyz $vf2, $vf21, $vf12 */
+                        ".word 0x4BCCB0EC\n\t" /* vsub.xyz $vf3, $vf22, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        ".word 0x4BC2096B\n\t" /* vmax.xyz $vf5, $vf1, $vf2 */
+                        ".word 0x4BC209AF\n\t" /* vmini.xyz $vf6, $vf1, $vf2 */
+                        ".word 0x4BC3296B\n\t" /* vmax.xyz $vf5, $vf5, $vf3 */
+                        ".word 0x4BC331AF\n\t" /* vmini.xyz $vf6, $vf6, $vf3 */
+                        ".word 0x4BC4296B\n\t" /* vmax.xyz $vf5, $vf5, $vf4 */
+                        ".word 0x4BC431AF\n\t" /* vmini.xyz $vf6, $vf6, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 4f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF5A97D\n\t" /* vftoi4.xyzw $vf21, $vf21 */
+                        ".word 0x4BF6B17D\n\t" /* vftoi4.xyzw $vf22, $vf22 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 4f\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "ld $2, 0x0(%0)\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%1)\n\t"
+                        "lw $2, 0xC(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%1)\n\t"
+                        "sd $3, 0x18(%1)\n\t"
+                        "lw $2, 0x8(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf2\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A339118\n\t" /* vmulx.w $vf4, $vf18, $vf19x */
+                        ".word 0x4A332102\n\t" /* vaddz.w $vf4, $vf4, $vf19z */
+                        ".word 0x4A332117\n\t" /* vminiw.w $vf4, $vf4, $vf19w */
+                        ".word 0x4A202110\n\t" /* vmaxx.w $vf4, $vf4, $vf0x */
+                        ".word 0x4BE4085B\n\t" /* vmulw.xyzw $vf1, $vf1, $vf4w */
+                        ".word 0x4BE20858\n\t" /* vmulx.xyzw $vf1, $vf1, $vf2x */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%1)\n\t"
+                        "sqc2 $vf1, 0x60(%1)\n\t"
+                        "sqc2 $vf1, 0x90(%1)\n\t"
+                        "sqc2 $vf1, 0xC0(%1)\n\t"
+                        "lh $2, 0x20(%0)\n\t"
+                        "lh $3, 0x22(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0x24(%0)\n\t"
+                        "lh $3, 0x26(%0)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4BE20B3C\n\t" /* vmove.xyzw $vf2, $vf1 */
+                        ".word 0x4BE30B3C\n\t" /* vmove.xyzw $vf3, $vf1 */
+                        ".word 0x4B0410A8\n\t" /* vadd.x $vf2, $vf2, $vf4 */
+                        ".word 0x4A8418E8\n\t" /* vadd.y $vf3, $vf3, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%1)\n\t"
+                        "sqc2 $vf21, 0x70(%1)\n\t"
+                        "sqc2 $vf22, 0xA0(%1)\n\t"
+                        "sqc2 $vf23, 0xD0(%1)\n\t"
+                        "lw $2, 0xDC(%1)\n\t"
+                        "or $2, $10, $2\n\t"
+                        "sw $2, 0x4C(%1)\n\t"
+                        "sw $2, 0x7C(%1)\n\t"
+                        "sqc2 $vf1, 0x20(%1)\n\t"
+                        "sqc2 $vf2, 0x50(%1)\n\t"
+                        "sqc2 $vf3, 0x80(%1)\n\t"
+                        "sqc2 $vf4, 0xB0(%1)\n\t"
+                        "addiu %2, %2, 0x1\n\t"
+                        "addiu %1, %1, 0xE0\n\t"
+                        "4:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %0, %0, 0x28\n\t"
+                        "bgtz $15, 3b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$5", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+            }
+        }
+    }
+done:
+    __asm__("" : "+r"(flags), "+r"(type)); /* steering */
+    {
+        register s32 *st = D_00577270;
+        register s32 n asm("$16") = cnt;
+        register s32 f8;
+        register s32 total asm("$4") = st[5];
+        {
+            register u32 c = flags & 0x800;
+            register s32 k = 0x20;
+           
+            f8 = 0;
+           
+           
+            __asm__ volatile("" : "+r"(f8)); /* steering */
+            total += n;
+            if (c) f8 = k;
+        }
+        st[5] = total;
+        if (n != 0) {
+            if (flags & 0x18) {
+                u8 *t;
+                register u64 x2;
+                register u64 x3 asm("$3");
+                register u64 x4;
+                register u64 x5;
+                {
+                    register u64 k6 asm("$6");
+                    x3 = 0x3000000000000001ULL;
+                    t = D_005770F0;
+                    x4 = 0xEE8;
+                    x5 = 5;
+                    k6 = 0x47;
+                    *(u64 *)(start + 0x10) = x3;
+                    *(u64 *)(start + 0x18) = x4;
+                    *(u64 *)(start + 0x20) = x5;
+                    *(u64 *)(start + 0x38) = k6;
+                }
+                if (flags & 0x10) {
+                    *(u64 *)(start + 0x30) = 0x3000D;
+                } else {
+                    *(u64 *)(start + 0x30) = *(u64 *)(t + 0x60);
+                }
+                *(u64 *)(start + 0x48) = 0x4E;
+                if (flags & 8) {
+                    x2 = *(u64 *)(t + 0x30);
+                    x3 = 0xFFFFFFFEFFFFFFFFULL;
+                    x2 &= x3;
+                } else {
+                    x2 = *(u64 *)(t + 0x30);
+                }
+                *(u64 *)(start + 0x40) = x2;
+                if (({ register u32 m8 = type & 8; m8; })) {
+                    x2 = f8 | 0x54;
+                    x4 = 0xE000000000000000ULL; __asm__ volatile(""); /* steering */
+                    x3 = n & 0xFFFF;
+                    x2 <<= 47;
+                    x5 = 0x400000000000ULL;
+                    x3 |= x4; __asm__ volatile(""); /* steering */
+                    x4 = 0x412412412412E6ULL;
+                    x2 |= x5;
+                } else {
+                    x2 = f8 | 0x56;
+                    x4 = 0x7000000000000000ULL; __asm__ volatile(""); /* steering */
+                    x3 = n & 0xFFFF;
+                    x2 <<= 47;
+                    x5 = 0x400000000000ULL;
+                    x3 |= x4;
+                    x2 |= x5; __asm__ volatile(""); /* steering */
+                    x4 = 0x42412E6ULL;
+                }
+                x3 |= x2;
+                *(u64 *)(start + 0x58) = x4;
+                *(u64 *)(start + 0x50) = x3;
+                __asm__("" : : : "memory"); /* steering */
+                {
+                    register u128 g = *(u128 *)(t + 0x60);
+                    x3 = 0x2000000000008001ULL;
+                    x4 = 0xEE;
+                    *(u64 *)p = x3;
+                    *(u128 *)(p + 0x10) = g;
+                    *(u64 *)(p + 8) = x4;
+                    __asm__("" : : : "memory"); /* steering */
+                    g = *(u128 *)(t + 0x30);
+                    *(u128 *)(p + 0x20) = g;
+                }
+                p += 0x30;
+            } else {
+                register u64 x2 asm("$2");
+                register u64 x3;
+                register u64 x4;
+                register u64 x5;
+                x2 = 0x1000000000000001ULL;
+                x3 = 8;
+                x4 = 5;
+                *(u64 *)(start + 0x10) = x2;
+                *(u64 *)(start + 0x18) = x3;
+                __asm__("" : : : "memory"); /* steering */
+                *(u64 *)(start + 0x20) = x4;
+                if (({ register u32 m8 = type & 8; m8; })) {
+                    x2 = n | 0x8000;
+                    x3 = f8 | 0x54;
+                    x4 = 0xE000000000000000ULL; __asm__ volatile(""); /* steering */
+                    x2 &= 0xFFFF;
+                    x3 <<= 47;
+                    x5 = 0x400000000000ULL; __asm__ volatile(""); /* steering */
+                    x2 |= x4;
+                    x3 |= x5;
+                    x4 = 0x412412412412E6ULL;
+                    x2 |= x3;
+                } else {
+                    x2 = n | 0x8000;
+                    x3 = f8 | 0x56;
+                    x4 = 0x7000000000000000ULL; __asm__ volatile(""); /* steering */
+                    x2 &= 0xFFFF;
+                    x3 <<= 47;
+                    x5 = 0x400000000000ULL; __asm__ volatile(""); /* steering */
+                    x2 |= x4;
+                    x3 |= x5;
+                    x2 |= x3;
+                    x4 = 0x42412E6ULL;
+                }
+                *(u64 *)(start + 0x30) = x2;
+               
+                *(u64 *)(start + 0x38) = x4;
+            }
+            {
+                register s32 d4 = p - start;
+                register s32 e3 asm("$3");
+                register s32 qwc;
+                __asm__ volatile("" : "+r"(d4)); /* steering */
+                {
+                    register s32 m1 asm("$2") = -1;
+                   
+                    m1 = m1 < d4;
+                    __asm__ volatile(""); /* steering */
+                    e3 = d4 + 0xF;
+                    if (m1) e3 = d4;
+                    __asm__ volatile(""); /* steering */
+                }
+                qwc = e3 >> 4;
+                if (({ register u32 m5 asm("$5") = flags & 4; m5; })) {
+                    {
+                        register s32 v2 = 0x6FFFFFFF;
+                        v2 = qwc + v2;
+                        *(u64 *)start = v2;
+                    }
+                    func_002BAF80();
+                    {
+                        register s32 z2 asm("$2");
+                        __asm__ volatile("" : "=r"(z2)); /* steering: keeps $2 busy */
+                        func_0031E940(D_00404BDC, (s32)start | 0x80000000);
+                        __asm__ volatile("" : : "r"(z2)); /* steering */
+                    }
+                    func_002BAF80();
+                    goto release;
+                }
+                {
+                register u32 m2 asm("$2") = flags & 0x20;
+                if (m2) {
+                    register s32 idx asm("$5") = *(s16 *)(b + 0xC);
+                   
+                    if (idx < 0) idx = 0;
+                    else if (idx > 0x103B) idx = 0x103B;
+                    {
+                        register u8 *tbl = (u8 *)D_00577DF0;
+                        __asm__ volatile(
+                            ".set noreorder\n\t"
+                            ".set noat\n\t"
+                            "psubw $2, $2, $2\n\t"
+                            "lui $2, (0x20000000 >> 16)\n\t"
+                            "addi $3, %0, -0x1\n\t"
+                            "or $2, $2, $3\n\t"
+                            "sq $2, 0x0(%1)\n\t"
+                            "dsll $2, %3, 4\n\t"
+                            "add $2, $2, %2\n\t"
+                            "lw $3, 0x8($2)\n\t"
+                            "sw %1, 0x8($2)\n\t"
+                            "addiu $2, $2, 0x10\n\t"
+                            "sw %1, 0x4($3)\n\t"
+                            "sw $2, 0x4(%1)\n\t"
+                            ".set at\n\t"
+                            ".set reorder"
+                            : : "r"(qwc), "r"(start), "r"(tbl), "r"(idx) : "$2", "$3", "memory");
+                    }
+ret_p:
+                    __asm__ volatile(""); /* steering */
+                    return (s32)p;
+                } else {
+                    if (!({ register u32 m2 asm("$2") = flags & 0x80; m2; })) goto ret_p;
+                    {
+                    register s32 d asm("$2") = *(s32 *)(p - 8) / 0x3000;
+                    register s32 idx;
+                    __asm__("" : "+r"(d)); /* steering */
+                    idx = d;
+                    if (idx < 0) idx = 0;
+                    else if (idx > 0xFFF) idx = 0xFFF;
+                    {
+                        register u8 *tbl = (u8 *)D_00577FB0;
+                        __asm__ volatile(
+                            ".set noreorder\n\t"
+                            ".set noat\n\t"
+                            "psubw $2, $2, $2\n\t"
+                            "lui $2, (0x20000000 >> 16)\n\t"
+                            "addi $3, %0, -0x1\n\t"
+                            "or $2, $2, $3\n\t"
+                            "sq $2, 0x0(%1)\n\t"
+                            "dsll $2, %3, 4\n\t"
+                            "add $2, $2, %2\n\t"
+                            "lw $3, 0x8($2)\n\t"
+                            "sw %1, 0x8($2)\n\t"
+                            "addiu $2, $2, 0x10\n\t"
+                            "sw %1, 0x4($3)\n\t"
+                            "sw $2, 0x4(%1)\n\t"
+                            ".set at\n\t"
+                            ".set reorder"
+                            : : "r"(qwc), "r"(start), "r"(tbl), "r"(idx) : "$2", "$3", "memory");
+                    }
+                }
+                }
+                }
+                return (s32)p;
+            }
+        }
+    }
+    if (({ register u32 m2 = flags & 4; m2; })) {
+release:
+        func_002BB730(0x1800);
+    }
+    return *(s32 *)(b + 0x14);
+half2:
+    {
+        {
+            register s32 n6 = *(s16 *)(a + 2);
+            register s32 n4 = *(s32 *)(a + 4);
+            D_00577270[2] += n6;
+            q24 = a + n4;
+            q25 = a + 0x20;
+        }
+        __asm__ volatile("lqc2 $vf12, 0x30(%0)\n\tlqc2 $vf13, 0x40(%0)\n\tlqc2 $vf14, 0x50(%0)" : : "r"(D_004055A0));
+{
+            register u32 ty asm("$2") = *(u16 *)a;
+            register u32 f4;
+            register u8 *x;
+            p += 0x40;
+            __asm__("" : "+r"(ty)); /* steering */
+           
+            f4 = flags & 0x18;
+           
+            x = p + 0x20;
+            __asm__ volatile(""); /* steering */
+            type = ty;
+            if (f4) p = x;
+        }
+        if (!(type & 8)) {
+            if (!(flags & 0xC00)) {
+                if (*(s32 *)(b + 0x1C) == 0) {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lhu $15, 0x2(%4)\n\t"
+                        "daddu %3, $0, $0\n\t"
+                        "lw $2, 0x4(%5)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%5)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "ld $11, 0x10(%4)\n\t"
+                        "lhu $2, 0xA(%5)\n\t"
+                        "lhu $3, 0x8(%5)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $2, $2, $3\n\t"
+                        "dadd $11, $11, $2\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "1:\n\t"
+                        "lh $2, 0x0(%1)\n\t"
+                        "lh $3, 0x2(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 2f\n\t"
+                        "lh $2, 0x4(%1)\n\t"
+                        "lh $3, 0x6(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BC4096B\n\t" /* vmax.xyz $vf5, $vf1, $vf4 */
+                        ".word 0x4BC409AF\n\t" /* vmini.xyz $vf6, $vf1, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 2f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 2f\n\t"
+                        "lbu $13, 0x7(%0)\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "dsll32 $2, $13, 5\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%2)\n\t"
+                        "lw $2, 0x4(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%2)\n\t"
+                        "sd $3, 0x18(%2)\n\t"
+                        "lw $2, 0x0(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%2)\n\t"
+                        "lh $2, 0x8(%1)\n\t"
+                        "lh $3, 0xA(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0xC(%1)\n\t"
+                        "lh $3, 0xE(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%2)\n\t"
+                        "sqc2 $vf23, 0x60(%2)\n\t"
+                        "sw $0, 0x4C(%2)\n\t"
+                        "sw $0, 0x6C(%2)\n\t"
+                        "sqc2 $vf1, 0x20(%2)\n\t"
+                        "sqc2 $vf4, 0x50(%2)\n\t"
+                        "addiu %3, %3, 0x1\n\t"
+                        "addiu %2, %2, 0x70\n\t"
+                        "2:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %1, %1, 0x10\n\t"
+                        "addi %0, %0, 0x8\n\t"
+                        "bgtz $15, 1b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q24), "+r"(q25), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+                } else {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lhu $15, 0x2(%4)\n\t"
+                        "daddu %3, $0, $0\n\t"
+                        "lw $2, 0x4(%5)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%5)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "lw $3, 0x1C(%5)\n\t"
+                        "bnez $3, 1f\n\t"
+                        "nop\n\t"
+                        "daddu $3, $2, $0\n\t"
+                        "1:\n\t"
+                        "lqc2 $vf8, 0x0($3)\n\t"
+                        "lqc2 $vf9, 0x10($3)\n\t"
+                        "lqc2 $vf10, 0x20($3)\n\t"
+                        "lqc2 $vf11, 0x30($3)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "ld $11, 0x10(%4)\n\t"
+                        "lhu $2, 0xA(%5)\n\t"
+                        "lhu $3, 0x8(%5)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $2, $2, $3\n\t"
+                        "dadd $11, $11, $2\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "2:\n\t"
+                        "lh $2, 0x0(%1)\n\t"
+                        "lh $3, 0x2(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        "qmtc2.ni $12, $vf24\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B98C13D\n\t" /* vitof4.xy $vf24, $vf24 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 3f\n\t"
+                        ".word 0x4BF841BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf24x */
+                        ".word 0x4BF848BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf24y */
+                        ".word 0x4BF850BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf24z */
+                        ".word 0x4BF85E0B\n\t" /* vmaddw.xyzw $vf24, $vf11, $vf24w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF803BC\n\t" /* vdiv Q, $vf0w, $vf24w */
+                        "lh $2, 0x4(%1)\n\t"
+                        "lh $3, 0x6(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40C61C\n\t" /* vmulq.z $vf24, $vf24, Q */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        ".word 0x4A54C33C\n\t" /* vmove.z $vf20, $vf24 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4A57C33C\n\t" /* vmove.z $vf23, $vf24 */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BC4096B\n\t" /* vmax.xyz $vf5, $vf1, $vf4 */
+                        ".word 0x4BC409AF\n\t" /* vmini.xyz $vf6, $vf1, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 3f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 3f\n\t"
+                        "lbu $13, 0x7(%0)\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "dsll32 $2, $13, 5\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%2)\n\t"
+                        "lw $2, 0x4(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%2)\n\t"
+                        "sd $3, 0x18(%2)\n\t"
+                        "lw $2, 0x0(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%2)\n\t"
+                        "lh $2, 0x8(%1)\n\t"
+                        "lh $3, 0xA(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0xC(%1)\n\t"
+                        "lh $3, 0xE(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%2)\n\t"
+                        "sqc2 $vf23, 0x60(%2)\n\t"
+                        "sw $0, 0x4C(%2)\n\t"
+                        "sw $0, 0x6C(%2)\n\t"
+                        "sqc2 $vf1, 0x20(%2)\n\t"
+                        "sqc2 $vf4, 0x50(%2)\n\t"
+                        "addiu %3, %3, 0x1\n\t"
+                        "addiu %2, %2, 0x70\n\t"
+                        "3:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %1, %1, 0x10\n\t"
+                        "addi %0, %0, 0x8\n\t"
+                        "bgtz $15, 2b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q24), "+r"(q25), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$5", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+                }
+            } else {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lui $4, %%hi(D_005885C0)\n\t"
+                        "addiu $4, $4, %%lo(D_005885C0)\n\t"
+                        "lhu $15, 0x2(%4)\n\t"
+                        "daddu %3, $0, $0\n\t"
+                        "lw $2, 0x4(%5)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%5)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "lw $3, 0x1C(%5)\n\t"
+                        "bnez $3, 1f\n\t"
+                        "nop\n\t"
+                        "daddu $3, $2, $0\n\t"
+                        "1:\n\t"
+                        "lqc2 $vf8, 0x0($3)\n\t"
+                        "lqc2 $vf9, 0x10($3)\n\t"
+                        "lqc2 $vf10, 0x20($3)\n\t"
+                        "lqc2 $vf11, 0x30($3)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "ld $11, 0x10(%4)\n\t"
+                        "lhu $2, 0xA(%5)\n\t"
+                        "lhu $3, 0x8(%5)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $2, $2, $3\n\t"
+                        "dadd $11, $11, $2\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "lhu $2, 0x2(%5)\n\t"
+                        "andi $3, $2, 0x400\n\t"
+                        "lqc2 $vf19, 0x20($4)\n\t"
+                        "bnez $3, 2f\n\t"
+                        "nop\n\t"
+                        "lqc2 $vf19, 0x40($4)\n\t"
+                        "2:\n\t"
+                        "andi $3, $2, 0x800\n\t"
+                        "lqc2 $vf7, 0x10($4)\n\t"
+                        "bnez $3, 3f\n\t"
+                        "nop\n\t"
+                        "lqc2 $vf7, 0x30($4)\n\t"
+                        "3:\n\t"
+                        "lh $2, 0x0(%1)\n\t"
+                        "lh $3, 0x2(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        "qmtc2.ni $12, $vf24\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B98C13D\n\t" /* vitof4.xy $vf24, $vf24 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 4f\n\t"
+                        ".word 0x4BF841BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf24x */
+                        ".word 0x4BF848BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf24y */
+                        ".word 0x4BF850BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf24z */
+                        ".word 0x4BF85E0B\n\t" /* vmaddw.xyzw $vf24, $vf11, $vf24w */
+                        ".word 0x4BF2A33C\n\t" /* vmove.xyzw $vf18, $vf20 */
+                        ".word 0x4A27A118\n\t" /* vmulx.w $vf4, $vf20, $vf7x */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF803BC\n\t" /* vdiv Q, $vf0w, $vf24w */
+                        ".word 0x4A272128\n\t" /* vadd.w $vf4, $vf4, $vf7 */
+                        ".word 0x4A272117\n\t" /* vminiw.w $vf4, $vf4, $vf7w */
+                        ".word 0x4A272111\n\t" /* vmaxy.w $vf4, $vf4, $vf7y */
+                        "lh $2, 0x4(%1)\n\t"
+                        "lh $3, 0x6(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40C61C\n\t" /* vmulq.z $vf24, $vf24, Q */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        ".word 0x4A54C33C\n\t" /* vmove.z $vf20, $vf24 */
+                        ".word 0x4A34233C\n\t" /* vmove.w $vf20, $vf4 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4A57C33C\n\t" /* vmove.z $vf23, $vf24 */
+                        ".word 0x4A37233C\n\t" /* vmove.w $vf23, $vf4 */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BC4096B\n\t" /* vmax.xyz $vf5, $vf1, $vf4 */
+                        ".word 0x4BC409AF\n\t" /* vmini.xyz $vf6, $vf1, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 4f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 4f\n\t"
+                        "lbu $13, 0x7(%0)\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "dsll32 $2, $13, 5\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%2)\n\t"
+                        "lw $2, 0x4(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%2)\n\t"
+                        "sd $3, 0x18(%2)\n\t"
+                        "lw $2, 0x0(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf2\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A339118\n\t" /* vmulx.w $vf4, $vf18, $vf19x */
+                        ".word 0x4A332102\n\t" /* vaddz.w $vf4, $vf4, $vf19z */
+                        ".word 0x4A332117\n\t" /* vminiw.w $vf4, $vf4, $vf19w */
+                        ".word 0x4A202110\n\t" /* vmaxx.w $vf4, $vf4, $vf0x */
+                        ".word 0x4BE4085B\n\t" /* vmulw.xyzw $vf1, $vf1, $vf4w */
+                        ".word 0x4BE20858\n\t" /* vmulx.xyzw $vf1, $vf1, $vf2x */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%2)\n\t"
+                        "lh $2, 0x8(%1)\n\t"
+                        "lh $3, 0xA(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0xC(%1)\n\t"
+                        "lh $3, 0xE(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%2)\n\t"
+                        "sqc2 $vf23, 0x60(%2)\n\t"
+                        "sqc2 $vf1, 0x20(%2)\n\t"
+                        "sqc2 $vf4, 0x50(%2)\n\t"
+                        "addiu %3, %3, 0x1\n\t"
+                        "addiu %2, %2, 0x70\n\t"
+                        "4:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %1, %1, 0x10\n\t"
+                        "addi %0, %0, 0x8\n\t"
+                        "bgtz $15, 3b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q24), "+r"(q25), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$5", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+            }
+        } else {
+            if (!(flags & 0xC00)) {
+                if (*(s32 *)(b + 0x1C) == 0) {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lhu $15, 0x2(%4)\n\t"
+                        "daddu %3, $0, $0\n\t"
+                        "lw $2, 0x4(%5)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%5)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "ld $11, 0x10(%4)\n\t"
+                        "lhu $2, 0xA(%5)\n\t"
+                        "lhu $3, 0x8(%5)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $2, $2, $3\n\t"
+                        "dadd $11, $11, $2\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "1:\n\t"
+                        "lh $2, 0x0(%1)\n\t"
+                        "lh $3, 0x2(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 2f\n\t"
+                        "lh $2, 0x4(%1)\n\t"
+                        "lh $3, 0x6(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf21\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B95A93D\n\t" /* vitof4.xy $vf21, $vf21 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF5E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf21x */
+                        ".word 0x4BF5E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf21y */
+                        ".word 0x4BF5F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf21z */
+                        ".word 0x4BF5FD4B\n\t" /* vmaddw.xyzw $vf21, $vf31, $vf21w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF503BC\n\t" /* vdiv Q, $vf0w, $vf21w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 2f\n\t"
+                        "lh $2, 0x8(%1)\n\t"
+                        "lh $3, 0xA(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf22\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B96B13D\n\t" /* vitof4.xy $vf22, $vf22 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0AD5C\n\t" /* vmulq.xyz $vf21, $vf21, Q */
+                        ".word 0x4BF6E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf22x */
+                        ".word 0x4BF6E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf22y */
+                        ".word 0x4BF6F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf22z */
+                        ".word 0x4BF6FD8B\n\t" /* vmaddw.xyzw $vf22, $vf31, $vf22w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF603BC\n\t" /* vdiv Q, $vf0w, $vf22w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 2f\n\t"
+                        "lh $2, 0xC(%1)\n\t"
+                        "lh $3, 0xE(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0B59C\n\t" /* vmulq.xyz $vf22, $vf22, Q */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 2f\n\t"
+                        "nop\n\t"
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCA8AC\n\t" /* vsub.xyz $vf2, $vf21, $vf12 */
+                        ".word 0x4BCCB0EC\n\t" /* vsub.xyz $vf3, $vf22, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        ".word 0x4BC2096B\n\t" /* vmax.xyz $vf5, $vf1, $vf2 */
+                        ".word 0x4BC209AF\n\t" /* vmini.xyz $vf6, $vf1, $vf2 */
+                        ".word 0x4BC3296B\n\t" /* vmax.xyz $vf5, $vf5, $vf3 */
+                        ".word 0x4BC331AF\n\t" /* vmini.xyz $vf6, $vf6, $vf3 */
+                        ".word 0x4BC4296B\n\t" /* vmax.xyz $vf5, $vf5, $vf4 */
+                        ".word 0x4BC431AF\n\t" /* vmini.xyz $vf6, $vf6, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 2f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF5A97D\n\t" /* vftoi4.xyzw $vf21, $vf21 */
+                        ".word 0x4BF6B17D\n\t" /* vftoi4.xyzw $vf22, $vf22 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 2f\n\t"
+                        "lbu $13, 0x7(%0)\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "dsll32 $2, $13, 5\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%2)\n\t"
+                        "lw $2, 0x4(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%2)\n\t"
+                        "sd $3, 0x18(%2)\n\t"
+                        "lw $2, 0x0(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%2)\n\t"
+                        "sqc2 $vf1, 0x60(%2)\n\t"
+                        "sqc2 $vf1, 0x90(%2)\n\t"
+                        "sqc2 $vf1, 0xC0(%2)\n\t"
+                        "lh $2, 0x10(%1)\n\t"
+                        "lh $3, 0x12(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0x14(%1)\n\t"
+                        "lh $3, 0x16(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4BE20B3C\n\t" /* vmove.xyzw $vf2, $vf1 */
+                        ".word 0x4BE30B3C\n\t" /* vmove.xyzw $vf3, $vf1 */
+                        ".word 0x4B0410A8\n\t" /* vadd.x $vf2, $vf2, $vf4 */
+                        ".word 0x4A8418E8\n\t" /* vadd.y $vf3, $vf3, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%2)\n\t"
+                        "sqc2 $vf21, 0x70(%2)\n\t"
+                        "sqc2 $vf22, 0xA0(%2)\n\t"
+                        "sqc2 $vf23, 0xD0(%2)\n\t"
+                        "sw $10, 0x4C(%2)\n\t"
+                        "sw $10, 0x7C(%2)\n\t"
+                        "sw $0, 0xAC(%2)\n\t"
+                        "sw $0, 0xDC(%2)\n\t"
+                        "sqc2 $vf1, 0x20(%2)\n\t"
+                        "sqc2 $vf2, 0x50(%2)\n\t"
+                        "sqc2 $vf3, 0x80(%2)\n\t"
+                        "sqc2 $vf4, 0xB0(%2)\n\t"
+                        "addiu %3, %3, 0x1\n\t"
+                        "addiu %2, %2, 0xE0\n\t"
+                        "2:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %1, %1, 0x18\n\t"
+                        "addi %0, %0, 0x8\n\t"
+                        "bgtz $15, 1b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q24), "+r"(q25), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$5", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+                } else {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lhu $15, 0x2(%4)\n\t"
+                        "daddu %3, $0, $0\n\t"
+                        "lw $2, 0x4(%5)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%5)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "lw $3, 0x1C(%5)\n\t"
+                        "bnez $3, 1f\n\t"
+                        "nop\n\t"
+                        "daddu $3, $2, $0\n\t"
+                        "1:\n\t"
+                        "lqc2 $vf8, 0x0($3)\n\t"
+                        "lqc2 $vf9, 0x10($3)\n\t"
+                        "lqc2 $vf10, 0x20($3)\n\t"
+                        "lqc2 $vf11, 0x30($3)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "ld $11, 0x10(%4)\n\t"
+                        "lhu $2, 0xA(%5)\n\t"
+                        "lhu $3, 0x8(%5)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $2, $2, $3\n\t"
+                        "dadd $11, $11, $2\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "2:\n\t"
+                        "lh $2, 0x0(%1)\n\t"
+                        "lh $3, 0x2(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        "qmtc2.ni $12, $vf24\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B98C13D\n\t" /* vitof4.xy $vf24, $vf24 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 3f\n\t"
+                        ".word 0x4BF841BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf24x */
+                        ".word 0x4BF848BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf24y */
+                        ".word 0x4BF850BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf24z */
+                        ".word 0x4BF85E0B\n\t" /* vmaddw.xyzw $vf24, $vf11, $vf24w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF803BC\n\t" /* vdiv Q, $vf0w, $vf24w */
+                        "lh $2, 0x4(%1)\n\t"
+                        "lh $3, 0x6(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf21\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B95A93D\n\t" /* vitof4.xy $vf21, $vf21 */
+                        "qmtc2.ni $12, $vf25\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B99C93D\n\t" /* vitof4.xy $vf25, $vf25 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40C51C\n\t" /* vmulq.z $vf20, $vf24, Q */
+                        ".word 0x4BF5E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf21x */
+                        ".word 0x4BF5E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf21y */
+                        ".word 0x4BF5F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf21z */
+                        ".word 0x4BF5FD4B\n\t" /* vmaddw.xyzw $vf21, $vf31, $vf21w */
+                        ".word 0x4BF503BC\n\t" /* vdiv Q, $vf0w, $vf21w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 3f\n\t"
+                        ".word 0x4BF941BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf25x */
+                        ".word 0x4BF948BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf25y */
+                        ".word 0x4BF950BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf25z */
+                        ".word 0x4BF95E4B\n\t" /* vmaddw.xyzw $vf25, $vf11, $vf25w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0AD5C\n\t" /* vmulq.xyz $vf21, $vf21, Q */
+                        ".word 0x4BF903BC\n\t" /* vdiv Q, $vf0w, $vf25w */
+                        "lh $2, 0x8(%1)\n\t"
+                        "lh $3, 0xA(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf22\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B96B13D\n\t" /* vitof4.xy $vf22, $vf22 */
+                        "qmtc2.ni $12, $vf26\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B9AD13D\n\t" /* vitof4.xy $vf26, $vf26 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40CD5C\n\t" /* vmulq.z $vf21, $vf25, Q */
+                        ".word 0x4BF6E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf22x */
+                        ".word 0x4BF6E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf22y */
+                        ".word 0x4BF6F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf22z */
+                        ".word 0x4BF6FD8B\n\t" /* vmaddw.xyzw $vf22, $vf31, $vf22w */
+                        ".word 0x4BF603BC\n\t" /* vdiv Q, $vf0w, $vf22w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 3f\n\t"
+                        ".word 0x4BFA41BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf26x */
+                        ".word 0x4BFA48BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf26y */
+                        ".word 0x4BFA50BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf26z */
+                        ".word 0x4BFA5E8B\n\t" /* vmaddw.xyzw $vf26, $vf11, $vf26w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0B59C\n\t" /* vmulq.xyz $vf22, $vf22, Q */
+                        ".word 0x4BFA03BC\n\t" /* vdiv Q, $vf0w, $vf26w */
+                        "lh $2, 0xC(%1)\n\t"
+                        "lh $3, 0xE(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "qmtc2.ni $12, $vf27\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B9BD93D\n\t" /* vitof4.xy $vf27, $vf27 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40D59C\n\t" /* vmulq.z $vf22, $vf26, Q */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 3f\n\t"
+                        ".word 0x4BFBE1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf27x */
+                        ".word 0x4BFBE8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf27y */
+                        ".word 0x4BFBF0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf27z */
+                        ".word 0x4BFBFECB\n\t" /* vmaddw.xyzw $vf27, $vf31, $vf27w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4BFB03BC\n\t" /* vdiv Q, $vf0w, $vf27w */
+                        "vwaitq\n\t"
+                        ".word 0x4A40DDDC\n\t" /* vmulq.z $vf23, $vf27, Q */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCA8AC\n\t" /* vsub.xyz $vf2, $vf21, $vf12 */
+                        ".word 0x4BCCB0EC\n\t" /* vsub.xyz $vf3, $vf22, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        ".word 0x4BC2096B\n\t" /* vmax.xyz $vf5, $vf1, $vf2 */
+                        ".word 0x4BC209AF\n\t" /* vmini.xyz $vf6, $vf1, $vf2 */
+                        ".word 0x4BC3296B\n\t" /* vmax.xyz $vf5, $vf5, $vf3 */
+                        ".word 0x4BC331AF\n\t" /* vmini.xyz $vf6, $vf6, $vf3 */
+                        ".word 0x4BC4296B\n\t" /* vmax.xyz $vf5, $vf5, $vf4 */
+                        ".word 0x4BC431AF\n\t" /* vmini.xyz $vf6, $vf6, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 3f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF5A97D\n\t" /* vftoi4.xyzw $vf21, $vf21 */
+                        ".word 0x4BF6B17D\n\t" /* vftoi4.xyzw $vf22, $vf22 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 3f\n\t"
+                        "lbu $13, 0x7(%0)\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "dsll32 $2, $13, 5\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%2)\n\t"
+                        "lw $2, 0x4(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%2)\n\t"
+                        "sd $3, 0x18(%2)\n\t"
+                        "lw $2, 0x0(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%2)\n\t"
+                        "sqc2 $vf1, 0x60(%2)\n\t"
+                        "sqc2 $vf1, 0x90(%2)\n\t"
+                        "sqc2 $vf1, 0xC0(%2)\n\t"
+                        "lh $2, 0x10(%1)\n\t"
+                        "lh $3, 0x12(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0x14(%1)\n\t"
+                        "lh $3, 0x16(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4BE20B3C\n\t" /* vmove.xyzw $vf2, $vf1 */
+                        ".word 0x4BE30B3C\n\t" /* vmove.xyzw $vf3, $vf1 */
+                        ".word 0x4B0410A8\n\t" /* vadd.x $vf2, $vf2, $vf4 */
+                        ".word 0x4A8418E8\n\t" /* vadd.y $vf3, $vf3, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%2)\n\t"
+                        "sqc2 $vf21, 0x70(%2)\n\t"
+                        "sqc2 $vf22, 0xA0(%2)\n\t"
+                        "sqc2 $vf23, 0xD0(%2)\n\t"
+                        "sw $10, 0x4C(%2)\n\t"
+                        "sw $10, 0x7C(%2)\n\t"
+                        "sw $0, 0xAC(%2)\n\t"
+                        "sw $0, 0xDC(%2)\n\t"
+                        "sqc2 $vf1, 0x20(%2)\n\t"
+                        "sqc2 $vf2, 0x50(%2)\n\t"
+                        "sqc2 $vf3, 0x80(%2)\n\t"
+                        "sqc2 $vf4, 0xB0(%2)\n\t"
+                        "addiu %3, %3, 0x1\n\t"
+                        "addiu %2, %2, 0xE0\n\t"
+                        "3:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %1, %1, 0x18\n\t"
+                        "addi %0, %0, 0x8\n\t"
+                        "bgtz $15, 2b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q24), "+r"(q25), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$5", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+                }
+            } else {
+                    /* hand-written vertex loop */
+                    __asm__ volatile(
+                        ".set noreorder\n\t"
+                        ".set noat\n\t"
+                        "lui $4, %%hi(D_005885C0)\n\t"
+                        "addiu $4, $4, %%lo(D_005885C0)\n\t"
+                        "lhu $15, 0x2(%4)\n\t"
+                        "daddu %3, $0, $0\n\t"
+                        "lw $2, 0x4(%5)\n\t"
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf15\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BEF793C\n\t" /* vitof0.xyzw $vf15, $vf15 */
+                        ".word 0x4BE17BD8\n\t" /* vmulx.xyzw $vf15, $vf15, $vf1x */
+                        "lw $2, 0x10(%5)\n\t"
+                        "lqc2 $vf28, 0x0($2)\n\t"
+                        "lqc2 $vf29, 0x10($2)\n\t"
+                        "lqc2 $vf30, 0x20($2)\n\t"
+                        "lqc2 $vf31, 0x30($2)\n\t"
+                        "lw $3, 0x1C(%5)\n\t"
+                        "bnez $3, 1f\n\t"
+                        "nop\n\t"
+                        "daddu $3, $2, $0\n\t"
+                        "1:\n\t"
+                        "lqc2 $vf8, 0x0($3)\n\t"
+                        "lqc2 $vf9, 0x10($3)\n\t"
+                        "lqc2 $vf10, 0x20($3)\n\t"
+                        "lqc2 $vf11, 0x30($3)\n\t"
+                        "paddw $14, $0, $0\n\t"
+                        "lui $14, (0x3F800000 >> 16)\n\t"
+                        "prot3w $14, $14\n\t"
+                        "paddw $13, $0, $0\n\t"
+                        "ppacw $12, $14, $0\n\t"
+                        "ld $11, 0x10(%4)\n\t"
+                        "lhu $2, 0xA(%5)\n\t"
+                        "lhu $3, 0x8(%5)\n\t"
+                        "dsll32 $2, $2, 5\n\t"
+                        "or $2, $2, $3\n\t"
+                        "dadd $11, $11, $2\n\t"
+                        "ori $10, $0, 0x8000\n\t"
+                        "lhu $2, 0x2(%5)\n\t"
+                        "andi $3, $2, 0x400\n\t"
+                        "lqc2 $vf19, 0x20($4)\n\t"
+                        "bnez $3, 2f\n\t"
+                        "nop\n\t"
+                        "lqc2 $vf19, 0x40($4)\n\t"
+                        "2:\n\t"
+                        "andi $3, $2, 0x800\n\t"
+                        "lqc2 $vf7, 0x10($4)\n\t"
+                        "bnez $3, 3f\n\t"
+                        "nop\n\t"
+                        "lqc2 $vf7, 0x30($4)\n\t"
+                        "3:\n\t"
+                        "lh $2, 0x0(%1)\n\t"
+                        "lh $3, 0x2(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf20\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B94A13D\n\t" /* vitof4.xy $vf20, $vf20 */
+                        "qmtc2.ni $12, $vf24\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B98C13D\n\t" /* vitof4.xy $vf24, $vf24 */
+                        ".word 0x4BF4E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf20x */
+                        ".word 0x4BF4E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf20y */
+                        ".word 0x4BF4F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf20z */
+                        ".word 0x4BF4FD0B\n\t" /* vmaddw.xyzw $vf20, $vf31, $vf20w */
+                        ".word 0x4BF403BC\n\t" /* vdiv Q, $vf0w, $vf20w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 4f\n\t"
+                        ".word 0x4BF841BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf24x */
+                        ".word 0x4BF848BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf24y */
+                        ".word 0x4BF850BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf24z */
+                        ".word 0x4BF85E0B\n\t" /* vmaddw.xyzw $vf24, $vf11, $vf24w */
+                        ".word 0x4BF2A33C\n\t" /* vmove.xyzw $vf18, $vf20 */
+                        ".word 0x4A27A118\n\t" /* vmulx.w $vf4, $vf20, $vf7x */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0A51C\n\t" /* vmulq.xyz $vf20, $vf20, Q */
+                        ".word 0x4BF803BC\n\t" /* vdiv Q, $vf0w, $vf24w */
+                        ".word 0x4A272128\n\t" /* vadd.w $vf4, $vf4, $vf7 */
+                        ".word 0x4A272117\n\t" /* vminiw.w $vf4, $vf4, $vf7w */
+                        ".word 0x4A272111\n\t" /* vmaxy.w $vf4, $vf4, $vf7y */
+                        "lh $2, 0x4(%1)\n\t"
+                        "lh $3, 0x6(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf21\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B95A93D\n\t" /* vitof4.xy $vf21, $vf21 */
+                        "qmtc2.ni $12, $vf25\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B99C93D\n\t" /* vitof4.xy $vf25, $vf25 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40C51C\n\t" /* vmulq.z $vf20, $vf24, Q */
+                        ".word 0x4A34233C\n\t" /* vmove.w $vf20, $vf4 */
+                        ".word 0x4BF5E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf21x */
+                        ".word 0x4BF5E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf21y */
+                        ".word 0x4BF5F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf21z */
+                        ".word 0x4BF5FD4B\n\t" /* vmaddw.xyzw $vf21, $vf31, $vf21w */
+                        ".word 0x4BF503BC\n\t" /* vdiv Q, $vf0w, $vf21w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 4f\n\t"
+                        ".word 0x4BF941BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf25x */
+                        ".word 0x4BF948BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf25y */
+                        ".word 0x4BF950BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf25z */
+                        ".word 0x4BF95E4B\n\t" /* vmaddw.xyzw $vf25, $vf11, $vf25w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0AD5C\n\t" /* vmulq.xyz $vf21, $vf21, Q */
+                        ".word 0x4BF903BC\n\t" /* vdiv Q, $vf0w, $vf25w */
+                        "lh $2, 0x8(%1)\n\t"
+                        "lh $3, 0xA(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf22\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B96B13D\n\t" /* vitof4.xy $vf22, $vf22 */
+                        "qmtc2.ni $12, $vf26\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B9AD13D\n\t" /* vitof4.xy $vf26, $vf26 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40CD5C\n\t" /* vmulq.z $vf21, $vf25, Q */
+                        ".word 0x4A35233C\n\t" /* vmove.w $vf21, $vf4 */
+                        ".word 0x4BF6E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf22x */
+                        ".word 0x4BF6E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf22y */
+                        ".word 0x4BF6F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf22z */
+                        ".word 0x4BF6FD8B\n\t" /* vmaddw.xyzw $vf22, $vf31, $vf22w */
+                        ".word 0x4BF603BC\n\t" /* vdiv Q, $vf0w, $vf22w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 4f\n\t"
+                        ".word 0x4BFA41BC\n\t" /* vmulax.xyzw ACC, $vf8, $vf26x */
+                        ".word 0x4BFA48BD\n\t" /* vmadday.xyzw ACC, $vf9, $vf26y */
+                        ".word 0x4BFA50BE\n\t" /* vmaddaz.xyzw ACC, $vf10, $vf26z */
+                        ".word 0x4BFA5E8B\n\t" /* vmaddw.xyzw $vf26, $vf11, $vf26w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0B59C\n\t" /* vmulq.xyz $vf22, $vf22, Q */
+                        ".word 0x4BFA03BC\n\t" /* vdiv Q, $vf0w, $vf26w */
+                        "lh $2, 0xC(%1)\n\t"
+                        "lh $3, 0xE(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $12, $2, $0\n\t"
+                        "qmtc2.ni $12, $vf23\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B97B93D\n\t" /* vitof4.xy $vf23, $vf23 */
+                        "qmtc2.ni $12, $vf27\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B9BD93D\n\t" /* vitof4.xy $vf27, $vf27 */
+                        "vwaitq\n\t"
+                        ".word 0x4A40D59C\n\t" /* vmulq.z $vf22, $vf26, Q */
+                        ".word 0x4A36233C\n\t" /* vmove.w $vf22, $vf4 */
+                        ".word 0x4BF7E1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf23x */
+                        ".word 0x4BF7E8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf23y */
+                        ".word 0x4BF7F0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf23z */
+                        ".word 0x4BF7FDCB\n\t" /* vmaddw.xyzw $vf23, $vf31, $vf23w */
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        ".word 0x4BF703BC\n\t" /* vdiv Q, $vf0w, $vf23w */
+                        "cfc2.ni $2, $vi17\n\t"
+                        ".set noreorder\n\t"
+                        "andi $2, $2, 0x11\n\t"
+                        "bnez $2, 4f\n\t"
+                        ".word 0x4BFBE1BC\n\t" /* vmulax.xyzw ACC, $vf28, $vf27x */
+                        ".word 0x4BFBE8BD\n\t" /* vmadday.xyzw ACC, $vf29, $vf27y */
+                        ".word 0x4BFBF0BE\n\t" /* vmaddaz.xyzw ACC, $vf30, $vf27z */
+                        ".word 0x4BFBFECB\n\t" /* vmaddw.xyzw $vf27, $vf31, $vf27w */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0BDDC\n\t" /* vmulq.xyz $vf23, $vf23, Q */
+                        ".word 0x4BFB03BC\n\t" /* vdiv Q, $vf0w, $vf27w */
+                        "vwaitq\n\t"
+                        ".word 0x4A40DDDC\n\t" /* vmulq.z $vf23, $vf27, Q */
+                        ".word 0x4A37233C\n\t" /* vmove.w $vf23, $vf4 */
+                        ".word 0x4BCCA06C\n\t" /* vsub.xyz $vf1, $vf20, $vf12 */
+                        ".word 0x4BCCA8AC\n\t" /* vsub.xyz $vf2, $vf21, $vf12 */
+                        ".word 0x4BCCB0EC\n\t" /* vsub.xyz $vf3, $vf22, $vf12 */
+                        ".word 0x4BCCB92C\n\t" /* vsub.xyz $vf4, $vf23, $vf12 */
+                        ".word 0x4BC2096B\n\t" /* vmax.xyz $vf5, $vf1, $vf2 */
+                        ".word 0x4BC209AF\n\t" /* vmini.xyz $vf6, $vf1, $vf2 */
+                        ".word 0x4BC3296B\n\t" /* vmax.xyz $vf5, $vf5, $vf3 */
+                        ".word 0x4BC331AF\n\t" /* vmini.xyz $vf6, $vf6, $vf3 */
+                        ".word 0x4BC4296B\n\t" /* vmax.xyz $vf5, $vf5, $vf4 */
+                        ".word 0x4BC431AF\n\t" /* vmini.xyz $vf6, $vf6, $vf4 */
+                        ".word 0x4B8D29FF\n\t" /* vclipw.xy  $vf5, $vf13w */
+                        ".word 0x4B8D31FF\n\t" /* vclipw.xy  $vf6, $vf13w */
+                        ".word 0x4B8E29FF\n\t" /* vclipw.xy  $vf5, $vf14w */
+                        ".word 0x4B8E31FF\n\t" /* vclipw.xy  $vf6, $vf14w */
+                        "lui $2, (0x28514A >> 16)\n\t"
+                        "ori $2, $2, (0x28514A & 0xFFFF)\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "vnop\n\t"
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A4C29FF\n\t" /* vclipw.z   $vf5, $vf12w */
+                        ".word 0x4A4C31FF\n\t" /* vclipw.z   $vf6, $vf12w */
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 4f\n\t"
+                        "addiu $2, $0, 0x810\n\t"
+                        ".word 0x4BF4A17D\n\t" /* vftoi4.xyzw $vf20, $vf20 */
+                        ".word 0x4BF5A97D\n\t" /* vftoi4.xyzw $vf21, $vf21 */
+                        ".word 0x4BF6B17D\n\t" /* vftoi4.xyzw $vf22, $vf22 */
+                        ".word 0x4BF7B97D\n\t" /* vftoi4.xyzw $vf23, $vf23 */
+                        "cfc2.ni $3, $vi18\n\t"
+                        ".set noreorder\n\t"
+                        "and $3, $3, $2\n\t"
+                        "bnez $3, 4f\n\t"
+                        "lbu $13, 0x7(%0)\n\t"
+                        "paddw $2, $0, $0\n\t"
+                        "dsll32 $2, $13, 5\n\t"
+                        "paddw $2, $2, $11\n\t"
+                        "sq $2, 0x0(%2)\n\t"
+                        "lw $2, 0x4(%0)\n\t"
+                        "addiu $3, $0, 0x42\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "sd $2, 0x10(%2)\n\t"
+                        "sd $3, 0x18(%2)\n\t"
+                        "lw $2, 0x0(%0)\n\t"
+                        "pextlb $2, $0, $2\n\t"
+                        "pextlh $2, $0, $2\n\t"
+                        "qmtc2.ni $2, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4BE1093C\n\t" /* vitof0.xyzw $vf1, $vf1 */
+                        ".word 0x4BEF086A\n\t" /* vmul.xyzw $vf1, $vf1, $vf15 */
+                        "lui $3, (0x3C000000 >> 16)\n\t"
+                        "qmtc2.ni $3, $vf2\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4A339118\n\t" /* vmulx.w $vf4, $vf18, $vf19x */
+                        ".word 0x4A332102\n\t" /* vaddz.w $vf4, $vf4, $vf19z */
+                        ".word 0x4A332117\n\t" /* vminiw.w $vf4, $vf4, $vf19w */
+                        ".word 0x4A202110\n\t" /* vmaxx.w $vf4, $vf4, $vf0x */
+                        ".word 0x4BE4085B\n\t" /* vmulw.xyzw $vf1, $vf1, $vf4w */
+                        ".word 0x4BE20858\n\t" /* vmulx.xyzw $vf1, $vf1, $vf2x */
+                        ".word 0x4BE1097C\n\t" /* vftoi0.xyzw $vf1, $vf1 */
+                        "sqc2 $vf1, 0x30(%2)\n\t"
+                        "sqc2 $vf1, 0x60(%2)\n\t"
+                        "sqc2 $vf1, 0x90(%2)\n\t"
+                        "sqc2 $vf1, 0xC0(%2)\n\t"
+                        "lh $2, 0x10(%1)\n\t"
+                        "lh $3, 0x12(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf1\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B81093E\n\t" /* vitof12.xy $vf1, $vf1 */
+                        "lh $2, 0x14(%1)\n\t"
+                        "lh $3, 0x16(%1)\n\t"
+                        "pextlw $2, $3, $2\n\t"
+                        "daddu $14, $2, $0\n\t"
+                        "qmtc2.ni $14, $vf4\n\t"
+                        ".set noreorder\n\t"
+                        ".word 0x4B84213E\n\t" /* vitof12.xy $vf4, $vf4 */
+                        ".word 0x4BE20B3C\n\t" /* vmove.xyzw $vf2, $vf1 */
+                        ".word 0x4BE30B3C\n\t" /* vmove.xyzw $vf3, $vf1 */
+                        ".word 0x4B0410A8\n\t" /* vadd.x $vf2, $vf2, $vf4 */
+                        ".word 0x4A8418E8\n\t" /* vadd.y $vf3, $vf3, $vf4 */
+                        ".word 0x4B840928\n\t" /* vadd.xy $vf4, $vf1, $vf4 */
+                        "sqc2 $vf20, 0x40(%2)\n\t"
+                        "sqc2 $vf21, 0x70(%2)\n\t"
+                        "sqc2 $vf22, 0xA0(%2)\n\t"
+                        "sqc2 $vf23, 0xD0(%2)\n\t"
+                        "lw $2, 0xDC(%2)\n\t"
+                        "or $2, $10, $2\n\t"
+                        "sw $2, 0x4C(%2)\n\t"
+                        "sw $2, 0x7C(%2)\n\t"
+                        "sqc2 $vf1, 0x20(%2)\n\t"
+                        "sqc2 $vf2, 0x50(%2)\n\t"
+                        "sqc2 $vf3, 0x80(%2)\n\t"
+                        "sqc2 $vf4, 0xB0(%2)\n\t"
+                        "addiu %3, %3, 0x1\n\t"
+                        "addiu %2, %2, 0xE0\n\t"
+                        "4:\n\t"
+                        "addi $15, $15, -0x1\n\t"
+                        "addi %1, %1, 0x18\n\t"
+                        "addi %0, %0, 0x8\n\t"
+                        "bgtz $15, 3b\n\t"
+                        "nop\n\t"
+                        ".set at\n\t"
+                        ".set reorder"
+                        : "+r"(q24), "+r"(q25), "+r"(p), "=r"(cnt)
+                        : "r"(w), "r"(b)
+                        : "$2", "$3", "$4", "$5", "$8", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
+            }
+        }
+    }
+    goto done;
+}
 
 typedef struct { f32 f __attribute__((packed)); } PackedF32_002DEDD0;
 
@@ -179651,8 +182576,8 @@ u8 *func_002DF350(u8 *p, s32 i) {
     return (u8 *)(v + (u32)p);
 }
 
-void func_002DF3A0(void) {
-    func_002DC4F0();
+void func_002DF3A0(u8 *a, u8 *b) {
+    func_002DC4F0(a, b);
 }
 
 typedef struct { s32 a[0x40]; s32 b[0x40]; s32 c[0x40]; u16 x300; u16 x302; } A_2DF3A8;
