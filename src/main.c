@@ -51633,7 +51633,18 @@ void func_0017EBC0(u8 **p) {
     p[5] = D_00492E80;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0017EC10);
+extern u8 D_00491280[];
+extern u8 D_00491340[];
+static inline u32 *unc_0017EC10(void *p) { return (u32 *)(((u32)p & 0x0FFFFFFF) | 0x20000000); }
+
+void func_0017EC10(u8 *a, s32 b, s32 c, s32 d, s32 e) {
+    u32 v = (u32)*(u8 **)(a + (b * 8 + c * 4));
+    volatile u32 *p = unc_0017EC10(D_00491280);
+    volatile u32 *q = unc_0017EC10(D_00491340);
+    p[1] = v;
+    q[1] = e;
+    q[0] = d;
+}
 
 void func_0017EC60(u32 arg0) {
     *(volatile u32 *)0x10009030 = arg0 & 0x0FFFFFFF;
@@ -59279,7 +59290,28 @@ void func_00199DD0(void *arg) {
     o[0x5598E] = 0x80;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00199E48);
+s32 func_00199E48(s32 a) {
+    s32 r = -1;
+    s32 i;
+    /* the unreachable block and gotos only reproduce the original's bnel-to-next layout */
+    if (0) {
+    set:
+        r = i;
+        goto next;
+    }
+    for (i = 0; i < 16;) {
+        if ((a >> i) & 1) goto set;
+    next:
+        {
+            /* register pin + empty asm: only to reproduce addiu v0 / move v1,v0 */
+            register s32 j asm("$2");
+            j = i + 1;
+            __asm__("" : "+r"(j));
+            i = j;
+        }
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_00199E80);
 
@@ -63030,7 +63062,17 @@ s32 func_001A4EA8(u8 *p) {
     return *(s32 *)(q + 0xC) + n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A4EE0);
+typedef struct { u64 a, b, c, d; } Pkt_001A4EE0;
+extern const Pkt_001A4EE0 D_00481398;
+
+void func_001A4EE0(s32 n) {
+    Pkt_001A4EE0 t;
+    t.b = D_00481398.b;
+    t.c = D_00481398.c;
+    t.d = D_00481398.d;
+    t.a = ((s64)n << 17) | 0x1000F;
+    func_001A1CF0(&t);
+}
 
 void func_001A4F38(u8 *d, u8 *s, s32 n, f32 a) {
     union { u128 q; u16 h[8]; } v, t;
@@ -202525,7 +202567,34 @@ void func_0031F4C8(u16 i, u128 *p) {
         : : "r"(v), "r"(i), "r"(old), "r"(save));
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0031F508);
+typedef int q128_0031F508 __attribute__((mode(TI)));
+typedef union { Q16 s; q128_0031F508 q; } Q16q_0031F508;
+
+/* asm-label alias: functions.h declares this void, and changing that prototype alters a caller */
+u16 *func_0031F508_r(u16 *d, s32 i) __asm__("func_0031F508");
+
+u16 *func_0031F508_r(u16 *d, s32 i) {
+    Q16q_0031F508 u;
+    q128_0031F508 v;
+    s32 old, save;
+    __asm__("cfc2.ni %0, $vi1" : "=r"(old));
+    __asm__("qmfc2.ni %0, $vf1" : "=r"(save));
+    /* empty asm statements: only steer the scheduler (prologue position) */
+    __asm__("" :: "r"(i));
+    __asm__(
+        ".set noreorder\n\t"
+        "ctc2.ni %1, $vi1\n\t"
+        ".word 0x4BE10B7C /* vlqi.xyzw $vf1, ($vi1++) */\n\t"
+        "qmfc2.ni %0, $vf1\n\t"
+        "ctc2.ni %2, $vi1\n\t"
+        "qmtc2.ni %3, $vf1\n\t"
+        ".set reorder"
+        : "=&r"(v) : "r"(i & 0xFFFF), "r"(old), "r"(save));
+    __asm__("" :: "r"(v));
+    u.q = v;
+    *(Q16 *)d = u.s;
+    return d;
+}
 
 void func_0031F550(void) {
     __asm__ volatile(
