@@ -337,11 +337,11 @@ def no_volatile_in_slot(lines):
             noreorder = True
         elif s == ".set\treorder":
             noreorder = False
-        if s == "#NO_APP" and cur == "func_001758EC":
+        if s == "#NO_APP" and cur in ("func_001758EC", "func_001B4958"):
             pending = True
         elif s == "#.set\tnovolatile":
             pending = cur in NO_VOLATILE_IN_SLOT | NO_VOLATILE_IN_BRANCH_SLOT | NO_VOLATILE_IN_RETURN_SLOT
-        elif pending and not noreorder and (re.match(r"jal\s", s) or cur == "func_00114690" and re.match(r"j\s+func_", s) or cur in NO_VOLATILE_IN_BRANCH_SLOT and re.match(r"beq\s", s)):
+        elif pending and not noreorder and (re.match(r"jal\s", s) or cur == "func_00114690" and re.match(r"j\s+func_", s) or cur in NO_VOLATILE_IN_BRANCH_SLOT and re.match(r"beq\s", s) or cur == "func_001B4958" and re.match(r"beqz?\s", s)):
             out += ["\t.set\tnoreorder", l, "\tnop", "\t.set\treorder"]
             pending = False
             continue
