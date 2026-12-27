@@ -14161,7 +14161,24 @@ void func_00127480(void) {
     func_0031EE90(D_003514CC, 0, 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00127498);
+typedef struct { u64 nloop : 15; u64 rest : 49; } Tag_00127498;
+typedef union { u64 d[2]; u128 q; s32 w[4]; } Qu_00127498;
+typedef union { u128 q; s32 w; } Dt_00127498;
+extern s32 D_0049B244;
+extern Tag_00127498 *D_0049B24C;
+
+void func_00127498(void) {
+    Qu_00127498 *q = (Qu_00127498 *)((D_0049B240 << 4) + D_0049B248);
+    D_0049B24C->nloop = D_0049B240 - D_0049B244 - 1;
+    q->d[0] = 0x1000000000008001;
+    q->d[1] = 0xF;
+    D_0049B240++;
+    ((Dt_00127498 *)D_0049B248)->q = 0;
+    ((Dt_00127498 *)D_0049B248)->w = D_0049B240 | 0x70000000;
+    FlushCache(0);
+    func_0031EE90(D_003514CC, 0, 0);
+    func_0031E940(D_003514CC, D_0049B248);
+}
 
 typedef struct { u64 d; u64 a; } Gs_00127560;
 typedef union { u64 d; s32 w[2]; } Cnt_00127560;
@@ -166544,7 +166561,20 @@ u8 *func_002B7070(u8 *a, u8 *c) {
     return c;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B7128);
+static inline void Interp_002B7128(u8 *t, u8 *x, u8 *y, u8 *d) {
+    /* steering only: the "$5" pin and the "$3" clobber reproduce the original register choice */
+    register u8 *dd asm("$5") = d;
+    __asm__ __volatile__("lui $2, 0x3b80\n\tlqc2 $vf20, 0x0(%3)\n\tlqc2 $vf22, 0x0(%2)\n\tlqc2 $vf23, 0x0(%1)\n\tqmtc2.ni $2, $vf31\n\t.word 0x4BD6BFAC\n\t.word 0x4BD4F798\n\t.word 0x4BDFF798\n\t.word 0x4BD6F7A8\n\tqmfc2.ni $2, $vf30\n\tsd $2, 0x0(%0)\n\tpextuw $2, $0, $2\n\tsw $2, 0x8(%0)" : : "r"(dd), "r"(y), "r"(x), "r"(t) : "$2", "$3", "memory");
+}
+s32 func_002B7128(u8 *a, s32 ret) {
+    u8 *o = *(u8 **)(a + 0x220);
+    u8 *x, *y, *d;
+    a += 0x300;
+    x = func_00294A40(a, o, *(s16 *)(o + 0xA0));
+    y = func_00294A40(a, o, *(s16 *)(o + 0xA2));
+    Interp_002B7128(o + 0x40, x + 0x90, y + 0x90, o + 0x90);
+    return ret;
+}
 
 u8 *func_002B71D8(u8 *out, u8 *ret) {
     u8 *p = *(u8 **)(out + 0x220);
