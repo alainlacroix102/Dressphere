@@ -64447,7 +64447,27 @@ void func_001AB118(void) {
     if (D_00366490) func_001A3D98();
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001AB138);
+static inline void g_001AB138(u8 **out) {
+    s32 *g = *(s32 **)D_00366490;
+    if (g) *out = (u8 *)g[2]; else *out = 0;
+}
+void func_001AB138(s32 a) {
+    u8 *p;
+    if (D_00366490) { g_001AB138(&p); *(s32 *)(p + 0x10C) = a; }
+}
+__asm__(".balign 8");
+void func_001AB168(s32 a) {
+    if (D_00366490) func_001A8520(a);
+}
+__asm__(".balign 8");
+s32 func_001AB188(void) {
+    return 0;
+}
+void func_001AB190(void) {
+}
+void func_001AB198(void) {
+}
+__asm__(".balign 8");
 
 s32 func_001AB1A0(void) {
     s32 *p = (s32 *)D_00366490;
@@ -170656,7 +170676,28 @@ void func_002BED50(u128 *p, u128 *n, void *a, void *b, void *c) {
     if (n != 0) CopyQ_002BED50(n, &v[0]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BEDC0);
+/* 2 differing lines */
+static inline f32 Vu0Sqrt_002BEDC0(f32 s) {
+    f32 r;
+    __asm__ __volatile__("qmtc2.ni %1, $vf31\n\t.word 0x4A1F03BD /* vsqrt Q, $vf31x */\n\tvwaitq\n\t.word 0x4B0007E0 /* vaddq.x $vf31, $vf0, Q */\n\tqmfc2.ni %0, $vf31" : "=r"(r) : "r"(s));
+    return r;
+}
+f32 func_002BEDC0(u8 *out, f32 x1, f32 y1, f32 x2, f32 y2) {
+    register f32 dy __asm__("$f2") = y1 - y2;
+    f32 dx = x1 - x2;
+    f32 r;
+    if (out != 0) {
+        register f32 s __asm__("$f0");
+        register f32 q __asm__("$f3");
+        s = dx * dx + dy * dy;
+        __asm__("" : "+f"(s));
+        q = Vu0Sqrt_002BEDC0(s);
+        __asm__("" : "+f"(q));
+        *(f32 *)out = q;
+    }
+    r = func_002BEB78(dy, dx);
+    return (f32)((s32)(-(r * 2048.0f / 3.14159203f) + -1024.0f) & 0xFFF);
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002BEE60);
 
@@ -176129,7 +176170,17 @@ void func_002E5448(void) {
     *p = v | 0x40;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E5478);
+extern N_002E55C8 *D_005AA464;
+void func_002E5478(s32 addr, s32 size) {
+    N_002E55C8 *n = (N_002E55C8 *)addr;
+    D_005AA460 = n;
+    D_005AA464 = n;
+    n->tag = 0x46;
+    n->size = (size >> 4) - 1;
+    n->p4 = D_00488D80;
+    n->prev = 0;
+    n->next = 0;
+}
 
 extern u8 D_00488D88[];
 
