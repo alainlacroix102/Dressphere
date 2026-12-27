@@ -6,7 +6,7 @@ _Last updated 2026-12-27_
 | Metric | Done | Total | % |
 |---|---:|---:|---:|
 | Functions decompiled | 12,321 | 12,574 | **97.99%** |
-| Code bytes decompiled | 2,078,636 | 2,399,380 | **86.63%** |
+| Code bytes decompiled | 2,079,604 | 2,399,380 | **86.67%** |
 | Functions with verified names | 125 | 12,574 | 0.99% |
 
 Regenerate with `make progress` (or `tools/progress.py`).
@@ -24,4 +24,4 @@ Regenerate with `make progress` (or `tools/progress.py`).
 | 2026-12-22 | 9,338 | 74.26% | 60.60% | 125 |
 | 2026-12-23 | 11,170 | 88.83% | 77.94% | 125 |
 | 2026-12-24 | 12,197 | 97.00% | 85.09% | 125 |
-| 2026-12-27 | 12,321 | 97.99% | 86.63% | 125 |
+| 2026-12-27 | 12,321 | 97.99% | 86.67% | 125 |
