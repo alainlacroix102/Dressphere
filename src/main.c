@@ -180327,7 +180327,212 @@ void func_002B1BC0(s32 a0) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_002B1E28);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B21B8);
+extern u8 D_00459DC0[];
+
+typedef struct { f32 t; f32 dt; s32 col; s32 padC; s32 c[4]; s32 dc[4]; } Trail002B21B8;
+typedef union { volatile s32 w; f32 f; } Un002B21B8;
+typedef union { s32 w; s16 h; u8 b; f32 f; u8 *p; } Uw002B21B8;
+typedef struct { f32 x, y, z, w; } Pt002B21B8;
+
+void func_002B21B8(u8 *w, u8 *o) {
+    u8 *e = *(u8 **)(w + 0x220);
+    u8 *q;
+    u8 *d;
+    u8 *w2;
+    Pt002B21B8 *fr;
+    s32 mat;
+    s32 i;
+    u16 k;
+    u8 *scr;
+    s32 tag;
+    s32 ofs;
+    Trail002B21B8 *tr;
+    s32 len;
+    s32 v;
+    s32 x;
+    u16 n;
+    f32 y;
+    f32 t;
+    f32 step;
+    f32 rate;
+
+    if (D_00459DC0[e[0x18]] & e[0xB3]) return;
+    d = *(u8 **)(e + 0xBC);
+    scr = (u8 *)0x70000000;
+    fr = (Pt002B21B8 *)(d + 0x10);
+    scr += 0x3F00;
+    q = *(u8 **)(o + 0x20) + (*(u16 *)(d + 0xA) << 8);
+    if (!*(u16 *)(d + 8)) return;
+    rate = *(f32 *)(e + 0x30);
+    v = (s32)rate;
+    if (v <= 0) return;
+    x = (s32)*(f32 *)(e + 0x4C);
+    len = v - x;
+    if (len <= 0) return;
+    tr = (Trail002B21B8 *)(w + 0x140);
+    {
+        u16 m;
+        /* Steering: f is pinned. */
+        register Pt002B21B8 *f __asm__("$3");
+        step = *(f32 *)(e + 0x34) * (1.0f / 256.0f);
+        m = *(u16 *)(d + 6) - *(u16 *)(d + 8) + 1;
+        ofs = m % *(u16 *)(d + 4);
+        ofs <<= 4;
+        f = (Pt002B21B8 *)((u8 *)fr + ofs);
+        __asm__("" : "+r"(f)); /* steering, no code: keeps the address in its own register */
+        y = f->w;
+        t = step * rate;
+        if (0.0f < step) {
+            if (y < t) step = y / rate;
+        } else {
+            step = 0.0f;
+        }
+    }
+    tr->col = *(s32 *)(e + 0xE4);
+    tr->dt = (*(f32 *)(q + 0x3C) - *(f32 *)(e + 0x3C)) / rate;
+    tr->t = *(f32 *)(q + 0x3C) - tr->dt * x;
+    {
+        register s32 c1 __asm__("$2"); s32 c2;
+
+        c1 = ((Uw002B21B8 *)(q + 0xC8))->w;
+        c2 = ((Uw002B21B8 *)(e + 0xC8))->w;
+        tr->c[0] = c1;
+        __asm__ volatile(
+            "pextlb %0, $0, %0\n\t"
+            "pextlh %0, $0, %0\n\t"
+            "pextlb %1, $0, %1\n\t"
+            "pextlh %1, $0, %1\n\t"
+            "qmtc2.ni %2, $vf29\n\t"
+            "qmtc2.ni %1, $vf30\n\t"
+            "qmtc2.ni %0, $vf31\n\t"
+            ".word 0x4BFDE93C\n\t" /* vitof0.xyzw $vf29, $vf29 */
+            ".word 0x4BFEF13C\n\t" /* vitof0.xyzw $vf30, $vf30 */
+            ".word 0x4BFFF93C\n\t" /* vitof0.xyzw $vf31, $vf31 */
+            ".word 0x4A7D03BC\n\t" /* vdiv Q, $vf0w, $vf29x */
+            ".word 0x4BFFF72C\n\t" /* vsub.xyzw $vf28, $vf30, $vf31 */
+            "qmtc2.ni %3, $vf27\n\t"
+            ".word 0x4BFBD93C\n\t" /* vitof0.xyzw $vf27, $vf27 */
+            "vwaitq\n\t"
+            ".word 0x4BE0E71C\n\t" /* vmulq.xyzw $vf28, $vf28, Q */
+            "sqc2 $vf28, 0x20(%4)\n\t"
+            ".word 0x4BFBE718\n\t" /* vmulx.xyzw $vf28, $vf28, $vf27x */
+            ".word 0x4BFCFFE8\n\t" /* vadd.xyzw $vf31, $vf31, $vf28 */
+            "sqc2 $vf31, 0x10(%4)"
+            : "+r"(c1), "+r"(c2) : "r"(v), "r"(x), "r"(tr) : "memory");
+    }
+    {
+        w2 = w;
+        t = 0.0f;
+        mat = func_002A7010(w, e);
+        ((void (*)(u8 *, s32))func_002BDF68)(w + 0x40, mat);
+        i = 0;
+        k = 0;
+        /* Steering: volatile keeps the next two stores in source order. */
+        *(volatile s32 *)(w + 8) = 0;
+        *(volatile s16 *)(w + 2) = 0x80;
+        *(s32 *)(w + 0xC) = ((Uw002B21B8 *)(e + 0xC4))->w;
+        *(s32 *)(w + 0x10) = (s32)(w + 0x80);
+        w[0x18] = 0;
+        n = *(u16 *)(d + 6);
+        tag = *(s32 *)(o + 0x54);
+        if (len > 0) {
+            while (1) {
+                u16 idx = n - 1;
+                Pt002B21B8 *b = &fr[idx % *(u16 *)(d + 4)];
+                y = b->w;
+                if (t <= y) {
+                    Pt002B21B8 *a;
+                    s32 ent;
+                    /* Steering: the pins in this block fix the scratch registers of the asm blocks. The first
+                     * asm block takes scr although its text does not use it: the original loads it there. */
+                    register s32 c __asm__("$2");
+                    register s32 r __asm__("$2");
+                    s32 m;
+                    register u8 *p2C0 __asm__("$18"); /* steering: pinned */
+                    u8 *p100;
+
+                    ofs = (n % *(u16 *)(d + 4)) * 16;
+                    a = (Pt002B21B8 *)((u8 *)fr + ofs);
+                    __asm__ volatile(
+                        "lqc2 $vf31, 0x0(%1)\n\t"
+                        "lqc2 $vf30, 0x0(%2)\n\t"
+                        "mfc1 %0, %3\n\t"
+                        "qmtc2.ni %0, $vf28\n\t"
+                        ".word 0x4BDFF6AC\n\t" /* vsub.xyz $vf26, $vf30, $vf31 */
+                        ".word 0x4BDAD76A\n\t" /* vmul.xyz $vf29, $vf26, $vf26 */
+                        ".word 0x4B1DEF41\n\t" /* vaddy.x $vf29, $vf29, $vf29y */
+                        ".word 0x4B1DEF42\n\t" /* vaddz.x $vf29, $vf29, $vf29z */
+                        ".word 0x4A1D03BD\n\t" /* vsqrt Q, $vf29x */
+                        ".word 0x4B1FE6C7\n\t" /* vsubw.x $vf27, $vf28, $vf31w */
+                        "vwaitq\n\t"
+                        ".word 0x4B000760\n\t" /* vaddq.x $vf29, $vf0, Q */
+                        "qmfc2.ni %0, $vf29\n\t"
+                        "dsll32 %0, %0, 0\n\t"
+                        "dsra32 %0, %0, 0\n\t"
+                        ".set noreorder\n\t"
+                        "bnez %0, 1f\n\t"
+                        "nop\n\t"
+                        ".word 0x4BFA033C\n\t" /* vmove.xyzw $vf26, $vf0 */
+                        "b 2f\n"
+                        "1:\n\t"
+                        ".word 0x4A1DDBBC\n\t" /* vdiv Q, $vf27x, $vf29x */
+                        "vwaitq\n\t"
+                        ".word 0x4BC0D69C\n" /* vmulq.xyz $vf26, $vf26, Q */
+                        "2:\n\t"
+                        ".word 0x4BDFD6A8\n\t" /* vadd.xyz $vf26, $vf26, $vf31 */
+                        "sqc2 $vf26, 0xF0(%4)\n\t"
+                        "nop\n\t"
+                        ".set reorder"
+                        : "=&r"(r) : "r"(a), "r"(b), "f"(t), "r"(w), "r"(scr) : "memory");
+                    p100 = w + 0x100;
+                    func_002BDF08(p100, tr->t * (1.0f / 4096.0f));
+                    p2C0 = w + 0x2C0;
+                    ((void (*)(u8 *, s32, u8 *))func_002BDFB8)(w + 0x130, mat, w + 0xF0);
+                    func_002BDDB8(w + 0x80, p2C0, p100);
+                    if (*(s16 *)(e + 0xC6)) {
+                        ((Uw002B21B8 *)(w + 0x1C))->p = p100;
+                        y = *(s16 *)(e + 0xC6);
+                        *(f32 *)(w + 0x138) += y * 0.0625f;
+                        func_002BDDB8(p100, p2C0, p100);
+                    } else {
+                        ((Uw002B21B8 *)(w + 0x1C))->w = 0;
+                    }
+                    ((Uw002B21B8 *)(w + 0x14))->w = tag;
+                    c = (u32)tr->col >> 8;
+                    m = ((u32)c % *(u16 *)(e + 0xE8)) * 4;
+                    ent = *(s32 *)(e + 0xE0);
+                    m += ent;
+                    ent = *(s32 *)m;
+                    __asm__ volatile(
+                        "lqc2 $vf31, 0x10(%1)\n\t"
+                        "lqc2 $vf30, 0x20(%1)\n\t"
+                        ".word 0x4BFDF97C\n\t" /* vftoi0.xyzw $vf29, $vf31 */
+                        ".word 0x4BFEFF28\n\t" /* vadd.xyzw $vf28, $vf31, $vf30 */
+                        "qmfc2.ni %0, $vf29\n\t"
+                        "ppach %0, $0, %0\n\t"
+                        "ppacb %0, $0, %0\n\t"
+                        "sw %0, 0x4(%2)\n\t"
+                        "sqc2 $vf28, 0x10(%1)"
+                        : "=r"(c) : "r"(tr), "r"(w2), "0"(c) : "memory");
+                    len = 0; /* steering: dead store, only lengthens the life of len */
+                    tag = ((s32 (*)(s32, u8 *))func_002DC4F0)(ent, w2);
+                    t += step;
+                    i++;
+                    ofs = (s32)*(f32 *)(e + 0x38);
+                    tr->col -= ofs << 1;
+                    tr->t -= tr->dt;
+                    if (i < v - x) continue;
+                    break;
+                }
+                n = idx;
+                if (++k >= *(u16 *)(d + 8)) break;
+            }
+        }
+    }
+    *(u16 *)(e + 0xC0) &= 0x4000;
+    if (!*(u16 *)(e + 0xC0)) *(s32 *)(e + 0xE4) += 0x200;
+    *(s32 *)(o + 0x54) = tag;
+}
 
 extern u8 D_00459DC0[];
 
