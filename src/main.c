@@ -67489,7 +67489,15 @@ void func_001B5010(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B5850);
+/* Heading `from` turned the short way round to `to`: the result is within pi of `from`. */
+f32 func_001B5850(f32 from, f32 to) {
+    f32 d = to - from;
+    d -= (s32)(d / 6.2831855f) * 6.2831855f;
+    if (d < 0.0f) {
+        d += 6.2831855f;
+    }
+    return d < 3.1415927f ? from + d : from - 6.2831855f + d;
+}
 
 typedef struct { s16 type; s16 x2; s16 div; s16 a; s16 b; s16 c; s16 dur; s16 t; } S_001B58C8;
 
