@@ -27961,7 +27961,12 @@ u16 func_00148030(void) {
     return D_004B137A;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00148040);
+void func_00148040(s32 a, s32 op) {
+ s32 *p = &D_004B137C;
+ if (op != 0xA) *p = 0;
+ __asm__("" : "+r"(op)); /* matching only */
+ if (op == 0xA) *p = (*p + 1) & 0xFF;
+}
 
 typedef struct { u8 b[0x30]; } E_00148070;
 extern E_00148070 D_004B0FD0[][8];
@@ -28405,7 +28410,23 @@ s32 func_00148D88(s32 a) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00148DC8);
+s32 func_00148DC8(s32 a, s32 b) {
+    typedef struct { u8 pad[0x9C]; s32 x9C; u8 p2[0xAA - 0xA0]; u8 kind; u8 p3[0xB18 - 0xAB]; s32 t[4]; } S;
+    S *p = (S *)func_00148118(a);
+    /* k and r are pinned, and the empty asm below exists, only to reproduce the original */
+    register s32 k asm("$5");
+    register s32 r asm("$2") = 0;
+    k = p->kind;
+    if (k == 1) {
+        if (p->x9C) {
+            s32 y = p->t[b];
+            r = k;
+            __asm__("" : "+r"(r));
+            if (!y) r = 0;
+        }
+    }
+    return r;
+}
 
 typedef union V_00148E20 { struct { f32 x, y, z, w; } s; s32 i[4]; } V_00148E20;
 typedef struct G_00148E20 { u8 pad[0x218]; V_00148E20 cur; V_00148E20 prev; } G_00148E20;
