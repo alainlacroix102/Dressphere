@@ -8302,7 +8302,7 @@ void func_0029ABE0(s32);
 void func_0029ABF0(void);
 void func_0029ADC0(void);
 s32 func_0029BBE8(void);
-s32 func_0029BC48(void);
+s32 func_0029BC48(); /* one caller passes no argument */
 s32 func_0029BD08(void);
 void func_0029BD60(void);
 void func_0029BD68(s32);

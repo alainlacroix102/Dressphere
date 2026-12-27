@@ -170943,7 +170943,42 @@ s32 func_0029BBE8(void) {
     return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0029BC48);
+s32 func_0029BC48(a) s32 a; {
+    s32 start;
+    s32 i;
+    /* The $5 pins and the empty asm (a plain copy, j = start) only reproduce the original register use. */
+    register s32 n asm("$5");
+    s32 cnt;
+    register s32 j asm("$5");
+    s32 *p;
+
+    if (func_001BE388()) start = 0;
+    else start = 0x20;
+    n = 0;
+    p = &D_00459A00[start];
+    cnt = 0;
+    i = start;
+    do {
+        if (*p) {
+            if (n == a) goto found;
+            n++;
+        }
+        i++;
+        cnt++;
+        p++;
+    } while (cnt < 0xD0);
+    __asm__("" : "=r"(j) : "0"(start));
+    cnt = 0;
+    do {
+        i = j;
+        if (D_00459A00[start + cnt]) goto found;
+        cnt++;
+        j = i + 1;
+    } while (cnt < 0xD0);
+    return 0;
+found:
+    return D_00459A00[i];
+}
 
 s32 func_0029BD08(void) {
     s32 v = func_0029BC48();
@@ -265521,7 +265556,7 @@ extern u8 D_005BBF80[];
 extern u8 D_005BC000[];
 extern SP_0034B238 D_005BC040;
 extern SH_0034B238 D_005BC080[];
-void func_0034B730(void);
+s32 func_0034B730(void);
 void sceSifSetDChain(void);
 s32 sceSifGetReg(u32);
 s32 sceSifSetReg(u32, s32);
@@ -265648,7 +265683,54 @@ s32 func_0034B6F0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 g) {
     return r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034B730);
+typedef struct { void (*func)(void *, void *); void *data; } SH_0034B730;
+typedef struct { u8 *pktbuf; void *rdata; void *iopbuf; SH_0034B730 *sys; s32 nsys; SH_0034B730 *usr; s32 nusr; s32 *sregs; } SC_0034B730;
+typedef struct { u32 w0; u32 dest; s32 cid; u32 opt; } HD_0034B730;
+void isceSifSetDChain(void);
+s32 func_0034B730(void) {
+    u128 buf[7];
+    u128 *dst;
+    u128 *src;
+    s32 n;
+    /* The $4 and $3 pins only reproduce the original register choice. */
+    register s32 i asm("$4");
+    s32 size;
+    u8 *hdr;
+    SC_0034B730 *c; void (*f)(void *, void *); volatile HD_0034B730 *h; s32 id;
+    func_00351248();
+    c = (SC_0034B730 *)D_005BC058;
+    hdr = c->pktbuf;
+    size = *(volatile u8 *)hdr & 0xFF;
+    if (size == 0) return 0;
+    *hdr = 0;
+    src = (u128 *)hdr;
+    size = (size + 15) / 16;
+    n = size;
+    i = n;
+    if (n > 0) {
+        dst = buf;
+        do {
+            *dst++ = *src++;
+            i--;
+        } while (i != 0);
+    }
+    isceSifSetDChain();
+    h = (volatile HD_0034B730 *)buf;
+    { register s32 q asm("$3") = h->cid; id = q; }
+    if (id < 0) {
+        id = h->cid & 0x7FFFFFFF;
+        if (id < c->nsys) {
+            f = c->sys[id].func; if (f) f(buf, c->sys[id].data);
+        }
+    } else {
+        id = h->cid;
+        if (id < c->nusr) {
+            f = c->usr[id].func; if (f) f(buf, c->usr[id].data);
+        }
+    }
+    __asm__ volatile("sync\n\tei");
+    return 0;
+}
 
 void func_0034B858(void *addr, s32 size) {
     __asm__ volatile(
