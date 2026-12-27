@@ -62950,7 +62950,55 @@ void func_001A78B0(void *arg0) {
     if (p) *(s32 *)(p + 0x14) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001A78C8);
+extern void func_001B4520();
+static inline void Vu0Add_001A78C8(void *d, void *a, void *b) {
+    __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tlqc2 $vf30, 0x0(%2)\n\t.word 0x4BDEFFE8\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+static inline void Vu0Sub_001A78C8(void *d, void *a, void *b) {
+    __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tlqc2 $vf30, 0x0(%2)\n\t.word 0x4BDEFFEC\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
+}
+static inline void Vu0Copy_001A78C8(void *d, void *s) {
+    __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
+}
+static inline void Vu0Scale_001A78C8(void *d, void *s, f32 k) {
+    __asm__ volatile("mfc1 $2, %2\n\tlqc2 $vf31, 0x0(%1)\n\tqmtc2.ni $2, $vf30\n\t.word 0x4BDEFFD8\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s), "f"(k) : "$2", "memory");
+}
+
+void func_001A78C8(u8 *a, s32 b, s32 *idx, s32 n) {
+    f32 sum[4];
+    u8 *o = (u8 *)func_001B43D8();
+    u8 *v = *(u8 **)(*(u8 **)(a + 0x18) + 0x18);
+    s32 i;
+    u8 *d;
+    u8 *m;
+
+    { f32 z = 0.0f;
+    sum[3] = z;
+    sum[2] = z;
+    sum[1] = z;
+    sum[0] = z; }
+    for (i = 0; i < n; i++) {
+        Vu0Add_001A78C8(sum, sum, v + idx[i] * 16);
+    }
+    /* marks v0 live after the loop, only to reproduce the original branch-likely */
+    { register s32 x asm("$2"); __asm__ ("" : "=r"(x)); __asm__ volatile("" : : "r"(x)); }
+    Vu0Scale_001A78C8(sum, sum, 1.0f / n);
+    ((void (*)(u8 *, s32))func_001B4520)(o, n);
+    d = *(u8 **)(o + 0x24);
+    for (i = 0; i < n; i++) {
+        Vu0Sub_001A78C8(v + idx[i] * 16, v + idx[i] * 16, sum);
+        Vu0Copy_001A78C8(d + i * 16, v + idx[i] * 16);
+    }
+    func_0033EA2C(*(s32 *)(o + 0x20), (u8 *)idx, n * 4);
+    if (b != 0) *(u8 **)(o + 0x34) = a + 0x60;
+    else *(u8 **)(o + 0x34) = a + 0x20;
+    func_00320500(*(u8 **)(o + 0x34));
+    m = *(u8 **)(o + 0x34);
+    *(f32 *)(m + 0x30) = sum[0];
+    *(f32 *)(m + 0x34) = sum[1];
+    *(f32 *)(m + 0x38) = sum[2];
+    func_001B3BC8(*(s32 *)(a + 0x18), (s32)o);
+}
 
 void func_001A7A80(u8 *p, f32 f) {
     s32 r = func_001B4C08();
@@ -82268,7 +82316,20 @@ s32 func_001D6B90(u8 arg0) {
     return func_001CDB20(arg0) != 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001D6BB8);
+s32 func_001D6BB8(s32 a) {
+    s32 r;
+    u8 id = ((u8 *)&a)[0];
+    if (((u8 *)&a)[1] == 2) {
+        u8 *o = func_001F1E98(id);
+u32 x;
+        r = func_001D6C40(id);
+        x = *(u32 *)(o + 0xC0);
+        if (*(s32 *)(o + 0xC4) || (x && func_001D7D78(x))) r = 0;
+    } else {
+        r = 1;
+    }
+    return r;
+}
 
 s32 func_001D6C40(s32 arg0) {
     u8 a = arg0;
