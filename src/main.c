@@ -257363,7 +257363,139 @@ void func_0032D368(s32 a, s32 b, s32 flags, s32 mode, s32 *rect, s32 *sel, s32 *
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0032DA18);
+typedef struct { u8 *x0; s32 x4, x8, xC, x10; u8 *x14; u8 *x18; } Prim_0032DA18;
+typedef struct {
+    u8 *buf; s32 x4;
+    u8 *src0[4]; u8 *src1[4]; void *fn0[4]; void *fn1[4];
+    Prim_0032DA18 a[4]; Prim_0032DA18 b[4];
+    s32 x128; s32 count; s32 pad[4];
+} Frame_0032DA18;
+typedef struct { Frame_0032DA18 f[2]; s32 cur; } Ctx_0032DA18;
+typedef struct { u8 *x0; s32 x4, x8, xC, x10; } Tex_0032DA18;
+extern s32 D_004758D0;
+extern void *D_00475700[];
+extern void *D_00475720[];
+
+void func_0032DA18(u8 *tex, s32 a1, s32 a2, s32 a3, s32 h, s32 x, s32 y, s32 w, s32 ht, s32 sh, s32 n) {
+    s32 cnt;
+    Prim_0032DA18 *p;
+    Prim_0032DA18 *q;
+    u8 *base;
+    s32 u;
+    s32 v;
+    s32 tu;
+    s32 tv;
+    s32 ox;
+    s32 oy;
+    s32 idx;
+    s32 tile;
+    s32 n4;
+    u8 *buf;
+    u8 *b2;
+    u8 *e4;
+    u8 *e8;
+    s32 ht2;
+    s32 w2;
+    s32 k;
+    s32 hh;
+    s32 ah;
+    s32 ctu;
+    s32 ctv;
+    u8 *s0;
+    u8 *s1;
+    cnt = ((Ctx_0032DA18 *)D_00475EF8)->f[((Ctx_0032DA18 *)D_00475EF8)->cur].count;
+    p = &((Ctx_0032DA18 *)D_00475EF8)->f[((Ctx_0032DA18 *)D_00475EF8)->cur].a[cnt];
+    q = &((Ctx_0032DA18 *)D_00475EF8)->f[((Ctx_0032DA18 *)D_00475EF8)->cur].b[cnt];
+    u = (w >> 1) + x;
+    base = (u8 *)D_004758D0;
+    if (sh) {
+        k = ((ht >> 1) << 1) + y;
+        v = k + (a3 + a1);
+    } else {
+        k = (ht >> 1) + y;
+        v = k + (a3 + a1);
+    }
+    tu = u >> 4;
+    tv = v >> 4;
+    tile = tu * ((Tex_0032DA18 *)tex)->x10 + tv;
+    v = v - (tv << 4);
+    oy = ht & 1;
+    p->x4 = u - (tu << 4);
+    p->x0 = base + ((a2 + a3) << 5);
+    ox = w & 1;
+    if (oy) {
+        if (v + (h << sh) >= 16) {
+            p->x8 = (16 >> sh) - (v >> sh) - 1;
+            p->xC = h - p->x8;
+        } else {
+            p->x8 = h;
+            p->xC = 0;
+        }
+    } else {
+        if (v + (h << sh) > 16) {
+            p->x8 = (16 >> sh) - (v >> sh);
+            p->xC = h - p->x8;
+        } else {
+            p->x8 = h;
+            p->xC = 0;
+        }
+    }
+    n4 = n << 2;
+    buf = ((Ctx_0032DA18 *)D_00475EF8)->f[((Ctx_0032DA18 *)D_00475EF8)->cur].buf + cnt * 0x600;
+    p->x14 = buf + (v << 4);
+    p->x18 = buf + (v * 16 + 0x300);
+    p->x10 = 16 << sh;
+    ht2 = ht / 2;
+    w2 = w / 2;
+    ah = a3 >> 1;
+    idx = n4 | (ox << 1) | oy;
+    hh = h >> 1;
+    u = (w2 >> 1) + (x >> 1);
+    if (sh) {
+        k = ((ht2 >> 1) << 1) + (y >> 1);
+        v = k + (ah + a1);
+    } else {
+        k = (ht2 >> 1) + (y >> 1);
+        v = k + (ah + a1);
+    }
+    ctv = v >> 3;
+    ctu = u >> 3;
+    v = v - (ctv << 3);
+    ox = w2 & 1;
+    oy = ht2 & 1;
+    q->x4 = u - (ctu << 3);
+    q->x0 = base + ((a2 + ah) * 16 + 0x200);
+    if (oy) {
+        if (v + (hh << sh) >= 8) {
+            q->x8 = (8 >> sh) - (v >> sh) - 1;
+            q->xC = hh - q->x8;
+        } else {
+            q->x8 = hh;
+            q->xC = 0;
+        }
+    } else {
+        if (v + (hh << sh) > 8) {
+            q->x8 = (8 >> sh) - (v >> sh);
+            q->xC = hh - q->x8;
+        } else {
+            q->x8 = hh;
+            q->xC = 0;
+        }
+    }
+    b2 = buf + ((ctu - tu) * 2 + (ctv - tv)) * 0x180;
+    e4 = b2 + ((v << 3) + 0x100);
+    s0 = ((Tex_0032DA18 *)tex)->x0 + tile * 0x180;
+    q->x10 = 8 << sh;
+    s1 = ((Tex_0032DA18 *)tex)->x0 + (tile + ((Tex_0032DA18 *)tex)->x10) * 0x180;
+    e8 = b2 + ((v << 3) + 0x400);
+    q->x18 = e8;
+    q->x14 = e4;
+    ((Ctx_0032DA18 *)D_00475EF8)->f[((Ctx_0032DA18 *)D_00475EF8)->cur].src0[cnt] = s0;
+    ((Ctx_0032DA18 *)D_00475EF8)->f[((Ctx_0032DA18 *)D_00475EF8)->cur].fn0[cnt] = D_00475700[idx];
+    ((Ctx_0032DA18 *)D_00475EF8)->f[((Ctx_0032DA18 *)D_00475EF8)->cur].src1[cnt] = s1;
+    ((Ctx_0032DA18 *)D_00475EF8)->f[((Ctx_0032DA18 *)D_00475EF8)->cur].fn1[cnt] = D_00475720[n4 | (ox << 1) | oy];
+    ((Ctx_0032DA18 *)D_00475EF8)->f[((Ctx_0032DA18 *)D_00475EF8)->cur].count++;
+}
 
 typedef struct {
     s32 pad[7];
