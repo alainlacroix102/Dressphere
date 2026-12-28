@@ -261544,7 +261544,73 @@ s32 func_0033EA2C(s32 m, u8 *s, s32 n) {
     return (s32)r;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0033EADC);
+void *func_0033EADC(void *m, u8 *s, s32 n) {
+    /* newlib memmove. Built by a different compiler than the rest (short loops padded with nops, see PAD_BEFORE_BRANCH);
+       the register pins and empty asm below only reproduce its register choice and order. */
+    register void *r asm("$8") = m;
+    u8 *d = r;
+    register u8 *t asm("$7");
+    u128 *a;
+    register u128 q asm("$3");
+    u64 w;
+    s32 k;
+    s32 e;
+    u8 c;
+    if (s < (u8 *)r && (u8 *)r < (t = s + n)) {
+        s = t;
+        d = (u8 *)r + n;
+        k = -1;
+        if (--n == k) goto end;
+        __asm__("" : "+r"(k) : "r"(n));
+        e = k;
+        v:
+            --s;
+            --d;
+            __asm__ volatile("");
+            c = *s;
+            __asm__ volatile("");
+            --n;
+            *d = c;
+        if (n != e) goto v;
+        return r;
+    }
+    __asm__("" : "+r"(r));
+    if (!(n < 32u) && !(((u32)s | (u32)d) & 15)) {
+        a = (u128 *)d;
+        x:
+            q = *((u128 *)s)++;
+            n -= 32;
+            *a++ = q;
+            *a++ = *((u128 *)s)++;
+        if (n >= 32u) goto x;
+        if (n >= 8u) {
+            y:
+                w = *((u64 *)s)++;
+                n -= 8;
+                __asm__ volatile("");
+                __asm__("" : "+r"(a));
+                *((u64 *)a)++ = w;
+            if (n >= 8u) goto y;
+        }
+        d = (u8 *)a;
+    }
+    n--;
+    k = -1;
+    if (n != k) {
+        __asm__("" : "=r"(e) : "0"(k));
+        z:
+            c = *s;
+            n--;
+            s++;
+            __asm__("" : "+r"(s));
+            *d = c;
+            __asm__("" : "+r"(e) : "r"(s));
+            d++;
+        if (n != e) goto z;
+    }
+end:
+    return r;
+}
 
 s32 func_0033EBE0(s32 m, s32 c, s32 nn) {
     /* newlib memset. Apparently built by a newer compiler than the rest (short loops padded with nops, see PAD_BEFORE_BRANCH); register pins and empty asm below only reproduce its register choice and order. The MMI steps have no C form. */
@@ -262013,13 +262079,316 @@ s32 func_00340178(s8 *s1, s8 *s2) {
 
 INCLUDE_ASM("asm/nonmatchings/main", func_0034022C);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00340358);
+s32 func_00340358(s32 a, s32 ch) {
+    /* newlib strchr. The library was built by another ee-gcc than the game code (none of the versions in tools/compilers
+       reproduces it); the register pins and empty asm below only reproduce its register choice and instruction order. The MMI steps
+       have no C form. */
+    u8 *s = (u8 *)a;
+    register s32 c asm("$5") = ch;
+    u64 o;
+    u64 h;
+    register u64 m asm("$7");
+    register u64 k asm("$10");
+    u64 t;
+    register u64 n asm("$3");
+    s32 e;
+    s32 g;
+    register s32 f asm("$3");
+    e = (s32)s & 7;
+    c = (u8)c;
+    if (e != 0) goto z1;
+    {
+        register u64 cc asm("$5");
+        __asm__("" : "=r"(cc) : "0"(c));
+        n = cc << 8;
+        __asm__ volatile("");
+        o = 0x0101010101010101UL;
+        __asm__("" : "+r"(n));
+        k = n + cc;
+        f = (s32)s & 15;
+        __asm__("" : "+r"(k) : "r"(f));
+        t = k << 16;
+        __asm__ volatile("");
+        h = 0x8080808080808080UL;
+        __asm__("" : "+r"(t) : "r"(h));
+        t = t + k;
+        k = t << 32;
+        m = t + k;
+        if (!f) {
+            u128 v;
+            u128 q1;
+            register u128 q8 asm("$6");
+            register u128 qm asm("$8");
+            x:
+            v = *(u128 *)s;
+            __asm__("" : "+r"(o) : "r"(v));
+            __asm__("pcpyld %0, %1, %1" : "=r"(q1) : "r"(o));
+            __asm__("" : "+r"(v) : "r"(q1));
+            __asm__("pnor %0, $0, %1" : "=r"(n) : "r"(v));
+            __asm__("" : "+r"(v) : "r"(n));
+            __asm__("psubb %0, %1, %2" : "=r"(t) : "r"(v), "r"(q1));
+            __asm__("" : "+r"(h) : "r"(t));
+            __asm__("pcpyld %0, %1, %1" : "=r"(q8) : "r"(h));
+            __asm__("" : "+r"(t) : "r"(q8));
+            __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(n));
+            __asm__("" : "+r"(m) : "r"(t));
+            __asm__("pcpyld %0, %1, %1" : "=r"(qm) : "r"(m));
+            __asm__("" : "+r"(t) : "r"(qm));
+            __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(q8));
+            __asm__("pcpyud %0, %1, %2" : "=r"(n) : "r"(t), "r"(m));
+            n = t | n;
+            if (n != 0) goto z;
+            __asm__("pxor %0, %1, %2" : "=r"(t) : "r"(v), "r"(qm));
+            __asm__("psubb %0, %1, %2" : "=r"(n) : "r"(t), "r"(q1));
+            __asm__("pnor %0, $0, %1" : "=r"(t) : "r"(t));
+            __asm__ volatile("");
+            h = 0x8080808080808080UL;
+            __asm__ volatile("");
+            __asm__("pand %0, %1, %2" : "=r"(n) : "r"(n), "r"(t));
+            __asm__("pand %0, %1, %2" : "=r"(n) : "r"(n), "r"(q8));
+            __asm__ volatile("");
+            o = 0x0101010101010101UL;
+            __asm__ volatile("");
+            __asm__("pcpyud %0, %1, %2" : "=r"(t) : "r"(n), "r"(c));
+            n = t | n;
+            if (n == 0) goto a1;
+        } else {
+            register u64 v asm("$9");
+            u64 w;
+            v = *(u64 *)s;
+            n = ~v;
+            t = v - o;
+            t &= n;
+            t &= h;
+            if (t != 0) goto z;
+            t = v ^ m;
+            n = t - o;
+            t = ~t;
+            n &= t;
+            n &= h;
+            if (n != 0) goto z;
+            __asm__("" : "=r"(v) : "0"(o));
+            s += 8;
+            y:
+            w = *(u64 *)s;
+            t = w - v;
+            n = ~w;
+            t &= n;
+            t &= h;
+            if (t != 0) goto z1;
+            t = w ^ m;
+            n = ~t;
+            t -= v;
+            t &= n;
+            t &= h;
+            if (t == 0) goto a2;
+        }
+    }
+    goto z;
+    a1:
+    s += 16;
+    goto x;
+    a2:
+    s += 8;
+    goto y;
+    l:
+    __asm__("" : "+r"(s));
+    if (e == c) goto w;
+    s++;
+    z1:
+    __asm__ volatile("");
+    z:
+    e = *s;
+    if (e != 0) goto l;
+    __asm__("" : "+r"(s));
+    w:
+    g = *s;
+    __asm__ volatile("");
+    e = 0;
+    __asm__("" : "+r"(g) : "r"(e));
+    if (g == c) e = (s32)s;
+    return e;
+}
 
 INCLUDE_ASM("asm/nonmatchings/main", func_003404E8);
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034062C);
+s32 func_0034062C(s32 d0, s32 s0) {
+    /* newlib strcpy. The library was built by another ee-gcc than the game code (none of the versions in tools/compilers
+       reproduces it); the register pins and empty asm below only reproduce its register choice and instruction order. The MMI steps
+       have no C form. */
+    u8 *r = (u8 *)d0;
+    u8 *src = (u8 *)s0;
+    register u8 *dst asm("$3");
+    register s32 al asm("$8");
+    register u64 o asm("$9");
+    u64 h;
+    u64 t;
+    register u64 n asm("$3");
+    register s32 f asm("$2");
+    al = (s32)src | (s32)r;
+    dst = r;
+    if (!(al & 7)) {
+        f = al & 15;
+        o = 0x0101010101010101UL;
+        h = 0x8080808080808080UL;
+        if (!f) {
+            u128 q1;
+            register u128 q8 asm("$8");
+            register u128 v asm("$9");
+            u128 *a;
+            register u64 c asm("$4");
+            __asm__("pcpyld %0, %1, %1" : "=r"(q1) : "r"(o));
+            v = *(u128 *)src;
+            __asm__("" : "+r"(h) : "r"(v));
+            __asm__("pcpyld %0, %1, %1" : "=r"(q8) : "r"(h));
+            __asm__("" : "+r"(v) : "r"(q8));
+            __asm__("psubb %0, %1, %2" : "=r"(t) : "r"(v), "r"(q1));
+            __asm__("" : "+r"(v) : "r"(t));
+            __asm__("pnor %0, $0, %1" : "=r"(n) : "r"(v));
+            __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(n));
+            __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(q8));
+            __asm__("pcpyud %0, %1, %2" : "=r"(c) : "r"(t), "r"(v));
+            n = t | c;
+            __asm__("" : "+r"(r) : "r"(n));
+            a = (u128 *)r;
+            if (n == 0) {
+                x:
+                *a = v;
+                src += 16;
+                v = *(u128 *)src;
+                __asm__("psubb %0, %1, %2" : "=r"(t) : "r"(v), "r"(q1));
+                __asm__("" : "+r"(v) : "r"(t));
+                __asm__("pnor %0, $0, %1" : "=r"(n) : "r"(v));
+                __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(n));
+                __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(q8));
+                __asm__("pcpyud %0, %1, %2" : "=r"(c) : "r"(t), "r"(v));
+                n = t | c;
+                __asm__("" : "+r"(a) : "r"(n));
+                a++;
+                if (n == 0) goto x;
+            }
+            dst = (u8 *)a;
+        } else {
+            register u64 v asm("$10");
+            register u64 *a asm("$6");
+            v = *(u64 *)src;
+            t = v - o;
+            n = ~v;
+            t &= n;
+            t &= h;
+            a = (u64 *)r;
+            if (t == 0) {
+                y:
+                *a = v;
+                src += 8;
+                v = *(u64 *)src;
+                t = ~v;
+                n = v - o;
+                n &= t;
+                n &= h;
+                a++;
+                if (n == 0) goto y;
+            }
+            dst = (u8 *)a;
+        }
+    }
+    z:
+    __asm__ volatile("");
+    f = *src;
+    src++;
+    *dst = f;
+    f <<= 24;
+    __asm__("" : "+r"(dst) : "r"(f));
+    dst++;
+    if (f) goto z;
+    return (s32)r;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00340740);
+s32 func_00340740(s32 a) {
+    /* newlib strlen. The library was built by another ee-gcc than the game code (none of the versions in tools/compilers
+       reproduces it); the register pins and empty asm below only reproduce its register choice and instruction order. The MMI steps
+       have no C form. */
+    register char *str asm("$4") = (char *)a;
+    register char *start asm("$7");
+    u64 *p;
+    u64 o;
+    u64 h;
+    register u64 t asm("$2");
+    register u64 n asm("$3");
+    register s32 al asm("$3");
+    start = str;
+    if (!((s32)str & 7)) {
+        al = (s32)str & 15;
+        o = 0x0101010101010101UL;
+        p = (u64 *)str;
+        if (!al) {
+            u128 q1;
+            register u128 q8 asm("$9");
+            register u128 v asm("$3");
+            register u128 v2 asm("$2");
+            register u64 r asm("$6");
+            register u64 t2 asm("$4");
+            v = *(u128 *)p;
+            __asm__("" : "+r"(o) : "r"(v));
+            __asm__("pcpyld %0, %1, %1" : "=r"(q1) : "r"(o));
+            __asm__ volatile("");
+            h = 0x8080808080808080UL;
+            __asm__("" : "+r"(v) : "r"(h));
+            __asm__("psubb %0, %1, %2" : "=r"(t) : "r"(v), "r"(q1));
+            __asm__("pnor %0, $0, %1" : "=r"(n) : "r"(v));
+            __asm__("" : "+r"(h) : "r"(n));
+            __asm__("pcpyld %0, %1, %1" : "=r"(q8) : "r"(h));
+            __asm__("" : "+r"(t) : "r"(q8));
+            __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(n));
+            __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(q8));
+            __asm__("pcpyud %0, %1, %2" : "=r"(n) : "r"(t), "r"(q1));
+            r = n | t;
+            if (r == 0) {
+                __asm__("" : : "r"(h));
+                do {
+                p += 2;
+                v2 = *(u128 *)p;
+                __asm__("pnor %0, $0, %1" : "=r"(n) : "r"(v2));
+                __asm__("psubb %0, %1, %2" : "=r"(t) : "r"(v2), "r"(q1));
+                __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(n));
+                __asm__("pand %0, %1, %2" : "=r"(t2) : "r"(t), "r"(q8));
+                __asm__("pcpyud %0, %1, %2" : "=r"(n) : "r"(t2), "r"(r));
+                n |= t2;
+                __asm__ volatile(""); __asm__ volatile(""); } while (n == 0);
+            }
+            str = (char *)p;
+            goto z;
+            w:
+            str++;
+            goto z;
+        } else {
+            u64 o2;
+            n = *p;
+            h = 0x8080808080808080UL;
+            t = n - o;
+            n = ~n;
+            t &= n;
+            t &= h;
+            if (t == 0) {
+                o2 = 0x0101010101010101UL;
+                y:
+                p++;
+                t = *p;
+                n = ~t;
+                t -= o2;
+                t &= n;
+                t &= h;
+                __asm__ volatile(""); if (t == 0) goto y;
+            }
+            str = (char *)p;
+        }
+    }
+    z:
+    t = *(s8 *)str;
+    if (t) goto w;
+
+    return str - start;
+}
 
 s32 func_00340878(s32 arg0, s32 arg1, s32 len) {
     s8 *s1 = (s8 *)arg0;
@@ -262037,9 +262406,310 @@ s32 func_00340878(s32 arg0, s32 arg1, s32 len) {
     return ({ s32 __x = (*(u8 *)s1); (D_0048F6A1[__x] & 1) ? __x + 0x20 : __x; }) - ({ s32 __x = (*(u8 *)s2); (D_0048F6A1[__x] & 1) ? __x + 0x20 : __x; });
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00340958);
+s32 func_00340958(s32 a0, s32 a1, s32 a2) {
+    /* newlib strncmp. The library was built by another ee-gcc than the game code (none of the versions in tools/compilers
+       reproduces it); the register pins and empty asm below only reproduce its register choice and instruction order. The MMI steps
+       have no C form. */
+    u8 *s1 = (u8 *)a0;
+    register u8 *s2 asm("$5") = (u8 *)a1;
+    register u32 n asm("$6") = a2;
+    register s32 al asm("$3");
+    u64 t;
+    u32 f;
+    register u32 small asm("$7");
+    u64 o;
+    u32 cnt;
+    s32 c;
+    register s32 e asm("$2");
+    register u32 ch asm("$7");
+    __asm__("" : "+r"(s1));
+    __asm__("" : "+r"(s2));
+    al = (s32)s1 | (s32)s2;
+    if (n == 0) {
+        zero:
+        return 0;
+    }
+    f = al & 7;
+    if (f != 0) goto bytes;
+    f = al & 15;
+    small = n < 16;
+    __asm__ volatile("");
+    o = 0x0101010101010101UL;
+    __asm__("" : "+r"(small) : "r"(o));
+    f |= small;
+    {
+        register u8 *p asm("$7");
+        u8 *q;
+        p = s1;
+        if (f == 0) {
+            u128 v;
+            u128 w;
+            u128 q1;
+            u128 q8;
+            register u64 h asm("$8");
+            register u64 d asm("$3");
+            v = *(u128 *)s1;
+            __asm__("" : "+r"(o) : "r"(v));
+            __asm__("pcpyld %0, %1, %1" : "=r"(q1) : "r"(o));
+            __asm__("" : "+r"(s2) : "r"(q1));
+            w = *(u128 *)s2;
+            __asm__ volatile("");
+            h = 0x8080808080808080UL;
+            __asm__ volatile("");
+            __asm__("psubw %0, %1, %2" : "=r"(d) : "r"(v), "r"(w));
+            __asm__("" : "+r"(h) : "r"(d));
+            __asm__("pcpyld %0, %1, %1" : "=r"(q8) : "r"(h));
+            __asm__("" : "+r"(d) : "r"(q8));
+            __asm__("pcpyud %0, %1, %2" : "=r"(t) : "r"(d), "r"(s1));
+            __asm__("" : "+r"(s2) : "r"(t));
+            q = s2;
+            __asm__("" : "+r"(t) : "r"(q));
+            d = t | d;
+            if (d != 0) goto bytes;
+            n -= 16;
+            x:
+            if (n == 0) goto zero;
+            w = *(u128 *)p;
+            __asm__("pnor %0, $0, %1" : "=r"(v) : "r"(w));
+            __asm__("psubb %0, %1, %2" : "=r"(w) : "r"(w), "r"(q1));
+            __asm__("pand %0, %1, %2" : "=r"(w) : "r"(w), "r"(v));
+            __asm__("pand %0, %1, %2" : "=r"(d) : "r"(w), "r"(q8));
+            __asm__("pcpyud %0, %1, %2" : "=r"(t) : "r"(d), "r"(s1));
+            t = t | d;
+            __asm__("" : "+r"(p) : "r"(t));
+            p += 16;
+            if (t != 0) goto zero;
+            __asm__("" : "+r"(p));
+            f = n < 16;
+            v = *(u128 *)p;
+            q += 16;
+            if (f != 0) goto out;
+            w = *(u128 *)q;
+            __asm__("psubw %0, %1, %2" : "=r"(d) : "r"(v), "r"(w));
+            __asm__("pcpyud %0, %1, %2" : "=r"(t) : "r"(d), "r"(s1));
+            t = t | d;
+            if (t == 0) goto a1;
+            goto out;
+        } else {
+            u64 v;
+            u64 w;
+            register u64 h asm("$10");
+            f = n < 8;
+            q = s2;
+            if (f != 0) goto out;
+            v = *(u64 *)s1;
+            w = *(u64 *)s2;
+            if (v != w) goto bytes;
+            n -= 8;
+            h = 0x8080808080808080UL;
+            y:
+            if (n == 0) goto zero;
+            w = *(u64 *)p;
+            v = ~w;
+            w -= o;
+            w &= v;
+            w &= h;
+            p += 8;
+            if (w != 0) goto zero;
+            __asm__("" : "+r"(p));
+            f = n < 8;
+            q += 8;
+            if (f != 0) goto out;
+            v = *(u64 *)p;
+            w = *(u64 *)q;
+            if (v == w) goto a2;
+        }
+        out:
+        s1 = p;
+        s2 = q;
+    }
+    bytes:
+    cnt = n;
+    n--;
+    if (cnt == 0) goto end;
+    c = *(s8 *)s1;
+    goto cmp;
+    a1:
+    n -= 16;
+    goto x;
+    a2:
+    n -= 8;
+    goto y;
+    do {
+    if (n == 0) goto zero;
+    s1++;
+    if (ch == 0) goto zero;
+    s2++;
+    __asm__("" : "+r"(s1) : "r"(s2));
+    c = *(s8 *)s1;
+    __asm__("" : "+r"(n) : "r"(c));
+    n--;
+    cmp:
+    e = *(s8 *)s2;
+    ch = *s1;
+    } while (c == e);
+    __asm__("" : "+r"(s1));
+    end:
+    e = *s2;
+    c = *s1;
+    return c - e;
+}
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00340B10);
+s32 func_00340B10(u8 *a0, s32 a1, s32 a2) {
+    /* newlib strncpy. The library was built by another ee-gcc than the game code (none of the versions in tools/compilers
+       reproduces it); the register pins and empty asm below only reproduce its register choice and instruction order. The MMI steps
+       have no C form. */
+    u8 *r = a0;
+    register u8 *dst asm("$4") = a0;
+    u8 *src = (u8 *)a1;
+    u32 n = a2;
+    register s32 al asm("$7");
+    register u32 sz asm("$9");
+    register u32 big asm("$10");
+    s32 f;
+    register u32 lt asm("$2");
+    s32 c;
+    al = (s32)src | (s32)dst;
+    __asm__ volatile("");
+    big = 16;
+    __asm__ volatile("");
+    f = al & 7;
+    sz = 8;
+    __asm__("" : "+r"(f) : "r"(sz));
+    if (f != 0) goto bytes;
+    f = al & 15;
+    if (f == 0) sz = big;
+    __asm__("" : "+r"(f));
+    {
+        u8 *p;
+        register u64 o asm("$9");
+        register u64 h asm("$10");
+        u64 t;
+        register u64 m asm("$3");
+        register u64 v asm("$3");
+        u64 w;
+        register u128 z asm("$3");
+        if (f == 0) {
+            u128 q;
+            u128 u;
+            register u128 q1 asm("$9");
+            register u128 q8 asm("$10");
+            u64 k;
+            lt = n < sz;
+            if (lt != 0) goto bytes;
+            k = 0x0101010101010101UL;
+            __asm__ volatile("");
+            q = *(u128 *)src;
+            __asm__("" : "+r"(k) : "r"(q));
+            __asm__("pcpyld %0, %1, %1" : "=r"(q1) : "r"(k));
+            __asm__("" : "+r"(q) : "r"(q1));
+            __asm__("pnor %0, $0, %1" : "=r"(q) : "r"(q));
+            __asm__ volatile("");
+            k = 0x8080808080808080UL;
+            __asm__ volatile("");
+            __asm__("psubb %0, %1, %2" : "=r"(t) : "r"(q), "r"(q1));
+            __asm__("" : "+r"(k) : "r"(t));
+            __asm__("pcpyld %0, %1, %1" : "=r"(q8) : "r"(k));
+            __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(q));
+            __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(q8));
+            __asm__("pcpyud %0, %1, %2" : "=r"(m) : "r"(t), "r"(dst));
+            m = t | m;
+            __asm__("" : "+r"(r) : "r"(m));
+            p = r;
+            if (m != 0) goto out;
+            __asm__("" : "+r"(src));
+            q = *(u128 *)src;
+            __asm__("" : "+r"(n) : "r"(q));
+            n -= 16;
+            __asm__("" : "+r"(src) : "r"(n));
+            src += 16;
+            __asm__("" : "+r"(n) : "r"(src));
+            lt = n < 16;
+            __asm__("" : "+r"(p) : "r"(lt));
+            *(u128 *)p = q;
+            p += 16;
+            if (lt != 0) goto out;
+            u = *(u128 *)src;
+            __asm__("pnor %0, $0, %1" : "=r"(q) : "r"(u));
+            __asm__("" : "+r"(u) : "r"(q));
+            __asm__("psubb %0, %1, %2" : "=r"(t) : "r"(u), "r"(q1));
+            __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(q));
+            __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(q8));
+            __asm__("pcpyud %0, %1, %2" : "=r"(m) : "r"(t), "r"(dst));
+            __asm__("" : "=r"(o) : "r"(q1));
+            __asm__("" : "=r"(h) : "r"(q8));
+            t = t | m;
+            if (t == 0) goto a1;
+            __asm__ volatile("");
+            dst = p;
+            goto bytes;
+            a1:
+            z = *(u128 *)src;
+            goto y;
+        } else {
+            lt = n < sz;
+            if (lt != 0) goto bytes;
+            v = *(u64 *)src;
+            o = 0x0101010101010101UL;
+            h = 0x8080808080808080UL;
+            t = v - o;
+            m = ~v;
+            t &= m;
+            t &= h;
+            __asm__("" : "+r"(r) : "r"(t));
+            p = r;
+            if (t != 0) goto out;
+            __asm__("" : "+r"(src));
+            v = *(u64 *)src;
+            do {
+                y:
+                __asm__("" : "+r"(v) : "r"(z));
+                n -= 8;
+                src += 8;
+                __asm__("" : "+r"(n) : "r"(src));
+                lt = n < 8;
+                __asm__("" : "+r"(p) : "r"(lt));
+                *(u64 *)p = v;
+                p += 8;
+                if (lt != 0) goto out;
+                w = *(u64 *)src;
+                m = ~w;
+                w -= o;
+                w &= m;
+                w &= h;
+                if (w != 0) goto out;
+                v = *(u64 *)src;
+            } while (1);
+        }
+        out:
+        dst = p;
+    }
+    bytes:
+    lt = n;
+    if (n == 0) goto end;
+    __asm__("" : : "r"(lt));
+    c = *src;
+    n--;
+    src++;
+    *dst = c;
+    c <<= 24;
+    dst++;
+    if (c != 0) goto bytes;
+    lt = n;
+    n--;
+    if (lt == 0) goto end;
+    z:
+    *dst = 0;
+    __asm__ volatile("");
+    lt = n;
+    __asm__("" : "+r"(n) : "r"(lt));
+    __asm__("" : "+r"(dst) : "r"(lt));
+    dst++;
+    n--;
+    if (lt != 0) goto z;
+    end:
+    return (s32)r;
+}
 
 s32 func_00340CD0(u8 *s, s32 c) {
     u8 *last = 0;
