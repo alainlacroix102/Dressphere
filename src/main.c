@@ -151988,7 +151988,94 @@ void func_00271D88(u8 *a, s32 b0, u8 *c) {
     if (*(u32 *)(p + 8) >= h) *(s32 *)(p + 8) -= h;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00271E20);
+typedef struct { u8 *start; u8 *cur; s32 limit; } Pkt_271E20;
+static inline void ColorMul_271E20(void *d, void *x, void *y) {
+    __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
+}
+typedef union { u64 d[2]; s32 w[4]; } GQ_271E20;
+static inline u64 tex0_271E20(u64 cld, u64 tbw, u64 tw, u64 psm, u64 th, u64 tcc, u64 cbp, u64 tbp) { return ((((tbp | ((psm << 20) | (tcc << 34))) | (tbw << 14)) | ((cbp << 37) | ((th << 30) | (tw << 26)))) | (cld << 61)); }
+void func_00271E20(u8 *o, s32 arg1, u8 *c) {
+    s32 uvLeft; /* loaded before the packet is built, as in the original */
+    u8 *item = (u8 *)arg1;
+    Pkt_271E20 s;
+    u64 col;
+    s32 tw;
+    s32 th;
+    s32 bw;
+    u8 *pk = (u8 *)D_005568C8;
+    u8 *list = *(u8 **)(c + 0xC);
+    u8 *a;
+    u8 *r;
+    u8 *q;
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
+    s.start = pk;
+    r = o + (*(s32 *)(list + 4) + 0xA0);
+    a = o + (*(s32 *)list + 0xA0);
+    s.cur = pk + 0x10;
+    s.limit = 0x7FFFFFFF;
+    ColorMul_271E20(&col, a, D_00556610 + 0xD0);
+    func_001A1C48(*(s32 *)(item + 0xC), *(s32 *)(item + 0x10), &tw, &th, &bw);
+    uvLeft = 0x6FF8;
+    q = pk + 0x10;
+    ((GQ_271E20 *)q)->d[0] = 0x1000000000000006UL;
+    ((GQ_271E20 *)q)->d[1] = 0xE;
+    q += 0x10;
+    ((GQ_271E20 *)q)->d[0] = tex0_271E20(1, bw, tw, 0x13, th, 1, *(u32 *)(item + 8), *(u32 *)(item + 4));
+    ((GQ_271E20 *)q)->d[1] = 6;
+    q += 0x10;
+    ((GQ_271E20 *)q)->w[0] = item[0x24];
+    ((GQ_271E20 *)q)->w[1] = item[0x25];
+    ((GQ_271E20 *)q)->d[1] = 0x42;
+    q += 0x10;
+    ((GQ_271E20 *)q)->w[0] = *(s32 *)&col;
+    ((GQ_271E20 *)q)->w[1] = 0;
+    ((GQ_271E20 *)q)->d[1] = 1;
+    q += 0x10;
+    ((GQ_271E20 *)q)->d[0] = 0;
+    ((GQ_271E20 *)q)->d[1] = 8;
+    q += 0x10;
+    ((GQ_271E20 *)q)->d[0] = 0x3000F;
+    ((GQ_271E20 *)q)->d[1] = 0x47;
+    q += 0x10;
+    ((GQ_271E20 *)q)->d[0] = 0x131000108UL;
+    ((GQ_271E20 *)q)->d[1] = 0x4E;
+    q += 0x10;
+    x = ((s32 *)r)[1] >> 4;
+    y = ((s32 *)r)[2] >> 4;
+    w = *(s32 *)(item + 0x14) << 4;
+    h = *(s32 *)(item + 0x18) << 4;
+    ((GQ_271E20 *)q)->d[0] = 0x40AB400000000001UL;
+    ((GQ_271E20 *)q)->d[1] = 0x5353;
+    q += 0x10;
+    ((GQ_271E20 *)q)->w[0] = x;
+    ((GQ_271E20 *)q)->w[1] = y;
+    q += 0x10;
+    ((GQ_271E20 *)q)->w[0] = uvLeft;
+    ((GQ_271E20 *)q)->w[1] = 0x72F8;
+    ((GQ_271E20 *)q)->d[1] = 0;
+    q += 0x10;
+    ((GQ_271E20 *)q)->w[0] = x + w;
+    ((GQ_271E20 *)q)->w[1] = y + h;
+    q += 0x10;
+    ((GQ_271E20 *)q)->w[0] = 0x8FF8;
+    ((GQ_271E20 *)q)->w[1] = 0x8CF8;
+    ((GQ_271E20 *)q)->d[1] = 0;
+    q += 0x10;
+    ((GQ_271E20 *)q)->d[0] = 0x1000000000000001UL;
+    ((GQ_271E20 *)q)->d[1] = 0xE;
+    q += 0x10;
+    ((GQ_271E20 *)q)->d[0] = 0x31000108;
+    ((GQ_271E20 *)q)->d[1] = 0x4E;
+    q += 0x10;
+    s.cur = q;
+    func_00263AD0(&s);
+    s.cur += 0x10;
+    D_005568C8 = (s32)s.cur;
+    func_002BA658((s32)func_002720C8, (s32)s.start, 0, 1);
+}
 
 void func_002720C8(s32 arg0) {
     func_00263B98(arg0);
