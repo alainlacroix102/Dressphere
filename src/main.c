@@ -111409,7 +111409,41 @@ void func_00207710(s32 a, s32 b, s32 c, s32 d, s64 e, s64 f) {
     func_0020CC88(c, d);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00207830);
+typedef union { u64 d; s32 w[2]; } U8_00207830;
+
+/* One colour component between a and b, w steps out of n. */
+static inline s32 Mix_00207830(u8 a, u8 b, s32 w, s32 n) {
+    s32 d = b - a;
+    d = d * w;
+    return d / n + a;
+}
+
+void func_00207830(s32 x, s32 y, s32 w, s32 h, s32 c1, s32 c2, s32 n) {
+    s32 r, g, b;
+    s32 c;
+    u32 alpha;
+    u64 *p;
+
+    r = Mix_00207830((u8)c1, (u8)c2, w, n);
+    g = Mix_00207830((u8)((u32)c1 >> 8), (u8)((u32)c2 >> 8), w, n);
+    b = Mix_00207830((u8)((u32)c1 >> 16), (u8)((u32)c2 >> 16), w, n);
+    p = (u64 *)D_0051BE74;
+    ((U8_00207830 *)p)[0].d = 0xA126400000008001;
+    ((U8_00207830 *)p)[1].d = 0x41414141EE;
+    D_0051BE74 = (s32)(p + 2);
+    func_0020C7F0(0, 1, 0, 1, 0x80);
+    func_0020C8D0(1, 7, 0, 0, 0, 0, 0, 0);
+    ((void (*)(s32))func_0020CC58)(c1);
+    func_0020CC88(x, y);
+    alpha = 0x80000000;
+    c = (r | alpha) | ((b << 16) | (g << 8));
+    ((void (*)(s32))func_0020CC58)(c);
+    func_0020CC88(x + w, y);
+    ((void (*)(s32))func_0020CC58)(c1);
+    func_0020CC88(x, y + h);
+    ((void (*)(s32))func_0020CC58)(c);
+    func_0020CC88(x + w, y + h);
+}
 
 void func_002079F0(s32 x, s32 y, s32 w, s32 h, s32 r, s32 g, s32 b, s32 a) {
     u64 *p = (u64 *)D_0051BE74;
@@ -186427,7 +186461,79 @@ u8 *func_002B4208(u8 *a, u8 *b, u8 *c, u8 *d) {
     return c + 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B4270);
+/* Loads the float at o + off and converts it to an integer with VU0. */
+static inline s32 Ftoi_002B4270(u8 *o, const s32 off) {
+    s32 r;
+    __asm__("lw %0, %2(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(r) : "r"(o), "i"(off));
+    return r;
+}
+
+void func_002B4270(u8 *a0, u8 *a1) {
+    s32 r[4];
+    u8 *o = *(u8 **)(a0 + 0x220);
+    u8 *p = *(u8 **)(a1 + 0x54);
+    u8 *g = D_005770F0;
+    s32 h;
+    s32 w;
+    s32 x;
+    s32 y;
+    s32 col;
+    f32 u0;
+    f32 v0;
+    f32 du;
+    f32 dv;
+    u16 q;
+
+    q = *(u64 *)(g + 0x20) & 0x1FF;
+    if (!q) {
+        q = 0xD00;
+    } else {
+        q = 0;
+    }
+    ((s32 (*)(s32 *, s32 *, s32 *, s32 *))func_002F2EA0)(&r[0], &r[1], &r[2], &r[3]);
+    *(u64 *)(p + 0x10) = 0x5000000000000001;
+    *(u64 *)(p + 0x18) = 0xEEEEEEEEEE;
+    *(u64 *)(p + 0x40) = 5;
+    *(u64 *)(p + 0x48) = 8;
+    *(u64 *)(p + 0x20) = 0x3000D;
+    *(u64 *)(p + 0x28) = 0x47;
+    *(u64 *)(p + 0x30) = o[0xCB];
+    h = Ftoi_002B4270(o, 0x34) * 0xD;
+    *(u64 *)(p + 0x38) = 0x3B;
+    w = Ftoi_002B4270(o, 0x30) << 4;
+    *(s32 *)(p + 0x60) = o[0xC2];
+    *(s32 *)(p + 0x64) = o[0xC3];
+    *(s32 *)(p + 0x68) = 0x42;
+    *(u64 *)(p + 0x58) = 6;
+    *(u64 *)(p + 0x70) = 0x602B400000008001;
+    *(u64 *)(p + 0x78) = 0xE42412;
+    u0 = r[0] * 0.001953125f;
+    v0 = r[1] * 0.001953125f;
+    du = r[2] * 0.001953125f;
+    dv = r[3] * 0.001953125f;
+    *(u64 *)(p + 0x50) = q | 0x264120000;
+    *(f32 *)(p + 0x80) = u0;
+    *(f32 *)(p + 0x84) = v0;
+    *(f32 *)(p + 0xB4) = v0 + dv;
+    *(f32 *)(p + 0xB0) = u0 + du;
+    *(f32 *)(p + 0xB8) = 1.0f;
+    *(f32 *)(p + 0x88) = 1.0f;
+    *(s32 *)(p + 0xA8) = 0xF;
+    x = (s32)(*(f32 *)(o + 0x90) * 16.0f) + 0x8000;
+    *(s32 *)(p + 0xA0) = x - w;
+    y = (s32)(*(f32 *)(o + 0x94) * 16.0f) + 0x8000;
+    *(s32 *)(p + 0xA4) = y - h;
+    *(s32 *)(p + 0xAC) = 0;
+    *(s32 *)(p + 0xC0) = x + w;
+    *(s32 *)(p + 0xC4) = y + h;
+    *(s32 *)(p + 0xC8) = 0xF;
+    *(s32 *)(p + 0xCC) = 0;
+    __asm__ volatile("pextlb %0, $0, %0\n\tpextlh %0, $0, %0\n\tsq %0, 0x90(%1)" : "=r"(col) : "r"(p), "0"(*(s32 *)(o + 0xC8)) : "memory");
+    *(u128 *)(p + 0xD0) = *(u128 *)(g + 0x60);
+    func_002BA1F8(p, 0xE, 0, 0);
+    p += 0xE0;
+    *(u8 **)(a1 + 0x54) = p;
+}
 
 static inline s32 ftoi34_002B44D8(u8 *p) {
     s32 v;
