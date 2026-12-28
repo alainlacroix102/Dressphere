@@ -179635,7 +179635,103 @@ void func_002A74A8(s32 a, s32 b, s32 c, s32 d) {
     };
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A7528);
+void func_002BECE8(u8 *, void *, void *, void *);
+s32 func_002A7A80(s32 a, s32 idx, s32 *o1, s32 *o2, s32 *o3);
+void func_002A7E00(void *a, s32 b, s32 i, s32 j, s32 k, u8 *out);
+
+typedef struct { s16 v, k; s32 x[3]; } Hit_002A7528;
+typedef union { s32 w; s16 h; } UU_002A7528;
+s16 *func_002A7528(u8 *a, s16 *c) {
+    u8 *o = *(u8 **)(a + 0x220);
+    Hit_002A7528 *q;
+    s32 obj;
+    s32 v;
+    u8 *p;
+    u8 *t;
+    u8 *m40;
+    u8 *m50;
+    u8 *m60;
+    u8 *m100;
+    u8 *mC0;
+    u8 *m70;
+    u8 *m80;
+    u8 *m90;
+    s32 r;
+    s32 k;
+    s32 i;
+    u8 *a300;
+    u8 *m130;
+    u8 *s;
+
+    switch (c[1]) {
+    case 0:
+        func_002BC3D8(2, 4);
+        a300 = a + 0x300;
+        q = (Hit_002A7528 *)(o + 0xA0);
+        m100 = a + 0x100;
+        obj = D_00459A00[o[0x18]];
+        m40 = a + 0x40;
+        mC0 = a + 0xC0;
+        m50 = a + 0x50;
+        m60 = a + 0x60;
+        t = func_00294A40(a300, o, c[2]);
+        m70 = a + 0x70;
+        func_00109F18((u8 *)obj, (s32)mC0);
+        s = t + 0x90;
+        r = func_002A78F8(obj);
+        m80 = a + 0x80;
+        m90 = a + 0x90;
+        for (i = 0; i < 8; i++) {
+            k = func_002BBB58(r);
+            v = func_002A7A80(obj, k, (s32 *)a, (s32 *)(a + 4), (s32 *)(a + 8));
+            func_002A7E00((void *)obj, v, *(s32 *)a, *(s32 *)(a + 4), *(s32 *)(a + 8), m40);
+            func_002BDDB8(m100, mC0, (void *)func_00111780(obj, v, 0));
+            func_002BDFB8((s32)m40, m100, (s32)m40);
+            func_002BDFB8((s32)m50, m100, (s32)m50);
+            func_002BDFB8((s32)m60, m100, (s32)m60);
+            func_002BED50((u128 *)m70, (u128 *)m80, m40, m50, m60);
+            /* The block does not use $2; the clobber only reproduces the original register choice. */
+            __asm__ volatile("lqc2 $vf30, 0x0(%1)\n\tlqc2 $vf31, 0x0(%2)\n\t.word 0x4BFFF7AC /* vsub.xyzw $vf30, $vf30, $vf31 */\n\tsqc2 $vf30, 0x0(%0)" : : "r"(m90), "r"(m80), "r"(s) : "$2");
+            if (func_00320278(m70, m90) >= 0.0f) break;
+        }
+        ((UU_002A7528 *)&q->v)->h = v;
+        ((UU_002A7528 *)&q->k)->h = k;
+        q->x[0] = *(s32 *)a;
+        q->x[1] = *(s32 *)(a + 4);
+        q->x[2] = *(s32 *)(a + 8);
+        if (c[3]) {
+            p = func_00294A40(a300, o, c[3]);
+            func_002BECE8(p + 0x30, m40, m50, m60);
+            p[0xB2] |= 6;
+        }
+        c += 4;
+        break;
+    case 1:
+        func_002BC3D8(2, 4);
+        q = (Hit_002A7528 *)(o + 0xA0);
+        mC0 = a + 0xC0;
+        m40 = a + 0x40;
+        m100 = a + 0x100;
+        m50 = a + 0x50;
+        m60 = a + 0x60;
+        func_00109F18((u8 *)D_00459A00[o[0x18]], (s32)mC0);
+        m130 = a + 0x130;
+        v = *(s16 *)(o + 0xA0);
+        c += 2;
+        obj = D_00459A00[o[0x18]];
+        func_002A7E00((void *)obj, v, q->x[0], q->x[1], q->x[2], m40);
+        func_002BDDB8(m100, mC0, (void *)func_00111780(obj, v, 0));
+        func_002BDFB8((s32)m40, m100, (s32)m40);
+        func_002BDFB8((s32)m50, m100, (s32)m50);
+        func_002BDFB8((s32)m60, m100, (s32)m60);
+        func_002BECE8(m100, m40, m50, m60);
+        func_002BE1C0(o + 0x90, 1.0f, m130);
+        func_002BE1C0(o + 0x40, 16.0f, m130);
+        func_002BDDB8(o + 0xC0, a + 0x280, m100);
+        break;
+    }
+    return c;
+}
 
 s32 func_002A78F8(s32 a) {
     s32 i;
