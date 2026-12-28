@@ -179392,7 +179392,95 @@ void d_002A5910(u8 *p) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002A5A50);
+/* The "$1" clobber (assembler temporary) is not needed by these short-offset loads, but it changes the
+   scheduler's ordering of the four conversions; with it the function matches without register pins. */
+static inline s32 ftoi34_002A5A50(u8 *p) {
+    s32 v;
+    __asm__("lw %0, 0x34(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
+    return v;
+}
+static inline s32 ftoi90_002A5A50(u8 *p) {
+    s32 v;
+    __asm__("lw %0, 0x90(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
+    return v;
+}
+static inline s32 ftoi30_002A5A50(u8 *p) {
+    s32 v;
+    __asm__("lw %0, 0x30(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
+    return v;
+}
+static inline s32 ftoi94_002A5A50(u8 *p) {
+    s32 v;
+    __asm__("lw %0, 0x94(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
+    return v;
+}
+void func_002A5A50(u8 *a, u8 *w, s32 flag) {
+    u8 *g = D_005770F0;
+    s32 h, y, z, s;
+    u16 v;
+    v = *(u64 *)(g + 0x20) & 0x1FF;
+    if (flag == 0) {
+        if (v != 0) v = 0xD00;
+    } else {
+        if (v == 0) v = 0xD00;
+        else v = 0;
+    }
+    *(u64 *)(a + 0x10) = 0xA000000000000001UL;
+    *(u64 *)(a + 0x18) = 0xEEEEEEEEEEUL;
+    *(u64 *)(a + 0x20) = 0;
+    *(u64 *)(a + 0x28) = 0x3F;
+    *(u64 *)(a + 0x30) = 5;
+    *(u64 *)(a + 0x38) = 8;
+    *(u64 *)(a + 0x40) = 0x30003;
+    *(u64 *)(a + 0x48) = 0x47;
+    *(u64 *)(a + 0x50) = 0xA0800D0;
+    *(u64 *)(a + 0x58) = 0x4C;
+    *(u64 *)(a + 0x60) = (u64)v | 0x264020000UL;
+    *(u64 *)(a + 0x68) = 6;
+    *(u64 *)(a + 0x70) = w[0xCB];
+    *(u64 *)(a + 0x78) = 0x3B;
+    *(s32 *)(a + 0x80) = w[0xC2];
+    *(s32 *)(a + 0x84) = w[0xC3];
+    *(s32 *)(a + 0x88) = 0x42;
+    *(u64 *)(a + 0x90) = 1;
+    *(u64 *)(a + 0x98) = 0x14;
+    *(u64 *)(a + 0xA0) = 0x019F000001FF0000UL;
+    *(u64 *)(a + 0xA8) = 0x40;
+    *(u128 *)(a + 0xB0) = *(u128 *)(g + 0x30);
+    *(u64 *)(a + 0xC0) = 0x502B400000000001UL;
+    *(u64 *)(a + 0xC8) = 0x42412;
+    *(f32 *)(a + 0x104) = 0.8125f;
+    *(f32 *)(a + 0xD0) = 0.0f;
+    *(f32 *)(a + 0xD4) = 0.0f;
+    *(f32 *)(a + 0xD8) = 1.0f;
+    *(f32 *)(a + 0x100) = 1.0f;
+    *(f32 *)(a + 0x108) = 1.0f;
+    h = ftoi34_002A5A50(w) * 0xD;
+    y = ftoi90_002A5A50(w) + 0x8000;
+    z = ftoi30_002A5A50(w) << 4;
+    s = ftoi94_002A5A50(w) + 0x8000;
+    *(s32 *)(a + 0xF0) = y - z;
+    *(s32 *)(a + 0xF8) = 1;
+    *(s32 *)(a + 0xF4) = s - h;
+    *(s32 *)(a + 0x110) = y + z;
+    *(s32 *)(a + 0x114) = s + h;
+    *(s32 *)(a + 0xFC) = 0;
+    *(s32 *)(a + 0x118) = 1;
+    *(s32 *)(a + 0x11C) = 0;
+    __asm__ volatile("lw $2, 0xC8(%1)\n\tpextlb $2, $0, $2\n\tpextlh $2, $0, $2\n\tsq $2, 0xE0(%0)" : : "r"(a), "r"(w) : "$2", "memory");
+    *(u64 *)(a + 0x120) = 0x5000000000008001UL;
+    *(u64 *)(a + 0x128) = 0xEEEEEEEEEEUL;
+    *(u128 *)(a + 0x140) = *(u128 *)(g + 0x20);
+    *(u128 *)(a + 0x130) = *(u128 *)(g + 0x60);
+    *(u128 *)(a + 0x150) = *(u128 *)(g + 0x70);
+    *(u128 *)(a + 0x160) = *(u128 *)(g + 0x50);
+    *(u128 *)(a + 0x170) = *(u128 *)(g + 0x80);
+    *(u64 *)(a + 0x0) = 0x70000017;
+    *(u64 *)(a + 0x8) = 0;
+    func_0031D4C8(0, 0);
+    func_0031E940(D_00404BDC, (s32)(a - (u8 *)0x80000000));
+    func_0031D4C8(0, 0);
+}
 
 static inline s32 ftoi34_002A5D08(u8 *p) {
     s32 v;
