@@ -64322,7 +64322,115 @@ s32 func_00198AF8(u8 *a, s32 b, s32 c, s32 d) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00198CB8);
+typedef struct {
+    u8 pad0[8];
+    s32 x8;
+} Src198CB8;
+
+typedef struct {
+    u16 flags;
+    u16 x2;
+    u16 x4;
+    u16 x6;
+    u16 x8;
+    u16 xA;
+    s32 xC;
+    s32 x10;
+    s32 x14;
+    s32 x18;
+    u8 pad1C[8];
+    Src198CB8 *x24;
+} Ent198CB8;
+
+typedef struct {
+    u8 pad0[0x1588];
+    s32 count;
+    Ent198CB8 ent[64];
+    u8 pad1F8C[4];
+    Src198CB8 *tbl[64];
+    s32 tbl2[64];
+} G198CB8;
+
+typedef struct {
+    u8 pad0[0x158C];
+    u16 flags;
+    u16 x2;
+    u16 x4;
+    u16 x6;
+    u16 x8;
+    u16 xA;
+} Row198CB8;
+
+void func_00198CB8(u8 *a, s32 b, s32 c, s32 d) {
+    s32 v;
+    s32 i;
+    s32 t;
+    Row198CB8 *e;
+    G198CB8 *g;
+    Src198CB8 *p;
+
+    if (D_00518598 == 0) v = func_00185538();
+    else v = func_00185528();
+    for (i = 0; i < 64; i++) {
+        e = (Row198CB8 *)(a + 0x28000 + i * 0x28);
+        if (!(e->flags & 1)) {
+            g = (G198CB8 *)(a + 0x28000);
+            p = g->tbl[c];
+            e->flags = 1;
+            e->x2 = d;
+            e->x4 = p->x8;
+            g->ent[i].x14 = v;
+            g->ent[i].x18 = v;
+            g->ent[i].x24 = p;
+            g->count++;
+            e->x6 = b;
+            e->x8 = c;
+            e->xA = 0;
+            break;
+        }
+    }
+}
+
+s32 func_00198DC0(void *a0, s32 b, s32 c, s32 d) {
+    u8 *a = a0;
+    s32 v;
+    s32 i;
+    Row198CB8 *e;
+    G198CB8 *g;
+    G198CB8 *p;
+    register s32 hold __asm__("$4"); /* steering only: never holds a value, keeps $4 free so the locals take the original registers */
+    register s16 five __asm__("$6"); /* pinned only to reproduce the original register */
+
+    for (i = 0; i < 64; i++) {
+        e = (Row198CB8 *)(a + 0x28000 + i * 0x28);
+        if ((e->flags & 1) && e->x6 == b) return 0;
+    }
+    if (D_00518598 == 0) v = func_00185538();
+    else v = func_00185528();
+    __asm__("" : "=r"(hold)); /* steering only: start of the range where $4 is kept free */
+    for (i = 0; i < 64; i++) {
+        e = (Row198CB8 *)(a + 0x28000 + i * 0x28);
+        if (!(e->flags & 1)) {
+            g = (G198CB8 *)(a + 0x28000);
+            p = (G198CB8 *)((u8 *)g + i * 0x28);
+            p->ent[0].x10 = d;
+            e->x2 = 0;
+            e->x8 = 0;
+            p->ent[0].xC = c;
+            e->x4 = 4;
+            g->ent[i].x14 = v;
+            g->ent[i].x18 = v;
+            five = 5;
+            e->flags = five;
+            e->x6 = b;
+            e->xA = 0;
+            g->ent[i].x24 = 0;
+            __asm__("" : "=r"(g) : "0"(g), "r"(hold)); /* steering only: end of that range */
+            g->count++;
+            break;
+        }
+    }
+}
 
 s32 func_00198F08(u8 *a, s32 b, s32 c) {
     s32 k = 0, i;
