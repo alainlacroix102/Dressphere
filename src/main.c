@@ -265549,7 +265549,118 @@ s32 func_00340358(s32 a, s32 ch) {
     return e;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_003404E8);
+s32 func_003404E8(s32 a0, s32 a1) {
+    /* newlib strcmp. The library was built by another ee-gcc than the game code (none of the versions in tools/compilers
+       reproduces it); the register pins and empty asm below only reproduce its register choice and instruction order. The MMI steps
+       have no C form. One two-instruction block is ordinary assembly, see the comment on it. */
+    register u8 *s1 asm("$4") = (u8 *)a0;
+    register u8 *s2 asm("$5") = (u8 *)a1;
+    register s32 al asm("$8");
+    register s32 f asm("$9");
+    u64 o;
+    register u64 h asm("$6");
+    s32 c;
+    u64 u;
+    register s32 e asm("$3");
+    __asm__("" : "+r"(s1));
+    __asm__("" : "+r"(s2));
+    al = (s32)s1 | (s32)s2;
+    if (!(al & 7)) {
+        f = al & 15;
+        o = 0x0101010101010101UL;
+        h = 0x8080808080808080UL;
+        u = *(u64 *)s2;
+        if (!f) {
+            register u128 q1 asm("$8");
+            register u128 q8 asm("$10");
+            register u128 v asm("$3");
+            register u128 w asm("$2");
+            register u64 d asm("$7");
+            register u64 i asm("$6");
+            register u64 r asm("$3");
+            u64 t;
+            register u64 r2 asm("$9");
+            v = *(u128 *)s1;
+            __asm__("" : "+r"(o) : "r"(v));
+            __asm__("pcpyld %0, %1, %1" : "=r"(q1) : "r"(o));
+            __asm__("" : "+r"(s2) : "r"(q1));
+            w = *(u128 *)s2;
+            __asm__("" : "+r"(h) : "r"(w));
+            __asm__("pcpyld %0, %1, %1" : "=r"(q8) : "r"(h));
+            __asm__("" : "+r"(w) : "r"(q8));
+            __asm__("psubw %0, %1, %2" : "=r"(d) : "r"(w), "r"(v));
+            __asm__("pcpyud %0, %1, %2" : "=r"(i) : "r"(d), "r"(s1));
+            r = i | d;
+            if (r == 0) {
+                w = *(u128 *)s1;
+                __asm__("pnor %0, $0, %1" : "=r"(v) : "r"(w));
+                x:
+                __asm__("psubb %0, %1, %2" : "=r"(t) : "r"(w), "r"(q1));
+                __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(v));
+                __asm__("pand %0, %1, %2" : "=r"(t) : "r"(t), "r"(q8));
+                __asm__("pcpyud %0, %1, %2" : "=r"(r) : "r"(t), "r"(s1));
+                i = r | t;
+                s1 += 16;
+                if (i != 0) return 0;
+                __asm__("" : "+r"(s1));
+                s2 += 16;
+                w = *(u128 *)s1;
+                v = *(u128 *)s2;
+                __asm__("psubw %0, %1, %2" : "=r"(d) : "r"(w), "r"(v));
+                __asm__("pcpyud %0, %1, %2" : "=r"(i) : "r"(d), "r"(s1));
+                r2 = i | d;
+                /* WORKAROUND, not recovered source: `if (r2 == 0) goto x;` with the pnor above as its first step.
+                   The library's own compiler, which we do not have, moved the pnor into the delay slot of a branch-likely
+                   by itself; ours never puts asm in a delay slot, so these two instructions are written out. The compiler
+                   does not see this jump: the inputs after %2 keep the registers that the loop at x still reads alive. */
+                __asm__ volatile(".set noreorder\n\tbeql %1, $0, %3\n\tpnor %0, $0, %2\n\t.set reorder"
+                                 : "=r"(v) : "r"(r2), "r"(w), "i"(&&x), "r"(s1), "r"(s2), "r"(q1), "r"(q8));
+            }
+        } else {
+            register u64 v asm("$3");
+            register u64 w asm("$2");
+            register u64 n asm("$8");
+            w = u;
+            v = *(u64 *)s1;
+            if (v == w) {
+                __asm__("" : "+r"(s1));
+                w = *(u64 *)s1;
+                y:
+                n = ~w;
+                w -= o;
+                w &= n;
+                w &= h;
+                s1 += 8;
+                if (w != 0) { __asm__ volatile(""); return 0; }
+                __asm__("" : "+r"(s1));
+                s2 += 8;
+                w = *(u64 *)s1;
+                v = *(u64 *)s2;
+                if (v == w) goto y;
+                __asm__("" : : "r"(n));
+            }
+        }
+    }
+    goto z;
+    l:
+    __asm__("" : "+r"(s1));
+    c = e << 24;
+    e = *(s8 *)s2;
+    c >>= 24;
+    if (c != e) goto n;
+    s1++;
+    s2++;
+    z:
+    c = *(s8 *)s1;
+    e = *s1;
+    if (c != 0) goto l;
+    m:
+    c = *s2;
+    return e - c;
+    n:
+    e = *s1;
+    goto m;
+}
 
 s32 func_0034062C(s32 d0, s32 s0) {
     /* newlib strcpy. The library was built by another ee-gcc than the game code (none of the versions in tools/compilers
