@@ -192674,10 +192674,134 @@ s32 func_002C0198(u128 *src, u128 *dst) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002C0220);
+extern s32 D_00405330[];
+typedef struct { u8 unk0; s8 kind; s16 count; s32 unk4; s32 w8; s32 wC; } Rec_002C0220;
+
+/* cc1 never emits a trapping add (it always uses addu), so the original probably had inline asm here (an
+   inference). This `add` is the only real instruction written in asm; volatile keeps it after the loops. */
+static inline s32 add_trap(s32 a, s32 b) {
+    s32 r;
+    __asm__ volatile("add %0, %1, %2" : "=r"(r) : "r"(a), "r"(b));
+    return r;
+}
+
+/* Register variables and empty asms are steering only: they emit no instructions. du/u0 and dv/v0 share a register so
+   the 64-bit fields are used as s32 without the truncation cc1 normally adds; the empty asms keep the original order
+   of the first and last instructions. */
+u64 func_002C0220(u8 *a, u64 uv, u16 lo, u16 hi) {
+    register u64 w __asm__("$16");
+    register u64 du __asm__("$24");
+    register u64 dv __asm__("$25");
+    register s32 u0 __asm__("$24");
+    register s32 v0 __asm__("$25");
+    Rec_002C0220 *p;
+    Rec_002C0220 *start;
+    s32 minv;
+    s32 minu;
+    s32 t;
+    __asm__("" : "+r"(lo));
+    __asm__("" : "+r"(hi));
+    w = uv;
+    __asm__("" : : "r"(w));
+    du = w & 0x3FFF;
+    __asm__("" : : "r"(du));
+    dv = (w >> 37) & 0x3FFF;
+    __asm__("" : : "r"(dv));
+    p = (Rec_002C0220 *)(a + 0x20);
+    start = p;
+    minv = 0x3FFF;
+    minu = 0x3FFF;
+    while (1) {
+        s32 type;
+        type = *(u8 *)&p->kind;
+        if (p->kind == -1) {
+            goto end1;
+        }
+        if (type & 2) {
+            u32 y;
+            t = *(u16 *)&p->w8 & 0x3FFF;
+            y = p->wC;
+            t = (s16)(t - u0);
+            if (t < minu) {
+                minu = t;
+            }
+            t = (y >> 5) & 0x3FFF;
+            t = (s16)(t - v0);
+            if (t < minv) {
+                minv = t;
+            }
+        }
+        {
+            s32 k = type & 7;
+            k = D_00405330[k];
+            p = (Rec_002C0220 *)((u8 *)p + k * p->count);
+            p++;
+        }
+    }
+end1:
+    p = start;
+    while (1) {
+        s32 type;
+        type = *(u8 *)&p->kind;
+        if (p->kind == -1) {
+            goto end2;
+        }
+        if (type & 2) {
+            t = *(u16 *)&p->w8 & 0x3FFF;
+            if (t >= lo && t <= hi) {
+                u32 w8;
+                u32 wC;
+                t = (s16)(t - minu);
+                w8 = p->w8;
+                wC = p->wC;
+                w8 &= 0xFFFFC000;
+                if (!(t > -1)) {
+                    t = 0;
+                }
+                p->w8 = w8 | t;
+                t = (wC >> 5) & 0x3FFF;
+                wC &= 0xFFF8001F;
+                t = (s16)(t - minv);
+                if (!(t > -1)) {
+                    t = 0;
+                }
+                p->wC = wC | (t << 5);
+            }
+        }
+        {
+            s32 k = type & 7;
+            k = D_00405330[k];
+            p = (Rec_002C0220 *)((u8 *)p + k * p->count);
+            p++;
+        }
+    }
+end2:
+    {
+        register u64 ret __asm__("$5");
+        register u64 m __asm__("$2");
+        register s32 x __asm__("$3");
+        s32 y;
+        register u64 dy __asm__("$4");
+        m = 0xFFF8001FFFFFC000;
+        __asm__("" : "+r"(m));
+        m &= w;
+        x = add_trap(u0, minu);
+        x &= 0x3FFF;
+        y = add_trap(v0, minv);
+        y &= 0x3FFF;
+        dy = (u64)y << 37;
+        __asm__("" : : "r"(dy));
+        m |= x;
+        m |= dy;
+        __asm__("" : : "r"(m));
+        ret = m;
+        __asm__("" : "+r"(ret));
+        return ret;
+    }
+}
 
 s32 func_002C03F8(s32 arg0, s32 arg1) {
-    s32 r = func_002C0220(arg0, arg1, 0, 0x4000);
+    s32 r = ((s32 (*)(s32, s32, s32, s32))func_002C0220)(arg0, arg1, 0, 0x4000);
     return r;
 }
 
