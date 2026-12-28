@@ -7424,7 +7424,7 @@ extern u8 D_00354650[];
 extern u8 D_00354690[];
 void func_00123648(void *, s32);
 void func_001243C0(f32 *, f32, f32);
-void func_001163D0(u8 *);
+u8 *func_001163D0(u8 *);
 
 void func_001126C8(u8 *p) {
     f32 m0[16];
@@ -8955,7 +8955,203 @@ void func_001163C0(s32 arg0) {
     D_00499874 = arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001163D0);
+/* func_00115AB8, func_00115B80, func_00115CE8 and their Qw_ types are defined earlier in
+   main.c; for try_c they come from TRYC_INC=wip/_agent/tmp_u15/inc. */
+
+typedef union { u64 d[2]; u32 w[4]; u128 q; } Qw_001163D0;
+typedef union GT_001163D0 {
+    u64 d[2];
+    struct { u64 nloop : 15; u64 eop : 1; u64 pad : 30; u64 pre : 1; u64 prim : 11; u64 flg : 2; u64 nreg : 4; u64 regs; } t;
+} GT_001163D0;
+typedef struct E_001163D0 { u8 flag; u8 tex; u8 mat; u8 pad3; u16 n; u16 pad6; u8 *data; } E_001163D0;
+typedef struct H_001163D0 { u8 pad0[6]; u16 count; u8 pad8[8]; E_001163D0 *e; } H_001163D0;
+typedef struct A_001163D0 { H_001163D0 *h; s32 x4; s32 x8; } A_001163D0;
+
+extern GT_001163D0 D_00499860;
+extern s32 D_00499870;
+extern u8 *D_00499878;
+extern u8 D_00354590[];
+extern u8 D_00354690[];
+extern u8 D_00354650[];
+extern u8 D_00354610[];
+typedef struct T_001163D0 { s8 vu; s8 kind; s8 fx; } T_001163D0;
+extern const T_001163D0 D_00479F08[];
+void func_00115E48();
+u8 *func_0012FA58(u8 *, u8 *);
+u8 *func_0012FB5C(u8 *, u8 *, s32);
+
+static inline Qw_001163D0 *mscal_001163D0(Qw_001163D0 *p, u32 a, u32 b, u32 c, u32 addr) {
+    p->w[0] = a;
+    p->w[1] = b;
+    p->w[2] = c;
+    p->w[3] = addr | 0x14000000;
+    return p + 1;
+}
+
+static inline Qw_001163D0 *tag_001163D0(Qw_001163D0 *p, u64 a, u64 b) {
+    p->d[0] = a;
+    p->d[1] = b;
+    return p + 1;
+}
+
+u8 *func_001163D0(u8 *a) {
+    u8 cur[3];
+    volatile s32 waits;
+    Qw_001163D0 *p;
+    s32 kind;
+    s32 last;
+    H_001163D0 *h;
+    Qw_001163D0 *tag;
+    u8 *data;
+    E_001163D0 *e;
+    s32 i;
+    s32 j;
+    s32 mode;
+    s32 first;
+    GT_001163D0 *g;
+    s32 n;
+    s32 t;
+    s32 prim;
+
+    h = ((A_001163D0 *)a)->h;
+    ((s32 (*)(s32, s32))func_0012FA08)(((A_001163D0 *)a)->x8, ((A_001163D0 *)a)->x4);
+    if (D_00354518 == 0) {
+        D_00499844 = 0;
+        D_00499843 = 0;
+    }
+    if (D_00499845) D_00499842 = 1;
+    p = (Qw_001163D0 *)func_00114670();
+    p->d[0] = 0x10000025;
+    p->d[1] = 0;
+    p++;
+    p->w[0] = 0;
+    p->w[1] = 0x11000000;
+    p->w[2] = 0x1000404;
+    p->w[3] = 0x6C230000;
+    p++;
+    p[0].q = ((Qw_001163D0 *)D_00354590)[0].q;
+    p[1].q = ((Qw_001163D0 *)D_00354590)[1].q;
+    p[2].q = ((Qw_001163D0 *)D_00354590)[2].q;
+    p[3].q = ((Qw_001163D0 *)D_00354590)[3].q;
+    p[4].q = ((Qw_001163D0 *)D_00354690)[0].q;
+    p[5].q = ((Qw_001163D0 *)D_00354690)[1].q;
+    p[6].q = ((Qw_001163D0 *)D_00354690)[2].q;
+    p[7].q = ((Qw_001163D0 *)D_00354690)[3].q;
+    p[8].q = ((Qw_001163D0 *)D_00354650)[0].q;
+    p[9].q = ((Qw_001163D0 *)D_00354650)[1].q;
+    p[10].q = ((Qw_001163D0 *)D_00354650)[2].q;
+    p[11].q = ((Qw_001163D0 *)D_00354650)[3].q;
+    p[12].q = ((Qw_001163D0 *)D_00354610)[0].q;
+    p[13].q = ((Qw_001163D0 *)D_00354610)[1].q;
+    p[14].q = ((Qw_001163D0 *)D_00354610)[2].q;
+    p[15].q = ((Qw_001163D0 *)D_00354610)[3].q;
+    p[16].q = ((Qw_001163D0 *)D_003544C0)[0].q;
+    p[17].q = ((Qw_001163D0 *)D_003544C0)[1].q;
+    p[18].q = ((Qw_001163D0 *)D_003544C0)[2].q;
+    p[19].q = ((Qw_001163D0 *)D_003544C0)[3].q;
+    p[20].q = ((Qw_001163D0 *)D_00354520)[0].q;
+    p[21].q = ((Qw_001163D0 *)D_00354520)[1].q;
+    p[22].q = ((Qw_001163D0 *)D_00354520)[2].q;
+    if (D_00499841) ((void (*)(u8 *))func_00115E48)((u8 *)p);
+    if (D_00499842) func_001161F8((u8 *)p);
+    p += 0x23;
+    p->w[0] = 0x14000002;
+    p->w[1] = 0;
+    p->w[2] = 0;
+    p->w[3] = 0;
+    p++;
+
+    e = h->e;
+    cur[1] = 0xFF;
+    kind = 0;
+    cur[2] = 0xFF;
+    cur[0] = 0xFF;
+    mode = 0;
+    D_00499870 = last = -1;
+    first = 1;
+    D_00499878 = 0;
+    waits = 0;
+    g = &D_00499860;
+    for (i = 0; i < h->count; i++, e++) {
+        if (cur[1] != e->tex) {
+            cur[1] = e->tex;
+            last = -1;
+            p = (Qw_001163D0 *)func_00115AB8((Qw_00115AB8 *)p, e->tex);
+        }
+        if (cur[2] != e->mat && D_00499844) {
+            cur[2] = e->mat;
+            last = -1;
+            p = (Qw_001163D0 *)func_00115B80((Qw_00115B80 *)p, e->mat);
+        }
+        if (cur[0] != e->flag) {
+            cur[0] = e->flag;
+            g->d[0] = 0x3000400000008000UL;
+            g->t.prim |= (e->flag & 1) ? 0xC : 0xB;
+            g->t.prim |= ((e->flag & 2) && D_00499844) ? 0x110 : 0;
+            g->t.prim |= 0x240;
+            if (((func_001839D8() >> 3) ^ 1) & 1) g->t.prim |= 0x20;
+            g->t.regs = 0x413;
+            mode = 0;
+            if ((e->flag & 4) || !D_00499840) mode = 1;
+            if ((e->flag & 8) && D_00499842) mode |= 2;
+            if (D_00499845) mode |= 2;
+            if (D_00499841) mode |= 4;
+        }
+        if (last != mode) {
+            if (mode & 2) cur[2] = 0xFF;
+            tag = p;
+            kind = D_00479F08[mode].kind;
+            j = D_00479F08[mode].fx;
+            last = mode;
+            p = tag_001163D0(p, 0x10000001, 0);
+            if (j != D_00499870 || cur[2] == 0xFF) {
+                j = func_00115CE8((Qw_00115CE8 *)p, j);
+                tag->d[0] = (j + 1) | 0x10000000;
+                p += j;
+            }
+            p = mscal_001163D0(p, 0x11000000, 0x3000027, 0x20001EC, D_00479F08[mode].vu);
+        }
+        if (e->flag & 1) {
+            data = e->data;
+            for (j = 0; j < e->n; j++) {
+                t = func_00114630() + 0x1C00;
+                *(volatile u32 *)0x1000D480 = t & 0x3FF0;
+                *(volatile u32 *)0x1000D410 = (u32)data;
+                *(volatile u32 *)0x1000D420 = data[0];
+                *(volatile u32 *)0x1000D400 = 0x100;
+                n = data[3] * 3;
+                p->w[2] = first ? 0x11000000 : 0;
+                p->d[0] = (n + 2) | 0x10000000;
+                p->w[3] = (((n + 1) & 0xFF) << 16) | 0x6C008002;
+                p++;
+                *(GT_001163D0 *)p = D_00499860;
+                ((GT_001163D0 *)p)->t.nloop = data[3];
+                p++;
+                data += data[0] << 4;
+                while (*(volatile u32 *)0x1000D400 & 0x100) waits++;
+                p = (Qw_001163D0 *)func_0012FA58((u8 *)p, (u8 *)t);
+                p = (Qw_001163D0 *)func_00114798((s32)p);
+                first = kind;
+            }
+        } else {
+            u8 *src = e->data;
+            n = e->n * 3;
+            p->w[0] = (n + 2) | 0x10000000;
+            p->w[2] = first ? 0x11000000 : 0;
+            p->w[3] = (((n + 1) & 0xFF) << 16) | 0x6C008002;
+            p->w[1] = 0;
+            p++;
+            first = kind;
+            *(GT_001163D0 *)p = D_00499860;
+            ((GT_001163D0 *)p)->t.nloop = e->n;
+            p = (Qw_001163D0 *)func_0012FB5C((u8 *)(p + 1), src, e->n);
+            p->d[0] = 0x17000000;
+            p->d[1] = 0;
+            p = (Qw_001163D0 *)func_00114798((s32)(p + 1));
+        }
+    }
+    return (u8 *)p;
+}
 
 f32 func_00116B60(u8 * a) {
     SAVE_RA(D_00358EAC);
@@ -123533,7 +123729,142 @@ void func_0022D768(s32 a) {
     ((Menu22D768 *)&D_0053F0B0)->unk1B0 = func_001E1BF8(((Menu22D768 *)&D_0053F0B0)->chr);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0022DDA0);
+typedef struct { u8 id; u8 x1; s16 num; s32 name; } Ent22DDA0;
+typedef struct {
+    s8 m0; s8 on; s16 fade; s16 x4; s16 x6;
+    s32 v8; s32 vC; s32 v10; s32 v14;
+    u8 pick[6]; u8 pad1E[6];
+    s8 curA; s8 nA; u8 pad26[2];
+    Ent22DDA0 a[24];
+    s8 nB; s8 curB; u8 padEA[2];
+    Ent22DDA0 b[24];
+    s32 msg; s32 item;
+} Menu22DDA0;
+
+void func_0022DDA0(s32 x, s32 y, s32 w, s32 h, s32 mode) {
+    u8 buf[0x40];
+    s32 right;
+    s32 left;
+    s32 top;
+    s32 alpha;
+    s32 i;
+    s32 tw;
+    s32 th;
+    s32 px;
+    s32 py;
+    s32 bw;
+
+    right = x + ((Menu22DDA0 *)&D_0053F0B0)->fade * 0x50 / 4096 - 0x50;
+    left = x - ((Menu22DDA0 *)&D_0053F0B0)->fade * 0x50 / 4096 + 0x50;
+    alpha = ((Menu22DDA0 *)&D_0053F0B0)->fade / 32;
+    if (!func_00218E40() && !func_001CF6E8()) top = y + 0xA; else top = y + 7;
+    func_0020D3A0();
+    func_002134B0(right, y, w, alpha, mode);
+    ((s32 (*)(s32, s32, s32, s32, s32))func_00213128)(left, top, w, h, alpha);
+    switch (mode) {
+    case 0:
+        func_0020AAE8(((Menu22DDA0 *)&D_0053F0B0)->msg, left + 8, top + 0xC, 0, alpha);
+        break;
+    case 1: {
+        s32 maxA;
+        s32 maxB;
+        s32 half;
+        s32 ofs;
+        s32 cx;
+        maxA = 0;
+        for (i = 0; i < 6; i++) {
+            func_0021B3D8(func_00221240(0x3011 + i), (s32)&tw, 0);
+            if (maxA < tw) maxA = tw;
+        }
+        maxB = 0;
+        for (i = 0; i < 4; i++) {
+            func_0021B3D8(func_00221240(0x3019 + i), (s32)&tw, 0);
+            if (maxB < tw) maxB = tw;
+        }
+        half = w / 2;
+        maxA += maxB;
+        ofs = (half - maxA) / 2;
+        for (i = 0; i < 6; i++) {
+            s32 ry = i / 2 * 20 + 0xA;
+            py = top + ry;
+            px = i % 2 * half + left + ofs;
+            func_0034062C((s32)buf, func_00221240(0x3011 + i));
+            if (((Menu22DDA0 *)&D_0053F0B0)->pick[i] != 0xFF) {
+                func_0034022C(buf, (u8 *)func_00221240(((Menu22DDA0 *)&D_0053F0B0)->pick[i] + 0x3019));
+            }
+            func_0020AAE8((s32)buf, px, py, 0, alpha);
+        }
+        px = left + 4;
+        bw = w - 8;
+        ((s32 (*)(s32, s32, s32, s32, s32))func_0020C4C8)(px, (top + h) - 0x42, bw, 0x16, alpha);
+        if (((Menu22DDA0 *)&D_0053F0B0)->nB > 0) {
+            func_0021B3D8(((Menu22DDA0 *)&D_0053F0B0)->b[((Menu22DDA0 *)&D_0053F0B0)->curB].name, (s32)&tw, (s32)&th);
+            func_0020AAE8(((Menu22DDA0 *)&D_0053F0B0)->b[((Menu22DDA0 *)&D_0053F0B0)->curB].name, px + (bw - tw) / 2, (top + h) - 0x41, 0, alpha);
+        }
+        py = (top + h) - 0x2B;
+        cx = left + 2;
+        for (i = 0; i < 24; i++) {
+            if (((Menu22DDA0 *)&D_0053F0B0)->b[i].id != 0xFF) {
+                if (((Menu22DDA0 *)&D_0053F0B0)->b[i].id >= 0x14 && ((Menu22DDA0 *)&D_0053F0B0)->b[i].id <= 0x1A) {
+                    func_0020EA38(((Menu22DDA0 *)&D_0053F0B0)->b[i].id + 0xB, i % 12 * 20 + cx, i / 12 * 20 + py, alpha);
+                } else {
+                    func_0020EA38(((Menu22DDA0 *)&D_0053F0B0)->b[i].id, i % 12 * 20 + cx, i / 12 * 20 + py, alpha);
+                }
+            }
+        }
+        break;
+    }
+    case 2: {
+        u8 *s;
+        s32 ob;
+        s32 x2;
+        func_0034062C((s32)buf, func_00221240(0x3010));
+        if (((Menu22DDA0 *)&D_0053F0B0)->item == 0) {
+            s = (u8 *)func_00221240(0x3029);
+        } else {
+            u8 *r = func_001CE880(((Menu22DDA0 *)&D_0053F0B0)->item, &ob);
+            s = (u8 *)(ob + *(u16 *)r);
+        }
+        func_0034022C(buf, s);
+        func_0021B3D8((s32)buf, (s32)&tw, (s32)&th);
+        func_0020AAE8((s32)buf, left + (w - tw) / 2, top + 0xA, 0, alpha);
+        px = left + 0x14;
+        py = top + 0x20;
+        x2 = left + 0x34;
+        func_00215098(px, py, 7, 0, alpha);
+        func_0033FF08(buf, (s32)D_00484518, ((Menu22DDA0 *)&D_0053F0B0)->v8, ((Menu22DDA0 *)&D_0053F0B0)->vC);
+        func_002102D0((s32)buf, x2, py, 0x80, 0x80, 0x80, alpha);
+        py = top + 0x2E;
+        func_00215098(px, py, 8, 0, alpha);
+        func_0033FF08(buf, (s32)D_00484518, ((Menu22DDA0 *)&D_0053F0B0)->v10, ((Menu22DDA0 *)&D_0053F0B0)->v14);
+        func_002102D0((s32)buf, x2, py, 0x80, 0x80, 0x80, alpha);
+        px = left + 4;
+        bw = w - 8;
+        ((s32 (*)(s32, s32, s32, s32, s32))func_0020C4C8)(px, (top + h) - 0x42, bw, 0x16, alpha);
+        if (((Menu22DDA0 *)&D_0053F0B0)->nA > 0) {
+            func_0021B3D8(((Menu22DDA0 *)&D_0053F0B0)->a[((Menu22DDA0 *)&D_0053F0B0)->curA].name, (s32)&tw, (s32)&th);
+            func_0020AAE8(((Menu22DDA0 *)&D_0053F0B0)->a[((Menu22DDA0 *)&D_0053F0B0)->curA].name, px + (bw - tw) / 2, (top + h) - 0x41, 0, alpha);
+        }
+        px = left + 2;
+        py = (top + h) - 0x2B;
+        for (i = 0; i < 24; i++) {
+            if (((Menu22DDA0 *)&D_0053F0B0)->a[i].id != 0xFF) {
+                if (((Menu22DDA0 *)&D_0053F0B0)->a[i].id >= 0x14 && ((Menu22DDA0 *)&D_0053F0B0)->a[i].id <= 0x1A) {
+                    if (((Menu22DDA0 *)&D_0053F0B0)->a[i].num > 0) {
+                        func_0020EA38(((Menu22DDA0 *)&D_0053F0B0)->a[i].id, i % 12 * 20 + px, i / 12 * 20 + py, alpha);
+                    } else {
+                        func_0020EA38(((Menu22DDA0 *)&D_0053F0B0)->a[i].id + 0xB, i % 12 * 20 + px, i / 12 * 20 + py, alpha);
+                    }
+                    func_00210E38(i % 12 * 20 + px + 0xA, i / 12 * 20 + py + 8, __builtin_abs(((Menu22DDA0 *)&D_0053F0B0)->a[i].num));
+                } else {
+                    func_0020EA38(((Menu22DDA0 *)&D_0053F0B0)->a[i].id, i % 12 * 20 + px, i / 12 * 20 + py, alpha);
+                }
+            }
+        }
+        break;
+    }
+    }
+}
 
 void func_0022E4C8(void) {
     u8 *p = (u8 *)&D_0053F270;
