@@ -251,7 +251,8 @@ def no_mfc1_nop(lines):
                 continue
         if i >= 1 and "# cvt.w.s" in lines[i - 1] and re.match(r"\s+mfc1\s", lines[i]):
             j = i + 1
-            while j < len(lines) and (lines[j].strip().startswith("#") or is_label(lines[j])):
+            while j < len(lines) and (lines[j].strip().startswith("#") or is_label(lines[j])
+                                      or lines[j].strip() == ".p2align 3"):
                 j += 1
             if (j < len(lines) and re.match(r"\s+([a-z]|\.word)", lines[j])
                     and not re.match(r"\s+(j|jal|jr|b\w*)\s", lines[j])):
