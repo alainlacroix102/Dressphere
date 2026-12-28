@@ -42,9 +42,11 @@ make check   # rebuilds SLUS_206.72 and confirms it is byte-identical to the ori
 
 ## Workflow
 
-- `src/main.c` holds every function except strcat (`src/strcat.c`) and the C++ functions
-  (`src/cxx.cpp`). Every function is decompiled, so no
-  `INCLUDE_ASM("asm/nonmatchings/main", name);` lines are left.
+- `src/main.c` is the main translation unit: it only includes the files under `src/` in address
+  order (`*.inc.c`). File names such as `src/chr/chr.inc.c` come from the original's own
+  `__FILE__` strings; where one file ends and the next begins is an estimate, and `src/unk/`
+  holds code with no known file name. strcat (`src/strcat.c`) and the C++ functions
+  (`src/cxx.cpp`) are compiled apart and spliced in. Every function is decompiled.
 - Symbol names live in `config/symbol_addrs.txt` and `config/syms/*.txt`.
   **Only add a name once it is verified** — record how it was verified in the
   file's header comment (e.g. exact instruction pattern, SDK string reference).

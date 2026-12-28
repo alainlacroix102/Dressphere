@@ -22,7 +22,8 @@ CC1FLAGS := -quiet -O2 -G0
 ASFLAGS  := -EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -Iinclude
 
 # src/strcat.c is spliced into main.s, not linked as its own object
-C_SRCS   := $(filter-out src/strcat.c,$(shell find src -name '*.c' 2>/dev/null))
+# src/*/*.inc.c are included by src/main.c (one translation unit)
+C_SRCS   := $(filter-out src/strcat.c %.inc.c,$(shell find src -name '*.c' 2>/dev/null))
 ASM_SRCS := $(shell find asm/data -name '*.s' 2>/dev/null)
 OBJS     := $(C_SRCS:%.c=$(BUILD)/%.o) $(ASM_SRCS:%.s=$(BUILD)/%.o)
 
@@ -35,7 +36,7 @@ check: $(ROM)
 	  { echo "MISMATCH: $(ROM) differs from $(BASEROM)"; exit 1; }
 
 NONMATCH := $(shell find asm/nonmatchings -name '*.s' 2>/dev/null)
-$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc tools/fix_cc_asm.py config/align_jumps.txt tools/splice_eh.py config/eh_functions.txt src/cxx.cpp config/cxx_splice.txt config/fp_functions.txt config/o1_functions.txt src/strcat.c config/strcat_splice.txt
+$(BUILD)/src/main.o: $(NONMATCH) $(shell find src -name '*.inc.c') $(wildcard include/*.h) include/labels.inc tools/fix_cc_asm.py config/align_jumps.txt tools/splice_eh.py config/eh_functions.txt src/cxx.cpp config/cxx_splice.txt config/fp_functions.txt config/o1_functions.txt src/strcat.c config/strcat_splice.txt
 
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
