@@ -77278,7 +77278,51 @@ s32 func_001B5E58(s32 arg0) {
     return func_001B5D68(arg0) == arg0 ? -1 : 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_001B5E88);
+typedef struct { s32 key; u8 x4; u8 x5; u8 x6; u8 x7; } H_001B5E88;
+typedef struct { s32 w[12]; } T_001B5E88;
+typedef struct { u8 x0[4]; u8 x4; u8 x5[0x6B]; u128 x70; u8 x80[0xB0]; } S_001B5E88;
+typedef struct { u8 pad0[0xC0]; S_001B5E88 s[5]; u8 pad6B0[0xA0]; } C_001B5E88;
+typedef struct { u8 pad0[0x40]; C_001B5E88 c[2]; H_001B5E88 h[5]; u8 padF08[0x30]; T_001B5E88 t[5]; u8 pad[0x28]; } E_001B5E88;
+
+s32 func_001B5E88(s32 a, s32 i, s32 c) {
+    s32 b = c & 0xF;
+    s32 v; s32 j; s32 k; u8 *e2; s32 idx; H_001B5E88 *p;
+    if (b != 0 && i >= 0 && i < 3) {
+        for (k = 0; k < 5; k++) {
+            s32 x; u32 y;
+            v = ((E_001B5E88 *)D_00367600)[i].h[k].key;
+            x = ((v & 0xFF0000) >> 16) & 0xF;
+            y = (v & 0xFF000000) >> 24;
+            if (a == y && b == x && i == (v & 0xFF)) return v;
+        }
+        for (k = 0; k < 5; k++) {
+            E_001B5E88 *e = &((E_001B5E88 *)D_00367600)[i];
+            p = (H_001B5E88 *)(i * 0x1050 + k * 8 + (D_00367600 + 0xEE0));
+            if ((((p->key & 0xFF0000) >> 16) & 0xF) == 0) {
+                e2 = D_00367600;
+                idx = func_001B5C10(i);
+                v = (a << 24) + (b << 16) + (k << 8) + i;
+                p->key = v;
+                e->h[k].x4 = 0;
+                e->h[k].x6 = 0;
+                if (idx != k) {
+                    *(T_001B5E88 *)(k * 0x30 + i * 0x1050 + D_00367600 + 0xF38) = *(T_001B5E88 *)(idx * 0x30 + i * 0x1050 + e2 + 0xF38);
+                    for (j = 0; j < 2; j++) {
+                        S_001B5E88 *d = &((E_001B5E88 *)D_00367600)[i].c[j].s[k];
+                        S_001B5E88 *g = &((E_001B5E88 *)D_00367600)[i].c[j].s[idx];
+
+                        *d = *g;
+                        d->x4 = 0;
+                        /* quadword zero store */
+                        __asm__ volatile("sq $0, 0x0(%0)" : : "r"(&d->x70) : "memory");
+                    }
+                }
+                return v;
+            }
+        }
+    }
+    return 0;
+}
 
 s32 func_001B6120(s32 a) {
     s32 n = 0;
