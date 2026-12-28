@@ -8468,7 +8468,7 @@ s16 *func_002B3F18(s32, u8 *, s16 *, u8 *);
 s16 *func_002B4018(s32, s32, s16 *, u8 *);
 s16 *func_002B4038(u8 *a0, s32 a1, s16 *a2, s32 a3);
 u8 *func_002B4208(u8 *, u8 *, u8 *, u8 *);
-void func_002B44D8(void);
+void func_002B44D8(u8 *);
 void func_002B47E0(u8 *, u8 *);
 void func_002B4D88(f32 *, f32 *, s32, u32);
 void func_002B4ED0(u128 *, s32);
