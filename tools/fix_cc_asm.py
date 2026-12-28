@@ -494,7 +494,7 @@ def original_text(name):
 def literal_pool(name):
     """Symbols the original function loads through $at (`lui $1,%hi(D_x)`), in order:
     the old assembler's literal pool for li.d constants it could not build inline."""
-    t = original_text(name)
+    t = original_text(name) or func_asm_text(name)
     return re.findall(r"lui\s+\$1, %hi\((D_[0-9A-F]+)\)", t)
 
 
