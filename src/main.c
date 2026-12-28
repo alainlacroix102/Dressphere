@@ -179484,43 +179484,38 @@ void func_002A5A50(u8 *a, u8 *w, s32 flag) {
 
 static inline s32 ftoi34_002A5D08(u8 *p) {
     s32 v;
-    __asm__("lw %0, 0x34(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p));
+    __asm__("lw %0, 0x34(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
     return v;
 }
 static inline s32 ftoi90_002A5D08(u8 *p) {
     s32 v;
-    __asm__("lw %0, 0x90(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p));
+    __asm__("lw %0, 0x90(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
     return v;
 }
 static inline s32 ftoi30_002A5D08(u8 *p) {
     s32 v;
-    __asm__("lw %0, 0x30(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p));
+    __asm__("lw %0, 0x30(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
     return v;
 }
 static inline s32 ftoi94_002A5D08(u8 *p) {
     s32 v;
-    __asm__("lw %0, 0x94(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p));
+    __asm__("lw %0, 0x94(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
     return v;
 }
-typedef union { u64 d; u128 q; s32 w; f32 f; } UQ_002A5D08;
 void func_002A5D08(u8 *a, u8 *w) {
     u8 *g = D_005770F0;
     s32 v, h, y, z, s;
-    register u64 k6 __asm__("$6");  /* pinned only to reproduce the original register */
-    register u64 k3 __asm__("$3"); /* same */
     v = func_002E0F18(2, 1);
-    k3 = 0x264A20000UL;
-    k6 = 0xA000000000000001UL;
+    *(u64 *)(a + 0x10) = 0xA000000000000001UL;
     *(u64 *)(a + 0x18) = 0xEEEEEEEEEEUL;
     *(u64 *)(a + 0x20) = 0;
-    *(u128 *)(a + 0x50) = *(u128 *)(g + 0x20);
-    ((UQ_002A5D08 *)(a + 0x10))->d = k6;
     *(u64 *)(a + 0x28) = 0x3F;
     *(u64 *)(a + 0x30) = 5;
     *(u64 *)(a + 0x38) = 8;
     *(u64 *)(a + 0x40) = 0x30003;
     *(u64 *)(a + 0x48) = 0x47;
-    *(u64 *)(a + 0x60) = (u64)(v & 0xFFFF) | k3;
+    *(u128 *)(a + 0x50) = *(u128 *)(g + 0x20);
+    *(u64 *)(a + 0x60) = (u64)(v & 0xFFFF) | 0x264A20000UL;
     *(u64 *)(a + 0x68) = 6;
     *(u64 *)(a + 0x70) = w[0xCB];
     *(u64 *)(a + 0x78) = 0x3B;
@@ -179569,43 +179564,38 @@ void func_002A5D08(u8 *a, u8 *w) {
 
 static inline s32 ftoi34_002A5FA8(u8 *p) {
     s32 v;
-    __asm__("lw %0, 0x34(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p));
+    __asm__("lw %0, 0x34(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
     return v;
 }
 static inline s32 ftoi90_002A5FA8(u8 *p) {
     s32 v;
-    __asm__("lw %0, 0x90(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p));
+    __asm__("lw %0, 0x90(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
     return v;
 }
 static inline s32 ftoi30_002A5FA8(u8 *p) {
     s32 v;
-    __asm__("lw %0, 0x30(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p));
+    __asm__("lw %0, 0x30(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
     return v;
 }
 static inline s32 ftoi94_002A5FA8(u8 *p) {
     s32 v;
-    __asm__("lw %0, 0x94(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p));
+    __asm__("lw %0, 0x94(%1)\n\tqmtc2.ni %0, $vf31\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tqmfc2.ni %0, $vf31" : "=r"(v) : "r"(p) : "$1");
     return v;
 }
-typedef union { u64 d; u128 q; s32 w; f32 f; } UQ_002A5FA8;
 void func_002A5FA8(u8 *a, u8 *w) {
     u8 *g = D_005770F0;
     s32 v, h, y, z, s;
-    register u64 k6 __asm__("$6");  /* pinned only to reproduce the original register */
-    register u64 k3 __asm__("$3"); /* same */
     v = func_002E0F18(3, 1);
-    k3 = 0x264120000UL;
-    k6 = 0xA000000000000001UL;
+    *(u64 *)(a + 0x10) = 0xA000000000000001UL;
     *(u64 *)(a + 0x18) = 0xEEEEEEEEEEUL;
     *(u64 *)(a + 0x20) = 0;
-    *(u128 *)(a + 0x50) = *(u128 *)(g + 0x20);
-    ((UQ_002A5FA8 *)(a + 0x10))->d = k6;
     *(u64 *)(a + 0x28) = 0x3F;
     *(u64 *)(a + 0x30) = 5;
     *(u64 *)(a + 0x38) = 8;
     *(u64 *)(a + 0x40) = 0x30003;
     *(u64 *)(a + 0x48) = 0x47;
-    *(u64 *)(a + 0x60) = (u64)(v & 0xFFFF) | k3;
+    *(u128 *)(a + 0x50) = *(u128 *)(g + 0x20);
+    *(u64 *)(a + 0x60) = (u64)(v & 0xFFFF) | 0x264120000UL;
     *(u64 *)(a + 0x68) = 6;
     *(u64 *)(a + 0x70) = w[0xCB];
     *(u64 *)(a + 0x78) = 0x3B;
