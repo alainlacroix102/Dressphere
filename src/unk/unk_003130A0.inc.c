@@ -1,12 +1,12 @@
 
-void func_003130A0(s32 arg0) {
+void ffx_busy_wait_003130A0(s32 arg0) {
     s32 i;
     for (i = 0;
     i < arg0;
     i++) D_005B27DC++;
 }
 
-s32 func_003130D8(void) {
+s32 ffx_get_busy_wait_counter_003130D8(void) {
     return D_005B27DC;
 }
 
@@ -14,20 +14,20 @@ extern u8 D_0048BD90[];
 extern u8 D_0048BDB0[];
 extern u8 D_0048BDB8[];
 
-void func_003130E8(s32 sema) {
+void ffx_poweroff_thread_003130E8(s32 sema) {
     s32 buf[4];
 
     while (1) {
         WaitSema(sema);
-        func_0033ED50(D_0048BD90);
-        if (func_0031C138() & 0x800) {
-            func_0034F918(D_0048BDB0, 0x5003, 0, 0, 0, 0);
+        printf(D_0048BD90);
+        if (tk_sys_get_pad_or_boot_flags_0031C138() & 0x800) {
+            sceDevctl(D_0048BDB0, 0x5003, 0, 0, 0, 0);
         }
-        while (func_0034F918(D_0048BDB8, 0x4806, 0, 0, 0, 0) < 0) {
-            func_003130A0(100000);
+        while (sceDevctl(D_0048BDB8, 0x4806, 0, 0, 0, 0) < 0) {
+            ffx_busy_wait_003130A0(100000);
         }
-        while (!func_00325398(buf)) {
-            func_003130A0(100000);
+        while (!cdvd_scmd21_00325398(buf)) {
+            ffx_busy_wait_003130A0(100000);
         }
     }
 }
@@ -36,7 +36,7 @@ void D_003131B0(s32 id) {
     iSignalSema(id);
 }
 
-void func_003131B8(void) {
+void ffx_poweroff_thread_create_003131B8(void) {
     Thr_003135A8 t;
     Sema_003135A8 s;
     s32 id;
@@ -46,66 +46,66 @@ void func_003131B8(void) {
     id = CreateSema((s32 *)&s);
     t.size = 0x1000;
     t.gp = D_0049EDF0;
-    t.func = func_003130E8;
+    t.func = ffx_poweroff_thread_003130E8;
     t.stack = D_005B0740;
     t.prio = 1;
     StartThread(CreateThread(&t), id);
-    if (func_0031C138() & 0x400) func_00323F58((s32)D_003131B0, id);
+    if (tk_sys_get_pad_or_boot_flags_0031C138() & 0x400) sceCdPOffCallback((s32)D_003131B0, id);
 }
 
 extern s32 D_005B27C0[];
-s32 func_00313260(s32 i) {
+s32 ffx_get_thread_id_00313260(s32 i) {
     i = i < 0 ? 0 : (i < 3 ? i : 2);
     return D_005B27C0[i];
 }
 
 extern u8 D_0048BDC0[];
 extern s32 D_005B27D0[];
-void func_00313290(s32 a, void *b) {
-s32 i; if (a >= 3) { func_0033ED50(D_0048BDC0, a); return; } i = a < 0 ? 0 : (a < 3 ? a : 2); ((void **)D_005B27D0)[i] = b;
+void ffx_set_thread_handler_00313290(s32 a, void *b) {
+s32 i; if (a >= 3) { printf(D_0048BDC0, a); return; } i = a < 0 ? 0 : (a < 3 ? a : 2); ((void **)D_005B27D0)[i] = b;
 }
 __asm__(".balign 8");
 
 extern s32 D_005B27D0[];
-s32 func_003132E0(s32 i) {
+s32 ffx_get_thread_handler_003132E0(s32 i) {
     i = i < 0 ? 0 : (i < 3 ? i : 2);
     return D_005B27D0[i];
 }
 
-void func_00313310(s32 arg0) {
+void ffx_wakeup_thread_from_interrupt_00313310(s32 arg0) {
     iSignalSema(D_005B06E0[arg0]);
 }
 
-void func_00313328(void) {
+void ffx_signal_bg_sema_00313328(void) {
     SignalSema(D_005B2778);
 }
 
-void *func_00313338(void *arg0) {
+void *ffx_swap_bg_handler_00313338(void *arg0) {
     void *old = (void *)D_005B2780;
     D_005B2780 = (s32)arg0;
     return old;
 }
 
-void func_00313348(void) {
+void ffx_wait_bg_sema_00313348(void) {
     WaitSema(D_005B2778);
 }
 
-void func_00313358(void) {
+void ffx_signal_main_sema_from_interrupt_00313358(void) {
     iSignalSema(D_005B27A0);
 }
 
-void func_00313368(void) {
+void ffx_release_main_sema_if_waiting_00313368(void) {
     s32 st[8];
     ReferSemaStatus(D_005B27A0, st);
     if (st[3]) SignalSema(D_005B27A0);
 }
 
-s32 func_003133A8(void) {
+s32 ffx_get_main_sema_003133A8(void) {
     return D_005B27A0;
 }
 
 extern s32 D_005B27D0[];
-void func_003133B8(Thr_003135A8 *t) {
+void ffx_handler_thread_loop_003133B8(Thr_003135A8 *t) {
     s32 id;
     while (1) {
         *(volatile s32 *)&id = GetThreadId();
@@ -114,33 +114,33 @@ void func_003133B8(Thr_003135A8 *t) {
     }
 }
 
-void func_00313428(s32 a) {
-    if (D_005B27CC != -1) { func_00349A88(2);
+void ffx_set_vsync_intc_handler_00313428(s32 a) {
+    if (D_005B27CC != -1) { DisableIntc(2);
     RemoveIntcHandler(2, D_005B27CC);
     D_005B27CC = -1;
     } if (a == 0) return;
     if (D_005B27CC != -1) return;
-    D_005B27CC = func_00348D40(2, a, -1);
-    if (D_005B27CC == -1) func_0033ED50(D_0048BDD0);
-    func_00349AF0(2);
+    D_005B27CC = syscall_add_intc_handler_00348D40(2, a, -1);
+    if (D_005B27CC == -1) printf(D_0048BDD0);
+    EnableIntc(2);
 }
 
-void func_003134E0(void) {
-    func_00313428((s32)func_003152C8);
+void ffx_install_vsync_handler_003134E0(void) {
+    ffx_set_vsync_intc_handler_00313428((s32)ffx_vsync_interrupt_handler_003152C8);
 }
 
-void func_003134F0(void) {
-    func_00313428(0);
+void ffx_remove_vsync_handler_003134F0(void) {
+    ffx_set_vsync_intc_handler_00313428(0);
 }
 
-void func_003134F8(void) {
+void ffx_print_thread_priority_003134F8(void) {
     s32 st[12];
     s32 id = GetThreadId();
     ReferThreadStatus(id, st);
-    func_0033ED50(D_0048BDE8, id, st[6]);
+    printf(D_0048BDE8, id, st[6]);
 }
 
-void func_00313540(Thr_003135A8 *t) {
+void ffx_bg_thread_loop_00313540(Thr_003135A8 *t) {
     while (1) {
         s32 *p = (s32 *)t;
         WaitSema((&D_005B2778)[p[8]]);
@@ -148,7 +148,7 @@ void func_00313540(Thr_003135A8 *t) {
     }
 }
 
-void func_003135A8(void) {
+void ffx_create_bg_thread_003135A8(void) {
     s32 i;
     s32 tid;
     Thr_003135A8 *t;
@@ -158,10 +158,10 @@ void func_003135A8(void) {
     D_005B2788[i].max = 0x10000;
     D_005B2788[i].option = i;
     (&D_005B2778)[i] = CreateSema((s32 *)&D_005B2788[i]);
-    func_0033ED50(D_0048BDF8, i, (&D_005B2778)[i]);
+    printf(D_0048BDF8, i, (&D_005B2778)[i]);
     t = &D_005B2740[i];
     t->option = i;
-    t->func = func_00313540;
+    t->func = ffx_bg_thread_loop_00313540;
     t->stack = D_005B1740 + i * 0x1000;
     t->size = 0x1000;
     t->gp = D_0049EDF0;
@@ -169,11 +169,11 @@ void func_003135A8(void) {
     tid = CreateThread(t);
     D_005B2770[i] = tid;
     StartThread(tid, t);
-    func_0033ED50(D_0048BE18, i, tid);
+    printf(D_0048BE18, i, tid);
     };
 }
 
-void func_00313708(void) {
+void ffx_create_main_sema_00313708(void) {
     s32 *p = D_005B27A8;
     s32 s;
     p[1] = 0x10000;
@@ -181,7 +181,7 @@ void func_00313708(void) {
     p[5] = 0;
     s = CreateSema(p);
     D_005B27A0 = s;
-    func_0033ED50(D_0048BE30, s);
+    printf(D_0048BE30, s);
 }
 
 extern Sema_003135A8 D_005B06F0[];
@@ -193,26 +193,26 @@ extern u8 D_0048BE68[];
 extern u8 D_0048BE78[];
 extern u8 D_0048BE90[];
 extern u8 D_0048BEA8[];
-void func_003133B8();
+void ffx_handler_thread_loop_003133B8();
 
-void func_00313750(void) {
+void ffx_threads_init_00313750(void) {
     s32 i;
     s32 j;
     s32 tid;
     Thr_003135A8 *t;
-    func_003153D0();
+    ffx_disable_wakeup_others_003153D0();
     D_005B27CC = -1;
     for (j = 0; j < 1; j++) (&D_005B2780)[j] = 0;
-    func_0033ED50(D_0048BE50);
-    func_003131B8();
-    func_0033ED50(D_0048BE68);
+    printf(D_0048BE50);
+    ffx_poweroff_thread_create_003131B8();
+    printf(D_0048BE68);
     for (i = 0; i < 3; i++) {
         D_005B06F0[i].init = 0;
         D_005B06F0[i].max = 0x10000;
         D_005B06F0[i].option = i;
         D_005B06E0[i] = CreateSema((s32 *)&D_005B06F0[i]);
         t = &D_005B0650[i];
-        t->func = func_003133B8;
+        t->func = ffx_handler_thread_loop_003133B8;
         t->stack = D_005AD650 + i * 0x1000;
         t->option = i;
         t->size = 0x1000;
@@ -222,28 +222,28 @@ void func_00313750(void) {
         D_005B27C0[i] = tid;
         StartThread(tid, t);
     }
-    func_003135A8();
-    func_00313708();
-    func_0033ED50(D_0048BE78);
-    func_00315400();
-    func_0033ED50(D_0048BE90);
-    func_00313428((s32)func_003152C8);
-    func_0033ED50(D_0048BEA8);
+    ffx_create_bg_thread_003135A8();
+    ffx_create_main_sema_00313708();
+    printf(D_0048BE78);
+    ffx_enable_wakeup_others_00315400();
+    printf(D_0048BE90);
+    ffx_set_vsync_intc_handler_00313428((s32)ffx_vsync_interrupt_handler_003152C8);
+    printf(D_0048BEA8);
 }
 
 s32 TerminateThread(s32);
 s32 DeleteThread(s32);
-s32 func_003153D0(void);
-void func_00315400(void);
-s32 func_00313260(s32);
+s32 ffx_disable_wakeup_others_003153D0(void);
+void ffx_enable_wakeup_others_00315400(void);
+s32 ffx_get_thread_id_00313260(s32);
 
-void func_00313918(void) {
+void ffx_threads_shutdown_00313918(void) {
     s32 i;
     s32 tid;
     s32 j;
-    func_003153D0();
+    ffx_disable_wakeup_others_003153D0();
     for (i = 0; i < 3; i++) {
-        tid = func_00313260(i);
+        tid = ffx_get_thread_id_00313260(i);
         TerminateThread(tid);
         DeleteThread(tid);
         DeleteSema(D_005B06E0[i]);
@@ -254,15 +254,15 @@ void func_00313918(void) {
         TerminateThread(D_005B2770[j]);
         DeleteThread(D_005B2770[j]);
     }
-    func_00315400();
-    func_00313428(0);
+    ffx_enable_wakeup_others_00315400();
+    ffx_set_vsync_intc_handler_00313428(0);
 }
 
-void func_003139E8(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
+void stub_003139E8(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
     *(arg2 + (arg1 << 4) + (arg0 << 4) + D_005B2C00) = arg3;
 }
 
-s32 func_00313A10(s32 a, s32 b, s32 c) {
+s32 ffx_pad_find_button_index_00313A10(s32 a, s32 b, s32 c) {
     u8 k = D_0046F7B0[c];
     u8 *p = D_005B2C00 + (a + b) * 16;
     s32 i;
@@ -273,14 +273,14 @@ s32 func_00313A10(s32 a, s32 b, s32 c) {
 }
 
 extern u8 D_0048BED0[];
-s32 func_00313A60(s32 a, s32 b, s32 v) {
+s32 ffx_pad_convert_button_code_00313A60(s32 a, s32 b, s32 v) {
 s32 r; s32 i; s8 *t;
 if (v >= 4) { if (v < 0xC) goto body; } return v; body:
-v -= 4; r = func_00313A10(a, b, v); if (r < 0) { func_0033ED50(D_0048BED0, v); return 0; }
+v -= 4; r = ffx_pad_find_button_index_00313A10(a, b, v); if (r < 0) { printf(D_0048BED0, v); return 0; }
 i = 0; t = (s8 *)D_0046F7B0; loop: if (r != *t++) { i++; goto loop; } return i + 4;
 }
 
-s32 func_00313AE8(s32 a, s32 b, s32 c) {
+s32 ffx_pad_remap_buttons_00313AE8(s32 a, s32 b, s32 c) {
     s32 x = b * 0x10 + (s32)D_005B2C00;
     u8 *p = (u8 *)(a * 0x10 + x);
     u16 m = c;
@@ -293,7 +293,7 @@ s32 func_00313AE8(s32 a, s32 b, s32 c) {
 }
 __asm__(".balign 8");
 
-u8 *func_00313B50(s32 a, s32 b, s32 c) {
+u8 *ffx_pad_get_current_sample_00313B50(s32 a, s32 b, s32 c) {
     u8 *p;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -301,7 +301,7 @@ u8 *func_00313B50(s32 a, s32 b, s32 c) {
     return p + (((p[0x9C] + c) & 3) << 5);
 }
 
-void func_00313B88(s32 a, s32 b, s32 v) {
+void ffx_pad_set_field_9d_00313B88(s32 a, s32 b, s32 v) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -309,7 +309,7 @@ void func_00313B88(s32 a, s32 b, s32 v) {
     e[0x9D] = v;
 }
 
-u8 func_00313BB0(s32 a, s32 b) {
+u8 ffx_pad_get_field_9d_00313BB0(s32 a, s32 b) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -317,7 +317,7 @@ u8 func_00313BB0(s32 a, s32 b) {
     return e[0x9D];
 }
 
-s32 func_00313BD8(s32 a, s32 b) {
+s32 ffx_pad_count_active_actuators_00313BD8(s32 a, s32 b) {
     s32 x = b * 0xC0 + (s32)D_005B2808;
     u8 *p = (u8 *)(a * 0xC0 + x);
     s32 r = 0;
@@ -328,7 +328,7 @@ s32 func_00313BD8(s32 a, s32 b) {
     return r;
 }
 
-void func_00313C28(s32 a, s32 b, s32 v) {
+void ffx_pad_set_field_be_00313C28(s32 a, s32 b, s32 v) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -336,7 +336,7 @@ void func_00313C28(s32 a, s32 b, s32 v) {
     e[0xBE] = v;
 }
 
-void func_00313C50(s32 a, s32 b, s32 v) {
+void ffx_pad_set_field_bf_00313C50(s32 a, s32 b, s32 v) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -344,7 +344,7 @@ void func_00313C50(s32 a, s32 b, s32 v) {
     e[0xBF] = v;
 }
 
-u8 func_00313C78(s32 a, s32 b) {
+u8 ffx_pad_get_field_80_00313C78(s32 a, s32 b) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -352,7 +352,7 @@ u8 func_00313C78(s32 a, s32 b) {
     return e[0x80];
 }
 
-u8 func_00313CA0(s32 a, s32 b) {
+u8 ffx_pad_get_field_82_00313CA0(s32 a, s32 b) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -360,47 +360,47 @@ u8 func_00313CA0(s32 a, s32 b) {
     return e[0x82];
 }
 
-u8 func_00313CC8(s32 arg0, s32 arg1, s32 arg2) {
-    return *(u8 *)((u8 *)func_00313B50(arg0, arg1, arg2) + 0x0);
+u8 ffx_pad_get_sample_byte0_00313CC8(s32 arg0, s32 arg1, s32 arg2) {
+    return *(u8 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0x0);
 }
 
-u8 func_00313CE8(s32 arg0, s32 arg1, s32 arg2) {
-    return *(u8 *)((u8 *)func_00313B50(arg0, arg1, arg2) + 0x1);
+u8 ffx_pad_get_sample_byte1_00313CE8(s32 arg0, s32 arg1, s32 arg2) {
+    return *(u8 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0x1);
 }
 
-u16 func_00313D08(s32 arg0, s32 arg1, s32 arg2) {
-    return *(u16 *)((u8 *)func_00313B50(arg0, arg1, arg2) + 0x4);
+u16 ffx_pad_get_sample_u16_4_00313D08(s32 arg0, s32 arg1, s32 arg2) {
+    return *(u16 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0x4);
 }
 
-void func_00313D28(s32 a, s32 b, s32 c) {
-    u8 *p = func_00313B50(a, b, c);
+void ffx_pad_nop_get_sample_00313D28(s32 a, s32 b, s32 c) {
+    u8 *p = ffx_pad_get_current_sample_00313B50(a, b, c);
     *(u16 *)(p + 0x4) = 0;
     *(u16 *)(p + 0x6) = 0;
     *(u16 *)(p + 0xA) = 0;
     *(u16 *)(p + 0x1C) = 0;
 }
 
-u16 func_00313D58(s32 arg0, s32 arg1, s32 arg2) {
-    return *(u16 *)((u8 *)func_00313B50(arg0, arg1, arg2) + 0xA);
+u16 ffx_pad_get_sample_u16_a_00313D58(s32 arg0, s32 arg1, s32 arg2) {
+    return *(u16 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0xA);
 }
 
-u16 func_00313D78(s32 arg0, s32 arg1, s32 arg2) {
-    return *(u16 *)((u8 *)func_00313B50(arg0, arg1, arg2) + 0x1C);
+u16 ffx_pad_get_sample_u16_1c_00313D78(s32 arg0, s32 arg1, s32 arg2) {
+    return *(u16 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0x1C);
 }
 
-u16 func_00313D98(s32 arg0, s32 arg1, s32 arg2) {
-    return *(u16 *)((u8 *)func_00313B50(arg0, arg1, arg2) + 0x6);
+u16 ffx_pad_get_sample_u16_6_00313D98(s32 arg0, s32 arg1, s32 arg2) {
+    return *(u16 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0x6);
 }
 
-u16 func_00313DB8(s32 arg0, s32 arg1, s32 arg2) {
-    return *(u16 *)((u8 *)func_00313B50(arg0, arg1, arg2) + 0x8);
+u16 ffx_pad_get_sample_u16_8_00313DB8(s32 arg0, s32 arg1, s32 arg2) {
+    return *(u16 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0x8);
 }
 
-u8 func_00313DD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return (func_00313B50(arg0, arg1, arg3) + arg2)[0xC];
+u8 ffx_pad_get_sample_byte_00313DD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    return (ffx_pad_get_current_sample_00313B50(arg0, arg1, arg3) + arg2)[0xC];
 }
 
-s32 func_00313E08(s32 a, s32 b, s32 c) {
+s32 ffx_pad_get_field_84_00313E08(s32 a, s32 b, s32 c) {
     u8 *p;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -410,7 +410,7 @@ s32 func_00313E08(s32 a, s32 b, s32 c) {
 
 typedef struct { u8 pad[0xC]; u8 b[0x10]; } S313E30;
 
-void func_00313E30(u8 *arg0) {
+void ffx_pad_clear_sample_00313E30(u8 *arg0) {
     u8 c = 0x80;
     u8 *q = arg0 + 0xF;
     s32 i;
@@ -427,7 +427,7 @@ void func_00313E30(u8 *arg0) {
 }
 
 typedef struct { u8 pad0[0x84]; u8 unk84[16]; } S_00313EC0;
-void func_00313EC0(u8 *e) {
+void ffx_pad_reset_actual_buffer_00313EC0(u8 *e) {
     S_00313EC0 *s = (S_00313EC0 *)e;
     s32 i;
     for (i = 0; i < 4; i++) {
@@ -441,22 +441,22 @@ void func_00313EC0(u8 *e) {
     }
 }
 
-void func_00313F50(u8 *arg0) {
+void ffx_pad_reset_sample_00313F50(u8 *arg0) {
     arg0[0] = 0xFF;
     *(s16 *)(arg0 + 4) = 0;
     *(s16 *)(arg0 + 6) = 0;
     *(s16 *)(arg0 + 8) = 0;
     *(s16 *)(arg0 + 0xA) = 0;
     *(s16 *)(arg0 + 0x1C) = 0;
-    func_00313E30(arg0);
+    ffx_pad_clear_sample_00313E30(arg0);
 }
 
-void func_00313F78(void *arg0) {
+void stub_00313F78(void *arg0) {
     *((u8 *)arg0 + 0xB6) = 8;
     *((u8 *)arg0 + 0xB7) = 8;
 }
 
-void func_00313F88(u8 *p) {
+void ffx_pad_reset_actuators_00313F88(u8 *p) {
     s32 i;
     u8 *x;
     u8 *y;
@@ -472,11 +472,11 @@ void func_00313F88(u8 *p) {
     }
 }
 
-void func_00313FD8(u8 *p) {
+void ffx_pad_reset_samples_00313FD8(u8 *p) {
     s32 i;
     for (i = 3;
     i >= 0;
-    i--) { func_00313F50(p);
+    i--) { ffx_pad_reset_sample_00313F50(p);
     *(s16 *)(p + 2) = 0;
     *(s16 *)(p + 0x1E) = 0;
     p += 0x20;
@@ -486,7 +486,7 @@ void func_00313FD8(u8 *p) {
 typedef struct { u8 pad0[0x94]; s16 h94; s16 h96; u8 pad98[8]; u16 tm[1][4]; } U_00314020;
 extern u16 D_0046F7C0[];
 /* The register pin and empty asm statements exist only to reproduce the original code. */
-s32 func_00314020(u8 *e, E20_00314340 *nw, s32 cur, s32 old, s32 idx) {
+s32 ffx_pad_update_repeat_00314020(u8 *e, E20_00314340 *nw, s32 cur, s32 old, s32 idx) {
     s32 i;
     u16 o;
     register u32 x asm("$2");
@@ -534,7 +534,7 @@ s32 func_00314020(u8 *e, E20_00314340 *nw, s32 cur, s32 old, s32 idx) {
     return res;
 }
 
-void func_00313EC0(u8 *e);
+void ffx_pad_reset_actual_buffer_00313EC0(u8 *e);
 
 typedef struct {
     u8 pad0[0x84];
@@ -550,7 +550,7 @@ static inline s32 half_003140B8(s32 x) {
     return x >> 1;
 }
 
-void func_003140B8(u8 *e, u8 *src, u16 flags) {
+void ffx_pad_read_analog_and_pressure_003140B8(u8 *e, u8 *src, u16 flags) {
     u8 *p = src + 4;
     u8 *q;
     s32 n = src[1];
@@ -560,7 +560,7 @@ void func_003140B8(u8 *e, u8 *src, u16 flags) {
     n *= 2;
     n -= 2;
     if (n == 0) n = -1;
-    func_00313EC0(e);
+    ffx_pad_reset_actual_buffer_00313EC0(e);
     if (type == 5 || type == 7) {
         for (i = 0; n > 0 && i < 4; i++) {
             ((V_003140B8 *)e)->unk84[i] = *p++;
@@ -604,7 +604,7 @@ void func_003140B8(u8 *e, u8 *src, u16 flags) {
     }
 }
 
-void func_00314340(s32 a, s32 b) {
+void ffx_pad_process_sample_00314340(s32 a, s32 b) {
     u8 *e = b * 0xC0 + (a * 0xC0 + D_005B2808);
     u8 old;
     u8 mode;
@@ -643,8 +643,8 @@ void func_00314340(s32 a, s32 b) {
         for (;
     i < 16;
     i++) d[i] = src[i];
-        nw->hA = func_00314020(e, nw, h8, c7, 0);
-        nw->h1C = func_00314020(e, nw, h19, c18, 1);
+        nw->hA = ffx_pad_update_repeat_00314020(e, nw, h8, c7, 0);
+        nw->h1C = ffx_pad_update_repeat_00314020(e, nw, h19, c18, 1);
         break;
     }
     case 2:
@@ -655,17 +655,17 @@ void func_00314340(s32 a, s32 b) {
         nw->h1C = 0;
         break;
     }
-    if (e[0x9E] == 0) func_00313F50((u8 *)nw);
+    if (e[0x9E] == 0) ffx_pad_reset_sample_00313F50((u8 *)nw);
 }
 
-s32 func_00321F48(s32 a, s32 b);
-s32 func_00321FA8(s32 a, s32 b);
+s32 scePadInfoPressMode(s32 a, s32 b);
+s32 scePadEnterPressMode(s32 a, s32 b);
 
-s32 func_00314500(s32 a, s32 b, s32 d, u8 *c) {
+s32 ffx_pad_check_actuator_mode_00314500(s32 a, s32 b, s32 d, u8 *c) {
     u8 *p = b * 0xC0 + (a * 0xC0 + D_005B2808);
-    if (func_00321F48(a, b) == 1) {
+    if (scePadInfoPressMode(a, b) == 1) {
         if ((c[1] & 0xF) != 9) {
-            if (func_00321FA8(a, b)) d = 7;
+            if (scePadEnterPressMode(a, b)) d = 7;
         }
     } else {
         p[0x82] = 0;
@@ -673,7 +673,7 @@ s32 func_00314500(s32 a, s32 b, s32 d, u8 *c) {
     return d;
 }
 
-s32 func_003145A0(s32 a, s32 b) {
+s32 ffx_pad_find_actuators_003145A0(s32 a, s32 b) {
     s32 r;
     s32 lo;
     s32 hi;
@@ -681,19 +681,19 @@ s32 func_003145A0(s32 a, s32 b) {
     s32 j;
     s32 n;
     s32 m;
-    r = func_00321820(a, b, -1, 0);
+    r = scePadInfoAct(a, b, -1, 0);
     lo = 0xFF;
     hi = 0xFF;
     if (r) {
-        n = func_00321940(a, b, -1, 0);
+        n = scePadInfoComb(a, b, -1, 0);
         for (i = 0; i < n; i++) {
-            m = func_00321940(a, b, i, -1);
+            m = scePadInfoComb(a, b, i, -1);
             lo = 0xFF;
             /* do/while(0): raises hi's allocation priority above n's (s6/s7) */
             do { hi = 0xFF; } while (0);
             for (j = 0; j < m; j++) {
-                s32 id = func_00321940(a, b, i, j);
-                s32 t = func_00321820(a, b, id, 2);
+                s32 id = scePadInfoComb(a, b, i, j);
+                s32 t = scePadInfoAct(a, b, id, 2);
                 if (t == 1) lo = id;
                 if (t == 2) hi = id;
             }
@@ -703,7 +703,7 @@ s32 func_003145A0(s32 a, s32 b) {
     return lo | (hi << 8);
 }
 
-void func_003146D8(u8 *p) {
+void ffx_pad_scale_vibration_003146D8(u8 *p) {
     /* register pins: steering only, to reproduce the original register allocation */
     register s32 x asm("$6");
     register s32 y asm("$5");
@@ -724,20 +724,20 @@ void func_003146D8(u8 *p) {
     p[0xB9] = y;
 }
 
-s32 func_00314710(s32 a, s32 b, s32 c) {
+s32 ffx_pad_get_actuator_max_00314710(s32 a, s32 b, s32 c) {
     if (c == 0xFF) return 0;
-    return !func_00321820(a, b, c, 3) ? 1 : 8;
+    return !scePadInfoAct(a, b, c, 3) ? 1 : 8;
 }
 __asm__(".balign 8");
 
-void func_00314750(u8 *arg0, s32 arg1, s32 arg2) {
+void ffx_pad_set_actuator_align_00314750(u8 *arg0, s32 arg1, s32 arg2) {
     arg0[0xB0] = arg1;
     arg0[0xB1] = arg2;
     arg0[0xB8] = 0;
     arg0[0xB9] = 0;
 }
 
-void func_00314768(s32 a, s32 b, u8 *p, u8 *c) {
+void ffx_pad_filter_buttons_00314768(s32 a, s32 b, u8 *p, u8 *c) {
     u16 keys = ~((c[2] << 8) | c[3]);
     s32 type;
     s32 n;
@@ -759,7 +759,7 @@ void func_00314768(s32 a, s32 b, u8 *p, u8 *c) {
         c[1] = 0x22;
         break;
     }
-    if (func_001305F8() && a == 0 && b == 0) {
+    if (tk_get_value_0049B7A8_001305F8() && a == 0 && b == 0) {
         u16 old = keys;
         keys &= 0xFF9F;
         if (old & 0x40) keys |= 0x20;
@@ -770,33 +770,33 @@ void func_00314768(s32 a, s32 b, u8 *p, u8 *c) {
 }
 
 extern u8 D_005B2808[];
-s32 func_00321600(s32, s32, u8 *);
-void func_00314768(s32, s32, u8 *, u8 *);
-void func_003140B8(u8 *, u8 *, u16);
+s32 scePadRead(s32, s32, u8 *);
+void ffx_pad_filter_buttons_00314768(s32, s32, u8 *, u8 *);
+void ffx_pad_read_analog_and_pressure_003140B8(u8 *, u8 *, u16);
 
-void func_00314888(s32 a, s32 b, u8 *c) {
+void ffx_pad_parse_raw_data_00314888(s32 a, s32 b, u8 *c) {
     u8 *e = b * 0xC0 + (a * 0xC0 + D_005B2808);
-    func_00321600(a, b, c);
-    func_00314768(a, b, e, c);
-    func_003140B8(e, c, *(u16 *)(e + 0x98));
+    scePadRead(a, b, c);
+    ffx_pad_filter_buttons_00314768(a, b, e, c);
+    ffx_pad_read_analog_and_pressure_003140B8(e, c, *(u16 *)(e + 0x98));
 }
 
-void func_00313F88(u8 *p);
-void func_00314888(s32 a, s32 b, u8 *c);
-s32 func_00314500(s32 a, s32 b, s32 d, u8 *c);
-s32 func_003145A0(s32 a, s32 b);
-void func_003146D8(u8 *p);
-s32 func_00314710(s32 a, s32 b, s32 c);
-s32 func_00321680(s32 a, s32 b);
-s32 func_00321798(s32 a, s32 b);
-s32 func_00321A60(s32 a, s32 b, s32 c, s32 d);
-s32 func_00321C50(s32 a, s32 b, u8 *c);
-s32 func_00321D08(s32 a, s32 b, u8 *c);
+void ffx_pad_reset_actuators_00313F88(u8 *p);
+void ffx_pad_parse_raw_data_00314888(s32 a, s32 b, u8 *c);
+s32 ffx_pad_check_actuator_mode_00314500(s32 a, s32 b, s32 d, u8 *c);
+s32 ffx_pad_find_actuators_003145A0(s32 a, s32 b);
+void ffx_pad_scale_vibration_003146D8(u8 *p);
+s32 ffx_pad_get_actuator_max_00314710(s32 a, s32 b, s32 c);
+s32 scePadGetState(s32 a, s32 b);
+s32 scePadGetReqState(s32 a, s32 b);
+s32 scePadInfoMode(s32 a, s32 b, s32 c, s32 d);
+s32 scePadSetActDirect(s32 a, s32 b, u8 *c);
+s32 scePadSetActAlign(s32 a, s32 b, u8 *c);
 
-void func_00314908(s32 a, s32 b, u8 *c) {
+void ffx_pad_update_port_state_00314908(s32 a, s32 b, u8 *c) {
     u8 *p = b * 0xC0 + (a * 0xC0 + D_005B2808);
     s32 res = 0;
-    s32 mode = func_00321680(a, b);
+    s32 mode = scePadGetState(a, b);
     s32 st = p[0x9F];
     switch (mode) {
     case 1:
@@ -805,9 +805,9 @@ void func_00314908(s32 a, s32 b, u8 *c) {
     case 5:
         break;
     case 0:
-        func_00313F88(p);
+        ffx_pad_reset_actuators_00313F88(p);
         st = 1;
-        func_00313FD8(p);
+        ffx_pad_reset_samples_00313FD8(p);
         p[0x82] = 0;
         break;
     case 7:
@@ -815,17 +815,17 @@ void func_00314908(s32 a, s32 b, u8 *c) {
         break;
     case 2:
     case 6:
-        func_00314888(a, b, c);
+        ffx_pad_parse_raw_data_00314888(a, b, c);
         if (st == 6) {
-            if (func_00321798(a, b) == 1) {
+            if (scePadGetReqState(a, b) == 1) {
                 st = 1;
                 break;
             }
         }
         if (st == 7) {
-            s32 r = func_00321798(a, b);
+            s32 r = scePadGetReqState(a, b);
             if (r == 1) {
-                st = func_00314500(a, b, 3, c);
+                st = ffx_pad_check_actuator_mode_00314500(a, b, 3, c);
                 break;
             }
             if (r == 0) {
@@ -836,8 +836,8 @@ void func_00314908(s32 a, s32 b, u8 *c) {
         if (st == 4) st = 5;
         switch (st) {
         case 2:
-            if (func_00321A60(a, b, 4, -1)) {
-                s32 r = func_00321B98(a, b, 1, 3);
+            if (scePadInfoMode(a, b, 4, -1)) {
+                s32 r = scePadSetMainMode(a, b, 1, 3);
                 st = 1;
                 if (r) st = 6;
             } else {
@@ -846,16 +846,16 @@ void func_00314908(s32 a, s32 b, u8 *c) {
             break;
         case 6:
             p[0x82] = 0;
-            st = func_00314500(a, b, 3, c);
+            st = ffx_pad_check_actuator_mode_00314500(a, b, 3, c);
             break;
         case 1:
             p[0x82] = 0;
             if (p[0x83] == 0) {
                 p[0x83]++;
             } else {
-                s32 r = func_00321A60(a, b, 1, 0);
+                s32 r = scePadInfoMode(a, b, 1, 0);
                 if (r) {
-                    u16 t = func_00321A60(a, b, 2, 0);
+                    u16 t = scePadInfoMode(a, b, 2, 0);
                     if (t) r = t;
                     switch (r) {
                     case 7:
@@ -873,29 +873,29 @@ void func_00314908(s32 a, s32 b, u8 *c) {
             break;
         case 3: {
             s32 hi;
-            st = func_003145A0(a, b);
+            st = ffx_pad_find_actuators_003145A0(a, b);
             hi = ((u32)st >> 8) & 0xFF;
             st = st & 0xFF;
-            func_00314750(p, st, hi);
-            hi = func_00314710(a, b, hi);
-            st = func_00314710(a, b, st);
+            ffx_pad_set_actuator_align_00314750(p, st, hi);
+            hi = ffx_pad_get_actuator_max_00314710(a, b, hi);
+            st = ffx_pad_get_actuator_max_00314710(a, b, st);
             p[0xB7] = 8 - hi;
             p[0xB6] = 8 - st;
             if ((hi | st) == 0) {
                 st = 5;
             } else {
-                func_00321D08(a, b, p + 0xB0);
+                scePadSetActAlign(a, b, p + 0xB0);
                 st = 4;
             }
             break;
         }
         }
         if (st == 5) {
-            st = func_00314500(a, b, 5, c);
+            st = ffx_pad_check_actuator_mode_00314500(a, b, 5, c);
             if (st == 5) {
-                func_003146D8(p);
+                ffx_pad_scale_vibration_003146D8(p);
                 res = 2;
-                func_00321C50(a, b, p + 0xB8);
+                scePadSetActDirect(a, b, p + 0xB8);
                 if (*(s8 *)c == 0) res = 1;
             } else {
                 p[0x82] = 0;
@@ -913,9 +913,9 @@ void func_00314908(s32 a, s32 b, u8 *c) {
 }
 
 extern u8 D_005B29C0[][1][0x20];
-void func_00314908(s32 a, s32 b, u8 *c);
+void ffx_pad_update_port_state_00314908(s32 a, s32 b, u8 *c);
 
-void func_00314C88(void) {
+void ffx_pad_update_all_ports_00314C88(void) {
     s32 i;
     s32 j;
     s32 v;
@@ -924,15 +924,15 @@ void func_00314C88(void) {
         v = D_005B2800[i];
         for (j = 0; j < 1; j++) {
             if ((v >> j) & 1)
-                func_00314908(i, j, D_005B29C0[i][j]);
+                ffx_pad_update_port_state_00314908(i, j, D_005B29C0[i][j]);
         }
     }
 }
 
 extern u8 D_005B29C0[][1][0x20];
-void func_00314340(s32 a, s32 b);
+void ffx_pad_process_sample_00314340(s32 a, s32 b);
 
-void func_00314D40(void) {
+void ffx_pad_process_all_ports_00314D40(void) {
     s32 i;
     s32 j;
     s32 v;
@@ -941,34 +941,34 @@ void func_00314D40(void) {
         v = D_005B2800[i];
         for (j = 0; j < 1; j++) {
             if ((v >> j) & 1)
-                ((void (*)(s32, s32, u8 *))func_00314340)(i, j, D_005B29C0[i][j]);
+                ((void (*)(s32, s32, u8 *))ffx_pad_process_sample_00314340)(i, j, D_005B29C0[i][j]);
         }
     }
 }
 
-void func_00314DF8(s32 a, s32 b) {
+void ffx_pad_open_port_00314DF8(s32 a, s32 b) {
     if (!((D_005B2800[a] >> b) & 1)) { s32 r;
-    func_0033ED50(D_0048BF40, a, b);
-    while ((r = func_003212B0(a, b, D_005B2A00 + (a << 8) + (b << 8))) != 1) { func_0033ED50(D_0048BF58);
-    func_00315440(0);
+    printf(D_0048BF40, a, b);
+    while ((r = scePadPortOpen(a, b, D_005B2A00 + (a << 8) + (b << 8))) != 1) { printf(D_0048BF58);
+    ffx_wait_vsync_00315440(0);
     } D_005B2800[a] |= r << b;
-    } func_0033ED50(D_0048BF60);
+    } printf(D_0048BF60);
 }
 
-s32 func_00321498(s32 a, s32 b);
+s32 scePadPortClose(s32 a, s32 b);
 
-void func_00314EF8(s32 a, s32 b) {
+void ffx_pad_close_port_00314EF8(s32 a, s32 b) {
     s32 i, j;
     if (a < 0) {
-        for (i = 0; i < 2; i++) for (j = 0; j < 1; j++) func_00314EF8(i, j);
+        for (i = 0; i < 2; i++) for (j = 0; j < 1; j++) ffx_pad_close_port_00314EF8(i, j);
     }
     if ((D_005B2800[a] >> b) & 1) {
-        func_00321498(a, b);
+        scePadPortClose(a, b);
         D_005B2800[a] &= ~(1 << b);
     }
 }
 
-void func_00314FD8(void) {
+void ffx_pad_clear_open_flags_00314FD8(void) {
     s32 i;
     for (i = 1;
     i >= 0;
@@ -977,7 +977,7 @@ void func_00314FD8(void) {
 
 typedef struct { s16 v[4]; } R4;
 typedef struct { char pad[0xA0]; R4 r[2]; } E315;
-void func_00315010(s32 a, s32 b) {
+void ffx_pad_clear_repeat_timers_00315010(s32 a, s32 b) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -985,10 +985,10 @@ void func_00315010(s32 a, s32 b) {
     { s32 i, j; for (i = 0; i < 2; i++) for (j = 3; j >= 0; j--) ((E315 *)e)->r[i].v[j] = 0; }
 }
 
-void func_00313F88(u8 *p);
-void func_00315010(s32 a, s32 b);
+void ffx_pad_reset_actuators_00313F88(u8 *p);
+void ffx_pad_clear_repeat_timers_00315010(s32 a, s32 b);
 
-void func_00315080(s32 a, s32 b) {
+void ffx_pad_init_port_state_00315080(s32 a, s32 b) {
     u8 *e = b * 0xC0 + (a * 0xC0 + D_005B2808);
     s32 i;
     e[0x9E] = 1;
@@ -996,73 +996,73 @@ void func_00315080(s32 a, s32 b) {
     *(u16 *)(e + 0x94) = 0xC;
     *(u16 *)(e + 0x96) = 5;
     e[0x9D] = 0;
-    func_00313F78(e);
-    func_00313F88(e);
-    func_00313FD8(e);
-    func_00315010(a, b);
+    stub_00313F78(e);
+    ffx_pad_reset_actuators_00313F88(e);
+    ffx_pad_reset_samples_00313FD8(e);
+    ffx_pad_clear_repeat_timers_00315010(a, b);
     e[0x9C] = 0;
     e[0x83] = 0;
-    for (i = 0; i < 16; i++) ((void (*)(s32, s32, s32, s32))func_003139E8)(a, b, i, i);
+    for (i = 0; i < 16; i++) ((void (*)(s32, s32, s32, s32))stub_003139E8)(a, b, i, i);
 }
 
-void func_00315150(void) {
+void ffx_pad_init_all_ports_00315150(void) {
     s32 i, j;
-    for (i = 0; i < 2; i++) for (j = 0; j < 1; j++) func_00315080(i, j);
+    for (i = 0; i < 2; i++) for (j = 0; j < 1; j++) ffx_pad_init_port_state_00315080(i, j);
 }
 
-s32 func_003151B8(void) {
+s32 ffx_get_const_12_003151B8(void) {
     return 12;
 }
 
-s32 func_003151C0(void) {
+s32 ffx_get_const_12b_003151C0(void) {
     return 12;
 }
 
-void func_003151C8(void) {
+void ffx_clear_flag_005b2c64_003151C8(void) {
     D_005B2C64 = 0;
 }
 
-void func_003151D8(void) {
+void ffx_set_flag_005b2c64_003151D8(void) {
     D_005B2C64 = 1;
 }
 
-s32 func_003151E8(void) {
+s32 ffx_get_flag_005b2c64_003151E8(void) {
     return D_005B2C64;
 }
 
-void func_003151F8(void) {
+void ffx_clear_flag_005b2c68_003151F8(void) {
     D_005B2C68 = 0;
 }
 
-void func_00315208(void) {
+void ffx_set_flag_005b2c68_00315208(void) {
     D_005B2C68 = 1;
 }
 
-s32 func_00315218(void) {
+s32 ffx_get_flag_005b2c68_00315218(void) {
     return D_005B2C68;
 }
 
-void func_00315228(void) {
+void ffx_clear_flag_005b2c6c_00315228(void) {
     D_005B2C6C = 0;
 }
 
-void func_00315238(void) {
+void ffx_set_flag_005b2c6c_00315238(void) {
     D_005B2C6C = 1;
 }
 
-s32 func_00315248(void) {
+s32 ffx_get_flag_005b2c6c_00315248(void) {
     return D_005B2C6C;
 }
 
 /* .set nomove: exists only to reproduce the original unfilled delay slot / move form. */
 __asm__(".set nomove");
-void func_00315258(void) {
+void ffx_increment_vsync_counters_00315258(void) {
     (*(volatile s64 *)&D_005B2C50)++;
     (*(volatile s32 *)&D_005B2C40)++;
 }
 __asm__(".set move");
 
-s32 func_00315280(void) {
+s32 ffx_get_vsync_count_00315280(void) {
     s32 r = D_005B2C40;
 /* .set nomove: exists only to reproduce the original unfilled delay slot / move form. */
     __asm__ volatile(".set nomove" : : "r"(r));
@@ -1070,33 +1070,33 @@ s32 func_00315280(void) {
 }
 __asm__(".set move");
 
-extern void func_00314C88(void);
-void func_00315290(void) {
+extern void ffx_pad_update_all_ports_00314C88(void);
+void ffx_vsync_pad_handler_00315290(void) {
     *(volatile s32 *)&D_005B2C74 = *(volatile u64 *)0x12001000;
-    ((void (*)(void))func_00313368)();
-    ((void (*)(void))func_00314C88)();
+    ((void (*)(void))ffx_release_main_sema_if_waiting_00313368)();
+    ((void (*)(void))ffx_pad_update_all_ports_00314C88)();
 }
 
-void func_00315258(void);
-s32 func_00313260(s32 a);
+void ffx_increment_vsync_counters_00315258(void);
+s32 ffx_get_thread_id_00313260(s32 a);
 
-void func_003152C8(void) {
+void ffx_vsync_interrupt_handler_003152C8(void) {
     s32 i;
     __asm__ volatile ("sync");
     i = *(volatile s32 *)&D_005B2C30;
-    func_00315258();
+    ffx_increment_vsync_counters_00315258();
     if (i != 0) {
-        if (func_00313260(0) >= 0) func_00313310(0);
+        if (ffx_get_thread_id_00313260(0) >= 0) ffx_wakeup_thread_from_interrupt_00313310(0);
         if (D_005B2C20 == 0) {
             for (i = 1; i < 3; i++) {
-                if (func_00313260(i) >= 0) func_00313310(i);
+                if (ffx_get_thread_id_00313260(i) >= 0) ffx_wakeup_thread_from_interrupt_00313310(i);
             }
         }
     }
     __asm__ volatile ("sync\n\tei");
 }
 
-s32 func_00315358(s32 a) {
+s32 ffx_set_interrupt_wakeup_enable_00315358(s32 a) {
     __asm__ volatile ("sync");
     __asm__ volatile ("sync.p");
     *(volatile s32 *)&D_005B2C30;
@@ -1106,36 +1106,36 @@ s32 func_00315358(s32 a) {
     return *(volatile s32 *)&D_005B2C30;
 }
 
-void func_00315380(s32 a, s32 b) {
-    func_00315358(0);
-    func_00313260(a);
-    func_00313290(a, b);
-    func_00315358(1);
+void ffx_register_handler_thread_00315380(s32 a, s32 b) {
+    ffx_set_interrupt_wakeup_enable_00315358(0);
+    ffx_get_thread_id_00313260(a);
+    ffx_set_thread_handler_00313290(a, b);
+    ffx_set_interrupt_wakeup_enable_00315358(1);
 }
 
-extern s32 func_00315358(s32);
-s32 func_003153D0(void) {
+extern s32 ffx_set_interrupt_wakeup_enable_00315358(s32);
+s32 ffx_disable_wakeup_others_003153D0(void) {
     s32 r;
     (*(volatile s32 *)&D_005B2C20)++;
-    r = func_00315358(0);
+    r = ffx_set_interrupt_wakeup_enable_00315358(0);
     return r;
 }
 
-extern s32 func_00315358(s32);
-void func_00315400(void) {
+extern s32 ffx_set_interrupt_wakeup_enable_00315358(s32);
+void ffx_enable_wakeup_others_00315400(void) {
     if ((*(volatile s32 *)&D_005B2C20) > 0) {
         (*(volatile s32 *)&D_005B2C20)--;
     } else {
         (*(volatile s32 *)&D_005B2C20) = 0;
     }
-    ((void (*)(s32))func_00315358)(1);
+    ((void (*)(s32))ffx_set_interrupt_wakeup_enable_00315358)(1);
 }
 
 extern s32 D_005B2C70;
-s32 func_003153D0(void);
-void func_00315400(void);
+s32 ffx_disable_wakeup_others_003153D0(void);
+void ffx_enable_wakeup_others_00315400(void);
 
-s32 func_00315440(s32 a) {
+s32 ffx_wait_vsync_00315440(s32 a) {
     s32 n;
     s32 c;
 
@@ -1144,30 +1144,30 @@ s32 func_00315440(s32 a) {
     if (a > c) n = a;
     c = *(volatile s32 *)&D_005B2C40;
     while (c < n) {
-        WaitSema(func_003133A8());
+        WaitSema(ffx_get_main_sema_003133A8());
         c = *(volatile s32 *)&D_005B2C40;
     }
     n = c;
     do {
-        WaitSema(func_003133A8());
+        WaitSema(ffx_get_main_sema_003133A8());
         c = *(volatile s32 *)&D_005B2C40;
     } while (n == c);
     *(volatile s32 *)&D_005B2C70 = *(volatile s32 *)&D_005B2C74;
     c--;
-    func_00315630();
-    func_003153D0();
+    stub_00315630();
+    ffx_disable_wakeup_others_003153D0();
     *(volatile s32 *)&D_005B2C40 = 1;
-    func_00315400();
+    ffx_enable_wakeup_others_00315400();
     *(volatile s32 *)&D_005B2C60 = c;
-    func_003151D8();
-    func_00315208();
-    func_00315238();
-    func_00317138();
+    ffx_set_flag_005b2c64_003151D8();
+    ffx_set_flag_005b2c68_00315208();
+    ffx_set_flag_005b2c6c_00315238();
+    tk_snd_clear_frame_flag_00317138();
     return c;
 }
 
 extern s32 D_005B2C70;
-s32 func_00315568(void) {
+s32 ffx_get_value_005b2c70_00315568(void) {
     s32 r = D_005B2C70;
 /* .set nomove: exists only to reproduce the original unfilled delay slot / move form. */
     __asm__ volatile(".set nomove" : : "r"(r));
@@ -1175,80 +1175,80 @@ s32 func_00315568(void) {
 }
 __asm__(".set move");
 
-s32 func_00315578(void) {
+s32 ffx_get_value_005b2c60_00315578(void) {
     return *(volatile s32 *)&D_005B2C60;
 }
 
-long func_00315588(void) {
+long ffx_get_total_vsync_count_00315588(void) {
     return *(volatile long *)&D_005B2C50;
 }
 
-void func_00315598(void) {
+void ffx_frame_system_init_00315598(void) {
     (*(volatile s32 *)&D_005B2C60) = 0;
     (*(volatile s32 *)&D_005B2C40) = 0;
     (*(volatile long *)&D_005B2C50) = 0;
     (*(volatile s32 *)&D_005B2C30) = 0;
     (*(volatile s32 *)&D_005B2C20) = 0;
-    ((void (*)(s32, void *))func_00315380)(0, func_00315290);
-    func_003151D8();
-    func_00315208();
-    func_00315238();
+    ((void (*)(s32, void *))ffx_register_handler_thread_00315380)(0, ffx_vsync_pad_handler_00315290);
+    ffx_set_flag_005b2c64_003151D8();
+    ffx_set_flag_005b2c68_00315208();
+    ffx_set_flag_005b2c6c_00315238();
 }
 
-void func_003155F8(s32 a, u16 b, s32 c) {
+void ffx_set_slot_value_003155F8(s32 a, u16 b, s32 c) {
     ((s32 *)D_005B2CA0)[c] = b;
     D_005B2C78[c] = -1;
 }
 
-void func_00315628(void) {
+void stub_00315628(void) {
 }
 
-void func_00315630(void) {
+void stub_00315630(void) {
 }
 
-void func_00315638(void) {
+void stub_00315638(void) {
 }
 
-void func_00315640(void) {
+void stub_00315640(void) {
 }
 
-s32 func_00315648(s32 i) {
+s32 ffx_get_slot_value_00315648(s32 i) {
     return ((s32 *)D_005B2CA0)[i];
 }
 
-void func_00315660(void) {
+void stub_00315660(void) {
 }
 
-f32 func_00315668(f32 a) {
-    return ((f32 (*)(f32))func_0032C1C8)(a);
+f32 math_sin_00315668(f32 a) {
+    return ((f32 (*)(f32))sinf)(a);
 }
 
-f32 func_00315688(f32 a) {
-    return ((f32 (*)(f32))func_0032BE50)(a);
+f32 math_cos_00315688(f32 a) {
+    return ((f32 (*)(f32))cosf)(a);
 }
 
-f32 func_003156A8(f32 a) {
-    return ((f32 (*)(f32))func_0032C2B8)(a);
+f32 math_tan_003156A8(f32 a) {
+    return ((f32 (*)(f32))tanf)(a);
 }
 
-f32 func_003156C8(f32 x, f32 y, f32 z) {
+f32 math_length_squared_003156C8(f32 x, f32 y, f32 z) {
     return x * x + y * y + z * z;
 }
 
-f32 func_003156E0(f32 x) {
+f32 math_sqrt_003156E0(f32 x) {
     return sqrtf(x);
 }
 
-void func_00315718(s32 arg0) {
-    func_003202A0(arg0, arg0);
+void math_vec_normalize_in_place_00315718(s32 arg0) {
+    sceVu0Normalize(arg0, arg0);
 }
 
-f32 func_00315720(f32 x) {
+f32 math_wrap_angle_floor_00315720(f32 x) {
     f32 t = x + 3.1415927f;
-    return t - func_0032BF58(t / 6.2831855f) * 6.2831855f - 3.1415927f;
+    return t - floorf(t / 6.2831855f) * 6.2831855f - 3.1415927f;
 }
 
-f32 func_00315788(f32 a) {
+f32 math_wrap_angle_00315788(f32 a) {
     while (a < -3.14159274f) {
         a += 6.28318548f;
     }
@@ -1258,21 +1258,21 @@ f32 func_00315788(f32 a) {
     return a;
 }
 
-f32 func_00315818(f32 x) {
+f32 math_clamp_angle_00315818(f32 x) {
     if (x < -3.14159274f) x = -3.14159274f;
     if (3.14159274f < x) x = 3.14159274f;
     return x;
 }
 
-void func_00315860(void) {
-    ((s32 (*)(void))func_0032CCA8)();
+void math_atan2_00315860(void) {
+    ((s32 (*)(void))atan2f)();
 }
 
-void func_00315880(f32 a) {
-    ((void (*)(f32, f32))func_00315860)(a, 1.0f);
+void math_atan_00315880(f32 a) {
+    ((void (*)(f32, f32))math_atan2_00315860)(a, 1.0f);
 }
 
-s32 func_003158A8(s32 a) {
+s32 math_sin_table_003158A8(s32 a) {
     a &= 0x7FFF;
     if (a < 0x2000) return D_0046F7C8[a];
     if (a < 0x4000) return D_0046F7C8[0x3FFF - a];
@@ -1281,18 +1281,18 @@ s32 func_003158A8(s32 a) {
     return -D_0046F7C8[0x3FFF - a];
 }
 
-s32 func_00315930(s32 a) {
-    return ((s32 (*)(s32))func_003158A8)(a);
+s32 math_sin_fixed_00315930(s32 a) {
+    return ((s32 (*)(s32))math_sin_table_003158A8)(a);
 }
 
-s32 func_00315950(s32 a) {
-    s32 r = func_003158A8(a + 0x2000);
+s32 math_cos_fixed_00315950(s32 a) {
+    s32 r = math_sin_table_003158A8(a + 0x2000);
     return r;
 }
 
 extern const f32 D_0048BF78;
 
-f32 func_00315970(f32 x0, f32 z0, f32 x1, f32 z1) {
+f32 math_heading_angle_00315970(f32 x0, f32 z0, f32 x1, f32 z1) {
     f32 dx = x1 - x0;
     f32 dz = z1 - z0;
 
@@ -1308,32 +1308,32 @@ f32 func_00315970(f32 x0, f32 z0, f32 x1, f32 z1) {
         }
         return 3.1415927f;
     }
-    return func_0032CCA8(dz, dx);
+    return atan2f(dz, dx);
 }
 
-void func_00315A10(f32 *yaw, f32 *pitch, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) {
-    f32 r = ((f32 (*)(f32, f32, f32, f32))func_00315970)(x0, z0, x1, z1);
+void math_direction_yaw_pitch_00315A10(f32 *yaw, f32 *pitch, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) {
+    f32 r = ((f32 (*)(f32, f32, f32, f32))math_heading_angle_00315970)(x0, z0, x1, z1);
     f32 s;
     x1 -= x0;
     z1 -= z0;
-    s = ((f32 (*)(f32, f32, f32, f32))func_00315970)(0.0f, y0, sqrtf(x1 * x1 + z1 * z1), y1);
+    s = ((f32 (*)(f32, f32, f32, f32))math_heading_angle_00315970)(0.0f, y0, sqrtf(x1 * x1 + z1 * z1), y1);
     *yaw = r;
     *pitch = s;
 }
 
-f32 func_00315AE0(f32 a, f32 b) {
+f32 math_min_abs_00315AE0(f32 a, f32 b) {
     a = __builtin_fabsf(a);
     if (a < b) b = a;
     return b;
 }
 
-f32 func_00315B00(f32 a, f32 b, f32 c) {
+f32 math_angle_approach_00315B00(f32 a, f32 b, f32 c) {
     f32 e;
     f32 v;
 
     e = b;
-    b = func_00315788(b - a);
-    v = func_00315AE0(b, c);
+    b = math_wrap_angle_00315788(b - a);
+    v = math_min_abs_00315AE0(b, c);
     if (v == c) {
         if (b < 0.0f) {
             a -= v;
@@ -1343,64 +1343,64 @@ f32 func_00315B00(f32 a, f32 b, f32 c) {
     } else {
         a = e;
     }
-    b = func_00315788(a);
+    b = math_wrap_angle_00315788(a);
     return b;
 }
 
-f32 func_00315B90(f32 a, f32 b, f32 c) {
+f32 math_angle_step_clamped_00315B90(f32 a, f32 b, f32 c) {
     f32 h = a + c;
     a -= b;
     a *= h - b;
     if (a == 0.0f) a = b;
     else if (0.0f < a) a = h;
     else a = b;
-    return func_00315788(a);
+    return math_wrap_angle_00315788(a);
 }
 
-f32 func_00315B90(f32 a, f32 b, f32 c);
-f32 func_00315BE8(s32 m, f32 a, f32 b, f32 c) {
+f32 math_angle_step_clamped_00315B90(f32 a, f32 b, f32 c);
+f32 math_angle_turn_00315BE8(s32 m, f32 a, f32 b, f32 c) {
     f32 r;
     switch (m) {
-    case 1: r = func_00315B90(a, b, c); break;
-    case 2: r = func_00315B90(a, b, -c); break;
-    default: r = func_00315B00(a, b, c); break;
+    case 1: r = math_angle_step_clamped_00315B90(a, b, c); break;
+    case 2: r = math_angle_step_clamped_00315B90(a, b, -c); break;
+    default: r = math_angle_approach_00315B00(a, b, c); break;
     }
     return r;
 }
 
-s32 func_00315C38(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
-    f32 x = func_00315970(c, d, e, f);
-    x = func_00315788(x - a);
-    if (func_00315AE0(x, b) < b) return 1;
+s32 math_is_within_view_angle_00315C38(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
+    f32 x = math_heading_angle_00315970(c, d, e, f);
+    x = math_wrap_angle_00315788(x - a);
+    if (math_min_abs_00315AE0(x, b) < b) return 1;
     return 0;
 }
 
-s32 func_00315CA0(f32 r, f32 x, f32 y, f32 z) {
+s32 math_is_within_radius_00315CA0(f32 r, f32 x, f32 y, f32 z) {
     if (x * x + y * y + z * z <= r * r) return 1;
     return 0;
 }
 
-s32 func_00315CD8(f32 x) {
-    f32 v = func_00315788(x);
+s32 math_radians_to_angle15_00315CD8(f32 x) {
+    f32 v = math_wrap_angle_00315788(x);
     if (v < 0.0f) v += 6.2831855f;
     return (s32)(v * 32768.0f / 6.2831855f) & 0x7FFF;
 }
 
-s32 func_00315D48(f32 x) {
-    f32 v = func_00315788(x);
+s32 math_radians_to_angle12_00315D48(f32 x) {
+    f32 v = math_wrap_angle_00315788(x);
     if (v < 0.0f) v += 6.2831855f;
     return (s32)(v * 4096.0f / 6.2831855f) & 0xFFF;
 }
 
-f32 func_00315DB8(s32 a) {
-    return func_00315788((a & 0x7FFF) * 6.2831855f * 0.000030517578f);
+f32 math_angle15_to_radians_00315DB8(s32 a) {
+    return math_wrap_angle_00315788((a & 0x7FFF) * 6.2831855f * 0.000030517578f);
 }
 
-f32 func_00315DF8(s32 a) {
-    return func_00315788((a & 0xFFF) * 6.2831855f * 0.00024414062f);
+f32 math_angle12_to_radians_00315DF8(s32 a) {
+    return math_wrap_angle_00315788((a & 0xFFF) * 6.2831855f * 0.00024414062f);
 }
 
-void func_00315E38(f32 *a) {
+void math_matrix_identity_00315E38(f32 *a) {
     f32 one = 1.0f;
     s32 i, j;
     for (i = 0; i < 4; i++)
@@ -1408,7 +1408,7 @@ void func_00315E38(f32 *a) {
     for (j = 3; j >= 0; j--) a[j * 5] = one;
 }
 
-void func_00315EB8(f32 *m) {
+void math_matrix_transpose_00315EB8(f32 *m) {
     f32 tmp[4][4];
     s32 i, j;
     for (i = 0; i < 4; i++) {
@@ -1423,52 +1423,52 @@ void func_00315EB8(f32 *m) {
     }
 }
 
-void func_00315F60(f32 *m, s32 a) {
+void math_matrix_rotate_z_00315F60(f32 *m, s32 a) {
     f32 x;
     f32 s;
     f32 c;
     x = a;
-    s = func_0032C1C8(x);
-    c = func_0032BE50(x);
-    func_00315E38(m);
+    s = sinf(x);
+    c = cosf(x);
+    math_matrix_identity_00315E38(m);
     m[0] = c;
     m[1] = -s;
     m[4] = s;
     m[5] = c;
-    func_00315EB8(m);
+    math_matrix_transpose_00315EB8(m);
 }
 
-void func_00315FD0(f32 *m, s32 a) {
+void math_matrix_rotate_y_00315FD0(f32 *m, s32 a) {
     f32 x;
     f32 s;
     f32 c;
     x = a;
-    s = func_0032C1C8(x);
-    c = func_0032BE50(x);
-    func_00315E38(m);
+    s = sinf(x);
+    c = cosf(x);
+    math_matrix_identity_00315E38(m);
     m[0] = c;
     m[8] = -s;
     m[2] = s;
     m[10] = c;
-    func_00315EB8(m);
+    math_matrix_transpose_00315EB8(m);
 }
 
-void func_00316040(f32 *m, s32 a) {
+void math_matrix_rotate_x_00316040(f32 *m, s32 a) {
     f32 x;
     f32 s;
     f32 c;
     x = a;
-    s = func_0032C1C8(x);
-    c = func_0032BE50(x);
-    func_00315E38(m);
+    s = sinf(x);
+    c = cosf(x);
+    math_matrix_identity_00315E38(m);
     m[5] = c;
     m[6] = -s;
     m[9] = s;
     m[10] = c;
-    func_00315EB8(m);
+    math_matrix_transpose_00315EB8(m);
 }
 
-void func_003160B0(s32 a, f32 *m, f32 *v) {
+void math_matrix_transform_vector_003160B0(s32 a, f32 *m, f32 *v) {
     f32 out[4];
     f32 x = v[0], y = v[1], z = v[2], w = v[3];
     s32 i;
@@ -1477,7 +1477,7 @@ void func_003160B0(s32 a, f32 *m, f32 *v) {
     }
 }
 
-void func_00316118(s32 unused, f32 (*b)[4], f32 (*a)[4]) {
+void math_matrix_multiply_00316118(s32 unused, f32 (*b)[4], f32 (*a)[4]) {
     f32 tmp[4][4];
     s32 i;
     s32 j;
@@ -1489,11 +1489,11 @@ void func_00316118(s32 unused, f32 (*b)[4], f32 (*a)[4]) {
     }
 }
 
-void func_003161A8(s32 a, f32 len, f32 yaw, f32 pitch) {
+void math_polar_to_vector_003161A8(s32 a, f32 len, f32 yaw, f32 pitch) {
     f32 *out = (f32 *)a;
     f32 p;
 
-    p = func_00315788(pitch);
+    p = math_wrap_angle_00315788(pitch);
     if (p > 1.5707964f) {
         yaw += 3.1415927f;
         p = 3.1415927f - p;
@@ -1502,12 +1502,12 @@ void func_003161A8(s32 a, f32 len, f32 yaw, f32 pitch) {
         yaw += 3.1415927f;
         p += 3.1415927f;
     }
-    yaw = func_00315788(yaw);
-    out[1] = func_00315668(p) * len;
+    yaw = math_wrap_angle_00315788(yaw);
+    out[1] = math_sin_00315668(p) * len;
     out[3] = 1.0f;
-    len *= func_00315688(p);
-    out[0] = func_00315688(yaw) * len;
-    out[2] = func_00315668(yaw) * len;
+    len *= math_cos_00315688(p);
+    out[0] = math_cos_00315688(yaw) * len;
+    out[2] = math_sin_00315668(yaw) * len;
 }
 
 static inline void Vu0Blend_003162A0(f32 *d, f32 *w, f32 *m) {
@@ -1517,7 +1517,7 @@ static inline void Vu0BlendNorm_003162A0(f32 *d, f32 *w, f32 *m) {
     __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf1, 0x0(%2)\n\tlqc2 $vf2, 0x10(%2)\n\tlqc2 $vf3, 0x20(%2)\n\t.word 0x4BE409BC\n\t.word 0x4BE410BD\n\t.word 0x4BE4194A\n\t.word 0x4BE529AA\n\t.word 0x4B063181\n\t.word 0x4B063182\n\t.word 0x4A6603BE\n\tvwaitq\n\t.word 0x4BC0299C\n\t.word 0x4A200180\n\tsqc2 $vf6, 0x0(%0)" : : "r"(d), "r"(w), "r"(m) : "memory");
 }
 
-void func_003162A0(f32 *out, f32 (*p)[4], s32 n, s32 flag, f32 t) {
+void math_bezier_eval_003162A0(f32 *out, f32 (*p)[4], s32 n, s32 flag, f32 t) {
     f32 w[4];
     f32 h, u, x;
     f32 (*q)[4];
@@ -1556,7 +1556,7 @@ void func_003162A0(f32 *out, f32 (*p)[4], s32 n, s32 flag, f32 t) {
             out[1] = p[1][1] - p[0][1];
             out[2] = p[1][2] - p[0][2];
             out[3] = 0;
-            ((void (*)(f32 *))func_00315718)(out);
+            ((void (*)(f32 *))math_vec_normalize_in_place_00315718)(out);
             out[3] = 1.0f;
             return;
         }
@@ -1597,12 +1597,12 @@ void func_003162A0(f32 *out, f32 (*p)[4], s32 n, s32 flag, f32 t) {
     }
 }
 
-void func_003165D0(s32 arg0, s32 arg1, s32 arg2, f32 x) {
-    func_003162A0(arg0, arg1, arg2, 1, x);
+void math_bezier_eval_flag1_003165D0(s32 arg0, s32 arg1, s32 arg2, f32 x) {
+    math_bezier_eval_003162A0(arg0, arg1, arg2, 1, x);
 }
 
-void func_003165D8(s32 arg0, s32 arg1, s32 arg2, f32 x) {
-    func_003162A0(arg0, arg1, arg2, 0, x);
+void math_bezier_eval_flag0_003165D8(s32 arg0, s32 arg1, s32 arg2, f32 x) {
+    math_bezier_eval_003162A0(arg0, arg1, arg2, 0, x);
 }
 
 static inline void Vu0Blend_003165E0(f32 *d, f32 *w, f32 *m) {
@@ -1612,7 +1612,7 @@ static inline void Vu0BlendNorm_003165E0(f32 *d, f32 *w, f32 *m) {
     __asm__ volatile("lqc2 $vf5, 0x0(%1)\n\tlqc2 $vf1, 0x0(%2)\n\tlqc2 $vf2, 0x10(%2)\n\tlqc2 $vf3, 0x20(%2)\n\tlqc2 $vf4, 0x30(%2)\n\t.word 0x4BE509BC\n\t.word 0x4BE510BD\n\t.word 0x4BE518BE\n\t.word 0x4BE5218B\n\t.word 0x4BE631EA\n\t.word 0x4B0739C1\n\t.word 0x4B0739C2\n\t.word 0x4A6703BE\n\tvwaitq\n\t.word 0x4BC031DC\n\t.word 0x4A2001C0\n\tsqc2 $vf7, 0x0(%0)" : : "r"(d), "r"(w), "r"(m) : "memory");
 }
 
-void func_003165E0(s32 a0, s32 a1, s32 n, s32 flag, f32 t) {
+void math_spline_eval_003165E0(s32 a0, s32 a1, s32 n, s32 flag, f32 t) {
     f32 (*p)[4] = (f32 (*)[4])a1;
     f32 w[4];
     f32 h, u, x;
@@ -1625,7 +1625,7 @@ void func_003165E0(s32 a0, s32 a1, s32 n, s32 flag, f32 t) {
 
     if (n < 4) {
         if (n < 0) goto many;
-        func_003162A0((f32 *)a0, p, n, flag, x);
+        math_bezier_eval_003162A0((f32 *)a0, p, n, flag, x);
         return;
     }
 many:
@@ -1673,19 +1673,19 @@ many:
     }
 }
 
-void func_00316898(s32 arg0, s32 arg1, s32 arg2, f32 x) {
-    func_003165E0(arg0, arg1, arg2, 1, x);
+void math_spline_eval_flag1_00316898(s32 arg0, s32 arg1, s32 arg2, f32 x) {
+    math_spline_eval_003165E0(arg0, arg1, arg2, 1, x);
 }
 
-void func_003168A0(s32 arg0, s32 arg1, s32 arg2, f32 x) {
-    func_003165E0(arg0, arg1, arg2, 0, x);
+void math_spline_eval_flag0_003168A0(s32 arg0, s32 arg1, s32 arg2, f32 x) {
+    math_spline_eval_003165E0(arg0, arg1, arg2, 0, x);
 }
 
 static inline f32 func_003168A8_area(f32 px, f32 pz, f32 qx, f32 qz, f32 rx, f32 rz) {
     return px * qz + qx * rz + rx * pz - px * rz - qx * pz - rx * qz;
 }
 
-s32 func_003168A8(f32 *a, f32 *b, f32 *c, f32 *d) {
+s32 math_segments_intersect_xz_003168A8(f32 *a, f32 *b, f32 *c, f32 *d) {
     f32 d2;
     f32 cx;
     f32 dx;
@@ -1716,7 +1716,7 @@ s32 func_003168A8(f32 *a, f32 *b, f32 *c, f32 *d) {
     return 0;
 }
 
-f32 func_00316990(f32 *a, f32 *b, f32 *c, f32 *d) {
+f32 math_segments_height_gap_xz_00316990(f32 *a, f32 *b, f32 *c, f32 *d) {
     f32 ax = a[0];
     f32 az = a[2];
     f32 cx = c[0];
@@ -1754,8 +1754,8 @@ f32 func_00316990(f32 *a, f32 *b, f32 *c, f32 *d) {
     return ret;
 }
 
-f32 func_00316A78(f32 x) {
-    f32 v = func_00315788(x) * 57.295776f;
+f32 math_radians_to_degrees_360_00316A78(f32 x) {
+    f32 v = math_wrap_angle_00315788(x) * 57.295776f;
 
     while (v > 360.0f) {
         v -= 360.0f;
@@ -1766,11 +1766,11 @@ f32 func_00316A78(f32 x) {
     return v;
 }
 
-f32 func_00316B10(f32 a) {
-    return func_00315788(a * 0.017453292f);
+f32 math_degrees_to_radians_00316B10(f32 a) {
+    return math_wrap_angle_00315788(a * 0.017453292f);
 }
 
-void func_00316B38(f32 *m, f32 *q) {
+void math_quaternion_to_matrix_00316B38(f32 *m, f32 *q) {
     f32 x, y, z, w;
     f32 xx, yy, zz, ww;
     f32 wx, xy, yz, zw;
@@ -1808,7 +1808,7 @@ void func_00316B38(f32 *m, f32 *q) {
 }
 
 /* quaternion slerp; t only gets clamped, the weight u stays 0 as in the original */
-void func_00316BE8(f32 *out, f32 *a, f32 *b, f32 t) {
+void math_quaternion_slerp_00316BE8(f32 *out, f32 *a, f32 *b, f32 t) {
     f32 va[4];
     f32 vb[4];
     f32 len;
@@ -1843,19 +1843,19 @@ void func_00316BE8(f32 *out, f32 *a, f32 *b, f32 t) {
     for (i = 0; i < 4; i++) {
         vb[i] = b[i] / len;
     }
-    theta = func_0032CBA8(va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2] + va[3] * vb[3]);
-    s = func_0032C1C8(theta);
+    theta = acosf(va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2] + va[3] * vb[3]);
+    s = sinf(theta);
     if (s == 0.0f) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        r = a[i] * func_0032C1C8(theta * (1.0f - u)) / s;
-        r += b[i] * func_0032C1C8(theta * u) / s;
+        r = a[i] * sinf(theta * (1.0f - u)) / s;
+        r += b[i] * sinf(theta * u) / s;
         out[i] = r;
     }
 }
 
-f32 func_00316E90(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz, f32 cx, f32 cy, f32 cz) {
+f32 math_triangle_normal_or_area_00316E90(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz, f32 cx, f32 cy, f32 cz) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     f32 c[4] __attribute__((aligned(16)));
@@ -1880,8 +1880,8 @@ f32 func_00316E90(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz, f32 cx, f32 cy
     return 0.0f;
 }
 
-extern void func_002BDBC0(u8 *, u8 *, u8 *, u8 *);
-f32 func_00316F38(f32 *a, f32 *b, f32 *c) {
+extern void mat_rot_trans_yxz_002BDBC0(u8 *, u8 *, u8 *, u8 *);
+f32 math_point_segment_distance_00316F38(f32 *a, f32 *b, f32 *c) {
     f32 v[4] __attribute__((aligned(16)));
     __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\tlqc2 $vf6, 0x0(%3)\n\t.word 0x4BC531EC /* vsub.xyz $vf7, $vf6, $vf5 */\n\t.word 0x4BC42A2C /* vsub.xyz $vf8, $vf5, $vf4 */\n\t.word 0x4BC73A6A /* vmul.xyz $vf9, $vf7, $vf7 */\n\t.word 0x4B094A41 /* vaddy.x $vf9, $vf9, $vf9y */\n\t.word 0x4B094A42 /* vaddz.x $vf9, $vf9, $vf9z */\n\tsqc2 $vf9, 0x0(%0)" : : "r"(v), "r"(a), "r"(b), "r"(c) : "memory");
     if (0.0f <= v[0]) {
@@ -1891,18 +1891,18 @@ f32 func_00316F38(f32 *a, f32 *b, f32 *c) {
     return 0.0f;
 }
 
-f32 func_00316FB0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
+f32 math_signed_area_2d_00316FB0(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
     return a * d + c * f + e * b - a * f - c * b - e * d;
 }
 
-s32 func_00316FE0(void) {
+s32 tk_snd_get_voice_position_raw_00316FE0(void) {
     return D_005B4960;
 }
 
-s32 func_00316FF0(void) {
+s32 tk_snd_get_voice_time_00316FF0(void) {
     f32 x = D_005B4960;
 
-    if (func_0031C720() == 0) {
+    if (tk_sys_get_video_mode_0031C720() == 0) {
         return 0;
     }
     if (x < 0.0f) {
@@ -1917,53 +1917,53 @@ s32 func_00316FF0(void) {
     return x;
 }
 
-u8 *func_003170C0(void) {
+u8 *tk_snd_get_subtitle_name_timed_003170C0(void) {
     if (D_005B4AE4 > 0) D_005B4AE4--;
     else { D_005B4AE4 = 0;
     D_005B4AF0[0] = 0;
     } return D_005B4AF0;
 }
 
-void *func_003170F0(void) {
+void *tk_snd_get_voice_name_003170F0(void) {
     return &D_005B4B10;
 }
 
-void func_00317100(void *a) {
+void tk_str_to_upper_00317100(void *a) {
     s8 *s = a;
     s32 c;
     while ((c = *s) != 0) { if ((u32)(c - 0x61) < 26) { c &= 0xDF; *s = c; } s++; }
 }
 
-void func_00317138(void) {
+void tk_snd_clear_frame_flag_00317138(void) {
     D_005B4AE0 = 0;
 }
 
-s32 func_00317148(void) {
+s32 tk_snd_get_flag_005b4ae0_00317148(void) {
     return D_005B4AE0;
 }
 
-s32 func_00317158(void) {
+s32 tk_snd_get_flag_005b4ae1_00317158(void) {
     return D_005B4AE1;
 }
 
-void func_00317168(s32 arg0) {
+void tk_snd_set_flag_005b4add_00317168(s32 arg0) {
     D_005B4ADD = arg0 != 0;
 }
 
-void func_00317178(void) {
-    func_00253128();
+void tk_snd_check_deferred_stop_00317178(void) {
+    snd_cmd_flush_00253128();
     if (D_005B4AE3) return;
     if (!D_00473A58) return;
-    if (!func_0031AD68()) return;
-    if (func_00131748(1)) return;
+    if (!tk_dbg_is_253660_negative_0031AD68()) return;
+    if (tk_file_sync_00131748(1)) return;
     D_00473A58 = 0;
     D_005B4AE3 = 1;
-    func_001320F8();
-    func_00176538(1);
+    TkInitWaveInfoHdd();
+    hdd_set_error_flag_00176538(1);
 }
 
-void func_00317208(void) {
-    func_00317178();
+void tk_snd_advance_status_frame_00317208(void) {
+    tk_snd_check_deferred_stop_00317178();
     D_005B4AD0[0] = D_005B4AD0[1];
     D_005B4AC0[0] = D_005B4AC0[1];
     D_005B4AB0[0] = D_005B4AB0[1];
@@ -1972,89 +1972,89 @@ void func_00317208(void) {
     D_005B4AB0[1] = 0;
 }
 
-s32 func_00317260(void) {
-    s32 r = ((s32 (*)(s32))func_002556A0)(0);
+s32 tk_snd_poll_sqs_status_00317260(void) {
+    s32 r = ((s32 (*)(s32))snd_get_D54F094_002556A0)(0);
     D_005B4AC0[1] |= r;
     return D_005B4AC0[0] | D_005B4AC0[1];
 }
 
-s32 func_00317298(s32 a) {
-    return ((s32 (*)(s32))func_00254148)(a);
+s32 tk_snd_call_254148_00317298(s32 a) {
+    return ((s32 (*)(s32))snd_poll_voice_mask_rpc9_00254148)(a);
 }
 
-void func_003172B8(void) {
-    ((s32 (*)(void))func_002547F0)();
+void tk_snd_call_2547f0_003172B8(void) {
+    ((s32 (*)(void))snd_poll_voice_mask_rpc10_002547F0)();
 }
 
-void func_003172D8(void) {
-    ((s32 (*)(void))func_00254508)();
+void tk_snd_call_254508_003172D8(void) {
+    ((s32 (*)(void))snd_rpc_0F_get_00254508)();
 }
 
-s32 func_003172F8(void) {
+s32 tk_snd_get_flag_005b4958_003172F8(void) {
     return D_005B4958;
 }
 
-s32 func_00317308(void) {
+s32 tk_snd_get_read_status_00317308(void) {
     return D_005B495C;
 }
 
-s32 func_00317318(s32 a) {
+s32 tk_snd_poll_status_wait_00317318(s32 a) {
     s32 r;
-    while (1) { r = ((s32 (*)(s32))func_002534E0)(0);
+    while (1) { r = ((s32 (*)(s32))snd_sync_commands_002534E0)(0);
     D_005B4AB0[1] |= r;
     r = D_005B4AB0[0] | D_005B4AB0[1];
     if (!a || !r) break;
-    func_00315440(0);
-    func_00317208();
+    ffx_wait_vsync_00315440(0);
+    tk_snd_advance_status_frame_00317208();
     } return r;
 }
 
-void func_00317388(void) {
-    func_0033ED50(D_0048BF80, D_005B495C);
-    func_0033ED50(D_0048BF98, func_00317318(0));
-    func_0033ED50(D_0048BFC0, D_005B494C);
-    func_0033ED50(D_0048BFE8, D_005B4950);
-    func_0033ED50(D_0048C010, D_005B4948);
-    func_0033ED50(D_0048C030, D_005B4958);
+void tk_snd_print_status_00317388(void) {
+    printf(D_0048BF80, D_005B495C);
+    printf(D_0048BF98, tk_snd_poll_status_wait_00317318(0));
+    printf(D_0048BFC0, D_005B494C);
+    printf(D_0048BFE8, D_005B4950);
+    printf(D_0048C010, D_005B4948);
+    printf(D_0048C030, D_005B4958);
 }
 
-s32 func_00317420(void) {
-    s32 r = ((s32 (*)(s32))func_002548A8)(0);
+s32 tk_snd_poll_standby_status_00317420(void) {
+    s32 r = ((s32 (*)(s32))snd_get_D54F098_002548A8)(0);
     D_005B4AD0[1] |= r;
     return D_005B4AD0[0] | D_005B4AD0[1];
 }
 
-void func_00317458(s32 a) {
-    func_00254D58(a);
+void tk_snd_start_254d58_00317458(s32 a) {
+    snd_cmd_3B_flush_00254D58(a);
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
 }
 
-void func_00317498(s32 a) {
+void tk_snd_set_output_mode_00317498(s32 a) {
     a = a < 0 ? 0 : a < 3 ? a : 2;
-    func_002536E8(a);
+    snd_cmd_set_output_mode_002536E8(a);
     D_005B4ADE = a;
 }
 
-s32 func_003174E8(void) {
+s32 tk_snd_get_output_mode_003174E8(void) {
     return D_005B4ADE;
 }
 
-void func_003174F8(s32 a) {
+void tk_snd_set_sound_type_003174F8(s32 a) {
     a = a < 0 ? 0 : a < 2 ? a : 1;
-    func_0033ED50(D_0048C050, a);
+    printf(D_0048C050, a);
     D_005B4ADF = a;
 }
 
-s32 func_00317550(void) {
+s32 tk_snd_get_sound_type_00317550(void) {
     return D_005B4ADF;
 }
 
-void func_00317560(s32 arg0) {
+void tk_snd_set_flag_005b4adc_00317560(s32 arg0) {
     D_005B4ADC = arg0;
 }
 
-void func_00317570(void) {
+void tk_snd_clear_fade_queue_00317570(void) {
     s32 i;
     D_005B4AA8 = 0;
     for (i = 0; i < 17; i++) { D_005B4A20[i * 4 + 1] = 0;
@@ -2063,19 +2063,19 @@ void func_00317570(void) {
 }
 
 typedef struct { s16 a, b; s32 c; } Ent4A20;
-void func_003175B0(s32 a, s32 b) {
+void tk_snd_queue_music_clear_003175B0(s32 a, s32 b) {
  ((Ent4A20 *)D_005B4A20)[D_005B4AA8].a = a; ((Ent4A20 *)D_005B4A20)[D_005B4AA8].b = b + 2;
- ((s32 (*)(char *, s32, s32, s32))func_0033ED50)(D_0048C068, D_005B4AA8, a, b);
+ ((s32 (*)(char *, s32, s32, s32))printf)(D_0048C068, D_005B4AA8, a, b);
  D_005B4AA8++;
 }
 
 typedef struct { s16 a, b; s32 c; } Ent_317618; extern Ent_317618 T_317618[] __asm__("D_005B4A20");
-s32 func_00317618(s32 a, s32 b) {
+s32 tk_snd_queue_sep_clear_00317618(s32 a, s32 b) {
  s32 i = D_005B4AA8;
  T_317618[i].a = -1;
  T_317618[i].b = b + 2;
  T_317618[i].c = a;
- { s32 r = ((s32 (*)(u8 *, s32, s32, s32))func_0033ED50)(D_0048C088, i, a, b);
+ { s32 r = ((s32 (*)(u8 *, s32, s32, s32))printf)(D_0048C088, i, a, b);
  D_005B4AA8++;
  return r; }
 }
@@ -2086,7 +2086,7 @@ typedef struct {
     s32 handle;
 } Entry317688;
 
-void func_00317688(s32 a, s32 b) {
+void tk_snd_process_clear_queue_00317688(s32 a, s32 b) {
     s32 i;
     s32 n;
     Entry317688 *e;
@@ -2097,8 +2097,8 @@ void func_00317688(s32 a, s32 b) {
         if (a == -1 && e->handle == b) e->timer = 0;
         if (e->timer > 0) {
             if (--e->timer <= 0) {
-                if (e->id < 0) func_003199A8(e->handle);
-                else func_0031A788(e->id);
+                if (e->id < 0) tk_snd_stop_se_003199A8(e->handle);
+                else tk_snd_music_stop_0031A788(e->id);
             }
         }
     }
@@ -2117,31 +2117,31 @@ void func_00317688(s32 a, s32 b) {
     }
 }
 
-void func_003177F8(s32 arg0) {
-    func_00317688(0, arg0);
+void tk_snd_cancel_music_clear_003177F8(s32 arg0) {
+    tk_snd_process_clear_queue_00317688(0, arg0);
 }
 
-void func_00317808(s32 arg0) {
-    func_00317688(-1, arg0);
+void tk_snd_cancel_sep_clear_00317808(s32 arg0) {
+    tk_snd_process_clear_queue_00317688(-1, arg0);
 }
 
-void func_00317818(void) {
+void tk_snd_reset_current_music_00317818(void) {
     s32 i;
     for (i = 0; i < 1; i++) (&D_005B4A18)[i] = -1;
 }
 
-void func_00317850(s32 a) {
+void tk_snd_remove_current_music_00317850(s32 a) {
     s32 i;
     for (i = 0; i < 1; i++) if ((&D_005B4A18)[i] == a) (&D_005B4A18)[i] = -1;
 }
 
-s32 func_00317880(void) {
+s32 tk_snd_get_current_music_00317880(void) {
     return D_005B4A18;
 }
 
 /* .set nomove: only steering, to keep daddu for register moves as in the original */
 __asm__(".set nomove");
-void func_00317890(s32 v) {
+void tk_snd_add_current_music_00317890(s32 v) {
     s32 found = -1;
     s32 i = 0;
     do {
@@ -2155,64 +2155,64 @@ void func_00317890(s32 v) {
 }
 __asm__(".set move");
 
-void func_003178E8(void) {
+void tk_snd_clear_table_005b49d8_003178E8(void) {
     s32 v = -1;
     s32 i;
     for (i = 15; i >= 0; i--) D_005B49D8[i] = v;
 }
 
-void func_00317928(s32 i, s32 v) {
+void tk_snd_set_table_005b49d8_00317928(s32 i, s32 v) {
     if (i < 16) D_005B49D8[i] = v;
 }
 
-s32 func_00317950(s32 arg0) {
+s32 tk_snd_set_project_base_00317950(s32 arg0) {
     s32 r;
-    func_0033ED50(D_0048C0A8, arg0);
-    r = func_002556B0(arg0);
+    printf(D_0048C0A8, arg0);
+    r = snd_rpc_02_name_get_002556B0(arg0);
     return r;
 }
 
-void func_00317988(s32 arg0) {
-    func_00255C60(arg0);
+void tk_snd_call_255c60_00317988(s32 arg0) {
+    snd_cmd_05_00255C60(arg0);
 }
 
-s32 func_00317990(void) {
+s32 tk_snd_init_00317990(void) {
     s32 i;
-    s32 r = func_00255CB8(D_0048CEA1);
-    func_00317560(0);
-    func_00317498(0);
-    func_003174F8(1);
+    s32 r = snd_rpc_init_00255CB8(D_0048CEA1);
+    tk_snd_set_flag_005b4adc_00317560(0);
+    tk_snd_set_output_mode_00317498(0);
+    tk_snd_set_sound_type_003174F8(1);
     D_005B4960 = 0;
-    func_00317950((s32)D_0048C0C0);
-    func_00255C60(0);
+    tk_snd_set_project_base_00317950((s32)D_0048C0C0);
+    snd_cmd_05_00255C60(0);
     D_005B4AE3 = 0;
     D_005B4AF0[0] = 0;
     D_005B4B10[0] = 0;
     D_005B4994 = 0;
     for (i = 15; i >= 0; i--) ((s32 *)D_005B4998)[i] = 0;
-    func_00317168(0);
+    tk_snd_set_flag_005b4add_00317168(0);
     return r;
 }
 
-void func_00317A50(s32 arg0) {
+void tk_snd_set_value_005b498c_00317A50(s32 arg0) {
     D_005B498C = arg0;
 }
 
-void func_00317A60(s32 arg0) {
+void tk_snd_set_foot_table_00317A60(s32 arg0) {
     D_005B4990 = arg0;
 }
 
-s32 func_00317A70(void) {
+s32 tk_snd_get_status_005b4950_00317A70(void) {
     return D_005B4950;
 }
 
-s32 func_00317A80(void) {
+s32 tk_snd_get_status_005b494c_00317A80(void) {
     return D_005B494C;
 }
 
 typedef struct { s32 a; s32 b; } S_317A90; extern S_317A90 G_317A90 __asm__("D_005B4AB0");
-s32 func_00317A90(s32 unused) {
- s32 r = ((s32 (*)(void))func_002534E0)();
+s32 tk_snd_poll_read_status_now_00317A90(s32 unused) {
+ s32 r = ((s32 (*)(void))snd_sync_commands_002534E0)();
  D_005B495C |= r;
  G_317A90.b |= r;
  return r;
@@ -2220,90 +2220,90 @@ s32 func_00317A90(s32 unused) {
 
 extern s32 func_00253498_r(s32) __asm__("func_00253498");
 
-void func_00317AD8(void) {
-    s32 x = func_00317420();
-    s32 y = func_00317260();
+void tk_snd_collect_status_00317AD8(void) {
+    s32 x = tk_snd_poll_standby_status_00317420();
+    s32 y = tk_snd_poll_sqs_status_00317260();
 
-    D_005B495C |= func_00317318(0);
+    D_005B495C |= tk_snd_poll_status_wait_00317318(0);
     D_005B494C |= y;
     D_005B4950 |= x;
     D_005B4948 |= D_005B4950 | D_005B494C;
     D_005B4958 |= func_00253498_r(0);
 }
 
-void func_00317B80(void) {
-    if (func_003151E8()) { func_00317208();
+void tk_snd_update_status_00317B80(void) {
+    if (ffx_get_flag_005b2c64_003151E8()) { tk_snd_advance_status_frame_00317208();
     D_005B495C = 0;
     D_005B494C = 0;
     D_005B4950 = 0;
     D_005B4948 = 0;
     D_005B4958 = 0;
-    func_00317AD8();
-    func_003151C8();
+    tk_snd_collect_status_00317AD8();
+    ffx_clear_flag_005b2c64_003151C8();
     };
 }
 
-void func_00317BE0(void) {
-    func_00317688(1, 0);
-    func_00317B80();
+void tk_snd_frame_update_00317BE0(void) {
+    tk_snd_process_clear_queue_00317688(1, 0);
+    tk_snd_update_status_00317B80();
 }
 
-void func_00317C00(void) {
-    if (func_003151E8()) { func_00317688(1, 0);
-    func_00317BE0();
+void tk_snd_frame_update_if_pending_00317C00(void) {
+    if (ffx_get_flag_005b2c64_003151E8()) { tk_snd_process_clear_queue_00317688(1, 0);
+    tk_snd_frame_update_00317BE0();
     };
 }
 
-extern s32 func_00315280(void);
-s32 func_00317C38(s32 a) { s32 r = func_00315280(); if (!a) return r; if (a != r) { ((void (*)(void))func_003151D8)(); func_00317B80(); } return r; }
+extern s32 ffx_get_vsync_count_00315280(void);
+s32 tk_snd_sync_to_vsync_00317C38(s32 a) { s32 r = ffx_get_vsync_count_00315280(); if (!a) return r; if (a != r) { ((void (*)(void))ffx_set_flag_005b2c64_003151D8)(); tk_snd_update_status_00317B80(); } return r; }
 
-s32 func_00317C88(void) {
+s32 tk_snd_is_busy_and_update_00317C88(void) {
     s32 a = D_005B495C | D_005B4958;
     s32 b = D_005B4954 | D_005B4948;
     s32 r = (a | b) != 0;
-    func_00317B80();
+    tk_snd_update_status_00317B80();
     return r;
 }
 
-s32 func_00317CE0(void) {
+s32 tk_snd_is_busy_00317CE0(void) {
     s32 a = D_005B495C | D_005B4958;
     s32 b = D_005B4954 | D_005B4948;
     return (a | b) != 0;
 }
 
-s32 func_00317D18(void) {
-    return ((s32 (*)(void))func_00317CE0)();
+s32 tk_snd_is_busy_wrapper_00317D18(void) {
+    return ((s32 (*)(void))tk_snd_is_busy_00317CE0)();
 }
 
-s32 func_00317D38(void) {
-    return ((s32 (*)(void))func_00317C88)();
+s32 tk_snd_is_busy_update_wrapper_00317D38(void) {
+    return ((s32 (*)(void))tk_snd_is_busy_and_update_00317C88)();
 }
 
-s32 func_00317D58(void) {
+s32 tk_snd_is_reading_00317D58(void) {
     return D_005B495C != 0;
 }
 
-s32 func_00317D68(void) {
+s32 tk_snd_has_status_005b4948_00317D68(void) {
     return D_005B4948 != 0;
 }
 
-s32 func_00317D78(void) {
+s32 tk_snd_has_status_005b494c_00317D78(void) {
     return D_005B494C != 0;
 }
 
-s32 func_00317D88(void) {
+s32 tk_snd_has_status_005b4950_00317D88(void) {
     return D_005B4950 != 0;
 }
 
-s32 func_00317D98(void) {
+s32 tk_snd_has_voice_request_00317D98(void) {
     return D_005B4954 != 0;
 }
 
-void func_00317DA8(s32 arg0) {
+void tk_snd_set_voice_request_00317DA8(s32 arg0) {
     D_005B4954 = arg0;
 }
 
-void func_00317DB8(s32 arg0) {
+void tk_snd_set_value_005b4988_00317DB8(s32 arg0) {
     D_005B4988 = arg0;
 }
 
@@ -2348,7 +2348,7 @@ static inline s32 clampC_00317DC8(s32 x) {
     return x < 0 ? 0 : (x < 4 ? x : 3);
 }
 
-s32 *func_00317DC8(u32 kind, s32 b, s32 c) {
+s32 *tk_snd_get_handle_slot_00317DC8(u32 kind, s32 b, s32 c) {
     s32 *p;
     b = b < 0 ? 0 : (b < 16 ? b : 15);
     switch (kind) {
@@ -2432,7 +2432,7 @@ s32 *func_00317DC8(u32 kind, s32 b, s32 c) {
     return p;
 }
 
-s32 *func_00317DC8(u32 kind, s32 b, s32 c);
+s32 *tk_snd_get_handle_slot_00317DC8(u32 kind, s32 b, s32 c);
 
 static inline s32 max_00318320(s32 kind) {
     s32 r;
@@ -2448,7 +2448,7 @@ static inline s32 max_00318320(s32 kind) {
     return r;
 }
 
-void func_00318320(void) {
+void tk_snd_clear_handle_tables_00318320(void) {
     s32 i;
     s32 j;
     s32 k;
@@ -2460,16 +2460,16 @@ void func_00318320(void) {
         n = max_00318320(i);
         for (j = 0; j < 0x10; j++) {
             for (k = 0; k <= n; k++) {
-                p = func_00317DC8(i, j, k);
+                p = tk_snd_get_handle_slot_00317DC8(i, j, k);
                 if (*p != 0) *p = 0;
             }
         }
     }
 }
 
-extern void func_00318320(void);
-void func_00318428(void) {
-    ((void (*)(s32))func_00318320)(1);
+extern void tk_snd_clear_handle_tables_00318320(void);
+void tk_snd_reset_handles_full_00318428(void) {
+    ((void (*)(s32))tk_snd_clear_handle_tables_00318320)(1);
     D_005B4968 = 0;
     *(u32 *)&D_005B4970 = 0xFFFFFFFF;
     *(u32 *)&D_005B4978 = 0xFFFFFFFF;
@@ -2478,9 +2478,9 @@ void func_00318428(void) {
     D_005B4990 = 0;
 }
 
-extern void func_00318320(void);
-void func_00318480(void) {
-    ((void (*)(s32))func_00318320)(0);
+extern void tk_snd_clear_handle_tables_00318320(void);
+void tk_snd_reset_handles_00318480(void) {
+    ((void (*)(s32))tk_snd_clear_handle_tables_00318320)(0);
     D_005B4968 = 0;
     *(u32 *)&D_005B4970 = 0xFFFFFFFF;
     *(u32 *)&D_005B4978 = 0xFFFFFFFF;
@@ -2489,21 +2489,21 @@ void func_00318480(void) {
     D_005B4990 = 0;
 }
 
-void func_003184D8(void) {
+void tk_snd_clear_kick_masks_003184D8(void) {
     D_005B4968 = 0;
     D_005B4970 = 0;
     D_005B4978 = 0;
     D_005B4980 = 0;
 }
 
-void func_00318500(void) {
+void tk_snd_clear_kick_mask0_00318500(void) {
     D_005B4968 = 0;
     *(u32 *)&D_005B4970 = 0xFFFFFFFF;
     *(u32 *)&D_005B4978 = 0xFFFFFFFF;
     *(u32 *)&D_005B4980 = 0xFFFFFFFF;
 }
 
-void func_00318530(void) {
+void tk_snd_save_kick_masks_00318530(void) {
     s32 a = D_005B4968, b = D_005B4970, c = D_005B4978, d = D_005B4980;
     (&D_005B4968)[1] = a;
     (&D_005B4970)[1] = b;
@@ -2511,67 +2511,67 @@ void func_00318530(void) {
     (&D_005B4980)[1] = d;
 }
 
-void func_00318578(void) {
+void tk_snd_restore_kick_masks_00318578(void) {
     D_005B4968 = (&D_005B4968)[1];
     D_005B4970 = (&D_005B4970)[1];
     D_005B4978 = (&D_005B4978)[1];
     D_005B4980 = (&D_005B4980)[1];
 }
 
-void func_003185C0(s32 n, s32 on) {
+void tk_snd_set_kick_mask0_bit_003185C0(s32 n, s32 on) {
     s32 m = 1 << n;
     if (on) *(s32 *)&D_005B4968 |= m;
     else *(s32 *)&D_005B4968 &= ~m;
 }
 
-void func_003185F8(s32 bit, s32 on) {
+void tk_snd_set_kick_mask1_bit_003185F8(s32 bit, s32 on) {
     s32 m = 1 << bit;
     if (on) D_005B4970 |= m;
     else D_005B4970 &= ~m;
-    func_0033ED50(D_0048C1D8, D_005B4970);
+    printf(D_0048C1D8, D_005B4970);
 }
 
-s32 func_00318638(void) {
+s32 tk_snd_get_kick_mask1_00318638(void) {
     return D_005B4970;
 }
 
-s32 func_00318648(void) {
+s32 tk_snd_get_kick_mask0_00318648(void) {
     return D_005B4968;
 }
 
-s32 func_00318658(void) {
+s32 tk_snd_get_kick_mask2_00318658(void) {
     return D_005B4978;
 }
 
-s32 func_00318668(void) {
+s32 tk_snd_get_kick_mask3_00318668(void) {
     return D_005B4980;
 }
 
-void func_00318678(s32 n, s32 on) {
+void tk_snd_set_kick_mask2_bit_00318678(s32 n, s32 on) {
     s32 m = 1 << n;
     if (on) *(s32 *)&D_005B4978 |= m;
     else *(s32 *)&D_005B4978 &= ~m;
 }
 
-void func_003186B0(s32 n, s32 on) {
+void tk_snd_set_kick_mask3_bit_003186B0(s32 n, s32 on) {
     s32 m = 1 << n;
     if (on) *(s32 *)&D_005B4980 |= m;
     else *(s32 *)&D_005B4980 &= ~m;
 }
 
-void func_003186E8(s32 a, s32 b, s32 c, s32 d) {
-    *(s32 *)func_00317DC8(a, b, c) = d;
+void tk_snd_nop_3186e8_003186E8(s32 a, s32 b, s32 c, s32 d) {
+    *(s32 *)tk_snd_get_handle_slot_00317DC8(a, b, c) = d;
 }
 
-s32 func_00318710(u32 i) {
+s32 tk_snd_lookup_foot_param_00318710(u32 i) {
     s32 *p = (s32 *)D_005B4990;
     if (!p) return 0;
-    if (i >= (u32)p[0]) { func_0033ED50(D_0048C1F0, i); return 0; }
+    if (i >= (u32)p[0]) { printf(D_0048C1F0, i); return 0; }
     return p[i + 1];
 }
 
-s32 func_00318710(u32);
-s32 *func_00317DC8(u32 kind, s32 b, s32 c);
+s32 tk_snd_lookup_foot_param_00318710(u32);
+s32 *tk_snd_get_handle_slot_00317DC8(u32 kind, s32 b, s32 c);
 extern u8 D_0048C210[];
 
 typedef struct {
@@ -2603,32 +2603,32 @@ static inline s32 lim_00318768(u32 kind, s32 v) {
     return v < 0 ? 0 : (max_00318768(kind) < v ? max_00318768(kind) : v);
 }
 
-void func_00318768(s32 a, s32 b, s32 c, s32 d) {
+void tk_snd_play_event_sound_00318768(s32 a, s32 b, s32 c, s32 d) {
     s32 m;
     s32 n;
     s32 t;
     S_00318768 *p;
 
     if (a == 0xFF) {
-        ((s32 (*)(void))func_00143118)();
+        ((s32 (*)(void))snd3d_reset_listener_flag_00143118)();
         m = D_005B4980;
-        n = func_00318710(d);
+        n = tk_snd_lookup_foot_param_00318710(d);
     } else {
         if (b >= 16) {
-            func_0033ED50(D_0048C210, b);
+            printf(D_0048C210, b);
             return;
         }
         if (b < 0) return;
-        ((s32 (*)(void))func_00143118)();
+        ((s32 (*)(void))snd3d_reset_listener_flag_00143118)();
         switch (a) {
         case 4:
             m = D_005B4978;
             break;
         case 2:
-            func_0015BDA0();
+            rumble_play_ambient_a_0015BDA0();
             return;
         case 3:
-            func_0015BDF8();
+            rumble_play_ambient_b_0015BDF8();
             return;
         case 0:
             m = D_005B4970;
@@ -2651,7 +2651,7 @@ void func_00318768(s32 a, s32 b, s32 c, s32 d) {
         }
         d = lim_00318768(a, d);
         if (D_005B4988) a += 0x12;
-        n = *func_00317DC8(a, b, c);
+        n = *tk_snd_get_handle_slot_00317DC8(a, b, c);
     }
     if (n == 0) return;
     if (a != 0xFF) n += d;
@@ -2660,7 +2660,7 @@ void func_00318768(s32 a, s32 b, s32 c, s32 d) {
         if (!((D_005B4968 >> b) & 1) || (p = (S_00318768 *)D_005B498C) == 0 || t < 0) {
             D_005B4AE0 = 1;
             D_005B4AE1 = c;
-            func_00319508(n);
+            tk_snd_play_se_default_00319508(n);
         } else {
             p->x18 = n;
             p->flags = (p->flags | 2) & 0xFFFE;
@@ -2668,70 +2668,70 @@ void func_00318768(s32 a, s32 b, s32 c, s32 d) {
             p->x1C = p;
             D_005B4AE0 = 1;
             D_005B4AE1 = c;
-            func_00143128((s32)&p->x18, 1, 0x100);
+            snd3d_update_source_00143128((s32)&p->x18, 1, 0x100);
         }
     }
 }
 
-s32 func_00318A18(u32 x) {
+s32 tk_snd_has_no_high_bit_00318A18(u32 x) {
     if (x & 0x80000000) return 0;
     return 1;
 }
 
-s32 func_00318A28(s32 arg0) {
+s32 tk_snd_strip_high_bit_00318A28(s32 arg0) {
     return arg0 & 0x7FFFFFFF;
 }
 
-void func_00318A38(void) {
-    if (!D_005B4ADD) ((void (*)())func_00254540)();
+void tk_snd_call_254540_if_enabled_00318A38(void) {
+    if (!D_005B4ADD) ((void (*)())snd_cmd_2B_play_00254540)();
 }
 
-void func_00318A60(void) {
-    if (!D_005B4ADD) ((void (*)())func_00254540)();
+void tk_snd_call_254540_if_enabled2_00318A60(void) {
+    if (!D_005B4ADD) ((void (*)())snd_cmd_2B_play_00254540)();
 }
 
-void func_00318A88(s32 arg0, s32 arg1) {
-    func_00254670(arg0, 0, arg1);
+void tk_snd_call_254670_arg2_00318A88(s32 arg0, s32 arg1) {
+    snd_cmd_27_00254670(arg0, 0, arg1);
 }
 
-void func_00318A98(s32 arg0, s32 arg1) {
-    func_00254670(arg0, arg1, 0);
+void tk_snd_call_254670_arg1_00318A98(s32 arg0, s32 arg1) {
+    snd_cmd_27_00254670(arg0, arg1, 0);
 }
 
-void func_00318AA0(s32 a) {
-    func_00254540(0, a & 0x7FFFFFFF, 0x3F, 0x7F);
+void tk_snd_play_se_00318AA0(s32 a) {
+    snd_cmd_2B_play_00254540(0, a & 0x7FFFFFFF, 0x3F, 0x7F);
 }
 
-void func_00318AC0(s32 id, void *out) {
+void tk_voice_make_filename_00318AC0(s32 id, void *out) {
     u8 *buf = out;
     s32 lo = id & 0x1F;
     s32 mid = ((u32)id >> 6) & 0x1F;
     u32 hi = (u32)id >> 12;
-    s32 lang = func_0031C688();
+    s32 lang = tk_sys_get_language_0031C688();
     mid += 0x60;
     lo += 0x60;
     switch (lang) {
     case 1:
-        func_0033FF08(buf, (s32)D_0048C370, hi);
+        sprintf(buf, (s32)D_0048C370, hi);
         break;
     case 2:
     case 3:
     case 4:
     case 5:
     case 6:
-        func_0033FF08(buf, (s32)D_0048C370, hi);
+        sprintf(buf, (s32)D_0048C370, hi);
         break;
     case 0:
-        func_0033FF08(buf, (s32)D_0048C378, hi);
+        sprintf(buf, (s32)D_0048C378, hi);
         break;
     }
     buf[8] = mid;
     buf[9] = lo;
     buf[10] = 0;
-    func_0034022C(buf, D_0048C380);
+    strcat(buf, D_0048C380);
 }
 
-u32 func_00318B88(s32 arg) {
+u32 tk_voice_lookup_index_00318B88(s32 arg) {
     u32 a = arg;
     u32 lo, mid, hi;
     u8 *p;
@@ -2774,7 +2774,7 @@ u32 func_00318B88(s32 arg) {
     return 0xFFFFFFFF;
 }
 
-s32 func_00318CC0(s32 a0, s32 *a1, s32 *a2, s32 a3, s32 a4) {
+s32 tk_voice_resolve_disc_location_00318CC0(s32 a0, s32 *a1, s32 *a2, s32 a3, s32 a4) {
     u8 buf[16];
     u8 buf2[16];
     s32 n;
@@ -2786,42 +2786,42 @@ s32 func_00318CC0(s32 a0, s32 *a1, s32 *a2, s32 a3, s32 a4) {
     n = 1;
     if (a1) n = *a1;
     if ((u32)a4 == 0xFFFFFFFF) {
-        func_00318AC0(a3, buf);
+        tk_voice_make_filename_00318AC0(a3, buf);
         n = 1;
-        func_0033ED50(D_0048C388, buf);
+        printf(D_0048C388, buf);
         D_005B4AE4 = 0x78;
-        func_0034062C((s32)D_005B4AF0, (s32)buf);
-        func_0034062C((s32)D_005B4B10, (s32)buf);
-        func_00317100(D_005B4AF0);
-        a4 = func_00318B88(0x504);
+        strcpy((s32)D_005B4AF0, (s32)buf);
+        strcpy((s32)D_005B4B10, (s32)buf);
+        tk_str_to_upper_00317100(D_005B4AF0);
+        a4 = tk_voice_lookup_index_00318B88(0x504);
         *a2 = 0x19;
     } else {
-        func_00318AC0(a3, buf2);
-        func_0034062C((s32)D_005B4B10, (s32)buf2);
+        tk_voice_make_filename_00318AC0(a3, buf2);
+        strcpy((s32)D_005B4B10, (s32)buf2);
     }
     lo = a4 & 0xFFFF;
-    t = func_00172340();
+    t = mscd_get_env_00172340();
     ((void (*)(s32))*(s32 *)(t + 0x10))(*a2);
-    func_0033ED50(D_0048C3A0, *a2);
+    printf(D_0048C3A0, *a2);
     e = ((u32)a4 >> 16) + n;
     x = ((s32 (*)(s32))*(s32 *)(t + 4))(0);
     y = ((s32 (*)(s32))*(s32 *)(t + 4))(e);
-    func_0033ED50(D_0048C3B8, x);
-    func_0033ED50(D_0048C3D0, y, y - x);
+    printf(D_0048C3B8, x);
+    printf(D_0048C3D0, y, y - x);
     y += lo;
-    func_0033ED50(D_0048C400, lo);
+    printf(D_0048C400, lo);
     if (a0) *(s32 *)a0 = e;
     if (a1) *a1 = n;
     return y;
 }
 
-void func_00318E60(s32 a, s32 *x, s32 *y) {
+void tk_voice_get_module_00318E60(s32 a, s32 *x, s32 *y) {
     u32 v = ((u32)a >> 12) / 10000;
     if (v % 100 < 21) { *x = 0x19;
     *y = 1;
     } else { *x = 0x1B;
     *y = 0;
-    } func_0033ED50(D_0048C418, *x, *y);
+    } printf(D_0048C418, *x, *y);
 }
 
 extern char D_0048C440[];
@@ -2836,257 +2836,257 @@ static inline s32 clear_00318EC0(u8 *p, s32 n) {
     return 1;
 }
 
-void func_00318EC0(s32 id, s32 x, s32 y) {
+void tk_voice_play_00318EC0(s32 id, s32 x, s32 y) {
     u8 buf[16];
     s32 e;
-    u8 *t = func_001306A0();
+    u8 *t = tk_get_address_004AB7C0_001306A0();
     s32 k;
     s32 v;
     if (D_0048CEA1 && !D_00473A58) {
-        if ((u32)func_00318B88(id) == 0xFFFFFFFF) {
-            func_00318AC0(id, buf);
-            func_0033ED50(D_0048C388, buf);
+        if ((u32)tk_voice_lookup_index_00318B88(id) == 0xFFFFFFFF) {
+            tk_voice_make_filename_00318AC0(id, buf);
+            printf(D_0048C388, buf);
             id = 0x504;
             D_005B4AE4 = 0x78;
-            func_0034062C((s32)D_005B4AF0, (s32)buf);
-            func_0034062C((s32)D_005B4B10, (s32)buf);
-            func_00317100(D_005B4AF0);
+            strcpy((s32)D_005B4AF0, (s32)buf);
+            strcpy((s32)D_005B4B10, (s32)buf);
+            tk_str_to_upper_00317100(D_005B4AF0);
             x = 0x19;
             y = 1;
         }
-        func_00318AC0(id, buf);
-        func_0034062C((s32)D_005B4B10, (s32)buf);
-        func_002548B8((s32)buf, 0, 0);
+        tk_voice_make_filename_00318AC0(id, buf);
+        strcpy((s32)D_005B4B10, (s32)buf);
+        snd_cmd_36_flush_002548B8((s32)buf, 0, 0);
     } else {
         u8 *name;
         s32 off;
         s32 f;
-        k = func_00318B88(id);
-        v = func_00318CC0((s32)&e, &y, &x, id, k);
+        k = tk_voice_lookup_index_00318B88(id);
+        v = tk_voice_resolve_disc_location_00318CC0((s32)&e, &y, &x, id, k);
         if ((u32)k == 0xFFFFFFFF) {
-            func_0033ED50(D_0048C440, id);
+            printf(D_0048C440, id);
             return;
         }
         name = (u8 *)D_0048C460;
         off = 0;
         f = clear_00318EC0(t + 0x11, x);
         if (D_00473A58 && f) {
-            name = func_00176868(x);
-            off = func_001768A8(x, e) + (k & 0xFFFF);
+            name = hdd_make_file_path_00176868(x);
+            off = mscd_get_file_offset_in_dir_001768A8(x, e) + (k & 0xFFFF);
         }
-        func_002548B8((s32)name, v, off);
+        snd_cmd_36_flush_002548B8((s32)name, v, off);
     }
-    func_00317208();
+    tk_snd_advance_status_frame_00317208();
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
-    func_00159818((u32)id >> 12);
+    bitmap_set_bit_00159818((u32)id >> 12);
 }
 
-void func_003190E0(s32 a) {
+void tk_voice_request_003190E0(s32 a) {
     s32 x, y;
-    func_00318E60(a, &x, &y);
-    func_00318EC0(a, x, y);
+    tk_voice_get_module_00318E60(a, &x, &y);
+    tk_voice_play_00318EC0(a, x, y);
     D_005B4954 = 1;
 }
 
-void func_00319128(void) {
-    func_00255288();
+void tk_snd_call_255288_00319128(void) {
+    snd_stream_start_3A_00255288();
 }
 
-void func_00319130(void) {
-    func_00254C38();
+void tk_snd_call_254c38_00319130(void) {
+    snd_stream_stop_35_00254C38();
 }
 
-void func_00319138(s32 a, s32 b, s32 c, s32 d) {
-    if ((a & 0xF) || (b & 0xF) || (c & 0xF)) func_0033ED50(D_0048C468);
-    func_00254ED8(a, b, c, d);
+void tk_snd_data_send_straight_stream_00319138(s32 a, s32 b, s32 c, s32 d) {
+    if ((a & 0xF) || (b & 0xF) || (c & 0xF)) printf(D_0048C468);
+    snd_stream_feed_buffer_00254ED8(a, b, c, d);
 }
 
-void func_003191B8(void) {
-    ((void (*)(void))func_00254CB0)();
+void tk_snd_call_254cb0_003191B8(void) {
+    ((void (*)(void))snd_stream_update_position_a_00254CB0)();
 }
 
-void func_003191D8(s32 arg0) {
-    func_002552E0(arg0);
+void tk_snd_call_2552e0_003191D8(s32 arg0) {
+    snd_cmd_40_002552E0(arg0);
 }
 
-void func_003191E0(s32 arg0, s32 arg1) {
-    func_00255308(arg0, arg1);
+void tk_snd_call_255308_003191E0(s32 arg0, s32 arg1) {
+    snd_cmd_41_00255308(arg0, arg1);
 }
 
-void func_003191E8(s32 a, s32 b) {
-    if ((a & 0xF) || (b & 0xF)) func_0033ED50(D_0048C4A0);
-    func_002553D0(a, b);
+void tk_snd_standby_battle_stream_003191E8(s32 a, s32 b) {
+    if ((a & 0xF) || (b & 0xF)) printf(D_0048C4A0);
+    snd_stream_dma_two_buffers_002553D0(a, b);
 }
 
-void func_00319240(s32 a, s32 b, s32 c) {
-    func_00255500(a, b, c);
+void tk_snd_start_255500_00319240(s32 a, s32 b, s32 c) {
+    snd_cmd_38_00255500(a, b, c);
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
 }
 
-void func_00319280(s32 a, s32 b) {
-    if (a & 0xF) func_0033ED50(D_0048C4D0);
-    func_00255568(a, b);
+void tk_snd_standby_shout_stream_00319280(s32 a, s32 b) {
+    if (a & 0xF) printf(D_0048C4D0);
+    snd_dma_send_buffer_split_00255568(a, b);
 }
 
-void func_003192C8(s32 a, s32 b, s32 c) {
+void tk_snd_start_255650_003192C8(s32 a, s32 b, s32 c) {
     s32 x = 0;
-    if (func_00158970()) x = c;
-    ((void (*)(s32, s32, s32))func_00255650)(a, b, x);
+    if (config_get_bit8_00158970()) x = c;
+    ((void (*)(s32, s32, s32))snd_cmd_39_00255650)(a, b, x);
     D_005B494C |= D_005B4AC0[1] |= 1;
 }
 
-void func_00319340(void) {
+void tk_snd_fade_all_254918_00319340(void) {
     D_005B4948 |= 1;
     D_005B4950 |= 1;
     D_005B4954 = 0;
-    func_00254918(0x3F, func_00158970() ? 0x7F : 0);
+    snd_cmd_37_00254918(0x3F, config_get_bit8_00158970() ? 0x7F : 0);
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
     D_005B4AD0[1] |= 1;
     D_005B4950 |= D_005B4AD0[1];
 }
 
-void func_003193E0(s32 a, s32 b) {
+void tk_snd_set_254918_003193E0(s32 a, s32 b) {
     D_005B4950 |= 1;
     D_005B4948 = 1;
     D_005B4954 = 0;
-    func_00254918(a, func_00158970() ? b : 0);
+    snd_cmd_37_00254918(a, config_get_bit8_00158970() ? b : 0);
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
     D_005B4AD0[1] |= 1;
     D_005B4950 |= D_005B4AD0[1];
 }
 
-void func_00319490(void) {
-    func_00317DA8(0);
-    func_00254880();
+void tk_snd_voice_stop_254880_00319490(void) {
+    tk_snd_set_voice_request_00317DA8(0);
+    snd_cmd_34_00254880();
 }
 
-void func_003194B0(void) {
-    func_00317DA8(0);
-    func_00254880();
+void tk_snd_voice_stop_254880_b_003194B0(void) {
+    tk_snd_set_voice_request_00317DA8(0);
+    snd_cmd_34_00254880();
 }
 
-s32 func_003194D0(void) {
+s32 tk_snd_merge_status_bits_003194D0(void) {
     s32 t = D_005B4948;
     D_005B4948 = t | D_005B494C;
     return D_005B4948 | t | D_005B494C;
 }
 
-s32 func_003194F8(void) {
+s32 tk_snd_get_read_status_b_003194F8(void) {
     return D_005B495C;
 }
 
-void func_00319508(s32 a) {
-    ((void (*)(s32, s32, s32, s32))func_00318A38)(func_00318A18(a), func_00318A28(a), 0x3F, 0x7F);
+void tk_snd_play_se_default_00319508(s32 a) {
+    ((void (*)(s32, s32, s32, s32))tk_snd_call_254540_if_enabled_00318A38)(tk_snd_has_no_high_bit_00318A18(a), tk_snd_strip_high_bit_00318A28(a), 0x3F, 0x7F);
 }
 
-void func_00319558(s32 a, s32 b, s32 c) {
-    ((void (*)(s32, s32, s32, s32))func_00318A38)(func_00318A18(a), func_00318A28(a), b, c);
+void tk_snd_play_se_vol_pan_00319558(s32 a, s32 b, s32 c) {
+    ((void (*)(s32, s32, s32, s32))tk_snd_call_254540_if_enabled_00318A38)(tk_snd_has_no_high_bit_00318A18(a), tk_snd_strip_high_bit_00318A28(a), b, c);
 }
 
-void func_003195C0(s32 a, s32 b) {
-    func_00254698(func_00318A18(a), 0, func_00318A28(a), b);
+void tk_snd_call_254698_003195C0(s32 a, s32 b) {
+    snd_cmd_2D_00254698(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b);
 }
 
-void func_00319618(s32 a, s32 b, s32 c) {
-    func_00254698(func_00318A18(b), b, func_00318A28(a), c);
+void tk_snd_call_254698_arg_00319618(s32 a, s32 b, s32 c) {
+    snd_cmd_2D_00254698(tk_snd_has_no_high_bit_00318A18(b), b, tk_snd_strip_high_bit_00318A28(a), c);
 }
 
-void func_00319680(s32 a, s32 b) {
-    func_00254728(func_00318A18(a), 0, func_00318A28(a), b);
+void tk_snd_call_254728_00319680(s32 a, s32 b) {
+    snd_cmd_2F_00254728(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b);
 }
 
-void func_003196D8(s32 a, s32 b, s32 c) {
-    func_00254728(func_00318A18(a), b, func_00318A28(a), c);
+void tk_snd_call_254728_arg_003196D8(s32 a, s32 b, s32 c) {
+    snd_cmd_2F_00254728(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c);
 }
 
-void func_00319738(s32 a, s32 b, s32 c) {
-    func_002546C8(func_00318A18(a), 0, func_00318A28(a), b, c);
+void tk_snd_call_2546c8_00319738(s32 a, s32 b, s32 c) {
+    snd_cmd_2E_002546C8(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b, c);
 }
 
-void func_003197A0(s32 a, s32 b, s32 c, s32 d) {
-    func_002546C8(func_00318A18(a), b, func_00318A28(a), c, d);
+void tk_snd_call_2546c8_arg_003197A0(s32 a, s32 b, s32 c, s32 d) {
+    snd_cmd_2E_002546C8(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c, d);
 }
 
-void func_00319810(s32 a, s32 b) {
-    func_002546C8(func_00318A18(a), 0, func_00318A28(a), b, 0);
+void tk_snd_call_2546c8_zero_00319810(s32 a, s32 b) {
+    snd_cmd_2E_002546C8(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b, 0);
 }
 
-void func_00319868(s32 a, s32 b, s32 c) {
-    func_002546C8(func_00318A18(a), b, func_00318A28(a), c, 0);
+void tk_snd_call_2546c8_arg_zero_00319868(s32 a, s32 b, s32 c) {
+    snd_cmd_2E_002546C8(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c, 0);
 }
 
-void func_003198D0(s32 a, s32 b, s32 c) {
-    func_00254758(func_00318A18(a), 0, func_00318A28(a), b, c);
+void tk_snd_call_254758_003198D0(s32 a, s32 b, s32 c) {
+    snd_cmd_30_00254758(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b, c);
 }
 
-void func_00319938(s32 a, s32 b, s32 c, s32 d) {
-    func_00254758(func_00318A18(a), b, func_00318A28(a), c, d);
+void tk_snd_call_254758_arg_00319938(s32 a, s32 b, s32 c, s32 d) {
+    snd_cmd_30_00254758(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c, d);
 }
 
-void func_003199A8(s32 a) {
-    func_00318A88(func_00318A18(a), func_00318A28(a));
+void tk_snd_stop_se_003199A8(s32 a) {
+    tk_snd_call_254670_arg2_00318A88(tk_snd_has_no_high_bit_00318A18(a), tk_snd_strip_high_bit_00318A28(a));
 }
 
-void func_003199E8(s32 a, s32 b) {
-    s32 x = func_00318A18(a);
-    func_00318A28(a);
-    func_00318A98(x, b);
+void tk_snd_call_254670_b_003199E8(s32 a, s32 b) {
+    s32 x = tk_snd_has_no_high_bit_00318A18(a);
+    tk_snd_strip_high_bit_00318A28(a);
+    tk_snd_call_254670_arg1_00318A98(x, b);
 }
 
-void func_00319A38(void) {
-    func_00254208(-1);
+void tk_snd_stop_all_se_00319A38(void) {
+    snd_rpc_0A_00254208(-1);
 }
 
-void func_00319A40(void) {
+void tk_snd_nop_319a40_00319A40(void) {
 }
 
-void func_00319A48(s32 a) {
+void tk_snd_stop_se_group_00319A48(s32 a) {
     s32 x;
-    if (a != -1) { x = func_00318A28(a);
-    if (!func_00318A18(a)) return;
+    if (a != -1) { x = tk_snd_strip_high_bit_00318A28(a);
+    if (!tk_snd_has_no_high_bit_00318A18(a)) return;
     } else x = -1;
-    func_00254208(x);
+    snd_rpc_0A_00254208(x);
 }
 
-void func_00319AB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_00254220(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+void tk_snd_call_254220_00319AB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    snd_rpc_0B_00254220(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-s32 func_00319AC0(s32 a) {
-    s32 r = func_00317318(a);
+s32 tk_snd_sync_status_00319AC0(s32 a) {
+    s32 r = tk_snd_poll_status_wait_00317318(a);
     if (!a) D_005B495C |= r;
     return r;
 }
 
-s32 func_00319B00(s32 a) {
-    return ((s32 (*)(s32))func_00319AC0)(a);
+s32 tk_snd_sync_status_wrapper_00319B00(s32 a) {
+    return ((s32 (*)(s32))tk_snd_sync_status_00319AC0)(a);
 }
 
-void func_00319B20(s32 a, s32 b) {
-    func_00254308(a, b, 1);
-    func_00317318(1);
+void tk_snd_load_254308_wait_00319B20(s32 a, s32 b) {
+    snd_send_se_sequence_00254308(a, b, 1);
+    tk_snd_poll_status_wait_00317318(1);
 }
 
-void func_00319B40(s32 a, s32 b) {
-    func_00254308(a, b, 1);
+void tk_snd_load_254308_async_00319B40(s32 a, s32 b) {
+    snd_send_se_sequence_00254308(a, b, 1);
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
 }
 
-void func_00319B80(s32 a, s32 b) {
-    func_00254308(a, b, 0);
+void tk_snd_load_254308_noplay_00319B80(s32 a, s32 b) {
+    snd_send_se_sequence_00254308(a, b, 0);
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
 }
 
-void func_00319BC0(void) {
+void tk_snd_set_standby_wave_00319BC0(void) {
     D_005B495C = 1;
-    func_0033ED50(D_0048C500);
-    func_00253A30();
+    printf(D_0048C500);
+    snd_cmd_12_flush_00253A30();
 }
 
 extern u8 D_0048C518[];
@@ -3094,116 +3094,116 @@ extern u8 D_0048C588[];
 extern u8 D_0048C5B0[];
 extern u8 D_0048C610[];
 
-void func_00319BF0(s32 a, s32 b) {
+void tk_snd_standby_battle_wave_block_00319BF0(s32 a, s32 b) {
     s32 shown;
 
     D_005B495C = 1;
     D_005B4958 = 1;
     if (a & 0xF) {
-        func_0033ED50(D_0048C518);
+        printf(D_0048C518);
     }
     if (b > 0x2FFFF) {
-        func_0033ED50(D_0048C550);
-        func_0033ED50(D_0048C568, b, 0x30000);
+        printf(D_0048C550);
+        printf(D_0048C568, b, 0x30000);
         return;
     }
-    func_0033ED50(D_0048C588, a, b);
+    printf(D_0048C588, a, b);
     shown = 0;
     while (D_005B4950 | D_005B494C) {
         if (!shown) {
             shown = 1;
-            func_0033ED50(D_0048C5B0);
+            printf(D_0048C5B0);
         }
-        func_00317B80();
-        ((s32 (*)(s32))func_00315440)(0);
+        tk_snd_update_status_00317B80();
+        ((s32 (*)(s32))ffx_wait_vsync_00315440)(0);
     }
-    func_0033ED50(D_0048C5E0);
-    func_00253A70(a, b);
-    func_00317208();
-    func_0033ED50(D_0048C5F8);
-    func_00319B00(1);
-    func_0033ED50(D_0048C610);
+    printf(D_0048C5E0);
+    snd_send_wave_data_00253A70(a, b);
+    tk_snd_advance_status_frame_00317208();
+    printf(D_0048C5F8);
+    tk_snd_sync_status_wrapper_00319B00(1);
+    printf(D_0048C610);
 }
 
-void func_00319D88(s32 a, s32 size) {
+void tk_snd_standby_battle_wave_00319D88(s32 a, s32 size) {
     s32 i;
     D_005B495C = 1;
     D_005B4958 = 1;
-    if (a & 0xF) func_0033ED50(D_0048C628);
+    if (a & 0xF) printf(D_0048C628);
     if (size > 0x2FFFF) {
-        func_0033ED50(D_0048C550);
-        func_0033ED50(D_0048C568, size, 0x30000);
+        printf(D_0048C550);
+        printf(D_0048C568, size, 0x30000);
         return;
     }
-    func_0033ED50(D_0048C658, a, size);
+    printf(D_0048C658, a, size);
     i = 0;
     while (D_005B4950 | D_005B494C) {
         if (i == 0) {
             i = 1;
-            func_0033ED50(D_0048C678);
+            printf(D_0048C678);
         }
-        func_00317B80();
-        ((s32 (*)(s32))func_00315440)(0);
+        tk_snd_update_status_00317B80();
+        ((s32 (*)(s32))ffx_wait_vsync_00315440)(0);
     }
-    func_0033ED50(D_0048C5E0);
-    func_00253A70(a, size);
-    func_00317208();
+    printf(D_0048C5E0);
+    snd_send_wave_data_00253A70(a, size);
+    tk_snd_advance_status_frame_00317208();
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
-    func_0033ED50(D_0048C5F8);
+    printf(D_0048C5F8);
 }
 
-void func_00319F38(u8 *a) {
+void tk_snd_sort_common_wave_00319F38(u8 *a) {
     if (!a) a = D_004737C8;
-    func_0033ED50(D_0048C6A0);
-    func_00253978((s32)a);
-    func_0033ED50(D_0048C6B0);
+    printf(D_0048C6A0);
+    snd_cmd_10_get_00253978((s32)a);
+    printf(D_0048C6B0);
 }
 
-void func_00319F80(s16 *p) {
+void tk_snd_set_wave_data_00319F80(s16 *p) {
     s32 i;
     s16 *q;
     if (!p) p = (s16 *)D_004737C8;
     D_005B495C = 1;
     q = p;
-    for (i = 0; i < 16; i++, q++) { if (*q != -1) { func_0033ED50(D_0048C6C8, i);
-    func_002539C0(i, *q);
-    func_0033ED50(D_0048C6E8, i);
+    for (i = 0; i < 16; i++, q++) { if (*q != -1) { printf(D_0048C6C8, i);
+    snd_cmd_11_sync_get_002539C0(i, *q);
+    printf(D_0048C6E8, i);
     } };
 }
 
-void func_0031A028(s32 a) {
-    func_0033ED50(D_0048C700);
-    func_00319F38((u8 *)a);
-    func_0033ED50(D_0048C718);
-    func_00319F80(a);
-    func_0033ED50(D_0048C730);
+void tk_snd_sort_common_wave_with_set_0031A028(s32 a) {
+    printf(D_0048C700);
+    tk_snd_sort_common_wave_00319F38((u8 *)a);
+    printf(D_0048C718);
+    tk_snd_set_wave_data_00319F80(a);
+    printf(D_0048C730);
 }
 
-s32 func_0031A078(void *arg0) {
+s32 tk_snd_get_header_field_8_0031A078(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x8);
 }
 
-s32 func_0031A080(void *arg0) {
+s32 tk_snd_get_header_field_c_0031A080(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0xc);
 }
 
-s32 func_0031A088(s32 *p) {
+s32 tk_snd_calc_header_data_size_0031A088(s32 *p) {
     s32 r = p[1] + p[2] * 4;
     r += p[3] * 32;
     return r + 0x20;
 }
 
-void func_0031A0B0(void) {
-    func_0033ED50(D_0048C758);
-    func_00318480();
-    func_0033ED50(D_0048C770);
+void tk_snd_clear_status_0031A0B0(void) {
+    printf(D_0048C758);
+    tk_snd_reset_handles_00318480();
+    printf(D_0048C770);
     D_005B495C = 0;
     D_005B4948 = 0;
     D_005B4954 = 0;
-    func_00317818();
-    func_00317570();
-    func_0031ABF0(0);
+    tk_snd_reset_current_music_00317818();
+    tk_snd_clear_fade_queue_00317570();
+    tk_snd_set_sort_0031ABF0(0);
     D_005B4AB0[0] = 0;
     D_005B4AC0[0] = 0;
     D_005B4AD0[0] = 0;
@@ -3214,16 +3214,16 @@ void func_0031A0B0(void) {
     D_005B4AD0[2] = 0;
 }
 
-void func_0031A148(s32 a, s32 b) {
+void tk_snd_music_standby_0031A148(s32 a, s32 b) {
     s32 r;
-    func_0033ED50(D_0048C788, a, b);
-    if (a & 0xF) func_0033ED50(D_0048C7A0);
-    r = func_00253CF0((s32 *)a);
+    printf(D_0048C788, a, b);
+    if (a & 0xF) printf(D_0048C7A0);
+    r = snd_send_music_data_00253CF0((s32 *)a);
     D_005B4AE8 = r;
-    func_0033ED50(D_0048C7C8, r, r);
+    printf(D_0048C7C8, r, r);
 }
 
-s32 func_0031A1B0(void) {
+s32 tk_snd_get_battle_music_size_0031A1B0(void) {
     return D_005B4AE8;
 }
 
@@ -3237,215 +3237,215 @@ extern char D_0048C890[];
    in which GCC allocates two address registers, which is needed to match. */
 extern char fmt_0031A1C0[] __asm__("D_0048C8A8  ");
 
-void func_0031A1C0(s32 id) {
+void tk_snd_music_read_0031A1C0(s32 id) {
     s32 waited;
     s32 *p;
     if ((u32)id < 0x100) {
-        func_0033ED50(D_0048C7F0, id);
+        printf(D_0048C7F0, id);
         waited = 0;
-        func_0033ED50(D_0048C808, id);
-        func_003177F8(id);
-        func_0033ED50(D_0048C828);
+        printf(D_0048C808, id);
+        tk_snd_cancel_music_clear_003177F8(id);
+        printf(D_0048C828);
         while (D_005B4950 | D_005B494C) {
             if (!waited) {
                 waited = 1;
-                func_0033ED50(D_0048C848);
+                printf(D_0048C848);
             }
-            func_00317B80();
-            func_00315440(0);
-            func_0033ED50(D_0048C870);
+            tk_snd_update_status_00317B80();
+            ffx_wait_vsync_00315440(0);
+            printf(D_0048C870);
         }
-        func_0033ED50(D_0048C890, id);
-        func_00253DE8(id);
-        func_0033ED50(fmt_0031A1C0);
+        printf(D_0048C890, id);
+        snd_cmd_17_flush_00253DE8(id);
+        printf(fmt_0031A1C0);
         p = D_005B4AB0;
         p[1] |= 1;
         D_005B495C |= p[1];
     }
 }
 
-s32 func_0031A320(s32 a) {
-    return ((s32 (*)(s32))func_00317318)(a);
+s32 tk_snd_wait_status_0031A320(s32 a) {
+    return ((s32 (*)(s32))tk_snd_poll_status_wait_00317318)(a);
 }
 
-void func_0031A340(s32 a) {
-    if ((u32)a < 0x100) { func_0033ED50(D_0048C8C0, a);
-    func_003177F8(a);
-    func_0031A320(1);
-    func_00317890(a);
-    func_00253E58(a);
-    func_0031A8F0(a, 0x7F);
+void tk_snd_music_start_0031A340(s32 a) {
+    if ((u32)a < 0x100) { printf(D_0048C8C0, a);
+    tk_snd_cancel_music_clear_003177F8(a);
+    tk_snd_wait_status_0031A320(1);
+    tk_snd_add_current_music_00317890(a);
+    snd_cmd_18_00253E58(a);
+    tk_snd_music_volume_direct_0031A8F0(a, 0x7F);
     };
 }
 
-void func_0031A3B0(s32 a, s32 b) {
-    if ((u32)a < 0x100) { func_0033ED50(D_0048C8C0, a);
-    func_003177F8(a);
-    func_0031A320(1);
-    func_00317890(a);
-    func_00253EA0(a, b);
-    func_0031A8F0(a, 0x7F);
+void tk_snd_music_start_arg_0031A3B0(s32 a, s32 b) {
+    if ((u32)a < 0x100) { printf(D_0048C8C0, a);
+    tk_snd_cancel_music_clear_003177F8(a);
+    tk_snd_wait_status_0031A320(1);
+    tk_snd_add_current_music_00317890(a);
+    snd_cmd_19_00253EA0(a, b);
+    tk_snd_music_volume_direct_0031A8F0(a, 0x7F);
     };
 }
 
-void func_0031A438(s32 a) {
-    if ((u32)a < 0x100) { func_0033ED50(D_0048C8D8, a);
-    func_003177F8(a);
-    func_0031A320(1);
-    func_00317890(a);
-    func_00253EE8(a);
-    func_0031A8F0(a, 0x7F);
+void tk_snd_music_multi_start_0031A438(s32 a) {
+    if ((u32)a < 0x100) { printf(D_0048C8D8, a);
+    tk_snd_cancel_music_clear_003177F8(a);
+    tk_snd_wait_status_0031A320(1);
+    tk_snd_add_current_music_00317890(a);
+    snd_cmd_1A_00253EE8(a);
+    tk_snd_music_volume_direct_0031A8F0(a, 0x7F);
     };
 }
 
-void func_0031A4A8(s32 a, s32 b) {
-    if ((u32)a < 0x100) { func_0033ED50(D_0048C8F8, a, b);
-    func_00254018(a, b);
-    func_00317850(a);
-    func_003177F8(a);
+void tk_snd_music_fadeout_start_0031A4A8(s32 a, s32 b) {
+    if ((u32)a < 0x100) { printf(D_0048C8F8, a, b);
+    snd_cmd_26_00254018(a, b);
+    tk_snd_remove_current_music_00317850(a);
+    tk_snd_cancel_music_clear_003177F8(a);
     };
 }
 
-void func_0031A520(s32 a, s32 b) {
-    func_002546F8(func_00318A18(a), 0, func_00318A28(a), b);
+void tk_snd_call_2546f8_0031A520(s32 a, s32 b) {
+    snd_cmd_33_002546F8(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b);
 }
 
-void func_0031A578(s32 a, s32 b, s32 c) {
-    func_002546F8(func_00318A18(a), b, func_00318A28(a), c);
+void tk_snd_call_2546f8_arg_0031A578(s32 a, s32 b, s32 c) {
+    snd_cmd_33_002546F8(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c);
 }
 
-s32 func_0031A5D8(s32 a, s32 b) {
-    if (a == func_00317880()) {
-        func_0033ED50(D_0048C918);
+s32 tk_snd_music_cross_start_0031A5D8(s32 a, s32 b) {
+    if (a == tk_snd_get_current_music_00317880()) {
+        printf(D_0048C918);
         return;
     }
     if ((u32)a >= 0x100) {
-        func_0031A4A8(func_00317880(), b);
+        tk_snd_music_fadeout_start_0031A4A8(tk_snd_get_current_music_00317880(), b);
     } else {
-        func_0033ED50(D_0048C948, a, b);
-        if (func_00317880() >= 0) func_00317880();
-        func_003177F8(a);
-        func_0031A320(1);
-        func_00317890(a);
-        func_00253F30(a, b);
+        printf(D_0048C948, a, b);
+        if (tk_snd_get_current_music_00317880() >= 0) tk_snd_get_current_music_00317880();
+        tk_snd_cancel_music_clear_003177F8(a);
+        tk_snd_wait_status_0031A320(1);
+        tk_snd_add_current_music_00317890(a);
+        snd_cmd_1B_00253F30(a, b);
     }
 }
 
-void func_0031A6A0(s32 arg0) {
-    func_00254040(arg0 & 0xFF);
+void tk_snd_call_254040_0031A6A0(s32 arg0) {
+    snd_cmd_20_00254040(arg0 & 0xFF);
 }
 
-void func_0031A6A8(s32 arg0, s32 arg1) {
-    func_00254068(arg0, arg1 & 0xFF);
+void tk_snd_call_254068_0031A6A8(s32 arg0, s32 arg1) {
+    snd_cmd_21_00254068(arg0, arg1 & 0xFF);
 }
 
-void func_0031A6B0(s32 arg0, s32 arg1) {
-    func_00254090(arg0 & 0xFF, arg1);
+void tk_snd_call_254090_0031A6B0(s32 arg0, s32 arg1) {
+    snd_cmd_22_00254090(arg0 & 0xFF, arg1);
 }
 
-void func_0031A6B8(s32 arg0, s32 arg1, s32 arg2) {
-    func_002540C0(arg0, arg1 & 0xFF, arg2);
+void tk_snd_call_2540c0_0031A6B8(s32 arg0, s32 arg1, s32 arg2) {
+    snd_cmd_23_002540C0(arg0, arg1 & 0xFF, arg2);
 }
 
-void func_0031A6C0(s32 a) {
-    func_00254968(((s32 (*)(s32))func_00158970)(a) ? a : 0);
+void tk_snd_call_254968_0031A6C0(s32 a) {
+    snd_cmd_3C_00254968(((s32 (*)(s32))config_get_bit8_00158970)(a) ? a : 0);
 }
 
-void func_0031A6F0(s32 a, s32 b) {
+void tk_snd_call_254990_0031A6F0(s32 a, s32 b) {
     s32 x = 0;
-    if (func_00158970()) x = b;
-    func_00254990(a, x);
+    if (config_get_bit8_00158970()) x = b;
+    snd_cmd_3D_00254990(a, x);
 }
 
-void func_0031A730(s32 arg0) {
-    func_002549B8(arg0);
+void tk_snd_call_2549b8_0031A730(s32 arg0) {
+    snd_cmd_3E_002549B8(arg0);
 }
 
-void func_0031A738(s32 arg0, s32 arg1) {
-    func_002549E0(arg0, arg1);
+void tk_snd_call_2549e0_0031A738(s32 arg0, s32 arg1) {
+    snd_cmd_3F_002549E0(arg0, arg1);
 }
 
-void func_0031A740(s32 a) {
-    if ((u32)a < 0x100) { func_00253E30(a);
-    func_00317850(a);
+void tk_snd_music_release_253e30_0031A740(s32 a) {
+    if ((u32)a < 0x100) { snd_cmd_14_00253E30(a);
+    tk_snd_remove_current_music_00317850(a);
     };
 }
 
-void func_0031A788(s32 a) {
-    if ((u32)a < 0x100) { func_00253CC8(a);
-    func_00317850(a);
+void tk_snd_music_stop_0031A788(s32 a) {
+    if ((u32)a < 0x100) { snd_cmd_15_00253CC8(a);
+    tk_snd_remove_current_music_00317850(a);
     };
 }
 
-s32 func_0031A7D0(s32 a) {
-    return D_005B4958 = func_00253498(a);
+s32 tk_snd_call_253498_status_0031A7D0(s32 a) {
+    return D_005B4958 = snd_is_transfer_busy_00253498(a);
 }
 
-void func_0031A7F8(void) {
-    func_0033ED50(D_0048C968);
-    func_002540F0();
+void tk_snd_play_point_keep_0031A7F8(void) {
+    printf(D_0048C968);
+    snd_cmd_1D_002540F0();
 }
 
-void func_0031A818(s32 a) {
-    func_0033ED50(D_0048C980);
-    func_00254118(a);
+void tk_snd_play_point_clear_0031A818(s32 a) {
+    printf(D_0048C980);
+    snd_cmd_1C_00254118(a);
 }
 
-void func_0031A848(s32 arg0) {
-    func_00253F78(arg0);
+void tk_snd_call_253f78_0031A848(s32 arg0) {
+    snd_cmd_25_00253F78(arg0);
 }
 
-void func_0031A850(s32 arg0, s32 arg1) {
-    func_00253FA0(arg0, arg1);
+void tk_snd_call_253fa0_0031A850(s32 arg0, s32 arg1) {
+    snd_cmd_24_00253FA0(arg0, arg1);
 }
 
-void func_0031A858(s32 a, s32 b, s32 c) {
+void tk_snd_music_volume_translate_0031A858(s32 a, s32 b, s32 c) {
     s32 v = 0;
     if (*(u8 *)&D_005B4ADC == 0) v = c;
-    if ((u32)a < 0x100) { func_0033ED50(D_0048C998, a, v);
-    func_00253FF0(a, b, v);
-    } else func_0033ED50(D_0048C9C0, a, v);
+    if ((u32)a < 0x100) { printf(D_0048C998, a, v);
+    snd_cmd_1F_00253FF0(a, b, v);
+    } else printf(D_0048C9C0, a, v);
 }
 
-void func_0031A8F0(s32 a, s32 b) {
+void tk_snd_music_volume_direct_0031A8F0(s32 a, s32 b) {
     s32 v = 0;
     if (*(u8 *)&D_005B4ADC == 0) v = b;
-    if ((u32)a < 0x100) { func_0033ED50(D_0048C9E8, a, v);
-    func_00253FC8(a, v);
-    } else func_0033ED50(D_0048CA08, a, v);
+    if ((u32)a < 0x100) { printf(D_0048C9E8, a, v);
+    snd_cmd_1E_00253FC8(a, v);
+    } else printf(D_0048CA08, a, v);
 }
 
-s32 func_0031A970(s32 a) {
-    s32 x = func_00318A28(a);
-    if (!func_00318A18(a)) return func_00254478(x);
-    return func_002544B0(x);
+s32 tk_snd_get_se_status_0031A970(s32 a) {
+    s32 x = tk_snd_strip_high_bit_00318A28(a);
+    if (!tk_snd_has_no_high_bit_00318A18(a)) return snd_rpc_0D_get_00254478(x);
+    return snd_rpc_0E_get_002544B0(x);
 }
 
-void func_0031A9C8(s32 a, s8 b, s32 c) {
-    func_00254788(func_00318A18(a), 0, func_00318A28(a), (u8)b, c);
+void tk_snd_call_254788_0031A9C8(s32 a, s8 b, s32 c) {
+    snd_cmd_31_00254788(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), (u8)b, c);
 }
 
-void func_0031AA30(s32 a, s32 b, s8 c, s32 d) {
-    func_00254788(func_00318A18(a), b, func_00318A28(a), (u8)c, d);
+void tk_snd_call_254788_arg_0031AA30(s32 a, s32 b, s8 c, s32 d) {
+    snd_cmd_31_00254788(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), (u8)c, d);
 }
 
-void func_0031AAA8(s32 a, s32 b, s8 c, s32 d) {
-    func_002547B8(func_00318A18(a), 0, func_00318A28(a), b, (u8)c, d);
+void tk_snd_call_2547b8_0031AAA8(s32 a, s32 b, s8 c, s32 d) {
+    snd_cmd_32_002547B8(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b, (u8)c, d);
 }
 
-void func_0031AB20(s32 a, s32 b, s32 c, s8 d, s32 e) {
-    func_002547B8(func_00318A18(a), b, func_00318A28(a), c, (u8)d, e);
+void tk_snd_call_2547b8_arg_0031AB20(s32 a, s32 b, s32 c, s8 d, s32 e) {
+    snd_cmd_32_002547B8(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c, (u8)d, e);
 }
 
-void func_0031ABA8(s32 a) {
-    if (a) func_0033ED50(D_0048CA30);
-    else func_0033ED50(D_0048CA48);
-    func_00253908(a);
+void tk_snd_set_voice_reverb_0031ABA8(s32 a) {
+    if (a) printf(D_0048CA30);
+    else printf(D_0048CA48);
+    snd_cmd_0E_00253908(a);
 }
 
-void func_0031ABF0(s32 a) {
-    if (a) func_0033ED50(D_0048CA60);
-    else func_0033ED50(D_0048CA78);
+void tk_snd_set_sort_0031ABF0(s32 a) {
+    if (a) printf(D_0048CA60);
+    else printf(D_0048CA78);
     D_005B4AE2 = a;
-    func_00253720(a);
+    snd_cmd_06_00253720(a);
 }

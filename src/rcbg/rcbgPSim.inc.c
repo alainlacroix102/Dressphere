@@ -1,68 +1,68 @@
 
-f32 func_001A7248(s32 p) {
+f32 rcbg_guide_get_f6c_001A7248(s32 p) {
     return *(f32 *)(p + 0x6C);
 }
 
-s32 func_001A7250(void) {
+s32 rcbg_guide_get_flags_001A7250(void) {
     return D_003664E0;
 }
 
-s32 func_001A7260(void) {
+s32 rcbg_guide_get_corner_001A7260(void) {
     return D_003664E4;
 }
 
-void func_001A7270(s32 p) {
+void rcbg_guide_save_f6c_001A7270(s32 p) {
     D_005185B0 = *(f32 *)(p + 0x6C);
 }
 
-void func_001A7280(s32 p) {
+void rcbg_guide_restore_f6c_001A7280(s32 p) {
     *(f32 *)(p + 0x6C) = D_005185B0;
 }
 
-s32 func_001A7290(void) {
-    s32 r = func_0019F180(0xb0, (s32)D_004814D8, 0x20);
-    func_001A72F8(r);
+s32 rcbg_psim_create_001A7290(void) {
+    s32 r = rc_malloc_0019F180(0xb0, (s32)D_004814D8, 0x20);
+    rcbg_psim_init_001A72F8(r);
     return r;
 }
 
-void func_001A72D0(s32 arg0) {
-    func_001A7358(arg0);
-    func_0019F1F8(arg0);
+void rcbg_psim_delete_001A72D0(s32 arg0) {
+    rcbg_psim_free_members_001A7358(arg0);
+    rc_free_0019F1F8(arg0);
 }
 
-void func_001A72F8(s32 a) {
+void rcbg_psim_init_001A72F8(s32 a) {
     s32 *p = (s32 *)a;
-    func_0033EBE0(a, 0, 0xB0);
+    memset_lib(a, 0, 0xB0);
     p[0] = 0x20004;
-    p[1] = (s32)func_001A72D0;
-    p[2] = (s32)func_001A7C28;
+    p[1] = (s32)rcbg_psim_delete_001A72D0;
+    p[2] = (s32)rcbg_psim_update_001A7C28;
     p[3] = (s32)D_001A7CC8;
 }
 
 typedef struct { u8 b[8]; } T_001A73A8; /* primitive size by type */
 typedef struct { s32 a; s32 b; } Edge_001A73A8;
 extern T_001A73A8 D_004814E8;
-void func_001A4FB8(u8 *, s16 *, s32, f32);
-void func_001B4170(u8 *, s32);
+void rcbg_vec_s16x3_to_float_001A4FB8(u8 *, s16 *, s32, f32);
+void rcfx_spring_resize_001B4170(u8 *, s32);
 
 static inline s16 *verts_001A73A8(u8 *b) {
     u8 *m = *(u8 **)(b + 0x14);
     return (s16 *)(m + *(s32 *)(m + 8));
 }
 
-void func_001A7358(s32 a0) {
+void rcbg_psim_free_members_001A7358(s32 a0) {
     u8 *a = (u8 *)a0;
     if (*(s32 *)(a + 0x14) != 0) {
-        func_001A4560(*(s32 *)(a + 0x14));
+        rcbg_model_delete_001A4560(*(s32 *)(a + 0x14));
         *(s32 *)(a + 0x14) = 0;
     }
     if (*(s32 *)(a + 0x18) != 0) {
-        ((void (*)(s32))func_001B3A18)(*(s32 *)(a + 0x18));
+        ((void (*)(s32))rcfx_particle_delete_001B3A18)(*(s32 *)(a + 0x18));
         *(s32 *)(a + 0x18) = 0;
     }
 }
 
-void func_001A73A8(s32 a0, s32 a1) {
+void rcbg_psim_setup_from_model_001A73A8(s32 a0, s32 a1) {
     u8 *obj = (u8 *)a0;
     u8 *b = (u8 *)a1;
     T_001A73A8 tbl;
@@ -83,16 +83,16 @@ void func_001A73A8(s32 a0, s32 a1) {
     f32 r;
 
     *(u8 **)(obj + 0x14) = b;
-    h = (u8 *)func_001B39D8();
+    h = (u8 *)rcfx_particle_create_001B39D8();
     m = *(u8 **)(b + 0x14);
     *(u8 **)(obj + 0x18) = h;
-    func_001B3B28(h, *(s16 *)(m + 0x12));
+    rcfx_particle_resize_001B3B28(h, *(s16 *)(m + 0x12));
     q = *(u8 **)(*(u8 **)(obj + 0x18) + 0x18);
-    r = func_001A4C20(b);
-    func_001A4FB8(q, verts_001A73A8(b), *(s16 *)(m + 0x12), r);
-    n = (u8 *)func_001B4048();
+    r = rcbg_model_get_scale_001A4C20(b);
+    rcbg_vec_s16x3_to_float_001A4FB8(q, verts_001A73A8(b), *(s16 *)(m + 0x12), r);
+    n = (u8 *)rcfx_spring_create_001B4048();
     tbl = D_004814E8;
-    p = func_001A4E30(b, 0);
+    p = rcbg_model_get_group_001A4E30(b, 0);
     count = 0;
     while (*(s8 *)(p + 1) != -1) {
         if (*(s8 *)(p + 1) < 4) {
@@ -102,9 +102,9 @@ void func_001A73A8(s32 a0, s32 a1) {
         }
         p += tbl.b[*(s8 *)(p + 1)] * *(s16 *)(p + 2) + 0x10;
     }
-    edges = (Edge_001A73A8 *)func_0019F180(count * 8, (s32)D_004814D8, 0x7E);
+    edges = (Edge_001A73A8 *)rc_malloc_0019F180(count * 8, (s32)D_004814D8, 0x7E);
     out = edges;
-    p = func_001A4E30(b, 0);
+    p = rcbg_model_get_group_001A4E30(b, 0);
     while (*(s8 *)(p + 1) != -1) {
         s = p + 0x10;
         if (*(s8 *)(p + 1) < 4) {
@@ -139,8 +139,8 @@ void func_001A73A8(s32 a0, s32 a1) {
         }
         p = s;
     }
-    flags = (s32 *)func_0019F180(count * 4, (s32)D_004814D8, 0xAD);
-    func_0033EBE0((s32)flags, 0, count * 4);
+    flags = (s32 *)rc_malloc_0019F180(count * 4, (s32)D_004814D8, 0xAD);
+    memset_lib((s32)flags, 0, count * 4);
     for (i = 0; i < count - 1; i++) {
         for (j = i + 1; j < count; j++) {
             if ((edges[j].a == edges[i].a || edges[j].a == edges[i].b) && (edges[j].b == edges[i].a || edges[j].b == edges[i].b)) {
@@ -153,7 +153,7 @@ void func_001A73A8(s32 a0, s32 a1) {
     for (i = 0; i < count; i++) {
         if (flags[i] == 0) uniq++;
     }
-    func_001B4170(n, uniq);
+    rcfx_spring_resize_001B4170(n, uniq);
     {
         f32 *len;
 
@@ -177,29 +177,29 @@ void func_001A73A8(s32 a0, s32 a1) {
                     "sqc2 $vf31, 0x0(%2)"
                     : : "r"(p0), "r"(p1), "r"(vec) : "memory");
                 out++;
-                *len++ = func_0019E6D0(vec);
+                *len++ = vec3_length_0019E6D0(vec);
             }
         }
     }
-    if (flags) func_0019F1F8((s32)flags);
-    if (edges) func_0019F1F8((s32)edges);
-    func_001B3BC8(*(s32 *)(obj + 0x18), (s32)n);
-    func_001B3D98(*(s32 *)(obj + 0x18));
+    if (flags) rc_free_0019F1F8((s32)flags);
+    if (edges) rc_free_0019F1F8((s32)edges);
+    rcfx_particle_add_force_001B3BC8(*(s32 *)(obj + 0x18), (s32)n);
+    rcfx_particle_reset_forces_001B3D98(*(s32 *)(obj + 0x18));
 }
 
-void func_001A7848(s32 a, s32 b, f32 f) {
-    s32 h = func_001A4520();
-    func_001A4BF8((void *)h, b);
-    func_001A4C00((u8 *)h, f);
-    func_001A73A8(a, h);
+void rcbg_psim_create_model_001A7848(s32 a, s32 b, f32 f) {
+    s32 h = rcbg_model_create_001A4520();
+    rcbg_model_set_data_001A4BF8((void *)h, b);
+    rcbg_model_set_scale_001A4C00((u8 *)h, f);
+    rcbg_psim_setup_from_model_001A73A8(a, h);
 }
 
-void func_001A78B0(void *arg0) {
+void rcbg_psim_clear_model_data_001A78B0(void *arg0) {
     u8 *p = *(u8 **)((u8 *)arg0 + 0x14);
     if (p) *(s32 *)(p + 0x14) = 0;
 }
 
-extern void func_001B4520();
+extern void rcfx_nail_resize_001B4520();
 static inline void Vu0Add_001A78C8(void *d, void *a, void *b) {
     __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tlqc2 $vf30, 0x0(%2)\n\t.word 0x4BDEFFE8\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
@@ -213,9 +213,9 @@ static inline void Vu0Scale_001A78C8(void *d, void *s, f32 k) {
     __asm__ volatile("mfc1 $2, %2\n\tlqc2 $vf31, 0x0(%1)\n\tqmtc2.ni $2, $vf30\n\t.word 0x4BDEFFD8\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s), "f"(k) : "$2", "memory");
 }
 
-void func_001A78C8(u8 *a, s32 b, s32 *idx, s32 n) {
+void rcbg_psim_add_nail_001A78C8(u8 *a, s32 b, s32 *idx, s32 n) {
     f32 sum[4];
-    u8 *o = (u8 *)func_001B43D8();
+    u8 *o = (u8 *)rcfx_nail_create_001B43D8();
     u8 *v = *(u8 **)(*(u8 **)(a + 0x18) + 0x18);
     s32 i;
     u8 *d;
@@ -232,74 +232,74 @@ void func_001A78C8(u8 *a, s32 b, s32 *idx, s32 n) {
     /* marks v0 live after the loop, only to reproduce the original branch-likely */
     { register s32 x asm("$2"); __asm__ ("" : "=r"(x)); __asm__ volatile("" : : "r"(x)); }
     Vu0Scale_001A78C8(sum, sum, 1.0f / n);
-    ((void (*)(u8 *, s32))func_001B4520)(o, n);
+    ((void (*)(u8 *, s32))rcfx_nail_resize_001B4520)(o, n);
     d = *(u8 **)(o + 0x24);
     for (i = 0; i < n; i++) {
         Vu0Sub_001A78C8(v + idx[i] * 16, v + idx[i] * 16, sum);
         Vu0Copy_001A78C8(d + i * 16, v + idx[i] * 16);
     }
-    func_0033EA2C(*(s32 *)(o + 0x20), (u8 *)idx, n * 4);
+    memcpy_lib(*(s32 *)(o + 0x20), (u8 *)idx, n * 4);
     if (b != 0) *(u8 **)(o + 0x34) = a + 0x60;
     else *(u8 **)(o + 0x34) = a + 0x20;
-    func_00320500(*(u8 **)(o + 0x34));
+    sceVu0UnitMatrix(*(u8 **)(o + 0x34));
     m = *(u8 **)(o + 0x34);
     *(f32 *)(m + 0x30) = sum[0];
     *(f32 *)(m + 0x34) = sum[1];
     *(f32 *)(m + 0x38) = sum[2];
-    func_001B3BC8(*(s32 *)(a + 0x18), (s32)o);
+    rcfx_particle_add_force_001B3BC8(*(s32 *)(a + 0x18), (s32)o);
 }
 
-void func_001A7A80(u8 *p, f32 f) {
-    s32 r = func_001B4C08();
+void rcbg_psim_add_damp_001A7A80(u8 *p, f32 f) {
+    s32 r = rcfx_damp_create_001B4C08();
     *(f32 *)(r + 0x1C) = f;
-    func_001B3BC8(*(s32 *)(p + 0x18), r);
+    rcfx_particle_add_force_001B3BC8(*(s32 *)(p + 0x18), r);
 }
 
 extern char D_004814F0[];
 extern char D_00481520[];
 
-void func_001A7AC0(u8 *a, f32 *v) {
+void rcbg_psim_add_gravity_001A7AC0(u8 *a, f32 *v) {
     u8 *p;
     f32 t;
-    func_0019EBA0(D_004814F0, a, func_0033A1C8(v[0]), func_0033A1C8(v[1]), func_0033A1C8(v[2]));
+    dbg_printf_0019EBA0(D_004814F0, a, fptodp(v[0]), fptodp(v[1]), fptodp(v[2]));
     v[0] = 0.0f;
     v[3] = 0.0f;
     t = v[0];
     v[1] = 1.0f;
     v[2] = -0.1f;
-    func_0019EBA0(D_00481520, func_0033A1C8(t), func_0033A1C8(v[1]), func_0033A1C8(v[2]));
-    p = (u8 *)func_001B4B10();
+    dbg_printf_0019EBA0(D_00481520, fptodp(t), fptodp(v[1]), fptodp(v[2]));
+    p = (u8 *)rcfx_gravity_create_001B4B10();
     __asm__ __volatile__("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, 0x0(%0)" : : "r"(p + 0x20), "r"(v) : "memory");
-    func_001B3BC8(*(s32 *)(a + 0x18), (s32)p);
+    rcfx_particle_add_force_001B3BC8(*(s32 *)(a + 0x18), (s32)p);
 }
 
 extern s32 t_001B4868(void) __asm__("func_001B4868");
 extern void t_001B4938(s32, s32, s32, f32) __asm__("func_001B4938");
 extern void t_001B3BC8(s32, s32) __asm__("func_001B3BC8");
 
-void func_001A7BC0(u8 *a, s32 b, s32 c, f32 f) {
+void rcbg_psim_add_wind_001A7BC0(u8 *a, s32 b, s32 c, f32 f) {
     s32 o = t_001B4868();
     t_001B4938(o, b, c, f);
     t_001B3BC8(*(s32 *)(a + 0x18), o);
 }
 
-f32 func_001A4C20(u8 *);
-void func_001A4F38(u8 *, u8 *, s32, f32);
+f32 rcbg_model_get_scale_001A4C20(u8 *);
+void rcbg_vec_scale_to_s16x3_001A4F38(u8 *, u8 *, s32, f32);
 
-void func_001A7C28(u8 *p) {
+void rcbg_psim_update_001A7C28(u8 *p) {
     u8 *m;
     u8 *d;
     u8 *q;
     f32 r;
 
     if (*(s32 *)(p + 0x10) & 1) {
-        func_001B3FE0(*(f32 **)(p + 0x18), *(f32 *)(p + 0xAC));
+        rcfx_particle_advance_to_001B3FE0(*(f32 **)(p + 0x18), *(f32 *)(p + 0xAC));
         *(f32 *)(p + 0xAC) += 0.5f;
     }
     m = *(u8 **)(p + 0x14);
-    r = func_001A4C20(m);
+    r = rcbg_model_get_scale_001A4C20(m);
     d = *(u8 **)(m + 0x14);
-    func_001A4F38(d + *(s32 *)(d + 8), *(u8 **)(*(u8 **)(p + 0x18) + 0x18), *(s16 *)(d + 0x12), r);
+    rcbg_vec_scale_to_s16x3_001A4F38(d + *(s32 *)(d + 8), *(u8 **)(*(u8 **)(p + 0x18) + 0x18), *(s16 *)(d + 0x12), r);
     q = *(u8 **)(p + 0x14);
     if (*(void (**)(u8 *))(q + 8)) {
         (*(void (**)(u8 *))(q + 8))(q);
@@ -313,7 +313,7 @@ void D_001A7CC8(u8 *p) {
     }
 }
 
-void func_001A7CF8(u8 *p, s32 mode, f32 *v) {
+void rcbg_psim_set_attractor_001A7CF8(u8 *p, s32 mode, f32 *v) {
     s32 done = 0;
 
     if (mode == 0) {
@@ -338,41 +338,41 @@ void func_001A7CF8(u8 *p, s32 mode, f32 *v) {
         }
     }
     if (done) {
-        func_001A7DC0(p);
+        rcbg_psim_start_001A7DC0(p);
     }
 }
 
-void func_001A7D98(u8 *p, s32 mode, void *v) {
+void rcbg_psim_get_attractor_001A7D98(u8 *p, s32 mode, void *v) {
     if (mode == 0) {
-        func_00320488(v, p + 0x50);
+        sceVu0CopyVector(v, p + 0x50);
     } else {
-        func_00320488(v, p + 0x90);
+        sceVu0CopyVector(v, p + 0x90);
     }
 }
 
-void func_001A7DB8(u8 *p, s32 a) {
+void rcbg_psim_set_a8_001A7DB8(u8 *p, s32 a) {
     *(s32 *)(p + 0xA8) = a;
 }
 
-void func_001A7DC0(u8 *p) {
-    func_001B3D98(*(s32 *)(p + 0x18));
+void rcbg_psim_start_001A7DC0(u8 *p) {
+    rcfx_particle_reset_forces_001B3D98(*(s32 *)(p + 0x18));
     *(s32 *)(p + 0x10) |= 1;
 }
 
-s32 func_001A7DF8(void *arg0) {
+s32 rcbg_psim_get_model_matrix_001A7DF8(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x14) + 0x20;
 }
 
-void func_001A7E08(s32 p) {
-    func_0033EBE0(p, 0, 0x10);
+void rcbg_preanim_clear_001A7E08(s32 p) {
+    memset_lib(p, 0, 0x10);
 }
 
-void func_001A7E18(s32 a) {
+void stub_rcbg_preanim_001A7E18(s32 a) {
 
 }
 
-void func_001A7E20(s32 *p, s32 a) {
-    s32 r = func_001A9470();
+void rcbg_pre_create_clut_trx_001A7E20(s32 *p, s32 a) {
+    s32 r = rcbg_trx_create_001A9470();
     p[3] = r;
-    func_001A9570(r, 0x2E00, 1, 0, 0, 0, 0x10, 0x10, a + 1);
+    rcbg_trx_setup_001A9570(r, 0x2E00, 1, 0, 0, 0, 0x10, 0x10, a + 1);
 }

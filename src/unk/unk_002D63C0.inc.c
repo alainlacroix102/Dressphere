@@ -2,12 +2,12 @@
 extern u8 D_004055A0[];
 extern u8 D_00404B80[];
 extern s32 D_00577270[];
-u8 *func_002C0AA0(u8 *, u8 *, u8 *);
-void func_002E2CE0(u8 *a, u8 *b, u8 *c, f32 x0, f32 x1);
+u8 *md_setup_draw_work_002C0AA0(u8 *, u8 *, u8 *);
+void omd_light_vertices_specular_002E2CE0(u8 *a, u8 *b, u8 *c, f32 x0, f32 x1);
 
 /* The register pins, empty asms and the extra $16-$19 clobbers only reproduce the original
  * register allocation and scheduling. */
-s32 func_002D63C0(u8 *a, u8 *b0, f32 x, f32 y) {
+s32 omd_draw_specular_002D63C0(u8 *a, u8 *b0, f32 x, f32 y) {
     register u8 *b asm("$21") = b0;
     register u8 *w asm("$20");
     register u8 *p asm("$24");
@@ -19,8 +19,8 @@ s32 func_002D63C0(u8 *a, u8 *b0, f32 x, f32 y) {
     register s32 r asm("$22");
     __asm__("" : : : "memory"); /* steering */
 
-    __asm__("" : "=r"(w) : "0"(func_002BB5F8(0x1800))); /* steering */
-    b = func_002C0AA0(a, b, w);
+    __asm__("" : "=r"(w) : "0"(op_spr_alloc(0x1800))); /* steering */
+    b = md_setup_draw_work_002C0AA0(a, b, w);
     __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(w) : "memory");
     v6 = *(s32 *)(b + 0x18);
     __asm__ volatile(
@@ -47,7 +47,7 @@ s32 func_002D63C0(u8 *a, u8 *b0, f32 x, f32 y) {
         : : "r"(w), "r"(h) : "$2", "memory");
     n = *(s16 *)(a + 0x12);
     *(s32 *)(w + 0x390) = *(s32 *)(b + 4) + (n << 5);
-    func_002E2CE0(a, b, w, x, y);
+    omd_light_vertices_specular_002E2CE0(a, b, w, x, y);
     q = *(s32 *)(w + 0x394);
     r = *(s32 *)(w + 0x390);
     p = a + *(s32 *)(a + 4);
@@ -498,13 +498,13 @@ loop:
     D_00577270[3] += *(s32 *)(w + 0x1E4);
 wait:
     if (*(volatile u32 *)0x1000A000 & 0x100) goto wait;
-    func_002BB730(0x1800);
+    op_spr_free(0x1800);
     return *(s32 *)(w + 0x334);
 }
 
-s32 func_002D63C0(u8 *, u8 *, f32, f32);
+s32 omd_draw_specular_002D63C0(u8 *, u8 *, f32, f32);
 
-s32 func_002D6BE0(s32 a, s32 b, u8 *e, f32 x, f32 y) {
+s32 omd_draw_specular_two_pass_002D6BE0(s32 a, s32 b, u8 *e, f32 x, f32 y) {
     u8 h;
     volatile u128 save;
     s32 flags = *(s32 *)e;
@@ -517,17 +517,17 @@ s32 func_002D6BE0(s32 a, s32 b, u8 *e, f32 x, f32 y) {
     __asm__ volatile("sq $0, 0x30(%0)" : : "r"(*(u8 **)(e + 0x28)) : "memory");
     *(s32 *)e = (flags | 4) & ~8;
     h = 0x50;
-    r = func_002C0D18(a, e);
+    r = md_draw_002C0D18(a, e);
     m = flags & 8;
     *(s32 *)e = (*(s32 *)e | 0x44) & ~0x28;
     e[8] = 0x68;
     e[9] = h;
     __asm__ volatile("lq $2, 0(%1)\n\tsq $2, 0x30(%0)" : : "r"(*(u8 **)(e + 0x28)), "r"(&save) : "$2", "memory");
-    func_002D63C0((u8 *)b, e, x, y);
+    omd_draw_specular_002D63C0((u8 *)b, e, x, y);
     e[9] = h;
     e[8] = 0x62;
     *(s32 *)e |= m;
-    func_002C0D18(b, e);
+    md_draw_002C0D18(b, e);
     *(s32 *)e = flags;
     return r;
 }
@@ -535,13 +535,13 @@ s32 func_002D6BE0(s32 a, s32 b, u8 *e, f32 x, f32 y) {
 extern u8 D_004055A0[];
 extern u8 D_00404B80[];
 extern s32 D_00577270[];
-void func_002E2B70(u8 *a, u8 *b, s32 c, u8 *s, u8 *d);
+void omd_calc_envmap_uv_002E2B70(u8 *a, u8 *b, s32 c, u8 *s, u8 *d);
 
-/* Sibling of func_002D63C0: the VU0/MMI loops, the texture offset division in front of them and the
+/* Sibling of omd_draw_specular_002D63C0: the VU0/MMI loops, the texture offset division in front of them and the
  * DMA starts are hand-written blocks, the rest is C. Steering, only to reproduce the original
  * allocation and scheduling: the register pins, the empty asms, the "r"(r) operand of the last big
  * block, and the clobbers $5/$6 of the vertex transform and $7 of the first DMA start. */
-void func_002D6CF8(u8 *a, u8 *b, u8 *e, u8 *d) {
+void omd_draw_envmap_002D6CF8(u8 *a, u8 *b, u8 *e, u8 *d) {
     u8 *w;
     u8 *p;
     register s32 v6 asm("$6");
@@ -553,9 +553,9 @@ void func_002D6CF8(u8 *a, u8 *b, u8 *e, u8 *d) {
 
     __asm__("" : : : "memory"); /* steering */
 
-    __asm__("" : "=r"(w) : "0"(func_002BB5F8(0x1800))); /* steering */
+    __asm__("" : "=r"(w) : "0"(op_spr_alloc(0x1800))); /* steering */
     *(s32 *)a |= 4;
-    b = func_002C0AA0(a, b, w);
+    b = md_setup_draw_work_002C0AA0(a, b, w);
     v6 = *(s32 *)(b + 0x18);
     __asm__ volatile(
         ".set noreorder\n\t"
@@ -703,7 +703,7 @@ void func_002D6CF8(u8 *a, u8 *b, u8 *e, u8 *d) {
         ".set at\n\t"
         ".set reorder"
         : : "r"(a), "r"(b), "r"(w) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "memory");
-    func_002E2B70(a, b, (s32)w, d, (u8 *)t);
+    omd_calc_envmap_uv_002E2B70(a, b, (s32)w, d, (u8 *)t);
     p = a + *(s32 *)(a + 4);
     q = *(s32 *)(w + 0x394);
     r = *(s32 *)(w + 0x390);
@@ -1081,18 +1081,18 @@ loop:
     D_00577270[3] += *(s32 *)(w + 0x1E4);
 wait:
     if (*(volatile u32 *)0x1000A000 & 0x100) goto wait;
-    func_002BB730(0x1800);
+    op_spr_free(0x1800);
 }
 
 extern u8 D_004055A0[];
 extern s32 D_00577270[];
 extern s8 D_00488BB0[];
 
-/* Plane shadow draw routine (sibling of func_002C62A0): the VU0/MMI loops and the DMA starts are
+/* Plane shadow draw routine (sibling of md_draw_flag4_002C62A0): the VU0/MMI loops and the DMA starts are
  * hand-written blocks, the rest is C. The "r"(x) operand of the big blocks and the "$7" clobber of
  * the DMA blocks are steering: the text does not use them, the original's allocation does.
- * func_002E1440 and func_002E15C8 stay undeclared here: a void prototype changes func_002DBEC0. */
-s32 func_002D7520(u8 *a, u8 *b) {
+ * omd_transform_vertices_s16_002E1440 and omd_transform_vertices_float_002E15C8 stay undeclared here: a void prototype changes omd_draw_model_path3_002DBEC0. */
+s32 omd_draw_plane_shadow_002D7520(u8 *a, u8 *b) {
     struct { u8 pad[0xA0]; } L;
     u8 *w;
     u8 *q;
@@ -1113,7 +1113,7 @@ s32 func_002D7520(u8 *a, u8 *b) {
         tbl[idx] = (s32)(w + 0x1800);
     }
     q = w;
-    b = func_002C0AA0(a, b, w);
+    b = md_setup_draw_work_002C0AA0(a, b, w);
     __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(q) : "memory");
     __asm__ volatile(
         "daddu $2, %1, $0\n\t"
@@ -1142,9 +1142,9 @@ s32 func_002D7520(u8 *a, u8 *b) {
         *(s32 *)(w + 0x394) = c;
     }
     if ((*(s32 *)b | *(s32 *)a) & 0x400) {
-        func_002E15C8(a, b, w);
+        omd_transform_vertices_float_002E15C8(a, b, w);
     } else {
-        func_002E1440(a, b, w);
+        omd_transform_vertices_s16_002E1440(a, b, w);
     }
     p = a + *(s32 *)(a + 4);
     y = *(s32 *)(w + 0x394);
@@ -1714,7 +1714,7 @@ loop:
     case 4:
     case 5:
     case 6:
-        func_0034B160(D_00488BB0);
+        scePrintf(D_00488BB0);
     }
     D_00577270[4] += *(s32 *)(w + 0x1E0);
     D_00577270[3] += *(s32 *)(w + 0x1E4);
@@ -1730,7 +1730,7 @@ extern s32 D_00577270[];
 /* Register pins and empty asms only reproduce the original allocation and scheduling; the
  * vector renderer blocks are hand-written in the original. */
 
-s32 func_002D7EC8(s32 a0, s32 b0) {
+s32 omd_draw_flat_colour_002D7EC8(s32 a0, s32 b0) {
     u8 *a = (u8 *)a0;
     /* pins only reproduce the original register allocation */
     register u8 *r asm("$22") = (u8 *)b0;
@@ -1753,7 +1753,7 @@ s32 func_002D7EC8(s32 a0, s32 b0) {
         q[idx] = (s32)(s + 0x1800);
     }
     __asm__("" : "=r"(s2) : "0"(s)); /* steering: keeps calls using s, not this copy */
-    r = func_002C0AA0(a, r, s);
+    r = md_setup_draw_work_002C0AA0(a, r, s);
     *(u32 *)(r + 0x18) = 0x60404040;
     *(s32 *)(r + 0x1C) = 0;
     *(s32 *)(r + 0x44) = 0;
@@ -1800,9 +1800,9 @@ s32 func_002D7EC8(s32 a0, s32 b0) {
         *(s32 *)(s + 0x390) = t;
     }
     if ((*(s32 *)r | *(s32 *)a) & 0x400) {
-        func_002E15C8(a, r, s);
+        omd_transform_vertices_float_002E15C8(a, r, s);
     } else {
-        func_002E1440(a, r, s);
+        omd_transform_vertices_s16_002E1440(a, r, s);
     }
     p = a + *(s32 *)(a + 4);
     x394 = *(u32 *)(s + 0x394);
@@ -2627,7 +2627,7 @@ done:
     D_00577270[4] += cnt;
     D_00577270[3] += *(s32 *)(s + 0x1E4);
     if (*(s32 *)r & 8) {
-        func_002B8B50();
+        gs_send_reg_packet_002B8B50();
     }
 wait:
     if (*(volatile u32 *)0x1000A000 & 0x100) goto wait;
@@ -2640,9 +2640,9 @@ wait:
 }
 
 extern u8 D_004055A0[];
-void func_002E1440(u8 *a, u8 *b, u8 *c);
+void omd_transform_vertices_s16_002E1440(u8 *a, u8 *b, u8 *c);
 
-void func_002B8B50(void);
+void gs_send_reg_packet_002B8B50(void);
 
 static inline u8 *push_002D8C20(s32 size) {
     s32 idx = D_00405174;
@@ -2662,7 +2662,7 @@ static inline void pop_002D8C20(void) {
 
 /* Register pins, empty asms, the $4/$5 clobber, the split temporaries and the unused asm operands
  * only reproduce the original register allocation and scheduling. */
-s32 func_002D8C20(s32 a0, u8 *b, f32 x) {
+s32 omd_draw_flat_colour_textured_002D8C20(s32 a0, u8 *b, f32 x) {
     u8 *a = (u8 *)a0;
     register u8 *w asm("$20");
     register u8 *s2 asm("$21");
@@ -2691,7 +2691,7 @@ s32 func_002D8C20(s32 a0, u8 *b, f32 x) {
     __asm__ volatile("" : : : "$4", "$5");
     w = push_002D8C20(0x1800);
     s2 = w;
-    b = func_002C0AA0(a, b, w);
+    b = md_setup_draw_work_002C0AA0(a, b, w);
     __asm__("" : "+r"(w));
     *(s32 *)(b + 0x18) = 0x60404040;
     k = 0x60404040;
@@ -2722,8 +2722,8 @@ s32 func_002D8C20(s32 a0, u8 *b, f32 x) {
     t = *(s32 *)(b + 4) + (*(s16 *)(a + 0x12) << 4);
     *(s32 *)(w + 0x394) = *(s32 *)(b + 4);
     *(s32 *)(w + 0x390) = t;
-    func_002E1440(a, b, w);
-    func_002BDF68((s32)(w + 0x400), *(s32 *)(b + 0x20));
+    omd_transform_vertices_s16_002E1440(a, b, w);
+    mat_copy_002BDF68((s32)(w + 0x400), *(s32 *)(b + 0x20));
     h14 = *(s16 *)(a + 0x14);
     r0 = *(u8 **)(w + 0x390);
     n = *(u16 *)(a + 0x12);
@@ -3120,7 +3120,7 @@ loop:
         goto loop;
     }
     if (flags & 8) {
-        func_002B8B50();
+        gs_send_reg_packet_002B8B50();
     }
 wait:
     if (*(volatile u32 *)0x1000A000 & 0x100) goto wait;
@@ -3138,7 +3138,7 @@ extern s32 D_00577270[];
 /* Register pins and empty asms only reproduce the original allocation and scheduling; the
  * vector blocks (transform, renderers), the gouraud-step division and the DMA send are
  * hand-written in the original. */
-s32 func_002D93D0(u8 *a, u8 *b0, s32 c0) {
+s32 omd_draw_model_002D93D0(u8 *a, u8 *b0, s32 c0) {
     register u8 *b asm("$17") = b0;
     register s32 c asm("$18") = c0;
     register u8 *s asm("$20");
@@ -3206,7 +3206,7 @@ s32 func_002D93D0(u8 *a, u8 *b0, s32 c0) {
             : : "r"(col), "r"(s2) : "$2", "$3", "memory");
     }
     {
-        register s32 col2 asm("$7") = func_002E1CC0();
+        register s32 col2 asm("$7") = return_zero_002E1CC0();
         register u8 *c1 asm("$6") = h + 0x1C;
         register u32 k asm("$5") = *(u8 *)(h + 0x4C);
         __asm__ volatile(
@@ -3316,10 +3316,10 @@ s32 func_002D93D0(u8 *a, u8 *b0, s32 c0) {
             : "r"(b), "r"(a), "r"(s2)
             : "$2", "$7", "$8", "$9", "$10", "$11", "memory");
         if (x14n != 0 && !(t = flags & 0x20)) {
-            func_002E1CD8(a, h, s, c);
+            omd_light_vertices_002E1CD8(a, h, s, c);
         }
     } else {
-        func_002E1E98(a, h, s, c);
+        omd_light_vertices_flag40_002E1E98(a, h, s, c);
     }
     {
     u8 *q0 = D_005770F0;
@@ -3380,8 +3380,8 @@ loop:
     case 1:
         *(u64 *)(s + 0x1F0) = 0x6005C00000008001ULL;
         *(u64 *)(s + 0x1F8) = 0x414141;
-        func_0034B160(D_00488C00, p);
-        func_00336D60(1);
+        scePrintf(D_00488C00, p);
+        exit(1);
     case 0x10:
         {
             s32 a8 = *(s32 *)(p + 8);
@@ -4072,9 +4072,9 @@ wait:
 }
 
 extern u8 D_00488C30[];
-void func_002C13B0();
+void omd_calc_bounds_002C13B0();
 
-void func_002DA1D0(u8 *obj, u8 *st, s32 a2, s32 a3, s32 t0, void *t1, s32 t2) {
+void omd_shatter_init_002DA1D0(u8 *obj, u8 *st, s32 a2, s32 a3, s32 t0, void *t1, s32 t2) {
     f32 m[16];
     u8 *p;
     u8 *ent;
@@ -4099,19 +4099,19 @@ void func_002DA1D0(u8 *obj, u8 *st, s32 a2, s32 a3, s32 t0, void *t1, s32 t2) {
     *(s16 *)st = 0;
     *(u8 **)(st + 0xC) = st + 0x40;
     *(s16 *)(st + 2) = t2;
-    ((s32 (*)(u8 *, void *, u8 *, u8 *))func_002C13B0)(obj, t1, st + 0x20, st + 0x30);
+    ((s32 (*)(u8 *, void *, u8 *, u8 *))omd_calc_bounds_002C13B0)(obj, t1, st + 0x20, st + 0x30);
     ent = obj + 0x10;
     p = *(u8 **)(st + 0xC);
     for (i = 0; i < *(u16 *)(obj + 4); i++, ent += 0x10) {
-        func_002BDDB8(m, t1, *(void **)(ent + 4));
+        mat_mul_002BDDB8(m, t1, *(void **)(ent + 4));
         __asm__ volatile("lqc2 $vf16, 0x0(%0)\n\tlqc2 $vf17, 0x10(%0)\n\tlqc2 $vf18, 0x20(%0)\n\tlqc2 $vf19, 0x30(%0)" : : "r"(m));
         h = *(u8 **)ent;
         q = h + 0x20;
         base = (u8 *)(*(s32 *)(h + 8) + (s32)h);
         while ((s8)q[1] != -1) {
             if ((s8)q[1] != 0x10) {
-                func_0034B160(D_00488C30);
-                func_00336D60(1);
+                scePrintf(D_00488C30);
+                exit(1);
             }
             n = *(s16 *)(q + 2);
             e = (u16 *)(q + 0x20);
@@ -4123,12 +4123,12 @@ void func_002DA1D0(u8 *obj, u8 *st, s32 a2, s32 a3, s32 t0, void *t1, s32 t2) {
                     p[0] = 0;
                     p[1] = 0;
                     p[2] = 0;
-                    p[3] = func_002BBB58(*(s32 *)(st + 0x10));
+                    p[3] = rand_int_rand0_002BBB58(*(s32 *)(st + 0x10));
                     *(f32 *)(p + 0x14) = 1.0f;
-                    *(f32 *)(p + 0xC) = func_002BBBA0(0.2f);
+                    *(f32 *)(p + 0xC) = rand_float_signed_002BBBA0(0.2f);
                     *(s32 *)(p + 8) = 0;
                     *(s8 *)(p + 4) = -16;
-                    if (t0 < func_002BBB58(0x63)) {
+                    if (t0 < rand_int_rand0_002BBB58(0x63)) {
                         p[0] |= 0x10;
                     }
                     k = e[0];
@@ -4199,7 +4199,7 @@ typedef struct {
 
 typedef struct { s8 c; } Cnt_002DA488;
 
-void func_002DA488(s32 arg0, s32 arg1, f32 a, f32 b) {
+void omd_shatter_update_002DA488(s32 arg0, s32 arg1, f32 a, f32 b) {
     Wipe_002DA488 *w = (Wipe_002DA488 *)arg0;
     f32 lim = w->unk34 - (w->unk34 - w->unk24) * b;
     Line_002DA488 *l = w->line;
@@ -4271,12 +4271,12 @@ typedef struct {
     u8 x4D;
 } Obj_002DA6E0;
 
-u8 *func_002C0AA0(u8 *, u8 *, u8 *);
-void func_002BE068(void *, void *, void *);
+u8 *md_setup_draw_work_002C0AA0(u8 *, u8 *, u8 *);
+void mat_project_float_002BE068(void *, void *, void *);
 extern u8 D_004055A0[];
 extern u128 D_00405790[];
 
-void func_002DA6E0(Obj_002DA6E0 *a, u8 *b, u8 *c, u8 *d, u8 *e) {
+void omd_draw_vertex_array_002DA6E0(Obj_002DA6E0 *a, u8 *b, u8 *c, u8 *d, u8 *e) {
     f32 m[16];
     Loc_002DA6E0 loc;
     u8 *w;
@@ -4285,11 +4285,11 @@ void func_002DA6E0(Obj_002DA6E0 *a, u8 *b, u8 *c, u8 *d, u8 *e) {
     s32 i;
     s32 n;
 
-    w = (u8 *)func_002BB5F8(0x1800);
+    w = (u8 *)op_spr_alloc(0x1800);
     /* the two volatile casts only keep the original store order */
     *(volatile s32 *)&loc.x0 = 0;
     loc.x14 = loc.x12 = *(volatile u16 *)(b + 4);
-    a = ((Obj_002DA6E0 *(*)(Loc_002DA6E0 *, Obj_002DA6E0 *, u8 *))func_002C0AA0)(&loc, a, w);
+    a = ((Obj_002DA6E0 *(*)(Loc_002DA6E0 *, Obj_002DA6E0 *, u8 *))md_setup_draw_work_002C0AA0)(&loc, a, w);
     {
         s32 u = a->x4;
         s32 t = u + *(s32 *)(b + 4) * 16;
@@ -4302,10 +4302,10 @@ void func_002DA6E0(Obj_002DA6E0 *a, u8 *b, u8 *c, u8 *d, u8 *e) {
         a->x3C = (u8 *)(m2 * 16 + t);
     }
     __asm__("" : : : "memory"); /* empty barrier, only to reproduce the original scheduling */
-    func_002BDDB8(m, e, d);
+    mat_mul_002BDDB8(m, e, d);
     *(u128 *)w = *(u128 *)c;
     __asm__("" : : : "memory"); /* empty barrier, only to reproduce the original scheduling */
-    func_002BE068(w + 0x10, m, w);
+    mat_project_float_002BE068(w + 0x10, m, w);
     src = b + 0x40;
     dst = a->x3C;
     n = *(s32 *)(b + 4);
@@ -4327,7 +4327,7 @@ void func_002DA6E0(Obj_002DA6E0 *a, u8 *b, u8 *c, u8 *d, u8 *e) {
             : : "r"(dst), "r"(src), "r"(w) : "memory", "$16", "$17", "$18");
         /* $16-$18 are not used by the block: clobbered only to reproduce the original allocation */
     }
-    func_002E1CD8((u8 *)&loc, (u8 *)a, w, 0);
+    omd_light_vertices_002E1CD8((u8 *)&loc, (u8 *)a, w, 0);
     *(u64 *)(w + 0x1F0) = 0xC026400000008001ULL;
     {
         /* pinned only to reproduce the original register */
@@ -4656,14 +4656,14 @@ void func_002DA6E0(Obj_002DA6E0 *a, u8 *b, u8 *c, u8 *d, u8 *e) {
         "11:\n\t"
         ".set reorder"
         : : "r"(w), "r"(b), "r"(D_00405790) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$f12", "$f13", "memory");
-    func_002BB730(0x1800);
+    op_spr_free(0x1800);
 }
 
-s32 func_002DAD58(void) {
+s32 omd_get_const_30040_002DAD58(void) {
     return 0x30040;
 }
 
-void func_002DAD68(u8 *a, u8 *b, u8 *c) {
+void omd_calc_height_fade_down_002DAD68(u8 *a, u8 *b, u8 *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "addiu $29, $29, -0x10\n\t"
@@ -4744,7 +4744,7 @@ void func_002DAD68(u8 *a, u8 *b, u8 *c) {
         : "$2", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$f0", "$f1", "$f2", "$f12", "$f13", "$f14", "memory");
 }
 
-void func_002DAE68(u8 *a, u8 *b, u8 *c) {
+void omd_calc_height_fade_up_002DAE68(u8 *a, u8 *b, u8 *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "addiu $29, $29, -0x10\n\t"
@@ -4825,7 +4825,7 @@ void func_002DAE68(u8 *a, u8 *b, u8 *c) {
         : "$2", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$f0", "$f1", "$f2", "$f12", "$f13", "$f14", "memory");
 }
 
-void func_002DAF68(u8 *a, u8 *b, u8 *c) {
+void omd_calc_height_fade_band_002DAF68(u8 *a, u8 *b, u8 *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "addiu $29, $29, -0x10\n\t"
@@ -4929,7 +4929,7 @@ extern u8 D_00404B80[];
 
 /* The register pins, empty asms and the $23 clobber below only reproduce the original
  * register allocation and scheduling. */
-void func_002DB0A8(s32 o0, s32 b, s32 c0, s32 d, s32 e0, s32 f0, s32 g0) {
+void omd_shatter_draw_002DB0A8(s32 o0, s32 b, s32 c0, s32 d, s32 e0, s32 f0, s32 g0) {
     s32 o = o0;
     register s32 c asm("$22") = c0;
     s32 e = e0;
@@ -4944,9 +4944,9 @@ void func_002DB0A8(s32 o0, s32 b, s32 c0, s32 d, s32 e0, s32 f0, s32 g0) {
     __asm__("" : : : "memory"); /* steering */
 
     __asm__("" : "+r"(o)); /* steering */
-    __asm__("" : "=r"(w) : "0"(func_002BB5F8(0x1800))); /* steering */
+    __asm__("" : "=r"(w) : "0"(op_spr_alloc(0x1800))); /* steering */
     t = *(u8 **)((u8 *)o + 0x10);
-    b = (s32)func_002C0AA0(t, (u8 *)b, w);
+    b = (s32)md_setup_draw_work_002C0AA0(t, (u8 *)b, w);
     __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(w) : "memory");
     v = *(s32 *)((u8 *)b + 0x18);
     __asm__ volatile(
@@ -4962,7 +4962,7 @@ void func_002DB0A8(s32 o0, s32 b, s32 c0, s32 d, s32 e0, s32 f0, s32 g0) {
         ".word 0x4BFEFFEA\n\t" /* vmul.xyzw $vf31, $vf31, $vf30 */
         "sqc2 $vf31, 0x350(%0)\n\t"
         : : "r"(w), "r"(v) : "$2", "$3", "$23", "memory");
-    v = func_002E1CC0();
+    v = return_zero_002E1CC0();
     __asm__ volatile(
         "lw $2, 0x0(%1)\n\t"
         "pextlb $2, $0, $2\n\t"
@@ -5436,10 +5436,10 @@ void func_002DB0A8(s32 o0, s32 b, s32 c0, s32 d, s32 e0, s32 f0, s32 g0) {
         : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "hi", "lo", "memory");
 wait:
     if (*(volatile u32 *)0x1000A000 & 0x100) goto wait;
-    func_002BB730(0x1800);
+    op_spr_free(0x1800);
 }
 
-void func_002DB8A8(u8 *a, u8 *b, void *c, void *d, s32 e, s32 f, s32 g) {
+void omd_light_model_parts_002DB8A8(u8 *a, u8 *b, void *c, void *d, s32 e, s32 f, s32 g) {
     u8 m0[0x40];
     u8 m1[0x40];
     u8 *r;
@@ -5447,7 +5447,7 @@ void func_002DB8A8(u8 *a, u8 *b, void *c, void *d, s32 e, s32 f, s32 g) {
     u8 *p;
     u8 *o;
     s32 n;
-    r = (u8 *)func_002BB5F8(0x800);
+    r = (u8 *)op_spr_alloc(0x800);
     q = r + 0x300;
     __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r"(q), "r"(b) : "$2", "memory");
     __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r"(r + 0x310), "r"(b + 0x10) : "$2", "memory");
@@ -5462,24 +5462,24 @@ void func_002DB8A8(u8 *a, u8 *b, void *c, void *d, s32 e, s32 f, s32 g) {
     *(u8 **)(q + 0x2C) = m0;
     for (; n > 0; n--) {
         o = *(u8 **)p;
-        func_002BDDB8(m0, c, *(void **)(p + 4));
-        func_002BDDB8(m1, d, m0);
+        mat_mul_002BDDB8(m0, c, *(void **)(p + 4));
+        mat_mul_002BDDB8(m1, d, m0);
         *(u8 **)(q + 0x38) = o + *(s32 *)(o + 8);
         *(u8 **)(q + 0x3C) = o + *(s32 *)(o + 0xC);
         if (*(s32 *)q & 0x40) {
-            func_002E1E98(o, q, r, *(s32 *)a);
+            omd_light_vertices_flag40_002E1E98(o, q, r, *(s32 *)a);
         } else {
-            func_002E1CD8(o, q, r, *(s32 *)a);
-            func_002E1710(o, q, r);
+            omd_light_vertices_002E1CD8(o, q, r, *(s32 *)a);
+            omd_transform_vertices_fog_002E1710(o, q, r);
         }
         p += 0x10;
         *(s32 *)(r + 0x390) += *(s16 *)(o + 0x14) * 16;
         *(s32 *)(r + 0x394) += *(s16 *)(o + 0x12) * 32;
     }
-    func_002BB730(0x800);
+    op_spr_free(0x800);
 }
 
-void func_002DBA60(u8 *a, u8 *b, s32 mode, u8 *v, void *c, s32 g, f32 x, f32 y, f32 z) {
+void omd_apply_height_fade_002DBA60(u8 *a, u8 *b, s32 mode, u8 *v, void *c, s32 g, f32 x, f32 y, f32 z) {
     u8 m0[0x40];
     u8 m1[0x40];
     u8 *r;
@@ -5490,7 +5490,7 @@ void func_002DBA60(u8 *a, u8 *b, s32 mode, u8 *v, void *c, s32 g, f32 x, f32 y, 
     f32 off;
     f32 d;
     f32 t;
-    r = (u8 *)func_002BB5F8(0x800);
+    r = (u8 *)op_spr_alloc(0x800);
     q = r + 0x300;
     __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r"(q), "r"(b) : "$2", "memory");
     __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r"(r + 0x310), "r"(b + 0x10) : "$2", "memory");
@@ -5523,24 +5523,24 @@ void func_002DBA60(u8 *a, u8 *b, s32 mode, u8 *v, void *c, s32 g, f32 x, f32 y, 
     p = a + 0x10;
     for (; n > 0; n--) {
         o = *(u8 **)p;
-        func_002BDDB8(m0, c, *(void **)(p + 4));
+        mat_mul_002BDDB8(m0, c, *(void **)(p + 4));
         *(u8 **)(q + 0x38) = o + *(s32 *)(o + 8);
         *(u8 **)(q + 0x3C) = o + *(s32 *)(o + 0xC);
         switch (mode) {
         case 0:
-            func_002DAD68(o, q, r);
+            omd_calc_height_fade_down_002DAD68(o, q, r);
             break;
         case 1:
-            func_002DAE68(o, q, r);
+            omd_calc_height_fade_up_002DAE68(o, q, r);
             break;
         case 2:
-            func_002DAF68(o, q, r);
+            omd_calc_height_fade_band_002DAF68(o, q, r);
             break;
         }
         p += 0x10;
         *(s32 *)(r + 0x400) += *(s16 *)(o + 0x12) * 16;
     }
-    func_002BB730(0x800);
+    op_spr_free(0x800);
 }
 
 typedef struct Pk_002DBCB8 { struct Pk_002DBCB8 *next; u8 *vert; u8 *strip; s16 base; s16 mat; } Pk_002DBCB8;
@@ -5553,7 +5553,7 @@ typedef struct Tri_002DBCB8 { u16 i0; u16 i1; u16 i2; u8 pad6[0x16]; } Tri_002DB
 typedef struct Vtx_002DBCB8 { f32 x; f32 y; f32 z; u8 padC[0x14]; } Vtx_002DBCB8;
 typedef struct Clp_002DBCB8 { f32 x; f32 y; f32 z; f32 w; } Clp_002DBCB8;
 
-void func_002DBCB8(Hdr_002DBCB8 *hdr, Vtx_002DBCB8 *vin, s32 unused, Clp_002DBCB8 *clip, Ot_002DBCB8 *oin) {
+void omd_sort_triangles_by_depth_002DBCB8(Hdr_002DBCB8 *hdr, Vtx_002DBCB8 *vin, s32 unused, Clp_002DBCB8 *clip, Ot_002DBCB8 *oin) {
     Ot_002DBCB8 *p;
     Pk_002DBCB8 *pk;
     Rec_002DBCB8 *rec;
@@ -5645,9 +5645,9 @@ void func_002DBCB8(Hdr_002DBCB8 *hdr, Vtx_002DBCB8 *vin, s32 unused, Clp_002DBCB
 extern u8 D_004055A0[];
 extern u8 D_00488C40[];
 extern s32 D_00577270[];
-u8 *func_002C0AA0(u8 *, u8 *, u8 *);
+u8 *md_setup_draw_work_002C0AA0(u8 *, u8 *, u8 *);
 
-/* push/pop of the scratch stack, as in func_002BE840. The pinned registers in this
+/* push/pop of the scratch stack, as in spl_eval_3d_002BE840. The pinned registers in this
  * draft and the empty asms only steer the compiler to the original allocation/order. */
 static inline u8 *push_002DBEC0(s32 size) {
     register s32 idx asm("$5") = D_00405174;
@@ -5665,7 +5665,7 @@ static inline void pop_002DBEC0(void) {
     D_00405174 = idx;
 }
 
-s32 func_002DBEC0(u8 *a, u8 *b) {
+s32 omd_draw_model_path3_002DBEC0(u8 *a, u8 *b) {
     u8 *s;
     register u8 *r asm("$17");
     register s32 old asm("$16");
@@ -5684,7 +5684,7 @@ s32 func_002DBEC0(u8 *a, u8 *b) {
     k = 0x18;
     old = *(s32 *)b;
     *(s32 *)b = k;
-    r = (u8 *)((u8 *(*)(u8 *, u8 *, u8 *, s32))func_002C0AA0)(a, b, s, k);
+    r = (u8 *)((u8 *(*)(u8 *, u8 *, u8 *, s32))md_setup_draw_work_002C0AA0)(a, b, s, k);
     *(s32 *)b = old;
     __asm__("" : "+r"(r)); /* steering */
     { register s32 v asm("$3") = 0x44;
@@ -5692,15 +5692,15 @@ s32 func_002DBEC0(u8 *a, u8 *b) {
     __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(s2) : "memory");
     *(u32 *)(s + 0x394) = *(u32 *)(r + 4);
     t = (u64 *)(s + 0x800);
-    func_002E15C8(a, r, s);
+    omd_transform_vertices_float_002E15C8(a, r, s);
     *(u64 *)(s + 0x800) = 0x70000002;
     t[2] = 0x1000000000008001;
     t[3] = 0xE;
     t[5] = 0x22;
     t[4] = 2;
-    func_0031D4C8(0, 0);
-    func_0031E940(D_00404BDC, (s32)t | 0x80000000);
-    func_0031D4C8(0, 0);
+    sceGsSyncPath(0, 0);
+    sceDmaSend(D_00404BDC, (s32)t | 0x80000000);
+    sceGsSyncPath(0, 0);
     { register u8 *m asm("$3");
       register s32 o asm("$2");
       o = *(s32 *)(a + 4);
@@ -5973,8 +5973,8 @@ loop:
                 : "$2", "$3", "$4", "$5", "$6", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "$19", "memory");
             goto loop;
         } else {
-            func_0034B160(D_00488C40, p);
-            func_00336D60(1);
+            scePrintf(D_00488C40, p);
+            exit(1);
         }
     }
     D_00577270[4] += *(s32 *)(s + 0x1E0);
@@ -5986,9 +5986,9 @@ wait:
     t[2] = 0x1000000000008001;
     t[3] = 0xE;
     t[5] = 0x22;
-    func_0031D4C8(0, 0);
-    func_0031E940(D_00404BDC, (s32)t | 0x80000000);
-    func_0031D4C8(0, 0);
+    sceGsSyncPath(0, 0);
+    sceDmaSend(D_00404BDC, (s32)t | 0x80000000);
+    sceGsSyncPath(0, 0);
     pop_002DBEC0();
     return *(s32 *)(s + 0x334);
 }
@@ -6000,7 +6000,7 @@ extern s32 D_00577270[];
 /* Register pins, empty asm barriers, unused asm operands and the statement-expression
  * register temporaries only reproduce the original allocation and scheduling; the twelve
  * vertex loops and the two ordering-table inserts are hand-written in the original. */
-s32 func_002DC4F0(u8 *a0, u8 *b0) {
+s32 oef_draw_model_002DC4F0(u8 *a0, u8 *b0) {
     register u8 *a = a0;
     register u8 *b = b0;
     register u8 *w asm("$17");
@@ -6017,7 +6017,7 @@ s32 func_002DC4F0(u8 *a0, u8 *b0) {
     flags = *(u16 *)(b + 2);
     w = a;
     if (flags & 4) {
-        p = (u8 *)func_002BB5F8(0x1800);
+        p = (u8 *)op_spr_alloc(0x1800);
         flags = *(u16 *)(b + 2);
     } else {
         register u32 v asm("$4") = *(u32 *)(b + 0x14);
@@ -7489,14 +7489,14 @@ done:
                         v2 = qwc + v2;
                         *(u64 *)start = v2;
                     }
-                    func_002BAF80();
+                    dma_wait_gif_002BAF80();
                     {
                         register s32 z2 asm("$2");
                         __asm__ volatile("" : "=r"(z2)); /* steering: keeps $2 busy */
-                        func_0031E940(D_00404BDC, (s32)start | 0x80000000);
+                        sceDmaSend(D_00404BDC, (s32)start | 0x80000000);
                         __asm__ volatile("" : : "r"(z2)); /* steering */
                     }
-                    func_002BAF80();
+                    dma_wait_gif_002BAF80();
                     goto release;
                 }
                 {
@@ -7569,7 +7569,7 @@ ret_p:
     }
     if (({ register u32 m2 = flags & 4; m2; })) {
 release:
-        func_002BB730(0x1800);
+        op_spr_free(0x1800);
     }
     return *(s32 *)(b + 0x14);
 half2:
@@ -8922,7 +8922,7 @@ half2:
 
 typedef struct { f32 f __attribute__((packed)); } PackedF32_002DEDD0;
 
-s32 func_002DEDD0(void *a0, u8 *a1, f32 *a2) {
+s32 oef_draw_at_position_002DEDD0(void *a0, u8 *a1, f32 *a2) {
     f32 m[16] __attribute__((aligned(16)));
 
     do {
@@ -8938,16 +8938,16 @@ s32 func_002DEDD0(void *a0, u8 *a1, f32 *a2) {
         ((PackedF32_002DEDD0 *)&m[15])->f = one;
     } while (0);
     *(s32 *)&a2[3] = 0x3F800000;
-    func_003201E0(&m[12], D_004051C0, a2);
-    func_00320210(m, D_00405200, m);
+    sceVu0ApplyMatrix(&m[12], D_004051C0, a2);
+    sceVu0MulMatrix(m, D_00405200, m);
     *(s32 *)(a1 + 0x1C) = 0;
     *(f32 **)(a1 + 0x10) = m;
-    return ((s32 (*)(void *, void *))func_002DC4F0)(a0, a1);
+    return ((s32 (*)(void *, void *))oef_draw_model_002DC4F0)(a0, a1);
 }
 
 typedef struct { f32 f __attribute__((packed)); } PackedF32_002DEE60;
 
-void func_002DEE60(void *a0, void *a1, f32 *a2) {
+void oef_draw_at_position_lit_002DEE60(void *a0, void *a1, f32 *a2) {
     f32 m[16] __attribute__((aligned(16)));
 
     do {
@@ -8963,18 +8963,18 @@ void func_002DEE60(void *a0, void *a1, f32 *a2) {
         ((PackedF32_002DEE60 *)&m[15])->f = one;
     } while (0);
     *(s32 *)&a2[3] = 0x3F800000;
-    func_003201E0(&m[12], D_004051C0, a2);
-    func_00320210(m, D_00405200, m);
+    sceVu0ApplyMatrix(&m[12], D_004051C0, a2);
+    sceVu0MulMatrix(m, D_00405200, m);
     *(f32 **)((u8 *)a1 + 0x10) = m;
     *(f32 **)((u8 *)a1 + 0x1C) = m;
-    ((void (*)(void *, void *))func_002DF3A0)(a0, a1);
+    ((void (*)(void *, void *))oef_draw_model_wrapper_002DF3A0)(a0, a1);
 }
 
-void func_002BD9A0(u8 *, u8 *, u8 *);
+void mat_rotate_zyx_002BD9A0(u8 *, u8 *, u8 *);
 
 typedef struct { f32 f __attribute__((packed)); } PackedF32_002DEEF0;
 
-void func_002DEEF0(void *a0, void *a1, f32 *a2, u8 *a3) {
+void oef_draw_at_position_rotated_002DEEF0(void *a0, void *a1, f32 *a2, u8 *a3) {
     f32 m[16] __attribute__((aligned(16)));
 
     do {
@@ -8989,13 +8989,13 @@ void func_002DEEF0(void *a0, void *a1, f32 *a2, u8 *a3) {
         ((PackedF32_002DEEF0 *)&m[10])->f = one;
         ((PackedF32_002DEEF0 *)&m[15])->f = one;
     } while (0);
-    func_002BD9A0((u8 *)m, (u8 *)m, a3);
+    mat_rotate_zyx_002BD9A0((u8 *)m, (u8 *)m, a3);
     *(s32 *)&a2[3] = 0x3F800000;
-    func_003201E0(&m[12], D_004051C0, a2);
-    func_00320210(m, D_00405200, m);
+    sceVu0ApplyMatrix(&m[12], D_004051C0, a2);
+    sceVu0MulMatrix(m, D_00405200, m);
     *(f32 **)((u8 *)a1 + 0x10) = m;
     *(f32 **)((u8 *)a1 + 0x1C) = m;
-    ((void (*)(void *, void *))func_002DF3A0)(a0, a1);
+    ((void (*)(void *, void *))oef_draw_model_wrapper_002DF3A0)(a0, a1);
 }
 
 typedef struct {
@@ -9005,7 +9005,7 @@ typedef struct {
     u8 data[1];
 } Ent2DEFA0;
 
-void func_002DEFA0(u8 *a, u64 val, s32 lo, s32 hi) {
+void oef_replace_tex_reg_in_range_002DEFA0(u8 *a, u64 val, s32 lo, s32 hi) {
     u8 *p;
     u8 *q;
     Ent2DEFA0 *e;
@@ -9059,11 +9059,11 @@ void func_002DEFA0(u8 *a, u64 val, s32 lo, s32 hi) {
     }
 }
 
-void func_002DF140(s32 arg0, s32 arg1) {
-    func_002DEFA0((u8 *)arg0, arg1, 0, 0x4000);
+void oef_replace_tex_reg_all_002DF140(s32 arg0, s32 arg1) {
+    oef_replace_tex_reg_in_range_002DEFA0((u8 *)arg0, arg1, 0, 0x4000);
 }
 
-/* Hand-written: replaces the two 14-bit fields of the 64-bit register value and tail-jumps to func_002DEFA0. */
+/* Hand-written: replaces the two 14-bit fields of the 64-bit register value and tail-jumps to oef_replace_tex_reg_in_range_002DEFA0. */
 __asm__(
     ".section .text\n"
     ".align 3\n"
@@ -9095,12 +9095,12 @@ __asm__(
     ".set reorder\n"
 );
 
-void func_002DF1A0(s32 arg0, s32 arg1, s32 arg2) {
+void oef_replace_tex_reg_all_002DF1A0(s32 arg0, s32 arg1, s32 arg2) {
     func_002DF150(arg0, arg1 & 0xFFFF, arg2 & 0xFFFF, 0, 0x4000);
 }
 
-void func_002DF1B8(s32 arg0, s32 arg1) {
-    func_002DF140(arg0, arg1);
+void oef_replace_tex_reg_wrapper_002DF1B8(s32 arg0, s32 arg1) {
+    oef_replace_tex_reg_all_002DF140(arg0, arg1);
 }
 
 typedef struct {
@@ -9110,7 +9110,7 @@ typedef struct {
     u8 data[1];
 } Ent2DF1C0;
 
-void func_002DF1C0(u8 *a, s32 b, s32 c, s32 d, s32 f) {
+void oef_remap_tbp_cbp_002DF1C0(u8 *a, s32 b, s32 c, s32 d, s32 f) {
     u8 *p;
     u8 *q;
     Ent2DF1C0 *e;
@@ -9167,13 +9167,13 @@ void func_002DF1C0(u8 *a, s32 b, s32 c, s32 d, s32 f) {
     }
 }
 
-s32 func_002DF328(u16 *arg0) {
+s32 oef_calc_data_size_002DF328(u16 *arg0) {
     s32 m = 7;
     if (arg0[0] & 8) m = 0xE;
     return (m * ((s16 *)arg0)[1] + 7) << 4;
 }
 
-u8 *func_002DF350(u8 *p, s32 i) {
+u8 *oef_get_table_entry_002DF350(u8 *p, s32 i) {
     u32 o = *(u32 *)(p + 0x18);
     u32 v;
     if (o > 0xFFFFF) {
@@ -9188,13 +9188,13 @@ u8 *func_002DF350(u8 *p, s32 i) {
     return (u8 *)(v + (u32)p);
 }
 
-void func_002DF3A0(u8 *a, u8 *b) {
-    func_002DC4F0(a, b);
+void oef_draw_model_wrapper_002DF3A0(u8 *a, u8 *b) {
+    oef_draw_model_002DC4F0(a, b);
 }
 
 typedef struct { s32 a[0x40]; s32 b[0x40]; s32 c[0x40]; u16 x300; u16 x302; } A_2DF3A8;
 typedef struct { u16 h; u8 pad[0xE]; s32 v[0x40]; } B_2DF3A8;
-void func_002DF3A8(void) {
+void op_texqueue_clear_002DF3A8(void) {
     s32 i;
     for (i = 0; i < 0x40; i++) {
         ((A_2DF3A8 *)D_00588AA0)->c[i] = 0;
@@ -9211,7 +9211,7 @@ extern u8 D_00577290[];
 extern s32 D_00405AE8[];
 extern s32 D_00405B40[];
 typedef struct { s16 dbp, dbw, psm, x, y, w, h; } LoadRect_002DF3F8;
-void func_002DF3F8(LoadRect_002DF3F8 *p, s32 src) {
+void gs_load_image_split_002DF3F8(LoadRect_002DF3F8 *p, s32 src) {
     s32 dbg = 0;
     LoadRect_002DF3F8 *q = p;
     s32 size = p->w * p->h * D_00405AE8[p->psm] / 16;
@@ -9220,11 +9220,11 @@ void func_002DF3F8(LoadRect_002DF3F8 *p, s32 src) {
     q->w = p->w;
     q->h = p->h;
     if (size <= 0x3FFFF) {
-        func_0031D7E0(D_00577290, p->dbp, p->dbw, p->psm, p->x, p->y, p->w, p->h);
+        sceGsSetDefLoadImage(D_00577290, p->dbp, p->dbw, p->psm, p->x, p->y, p->w, p->h);
         FlushCache(0);
-        func_0031D4C8(0, 0);
-        func_0031DB08(D_00577290, src);
-        func_0031D4C8(0, 0);
+        sceGsSyncPath(0, 0);
+        sceGsExecLoadImage(D_00577290, src);
+        sceGsSyncPath(0, 0);
     } else {
         s32 y;
         s32 rows;
@@ -9245,25 +9245,25 @@ void func_002DF3F8(LoadRect_002DF3F8 *p, s32 src) {
             }
             /* Dead debug print (dbg is always 0): leaves the original's 16 unused stack bytes. */
             if (dbg) {
-                func_0033ED50(p, 1, 2, 3, 4, 5, 6, 7, 8);
+                printf(p, 1, 2, 3, 4, 5, 6, 7, 8);
             }
             y += rows;
-            func_0031D7E0(D_00577290, (s16)dbp, p->dbw, p->psm, p->x, 0, p->w, (s16)rows);
+            sceGsSetDefLoadImage(D_00577290, (s16)dbp, p->dbw, p->psm, p->x, 0, p->w, (s16)rows);
             FlushCache(0);
-            func_0031D4C8(0, 0);
-            func_0031DB08(D_00577290, src);
+            sceGsSyncPath(0, 0);
+            sceGsExecLoadImage(D_00577290, src);
             src += qwc;
-            func_0031D4C8(0, 0);
+            sceGsSyncPath(0, 0);
         }
     }
 }
 
-void func_002DF610(s16 *p, s32 b) {
-    func_0031D9C8(D_005772F0, p[0], p[1], p[2], p[3], p[4], p[5], p[6]);
-    func_0031D4C8(0, 0);
+void gs_store_image_002DF610(s16 *p, s32 b) {
+    sceGsSetDefStoreImage(D_005772F0, p[0], p[1], p[2], p[3], p[4], p[5], p[6]);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
-    func_0031DC88(D_005772F0, b);
-    func_0031D4C8(0, 0);
+    sceGsExecStoreImage(D_005772F0, b);
+    sceGsSyncPath(0, 0);
     FlushCache(0);
 }
 
@@ -9271,7 +9271,7 @@ extern u8 D_00405AD0[];
 
 typedef struct { u32 total; s32 clutSize; s32 imageSize; u8 pad0C[6]; u8 clutType; u8 type; s16 w; s16 h; u16 tex0lo; u16 pad1A; u32 tex0hi; u8 pad20[8]; u8 sw; u8 pad29; u8 ox; u8 oy; } Pic_002DF698;
 
-void func_002DF698(u8 *tex) {
+void tim2_upload_to_vram_002DF698(u8 *tex) {
     u8 buf[0x60];
     u8 buf2[0x60];
     Pic_002DF698 *pic = (Pic_002DF698 *)(tex + 0x10);
@@ -9288,27 +9288,27 @@ void func_002DF698(u8 *tex) {
         h = pic->h;
         sw = pic->sw;
         w = pic->w;
-        func_0031D7E0(buf, tbp & 0x3FFF, sw / 4, psm, pic->ox << 4, pic->oy << 4, w, h);
-        func_0031D4C8(0, 0);
+        sceGsSetDefLoadImage(buf, tbp & 0x3FFF, sw / 4, psm, pic->ox << 4, pic->oy << 4, w, h);
+        sceGsSyncPath(0, 0);
         FlushCache(0);
-        func_0031DB08(buf, (u32)(image = tex + 0x40));
+        sceGsExecLoadImage(buf, (u32)(image = tex + 0x40));
     }
     if (pic->clutSize) {
-        func_0031D7E0(buf2, (pic->tex0hi >> 5) & 0x3FFF, 1, D_00405AD0[pic->clutType], 0, 0, 0x10, (s16)(pic->clutSize >> 6));
-        func_0031D4C8(0, 0);
+        sceGsSetDefLoadImage(buf2, (pic->tex0hi >> 5) & 0x3FFF, 1, D_00405AD0[pic->clutType], 0, 0, 0x10, (s16)(pic->clutSize >> 6));
+        sceGsSyncPath(0, 0);
         FlushCache(0);
-        func_0031DB08(buf2, (u32)(image + pic->imageSize));
+        sceGsExecLoadImage(buf2, (u32)(image + pic->imageSize));
     }
 }
 
-void func_002B9500(void);
+void gs_texflush_002B9500(void);
 /* Steering: the empty asms only stop the scheduler from mixing the steps. The original writes each step in
  * strict order, and its DMA start has a dead "li $3, 4" with $2-$4 in fixed roles, so that part was probably
  * hand-written inline asm. */
-void func_002DF7C8(u8 *a, s32 n, u16 tex, s32 flag) {
+void op_oef2_clut_upload_chain_002DF7C8(u8 *a, s32 n, u16 tex, s32 flag) {
     u8 unused[0xC0];
     if (n < 0x11) {
-        u8 *p = (u8 *)func_002BB5F8(0x800);
+        u8 *p = (u8 *)op_spr_alloc(0x800);
         u8 *q;
         u8 *src;
         u16 cbp;
@@ -9318,7 +9318,7 @@ void func_002DF7C8(u8 *a, s32 n, u16 tex, s32 flag) {
         u8 *d;
         register s32 mode __asm__("$3");
         register s32 chcr __asm__("$4");
-        func_0031D7E0(p, (s16)tex, 1, 0, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(p, (s16)tex, 1, 0, 0, 0, 0x10, 0x10);
         q = p + 0x100;
         __asm__("" : "=r"(q) : "0"(q));
         tag = 0x30000005; *(u32 *)q = tag;
@@ -9328,7 +9328,7 @@ void func_002DF7C8(u8 *a, s32 n, u16 tex, s32 flag) {
         src = (((u32)a & 0x70000000) == 0x70000000) ? (u8 *)((s32)a - (s32)0x80000000) : a;
         cbp = tex;
         q = p + 0x110;
-        func_0031D4C8(0, 0);
+        sceGsSyncPath(0, 0);
         for (i = 0; i < n; i++) {
             __asm__ volatile("sq $0, 0(%0)" : : "r"(q) : "memory");
             tag = 0x10000003; *(u32 *)q = tag;
@@ -9363,10 +9363,10 @@ void func_002DF7C8(u8 *a, s32 n, u16 tex, s32 flag) {
         *(volatile u32 *)(d + 0x2030) = addr;
         *(volatile u32 *)(d + 0x2000) = chcr;
         if (flag) {
-            func_0031D4C8(0, 0);
-            func_002B9500();
+            sceGsSyncPath(0, 0);
+            gs_texflush_002B9500();
         }
-        func_002BB730(0x800);
+        op_spr_free(0x800);
     }
 }
 
@@ -9391,7 +9391,7 @@ typedef struct {
     u8 psm;
 } Tex_002DF988;
 
-void func_002DF988(s32 *a, s32 flag) {
+void op_oef2_texture_load(s32 *a, s32 flag) {
     Tex_002DF988 *t = (Tex_002DF988 *)a;
     u8 img[0x60];
 
@@ -9436,13 +9436,13 @@ void func_002DF988(s32 *a, s32 flag) {
             "nop\n\t"
             "nop\n\t"
             ".set reorder\n\t" : : : "$2", "memory");
-        func_0034B160(D_00488C70);
-        func_002BC170((s32)&D_00588DB0, (s32)D_00488C98);
-        func_002BC158((s32)&D_00588DB0 + 0x10, (s32)D_00488CA8);
-        func_002BC168((s32)&D_00588DB0 + 0x110, (s32)D_00488CB8);
-        func_002BC158((s32)&D_00588DB0 + 0x150, (s32)D_00488CC8);
-        func_002BC160(0x70003F00, (s32)D_00488CD8);
-        func_00336D60(1);
+        scePrintf(D_00488C70);
+        dbg_dump_memory_32_002BC170((s32)&D_00588DB0, (s32)D_00488C98);
+        dbg_dump_memory_256_002BC158((s32)&D_00588DB0 + 0x10, (s32)D_00488CA8);
+        dbg_dump_memory_64_002BC168((s32)&D_00588DB0 + 0x110, (s32)D_00488CB8);
+        dbg_dump_memory_256_002BC158((s32)&D_00588DB0 + 0x150, (s32)D_00488CC8);
+        dbg_dump_memory_128_002BC160(0x70003F00, (s32)D_00488CD8);
+        exit(1);
     }
     {
         /* declaration order matters: gcse hashes on pseudo numbers, which sets the two spill slots */
@@ -9463,10 +9463,10 @@ void func_002DF988(s32 *a, s32 flag) {
         x = t->x;
         y = t->y;
         if ((s32)(w * h) <= 0x3FFFF) {
-            func_0031D7E0(img, dbp, bw / 64, t->psm, x << 4, y << 4, (s16)w, (s16)h);
+            sceGsSetDefLoadImage(img, dbp, bw / 64, t->psm, x << 4, y << 4, (s16)w, (s16)h);
             FlushCache(0);
-            func_0031D4C8(0, 0);
-            func_0031DB08(img, t->data);
+            sceGsSyncPath(0, 0);
+            sceGsExecLoadImage(img, t->data);
         } else {
             s32 next;
             s32 data;
@@ -9480,34 +9480,34 @@ void func_002DF988(s32 *a, s32 flag) {
                 next = top + 0x100;
                 rh = h - top;
                 if (h >= next) rh = 0x100;
-                func_0031D7E0(img, (s16)bp, bw / 64, t->psm, (s16)xx, 0, (s16)w, (s16)rh);
+                sceGsSetDefLoadImage(img, (s16)bp, bw / 64, t->psm, (s16)xx, 0, (s16)w, (s16)rh);
                 FlushCache(0);
-                func_0031D4C8(0, 0);
-                func_0031DB08(img, data);
-                func_0031D4C8(0, 0);
+                sceGsSyncPath(0, 0);
+                sceGsExecLoadImage(img, data);
+                sceGsSyncPath(0, 0);
                 data += wl << 8;
                 bp += wl;
             }
         }
     }
     if (flag != 0) {
-        func_0031D4C8(0, 0);
-        func_002B9500();
+        sceGsSyncPath(0, 0);
+        gs_texflush_002B9500();
     }
 }
 
 extern u8 D_00488CE0[];
-void func_002DFC70(s32 *p, s32 x) {
+void op_oef2_clut_load(s32 *p, s32 x) {
     if (p[1] == 0) {
-        func_0034B160(D_00488CE0);
-        func_00336D60(1);
+        scePrintf(D_00488CE0);
+        exit(1);
     }
-    func_002DF7C8((u8 *)p[1], ((u8 *)p)[9], *(u16 *)p, x);
+    op_oef2_clut_upload_chain_002DF7C8((u8 *)p[1], ((u8 *)p)[9], *(u16 *)p, x);
 }
 
-void func_002DF7C8(u8 *a, s32 b, u16 c, s32 d);
+void op_oef2_clut_upload_chain_002DF7C8(u8 *a, s32 b, u16 c, s32 d);
 
-void func_002DFCB0(u8 *obj, s16 a, s32 b) {
+void op_oef2_clut_load_inverted_002DFCB0(u8 *obj, s16 a, s32 b) {
     u8 *buf;
     u8 *d;
     u8 *s;
@@ -9515,9 +9515,9 @@ void func_002DFCB0(u8 *obj, s16 a, s32 b) {
     s32 i;
 
     if ((u32)obj - 0x07000001 < 0x3FFFFF) {
-        func_002BB070();
+        stub_002BB070();
     }
-    buf = (u8 *)func_002BB5F8(obj[9] << 10);
+    buf = (u8 *)op_spr_alloc(obj[9] << 10);
     d = buf;
     s = *(u8 **)(obj + 4);
     n = obj[9] << 8;
@@ -9537,11 +9537,11 @@ void func_002DFCB0(u8 *obj, s16 a, s32 b) {
         d += 4;
         s += 4;
     }
-    func_002DF7C8(buf, obj[9], a, b);
-    func_002BB730(obj[9] << 10);
+    op_oef2_clut_upload_chain_002DF7C8(buf, obj[9], a, b);
+    op_spr_free(obj[9] << 10);
 }
 
-s32 func_002DFDC8(u8 *o, s32 a) {
+s32 oef2_texture_set_tbp_002DFDC8(u8 *o, s32 a) {
 s32 v = *(s32 *)o;
 u16 h = *(s32 *)o;
 o[0x1F] = 1;
@@ -9549,28 +9549,28 @@ o[0x1F] = 1;
 return h & 0x3FFF;
 }
 
-s32 func_002DFDF8(u8 *o, u32 a) {
+s32 oef2_texture_set_tbp_offset_002DFDF8(u8 *o, u32 a) {
     a = (a & 0x3FFF) + (*(u16 *)o & 0xFC);
     o[0x1F] = 1;
     *(s32 *)o = (*(s32 *)o & 0xFFFFC000) | a;
     return a;
 }
 
-s32 func_002DFE30(u16 *arg0, s32 arg1) {
+s32 oef2_clut_set_cbp_002DFE30(u16 *arg0, s32 arg1) {
     u16 old = *arg0;
     *arg0 = arg1 & 0x3FFF;
     ((u8 *)arg0)[0xF] = 1;
     return old;
 }
 
-s32 func_002DFE48(u8 *o, u32 a) {
+s32 oef2_clut_set_cbp_offset_002DFE48(u8 *o, u32 a) {
     a = (a & 0x3FFF) + (*(u16 *)o & 0x3C);
     *(u16 *)o = a;
     o[0xF] = 1;
     return a;
 }
 
-s32 func_002DFE70(u8 *a, u8 *b, u8 *c) {
+s32 sprite_calc_uv_002DFE70(u8 *a, u8 *b, u8 *c) {
     s32 ret;
     __asm__ volatile(
         ".set noreorder\n\t"
@@ -9662,7 +9662,7 @@ s32 func_002DFE70(u8 *a, u8 *b, u8 *c) {
     return ret;
 }
 
-s32 func_002DFE70(u8 *a, u8 *b, u8 *c);
+s32 sprite_calc_uv_002DFE70(u8 *a, u8 *b, u8 *c);
 
 static inline u128 Widen_002DFF98(s32 v) {
     u128 q;
@@ -9678,8 +9678,8 @@ static inline void AddOne_002DFF98(u128 *d, u128 q) {
     __asm__ volatile("pextlw %0, %2, %2\n\tqmtc2.ni %3, $vf31\n\tqmtc2.ni %0, $vf30\n\t.word 0x4BFEFFE8 /* vadd.xyzw $vf31, $vf31, $vf30 */\n\tsqc2 $vf31, %1" : "=r"(one), "=m"(*d) : "r"(0x3F800000), "r"(q));
 }
 
-/* old-style definition: func_002A5148 calls it through a prototype with promoted (s32) arguments */
-s32 func_002DFF98(pkt, sprite, x, clut, e, f, g, col, f9, f10) s32 pkt; s32 *sprite; s32 x; u16 clut; s32 e; s32 f; s32 g; s32 col; u8 f9; u8 f10; {
+/* old-style definition: ef_op_sprite_draw_commands_002A5148 calls it through a prototype with promoted (s32) arguments */
+s32 sprite_build_packet_002DFF98(pkt, sprite, x, clut, e, f, g, col, f9, f10) s32 pkt; s32 *sprite; s32 x; u16 clut; s32 e; s32 f; s32 g; s32 col; u8 f9; u8 f10; {
     u8 *p = (u8 *)pkt;
     u8 *b = (u8 *)sprite;
     u8 *m = D_005770F0;
@@ -9689,7 +9689,7 @@ s32 func_002DFF98(pkt, sprite, x, clut, e, f, g, col, f9, f10) s32 pkt; s32 *spr
     s32 h = u << 4;
     s32 px = *(s32 *)(m + 0x40);
     s32 py = *(s32 *)(m + 0x44);
-    u128 q = Widen_002DFF98(((s32 (*)(u64, s32, s32))func_002DFE70)(*(u64 *)b, f, g));
+    u128 q = Widen_002DFF98(((s32 (*)(u64, s32, s32))sprite_calc_uv_002DFE70)(*(u64 *)b, f, g));
 
     *(u64 *)(p + 0x10) = 0xC02B400000000001;
     *(u64 *)(p + 0x18) = 0x42412EEEEEEE;
@@ -9725,14 +9725,14 @@ s32 func_002DFF98(pkt, sprite, x, clut, e, f, g, col, f9, f10) s32 pkt; s32 *spr
     *(u128 *)(p + 0x100) = *(u128 *)(m + 0x50);
     *(u128 *)(p + 0x110) = *(u128 *)(m + 0x60);
     *(u128 *)(p + 0x120) = *(u128 *)(m + 0x70);
-    func_002BA1A0(p, 0x13, e, 0);
+    ot_add_16_002BA1A0(p, 0x13, e, 0);
     return (s32)(p + 0x130);
 }
 
 typedef struct { u32 total; s32 clutSize; s32 imageSize; u8 pad0C[7]; u8 type; u16 w; u16 h; u16 tex0lo; u16 pad1A; u32 tex0hi; u8 pad20[8]; u8 sw; u8 pad29; u8 ox; u8 oy; } Pic_002E01E8;
 extern u8 D_00405AD0[];
 
-s32 func_002E01E8(s32 pkt, s32 mode, s32 data, s32 a3, s32 a4) {
+s32 tim2_build_upload_packet_002E01E8(s32 pkt, s32 mode, s32 data, s32 a3, s32 a4) {
     u8 *tex = (u8 *)data;
     u8 *p;
     Pic_002E01E8 *pic = (Pic_002E01E8 *)(tex + 0x10);
@@ -9750,7 +9750,7 @@ s32 func_002E01E8(s32 pkt, s32 mode, s32 data, s32 a3, s32 a4) {
     image = tex + 0x40;
     clut = image + pic->imageSize;
     if (pic->clutSize) {
-        func_0031D7E0(p + 0x10, cbp, 1, 0, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(p + 0x10, cbp, 1, 0, 0, 0, 0x10, 0x10);
         v = (*(u32 *)(p + 0x60) & 0x7FFF) | 0x30000000;
         __asm__ volatile ("sq $0, 0x70(%0)" : : "r" (p) : "memory");
         *(u32 *)(p + 0x70) = v;
@@ -9771,22 +9771,22 @@ s32 func_002E01E8(s32 pkt, s32 mode, s32 data, s32 a3, s32 a4) {
         sw = w;
     }
     *(u32 *)p = 0x10000006;
-    func_0031D7E0(p + 0x10, tbp, sw / 64, D_00405AD0[pic->type], x, y, (s16)w, (s16)h);
+    sceGsSetDefLoadImage(p + 0x10, tbp, sw / 64, D_00405AD0[pic->type], x, y, (s16)w, (s16)h);
     v = (*(u32 *)(p + 0x60) & 0x7FFF) | 0x30000000;
     __asm__ volatile ("sq $0, 0x70(%0)" : : "r" (p) : "memory");
     *(u32 *)(p + 0x70) = v;
     *(u8 **)(p + 0x74) = image;
-    func_002BA338((u8 *)pkt, 1, mode, 0);
+    ot_add_main_002BA338((u8 *)pkt, 1, mode, 0);
     p += 0x80;
     __asm__ volatile ("sq $0, 0(%0)" : : "r" (pkt) : "memory");
     *(u32 *)pkt = 0x10000006;
-    func_002BA338(p, 1, mode, 0);
+    ot_add_main_002BA338(p, 1, mode, 0);
     return (s32)(p + 0x10);
 }
 
 extern u8 D_00405AA0[];
 
-s32 func_002E03B0(u8 *obj, s32 mask, s32 flag) {
+s32 op_vram_register_002E03B0(u8 *obj, s32 mask, s32 flag) {
     S_002E0C48 *s = &D_00588DB0;
     s32 u;
     s32 x;
@@ -9883,14 +9883,14 @@ s32 func_002E03B0(u8 *obj, s32 mask, s32 flag) {
 
 // diff 0
 typedef struct { s32 *a[64]; u8 *b[64]; s32 c[64]; u16 head; u16 count; } Queue_002E06F8;
-s32 func_002E06F8(s32 *obj, s32 mask) {
+s32 op_texqueue_add_texture_002E06F8(s32 *obj, s32 mask) {
     Queue_002E06F8 *q;
     u32 n;
     s32 i;
     if (obj == 0) return -1;
     if (obj[5] == 0) goto fail;
     if (!((u32)((*(u32 *)obj & 0x3FFF) - 0x3800) < 0x400) && *(u8 *)&D_00588616 != 0) {
-        if ((((s32 (*)(s32 *, s32, s32))func_002E03B0)(obj, mask, 0)) >= 0) goto ok;
+        if ((((s32 (*)(s32 *, s32, s32))op_vram_register_002E03B0)(obj, mask, 0)) >= 0) goto ok;
     fail:
         return -1;
     }
@@ -9916,14 +9916,14 @@ static inline void log_002E07B0(s32 *obj, s32 mask) {
     g->mask[j] = mask;
     g->count++;
 }
-s32 func_002E07B0(s32 *obj, s32 mask) {
+s32 op_texqueue_add_clut_002E07B0(s32 *obj, s32 mask) {
     Queue_002E07B0 *q;
     u32 n;
     u32 i;
     if (obj == 0) return -1;
     if (obj[1] == 0) goto fail;
     if (!((u32)(*(u16 *)obj - 0x3800) < 0x400) && *(u8 *)&D_00588616 != 0) {
-        if (((s32 (*)(s32 *, s32, s32))func_002E03B0)(obj, mask, 1) >= 0) goto ok;
+        if (((s32 (*)(s32 *, s32, s32))op_vram_register_002E03B0)(obj, mask, 1) >= 0) goto ok;
     fail:
         return -1;
     }
@@ -9940,7 +9940,7 @@ s32 func_002E07B0(s32 *obj, s32 mask) {
     return 0;
 }
 
-s32 func_002E0898(s32 arg0, s32 arg1, s32 arg2, s32 d) {
+s32 op_texqueue_add_range_002E0898(s32 arg0, s32 arg1, s32 arg2, s32 d) {
     u8 *a = (u8 *)arg0;
     u16 b = arg1;
     u16 c = arg2;
@@ -9954,10 +9954,10 @@ s32 func_002E0898(s32 arg0, s32 arg1, s32 arg2, s32 d) {
     n1 = h < *(u16 *)(a + 0x44) ? h : *(u16 *)(a + 0x44);
     if (h >= *(u16 *)(a + 0x46)) h = *(u16 *)(a + 0x46);
     for (i = b; i < n1; i++) {
-        func_002E06F8(func_002BCFF8((s32)a, 2, i), d);
+        op_texqueue_add_texture_002E06F8(oef_get_data_002BCFF8((s32)a, 2, i), d);
     }
     for (i = b; i < h; i++) {
-        func_002E07B0(func_002BCFF8((s32)a, 3, i), d);
+        op_texqueue_add_clut_002E07B0(oef_get_data_002BCFF8((s32)a, 3, i), d);
     }
 }
 
@@ -9969,7 +9969,7 @@ typedef struct {
     u16 count;
 } Queue_002E09B8;
 
-void func_002E09B8(void) {
+void op_texqueue_process_002E09B8(void) {
     Queue_002E09B8 *q = (Queue_002E09B8 *)D_00588AA0;
     s32 total;
     s32 head;
@@ -9984,14 +9984,14 @@ void func_002E09B8(void) {
             u16 idx = (head + i) % 64;
             p = q->a[idx];
             if (p != NULL) {
-                func_002DF988(p, 1);
+                op_oef2_texture_load(p, 1);
                 q->a[idx] = NULL;
                 q->c[idx] = 0;
                 total += p[4];
             }
             p = q->b[idx];
             if (p != NULL) {
-                func_002DFC70(p, 1);
+                op_oef2_clut_load(p, 1);
                 q->b[idx] = NULL;
                 q->c[idx] = 0;
                 total += ((u16 *)p)[1] << 4;
@@ -10006,7 +10006,7 @@ void func_002E09B8(void) {
     }
 }
 
-s32 func_002E0B20(s32 a) {
+s32 op_texqueue_check_pending_002E0B20(s32 a) {
     struct S_002E0B20 *b = (struct S_002E0B20 *)D_00588AA0;
     u16 i = 0;
     u16 n = b->n;
@@ -10017,7 +10017,7 @@ s32 func_002E0B20(s32 a) {
     } return 0;
 }
 
-void func_002E0BA0(s32 a) {
+void op_texqueue_flush_all_002E0BA0(s32 a) {
     u8 *base = D_00588AA0;
     s32 *c = (s32 *)(base + 0x200);
     s32 *b = (s32 *)(base + 0x100);
@@ -10027,8 +10027,8 @@ void func_002E0BA0(s32 a) {
     i >= 0;
     i--) { s32 *x = (s32 *)*a;
     s32 *y = (s32 *)*b;
-    if (x) { func_002DF988(x, 1);
-    } if (y) { func_002DFC70(y, 1);
+    if (x) { op_oef2_texture_load(x, 1);
+    } if (y) { op_oef2_clut_load(y, 1);
     } *a = 0;
     *b = 0;
     *c = 0;
@@ -10039,7 +10039,7 @@ void func_002E0BA0(s32 a) {
     *(s16 *)(base + 0x302) = 0;
 }
 
-void func_002E0C48(s32 m) {
+void op_vram_reload_002E0C48(s32 m) {
     s32 i;
     S_002E0C48 *s;
     if (*(u8 *)&D_00588616 == 0) return;
@@ -10047,12 +10047,12 @@ void func_002E0C48(s32 m) {
     if (s->n == 0) return;
     for (i = 0;
     i < s->n;
-    i++) { if (s->m[i] & m) { if (s->f[i] == 0) func_002DF988(s->p[i], 1);
-    else func_002DFC70(s->p[i], 1);
+    i++) { if (s->m[i] & m) { if (s->f[i] == 0) op_oef2_texture_load(s->p[i], 1);
+    else op_oef2_clut_load(s->p[i], 1);
     } };
 }
 
-void func_002E0D00(u32 mask) {
+void op_vram_unregister_002E0D00(u32 mask) {
     S_002E0C48 *s = &D_00588DB0;
     Log_002E07B0 *g;
     s32 last = -1;
@@ -10083,11 +10083,11 @@ typedef struct {
     u8 x19;
 } S_002E0D90;
 
-void func_002E0D90(s32 arg0, s32 id, u8 *dst) {
+void op_get_texture_info_002E0D90(s32 arg0, s32 id, u8 *dst) {
     s32 h;
     id = (s16)id;
     if (id >= 0) {
-        u128 *src = (u128 *)func_002BCFF8(arg0, 2, id);
+        u128 *src = (u128 *)oef_get_data_002BCFF8(arg0, 2, id);
         ((u128 *)dst)[0] = src[0];
         ((u128 *)dst)[1] = src[1];
         return;
@@ -10123,16 +10123,16 @@ void func_002E0D90(s32 arg0, s32 id, u8 *dst) {
     ((S_002E0D90 *)dst)->x19 = 0;
 }
 
-void func_002E0EF0(u128 *arg0, u128 *arg1) {
+void copy_32_bytes_002E0EF0(u128 *arg0, u128 *arg1) {
     arg0[0] = arg1[0];
     arg0[1] = arg1[1];
 }
 
-void func_002E0F08(u128 *arg0, u128 *arg1) {
+void copy_16_bytes_002E0F08(u128 *arg0, u128 *arg1) {
     *arg0 = *arg1;
 }
 
-s32 func_002E0F18(s32 a, s32 b) {
+s32 gs_get_buffer_address_002E0F18(s32 a, s32 b) {
     s32 r = D_00577110 & 0x1FF;
     s32 step;
 
@@ -10172,7 +10172,7 @@ s32 func_002E0F18(s32 a, s32 b) {
     return r;
 }
 
-void func_002E1010(void) {
+void stub_002E1010(void) {
 }
 
 extern u8 D_0041FC50[];
@@ -10183,30 +10183,30 @@ typedef struct {
     u8 unk4[0x30];
     s32 unk34;
 } S_002E1018;
-void func_002DFCB0(u8 *obj, s16 a, s32 b);
+void op_oef2_clut_load_inverted_002DFCB0(u8 *obj, s16 a, s32 b);
 
 static inline S_002E1018 *get_002E1018(void) {
     return (S_002E1018 *)D_00588610;
 }
-void func_002E1018(void) {
+void op_load_system_textures_002E1018(void) {
     u8 *tbl;
     s32 i;
     if (!get_002E1018()->unk3) return;
     tbl = D_0041FC50;
-    func_002BCFD8(tbl);
+    oef_set_from_header_002BCFD8(tbl);
     for (i = 0; i < 7; i++) {
-        func_002DF988(func_002BCFF8((s32)tbl, 2, i), 1);
-        func_002DFC70(func_002BCFF8((s32)tbl, 3, i), 1);
+        op_oef2_texture_load(oef_get_data_002BCFF8((s32)tbl, 2, i), 1);
+        op_oef2_clut_load(oef_get_data_002BCFF8((s32)tbl, 3, i), 1);
     }
     if (!get_002E1018()->unk34) return;
     for (i = 0; i < 7; i++) {
         if (D_00405AD8[i]) {
-            func_002DFCB0((u8 *)func_002BCFF8((s32)tbl, 3, i), D_00405AD8[i], 1);
+            op_oef2_clut_load_inverted_002DFCB0((u8 *)oef_get_data_002BCFF8((s32)tbl, 3, i), D_00405AD8[i], 1);
         }
     }
 }
 
-void func_002E1108(s32 arg0) {
+void op_vram_set_enable_002E1108(s32 arg0) {
     D_00588616 = arg0;
 }
 
@@ -10219,7 +10219,7 @@ typedef struct {
     s32 *second[8][2];
 } Work002E1118;
 
-void func_002E1118(void) {
+void op_reload_slot_textures_002E1118(void) {
     Work002E1118 *w;
     s32 i;
     s32 j;
@@ -10229,23 +10229,23 @@ void func_002E1118(void) {
         for (i = 0; i < 8; i++) {
             if (w->active[i]) {
                 for (j = 0; j < 2; j++) {
-                    if (w->first[i][j]) func_002DF988(w->first[i][j], 1);
-                    if (w->second[i][j]) func_002DFC70(w->second[i][j], 1);
+                    if (w->first[i][j]) op_oef2_texture_load(w->first[i][j], 1);
+                    if (w->second[i][j]) op_oef2_clut_load(w->second[i][j], 1);
                 }
             }
         }
     }
 }
 
-void func_002E1208(void) {
-    func_002B8AA0();
-    func_002E0BA0(0xFFFF);
+void op_texture_reset_002E1208(void) {
+    gs_send_env_packet_002B8AA0();
+    op_texqueue_flush_all_002E0BA0(0xFFFF);
 }
 
-void func_002E1228(void) {
+void stub_002E1228(void) {
 }
 
-void func_002E1230(u8 *a, u8 *b, u8 *c, u8 *d, f32 x0, f32 x1) {
+void image_apply_colour_matrix_002E1230(u8 *a, u8 *b, u8 *c, u8 *d, f32 x0, f32 x1) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $8, %%hi(D_00405BA0)\n\t"
@@ -10388,7 +10388,7 @@ void func_002E1230(u8 *a, u8 *b, u8 *c, u8 *d, f32 x0, f32 x1) {
         : "$2", "$3", "$8", "$9", "$10", "memory");
 }
 
-void func_002E1440(u8 *a, u8 *b, u8 *c) {
+void omd_transform_vertices_s16_002E1440(u8 *a, u8 *b, u8 *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "daddu $13, %0, $0\n\t"
@@ -10502,7 +10502,7 @@ void func_002E1440(u8 *a, u8 *b, u8 *c) {
         : "$2", "$3", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "memory");
 }
 
-void func_002E15C8(u8 *a, u8 *b, u8 *c) {
+void omd_transform_vertices_float_002E15C8(u8 *a, u8 *b, u8 *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "daddu $13, %0, $0\n\t"
@@ -10600,7 +10600,7 @@ void func_002E15C8(u8 *a, u8 *b, u8 *c) {
         : "$2", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "memory");
 }
 
-void func_002E1710(u8 *a, u8 *b, u8 *c) {
+void omd_transform_vertices_fog_002E1710(u8 *a, u8 *b, u8 *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "daddu $14, %0, $0\n\t"
@@ -10665,7 +10665,7 @@ void func_002E1710(u8 *a, u8 *b, u8 *c) {
         : "$2", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "memory");
 }
 
-void func_002E17E8(u8 *a, u8 *b, u8 *c) {
+void mat4_normalize_transpose_mul_002E17E8(u8 *a, u8 *b, u8 *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $10, (0x70003F00 >> 16)\n\t"
@@ -10796,11 +10796,11 @@ void func_002E17E8(u8 *a, u8 *b, u8 *c) {
         : "$2", "$3", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "memory");
 }
 
-void func_002E19D8(void *d, void *m, void *n) {
+void mat4_normalize_transpose_mul_002E19D8(void *d, void *m, void *n) {
     __asm__ volatile("lui $2, 0x3F80\n\tqmtc2.ni $2, $vf19\n\tlqc2 $vf28, 0x0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\tlqc2 $vf31, 0x30(%1)\n\t.word 0x4BD3E718 /* vmulx.xyz $vf28, $vf28, $vf19x */\n\t.word 0x4BD3EF58 /* vmulx.xyz $vf29, $vf29, $vf19x */\n\t.word 0x4BD3F798 /* vmulx.xyz $vf30, $vf30, $vf19x */\n\t.word 0x4BD3FFD8 /* vmulx.xyz $vf31, $vf31, $vf19x */\n\t.word 0x4BDCE4AA /* vmul.xyz $vf18, $vf28, $vf28 */\n\t.word 0x4B129481 /* vaddy.x $vf18, $vf18, $vf18y */\n\t.word 0x4B129482 /* vaddz.x $vf18, $vf18, $vf18z */\n\t.word 0x4A1203BD /* vsqrt      Q, $vf18x */\n\tvwaitq\n\t.word 0x4B0004A0 /* vaddq.x $vf18, $vf0, Q */\n\t.word 0x4A7203BC /* vdiv Q, $vf0w, $vf18x */\n\tvwaitq\n\t.word 0x4BC0E71C /* vmulq.xyz $vf28, $vf28, Q */\n\t.word 0x4BDDECAA /* vmul.xyz $vf18, $vf29, $vf29 */\n\t.word 0x4B129481 /* vaddy.x $vf18, $vf18, $vf18y */\n\t.word 0x4B129482 /* vaddz.x $vf18, $vf18, $vf18z */\n\t.word 0x4A1203BD /* vsqrt      Q, $vf18x */\n\tvwaitq\n\t.word 0x4B0004A0 /* vaddq.x $vf18, $vf0, Q */\n\t.word 0x4A7203BC /* vdiv Q, $vf0w, $vf18x */\n\tvwaitq\n\t.word 0x4BC0EF5C /* vmulq.xyz $vf29, $vf29, Q */\n\t.word 0x4BDEF4AA /* vmul.xyz $vf18, $vf30, $vf30 */\n\t.word 0x4B129481 /* vaddy.x $vf18, $vf18, $vf18y */\n\t.word 0x4B129482 /* vaddz.x $vf18, $vf18, $vf18z */\n\t.word 0x4A1203BD /* vsqrt      Q, $vf18x */\n\tvwaitq\n\t.word 0x4B0004A0 /* vaddq.x $vf18, $vf0, Q */\n\t.word 0x4A7203BC /* vdiv Q, $vf0w, $vf18x */\n\tvwaitq\n\t.word 0x4BC0F79C /* vmulq.xyz $vf30, $vf30, Q */\n\t.word 0x4BDFFCAA /* vmul.xyz $vf18, $vf31, $vf31 */\n\t.word 0x4B129481 /* vaddy.x $vf18, $vf18, $vf18y */\n\t.word 0x4B129482 /* vaddz.x $vf18, $vf18, $vf18z */\n\t.word 0x4A1203BD /* vsqrt      Q, $vf18x */\n\tvwaitq\n\t.word 0x4B0004A0 /* vaddq.x $vf18, $vf0, Q */\n\t.word 0x4A7203BC /* vdiv Q, $vf0w, $vf18x */\n\tvwaitq\n\t.word 0x4BC0FFDC /* vmulq.xyz $vf31, $vf31, Q */\n\tqmtc2.ni $0, $vf18\n\t.word 0x4BDCE71B /* vmulw.xyz $vf28, $vf28, $vf28w */\n\t.word 0x4BDDEF5B /* vmulw.xyz $vf29, $vf29, $vf29w */\n\t.word 0x4BDEF79B /* vmulw.xyz $vf30, $vf30, $vf30w */\n\t.word 0x4BDFFFDB /* vmulw.xyz $vf31, $vf31, $vf31w */\n\t.word 0x4A3C933C /* vmove.w $vf28, $vf18 */\n\t.word 0x4A3D933C /* vmove.w $vf29, $vf18 */\n\t.word 0x4A3E933C /* vmove.w $vf30, $vf18 */\n\t.word 0x4A3F933C /* vmove.w $vf31, $vf18 */\n\tqmfc2.ni $2, $vf28\n\tqmfc2.ni $3, $vf29\n\tqmfc2.ni $4, $vf30\n\tqmfc2.ni $5, $vf31\n\tpextlw $6, $3, $2\n\tpextuw $7, $3, $2\n\tpextlw $8, $5, $4\n\tpextuw $9, $5, $4\n\tpcpyld $2, $8, $6\n\tpcpyud $3, $6, $8\n\tpcpyld $4, $9, $7\n\tpcpyud $5, $7, $9\n\tqmtc2.ni $2, $vf28\n\tqmtc2.ni $3, $vf29\n\tqmtc2.ni $4, $vf30\n\tqmtc2.ni $5, $vf31\n\tlqc2 $vf24, 0x0(%2)\n\tlqc2 $vf25, 0x10(%2)\n\tlqc2 $vf26, 0x20(%2)\n\t.word 0x4BD8C4AA /* vmul.xyz $vf18, $vf24, $vf24 */\n\t.word 0x4B129481 /* vaddy.x $vf18, $vf18, $vf18y */\n\t.word 0x4B129482 /* vaddz.x $vf18, $vf18, $vf18z */\n\t.word 0x4A1203BD /* vsqrt      Q, $vf18x */\n\tvwaitq\n\t.word 0x4B0004A0 /* vaddq.x $vf18, $vf0, Q */\n\t.word 0x4A7203BC /* vdiv Q, $vf0w, $vf18x */\n\tvwaitq\n\t.word 0x4BC0C61C /* vmulq.xyz $vf24, $vf24, Q */\n\t.word 0x4BD9CCAA /* vmul.xyz $vf18, $vf25, $vf25 */\n\t.word 0x4B129481 /* vaddy.x $vf18, $vf18, $vf18y */\n\t.word 0x4B129482 /* vaddz.x $vf18, $vf18, $vf18z */\n\t.word 0x4A1203BD /* vsqrt      Q, $vf18x */\n\tvwaitq\n\t.word 0x4B0004A0 /* vaddq.x $vf18, $vf0, Q */\n\t.word 0x4A7203BC /* vdiv Q, $vf0w, $vf18x */\n\tvwaitq\n\t.word 0x4BC0CE5C /* vmulq.xyz $vf25, $vf25, Q */\n\t.word 0x4BDAD4AA /* vmul.xyz $vf18, $vf26, $vf26 */\n\t.word 0x4B129481 /* vaddy.x $vf18, $vf18, $vf18y */\n\t.word 0x4B129482 /* vaddz.x $vf18, $vf18, $vf18z */\n\t.word 0x4A1203BD /* vsqrt      Q, $vf18x */\n\tvwaitq\n\t.word 0x4B0004A0 /* vaddq.x $vf18, $vf0, Q */\n\t.word 0x4A7203BC /* vdiv Q, $vf0w, $vf18x */\n\tvwaitq\n\t.word 0x4BC0D69C /* vmulq.xyz $vf26, $vf26, Q */\n\t.word 0x4A38933C /* vmove.w $vf24, $vf18 */\n\t.word 0x4A39933C /* vmove.w $vf25, $vf18 */\n\t.word 0x4A3A933C /* vmove.w $vf26, $vf18 */\n\t.word 0x4BF8E1BC /* vmulax.xyzw ACC, $vf28, $vf24x */\n\t.word 0x4BF8E8BD /* vmadday.xyzw ACC, $vf29, $vf24y */\n\t.word 0x4BF8F50A /* vmaddz.xyzw $vf20, $vf30, $vf24z */\n\t.word 0x4BF9E1BC /* vmulax.xyzw ACC, $vf28, $vf25x */\n\t.word 0x4BF9E8BD /* vmadday.xyzw ACC, $vf29, $vf25y */\n\t.word 0x4BF9F54A /* vmaddz.xyzw $vf21, $vf30, $vf25z */\n\t.word 0x4BFAE1BC /* vmulax.xyzw ACC, $vf28, $vf26x */\n\t.word 0x4BFAE8BD /* vmadday.xyzw ACC, $vf29, $vf26y */\n\t.word 0x4BFAF58A /* vmaddz.xyzw $vf22, $vf30, $vf26z */\n\tsqc2 $vf20, 0x0(%0)\n\tsqc2 $vf21, 0x10(%0)\n\tsqc2 $vf22, 0x20(%0)\n\tsqc2 $vf31, 0x30(%0)" : : "r"(d), "r"(m), "r"(n) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "memory");
 }
 
-void func_002E1BC0(u8 *a, s32 b, u8 *c) {
+void omd_fill_vertex_colour_one_002E1BC0(u8 *a, s32 b, u8 *c) {
     s32 n = *(s16 *)(a + 0x14);
     f32 *p = *(f32 **)(c + 0x390);
     if (n > 0) { f32 one = 1.0f;
@@ -10815,39 +10815,39 @@ void func_002E1BC0(u8 *a, s32 b, u8 *c) {
 
 // only diff: 0xC/0x1C/0x2C sw interleaved with call arg moves
 
-void func_002E1C00(u8 *a, u8 *m) {
+void omd_setup_negated_matrix_002E1C00(u8 *a, u8 *m) {
     u8 unused[16];
 
-    ((void (*)(s32, u8 *))func_00108D90)(0, m);
-    ((void (*)(s32, u8 *))func_00108D90)(1, m + 0x10);
-    ((void (*)(s32, u8 *))func_00108D90)(2, m + 0x20);
+    ((void (*)(s32, u8 *))light_get_direction_00108D90)(0, m);
+    ((void (*)(s32, u8 *))light_get_direction_00108D90)(1, m + 0x10);
+    ((void (*)(s32, u8 *))light_get_direction_00108D90)(2, m + 0x20);
     __asm__ volatile("sq $0, 0x30(%0)" : : "r"(m) : "memory");
     __asm__ volatile("lui $2, 0x3F80\n\tlqc2 $vf28, 0x0(%0)\n\tlqc2 $vf29, 0x10(%0)\n\tlqc2 $vf30, 0x20(%0)\n\t.word 0x4BFC072C /* vsub.xyzw $vf28, $vf0, $vf28 */\n\t.word 0x4BFD076C /* vsub.xyzw $vf29, $vf0, $vf29 */\n\t.word 0x4BFE07AC /* vsub.xyzw $vf30, $vf0, $vf30 */\n\t.word 0x4A3C033C /* vmove.w $vf28, $vf0 */\n\t.word 0x4A3D033C /* vmove.w $vf29, $vf0 */\n\t.word 0x4A3E033C /* vmove.w $vf30, $vf0 */\n\tsqc2 $vf28, 0x0(%0)\n\tsqc2 $vf29, 0x10(%0)\n\tsqc2 $vf30, 0x20(%0)\n\tsw $2, 0xC(%0)\n\tsw $2, 0x1C(%0)\n\tsw $2, 0x2C(%0)" : : "r"(m) : "$2", "memory");
-    ((void (*)(s32, u8 *))func_00108EE8)(0, a);
-    ((void (*)(s32, u8 *))func_00108EE8)(1, a + 0x10);
-    ((void (*)(s32, u8 *))func_00108EE8)(2, a + 0x20);
-    ((void (*)(s32, u8 *))func_00108EE8)(3, a + 0x30);
+    ((void (*)(s32, u8 *))light_get_color_00108EE8)(0, a);
+    ((void (*)(s32, u8 *))light_get_color_00108EE8)(1, a + 0x10);
+    ((void (*)(s32, u8 *))light_get_color_00108EE8)(2, a + 0x20);
+    ((void (*)(s32, u8 *))light_get_color_00108EE8)(3, a + 0x30);
 }
 
-s32 func_002E1CC0(void) {
+s32 return_zero_002E1CC0(void) {
     volatile s32 buf[2];
     return 0;
 }
 
-void func_002E1CD0(void) {
+void stub_002E1CD0(void) {
 }
 
-extern void func_002E1C00();
-extern void func_002E17E8();
-void func_002E1CD8(u8 *a, u8 *b, u8 *c, s32 d) {
+extern void omd_setup_negated_matrix_002E1C00();
+extern void mat4_normalize_transpose_mul_002E17E8();
+void omd_light_vertices_002E1CD8(u8 *a, u8 *b, u8 *c, s32 d) {
     u8 *p = *(u8 **)(c + 0x390);
     u8 *p2 = p + 0xC0;
 
-    ((void (*)(u8 *, u8 *))func_002E1C00)(p + 0x80, p2);
-    ((void (*)(u8 *, s32, s32))func_002E17E8)(p + 0x40, *(s32 *)(b + 0x28), *(s32 *)(b + 0x2C));
-    ((void (*)(u8 *, u8 *, s32))func_002E17E8)(p2, p2, *(s32 *)(b + 0x2C));
+    ((void (*)(u8 *, u8 *))omd_setup_negated_matrix_002E1C00)(p + 0x80, p2);
+    ((void (*)(u8 *, s32, s32))mat4_normalize_transpose_mul_002E17E8)(p + 0x40, *(s32 *)(b + 0x28), *(s32 *)(b + 0x2C));
+    ((void (*)(u8 *, u8 *, s32))mat4_normalize_transpose_mul_002E17E8)(p2, p2, *(s32 *)(b + 0x2C));
     if (d) {
-        func_00112460((u8 *)d, (f32 *)(p + 0x110), (f32 *)(p + 0x114), (f32 *)(p + 0x118));
+        chr_calc_shadow_vector_00112460((u8 *)d, (f32 *)(p + 0x110), (f32 *)(p + 0x114), (f32 *)(p + 0x118));
     } else {
         *(f32 *)(p + 0x118) = 1.0f;
         *(f32 *)(p + 0x114) = 1.0f;
@@ -10928,15 +10928,15 @@ void func_002E1CD8(u8 *a, u8 *b, u8 *c, s32 d) {
 
 extern u8 D_005885C0[];
 
-void func_002E1E98(u8 *a, u8 *b, u8 *c, s32 d) {
+void omd_light_vertices_flag40_002E1E98(u8 *a, u8 *b, u8 *c, s32 d) {
     u8 *p = *(u8 **)(c + 0x390);
     u8 *p2 = p + 0xC0;
     u8 buf[0x100];
 
-    ((void (*)(u8 *, u8 *))func_002E1C00)(p + 0x80, p2);
-    ((void (*)(u8 *, u8 *, s32))func_002E17E8)(p2, p2, *(s32 *)(b + 0x2C));
+    ((void (*)(u8 *, u8 *))omd_setup_negated_matrix_002E1C00)(p + 0x80, p2);
+    ((void (*)(u8 *, u8 *, s32))mat4_normalize_transpose_mul_002E17E8)(p2, p2, *(s32 *)(b + 0x2C));
     if (d) {
-        func_00112460((u8 *)d, (f32 *)(p + 0x110), (f32 *)(p + 0x114), (f32 *)(p + 0x118));
+        chr_calc_shadow_vector_00112460((u8 *)d, (f32 *)(p + 0x110), (f32 *)(p + 0x114), (f32 *)(p + 0x118));
     } else {
         *(f32 *)(p + 0x118) = 1.0f;
         *(f32 *)(p + 0x114) = 1.0f;
@@ -11184,7 +11184,7 @@ void func_002E1E98(u8 *a, u8 *b, u8 *c, s32 d) {
         : : "r"(c), "r"(b), "r"(a), "r"(p), "r"(c), "r"(a) : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "memory");
 }
 
-void func_002E22E0(u8 *a, u8 *b, u8 *c) {
+void omd_light_vertices_4point_s16_002E22E0(u8 *a, u8 *b, u8 *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "addiu $29, $29, -0x30\n\t"

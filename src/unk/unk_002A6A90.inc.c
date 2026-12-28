@@ -1,5 +1,5 @@
 
-u8 *func_002A6A90(u8 *o, u8 *p) {
+u8 *ef_op_set_task_bit7_002A6A90(u8 *o, u8 *p) {
     u8 *d = *(u8 **)(o + 0x220);
     switch (*(s16 *)(o + 0x21A) & 0xF000) {
     case 0: {
@@ -20,7 +20,7 @@ u8 *func_002A6A90(u8 *o, u8 *p) {
     return p + 4;
 }
 
-u8 *func_002A6AE8(u8 *a0, u8 *a1) {
+u8 *ef_op_vec_normalize_002A6AE8(u8 *a0, u8 *a1) {
     u8 *s = *(u8 **)(a0 + 0x220);
     s32 m;
     u16 h;
@@ -34,64 +34,64 @@ u8 *func_002A6AE8(u8 *a0, u8 *a1) {
         ((f32 *)a0)[1] *= k;
         ((f32 *)a0)[2] *= k;
         a1 += 8;
-        func_002BDF30(a0, a0);
+        mat_scale_vec_002BDF30(a0, a0);
     } else {
-        func_002BDF08(a0, 1.0f);
+        mat_scale_uniform_002BDF08(a0, 1.0f);
         a1 += 2;
     }
     m = (*(u16 *)(a0 + 0x21A) & 0x7000) >> 12;
     s[0x19] = m;
-    func_002BDD58(a0, a0, s + 0x30, s + 0x90, m);
+    mat_rot_trans_by_order_002BDD58(a0, a0, s + 0x30, s + 0x90, m);
     h = *(u16 *)(a0 + 0x21A);
     if (!(h & 0x800)) {
         if (!(h & 0x200)) {
-            func_002BDDB8(s + 0xC0, a0 + 0x280, a0);
+            mat_mul_002BDDB8(s + 0xC0, a0 + 0x280, a0);
         } else {
-            func_002BDFB8((s32)(a0 + 0x30), a0 + 0x280, (s32)(a0 + 0x30));
-            func_002BDF68((s32)(s + 0xC0), (s32)a0);
+            mat_apply_vec_002BDFB8((s32)(a0 + 0x30), a0 + 0x280, (s32)(a0 + 0x30));
+            mat_copy_002BDF68((s32)(s + 0xC0), (s32)a0);
         }
     } else {
         if (h & 0x200) {
             u8 *t = s + 0xC0;
-            func_002BDE30(t, a0 + 0x280, a0);
+            mat_mul_rot_keep_trans_b_002BDE30(t, a0 + 0x280, a0);
             __asm__ volatile ("lq $2, 0x30(%1)\n\tsq $2, 0x30(%0)" : : "r" (t), "r" (a0) : "$2", "memory");
         } else {
-            func_002BDF68((s32)(s + 0xC0), (s32)a0);
+            mat_copy_002BDF68((s32)(s + 0xC0), (s32)a0);
         }
     }
     return a1;
 }
 
 
-s16 *func_002A6C50(u8 *a, s16 *s) {
+s16 *ef_op_direction_between_tasks_002A6C50(u8 *a, s16 *s) {
     u8 *q = a + 0x300;
     u8 *m = *(u8 **)(a + 0x220);
     u8 *p;
     u8 *o;
 
-    p = func_00294A40(q, m, s[1]);
-    o = func_00294A40(q, m, s[2]);
+    p = ef_task_find_by_id_00294A40(q, m, s[1]);
+    o = ef_task_find_by_id_00294A40(q, m, s[2]);
     __asm__ volatile("lui $2, 0x3F80\n\tlqc2 $vf31, 0x90(%1)\n\tlqc2 $vf30, 0x90(%2)\n\t.word 0x4BFFF7EC /* vsub.xyzw $vf31, $vf30, $vf31 */\n\tsqc2 $vf31, 0x0(%0)\n\tsw $2, 0xC(%0)" : : "r"(a), "r"(p), "r"(o) : "$2", "memory");
     if (*(u16 *)(a + 0x21A) & 0x400) {
         q = a + 0x40;
-        func_002BEE60(q, p + 0x90, a);
+        mat_from_direction_002BEE60(q, p + 0x90, a);
         __asm__ volatile("lui $2, 0x3F80\n\tlqc2 $vf31, 0x90(%1)\n\tsqc2 $vf31, 0x30(%0)\n\tsw $2, 0x3C(%0)" : : "r"(q), "r"(p) : "$2", "memory");
     } else {
         q = a + 0x40;
-        func_002BEE60(q, m + 0x90, a);
+        mat_from_direction_002BEE60(q, m + 0x90, a);
         __asm__ volatile("lui $2, 0x3F80\n\tlqc2 $vf31, 0x90(%1)\n\tsqc2 $vf31, 0x30(%0)\n\tsw $2, 0x3C(%0)" : : "r"(q), "r"(m) : "$2", "memory");
     }
     if (*(s16 *)(a + 0x21A) & 0x8000) {
-        func_002BDDB8(m + 0xC0, a + 0x280, q);
+        mat_mul_002BDDB8(m + 0xC0, a + 0x280, q);
     } else if (*(u16 *)(a + 0x21A) & 0x200) {
-        func_00320810(m + 0xC0, m + 0x90, a, D_00453B20);
+        sceVu0CameraMatrix(m + 0xC0, m + 0x90, a, D_00453B20);
     } else {
-        func_002BDF68((s32)(m + 0xC0), (s32)q);
+        mat_copy_002BDF68((s32)(m + 0xC0), (s32)q);
     }
     return s + 3;
 }
 
-u8 *func_002A6D98(u8 *a0, u8 *a1) {
+u8 *ef_op_attach_to_chr_point_002A6D98(u8 *a0, u8 *a1) {
     u8 *s = *(u8 **)(a0 + 0x220);
     s32 v = D_00459A00[s[0x18]];
     switch ((*(s16 *)(a0 + 0x21A) & 0xF000) >> 12) {
@@ -100,77 +100,77 @@ u8 *func_002A6D98(u8 *a0, u8 *a1) {
         u8 *t = s + 0x90;
         *(u16 *)(s + 0xB8) = *(u16 *)(a1 + 2);
         a1 += 4;
-        func_00320320(a0, (void *)func_002A7010(a0, s));
-        func_002BDFB8((s32)t, a0, (s32)t);
-        func_002BE1C0(s + 0x40, 16.0f, t);
+        sceVu0InversMatrix(a0, (void *)ef_task_get_parent_matrix_002A7010(a0, s));
+        mat_apply_vec_002BDFB8((s32)t, a0, (s32)t);
+        vec3_scale_002BE1C0(s + 0x40, 16.0f, t);
         *(u16 *)(s + 0xB8) = old;
         break;
     }
     case 1:
-        func_002AA938(s + 0xC0, v, *(s16 *)(a1 + 2));
+        ef_chr_get_joint_matrix_002AA938(s + 0xC0, v, *(s16 *)(a1 + 2));
         a1 += 4;
         break;
     case 5: {
         u8 *t;
-        ((void (*)(u8 *, s32))func_002AAA08)(a0, v);
+        ((void (*)(u8 *, s32))ef_chr_get_base_matrix_002AAA08)(a0, v);
         t = a0 + 0x40;
-        func_002AA938(t, v, *(s16 *)(a1 + 2));
+        ef_chr_get_joint_matrix_002AA938(t, v, *(s16 *)(a1 + 2));
         a1 += 4;
-        func_002BDDB8(s + 0xC0, a0, t);
+        mat_mul_002BDDB8(s + 0xC0, a0, t);
         break;
     }
     case 2:
-        func_002BDFB8((s32)(s + 0xF0), s + 0xC0, (s32)(s + 0x90));
+        mat_apply_vec_002BDFB8((s32)(s + 0xF0), s + 0xC0, (s32)(s + 0x90));
         a1 += 2;
         break;
     case 9: {
-        u8 *r = func_00294A40(a0 + 0x300, s, *(s16 *)(a1 + 2));
+        u8 *r = ef_task_find_by_id_00294A40(a0 + 0x300, s, *(s16 *)(a1 + 2));
         a1 += 4;
-        func_002BDFB8((s32)(s + 0x90), r + 0xC0, (s32)(s + 0x90));
+        mat_apply_vec_002BDFB8((s32)(s + 0x90), r + 0xC0, (s32)(s + 0x90));
         break;
     }
     case 3:
-        func_002BDDB8(s + 0xC0, s + 0xC0, a0 + 0x280);
+        mat_mul_002BDDB8(s + 0xC0, s + 0xC0, a0 + 0x280);
         a1 += 2;
         break;
     case 11:
-        func_002BDDB8(s + 0xC0, a0 + 0x280, s + 0x30);
+        mat_mul_002BDDB8(s + 0xC0, a0 + 0x280, s + 0x30);
         a1 += 2;
         break;
     case 12:
-        func_002BDDB8(s + 0xC0, a0 + 0x280, s + 0xC0);
+        mat_mul_002BDDB8(s + 0xC0, a0 + 0x280, s + 0xC0);
         a1 += 2;
         break;
     case 4:
-        func_002BD9F8(s + 0xC0, s + 0xC0, s + 0x90);
+        mat_translate_002BD9F8(s + 0xC0, s + 0xC0, s + 0x90);
         a1 += 2;
         break;
     case 6:
-        ((void (*)(s32, u8 *))func_002AAA68)(v, s + 0xC0);
+        ((void (*)(s32, u8 *))ef_chr_detach_hide_002AAA68)(v, s + 0xC0);
         a1 += 2;
         break;
     case 7:
-        func_002BDEE0(a0);
-        func_002BD9A0(a0, a0, s + 0x30);
-        func_002BDDB8(s + 0xC0, s + 0xC0, a0);
+        mat_identity_002BDEE0(a0);
+        mat_rotate_zyx_002BD9A0(a0, a0, s + 0x30);
+        mat_mul_002BDDB8(s + 0xC0, s + 0xC0, a0);
         a1 += 2;
         break;
     case 8:
-        ((void (*)(u8 *, s32))func_002AAA08)(a0, v);
-        func_002BDDB8(s + 0xC0, a0, s + 0xC0);
+        ((void (*)(u8 *, s32))ef_chr_get_base_matrix_002AAA08)(a0, v);
+        mat_mul_002BDDB8(s + 0xC0, a0, s + 0xC0);
         a1 += 2;
         break;
     case 10: {
-        u8 *r = func_00294A40(a0 + 0x300, s, *(s16 *)(a1 + 2));
+        u8 *r = ef_task_find_by_id_00294A40(a0 + 0x300, s, *(s16 *)(a1 + 2));
         a1 += 4;
-        func_002BDF68((s32)(s + 0xC0), (s32)(r + 0xC0));
+        mat_copy_002BDF68((s32)(s + 0xC0), (s32)(r + 0xC0));
         break;
     }
     }
     return a1;
 }
 
-s32 func_002A7010(u8 *a, u8 *s) {
+s32 ef_task_get_parent_matrix_002A7010(u8 *a, u8 *s) {
     s16 id = *(s16 *)(s + 0xB8);
     u8 *g = a + 0x300;
     s16 *p;
@@ -219,73 +219,73 @@ found:
     return (s32)(s + 0xC0);
 }
 
-void func_002A7170(void) {
-    ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32))func_003209E8)(512.0f, 0.800000012f, 0.872850001f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
+void ef_build_default_screen_matrix_002A7170(void) {
+    ((void (*)(f32, f32, f32, f32, f32, f32, f32, f32, f32))sceVu0ViewScreenMatrix)(512.0f, 0.800000012f, 0.872850001f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
 }
 
 typedef struct { u8 pad0[0x360]; s32 x360[18]; } A_002A71D8;
 typedef union { s16 h; s32 w; } U_002A71D8;
 
-u8 *func_002A71D8(u8 *a, u8 *s) {
+u8 *ef_op_init_model_data_002A71D8(u8 *a, u8 *s) {
     u8 *o = *(u8 **)(a + 0x220);
-    s32 r = (s32)func_002BCFF8(((A_002A71D8 *)a)->x360[o[0x1E]], 4, *(u16 *)(s + 2));
+    s32 r = (s32)oef_get_data_002BCFF8(((A_002A71D8 *)a)->x360[o[0x1E]], 4, *(u16 *)(s + 2));
     o[0xBB] = 2;
     ((U_002A71D8 *)(o + 0xE0))->w = r;
     *(s16 *)(o + 0xC0) = 0x80;
     *(s16 *)(o + 0xC2) = 0x48;
     o[0xA8] = (*(s16 *)(a + 0x21A) & 0xE000) >> 13;
     o[0xA9] = (*(u16 *)(a + 0x21A) & 0xE00) >> 9;
-    func_00294978(a + 0x300, *(s16 *)(a + 0x214));
+    ef_task_list_add_unique_00294978(a + 0x300, *(s16 *)(a + 0x214));
     return s + 4;
 }
 
-u8 *func_00291BC8(s32, s32);
-void func_00291D30(s32, s32);
-s32 func_002C00E0();
-s32 func_002C0198();
-s32 func_002BD218();
-s32 func_002C0418();
+u8 *op_malloc(s32, s32);
+void op_free(s32, s32);
+s32 md_calc_size_002C00E0();
+s32 op_md_copy();
+s32 oef_set_data_ptr_002BD218();
+s32 md_rebase_tex_xy_002C0418();
 
 typedef struct { u8 pad[0x360]; s32 w[8]; } Obj002A7278;
 
-u8 *func_002A7278(u8 *a0, u8 *p) {
+u8 *ef_op_model_commands_002A7278(u8 *a0, u8 *p) {
     u8 *o = *(u8 **)(a0 + 0x220);
     s32 w = ((Obj002A7278 *)a0)->w[o[0x1E]];
-    s32 s = (s32)func_002BCFF8(w, 4, *(u16 *)(p + 2));
+    s32 s = (s32)oef_get_data_002BCFF8(w, 4, *(u16 *)(p + 2));
     s32 r;
     register u64 v __asm__("$20");
 
     switch (*(s16 *)(a0 + 0x21A) & 0xF000) {
     case 0:
-        r = ((s32 (*)(s32, s32))func_00291BC8)(*(s32 *)(a0 + 0x3A8), ((s32 (*)(s32))func_002C00E0)(s));
-        ((void (*)(s32, s32))func_002C0198)(s, r);
-        ((void (*)(s32, s32, s32, s32))func_002BD218)(w, 4, *(s16 *)(p + 4), r);
+        r = ((s32 (*)(s32, s32))op_malloc)(*(s32 *)(a0 + 0x3A8), ((s32 (*)(s32))md_calc_size_002C00E0)(s));
+        ((void (*)(s32, s32))op_md_copy)(s, r);
+        ((void (*)(s32, s32, s32, s32))oef_set_data_ptr_002BD218)(w, 4, *(s16 *)(p + 4), r);
         p += 6;
         break;
     case 0x1000:
-        ((void (*)(s32, s32))func_00291D30)(*(s32 *)(a0 + 0x3A8), s);
+        ((void (*)(s32, s32))op_free)(*(s32 *)(a0 + 0x3A8), s);
         p += 4;
         break;
     case 0x2000: {
-        u64 *q = (u64 *)func_002BCFF8(w, 2, *(s16 *)(p + 4));
+        u64 *q = (u64 *)oef_get_data_002BCFF8(w, 2, *(s16 *)(p + 4));
         p += 6;
-        ((void (*)(s32, u64))func_002C03F8)(s, *q);
+        ((void (*)(s32, u64))md_rebase_tex_all_002C03F8)(s, *q);
         break;
     }
     case 0x3000:
-        ((void (*)(s32, s32, s32))func_002C0418)(s, *(u16 *)(p + 4), *(u16 *)(p + 6));
+        ((void (*)(s32, s32, s32))md_rebase_tex_xy_002C0418)(s, *(u16 *)(p + 4), *(u16 *)(p + 6));
         p += 8;
         break;
     case 0x4000:
         __asm__ volatile ("lh $2, 0x0(%1)\n\tlh $3, 0x4(%1)\n\tpextlh %0, $3, $2\n\tlh $2, 0x2(%1)\n\tlh $3, 0x6(%1)\n\tpextlh $2, $3, $2\n\tpextlh %0, $2, %0" : "+r" (v) : "r" (p + *(s16 *)(p + 4)) : "$2", "$3", "memory");
-        ((void (*)(s32, u64))func_002C0480)(s, v);
+        ((void (*)(s32, u64))md_set_tex_all_002C0480)(s, v);
         p += 6;
         break;
     case 0x5000:
-        ((void (*)(s32))func_00336D60)(1);
+        ((void (*)(s32))exit)(1);
     case 0x6000:
         __asm__ volatile ("lh $2, 0x0(%1)\n\tlh $3, 0x4(%1)\n\tpextlh %0, $3, $2\n\tlh $2, 0x2(%1)\n\tlh $3, 0x6(%1)\n\tpextlh $2, $3, $2\n\tpextlh %0, $2, %0" : "+r" (v) : "r" (p + *(s16 *)(p + 6)) : "$2", "$3", "memory");
-        ((void (*)(s32, s32, s32, u64))func_002A74A8)(w, *(s16 *)(p + 2), *(s16 *)(p + 4), v);
+        ((void (*)(s32, s32, s32, u64))ef_apply_002C0480_to_range_002A74A8)(w, *(s16 *)(p + 2), *(s16 *)(p + 4), v);
         p += 8;
         break;
     case 0x7000:
@@ -296,23 +296,23 @@ u8 *func_002A7278(u8 *a0, u8 *p) {
     return p;
 }
 
-void func_002A74A8(s32 a, s32 b, s32 c, s32 d) {
+void ef_apply_002C0480_to_range_002A74A8(s32 a, s32 b, s32 c, s32 d) {
     s32 i;
     s32 *p;
     for (i = b;
     i <= c;
-    i++) { p = func_002BCFF8(a, 4, i);
-    if (p) func_002C0480(p, d);
+    i++) { p = oef_get_data_002BCFF8(a, 4, i);
+    if (p) md_set_tex_all_002C0480(p, d);
     };
 }
 
-void func_002BECE8(u8 *, void *, void *, void *);
-s32 func_002A7A80(s32 a, s32 idx, s32 *o1, s32 *o2, s32 *o3);
-void func_002A7E00(void *a, s32 b, s32 i, s32 j, s32 k, u8 *out);
+void mat_from_triangle_002BECE8(u8 *, void *, void *, void *);
+s32 ef_model_get_triangle_002A7A80(s32 a, s32 idx, s32 *o1, s32 *o2, s32 *o3);
+void ef_model_copy_triangle_vertices_002A7E00(void *a, s32 b, s32 i, s32 j, s32 k, u8 *out);
 
 typedef struct { s16 v, k; s32 x[3]; } Hit_002A7528;
 typedef union { s32 w; s16 h; } UU_002A7528;
-s16 *func_002A7528(u8 *a, s16 *c) {
+s16 *ef_op_chr_mesh_particle_commands_002A7528(u8 *a, s16 *c) {
     u8 *o = *(u8 **)(a + 0x220);
     Hit_002A7528 *q;
     s32 obj;
@@ -336,7 +336,7 @@ s16 *func_002A7528(u8 *a, s16 *c) {
 
     switch (c[1]) {
     case 0:
-        func_002BC3D8(2, 4);
+        dbg_call_207D8C0_002BC3D8(2, 4);
         a300 = a + 0x300;
         q = (Hit_002A7528 *)(o + 0xA0);
         m100 = a + 0x100;
@@ -345,25 +345,25 @@ s16 *func_002A7528(u8 *a, s16 *c) {
         mC0 = a + 0xC0;
         m50 = a + 0x50;
         m60 = a + 0x60;
-        t = func_00294A40(a300, o, c[2]);
+        t = ef_task_find_by_id_00294A40(a300, o, c[2]);
         m70 = a + 0x70;
-        func_00109F18((u8 *)obj, (s32)mC0);
+        chr_get_matrix_200_00109F18((u8 *)obj, (s32)mC0);
         s = t + 0x90;
-        r = func_002A78F8(obj);
+        r = ef_model_count_triangles_002A78F8(obj);
         m80 = a + 0x80;
         m90 = a + 0x90;
         for (i = 0; i < 8; i++) {
-            k = func_002BBB58(r);
-            v = func_002A7A80(obj, k, (s32 *)a, (s32 *)(a + 4), (s32 *)(a + 8));
-            func_002A7E00((void *)obj, v, *(s32 *)a, *(s32 *)(a + 4), *(s32 *)(a + 8), m40);
-            func_002BDDB8(m100, mC0, (void *)func_00111780(obj, v, 0));
-            func_002BDFB8((s32)m40, m100, (s32)m40);
-            func_002BDFB8((s32)m50, m100, (s32)m50);
-            func_002BDFB8((s32)m60, m100, (s32)m60);
-            func_002BED50((u128 *)m70, (u128 *)m80, m40, m50, m60);
+            k = rand_int_rand0_002BBB58(r);
+            v = ef_model_get_triangle_002A7A80(obj, k, (s32 *)a, (s32 *)(a + 4), (s32 *)(a + 8));
+            ef_model_copy_triangle_vertices_002A7E00((void *)obj, v, *(s32 *)a, *(s32 *)(a + 4), *(s32 *)(a + 8), m40);
+            mat_mul_002BDDB8(m100, mC0, (void *)chr_get_part_data_00111780(obj, v, 0));
+            mat_apply_vec_002BDFB8((s32)m40, m100, (s32)m40);
+            mat_apply_vec_002BDFB8((s32)m50, m100, (s32)m50);
+            mat_apply_vec_002BDFB8((s32)m60, m100, (s32)m60);
+            vec_triangle_normal_centroid_002BED50((u128 *)m70, (u128 *)m80, m40, m50, m60);
             /* The block does not use $2; the clobber only reproduces the original register choice. */
             __asm__ volatile("lqc2 $vf30, 0x0(%1)\n\tlqc2 $vf31, 0x0(%2)\n\t.word 0x4BFFF7AC /* vsub.xyzw $vf30, $vf30, $vf31 */\n\tsqc2 $vf30, 0x0(%0)" : : "r"(m90), "r"(m80), "r"(s) : "$2");
-            if (func_00320278(m70, m90) >= 0.0f) break;
+            if (sceVu0InnerProduct(m70, m90) >= 0.0f) break;
         }
         ((UU_002A7528 *)&q->v)->h = v;
         ((UU_002A7528 *)&q->k)->h = k;
@@ -371,40 +371,40 @@ s16 *func_002A7528(u8 *a, s16 *c) {
         q->x[1] = *(s32 *)(a + 4);
         q->x[2] = *(s32 *)(a + 8);
         if (c[3]) {
-            p = func_00294A40(a300, o, c[3]);
-            func_002BECE8(p + 0x30, m40, m50, m60);
+            p = ef_task_find_by_id_00294A40(a300, o, c[3]);
+            mat_from_triangle_002BECE8(p + 0x30, m40, m50, m60);
             p[0xB2] |= 6;
         }
         c += 4;
         break;
     case 1:
-        func_002BC3D8(2, 4);
+        dbg_call_207D8C0_002BC3D8(2, 4);
         q = (Hit_002A7528 *)(o + 0xA0);
         mC0 = a + 0xC0;
         m40 = a + 0x40;
         m100 = a + 0x100;
         m50 = a + 0x50;
         m60 = a + 0x60;
-        func_00109F18((u8 *)D_00459A00[o[0x18]], (s32)mC0);
+        chr_get_matrix_200_00109F18((u8 *)D_00459A00[o[0x18]], (s32)mC0);
         m130 = a + 0x130;
         v = *(s16 *)(o + 0xA0);
         c += 2;
         obj = D_00459A00[o[0x18]];
-        func_002A7E00((void *)obj, v, q->x[0], q->x[1], q->x[2], m40);
-        func_002BDDB8(m100, mC0, (void *)func_00111780(obj, v, 0));
-        func_002BDFB8((s32)m40, m100, (s32)m40);
-        func_002BDFB8((s32)m50, m100, (s32)m50);
-        func_002BDFB8((s32)m60, m100, (s32)m60);
-        func_002BECE8(m100, m40, m50, m60);
-        func_002BE1C0(o + 0x90, 1.0f, m130);
-        func_002BE1C0(o + 0x40, 16.0f, m130);
-        func_002BDDB8(o + 0xC0, a + 0x280, m100);
+        ef_model_copy_triangle_vertices_002A7E00((void *)obj, v, q->x[0], q->x[1], q->x[2], m40);
+        mat_mul_002BDDB8(m100, mC0, (void *)chr_get_part_data_00111780(obj, v, 0));
+        mat_apply_vec_002BDFB8((s32)m40, m100, (s32)m40);
+        mat_apply_vec_002BDFB8((s32)m50, m100, (s32)m50);
+        mat_apply_vec_002BDFB8((s32)m60, m100, (s32)m60);
+        mat_from_triangle_002BECE8(m100, m40, m50, m60);
+        vec3_scale_002BE1C0(o + 0x90, 1.0f, m130);
+        vec3_scale_002BE1C0(o + 0x40, 16.0f, m130);
+        mat_mul_002BDDB8(o + 0xC0, a + 0x280, m100);
         break;
     }
     return c;
 }
 
-s32 func_002A78F8(s32 a) {
+s32 ef_model_count_triangles_002A78F8(s32 a) {
     s32 i;
     s32 sum;
     s32 n;
@@ -413,12 +413,12 @@ s32 func_002A78F8(s32 a) {
     u8 *e;
     u8 *b;
     u8 *bp;
-    n = func_00111A30(a);
+    n = chr_model_get_field_6_if_new_version_00111A30(a);
     sum = 0;
     for (i = 0; i < n; i++) {
-        g = (u8 *)func_00111A88((void *)a, i);
-        m = func_00111AB0(g);
-        e = (u8 *)func_00111AA0(g);
+        g = (u8 *)chr_get_part_00111A88((void *)a, i);
+        m = chr_part_get_header_6_00111AB0(g);
+        e = (u8 *)chr_part_get_header_10_00111AA0(g);
         for (j = 0; j < m; j++, e += 0xC) {
             if (e[0] & 1) {
                 cnt = *(u16 *)(e + 4);
@@ -444,7 +444,7 @@ static inline s32 get_002A7A80(u16 *q) {
     return *q;
 }
 
-s32 func_002A7A80(s32 a, s32 idx, s32 *o1, s32 *o2, s32 *o3) {
+s32 ef_model_get_triangle_002A7A80(s32 a, s32 idx, s32 *o1, s32 *o2, s32 *o3) {
     s32 i;
     s32 sum;
     s32 n;
@@ -457,11 +457,11 @@ s32 func_002A7A80(s32 a, s32 idx, s32 *o1, s32 *o2, s32 *o3) {
     s32 v0, v1, v2;
     i = 0;
     sum = 0;
-    n = func_00111A30(a);
+    n = chr_model_get_field_6_if_new_version_00111A30(a);
     for (; i < n; i++) {
-        g = (u8 *)func_00111A88((void *)a, i);
-        m = func_00111AB0(g);
-        e = (u8 *)func_00111AA0(g);
+        g = (u8 *)chr_get_part_00111A88((void *)a, i);
+        m = chr_part_get_header_6_00111AB0(g);
+        e = (u8 *)chr_part_get_header_10_00111AA0(g);
         for (j = 0; j < m; j++, e += 0xC) {
             if (e[0] & 1) {
                 b = *(u8 **)(e + 8);
@@ -513,20 +513,20 @@ s32 func_002A7A80(s32 a, s32 idx, s32 *o1, s32 *o2, s32 *o3) {
     return idx;
 }
 
-void func_002A7E00(void *a, s32 b, s32 i, s32 j, s32 k, u8 *out) {
-    u128 *t = (u128 *)func_00111AC0((void *)func_00111A88(a, b));
+void ef_model_copy_triangle_vertices_002A7E00(void *a, s32 b, s32 i, s32 j, s32 k, u8 *out) {
+    u128 *t = (u128 *)chr_part_get_field_8_00111AC0((void *)chr_get_part_00111A88(a, b));
     __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r" (out), "r" (t + i) : "$2", "memory");
     __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x10(%0)" : : "r" (out), "r" (t + j) : "$2", "memory");
     __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x20(%0)" : : "r" (out), "r" (t + k) : "$2", "memory");
 }
 
-s32 func_002A7E88(void *a, void *b, void *c, void *m) {
+s32 ef_triangle_transform_normal_002A7E88(void *a, void *b, void *c, void *m) {
     u128 v0, v1, v2;
     u64 r;
     s32 z;
-    func_002BE068(&v0, m, a);
-    func_002BE068(&v1, m, b);
-    func_002BE068(&v2, m, c);
+    mat_project_float_002BE068(&v0, m, a);
+    mat_project_float_002BE068(&v1, m, b);
+    mat_project_float_002BE068(&v2, m, c);
     __asm__ volatile("lqc2 $vf15, 0x0(%1)\n\tlqc2 $vf16, 0x0(%2)\n\tlqc2 $vf17, 0x0(%3)\n\t"
         ".word 0x4BF079EC /* vsub.xyzw $vf7, $vf15, $vf16 */\n\t.word 0x4BF08A2C /* vsub.xyzw $vf8, $vf17, $vf16 */\n\t"
         ".word 0x4BC83AFE /* vopmula.xyz ACC, $vf7, $vf8 */\n\t.word 0x4BC7426E /* vopmsub.xyz $vf9, $vf8, $vf7 */\n\t"
@@ -537,7 +537,7 @@ s32 func_002A7E88(void *a, void *b, void *c, void *m) {
     return z;
 }
 
-u8 *func_002A7F30(u8 *p, u8 *s) {
+u8 *ef_op_register_draw_task_002A7F30(u8 *p, u8 *s) {
     u8 *t = *(u8 **)(p + 0x220);
     u8 v;
 
@@ -547,7 +547,7 @@ u8 *func_002A7F30(u8 *p, u8 *s) {
         t[0xBB] = v;
         *(u16 *)(t + 0xA8) = *(u16 *)(s + 4);
         *(u16 *)(t + 0xAA) = *(u16 *)(s + 6);
-        func_00294978(p + 0x300, *(s16 *)(p + 0x214));
+        ef_task_list_add_unique_00294978(p + 0x300, *(s16 *)(p + 0x214));
         s += 8;
         break;
     case 0x1000:
@@ -558,7 +558,7 @@ u8 *func_002A7F30(u8 *p, u8 *s) {
         v = s[2];
         t[0xBB] = v;
         *(u8 **)(t + 0xA8) = s + 6;
-        func_00294978(p + 0x300, *(s16 *)(p + 0x214));
+        ef_task_list_add_unique_00294978(p + 0x300, *(s16 *)(p + 0x214));
         {
             u8 *q = s + (u16)(*(s16 *)(s + 4) * 2);
             s = q + 6;
@@ -570,7 +570,7 @@ u8 *func_002A7F30(u8 *p, u8 *s) {
         break;
     case 0x4000:
         t[0xBB] = 0;
-        func_002949E0(p + 0x300, *(s16 *)(p + 0x214));
+        ef_task_list_remove_002949E0(p + 0x300, *(s16 *)(p + 0x214));
         s += 2;
         break;
     }
@@ -582,7 +582,7 @@ extern s16 D_003842B0[];
 extern s16 D_003842C0[];
 extern s16 D_003842D8[];
 
-void func_002A8058(s32 a) {
+void ef_draw_fade_overlay_from_resource_002A8058(s32 a) {
     s8 d[16];
     s32 h;
     s32 x;
@@ -599,11 +599,11 @@ void func_002A8058(s32 a) {
     s32 col;
     s32 xpos;
     f32 t;
-    h = func_002F6F38();
-    tex = (u64 *)func_002BCFF8(h, 2, 0);
-    func_002DF988((s32 *)tex, 1);
-    func_002DFC70(func_002BCFF8(h, 3, 0), 1);
-    buf = (u8 *)func_002BB5F8(0x1000);
+    h = ky_get_flag_0046B404_002F6F38();
+    tex = (u64 *)oef_get_data_002BCFF8(h, 2, 0);
+    op_oef2_texture_load((s32 *)tex, 1);
+    op_oef2_clut_load(oef_get_data_002BCFF8(h, 3, 0), 1);
+    buf = (u8 *)op_spr_alloc(0x1000);
     t = (f32)a / 30.0f;
     if (t >= 100.0f) t = 99.999f;
     x = (s32)(t * 1000.0f);
@@ -673,18 +673,18 @@ void func_002A8058(s32 a) {
     *(u128 *)(p + 4) = *(u128 *)(cst + 0x60);
     *(u64 *)(buf + 8) = 0;
     *(u64 *)buf = v + 0x6FFFFFFF;
-    func_0031D4C8(0, 0);
-    func_0031E940(D_00404BDC, (s32)buf + 0x80000000);
-    func_0031D4C8(0, 0);
-    func_002BB730(0x1000);
+    sceGsSyncPath(0, 0);
+    sceDmaSend(D_00404BDC, (s32)buf + 0x80000000);
+    sceGsSyncPath(0, 0);
+    op_spr_free(0x1000);
 }
 
 typedef struct { u8 pad0[0x14]; u16 h14; u8 pad16[2]; u8 b18; u8 pad19[5]; u8 b1E; u8 pad1F[0x9C]; u8 bBB; u8 *wBC; u8 padC0[0x10];
     union { s32 *p; f32 f; } pD0; u8 bD4; s8 bD5; u16 hD6; s32 wD8; f32 fDC; u8 padE0[3]; u8 bE3; union { f32 f; u16 h; } fE4, fE8, fEC; } O_002A83E0;
-void func_002A87B0();
-s32 func_002BD218();
+void ef_set_model_scale_matrix_002A87B0();
+s32 oef_set_data_ptr_002BD218();
 
-u8 *func_002A83E0(u8 *a, u8 *p) {
+u8 *ef_op_model_draw_commands_002A83E0(u8 *a, u8 *p) {
     O_002A83E0 *o = *(O_002A83E0 **)(a + 0x220);
     u8 *q = ((struct { u8 pad[0x360]; u8 *q[1]; } *)a)->q[o->b1E];
     u8 *e = (u8 *)&((S20_455A00 *)D_00455A00)[o->h14];
@@ -703,7 +703,7 @@ u8 *func_002A83E0(u8 *a, u8 *p) {
         s32 i;
         n = *(s16 *)(p + 4);
         i = *(s16 *)(p + 2);
-        o->pD0.p = func_002BCFF8((s32)q, 8, i);
+        o->pD0.p = oef_get_data_002BCFF8((s32)q, 8, i);
         o->bD4 = n;
         o->fDC = *(s16 *)(p + 6) * (1.0f / 256.0f);
         o->hD6 = 0xFFFF;
@@ -719,9 +719,9 @@ u8 *func_002A83E0(u8 *a, u8 *p) {
     }
     case 1: {
         f32 x, y;
-        func_002953A0(a, (s32)p);
-        x = func_001C7810(o->b18);
-        y = func_001C77C8(o->b18);
+        ef_vp_command_002953A0(a, (s32)p);
+        x = btl_chr_get_height_11A628_001C7810(o->b18);
+        y = btl_chr_get_radius_001C77C8(o->b18);
         if (x < y) x = y;
         p += 2;
         x /= 18.0f;
@@ -729,47 +729,47 @@ u8 *func_002A83E0(u8 *a, u8 *p) {
         break;
     }
     case 2: {
-        u8 *r = (u8 *)func_002BCFF8((s32)q, 8, *(s16 *)(p + 2));
-        r = func_002C0A48(r, *(s16 *)(p + 4));
-        ((void (*)(u8 *, s32, s32, u8 *))func_002BD218)(q, 4, *(s16 *)(p + 6), r);
+        u8 *r = (u8 *)oef_get_data_002BCFF8((s32)q, 8, *(s16 *)(p + 2));
+        r = md_get_sub_entry_002C0A48(r, *(s16 *)(p + 4));
+        ((void (*)(u8 *, s32, s32, u8 *))oef_set_data_ptr_002BD218)(q, 4, *(s16 *)(p + 6), r);
         p += 8;
         break;
     }
     case 3:
         o->hD6 = *(u16 *)(p + 2);
         p += 4;
-        func_0025A008(w, o->hD6);
+        ppp_chara_dlg_refresh_thunk_a_0025A008(w, o->hD6);
         break;
     case 4: {
-        u8 *r = func_00294A40(a + 0x300, (u8 *)o, *(s16 *)(p + 2));
+        u8 *r = ef_task_find_by_id_00294A40(a + 0x300, (u8 *)o, *(s16 *)(p + 2));
         p += 4;
-        func_00258A90(w, (s32)func_002A87B0, (s32)o, (s32)r);
+        ppp_set_callback_00258A90(w, (s32)ef_set_model_scale_matrix_002A87B0, (s32)o, (s32)r);
         break;
     }
     case 5:
-        func_00259E50(w, *(s16 *)(p + 2));
+        ppp_set_entry_flag1_00259E50(w, *(s16 *)(p + 2));
         p += 4;
         break;
     case 7:
         if (*(s16 *)(p + 2) == 0) {
-            func_0025A0A8(w, D_00459A00[o->b18]);
+            stub_0025A0A8(w, D_00459A00[o->b18]);
         } else {
-            ((s32 (*)(void *, s32))func_0025A0A8)(w, D_00459A00[e[0x18]]);
+            ((s32 (*)(void *, s32))stub_0025A0A8)(w, D_00459A00[e[0x18]]);
         }
         p += 4;
         break;
     case 8:
         p += 2;
-        func_0025A0B0(w, D_00459A00[o->b18]);
+        ppp_chara_dlg_refresh_thunk_c_0025A0B0(w, D_00459A00[o->b18]);
         break;
     case 9:
         p += 2;
-        func_0025A0A0(w, D_00459A00[o->b18]);
+        ppp_chara_dlg_refresh_thunk_b_0025A0A0(w, D_00459A00[o->b18]);
         break;
     case 10: {
-        s32 r = func_00298A30(*(s16 *)(p + 2));
+        s32 r = ef_chr_lookup_handle_00298A30(*(s16 *)(p + 2));
         p += 4;
-        func_0025A0A0(w, r);
+        ppp_chara_dlg_refresh_thunk_b_0025A0A0(w, r);
         break;
     }
     case 11:
@@ -791,7 +791,7 @@ u8 *func_002A83E0(u8 *a, u8 *p) {
     return p;
 }
 
-void func_002A87B0(u8 *a, u8 *b, u8 *c) {
+void ef_set_model_scale_matrix_002A87B0(u8 *a, u8 *b, u8 *c) {
     f32 m[16];
     f32 n[16];
     f32 f;
@@ -800,9 +800,9 @@ void func_002A87B0(u8 *a, u8 *b, u8 *c) {
     a += 0x60;
     f = *(f32 *)(b + 0xDC) * *(f32 *)(b + 0x3C) * 0.00390625f;
     __asm__ volatile("sqc2 $vf0, 0x0(%0)\n\tswc1 %1, 0x0(%0)\n\tswc1 %1, 0x4(%0)\n\tswc1 %1, 0x8(%0)" : : "r"(a), "f"(f) : "memory");
-    func_002BDF08((u8 *)n, f);
-    func_002BE130(m, c + 0xC0);
-    func_002BDDB8(D_00556620, m, n);
+    mat_scale_uniform_002BDF08((u8 *)n, f);
+    mat_normalize_4x4_002BE130(m, c + 0xC0);
+    mat_mul_002BDDB8(D_00556620, m, n);
 }
 
 typedef union { u16 h; u8 b[2]; } U_2A8830;
@@ -811,7 +811,7 @@ static inline void CopyMtx_2A8830(void *d, void *s) {
 }
 extern u8 D_00405240[];
 
-s16 *func_002A8830(u8 *a, s16 *s) {
+s16 *ef_op_model_draw_002A8830(u8 *a, s16 *s) {
     u8 *m = *(u8 **)(a + 0x220);
     u8 *o;
     f32 *c;
@@ -843,7 +843,7 @@ s16 *func_002A8830(u8 *a, s16 *s) {
         *(u16 *)(o + 0xD4) = col[2] << 5;
         *(u16 *)(o + 0xD6) = col[3] << 5;
     }
-    c = (f32 *)func_00259DE8(*(s32 *)(m + 0xD0), m[0xD4], 1);
+    c = (f32 *)ppp_get_entry_data_00259DE8(*(s32 *)(m + 0xD0), m[0xD4], 1);
     *(f32 *)(o + 0x40) = *(f32 *)(m + 0x90);
     *(f32 *)(o + 0x44) = *(f32 *)(m + 0x94);
     *(f32 *)(o + 0x48) = *(f32 *)(m + 0x98);
@@ -862,7 +862,7 @@ s16 *func_002A8830(u8 *a, s16 *s) {
     f = *(f32 *)(m + 0xDC) * *(f32 *)(m + 0x3C) * 0.00390625f;
     k = *(s8 *)(m + 0xE3);
     if (k == 0) {
-        func_00320440(o + 0x60, c, f);
+        sceVu0ScaleVector(o + 0x60, c, f);
     } else {
         if (k & 1) {
             *(f32 *)(o + 0x60) = c[0] * *(f32 *)(m + 0xE4);
@@ -881,19 +881,19 @@ s16 *func_002A8830(u8 *a, s16 *s) {
         }
         *(f32 *)(o + 0x6C) = 1.0f;
     }
-    func_002587F8(o);
+    ppp_build_scaled_matrix_002587F8(o);
     {
-        s32 t = func_002A7010(a, m);
+        s32 t = ef_task_get_parent_matrix_002A7010(a, m);
 
-        func_002BDF68((s32)D_00556660, t);
+        mat_copy_002BDF68((s32)D_00556660, t);
     }
     if (m[0x19] & 0x80) {
         CopyMtx_2A8830(D_00556760, D_00405240);
     } else {
         CopyMtx_2A8830(D_00556760, a + 0x2C0);
     }
-    func_00320210(D_005566A0, D_00556660, D_00556620);
-    func_00320210(D_005567A0, D_00556760, D_005566A0);
+    sceVu0MulMatrix(D_005566A0, D_00556660, D_00556620);
+    sceVu0MulMatrix(D_005567A0, D_00556760, D_005566A0);
     if (m[0xB2] & 1) {
         D_005568C8 = D_00404BD0;
     } else {
@@ -914,57 +914,57 @@ next:
     return s + 2;
 }
 
-s32 func_002A8BA0(u8 *arg0, s32 arg1) {
+s32 ef_op_call_vfunc_0x54_002A8BA0(u8 *arg0, s32 arg1) {
     ((void (*)(s32))*(s32 *)(*(s32 *)(arg0 + 0x350) + 0x54))(*(s32 *)(arg0 + 0x220));
     return arg1 + 2;
 }
 
-s32 func_002A8BD8(u8 *arg0) {
+s32 ef_is_above_0xFFFFF_002A8BD8(u8 *arg0) {
     return 0xFFFFF < *(u32 *)(arg0 + 0x14);
 }
 
-s32 func_002A8BF0(void) {
+s32 return_zero_002A8BF0(void) {
     return 0;
 }
 
-void func_002A8BF8(void) {
-    if (func_0011D4C8() == 0 || (D_005892A0[0] & D_005892A0[1]) != 0 || D_00588644 != 0) D_005568B4 = 1;
+void ef_update_pause_flag_002A8BF8(void) {
+    if (sys_get_frame_step_count_0011D4C8() == 0 || (D_005892A0[0] & D_005892A0[1]) != 0 || D_00588644 != 0) D_005568B4 = 1;
     else D_005568B4 = 0;
 }
 
-u8 *func_002A8C58(u8 *a, u8 *b) {
+u8 *ef_op_chr_motion_commands_002A8C58(u8 *a, u8 *b) {
     u8 buf[0x400];
     u8 *o = *(u8 **)(a + 0x220);
     s32 e = ((S20_455A00 *)D_00455A00)[*(u16 *)(o + 0x14)].w0;
     switch ((*(s16 *)(a + 0x21A) & 0xF000) >> 12) {
     case 0:
-        func_002AB398(o[0x18], *(u16 *)(b + 4), 0, e);
+        motion_set(o[0x18], *(u16 *)(b + 4), 0, e);
         b += 6;
         break;
     case 1:
-        func_002AB398(o[0x18], *(u16 *)(b + 2), 0, e);
+        motion_set(o[0x18], *(u16 *)(b + 2), 0, e);
         b += 4;
         break;
     case 2:
-        if (func_002AB4D8(o[0x18], *(s8 *)(a + 0x21E))) {
+        if (ef_motion_is_done_002AB4D8(o[0x18], *(s8 *)(a + 0x21E))) {
             a[0x210] = 1;
         } else {
             b += 2;
         }
         break;
     case 3:
-        *(f32 *)(o + *(s16 *)(b + 4)) = func_002AB398(o[0x18], *(u16 *)(b + 2), 0, e);
+        *(f32 *)(o + *(s16 *)(b + 4)) = motion_set(o[0x18], *(u16 *)(b + 2), 0, e);
         b += 6;
         break;
     case 4:
-        func_002AB398(o[0x18], (*(u16 *)(b + 4) << 16) | *(u16 *)(b + 2), 1, e);
+        motion_set(o[0x18], (*(u16 *)(b + 4) << 16) | *(u16 *)(b + 2), 1, e);
         b += 6;
         break;
     case 5: {
         s32 q = D_00459A00[o[0x18]];
         b += 2;
-        func_0011A9F8((u8 *)q, 0);
-        func_0010F5C8(q);
+        chr_set_field_768_0011A9F8((u8 *)q, 0);
+        chr_reset_physics_parts_0010F5C8(q);
         break;
     }
     case 7:
@@ -973,7 +973,7 @@ u8 *func_002A8C58(u8 *a, u8 *b) {
     case 8:
         if (*(s8 *)(a + 0x21E) != 0) {
             b += 2;
-            *(s32 *)(o + 0xAC) = func_001EF418(o[0x18]);
+            *(s32 *)(o + 0xAC) = btl_get_chr_active_motion_frame_001EF418(o[0x18]);
         } else {
             b += 4;
         }
@@ -982,15 +982,15 @@ u8 *func_002A8C58(u8 *a, u8 *b) {
         b += 4;
         break;
     case 9:
-        if (func_001EF418(o[0x18]) == *(s32 *)(o + 0xAC)) {
+        if (btl_get_chr_active_motion_frame_001EF418(o[0x18]) == *(s32 *)(o + 0xAC)) {
             a[0x210] = 1;
         } else {
             b += 2;
         }
         break;
     case 10: {
-        s32 r = func_00294F08(e) * 2;
-        func_002AB398(o[0x18], *(u16 *)(b + *(s16 *)(b + 2) + r), 0, e);
+        s32 r = ef_lookup_table_from_001CE3E0_00294F08(e) * 2;
+        motion_set(o[0x18], *(u16 *)(b + *(s16 *)(b + 2) + r), 0, e);
         b += 4;
         break;
     }
@@ -998,51 +998,51 @@ u8 *func_002A8C58(u8 *a, u8 *b) {
     return b;
 }
 
-u8 *func_002A8E48(u8 *a, u8 *p) {
+u8 *ef_op_chr_commands_b_002A8E48(u8 *a, u8 *p) {
     u8 *s = *(u8 **)(a + 0x220);
     s32 id = s[0x18];
     s32 v;
     u8 *t = (u8 *)D_00459A00[id];
     switch ((*(s16 *)(a + 0x21A) & 0xF000) >> 12) {
     case 0:
-        func_00119780(t, *(u16 *)(p + 2));
+        chr_set_field_77C_00119780(t, *(u16 *)(p + 2));
         p += 4;
         break;
     case 1:
-        ((s32 (*)(u8 *, u8 *))func_002953A0)(a, p);
+        ((s32 (*)(u8 *, u8 *))ef_vp_command_002953A0)(a, p);
         if (*(s8 *)(a + 0x211) == 0) {
-            func_001D6F50(s[0x18], 1);
+            btl_change_chr_state_motion_001D6F50(s[0x18], 1);
         }
         p += 2;
         break;
     case 2:
-        ((s32 (*)(u8 *, u8 *))func_002953A0)(a, p);
-        func_001D6F50(s[0x18], D_00384818[*(u16 *)(p + 2)]);
+        ((s32 (*)(u8 *, u8 *))ef_vp_command_002953A0)(a, p);
+        btl_change_chr_state_motion_001D6F50(s[0x18], D_00384818[*(u16 *)(p + 2)]);
         p += 4;
         break;
     case 5:
-        ((s32 (*)(u8 *, u8 *))func_002953A0)(a, p);
-        func_001D6F50(s[0x18], D_00384838[*(u16 *)(p + 2)]);
+        ((s32 (*)(u8 *, u8 *))ef_vp_command_002953A0)(a, p);
+        btl_change_chr_state_motion_001D6F50(s[0x18], D_00384838[*(u16 *)(p + 2)]);
         p += 4;
         break;
     case 3:
         v = *(u16 *)(p + 2) & 0x800;
-    func_001C7208(id, v != 0);
+    btl_chr_set_alpha_11AB90_001C7208(id, v != 0);
         p += 2;
         break;
     case 4:
         v = *(u16 *)(p + 2) & 0x800;
-    func_001C72F0(v != 0);
+    btl_all_chr_set_11AB90_001C72F0(v != 0);
         p += 2;
         break;
     }
     return p;
 }
 
-s32 func_00294EB8(s32);
-s32 func_00294F58(void);
-s32 func_00294FA8(void);
-void func_002AA9C0(u8 *, s32, s32);
+s32 ef_lookup_table_from_001CE408_00294EB8(s32);
+s32 ef_lookup_table_from_00306C78_00294F58(void);
+s32 ef_get_00306C78_mode_00294FA8(void);
+void ef_chr_get_joint_position_002AA9C0(u8 *, s32, s32);
 
 typedef struct {
     u16 x0;
@@ -1075,7 +1075,7 @@ typedef struct {
 extern E308_002A8F98 D_00384308[];
 extern E4B8_002A8F98 D_003844B8[];
 
-u8 *func_002A8F98(u8 *a, u8 *pc) {
+u8 *ef_op_chr_motion_sequence_002A8F98(u8 *a, u8 *pc) {
     u8 *w = *(u8 **)(a + 0x220);
     s32 h = *(s32 *)(D_00455A00 + *(u16 *)(w + 0x14) * 32);
     s32 t = D_00459A00[w[0x18]];
@@ -1090,12 +1090,12 @@ u8 *func_002A8F98(u8 *a, u8 *pc) {
     s32 x;
 
     if (*(s8 *)(a + 0x21E)) {
-        j = func_00294EB8(w[0x18]);
+        j = ef_lookup_table_from_001CE408_00294EB8(w[0x18]);
         k = w[0x18];
         if (k >= 4) k = 0;
     } else {
-        j = func_00294F58();
-        k = func_00294FA8();
+        j = ef_lookup_table_from_00306C78_00294F58();
+        k = ef_get_00306C78_mode_00294FA8();
     }
     n = k * 0x12 + j;
     p = &D_00384308[n];
@@ -1103,19 +1103,19 @@ u8 *func_002A8F98(u8 *a, u8 *pc) {
     st = (W_002A8F98 *)(w + 0xA8);
     switch (*(s16 *)(pc + 2)) {
     case 0:
-        ((s32 (*)(s32, s32, s32, s32))func_002AB398)(k, p->x0, 0, h);
+        ((s32 (*)(s32, s32, s32, s32))motion_set)(k, p->x0, 0, h);
         pc += 4;
         break;
     case 1:
-        ((s32 (*)(s32, s32, s32, s32))func_002AB398)(k, p->x0, 0, h);
+        ((s32 (*)(s32, s32, s32, s32))motion_set)(k, p->x0, 0, h);
         pc += 4;
         *(u8 *)(a + 0x210) = p->x2;
         break;
     case 2:
-        func_002AA9C0(a, t, p->x4);
+        ef_chr_get_joint_position_002AA9C0(a, t, p->x4);
         pc += 4;
-        func_002BE1C0(w + 0x40, 16.0f, a);
-        func_002BE1C0(w + 0x90, 0.0625f, w + 0x40);
+        vec3_scale_002BE1C0(w + 0x40, 16.0f, a);
+        vec3_scale_002BE1C0(w + 0x90, 0.0625f, w + 0x40);
         break;
     case 8:
         st->idx = 0;
@@ -1137,7 +1137,7 @@ u8 *func_002A8F98(u8 *a, u8 *pc) {
             st->timer = 0;
             v = x;
         }
-        if (st->timer == 0) ((s32 (*)(s32, s32, s32, s32))func_002AB398)(k, v, 0, h);
+        if (st->timer == 0) ((s32 (*)(s32, s32, s32, s32))motion_set)(k, v, 0, h);
         pc += 6;
         st->loops++;
         break;
@@ -1158,41 +1158,41 @@ u8 *func_002A8F98(u8 *a, u8 *pc) {
     return pc;
 }
 
-void func_002BD9A0(u8 *, u8 *, u8 *);
+void mat_rotate_zyx_002BD9A0(u8 *, u8 *, u8 *);
 
-u8 *func_002A9220(u8 *a, u8 *pc) {
+u8 *ef_op_chr_motion_draw_002A9220(u8 *a, u8 *pc) {
     u8 *s = *(u8 **)(a + 0x220);
     s32 t = D_00459A00[s[0x18]];
     s32 r;
-    func_0011AAD8((u8 *)t);
+    chr_get_body_field_30_0011AAD8((u8 *)t);
     if (*(u16 *)(a + 0x21A) & 0x800) {
-        r = func_002A7010(a, s);
+        r = ef_task_get_parent_matrix_002A7010(a, s);
     }
     switch (*(u16 *)(a + 0x21A) & 0xF000) {
     case 0:
     case 0x4000:
     draw:
-        ((void (*)(u8 *, s32, f32, s32, s32, s32))func_002AAB00)(a, s[0x18], *(f32 *)(s + 0x3C), 0, 0, *(s8 *)(a + 0x21E));
+        ((void (*)(u8 *, s32, f32, s32, s32, s32))ef_chr_get_scaled_position_002AAB00)(a, s[0x18], *(f32 *)(s + 0x3C), 0, 0, *(s8 *)(a + 0x21E));
         if (*(u16 *)(a + 0x21A) & 0x4000) {
-            ((void (*)(u8 *, u8 *, u8 *))func_002BD9A0)(a, a, s + 0x30);
+            ((void (*)(u8 *, u8 *, u8 *))mat_rotate_zyx_002BD9A0)(a, a, s + 0x30);
         } else {
-            func_002BDA28(a, a, s + 0x30, s + 0x90);
+            mat_rot_trans_zyx_002BDA28(a, a, s + 0x30, s + 0x90);
         }
         if (*(u16 *)(a + 0x21A) & 0x800) {
-            func_002BDDB8(s + 0xC0, (void *)r, a);
+            mat_mul_002BDDB8(s + 0xC0, (void *)r, a);
         } else {
-            ((void (*)(u8 *, u8 *))func_002BDF68)(s + 0xC0, a);
+            ((void (*)(u8 *, u8 *))mat_copy_002BDF68)(s + 0xC0, a);
         }
-        ((void (*)(s32, u8 *))func_002AAA68)(t, s + 0xC0);
+        ((void (*)(s32, u8 *))ef_chr_detach_hide_002AAA68)(t, s + 0xC0);
         pc += 2;
         break;
     case 0x1000:
-        func_002AAAB0(t);
+        ef_chr_attach_show_002AAAB0(t);
         pc += 2;
         break;
     case 0x2000:
     case 0x5000:
-        r = func_002A7010(a, s);
+        r = ef_task_get_parent_matrix_002A7010(a, s);
         if ((*(s16 *)(a + 0x21A) & 0xF000) == 0x2000) {
             *(u16 *)(a + 0x21A) = 0x800;
         } else {
@@ -1202,18 +1202,18 @@ u8 *func_002A9220(u8 *a, u8 *pc) {
     case 0x6000: {
         u8 *b;
         if (!(*(u16 *)(a + 0x21A) & 0x200)) {
-            ((void (*)(u8 *, s32, f32, s32, s32, s32))func_002AAB00)(a + 0x100, s[0x18], *(f32 *)(s + 0x3C), 0, 0, *(s8 *)(a + 0x21E));
-            func_002BDA28(a, a + 0x100, s + 0x30, s + 0x90);
+            ((void (*)(u8 *, s32, f32, s32, s32, s32))ef_chr_get_scaled_position_002AAB00)(a + 0x100, s[0x18], *(f32 *)(s + 0x3C), 0, 0, *(s8 *)(a + 0x21E));
+            mat_rot_trans_zyx_002BDA28(a, a + 0x100, s + 0x30, s + 0x90);
         } else {
-            ((void (*)(u8 *, s32, f32, s32, s32, s32))func_002AAB00)(a + 0x100, s[0x18], *(f32 *)(s + 0x3C), 0, 0, *(s8 *)(a + 0x21E));
-            func_002BDA28(a, a + 0x100, s + 0x30, s + 0x90);
-            ((void (*)(u8 *, s32, f32, s32, s32, s32))func_002AAB00)(a + 0x100, s[0x18], 256.0f, 0, 0, *(s8 *)(a + 0x21E));
+            ((void (*)(u8 *, s32, f32, s32, s32, s32))ef_chr_get_scaled_position_002AAB00)(a + 0x100, s[0x18], *(f32 *)(s + 0x3C), 0, 0, *(s8 *)(a + 0x21E));
+            mat_rot_trans_zyx_002BDA28(a, a + 0x100, s + 0x30, s + 0x90);
+            ((void (*)(u8 *, s32, f32, s32, s32, s32))ef_chr_get_scaled_position_002AAB00)(a + 0x100, s[0x18], 256.0f, 0, 0, *(s8 *)(a + 0x21E));
         }
         if (*(u16 *)(a + 0x21A) & 0x800) {
-            func_002BDDB8(a, (void *)r, a);
+            mat_mul_002BDDB8(a, (void *)r, a);
         }
-        ((void (*)(s32, u8 *))func_002AAA68)(t, a + 0x100);
-        func_002AA938(a + 0x80, t, 0x8001);
+        ((void (*)(s32, u8 *))ef_chr_detach_hide_002AAA68)(t, a + 0x100);
+        ef_chr_get_joint_matrix_002AA938(a + 0x80, t, 0x8001);
         b = a + 0xB0;
         pc += 2;
         {
@@ -1221,27 +1221,27 @@ u8 *func_002A9220(u8 *a, u8 *pc) {
             *(f32 *)(a + 0xB8) = z;
             *(f32 *)(a + 0xB0) = z;
         }
-        ((s32 (*)(s32))func_002952B8)(s[0x18]);
-        ((void (*)(u8 *, u8 *, u8 *))func_002BDFB8)(a + 0x40, a, b);
-        ((void (*)(u8 *, u8 *, u8 *))func_002BDFB8)(a + 0x50, a + 0x100, b);
+        ((s32 (*)(s32))ef_check_001C6810_or_001BD7C0_002952B8)(s[0x18]);
+        ((void (*)(u8 *, u8 *, u8 *))mat_apply_vec_002BDFB8)(a + 0x40, a, b);
+        ((void (*)(u8 *, u8 *, u8 *))mat_apply_vec_002BDFB8)(a + 0x50, a + 0x100, b);
         *(f32 *)(a + 0x30) = *(f32 *)(a + 0x30) - (*(f32 *)(a + 0x40) - *(f32 *)(a + 0x30)) * 0.5f;
         *(f32 *)(a + 0x38) = *(f32 *)(a + 0x38) - (*(f32 *)(a + 0x48) - *(f32 *)(a + 0x38)) * 0.5f;
         *(f32 *)(a + 0x34) = *(f32 *)(a + 0x34) - (*(f32 *)(a + 0x44) - *(f32 *)(a + 0x34)) * 0.5f + *(f32 *)(a + 0x54) * 0.5f;
-        ((void (*)(u8 *, u8 *))func_002BDF68)(s + 0xC0, a);
-        ((void (*)(s32, u8 *))func_002AAA68)(t, s + 0xC0);
+        ((void (*)(u8 *, u8 *))mat_copy_002BDF68)(s + 0xC0, a);
+        ((void (*)(s32, u8 *))ef_chr_detach_hide_002AAA68)(t, s + 0xC0);
         break;
     }
     case 0x7000: {
         *(f32 *)(a + 0x40) = *(f32 *)(a + 0x48) = *(f32 *)(s + 0x3C) * 0.00390625f * 0.001f;
         *(f32 *)(a + 0x44) = *(f32 *)(s + 0x4C) * 0.00390625f * 0.001f;
-        func_002BDF30(a, a + 0x40);
-        func_002BDA28(a, a, s + 0x30, s + 0x90);
+        mat_scale_vec_002BDF30(a, a + 0x40);
+        mat_rot_trans_zyx_002BDA28(a, a, s + 0x30, s + 0x90);
         if (*(u16 *)(a + 0x21A) & 0x800) {
-            func_002BDDB8(s + 0xC0, (void *)r, a);
+            mat_mul_002BDDB8(s + 0xC0, (void *)r, a);
         } else {
-            ((void (*)(u8 *, u8 *))func_002BDF68)(s + 0xC0, a);
+            ((void (*)(u8 *, u8 *))mat_copy_002BDF68)(s + 0xC0, a);
         }
-        ((void (*)(s32, u8 *))func_002AAA68)(t, s + 0xC0);
+        ((void (*)(s32, u8 *))ef_chr_detach_hide_002AAA68)(t, s + 0xC0);
         pc += 2;
         break;
     }
@@ -1253,12 +1253,12 @@ extern u8 D_003842F0[];
 
 /* Cases 0, 1, 2 and 7 end with the same "s += 4; break;"; the gotos between them give the original's
    merging of the call tails. */
-u8 *func_002A9618(u8 *a, u8 *s) {
+u8 *ef_op_chr_bone_commands_002A9618(u8 *a, u8 *s) {
     u8 *o = *(u8 **)(a + 0x220);
     s32 flag = *(u16 *)(a + 0x21A) & 1;
     u16 k = *(u16 *)(s + 2);
     s32 h = D_00459A00[o[0x18]];
-    f32 f = func_0011AAD8((u8 *)h);
+    f32 f = chr_get_body_field_30_0011AAD8((u8 *)h);
     u8 *p;
     f32 *q;
     f32 v;
@@ -1269,14 +1269,14 @@ u8 *func_002A9618(u8 *a, u8 *s) {
     switch ((*(s16 *)(a + 0x21A) & 0xF000) >> 12) {
     case 0:
         if (flag) {
-            func_002AA9C0(a, h, k);
+            ef_chr_get_joint_position_002AA9C0(a, h, k);
             p = o + 0x40;
-            ((void (*)(u8 *, u8 *, f32))func_002BE1C0)(p, a, 16.0f);
+            ((void (*)(u8 *, u8 *, f32))vec3_scale_002BE1C0)(p, a, 16.0f);
             goto next_7;
         } else {
-            func_00109EC8((u8 *)h, k, (s32)a);
+            chr_get_node_local_matrix_00109EC8((u8 *)h, k, (s32)a);
             p = o + 0x40;
-            func_002BE1C0(p, 0.016f, a + 0x30);
+            vec3_scale_002BE1C0(p, 0.016f, a + 0x30);
             goto next_2;
         }
     next_0:
@@ -1287,31 +1287,31 @@ u8 *func_002A9618(u8 *a, u8 *s) {
             q = (f32 *)(o + 0x30);
     body:
             if (flag) {
-                ((void (*)(u8 *, s32))func_002AAA08)(a, h);
+                ((void (*)(u8 *, s32))ef_chr_get_base_matrix_002AAA08)(a, h);
                 x = (s32)(a + 0x40);
                 y = (s32)(a + 0x80);
-                func_002AA938((u8 *)x, h, k);
-                func_002BDDB8(a, a, (u8 *)x);
-                func_002BE1C0((u8 *)y, 10.0f / f, (u8 *)q);
-                func_002BDFB8(x, a, y);
+                ef_chr_get_joint_matrix_002AA938((u8 *)x, h, k);
+                mat_mul_002BDDB8(a, a, (u8 *)x);
+                vec3_scale_002BE1C0((u8 *)y, 10.0f / f, (u8 *)q);
+                mat_apply_vec_002BDFB8(x, a, y);
                 p = o + 0x40;
-                ((void (*)(u8 *, u8 *, f32))func_002BE1C0)(p, (u8 *)x, 16.0f);
+                ((void (*)(u8 *, u8 *, f32))vec3_scale_002BE1C0)(p, (u8 *)x, 16.0f);
             } else {
                 x = (s32)(a + 0x40);
                 y = (s32)(a + 0x80);
-                func_002AA938((u8 *)x, h, k);
-                func_002BE1C0((u8 *)y, 10.0f / f, (u8 *)q);
+                ef_chr_get_joint_matrix_002AA938((u8 *)x, h, k);
+                vec3_scale_002BE1C0((u8 *)y, 10.0f / f, (u8 *)q);
                 p = o + 0x40;
-                func_002BDFB8(x, a, y);
-                func_002BE1C0(p, 0.016f, (u8 *)x);
+                mat_apply_vec_002BDFB8(x, a, y);
+                vec3_scale_002BE1C0(p, 0.016f, (u8 *)x);
             }
             goto next_0;
         }
     case 2:
         if (flag) {
-            func_0010B548(h, k, (s32)a);
+            chr_get_locator_position_0010B548(h, k, (s32)a);
             p = o + 0x40;
-            func_002BE1C0(p, 16.0f, a);
+            vec3_scale_002BE1C0(p, 16.0f, a);
         } else {
             p = o + 0x40;
         }
@@ -1319,10 +1319,10 @@ u8 *func_002A9618(u8 *a, u8 *s) {
         s += 4;
         break;
     case 3: {
-            s32 n = func_00111A58((void *)h);
+            s32 n = chr_model_get_node_count_00111A58((void *)h);
             y = n - 1;
             if (y >= 4) {
-                k = func_002BBB58(n - 5) + 4;
+                k = rand_int_rand0_002BBB58(n - 5) + 4;
             } else {
                 k = y;
             }
@@ -1330,11 +1330,11 @@ u8 *func_002A9618(u8 *a, u8 *s) {
                 k = y;
             }
             if (flag) {
-                ((void (*)(u8 *, s32))func_002AAA08)(a, h);
+                ((void (*)(u8 *, s32))ef_chr_get_base_matrix_002AAA08)(a, h);
                 p = o + 0x40;
-                func_002AA938(a + 0x40, h, k);
-                func_002BDFB8((s32)a, a, (s32)(a + 0x70));
-                func_002BE1C0(p, 16.0f, a);
+                ef_chr_get_joint_matrix_002AA938(a + 0x40, h, k);
+                mat_apply_vec_002BDFB8((s32)a, a, (s32)(a + 0x70));
+                vec3_scale_002BE1C0(p, 16.0f, a);
             } else {
                 p = o + 0x40;
             }
@@ -1359,41 +1359,41 @@ u8 *func_002A9618(u8 *a, u8 *s) {
             *(f32 *)(a + 0xC4) = v;
             v = *(s16 *)(s + 8);
             *(f32 *)(a + 0xC8) = v;
-            func_002BE1C0((u8 *)y_, 10.0f / f, (u8 *)y_);
+            vec3_scale_002BE1C0((u8 *)y_, 10.0f / f, (u8 *)y_);
             if (flag) {
-                ((void (*)(u8 *, s32))func_002AAA08)(a, h);
+                ((void (*)(u8 *, s32))ef_chr_get_base_matrix_002AAA08)(a, h);
                 x = (s32)(a + 0x40);
-                func_002AA938((u8 *)x, h, k);
+                ef_chr_get_joint_matrix_002AA938((u8 *)x, h, k);
                 p = o + 0x40;
-                func_002BDDB8(a, a, (u8 *)x);
-                func_002BDFB8(x, a, y_);
-                func_002BE1C0(p, 16.0f, (u8 *)x);
+                mat_mul_002BDDB8(a, a, (u8 *)x);
+                mat_apply_vec_002BDFB8(x, a, y_);
+                vec3_scale_002BE1C0(p, 16.0f, (u8 *)x);
             } else {
                 x = (s32)(a + 0x40);
-                func_002AA938((u8 *)x, h, k);
+                ef_chr_get_joint_matrix_002AA938((u8 *)x, h, k);
                 p = o + 0x40;
-                func_002BDFB8(x, a, y_);
-                func_002BE1C0(p, 0.016f, (u8 *)x);
+                mat_apply_vec_002BDFB8(x, a, y_);
+                vec3_scale_002BE1C0(p, 0.016f, (u8 *)x);
             }
             s += 0xA;
             break;
         }
     case 6: {
-            t = func_00111A58((void *)h) - 1;
+            t = chr_model_get_node_count_00111A58((void *)h) - 1;
             y = t;
             x = *(s16 *)(s + 4);
             if (x < t) {
                 t = x;
             }
             x = *(s16 *)(s + 2);
-            k = func_002BBB58(t - x) + x;
+            k = rand_int_rand0_002BBB58(t - x) + x;
             if (y < k) {
                 k = y;
             }
             if (flag) {
-                func_00109FC8(h, k, 0, (f32 *)a);
+                chr_get_node_world_position_00109FC8(h, k, 0, (f32 *)a);
                 p = o + 0x40;
-                func_002BE1C0(p, 16.0f, a);
+                vec3_scale_002BE1C0(p, 16.0f, a);
             } else {
                 p = o + 0x40;
             }
@@ -1405,15 +1405,15 @@ u8 *func_002A9618(u8 *a, u8 *s) {
 
             y = (s32)(s + *(s16 *)(s + 2));
             x = *(s16 *)y;
-            i = (s16)func_002BBB58(x);
+            i = (s16)rand_int_rand0_002BBB58(x);
             if (i >= x) {
                 i = (s16)(x - 1);
             }
             k = *(u16 *)(i * 2 + y + 2);
             if (flag) {
-                func_00109FC8(h, k, 0, (f32 *)a);
+                chr_get_node_world_position_00109FC8(h, k, 0, (f32 *)a);
                 p = o + 0x40;
-                func_002BE1C0(p, 16.0f, a);
+                vec3_scale_002BE1C0(p, 16.0f, a);
                 goto next_0;
             } else {
                 p = o + 0x40;
@@ -1446,30 +1446,30 @@ u8 *func_002A9618(u8 *a, u8 *s) {
             *(f32 *)((u8 *)x_ + t) = *(f32 *)(a + 4);
             t = D_003842F0[i + 2] * 4;
             *(f32 *)((u8 *)x_ + t) = *(f32 *)(a + 8);
-            ((void (*)(u8 *, s32))func_002AAA08)(a, h);
-            func_002AA938((u8 *)y_, h, *(s16 *)(s + 2));
-            func_002BDDB8(a, a, (u8 *)y_);
-            func_002BE1C0((u8 *)x_, 10.0f / f, (u8 *)x_);
-            func_002BDFB8((s32)(o + 0x90), a, x_);
+            ((void (*)(u8 *, s32))ef_chr_get_base_matrix_002AAA08)(a, h);
+            ef_chr_get_joint_matrix_002AA938((u8 *)y_, h, *(s16 *)(s + 2));
+            mat_mul_002BDDB8(a, a, (u8 *)y_);
+            vec3_scale_002BE1C0((u8 *)x_, 10.0f / f, (u8 *)x_);
+            mat_apply_vec_002BDFB8((s32)(o + 0x90), a, x_);
             return s + 6;
         }
     case 9: {
-            func_002953A0(a, (s32)s);
-            h = func_001C6338(o[0x18], 0);
-            x = func_001C6338(o[0x18], 1);
-            if (func_00294EB8(o[0x18]) == 10) {
-                if (h != 0 && x != 0 && (func_002BBB00(0x100) & 1)) {
+            ef_vp_command_002953A0(a, (s32)s);
+            h = btl_chr_get_weapon_model_001C6338(o[0x18], 0);
+            x = btl_chr_get_weapon_model_001C6338(o[0x18], 1);
+            if (ef_lookup_table_from_001CE408_00294EB8(o[0x18]) == 10) {
+                if (h != 0 && x != 0 && (rand_int_rands_002BBB00(0x100) & 1)) {
                     h = x;
                 }
             }
             if (h != 0) {
                 v = *(f32 *)(o + *(s16 *)(s + 2));
                 v *= 0.00390625f;
-                ((void (*)(u8 *, s32))func_002AAA08)(a, h);
-                func_002AA938(a + 0x40, h, *(s16 *)(s + 4));
-                func_002AA938(a + 0x80, h, *(s16 *)(s + 6));
-                func_002BDDB8(a + 0xC0, a, a + 0x70);
-                func_002BDDB8(a + 0xD0, a, a + 0xB0);
+                ((void (*)(u8 *, s32))ef_chr_get_base_matrix_002AAA08)(a, h);
+                ef_chr_get_joint_matrix_002AA938(a + 0x40, h, *(s16 *)(s + 4));
+                ef_chr_get_joint_matrix_002AA938(a + 0x80, h, *(s16 *)(s + 6));
+                mat_mul_002BDDB8(a + 0xC0, a, a + 0x70);
+                mat_mul_002BDDB8(a + 0xD0, a, a + 0xB0);
                 __asm__ volatile("lqc2 $vf24, 0xC0(%0)\n\tlqc2 $vf25, 0xD0(%0)\n\tmfc1 $2, %2\n\tqmtc2.ni $2, $vf26\n\tlui $3, 0x4180\n\tqmtc2.ni $3, $vf27\n\t.word 0x4BD8CFEC /* vsub.xyz $vf31, $vf25, $vf24 */\n\t.word 0x4BDAFFD8 /* vmulx.xyz $vf31, $vf31, $vf26x */\n\t.word 0x4BD8FFE8 /* vadd.xyz $vf31, $vf31, $vf24 */\n\t.word 0x4BDBFFD8 /* vmulx.xyz $vf31, $vf31, $vf27x */\n\tsqc2 $vf31, 0x40(%1)" : : "r"(a), "r"(o), "f"(v) : "$2", "$3", "memory");
             }
             s += 8;
@@ -1480,31 +1480,31 @@ u8 *func_002A9618(u8 *a, u8 *s) {
         v = *(f32 *)(o + *(s16 *)(s + 2));
         p = o + 0x40;
         s += 4;
-        func_002AA9C0(a, h, (u16)(s32)v);
-        func_002BE1C0(p, 16.0f, a);
+        ef_chr_get_joint_position_002AA9C0(a, h, (u16)(s32)v);
+        vec3_scale_002BE1C0(p, 16.0f, a);
         break;
     default:
-        func_002953A0(a, (s32)s);
+        ef_vp_command_002953A0(a, (s32)s);
         p = o + 0x40;
-        func_001C7CA8(o[0x18], (s32)a);
-        func_002BE1C0(p, 16.0f, a);
+        btl_chr_get_position_001C7CA8(o[0x18], (s32)a);
+        vec3_scale_002BE1C0(p, 16.0f, a);
         *(f32 *)(o + 0x44) -= 256.0f;
         break;
     }
-    func_002BE1C0(o + 0x90, 0.0625f, p);
+    vec3_scale_002BE1C0(o + 0x90, 0.0625f, p);
     return s;
 }
 
-u8 *func_00291BC8(s32, s32);
-s32 func_002BD218();
-void func_002B67E0();
-s32 func_002C11B8();
-s32 func_002B6710();
-s32 func_002D93D0();
+u8 *op_malloc(s32, s32);
+s32 oef_set_data_ptr_002BD218();
+void fx_build_quad_verts_002B67E0();
+s32 omd_draw_with_value_002C11B8();
+s32 fx_init_draw_param_data_002B6710();
+s32 omd_draw_model_002D93D0();
 
 typedef struct { u8 pad[0x360]; s32 x360[1]; } S_002A9E38;
 
-s16 *func_002A9E38(u8 *a0, s16 *pc) {
+s16 *ef_op_chr_model_copy_commands_002A9E38(u8 *a0, s16 *pc) {
     u8 *m = *(u8 **)(a0 + 0x220);
     s32 w = ((S_002A9E38 *)a0)->x360[m[0x1E]];
     s32 h = D_00459A00[m[0x18]];
@@ -1522,18 +1522,18 @@ s16 *func_002A9E38(u8 *a0, s16 *pc) {
         s32 obj;
         s32 v;
         u8 *e;
-        func_002AB0A8(w, h, *(u8 **)(a0 + 0x3A8));
+        ef_chr_set_model_byte14_002AB0A8(w, h, *(u8 **)(a0 + 0x3A8));
         n = pc[2];
-        func_00113818((u8 *)h, -1, 0x3C00);
-        func_00113840((u8 *)h, -1, 0x2EE0);
-        r = func_002AAD68(h, n, 1);
+        chr_set_texture_base_a_00113818((u8 *)h, -1, 0x3C00);
+        chr_set_texture_base_b_00113840((u8 *)h, -1, 0x2EE0);
+        r = ef_model_copy_size_a_002AAD68(h, n, 1);
         if (!r) return pc + 3;
-        obj = ((s32 (*)(s32, s32))func_00291BC8)(*(s32 *)(a0 + 0x3A8), r);
+        obj = ((s32 (*)(s32, s32))op_malloc)(*(s32 *)(a0 + 0x3A8), r);
         v = pc[1];
-        ((s32 (*)(s32, s32, s32, s32))func_002BD218)(w, 4, v, obj);
-        if (*(u16 *)(a0 + 0x21A) & 0x800) func_002AB038(obj, h, n, *(s32 *)(a300 + 0x28));
-        else func_002AB050(obj, h, n, *(s32 *)(a300 + 0x28));
-        e = D_00453BB0 + func_00298080(h, 0, 0) * 32;
+        ((s32 (*)(s32, s32, s32, s32))oef_set_data_ptr_002BD218)(w, 4, v, obj);
+        if (*(u16 *)(a0 + 0x21A) & 0x800) ef_model_copy_make_00_002AB038(obj, h, n, *(s32 *)(a300 + 0x28));
+        else ef_model_copy_make_10_002AB050(obj, h, n, *(s32 *)(a300 + 0x28));
+        e = D_00453BB0 + ef_chr_find_entry_00298080(h, 0, 0) * 32;
         if (!(*(u16 *)(a0 + 0x21A) & 0x400)) {
             if ((u32)m <= 0x1AFFFFF) e[0x14] = v;
             else e[0x15] = v;
@@ -1542,7 +1542,7 @@ s16 *func_002A9E38(u8 *a0, s16 *pc) {
         break;
     }
     case 0x1000:
-        func_002AB0A8(w, h, *(u8 **)(a0 + 0x3A8));
+        ef_chr_set_model_byte14_002AB0A8(w, h, *(u8 **)(a0 + 0x3A8));
         pc += 2;
         break;
     case 0x2000:
@@ -1554,37 +1554,37 @@ s16 *func_002A9E38(u8 *a0, s16 *pc) {
         __asm__ volatile ("lq $2, 0x30(%1)\n\tsq $2, 0x0(%0)" : : "r" (a0), "r" (m) : "$2", "memory");
         p2C0 = a0 + 0x2C0;
         *(f32 *)a0 = 0.0f;
-        ((void (*)(u8 *, s32, u8 *, u8 *, s32, f32))func_002AAB00)(p80, m[0x18], a0, m + 0x90, *(s8 *)(a0 + 0x21E), *(f32 *)(m + 0x3C));
-        s = func_002A7010(a0, m);
-        func_002BDDB8(pC0, (void *)s, p80);
-        func_002BDDB8(pC0, p2C0, pC0);
-        r = ((s32 (*)(u8 *, u8 *, u8 *, u8 *, s32))func_002B65F0)(p100, a0, a300, m, pc[1]);
+        ((void (*)(u8 *, s32, u8 *, u8 *, s32, f32))ef_chr_get_scaled_position_002AAB00)(p80, m[0x18], a0, m + 0x90, *(s8 *)(a0 + 0x21E), *(f32 *)(m + 0x3C));
+        s = ef_task_get_parent_matrix_002A7010(a0, m);
+        mat_mul_002BDDB8(pC0, (void *)s, p80);
+        mat_mul_002BDDB8(pC0, p2C0, pC0);
+        r = ((s32 (*)(u8 *, u8 *, u8 *, u8 *, s32))fx_init_draw_param_model_002B65F0)(p100, a0, a300, m, pc[1]);
         if (*(u16 *)(a0 + 0x21A) & 0x1000) {
             *(s32 *)(a0 + 0x100) &= ~0x40;
-            ((void (*)(u8 *, u8 *, u8 *, u8 *, s16 *))func_002B67E0)(p100, a0, a300, m, pc + 1);
+            ((void (*)(u8 *, u8 *, u8 *, u8 *, s16 *))fx_build_quad_verts_002B67E0)(p100, a0, a300, m, pc + 1);
         } else {
             *(s32 *)(a0 + 0x100) |= 0x40;
-            func_002B69B8(p100, a0, a300, m, pc + 1);
+            fx_copy_quad_points_002B69B8(p100, a0, a300, m, pc + 1);
         }
-        *(s32 *)(a300 + 0x54) = ((s32 (*)(s32, u8 *, u8 *, s32, u8 *, s32))func_002C11B8)(r, p100, p80, s, p2C0, *(s16 *)(m + 0xC6));
+        *(s32 *)(a300 + 0x54) = ((s32 (*)(s32, u8 *, u8 *, s32, u8 *, s32))omd_draw_with_value_002C11B8)(r, p100, p80, s, p2C0, *(s16 *)(m + 0xC6));
         pc += 6;
         break;
     }
     case 0x4000:
-        func_00113818((u8 *)h, -1, -1);
+        chr_set_texture_base_a_00113818((u8 *)h, -1, -1);
         pc += 1;
-        func_00113840((u8 *)h, -1, -1);
-        func_00121768(h);
+        chr_set_texture_base_b_00113840((u8 *)h, -1, -1);
+        chr_tex_dispose_stone_00121768(h);
         break;
     case 0x7000:
-        func_00113818((u8 *)h, -1, -1);
+        chr_set_texture_base_a_00113818((u8 *)h, -1, -1);
         pc += 1;
-        func_00113840((u8 *)h, -1, -1);
+        chr_set_texture_base_b_00113840((u8 *)h, -1, -1);
         break;
     case 0x5000:
-        func_00113A08((u8 *)h, -1);
+        chr_upload_textures_a_00113A08((u8 *)h, -1);
         pc += 1;
-        func_00113AD8((u8 *)h, -1);
+        chr_upload_textures_b_00113AD8((u8 *)h, -1);
         break;
     case 0x6000: {
         u8 *p2C0;
@@ -1596,22 +1596,22 @@ s16 *func_002A9E38(u8 *a0, s16 *pc) {
         if (!(flags & 0x200)) *(f32 *)a0 = 0.0f;
         else *(f32 *)a0 = *(f32 *)(m + 0xCC);
         p2C0 = a0 + 0x2C0;
-        ((void (*)(u8 *, s32, u8 *, u8 *, f32, s32))func_002AAB00)(p80, m[0x18], a0, m + 0x90, *(f32 *)(m + 0x3C), *(s8 *)(a0 + 0x21E));
-        s = func_002A7010(a0, m);
-        func_002BDDB8(pC0, (void *)s, p80);
-        func_002BDDB8(pC0, p2C0, pC0);
-        if (!(*(u16 *)(a0 + 0x21A) & 0x200)) r = ((s32 (*)(u8 *, u8 *, u8 *, u8 *, s32))func_002B65F0)(p100, a0, a300, m, pc[1]);
-        else r = ((s32 (*)(u8 *, u8 *, u8 *, u8 *, s32))func_002B6710)(p100, a0, a300, m, pc[1]);
+        ((void (*)(u8 *, s32, u8 *, u8 *, f32, s32))ef_chr_get_scaled_position_002AAB00)(p80, m[0x18], a0, m + 0x90, *(f32 *)(m + 0x3C), *(s8 *)(a0 + 0x21E));
+        s = ef_task_get_parent_matrix_002A7010(a0, m);
+        mat_mul_002BDDB8(pC0, (void *)s, p80);
+        mat_mul_002BDDB8(pC0, p2C0, pC0);
+        if (!(*(u16 *)(a0 + 0x21A) & 0x200)) r = ((s32 (*)(u8 *, u8 *, u8 *, u8 *, s32))fx_init_draw_param_model_002B65F0)(p100, a0, a300, m, pc[1]);
+        else r = ((s32 (*)(u8 *, u8 *, u8 *, u8 *, s32))fx_init_draw_param_data_002B6710)(p100, a0, a300, m, pc[1]);
         *(s32 *)p100 |= 0x40;
-        ((s32 (*)(u8 *, u8 *, u8 *, u8 *, s16 *))func_002B69B8)(p100, a0, a300, m, pc + 1);
+        ((s32 (*)(u8 *, u8 *, u8 *, u8 *, s16 *))fx_copy_quad_points_002B69B8)(p100, a0, a300, m, pc + 1);
         q = (u8 *)r + (((s32)*(f32 *)(m + pc[6]) << 4) + 0x10);
         *(u8 **)(p100 + 0x20) = pC0;
         *(u8 **)(p100 + 0x2C) = p80;
         pc += 7;
-        func_002BDDB8(p80, p80, *(void **)(q + 4));
-        func_002BDDB8(pC0, (void *)s, p80);
-        func_002BDDB8(pC0, p2C0, pC0);
-        ((void (*)(s32, u8 *, s32))func_002D93D0)(*(s32 *)q, p100, *(s32 *)r);
+        mat_mul_002BDDB8(p80, p80, *(void **)(q + 4));
+        mat_mul_002BDDB8(pC0, (void *)s, p80);
+        mat_mul_002BDDB8(pC0, p2C0, pC0);
+        ((void (*)(s32, u8 *, s32))omd_draw_model_002D93D0)(*(s32 *)q, p100, *(s32 *)r);
         break;
     }
     }
@@ -1620,59 +1620,59 @@ s16 *func_002A9E38(u8 *a0, s16 *pc) {
 
 extern u8 D_0058861A;
 
-u8 *func_002AA360(u8 *a, u8 *b) {
+u8 *ef_op_screen_effect_commands_002AA360(u8 *a, u8 *b) {
     u128 buf[64];
     u8 *w = *(u8 **)(a + 0x220);
     switch (*(s16 *)(a + 0x21A) & 0xF000) {
     case 0:
-        func_00112C10((void *)D_00459A00[w[0x18]], *(s16 *)(b + 2));
+        chr_set_byte_1A2_00112C10((void *)D_00459A00[w[0x18]], *(s16 *)(b + 2));
         b += 4;
         break;
     case 0x1000:
-        func_002943F0((u128 *)a, buf);
-        func_001054F0(*(s16 *)(b + 2));
+        copy_1024_bytes_src_dst_002943F0((u128 *)a, buf);
+        chr_draw_pass_wrapper_001054F0(*(s16 *)(b + 2));
         if (D_0058861A) {
-            if ((u32)(func_001BEAF8() - 0x30800E2) < 4) func_002E0C48(8);
+            if ((u32)(btl_get_scene_id_001BEAF8() - 0x30800E2) < 4) op_vram_reload_002E0C48(8);
         }
-        func_00294420((u128 *)a, buf);
+        copy_1024_bytes_dst_src_00294420((u128 *)a, buf);
         b += 4;
         break;
     case 0x2000:
-        func_00118910((u8 *)D_00459A00[w[0x18]], 1);
+        chr_set_flag_1A8_bit43_00118910((u8 *)D_00459A00[w[0x18]], 1);
         b += 2;
         break;
     case 0x3000:
-        func_00118910((u8 *)D_00459A00[w[0x18]], 0);
+        chr_set_flag_1A8_bit43_00118910((u8 *)D_00459A00[w[0x18]], 0);
         b += 2;
         break;
     }
     return b;
 }
 
-u8 *func_002AA4B8(u8 *a, u8 *b) {
+u8 *ef_op_chr_bone_matrix_commands_002AA4B8(u8 *a, u8 *b) {
     u8 *p = *(u8 **)(a + 0x220);
     s32 t = D_00459A00[p[0x18]];
     s32 n;
 
     switch (*(s16 *)(a + 0x21A) & 0xF000) {
     case 0:
-        ((s32 (*)(u8 *, u8 *))func_002953A0)(a, b);
+        ((s32 (*)(u8 *, u8 *))ef_vp_command_002953A0)(a, b);
         n = *(s16 *)(b + 2);
         break;
     case 0x1000:
-        ((s32 (*)(u8 *, u8 *))func_002953A0)(a, b);
+        ((s32 (*)(u8 *, u8 *))ef_vp_command_002953A0)(a, b);
         n = *(f32 *)(b[2] + p);
         break;
     default:
         return b;
     }
-    ((void (*)(u8 *, s32))func_002AAA08)(a, t);
-    func_002AA938(a + 0x40, t, n);
-    func_002BDDB8(a, a, a + 0x40);
-    func_002BDF08(a + 0x80, 999.999939f);
-    func_002BE1C0(a + 0xC0, 999.999939f, p + 0x90);
-    func_002BDA28(a + 0x80, a + 0x80, p + 0x30, a + 0xC0);
-    func_002BDDB8(a, a, a + 0x80);
+    ((void (*)(u8 *, s32))ef_chr_get_base_matrix_002AAA08)(a, t);
+    ef_chr_get_joint_matrix_002AA938(a + 0x40, t, n);
+    mat_mul_002BDDB8(a, a, a + 0x40);
+    mat_scale_uniform_002BDF08(a + 0x80, 999.999939f);
+    vec3_scale_002BE1C0(a + 0xC0, 999.999939f, p + 0x90);
+    mat_rot_trans_zyx_002BDA28(a + 0x80, a + 0x80, p + 0x30, a + 0xC0);
+    mat_mul_002BDDB8(a, a, a + 0x80);
     {
         u8 *q = a;
         __asm__ volatile(
@@ -1698,18 +1698,18 @@ u8 *func_002AA4B8(u8 *a, u8 *b) {
             : "+r"(q) : : "$3", "memory");
     }
     b += 4;
-    func_002BDDB8(p + 0xC0, a + 0x280, a);
+    mat_mul_002BDDB8(p + 0xC0, a + 0x280, a);
     return b;
 }
 
-void func_002AB050(s32, s32, s32, s32);
-void func_002AB360(s32);
-void func_002AA9C0(u8 *, s32, s32);
-void func_002AAB00(u8 *, s32, f32, u8 *, u8 *, s32);
-void func_002AB528(s32, s32, s16 *, u8 *, u8 *, f32);
-void func_002ABA20(s32, u8 *, u8 *, u8 *, s32);
+void ef_model_copy_make_10_002AB050(s32, s32, s32, s32);
+void ef_model_copy_cue_remove_002AB360(s32);
+void ef_chr_get_joint_position_002AA9C0(u8 *, s32, s32);
+void ef_chr_get_scaled_position_002AAB00(u8 *, s32, f32, u8 *, u8 *, s32);
+void opus_mdc_break_make(s32, s32, s16 *, u8 *, u8 *, f32);
+void ef_model_break_draw_002ABA20(s32, u8 *, u8 *, u8 *, s32);
 
-s16 *func_002AA660(u8 *a0, s16 *pc) {
+s16 *ef_op_chr_break_commands_002AA660(u8 *a0, s16 *pc) {
     u8 *m = *(u8 **)(a0 + 0x220);
     s32 h = D_00459A00[m[0x18]];
     u8 *a300 = a0 + 0x300;
@@ -1720,7 +1720,7 @@ s16 *func_002AA660(u8 *a0, s16 *pc) {
     switch (*(s16 *)(a0 + 0x21A) & 0xF000) {
     case 0: {
         u8 *p;
-        func_002953A0(a0, (s32)pc);
+        ef_vp_command_002953A0(a0, (s32)pc);
         bit = 1;
         for (i = 0; i < 3; i++) {
             if (!(*(s8 *)(a300 + 0x3B) & bit)) goto found;
@@ -1732,33 +1732,33 @@ s16 *func_002AA660(u8 *a0, s16 *pc) {
     found:
         n = (i << 20) + 0x1B00000;
         *(s8 *)(a300 + 0x3B) |= bit;
-        func_00113818((u8 *)h, -1, 0x3C00);
+        chr_set_texture_base_a_00113818((u8 *)h, -1, 0x3C00);
         p = a0 + 0x40;
-        func_00113840((u8 *)h, -1, 0x2EE0);
-        func_002AB050(0x1E00000, h, 0, *(s32 *)(a300 + 0x28));
-        func_002AB360(h);
+        chr_set_texture_base_b_00113840((u8 *)h, -1, 0x2EE0);
+        ef_model_copy_make_10_002AB050(0x1E00000, h, 0, *(s32 *)(a300 + 0x28));
+        ef_model_copy_cue_remove_002AB360(h);
         q = (s16 *)((u8 *)pc + pc[1]);
         *(s32 *)(m + 0xA8) = n;
-        ((void (*)(u8 *, s32, u8 *, f32, u8 *, s32))func_002AAB00)(a0, m[0x18], m + 0x30, *(f32 *)(m + 0x3C), m + 0x90, *(s8 *)(a0 + 0x21E));
+        ((void (*)(u8 *, s32, u8 *, f32, u8 *, s32))ef_chr_get_scaled_position_002AAB00)(a0, m[0x18], m + 0x30, *(f32 *)(m + 0x3C), m + 0x90, *(s8 *)(a0 + 0x21E));
         pc += 2;
-        func_002AA9C0(p, h, 0x8010);
-        func_002AB528(0x1E00000, n, q, a0, p, func_001C68C0(m[0x18]));
+        ef_chr_get_joint_position_002AA9C0(p, h, 0x8010);
+        opus_mdc_break_make(0x1E00000, n, q, a0, p, btl_chr_get_ground_height_001C68C0(m[0x18]));
         break;
     }
     case 0x1000: {
         n = *(s32 *)(m + 0xA8);
-        func_00113A08((u8 *)h, -1);
+        chr_upload_textures_a_00113A08((u8 *)h, -1);
         pc += 1;
-        func_00113AD8((u8 *)h, -1);
-        func_002ABA20(n, m, a0 + 0x280, a0 + 0x2C0, *(s16 *)(a0 + 0x212));
-        func_001D6538(1);
+        chr_upload_textures_b_00113AD8((u8 *)h, -1);
+        ef_model_break_draw_002ABA20(n, m, a0 + 0x280, a0 + 0x2C0, *(s16 *)(a0 + 0x212));
+        btl_set_flag_36c44a_001D6538(1);
         m[0xB2] |= 1;
         break;
     }
     case 0x2000: {
-        func_002953A0(a0, (s32)pc);
-        func_00113818((u8 *)h, -1, -1);
-        func_00113840((u8 *)h, -1, -1);
+        ef_vp_command_002953A0(a0, (s32)pc);
+        chr_set_texture_base_a_00113818((u8 *)h, -1, -1);
+        chr_set_texture_base_b_00113840((u8 *)h, -1, -1);
         i = *(s32 *)(m + 0xA8);
         i = (i - 0x1B00000) / 0x100000;
         bit = 1;
@@ -1767,7 +1767,7 @@ s16 *func_002AA660(u8 *a0, s16 *pc) {
         bit = ~(u8)bit;
         *(s8 *)(a300 + 0x3B) &= bit;
         m[0xB2] &= 0xFE;
-        if (*(s8 *)(a300 + 0x3B) == 0) func_001D6538(0);
+        if (*(s8 *)(a300 + 0x3B) == 0) btl_set_flag_36c44a_001D6538(0);
         pc = q;
         break;
     }
@@ -1775,76 +1775,76 @@ s16 *func_002AA660(u8 *a0, s16 *pc) {
     return pc;
 }
 
-void func_002AA938(u8 *a, s32 b, s32 c) {
+void ef_chr_get_joint_matrix_002AA938(u8 *a, s32 b, s32 c) {
     u8 *d = a;
     u8 m[0x10];
     if (c & 0x8000) {
-        func_00109EC8((u8 *)b, func_0010B5F0(b, c & 0xFF, (s32)m), (s32)d);
-        func_002BDFB8((s32)(d + 0x30), d, (s32)m);
+        chr_get_node_local_matrix_00109EC8((u8 *)b, chr_get_locator_node_0010B5F0(b, c & 0xFF, (s32)m), (s32)d);
+        mat_apply_vec_002BDFB8((s32)(d + 0x30), d, (s32)m);
     } else {
-        func_00109EC8((u8 *)b, c, (s32)a);
+        chr_get_node_local_matrix_00109EC8((u8 *)b, c, (s32)a);
         __asm__ volatile ("sq $0, 0x40(%0)" : : "r" (d) : "memory");
     }
 }
 
-void func_002AA9C0(u8 *a, s32 b, s32 c) {
+void ef_chr_get_joint_position_002AA9C0(u8 *a, s32 b, s32 c) {
     u8 unused[16];
-    if (c & 0x8000) ((s32 (*)(s32, s32, s32))func_0010B548)(b, c & 0x7FFF, (s32)a);
-    else ((s32 (*)(s32, s32, s32, u8 *))func_00109FC8)(b, c, 0, a);
+    if (c & 0x8000) ((s32 (*)(s32, s32, s32))chr_get_locator_position_0010B548)(b, c & 0x7FFF, (s32)a);
+    else ((s32 (*)(s32, s32, s32, u8 *))chr_get_node_world_position_00109FC8)(b, c, 0, a);
 }
 __asm__(".balign 8");
 
-void func_002AAA08(s32 a0, s32 a1, s32 a2) {
-    s32 v = func_00119A70(a1);
-    if (v) func_002BDF68(a0, v);
-    else func_00109F18((u8 *)a1, a0);
+void ef_chr_get_base_matrix_002AAA08(s32 a0, s32 a1, s32 a2) {
+    s32 v = chr_get_field_110_00119A70(a1);
+    if (v) mat_copy_002BDF68(a0, v);
+    else chr_get_matrix_200_00109F18((u8 *)a1, a0);
 }
 
-void func_002AAA68(s32 a) {
-    if (a) { ((void (*)(void))func_001198F0)();
-    func_00118910(a, 0);
+void ef_chr_detach_hide_002AAA68(s32 a) {
+    if (a) { ((void (*)(void))chr_set_field_110_001198F0)();
+    chr_set_flag_1A8_bit43_00118910(a, 0);
     };
 }
 
-void func_002AAAB0(s32 a) {
-    if (a) { ((void (*)(s32, s32))func_001198F0)(a, 0);
-    if (!func_001BEAD8()) func_00118910(a, 1);
+void ef_chr_attach_show_002AAAB0(s32 a) {
+    if (a) { ((void (*)(s32, s32))chr_set_field_110_001198F0)(a, 0);
+    if (!btl_has_chr_memory_001BEAD8()) chr_set_flag_1A8_bit43_00118910(a, 1);
     };
 }
 
-void func_002BD9A0(u8 *, u8 *, u8 *);
+void mat_rotate_zyx_002BD9A0(u8 *, u8 *, u8 *);
 
-void func_002AAB00(u8 *a0, s32 a1, f32 a5, u8 *a2, u8 *a3, s32 a4) {
+void ef_chr_get_scaled_position_002AAB00(u8 *a0, s32 a1, f32 a5, u8 *a2, u8 *a3, s32 a4) {
     f32 v[4];
     u8 *s = (u8 *)D_00459A00[a1];
 
     if (a4 != 0 && a1 < 0x20) {
-        func_001C80E0(a1, v);
+        btl_chr_get_scale_001C80E0(a1, v);
     } else {
-        v[0] = func_00119308(s);
-        v[1] = ((f32 (*)(u8 *))func_001193B8)(s);
-        v[2] = func_00119468(s);
+        v[0] = chr_get_scale_x_00119308(s);
+        v[1] = ((f32 (*)(u8 *))chr_get_scale_y_001193B8)(s);
+        v[2] = chr_get_scale_z_00119468(s);
     }
-    func_002BE1C0((u8 *)v, func_0011AAD8(s) * a5 * 0.001f * 0.00390625f, (u8 *)v);
-    func_002BDF30(a0, (u8 *)v);
+    vec3_scale_002BE1C0((u8 *)v, chr_get_body_field_30_0011AAD8(s) * a5 * 0.001f * 0.00390625f, (u8 *)v);
+    mat_scale_vec_002BDF30(a0, (u8 *)v);
     if (a2 != 0) {
         if (a3 != 0) {
-            func_002BDA28(a0, a0, a2, a3);
+            mat_rot_trans_zyx_002BDA28(a0, a0, a2, a3);
             return;
         }
-        func_002BD9A0(a0, a0, a2);
+        mat_rotate_zyx_002BD9A0(a0, a0, a2);
     }
-    if (a3 != 0) func_002BD9F8(a0, a0, a3);
+    if (a3 != 0) mat_translate_002BD9F8(a0, a0, a3);
 }
 
-s32 func_002AAC30(s32 a, s32 mode, s32 flag, s32 chk, s32 unused) {
+s32 ef_model_copy_calc_size_002AAC30(s32 a, s32 mode, s32 flag, s32 chk, s32 unused) {
     s32 n;
     s32 i;
     s32 total;
 
-    if (chk == 0 || ((s32 (*)(s32, s32, s32, s32))func_002B1B58)(a, mode, flag, chk) == 0) {
+    if (chk == 0 || ((s32 (*)(s32, s32, s32, s32))return_zero_002B1B58)(a, mode, flag, chk) == 0) {
         total = 0;
-        n = func_00111A30(a);
+        n = chr_model_get_field_6_if_new_version_00111A30(a);
         if (n == 0) {
             return 0;
         }
@@ -1852,10 +1852,10 @@ s32 func_002AAC30(s32 a, s32 mode, s32 flag, s32 chk, s32 unused) {
             u32 size;
             u32 extra;
 
-            if (func_0011B490(a, i) != 0 && flag != 0) {
+            if (chr_get_part_field_18_0011B490(a, i) != 0 && flag != 0) {
                 continue;
             }
-            size = (func_00111960((u8 *)a, i) + 0xF) & 0xFFFFFF0;
+            size = (chr_draw_part_packet_no_anim_00111960((u8 *)a, i) + 0xF) & 0xFFFFFF0;
             extra = 0;
             if (mode == 2) {
                 extra = (size / 0x1C) * 3 << 2;
@@ -1868,20 +1868,20 @@ s32 func_002AAC30(s32 a, s32 mode, s32 flag, s32 chk, s32 unused) {
             return h + n * 16;
         }
     }
-    return ((s32 (*)(s32, s32))func_002B1B60)(mode, flag);
+    return ((s32 (*)(s32, s32))return_zero_002B1B60)(mode, flag);
 }
 
-s32 func_002AAD68(s32 arg0, s32 arg1, s32 arg2) {
-    s32 r = func_002AAC30(arg0, arg1, arg2, 1, 0);
+s32 ef_model_copy_size_a_002AAD68(s32 arg0, s32 arg1, s32 arg2) {
+    s32 r = ef_model_copy_calc_size_002AAC30(arg0, arg1, arg2, 1, 0);
     return r;
 }
 
-s32 func_002AAD88(s32 arg0, s32 arg1, s32 arg2) {
-    s32 r = func_002AAC30(arg0, arg1, arg2, 1, 1);
+s32 ef_model_copy_size_b_002AAD88(s32 arg0, s32 arg1, s32 arg2) {
+    s32 r = ef_model_copy_calc_size_002AAC30(arg0, arg1, arg2, 1, 1);
     return r;
 }
 
-void func_002AADA8(s32 a0, s32 src, s32 mode, s32 flag, s32 chk, s32 t, s32 u) {
+void ef_model_copy_make_002AADA8(s32 a0, s32 src, s32 mode, s32 flag, s32 chk, s32 t, s32 u) {
     u8 *dst = (u8 *)a0;
     s32 cnt;
     s32 sa, sb, sc, sd;
@@ -1893,18 +1893,18 @@ void func_002AADA8(s32 a0, s32 src, s32 mode, s32 flag, s32 chk, s32 t, s32 u) {
     sc = 0;
     sb = 0;
     sa = 0;
-    if (!chk || !((s32 (*)(s32))func_002B1B58)(src)) { e = dst + 0x10;
-    n = func_00111A30(src);
+    if (!chk || !((s32 (*)(s32))return_zero_002B1B58)(src)) { e = dst + 0x10;
+    n = chr_model_get_field_6_if_new_version_00111A30(src);
     cnt = 0;
     i = 0;
     *(s32 *)dst = src;
     dst[7] = 2;
     p = dst + (n * 16 + 0x10);
     dst[6] = mode;
-    if (n > 0) do { if (func_0011B490(src, i) != 0) { if (flag) continue;
+    if (n > 0) do { if (chr_get_part_field_18_0011B490(src, i) != 0) { if (flag) continue;
     } else { *(u16 *)(e + 8) |= 1;
     } *(u8 **)e = p;
-    *(s32 *)(e + 4) = func_00111780(src, i, 0);
+    *(s32 *)(e + 4) = chr_get_part_data_00111780(src, i, 0);
     *(s16 *)(e + 0xA) = i;
     *(s16 *)(e + 0xC) = sa;
     *(s16 *)(e + 0xE) = sb;
@@ -1914,12 +1914,12 @@ void func_002AADA8(s32 a0, s32 src, s32 mode, s32 flag, s32 chk, s32 t, s32 u) {
     sd += h1;
     if (t) { sa += h0;
     sb += h1;
-    } sz = func_00111960((u8 *)src, i);
-    func_001119B0(src, i, p);
+    } sz = chr_draw_part_packet_no_anim_00111960((u8 *)src, i);
+    chr_draw_part_packet_001119B0(src, i, p);
     *(s32 *)(p + 0x1C) = 0;
     *(s32 *)p = 0x400;
     q = p + ((sz + 15) & 0xFFFFFF0);
-    if (mode == 2 && !t) q = func_002C05A0(p, q, 0, u, 1);
+    if (mode == 2 && !t) q = md_build_index_lists_002C05A0(p, q, 0, u, 1);
     p = q;
     e += 0x10;
     cnt++;
@@ -1927,30 +1927,30 @@ void func_002AADA8(s32 a0, s32 src, s32 mode, s32 flag, s32 chk, s32 t, s32 u) {
     *(s16 *)(dst + 4) = cnt;
     *(s16 *)(dst + 8) = sc;
     *(s16 *)(dst + 0xA) = sd;
-    if (mode == 2 && t) func_002C0898(dst, q, 1, u);
+    if (mode == 2 && t) md_merge_models_002C0898(dst, q, 1, u);
     else *(s32 *)(dst + 0xC) = 0;
-    func_002AB1A0(src, dst);
-    } else { func_002B1B68(dst, mode, u);
+    ef_model_copy_cue_add_002AB1A0(src, dst);
+    } else { stub_002B1B68(dst, mode, u);
     };
 }
 
-void func_002AB038(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_002AADA8(arg0, arg1, arg2, 0, 1, 0, arg3);
+void ef_model_copy_make_00_002AB038(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    ef_model_copy_make_002AADA8(arg0, arg1, arg2, 0, 1, 0, arg3);
 }
 
-void func_002AB050(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_002AADA8(arg0, arg1, arg2, 1, 1, 0, arg3);
+void ef_model_copy_make_10_002AB050(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    ef_model_copy_make_002AADA8(arg0, arg1, arg2, 1, 1, 0, arg3);
 }
 
-void func_002AB068(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_002AADA8(arg0, arg1, arg2, 0, 1, 1, arg3);
+void ef_model_copy_make_01_002AB068(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    ef_model_copy_make_002AADA8(arg0, arg1, arg2, 0, 1, 1, arg3);
 }
 
-void func_002AB080(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_002AADA8(arg0, arg1, arg2, 1, 1, 1, arg3);
+void ef_model_copy_make_11_002AB080(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    ef_model_copy_make_002AADA8(arg0, arg1, arg2, 1, 1, 1, arg3);
 }
 
-s32 func_002AB098(void *arg0, s32 arg1) {
+s32 ef_get_table_entry_offset_002AB098(void *arg0, s32 arg1) {
     struct { s32 x[4];
     } *p = arg0;
     p += arg1;
@@ -1959,10 +1959,10 @@ s32 func_002AB098(void *arg0, s32 arg1) {
 
 typedef struct { u8 pad0[0x14]; u8 b14; u8 b15; u8 pad16[0xA]; } E_002AB0A8;
 
-void func_00291D30(s32, s32);
-s32 func_002BD218();
+void op_free(s32, s32);
+s32 oef_set_data_ptr_002BD218();
 
-void func_002AB0A8(s32 tbl, s32 id, u8 *dst) {
+void ef_chr_set_model_byte14_002AB0A8(s32 tbl, s32 id, u8 *dst) {
     s32 k;
     s32 old;
     E_002AB0A8 *e;
@@ -1972,7 +1972,7 @@ void func_002AB0A8(s32 tbl, s32 id, u8 *dst) {
 
     if (id != 0) {
         dp = &dead; /* dead: address-taken local keeps the last call a jal, not a tail jump */
-        k = func_00298080(id, 0, 0);
+        k = ef_chr_find_entry_00298080(id, 0, 0);
         if (k >= 0) {
             e = &((E_002AB0A8 *)D_00453BB0)[k];
             if ((s32)dst < 0x1B00000) {
@@ -1982,20 +1982,20 @@ void func_002AB0A8(s32 tbl, s32 id, u8 *dst) {
                 old = e->b15;
                 e->b15 = 0xFF;
             }
-            func_00113818((u8 *)id, -1, -1);
-            func_00113840((u8 *)id, -1, -1);
+            chr_set_texture_base_a_00113818((u8 *)id, -1, -1);
+            chr_set_texture_base_b_00113840((u8 *)id, -1, -1);
             if (old != 0xFF) {
-                r = func_002BCFF8(tbl, 4, old);
+                r = oef_get_data_002BCFF8(tbl, 4, old);
                 if (r != 0) {
-                    func_00291D30((s32)dst, (s32)r);
-                    func_002BD218(tbl, 4, old, 0);
+                    op_free((s32)dst, (s32)r);
+                    oef_set_data_ptr_002BD218(tbl, 4, old, 0);
                 }
             }
         }
     }
 }
 
-void func_002AB1A0(s32 a0, u8 *a1) {
+void ef_model_copy_cue_add_002AB1A0(s32 a0, u8 *a1) {
     s32 *p;
     s32 i;
     if ((s32)a1 > 0x1EFFFFF) return;
@@ -2007,8 +2007,8 @@ void func_002AB1A0(s32 a0, u8 *a1) {
     for (i = 0;
     i < 16;
     i++, p += 4) if (p[0] == 0) goto found;
-    func_0034B160(D_00488240);
-    func_00336D60(1);
+    scePrintf(D_00488240);
+    exit(1);
     found: p[0] = a0;
     p[1] = (s32)a1;
 }
@@ -2037,7 +2037,7 @@ typedef struct {
     s32 pad[2];
 } Ent002AB228;
 
-void func_002AB228(void) {
+void ef_model_copy_cue_update_002AB228(void) {
     s32 i, j;
     Ent002AB228 *e;
     u8 *model;
@@ -2052,16 +2052,16 @@ void func_002AB228(void) {
                 hdr = e->hdr;
                 for (j = 0, s = hdr->sub; j < hdr->count; j++, s++) {
                     data = s->data;
-                    *(s32 *)(data + 8) = func_0011B6F8(model, s->idx) - data;
-                    *(s32 *)(data + 0xC) = func_0011B5A8(model, s->idx) - data;
-                    s->unk4 = func_00111780((s32)model, s->idx, 0);
+                    *(s32 *)(data + 8) = chr_get_part_field_8_0011B6F8(model, s->idx) - data;
+                    *(s32 *)(data + 0xC) = chr_get_part_field_4_0011B5A8(model, s->idx) - data;
+                    s->unk4 = chr_get_part_data_00111780((s32)model, s->idx, 0);
                 }
             }
         }
     }
 }
 
-void func_002AB330(void) {
+void ef_model_copy_cue_clear_002AB330(void) {
     s32 *p = (s32 *)D_00577BF0;
     s32 i;
     for (i = 0xF;
@@ -2071,7 +2071,7 @@ void func_002AB330(void) {
     };
 }
 
-void func_002AB360(s32 x) {
+void ef_model_copy_cue_remove_002AB360(s32 x) {
     s32 i;
     s32 *p = (s32 *)D_00577BF0;
     for (i = 0;
@@ -2087,40 +2087,40 @@ extern u8 D_00488290[];
 extern u8 D_004882C8[];
 extern u8 D_00488300[];
 
-s32 func_002AB398(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 motion_set(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 ret;
     u8 *p = (u8 *)D_00459A00[a0];
 
-    if (func_001BEAD8()) {
+    if (btl_has_chr_memory_001BEAD8()) {
         if (a2 != 0) return;
         if (a0 < 0x20) {
-            func_0034B160(D_00488260, a0, a1);
-            ret = func_001D6C90(a0, a3, a1);
+            scePrintf(D_00488260, a0, a1);
+            ret = btl_start_chr_damage_and_get_001D6C90(a0, a3, a1);
         } else {
             if (p == 0) goto err;
-            func_0034B160(D_00488290, p, a1);
-            func_00117AB8(p);
-            func_00107718(p, 1, a1);
-            ret = func_00107FC8(p);
+            scePrintf(D_00488290, p, a1);
+            chr_stop_motion_sequence_00117AB8(p);
+            chr_motion_set_by_group_00107718(p, 1, a1);
+            ret = chr_seq_get_total_length_00107FC8(p);
         }
     } else {
         if (a2 == 0) return;
         if (p != 0) {
-            func_0034B160(D_004882C8, p, a1);
-            func_00117AB8(p);
-            func_00108528(p, a1);
-            ret = func_00107FC8(p);
+            scePrintf(D_004882C8, p, a1);
+            chr_stop_motion_sequence_00117AB8(p);
+            chr_motion_set_00108528(p, a1);
+            ret = chr_seq_get_total_length_00107FC8(p);
         } else {
 err:
-            func_0034B160(D_00488300);
+            scePrintf(D_00488300);
         }
     }
     return ret;
 }
 
-s32 func_002AB4D8(s32 a, s32 b) {
-    if (b && a < 0x20) return func_001D6DE0(a, b) == 0;
-    return func_0011EEB8((void *)D_00459A00[a]);
+s32 ef_motion_is_done_002AB4D8(s32 a, s32 b) {
+    if (b && a < 0x20) return btl_check_chr_damage_done_a_001D6DE0(a, b) == 0;
+    return chr_get_byte_762_0011EEB8((void *)D_00459A00[a]);
 }
 
 /* match */
@@ -2148,7 +2148,7 @@ typedef struct {
     f32 scale;
 } Out2AB528;
 
-void func_002AB528(s32 a0, s32 a1, s16 *col, u8 *a3, u8 *a4, f32 scale) {
+void opus_mdc_break_make(s32 a0, s32 a1, s16 *col, u8 *a3, u8 *a4, f32 scale) {
     Hdr2AB528 *hdr = (Hdr2AB528 *)a0;
     Out2AB528 *out = (Out2AB528 *)a1;
     u128 *pos = (u128 *)a4;
@@ -2174,7 +2174,7 @@ void func_002AB528(s32 a0, s32 a1, s16 *col, u8 *a3, u8 *a4, f32 scale) {
         u8 *data;
         u8 *verts;
         u8 *s;
-        ((void (*)(u8 *, u8 *, u8 *))func_002BDDB8)(mtx, a3, g->arg);
+        ((void (*)(u8 *, u8 *, u8 *))mat_mul_002BDDB8)(mtx, a3, g->arg);
         __asm__ volatile(
             "lqc2 $vf16, 0x0(%0)\n\t"
             "lqc2 $vf17, 0x10(%0)\n\t"
@@ -2187,8 +2187,8 @@ void func_002AB528(s32 a0, s32 a1, s16 *col, u8 *a3, u8 *a4, f32 scale) {
             u8 *ent;
             s32 j;
             if (*(s8 *)(s + 1) != 0x10) {
-                func_0034B160(D_00488320);
-                func_00336D60(1);
+                scePrintf(D_00488320);
+                exit(1);
             }
             n = *(s16 *)(s + 2);
             ent = s + 0x20;
@@ -2298,20 +2298,20 @@ void func_002AB528(s32 a0, s32 a1, s16 *col, u8 *a3, u8 *a4, f32 scale) {
                         : : "r"(el) : "$2", "memory");
                     fb = col[3];
                     fa = col[2];
-                    *(f32 *)(el + 0x80) = (fa + func_002BBBA0(fb)) * (1.0f / 4096.0f);
+                    *(f32 *)(el + 0x80) = (fa + rand_float_signed_002BBBA0(fb)) * (1.0f / 4096.0f);
                     fb = col[5];
                     fa = col[4];
-                    *(f32 *)(el + 0x84) = (fa + func_002BBBA0(fb)) * (1.0f / 4096.0f);
+                    *(f32 *)(el + 0x84) = (fa + rand_float_signed_002BBBA0(fb)) * (1.0f / 4096.0f);
                     fb = col[7];
                     fa = col[6];
-                    *(f32 *)(el + 0xB8) = (fa + func_002BBBA0(fb)) * (1.0f / 4096.0f);
+                    *(f32 *)(el + 0xB8) = (fa + rand_float_signed_002BBBA0(fb)) * (1.0f / 4096.0f);
                     fb = col[9];
                     fa = col[8];
-                    *(f32 *)(el + 0xBC) = (fa + func_002BBBA0(fb)) * (1.0f / 4096.0f);
-                    *(f32 *)(el + 0xA0) = func_002BBBA0((f32)col[11]);
-                    *(f32 *)(el + 0xA4) = func_002BBBA0((f32)col[12]);
-                    *(f32 *)(el + 0xA8) = func_002BBBA0((f32)col[13]);
-                    *(u16 *)(el + 0x48) = ((s32 (*)(s32))func_002BBB58)(col[15]) + *(u16 *)&col[14] + 0x10;
+                    *(f32 *)(el + 0xBC) = (fa + rand_float_signed_002BBBA0(fb)) * (1.0f / 4096.0f);
+                    *(f32 *)(el + 0xA0) = rand_float_signed_002BBBA0((f32)col[11]);
+                    *(f32 *)(el + 0xA4) = rand_float_signed_002BBBA0((f32)col[12]);
+                    *(f32 *)(el + 0xA8) = rand_float_signed_002BBBA0((f32)col[13]);
+                    *(u16 *)(el + 0x48) = ((s32 (*)(s32))rand_int_rand0_002BBB58)(col[15]) + *(u16 *)&col[14] + 0x10;
                     *(u16 *)(el + 0x4A) = 0;
                     *(s32 *)(el + 0x38) = *(s32 *)(s + 8);
                     *(u16 *)(el + 0x4C) = *(u16 *)(ent + 0) + base;
@@ -2354,7 +2354,7 @@ typedef struct {
 } Part2ABA20;
 
 /* The sprite set-up and the per-item block are hand-written VU0/MMI code in the original. */
-void func_002ABA20(s32 n, u8 *m, u8 *b, u8 *c, s32 flag) {
+void ef_model_break_draw_002ABA20(s32 n, u8 *m, u8 *b, u8 *c, s32 flag) {
     u8 *p;
     u8 *q;
     u8 *e;
@@ -2365,7 +2365,7 @@ void func_002ABA20(s32 n, u8 *m, u8 *b, u8 *c, s32 flag) {
     register s32 lo asm("$4"); /* pinned: the original loads a dead 0 and the 0x80 limit into $4/$5 */
     register s32 hi asm("$5"); /* before the loop; lo and the empty asm exist only to reproduce that */
 
-    p = (u8 *)func_002BB5F8(0x1800);
+    p = (u8 *)op_spr_alloc(0x1800);
     q = p + 0x1400;
     if (flag == 0) {
         alive = 0;
@@ -2411,13 +2411,13 @@ void func_002ABA20(s32 n, u8 *m, u8 *b, u8 *c, s32 flag) {
         *(u64 *)(p + 0x1050) = 0;
         *(u128 *)(p + 0x1040) = g->v[3];
         *(u64 *)(p + 0x1058) = 8;
-        func_0031D4C8(0, 0);
-        func_0031E940(D_00404BDC, (s32)(p + 0x1000) | 0x80000000);
-        func_0031D4C8(0, 0);
+        sceGsSyncPath(0, 0);
+        sceDmaSend(D_00404BDC, (s32)(p + 0x1000) | 0x80000000);
+        sceGsSyncPath(0, 0);
         *(u64 *)(p + 0x1100) = 0xA02DC00000008001;
         *(u64 *)(p + 0x1108) = 0x412412412E;
-        func_002BDDB8(q, c, b);
-        func_002BDEE0(q80);
+        mat_mul_002BDDB8(q, c, b);
+        mat_identity_002BDEE0(q80);
         __asm__ volatile(
             "lqc2 $vf27, 0x30(%1)\n\t"
             "lqc2 $vf28, 0x40(%1)\n\t"
@@ -2451,8 +2451,8 @@ void func_002ABA20(s32 n, u8 *m, u8 *b, u8 *c, s32 flag) {
             if (*(f32 *)(e + 0x64) >= *(f32 *)(n + 0x20)) {
                 *(f32 *)(e + 0xB8) = -*(f32 *)(e + 0xB8);
             }
-            func_002BDA28(q + 0x40, q80, e + 0x90, e + 0x60);
-            func_002BDDB8(q + 0x40, q, q + 0x40);
+            mat_rot_trans_zyx_002BDA28(q + 0x40, q80, e + 0x90, e + 0x60);
+            mat_mul_002BDDB8(q + 0x40, q, q + 0x40);
             __asm__ volatile(
             ".set noreorder\n\t"
             "daddu $8, $0, $0\n\t"
@@ -2652,26 +2652,26 @@ void func_002ABA20(s32 n, u8 *m, u8 *b, u8 *c, s32 flag) {
         D_00577270[1] += *(s32 *)(q + 0x200);
         D_00577270[4] += *(s32 *)(q + 0x204);
     }
-    func_0031D4C8(0, 0);
-    func_002BB730(0x1800);
+    sceGsSyncPath(0, 0);
+    op_spr_free(0x1800);
 }
 
-void func_002AC048(s32 a, s32 b, s32 c, s32 d) {
+void ef_chr_get_joint_world_matrix_002AC048(s32 a, s32 b, s32 c, s32 d) {
     u8 m[0x50];
-    ((void (*)(s32,s32))func_002AAA08)(a,b);
-    func_002AA938(m, b, c);
-    ((void (*)(s32, s32, u8 *))func_002BDDB8)(a, a, m);
-    if (d) func_002BE0A8(a, a);
+    ((void (*)(s32,s32))ef_chr_get_base_matrix_002AAA08)(a,b);
+    ef_chr_get_joint_matrix_002AA938(m, b, c);
+    ((void (*)(s32, s32, u8 *))mat_mul_002BDDB8)(a, a, m);
+    if (d) mat_normalize_3x3_002BE0A8(a, a);
 }
 
-void func_002AC0C0(s32 a0, s32 a1, s32 a2) {
-    func_002AAA08(a0, a1, a2);
-    if (a2) func_002BE0A8(a0, a0);
+void ef_chr_get_base_matrix_normalized_002AC0C0(s32 a0, s32 a1, s32 a2) {
+    ef_chr_get_base_matrix_002AAA08(a0, a1, a2);
+    if (a2) mat_normalize_3x3_002BE0A8(a0, a0);
 }
 
 extern s32 D_00384858[];
-void func_002BD7C0(u8 *, u8 *, f32);
-s32 func_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
+void mat_rotate_y_002BD7C0(u8 *, u8 *, f32);
+s32 ef_chr_get_hit_position_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
     f32 v0[4] __attribute__((aligned(16)));
     f32 v1[4] __attribute__((aligned(16)));
     f32 v2[4] __attribute__((aligned(16)));
@@ -2695,11 +2695,11 @@ s32 func_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
     f32 *q;
     f32 *r;
 
-    if (func_002950C0(o) <= 1.5f) {
+    if (ef_chr_get_height_scale_002950C0(o) <= 1.5f) {
     early:
         id = 0x8010;
     } else {
-        k = func_00298AE8(o);
+        k = ef_chr_get_chrhd_00298AE8(o);
         for (j = 0; j < 3; j++) {
             if (k == D_00384858[j]) goto early;
         }
@@ -2710,16 +2710,16 @@ s32 func_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
         pv = v1;
         __asm__ volatile("sq $0, 0(%0)" : : "r"(pv));
         ang = 170.66667f - f;
-        func_002BDEE0(m0);
-        func_002BD7C0((u8 *)m0, (u8 *)m0, ang);
-        func_00109F18(o, m1);
+        mat_identity_002BDEE0(m0);
+        mat_rotate_y_002BD7C0((u8 *)m0, (u8 *)m0, ang);
+        chr_get_matrix_200_00109F18(o, m1);
         __asm__ volatile("lqc2 $vf30, 0x0(%0)\n\tlqc2 $vf31, 0x0(%1)\n\t.word 0x4BDFF7AC /* vsub.xyz $vf30, $vf30, $vf31 */\n\t.word 0x4A3E033C /* vmove.w $vf30, $vf0 */\n\tsqc2 $vf30, 0x0(%0)" : : "r"(&m1[12]), "r"(p) : "$2", "memory");
-        func_002BDDB8(m2, m0, m1);
-        func_001198F0(o, m2);
-        r = m3; func_00109EC8((u8 *)o, 0, (s32)r); func_002BDDB8(r, m2, r); __asm__ volatile("lq $2, 0x30(%1)\n\tsq $2, 0x0(%0)" : : "r"(v2), "r"(r) : "$2", "memory");
-        n = func_00111A58(o) - 1;
+        mat_mul_002BDDB8(m2, m0, m1);
+        chr_set_field_110_001198F0(o, m2);
+        r = m3; chr_get_node_local_matrix_00109EC8((u8 *)o, 0, (s32)r); mat_mul_002BDDB8(r, m2, r); __asm__ volatile("lq $2, 0x30(%1)\n\tsq $2, 0x0(%0)" : : "r"(v2), "r"(r) : "$2", "memory");
+        n = chr_model_get_node_count_00111A58(o) - 1;
         for (i = 0; i < n; i += 2) {
-            q = m3; func_00109EC8((u8 *)o, i, (s32)q); func_002BDDB8(q, m2, q);
+            q = m3; chr_get_node_local_matrix_00109EC8((u8 *)o, i, (s32)q); mat_mul_002BDDB8(q, m2, q);
             y = m3[13];
             if (v2[1] != y) {
                 if (y < min) min = y;
@@ -2732,9 +2732,9 @@ s32 func_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
         min = d - y;
         max = d + y;
         for (i = 0; i < n; i++) {
-            q = m3; func_00109EC8((u8 *)o, i, (s32)q); func_002BDDB8(q, m2, q); __asm__ volatile("lq $2, 0x30(%1)\n\tsq $2, 0x0(%0)" : : "r"(v0), "r"(q) : "$2", "memory");
+            q = m3; chr_get_node_local_matrix_00109EC8((u8 *)o, i, (s32)q); mat_mul_002BDDB8(q, m2, q); __asm__ volatile("lq $2, 0x30(%1)\n\tsq $2, 0x0(%0)" : : "r"(v0), "r"(q) : "$2", "memory");
             if (0.0f < v0[2] && 0.0f < v0[0] && min < v0[1] && v0[1] < max && v2[0] != v0[0] && v2[1] != v0[1] && v2[2] != v0[2] && (y = v0[0] / v0[2]) < 0.70708855f) {
-                t = func_002BF010(pv, v0);
+                t = vec3_distance_002BF010(pv, v0);
                 if (t < best) {
                     best = t;
                     id = i;
@@ -2742,12 +2742,12 @@ s32 func_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
             }
         }
         if (id <= -1) id = 0x8010;
-        func_001198F0(o, 0);
+        chr_set_field_110_001198F0(o, 0);
     }
-    if (out) func_002AA9C0(out, o, id);
+    if (out) ef_chr_get_joint_position_002AA9C0(out, o, id);
     if (dist) {
         if (id > 0x7FFF) {
-            *(f32 *)dist = func_002BF010(p, out);
+            *(f32 *)dist = vec3_distance_002BF010(p, out);
         } else {
             *(f32 *)dist = best;
         }
@@ -2755,23 +2755,23 @@ s32 func_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
     return id;
 }
 
-void func_002AA9C0(u8 *, s32, s32);
-s32 func_002AC110(s32, f32, u8 *, u8 *, s32);
+void ef_chr_get_joint_position_002AA9C0(u8 *, s32, s32);
+s32 ef_chr_get_hit_position_002AC110(s32, f32, u8 *, u8 *, s32);
 
-s32 func_002AC4F0(s32 a, s32 b, u8 *out) {
+s32 ef_chr_get_target_position_002AC4F0(s32 a, s32 b, u8 *out) {
     u8 v[0x10];
     f32 w[4];
     s32 r;
 
-    if (func_001BE388() != 0 && a != 0 && a != b) {
-        func_002AA9C0(v, a, 0x8010);
-        func_002A1C88(a, w);
-        r = func_002AC110(b, func_002A1A98(w[0]), v, out, 0);
+    if (btl_is_active_001BE388() != 0 && a != 0 && a != b) {
+        ef_chr_get_joint_position_002AA9C0(v, a, 0x8010);
+        ef_chr_get_angle_002A1C88(a, w);
+        r = ef_chr_get_hit_position_002AC110(b, ef_angle_rad_to_units_002A1A98(w[0]), v, out, 0);
     } else {
         r = 0x8010;
         if (out != 0) {
             if (b != 0) {
-                func_002AA9C0(out, b, 0x8010);
+                ef_chr_get_joint_position_002AA9C0(out, b, 0x8010);
             } else {
                 r = 0;
             }
@@ -2780,9 +2780,9 @@ s32 func_002AC4F0(s32 a, s32 b, u8 *out) {
     return r;
 }
 
-void func_002ACA50(u8 *, s32, s32, s32);
-void func_002ACA80();
-s32 func_002AD7E0(void);
+void ef_ribbon_init_002ACA50(u8 *, s32, s32, s32);
+void ef_ribbon_add_points_002ACA80();
+s32 ef_get_mode_by_map_002AD7E0(void);
 
 typedef union { f32 f[4]; u128 q; } Vec_002AC5B0;
 typedef union { u8 *p; u8 c[4]; } U_002AC5B0;
@@ -2792,7 +2792,7 @@ static inline void bumpPeak_002AC5B0(u8 *e) {
         if (*(u16 *)(e + 0x36) < *(u16 *)(e + 0x38)) *(u16 *)(e + 0x36) = *(u16 *)(e + 0x38);
     }
 }
-u8 *func_002AC5B0(u8 *a, u8 *s) {
+u8 *ef_op_ribbon_commands_002AC5B0(u8 *a, u8 *s) {
     u8 *p;
     u8 *r;
     s32 x;
@@ -2821,92 +2821,92 @@ u8 *func_002AC5B0(u8 *a, u8 *s) {
         ((Vec_002AC5B0 *)(p + 0xF0))->f[1] = z;
         ((Vec_002AC5B0 *)(p + 0xF0))->f[0] = z;
         s += 8;
-        r = ((u8 *(*)(u8 *, s32))func_00291BC8)(((U_002AC5B0 *)(a + 0x3A8))->p, (n << 9) | 0x120);
+        r = ((u8 *(*)(u8 *, s32))op_malloc)(((U_002AC5B0 *)(a + 0x3A8))->p, (n << 9) | 0x120);
         *(u8 **)(p + 0xBC) = r;
-        func_002ACA50(r, 8, 0x10, *(u16 *)(p + 0xD0));
-        func_00294978(a + 0x300, *(s16 *)(a + 0x214));
+        ef_ribbon_init_002ACA50(r, 8, 0x10, *(u16 *)(p + 0xD0));
+        ef_task_list_add_unique_00294978(a + 0x300, *(s16 *)(a + 0x214));
         break;
     case 10:
         n = (s32)*(f32 *)(p + 0x40);
         p[0xBB] = s[2];
         *(u16 *)(p + 0xD0) = n;
-        scale = func_0011AAD8(((U_002AC5B0 *)D_00459A00)[p[0x18]].p);
+        scale = chr_get_body_field_30_0011AAD8(((U_002AC5B0 *)D_00459A00)[p[0x18]].p);
         *(u16 *)(p + 0xD2) = *(u16 *)(s + 4);
         scale = 10.0f / scale;
         *(f32 *)(p + 0xE0) = *(s16 *)(s + 6);
         *(f32 *)(p + 0xE4) = *(s16 *)(s + 8);
         *(f32 *)(p + 0xE8) = *(s16 *)(s + 0xA);
-        func_002BE1C0(p + 0xE0, scale, p + 0xE0);
+        vec3_scale_002BE1C0(p + 0xE0, scale, p + 0xE0);
         *(u16 *)(p + 0xD4) = *(u16 *)(s + 0xC);
         *(f32 *)(p + 0xF0) = *(s16 *)(s + 0xE);
         *(f32 *)(p + 0xF4) = *(s16 *)(s + 0x10);
         *(f32 *)(p + 0xF8) = *(s16 *)(s + 0x12);
         s += 0x14;
-        func_002BE1C0(p + 0xF0, scale, p + 0xF0);
-        r = ((u8 *(*)(u8 *, s32))func_00291BC8)(((U_002AC5B0 *)(a + 0x3A8))->p, (n << 9) | 0x120);
+        vec3_scale_002BE1C0(p + 0xF0, scale, p + 0xF0);
+        r = ((u8 *(*)(u8 *, s32))op_malloc)(((U_002AC5B0 *)(a + 0x3A8))->p, (n << 9) | 0x120);
         *(u8 **)(p + 0xBC) = r;
-        func_002ACA50(r, 8, 0x10, *(u16 *)(p + 0xD0));
-        func_00294978(a + 0x300, *(s16 *)(a + 0x214));
+        ef_ribbon_init_002ACA50(r, 8, 0x10, *(u16 *)(p + 0xD0));
+        ef_task_list_add_unique_00294978(a + 0x300, *(s16 *)(a + 0x214));
         break;
     case 1:
         if (*(s16 *)(a + 0x212) == 0) {
             if (!(c2 & 0x800) && p[0x18] < 3) {
-                if (!(cmd & 0x400)) x = func_001C6338(p[0x18], 0);
-                else x = func_001C6338(p[0x18], 1);
+                if (!(cmd & 0x400)) x = btl_chr_get_weapon_model_001C6338(p[0x18], 0);
+                else x = btl_chr_get_weapon_model_001C6338(p[0x18], 1);
             } else {
                 x = D_00459A00[p[0x18]];
             }
             if (x) {
-                func_00109F18((u8 *)x, (s32)a);
-                func_002AA938(a + 0x40, x, *(u16 *)(p + 0xD2));
-                func_002AA938(a + 0xA0, x, *(u16 *)(p + 0xD4));
-                func_002BDDB8(a + 0x40, a, a + 0x40);
-                ((void (*)(u8 *, u8 *, u8 *))func_002BDFB8)(a + 0x100, a + 0x40, p + 0xE0);
-                func_002BDDB8(a + 0xA0, a, a + 0xA0);
-                ((void (*)(u8 *, u8 *, u8 *))func_002BDFB8)(a + 0x110, a + 0xA0, p + 0xF0);
-                func_002ACA80(*(u8 **)(p + 0xBC), a + 0x100, a + 0x110);
+                chr_get_matrix_200_00109F18((u8 *)x, (s32)a);
+                ef_chr_get_joint_matrix_002AA938(a + 0x40, x, *(u16 *)(p + 0xD2));
+                ef_chr_get_joint_matrix_002AA938(a + 0xA0, x, *(u16 *)(p + 0xD4));
+                mat_mul_002BDDB8(a + 0x40, a, a + 0x40);
+                ((void (*)(u8 *, u8 *, u8 *))mat_apply_vec_002BDFB8)(a + 0x100, a + 0x40, p + 0xE0);
+                mat_mul_002BDDB8(a + 0xA0, a, a + 0xA0);
+                ((void (*)(u8 *, u8 *, u8 *))mat_apply_vec_002BDFB8)(a + 0x110, a + 0xA0, p + 0xF0);
+                ef_ribbon_add_points_002ACA80(*(u8 **)(p + 0xBC), a + 0x100, a + 0x110);
             }
         }
         s += 2;
         break;
     case 2:
-        *(s32 *)(p + 0xA8) = func_00297128(D_00459A00[p[0x18]], 0, 0, 0, 0, 0, 0);
+        *(s32 *)(p + 0xA8) = ef_chr_start_weapon_effect_00297128(D_00459A00[p[0x18]], 0, 0, 0, 0, 0, 0);
         bumpPeak_002AC5B0(a + 0x300);
         s += 0x12;
         break;
     case 3:
-        func_002971E8(*(s32 *)(p + 0xA8));
+        ef_send_signal_8000_002971E8(*(s32 *)(p + 0xA8));
         s += 2;
         break;
     case 4:
-        if (p[0x18] < 8) func_001C6540(p[0x18], 0);
+        if (p[0x18] < 8) btl_chr_weapon_detach_001C6540(p[0x18], 0);
         s += 2;
         break;
     case 5:
-        if (p[0x18] < 8) func_001C6540(p[0x18], 0);
+        if (p[0x18] < 8) btl_chr_weapon_detach_001C6540(p[0x18], 0);
         s += 2;
         break;
     case 6:
-        i = func_002AD7E0();
+        i = ef_get_mode_by_map_002AD7E0();
         goto set;
     case 7:
         i = 0;
     set:
         x = D_00459A00[p[0x18]];
-        if (x) func_00119DB8((u8 *)x, i);
+        if (x) chr_exchange_byte_19E_00119DB8((u8 *)x, i);
         s += 2;
         break;
     case 8:
         for (i = 0; i < 4; i++) {
-            x = func_001C6338(p[0x18], i);
-            if (x) func_00111708((u8 *)x, 0);
+            x = btl_chr_get_weapon_model_001C6338(p[0x18], i);
+            if (x) chr_set_flag_1A8_bit45_00111708((u8 *)x, 0);
         }
         s += 2;
         break;
     case 9:
         for (i = 0; i < 4; i++) {
-            x = func_001C6338(p[0x18], i);
-            if (x) func_00111708((u8 *)x, 1);
+            x = btl_chr_get_weapon_model_001C6338(p[0x18], i);
+            if (x) chr_set_flag_1A8_bit45_00111708((u8 *)x, 1);
         }
         s += 2;
         break;
@@ -2914,7 +2914,7 @@ u8 *func_002AC5B0(u8 *a, u8 *s) {
     return s;
 }
 
-void func_002ACA50(u8 *o, s32 n, s32 a, s32 b) {
+void ef_ribbon_init_002ACA50(u8 *o, s32 n, s32 a, s32 b) {
     u8 *p = o + 0x20;
     *(s16 *)(o + 4) = a;
     *(s16 *)(o + 6) = b;
@@ -2927,7 +2927,7 @@ void func_002ACA50(u8 *o, s32 n, s32 a, s32 b) {
 
 typedef struct { s16 x0; s16 x2; s16 x4; s16 x6; s16 x8; s16 xA; u8 padC[0xC]; u8 *x18; u8 *x1C; } T_002ACA80;
 
-void func_002ACA80(T_002ACA80 *a, u128 *v0, u128 *v1) {
+void ef_ribbon_add_points_002ACA80(T_002ACA80 *a, u128 *v0, u128 *v1) {
     u8 *p;
     s32 num;
     f32 t;
@@ -2953,7 +2953,7 @@ void func_002ACA80(T_002ACA80 *a, u128 *v0, u128 *v1) {
     a->x8 = 0;
     if (x != 0) {
         size = num * 32;
-        buf = (u8 *)func_002BB5F8(size);
+        buf = (u8 *)op_spr_alloc(size);
         buf2 = buf + a->x2 * 16;
         n = a->x0 < a->x2 ? a->x0 + 1 : a->x2;
         seg = a->x0 < a->x6 ? 1 : a->x0 % a->x6 + 1;
@@ -2968,7 +2968,7 @@ void func_002ACA80(T_002ACA80 *a, u128 *v0, u128 *v1) {
             d++;
             k = (s16)(k + 1);
         }
-        ((void (*)(u8 *, u8 *, s32))func_002BE460)(buf2, buf, n);
+        ((void (*)(u8 *, u8 *, s32))spl_setup_3d_002BE460)(buf2, buf, n);
         k = (s16)(a->x0 % a->x6);
         t = *(f32 *)(buf2 + n * 4 - 8);
         step = 1.0f - t;
@@ -2977,7 +2977,7 @@ void func_002ACA80(T_002ACA80 *a, u128 *v0, u128 *v1) {
         step /= a->x4;
         t += step;
         for (i = 1; i <= a->x4; i++) {
-            ((void (*)(u8 *, f32, u8 *, u8 *, s32))func_002BE840)(e, t, buf, buf2, n);
+            ((void (*)(u8 *, f32, u8 *, u8 *, s32))spl_eval_3d_002BE840)(e, t, buf, buf2, n);
             *(f32 *)(e + 0xC) = 1.0f;
             t += step;
             e += 0x20;
@@ -2992,7 +2992,7 @@ void func_002ACA80(T_002ACA80 *a, u128 *v0, u128 *v1) {
             d++;
             k = (s16)(k + 1);
         }
-        ((void (*)(u8 *, u8 *, s32))func_002BE460)(buf2, buf, n);
+        ((void (*)(u8 *, u8 *, s32))spl_setup_3d_002BE460)(buf2, buf, n);
         k = (s16)(a->x0 % a->x6);
         t = *(f32 *)(buf2 + n * 4 - 8);
         e = a->x1C + k * a->x4 * 32;
@@ -3002,7 +3002,7 @@ void func_002ACA80(T_002ACA80 *a, u128 *v0, u128 *v1) {
         step /= a->x4;
         t += step;
         for (i = 1; i <= a->x4; i++) {
-            ((void (*)(u8 *, f32, u8 *, u8 *, s32))func_002BE840)(e, t, buf, buf2, n);
+            ((void (*)(u8 *, f32, u8 *, u8 *, s32))spl_eval_3d_002BE840)(e, t, buf, buf2, n);
             t += step;
             *(f32 *)(e + 0xC) = 1.0f;
             e += 0x20;
@@ -3010,7 +3010,7 @@ void func_002ACA80(T_002ACA80 *a, u128 *v0, u128 *v1) {
         if (a->x0 < a->x6) seg = a->x0;
         else seg = a->x6;
         a->x8 = seg * a->x4;
-        func_002BB730(size);
+        op_spr_free(size);
     }
     if (++a->x0 >= 0x1000) a->x0 = a->x2 + a->x0 % a->x2;
 }
@@ -3020,14 +3020,14 @@ void func_002ACA80(T_002ACA80 *a, u128 *v0, u128 *v1) {
 extern u8 D_004051C0[];
 extern u8 D_00405200[];
 extern s32 D_00577270[];
-void func_002BE028(void *, void *, void *);
+void mat_project_to_gs_xyzw_002BE028(void *, void *, void *);
 
 static inline s32 *ProjectVtx(s32 *v, f32 *mtx, u8 *src) {
-    func_002BE028(v, mtx, src);
+    mat_project_to_gs_xyzw_002BE028(v, mtx, src);
     return v;
 }
 
-u8 *func_002ACEE8(u8 *p, s32 rate, u8 *pkt, u32 c0, u32 c1, s16 alpha) {
+u8 *ef_ribbon_build_packet_002ACEE8(u8 *p, s32 rate, u8 *pkt, u32 c0, u32 c1, s16 alpha) {
     f32 m[16];
     f32 st0[4];
     f32 st1[4];
@@ -3096,10 +3096,10 @@ u8 *func_002ACEE8(u8 *p, s32 rate, u8 *pkt, u32 c0, u32 c1, s16 alpha) {
     *(u64 *)(q + 0x38) = 0x41;
     i = 0;
     flag = 0;
-    func_002BDEE0(m);
+    mat_identity_002BDEE0(m);
     q += 0x40;
-    func_00320210(m, D_004051C0, m);
-    func_00320210(m, D_00405200, m);
+    sceVu0MulMatrix(m, D_004051C0, m);
+    sceVu0MulMatrix(m, D_00405200, m);
     total = *(s16 *)(p + 4) * *(s16 *)(p + 6);
     for (; i < count; i++) {
         e = *(u8 **)(p + 0x1C) + (pos % total) * 32;
@@ -3142,7 +3142,7 @@ u8 *func_002ACEE8(u8 *p, s32 rate, u8 *pkt, u32 c0, u32 c1, s16 alpha) {
         q += 0x40;
         pos++;
     }
-    func_002BA250(pkt, (q - pkt) / 16, 0x3FF, 0);
+    ot_add_4096_002BA250(pkt, (q - pkt) / 16, 0x3FF, 0);
     D_00577270[0] += count;
     D_00577270[3] += count;
     return q;
@@ -3152,9 +3152,9 @@ extern s32 D_00404BDC;
 extern u8 D_004051C0[];
 extern u8 D_00405200[];
 extern s32 D_00577270[];
-void func_002BE028(void *, void *, void *);
+void mat_project_to_gs_xyzw_002BE028(void *, void *, void *);
 
-void func_002AD308(s32 obj, s32 rate, s32 c0, s32 c1, s32 alpha) {
+void ef_ribbon_draw_002AD308(s32 obj, s32 rate, s32 c0, s32 c1, s32 alpha) {
     f32 m[16];
     f32 st0[4];
     f32 st1[4];
@@ -3218,7 +3218,7 @@ void func_002AD308(s32 obj, s32 rate, s32 c0, s32 c1, s32 alpha) {
         }
         pos = *(s16 *)(p + 0xA);
     }
-    q = (u8 *)func_002BB5F8(0x1800);
+    q = (u8 *)op_spr_alloc(0x1800);
     flag = 0;
     buf = q;
     *(u64 *)(buf + 0x8) = 0;
@@ -3228,11 +3228,11 @@ void func_002AD308(s32 obj, s32 rate, s32 c0, s32 c1, s32 alpha) {
     *(s16 *)(buf + 0x20) = al;
     *(s16 *)(buf + 0x34) = al >> 8;
     *(u64 *)(buf + 0x28) = 0x42;
-    func_0031D4C8(0, 0);
-    func_0031E940(D_00404BDC, (s32)buf | 0x80000000);
-    func_002BDEE0(m);
-    func_00320210(m, D_004051C0, m);
-    func_00320210(m, D_00405200, m);
+    sceGsSyncPath(0, 0);
+    sceDmaSend(D_00404BDC, (s32)buf | 0x80000000);
+    mat_identity_002BDEE0(m);
+    sceVu0MulMatrix(m, D_004051C0, m);
+    sceVu0MulMatrix(m, D_00405200, m);
     total = *(s16 *)(p + 4) * *(s16 *)(p + 6);
 loop:
     if (count > 0) {
@@ -3290,29 +3290,29 @@ loop:
             q += 0x40;
             pos++;
         }
-        func_0031D4C8(0, 0);
-        func_0031E940(D_00404BDC, (s32)pk | 0x80000000);
+        sceGsSyncPath(0, 0);
+        sceDmaSend(D_00404BDC, (s32)pk | 0x80000000);
         D_00577270[0] += n;
         D_00577270[3] += n;
         goto loop;
     }
-    func_0031D4C8(0, 0);
-    func_002BB730(0x1800);
+    sceGsSyncPath(0, 0);
+    op_spr_free(0x1800);
 }
 
-s32 func_002AD7E0(void) {
-    if (func_001BEAD8() != 0) {
-        if ((u32)(func_001BEAF8() - 0x030800E2) < 4) return 1;
+s32 ef_get_mode_by_map_002AD7E0(void) {
+    if (btl_has_chr_memory_001BEAD8() != 0) {
+        if ((u32)(btl_get_scene_id_001BEAF8() - 0x030800E2) < 4) return 1;
         return 3;
     }
     return 1;
 }
 
 typedef struct { u8 pad[0x360]; s32 obj[16]; } Obj002AD830;
-s32 func_00292768();
-s32 func_00292720();
+s32 snd_queue_push_range_00292768();
+s32 snd_set_type2_slot_00292720();
 
-u8 *func_002AD830(u8 *a, u8 *b) {
+u8 *ef_op_sound_commands_002AD830(u8 *a, u8 *b) {
     u8 *o = *(u8 **)(a + 0x220);
     u8 n = o[0x1E];
     u16 id = *(u16 *)(b + 2);
@@ -3326,51 +3326,51 @@ u8 *func_002AD830(u8 *a, u8 *b) {
     switch (*(u16 *)(a + 0x21A) >> 12) {
     case 0:
         b += 4;
-        func_00292ED0((u8 *)func_002BCFF8(obj, 6, id), 0x40, 0x100);
+        snd_play_voice_pan_00292ED0((u8 *)oef_get_data_002BCFF8(obj, 6, id), 0x40, 0x100);
         break;
     case 1:
-        ((void (*)(s32, s32, s32, s32))func_00292768)(obj, 0, 0x3E8, mask);
+        ((void (*)(s32, s32, s32, s32))snd_queue_push_range_00292768)(obj, 0, 0x3E8, mask);
         b += 2;
         break;
     case 2:
         b += 2;
-        func_002924E8(mask);
+        op_oef2_sep_free_all(mask);
         break;
     case 3:
-        if (!func_00292830(mask)) b += 2;
+        if (!snd_transfer_status_00292830(mask)) b += 2;
         else a[0x210] = 1;
         break;
     case 13:
         b += 2;
-        func_002928D8(mask);
+        snd_transfer_wait_002928D8(mask);
         break;
     case 4:
         b += 6;
-        func_00292CC8((u8 *)func_002BCFF8(obj, 6, id), (s32)(o + 0x90), 0x100);
+        snd_play_voice_at_position_00292CC8((u8 *)oef_get_data_002BCFF8(obj, 6, id), (s32)(o + 0x90), 0x100);
         break;
     case 5:
         b += 6;
-        func_00292DE8((u8 *)func_002BCFF8(obj, 6, id), (s32)(o + 0x90), 0x100);
+        snd_change_playing_position_00292DE8((u8 *)oef_get_data_002BCFF8(obj, 6, id), (s32)(o + 0x90), 0x100);
         break;
     case 6: {
-        s32 *r = func_002BCFF8(obj, 6, id);
-        ((void (*)(s32 *, s32, s32))func_00292720)(r, *(s16 *)(b + 4), mask);
+        s32 *r = oef_get_data_002BCFF8(obj, 6, id);
+        ((void (*)(s32 *, s32, s32))snd_set_type2_slot_00292720)(r, *(s16 *)(b + 4), mask);
         b += 6;
         break;
     }
     case 7:
-        func_001E0F00(o[0x18], 1);
+        btl_set_chr_voice_enable_001E0F00(o[0x18], 1);
         b += 2;
         break;
     case 8:
-        func_001E0F00(o[0x18], 0);
+        btl_set_chr_voice_enable_001E0F00(o[0x18], 0);
         b += 2;
         break;
     case 9:
     {
         u8 *next = b + 2;
         for (i = 0; i < 0x1F; i++) {
-            if (D_00459A00[i]) ((void (*)(s32, s32))func_001E0F00)(i, 1);
+            if (D_00459A00[i]) ((void (*)(s32, s32))btl_set_chr_voice_enable_001E0F00)(i, 1);
         }
         b = next;
         break;
@@ -3379,63 +3379,63 @@ u8 *func_002AD830(u8 *a, u8 *b) {
     {
         u8 *next = b + 2;
         for (i = 0; i < 0x1F; i++) {
-            if (D_00459A00[i]) ((void (*)(s32, s32))func_001E0F00)(i, 0);
+            if (D_00459A00[i]) ((void (*)(s32, s32))btl_set_chr_voice_enable_001E0F00)(i, 0);
         }
         b = next;
         break;
     }
     case 11: {
-        s32 *r = func_002BCFF8(obj, 6, id);
-        func_00293010((u8 *)r, *(s16 *)(b + 4));
+        s32 *r = oef_get_data_002BCFF8(obj, 6, id);
+        snd_voice_call_00319738_00293010((u8 *)r, *(s16 *)(b + 4));
         b += 6;
         break;
     }
     case 12:
-        i = func_00317880();
-        if (i >= 0) func_0031A858(i, *(s16 *)(b + 2), 0);
+        i = tk_snd_get_current_music_00317880();
+        if (i >= 0) tk_snd_music_volume_translate_0031A858(i, *(s16 *)(b + 2), 0);
         b += 4;
         break;
     case 14:
         i = *(s16 *)(b + 2);
-        func_00319558(i - (s32)0x80000000, 0x40, 0x7F);
+        tk_snd_play_se_vol_pan_00319558(i - (s32)0x80000000, 0x40, 0x7F);
         b += 4;
         break;
     }
     return b;
 }
 
-u8 *func_002ADB00(u8 *a, u8 *p) {
+u8 *ef_op_call_0015BB48_002ADB00(u8 *a, u8 *p) {
     u8 *v = *(u8 **)(a + 0x220);
     s32 x;
     if (!(*(s16 *)(a + 0x21A) & 0xF000)) {
-        x = (s32)func_002BCFF8(*(s32 *)(a + (v[0x1E] << 2) + 0x360), 5, *(s16 *)(p + 2));
-        func_0015BBC0(7);
-        func_0015BB48(7, *(s16 *)(p + 4), x);
+        x = (s32)oef_get_data_002BCFF8(*(s32 *)(a + (v[0x1E] << 2) + 0x360), 5, *(s16 *)(p + 2));
+        rumble_stop_channel_0015BBC0(7);
+        rumble_play_data_0015BB48(7, *(s16 *)(p + 4), x);
         p += 6;
     }
     return p;
 }
 
-u8 *func_002ADB78(u8 *a, u8 *b) {
+u8 *ef_op_event_voice_commands_002ADB78(u8 *a, u8 *b) {
     s16 c = *(s16 *)(b + 2);
-    switch (c) { case 0: func_001E2470(D_00384868[*(s16 *)(b + 4)]);
+    switch (c) { case 0: btl_set_value_36c408_001E2470(D_00384868[*(s16 *)(b + 4)]);
     b += 6;
-    func_001E22E0();
+    btl_open_prompt_0_0_001E22E0();
     break;
-    case 3: func_001E2470(D_00384868[*(s16 *)(b + 4)]);
+    case 3: btl_set_value_36c408_001E2470(D_00384868[*(s16 *)(b + 4)]);
     b += 6;
-    func_001E2300();
+    btl_open_prompt_0_1_001E2300();
     break;
-    case 1: if (func_001E23B0()) a[0x210] = c;
+    case 1: if (btl_is_prompt_open_001E23B0()) a[0x210] = c;
     else b += 4;
     break;
-    case 2: func_001E22E0();
+    case 2: btl_open_prompt_0_0_001E22E0();
     b += 4;
     break;
     } return b;
 }
 
-u8 *func_002ADC70(u8 *o, u8 *p) {
+u8 *ef_op_register_task_typeB_002ADC70(u8 *o, u8 *p) {
     s32 len = *(s16 *)(p + 4);
     s32 t = *(s16 *)(o + 0x21A) & 0xF000;
     u8 *d = *(u8 **)(o + 0x220);
@@ -3446,7 +3446,7 @@ u8 *func_002ADC70(u8 *o, u8 *p) {
         *(u16 *)(d + 0xA8) = v;
         *(u8 **)(d + 0xAC) = q;
         d[0xBB] = 0xB;
-        func_00294978(o + 0x300, *(s16 *)(o + 0x214));
+        ef_task_list_add_unique_00294978(o + 0x300, *(s16 *)(o + 0x214));
         break;
     case 0:
         break;
@@ -3456,13 +3456,13 @@ u8 *func_002ADC70(u8 *o, u8 *p) {
 
 extern u16 D_00588630;
 extern u8 D_0058861E;
-s32 func_001D7C18(s32);
-void func_00297368(s32, s32);
+s32 btl_start_chr_slot4_effect_001D7C18(s32);
+void ef_weapon_effect_start_d_00297368(s32, s32);
 
 typedef struct { s32 x0; u8 pad4[0xC]; s32 h[4]; u8 pad20[0x4C]; s8 n[4]; } Tbl_002ADCE0;
 typedef struct { u8 pad0[0xC]; u16 flags; u8 padE[0x12]; } Ent_002ADCE0;
 
-u8 *func_002ADCE0(u8 *a, u8 *b) {
+u8 *ef_op_misc_game_commands_002ADCE0(u8 *a, u8 *b) {
     u8 *o = *(u8 **)(a + 0x220);
     u8 *s = a + 0x300;
     s32 h = D_00459A00[o[0x18]];
@@ -3486,34 +3486,34 @@ u8 *func_002ADCE0(u8 *a, u8 *b) {
         __asm__ volatile("sq $0,0x0(%0)" : : "r"(a) : "memory");
         *(f32 *)(a + 4) = *(f32 *)(o + 0x34);
         b += 4;
-        ((void (*)(s32, u8 *, u8 *))func_00297060)(o[0x18], o + 0x90, a);
+        ((void (*)(s32, u8 *, u8 *))op_et_weapon_effect_on)(o[0x18], o + 0x90, a);
         break;
     case 5:
-        func_00299070(h, *(u16 *)(b + 4));
+        ef_bindeff_send_signal_00299070(h, *(u16 *)(b + 4));
         b += 6;
         break;
     case 6:
-        func_00299270(h);
+        ef_chr_clear_hide_bit4_00299270(h);
         b += 4;
         break;
     case 7:
-        func_00299290(h);
+        ef_chr_set_hide_bit4_on_00299290(h);
         b += 4;
         break;
     case 8:
-        func_00298F28(h);
+        ef_bind_effect_off_00298F28(h);
         b += 4;
         break;
     case 9:
-        func_00298CF0(h);
+        ef_bind_effect_on_00298CF0(h);
         b += 4;
         break;
     case 10:
-        func_00297E40(h);
+        ef_chr_draw_override_mode0_00297E40(h);
         b += 4;
         break;
     case 11:
-        func_00297E60(h);
+        ef_chr_draw_override_mode1_00297E60(h);
         b += 4;
         break;
     case 12:
@@ -3522,7 +3522,7 @@ u8 *func_002ADCE0(u8 *a, u8 *b) {
         break;
     case 13: {
         Tbl_002ADCE0 *t;
-        i = func_00294E38(o[0x18]);
+        i = ef_find_slot4_D_0058844C_00294E38(o[0x18]);
         t = (Tbl_002ADCE0 *)&D_00588440;
         h = t->h[i];
         if (h != 0) {
@@ -3548,7 +3548,7 @@ u8 *func_002ADCE0(u8 *a, u8 *b) {
     case 18:
         flags = 0x800;
     check:
-        if (func_00118EF8((u8 *)h) != 0 || (i = func_00298080(h, 0, 0)) < 0
+        if (chr_get_flags_19B_00118EF8((u8 *)h) != 0 || (i = ef_chr_find_entry_00298080(h, 0, 0)) < 0
             || ((flags |= 0x4020) & (((Ent_002ADCE0 *)D_00453BB0)[i].flags | D_00588630)) != 0)
             b += *(s16 *)(b + 4);
         else
@@ -3563,54 +3563,54 @@ u8 *func_002ADCE0(u8 *a, u8 *b) {
         else b += 6;
         break;
     case 21:
-        i = func_001D7C18(o[0x18]);
+        i = btl_start_chr_slot4_effect_001D7C18(o[0x18]);
         b += 4;
-        func_002971F0(o[0x18], i);
+        ef_weapon_effect_start_c_002971F0(o[0x18], i);
         break;
     case 22:
-        func_00297368(o[0x18], *(s32 *)e);
+        ef_weapon_effect_start_d_00297368(o[0x18], *(s32 *)e);
         b += 4;
         break;
     case 23:
-        func_00296470(h);
+        ef_chr_clear_hide_bits_00296470(h);
         b += 4;
         break;
     case 24:
-        func_00296490(h);
+        ef_chr_set_hide_bits_on_00296490(h);
         b += 4;
         break;
     case 25:
-        func_00298FD0(h);
+        ef_bindeff_off_signal_00298FD0(h);
         b += 4;
         break;
     }
     return b;
 }
 
-u8 *func_002AE010(u8 *a0, u8 *a1) {
+u8 *opu_bind2(u8 *a0, u8 *a1) {
     s32 x = D_00459A00[*(*(u8 **)(a0 + 0x220) + 0x18)];
-    if ((*(s16 *)(a0 + 0x21A) & 0xF000) == 0) { s32 n = func_0012BF18(x);
+    if ((*(s16 *)(a0 + 0x21A) & 0xF000) == 0) { s32 n = mapid_get_chr_effect_value_0012BF18(x);
     u8 *q;
-    if (n >= 10) { func_0034B160(D_00488428, n);
-    func_00336D60(1);
+    if (n >= 10) { scePrintf(D_00488428, n);
+    exit(1);
     } q = a1 + *(s16 *)(a1 + 2) + n * 2;
     a1 = (u8 *)(*(s16 *)q + (s32)q);
     } return a1;
 }
 
-u8 *func_002AE0A0(u8 *a0, u8 *a1) {
+u8 *ef_op_chr_status_commands_002AE0A0(u8 *a0, u8 *a1) {
     u8 *o = *(u8 **)(a0 + 0x220);
-    u8 *e = D_00453BB0 + func_00298080(D_00459A00[o[0x18]], 0, 0) * 32;
+    u8 *e = D_00453BB0 + ef_chr_find_entry_00298080(D_00459A00[o[0x18]], 0, 0) * 32;
     switch ((*(s16 *)(a0 + 0x21A) & 0xF000) >> 12) { case 0: e[0x17] |= 1;
     a1 += 4;
     break;
     case 1: e[0x17] &= 0xFE;
     a1 += 4;
     break;
-    case 2: func_001D7FF8(o[0x18]);
+    case 2: btl_update_chr_status_look_001D7FF8(o[0x18]);
     a1 += 2;
     break;
-    case 3: if (D_005892B0 != 0) func_0029A848(D_00459A00[o[0x18]], *(s16 *)(a1 + 2));
+    case 3: if (D_005892B0 != 0) ef_chr_abnormal_status_on_0029A848(D_00459A00[o[0x18]], *(s16 *)(a1 + 2));
     a1 += 4;
     break;
     case 4: if (*(u16 *)(o + 0xB0) & 8) a1 += *(s16 *)(a1 + 2);
@@ -3619,7 +3619,7 @@ u8 *func_002AE0A0(u8 *a0, u8 *a1) {
     } return a1;
 }
 
-s32 func_002AE1D8(s32 arg0, s32 arg1) {
+s32 ef_op_nop_002AE1D8(s32 arg0, s32 arg1) {
     return arg1;
 }
 
@@ -3628,23 +3628,23 @@ extern s32 D_004559B8;
 extern s32 (*D_00384870[])(s32);
 extern s32 (*D_00384888[])(s32);
 extern s32 (*D_003848A0[])(s32);
-u8 *func_00291BC8(s32, s32);
-void func_002AE938(u8 *);
-void func_002AEA48(u8 *, u8 *, s32);
-void func_002AED58();
-s32 func_002AF6A0(u8 *, s32, s32);
-void func_002AF730(u8 *, u8 *, s32, u8 *, u8 *);
-s32 func_002AFB70(s32, u8 *, u8 *, u8 *, u8 *, u8 *);
-void func_002AFF08();
-void func_002B0150();
-void func_002B03D0(s32, u8 *);
-void func_002B0650(u8 *, u8 *, s32, u8 *, s32);
-u8 *func_002AE760(u8 *);
-void func_002AE850(u8 *);
-void func_00291D30(s32, s32);
-void func_002B0A98(s32, f32, f32, f32);
+u8 *op_malloc(s32, s32);
+void ef_grid_mesh_init_002AE938(u8 *);
+void ef_grid_mesh_animate_002AEA48(u8 *, u8 *, s32);
+void ef_distortion_draw_task_002AED58();
+s32 ef_shatter_calc_size_002AF6A0(u8 *, s32, s32);
+void ef_shatter_init_002AF730(u8 *, u8 *, s32, u8 *, u8 *);
+s32 ef_shatter_update_002AFB70(s32, u8 *, u8 *, u8 *, u8 *, u8 *);
+void ef_shatter_draw_a_002AFF08();
+void ef_shatter_draw_b_002B0150();
+void ef_screen_particles_init_002B03D0(s32, u8 *);
+void ef_screen_particles_update_002B0650(u8 *, u8 *, s32, u8 *, s32);
+u8 *ef_alloc_1024_002AE760(u8 *);
+void ef_free_block_002AE850(u8 *);
+void op_free(s32, s32);
+void ef_point_list_add_002B0A98(s32, f32, f32, f32);
 
-u8 *func_002AE1E0(u8 *a, u8 *b) {
+u8 *ef_op_special_screen_commands_002AE1E0(u8 *a, u8 *b) {
     u8 *s = a + 0x300;
     u8 *o = *(u8 **)(a + 0x220);
     s32 op = *(s16 *)(b + 2);
@@ -3653,34 +3653,34 @@ u8 *func_002AE1E0(u8 *a, u8 *b) {
     u8 *m = *(u8 **)(a + i + 0x360);
     switch (op) {
     case 0: {
-        p = *(u8 **)(o + 0xBC) = func_00291BC8(*(s32 *)(a + 0x3A8), 0xD830);
+        p = *(u8 **)(o + 0xBC) = op_malloc(*(s32 *)(a + 0x3A8), 0xD830);
         *(s16 *)(p + 2) = 0xC;
         *(s16 *)(p + 4) = 0xC;
         *(s16 *)(p + 6) = 0xC;
-        *(s32 **)(p + 8) = func_002BCFF8((s32)m, 4, *(s16 *)(b + 4));
+        *(s32 **)(p + 8) = oef_get_data_002BCFF8((s32)m, 4, *(s16 *)(b + 4));
         b += 6;
-        func_002AE938(p);
+        ef_grid_mesh_init_002AE938(p);
         break;
     }
     case 1:
-        func_002AEA48(a, o, *(s32 *)(o + 0xBC));
+        ef_grid_mesh_animate_002AEA48(a, o, *(s32 *)(o + 0xBC));
         b += 4;
         break;
     case 2: {
         f32 x, y;
         p = *(u8 **)(o + 0xBC);
         if (p == 0) {
-            p = *(u8 **)(o + 0xBC) = func_00291BC8(*(s32 *)(a + 0x3A8), 0xE0);
+            p = *(u8 **)(o + 0xBC) = op_malloc(*(s32 *)(a + 0x3A8), 0xE0);
         }
         *(s32 *)(p + 0) = *(s32 *)(a + 0x324);
         *(u8 **)(p + 4) = o;
-        *(u8 **)(p + 8) = func_00294A40(s, o, *(s16 *)(b + 4));
+        *(u8 **)(p + 8) = ef_task_find_by_id_00294A40(s, o, *(s16 *)(b + 4));
         *(u8 **)(p + 0xC) = m;
         *(u8 **)(p + 0x10) = b;
-        func_002BDF08(p + 0x20, 0.0625f);
+        mat_scale_uniform_002BDF08(p + 0x20, 0.0625f);
         {
-            s32 r = func_002A7010(a, o);
-            func_002BDF68((s32)(p + 0x60), r);
+            s32 r = ef_task_get_parent_matrix_002A7010(a, o);
+            mat_copy_002BDF68((s32)(p + 0x60), r);
         }
         if (*(s16 *)(a + 0x21A) & 0x8000) {
             x = *(f32 *)(o + 0x90);
@@ -3689,35 +3689,35 @@ u8 *func_002AE1E0(u8 *a, u8 *b) {
             x = *(f32 *)(o + 0x40);
             y = *(f32 *)(o + 0x44);
         }
-        ((void (*)(u8 *, f32, f32, f32, f32, f32, f32, f32, f32, f32))func_003209E8)(p + 0xA0, 512.0f, 0.8f, 0.87285f, x + 2048.0f, y + 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
+        ((void (*)(u8 *, f32, f32, f32, f32, f32, f32, f32, f32, f32))sceVu0ViewScreenMatrix)(p + 0xA0, 512.0f, 0.8f, 0.87285f, x + 2048.0f, y + 2048.0f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
         b += 0x12;
-        func_002BA618((s32)func_002AED58, (s32)p, *(s16 *)(a + 0x214), 1);
+        task_add_group32_002BA618((s32)ef_distortion_draw_task_002AED58, (s32)p, *(s16 *)(a + 0x214), 1);
         break;
     }
     case 4:
-        if (func_001BE3F8()) b += 4;
+        if (btl_is_cmd_state_flag_001BE3F8()) b += 4;
         else a[0x210] = 1;
         break;
     case 8: {
-        s32 n = func_002AF6A0(m, *(s16 *)(b + 4), *(s16 *)(b + 6));
-        u8 *q = func_00291BC8(*(s32 *)(a + 0x3A8), n);
+        s32 n = ef_shatter_calc_size_002AF6A0(m, *(s16 *)(b + 4), *(s16 *)(b + 6));
+        u8 *q = op_malloc(*(s32 *)(a + 0x3A8), n);
         *(u8 **)(o + 0xBC) = q;
-        func_002AF730(q, m, *(s32 *)(a + 0x324), o, b);
+        ef_shatter_init_002AF730(q, m, *(s32 *)(a + 0x324), o, b);
         b += 0xA;
         break;
     }
     case 9:
-        if (!func_002AFB70(*(s32 *)(o + 0xBC), a, s, o, func_00294A40(s, o, *(s16 *)(b + 4)), b))
+        if (!ef_shatter_update_002AFB70(*(s32 *)(o + 0xBC), a, s, o, ef_task_find_by_id_00294A40(s, o, *(s16 *)(b + 4)), b))
             *(u16 *)(o + 0xB0) |= 0x8000;
         b += 6;
         break;
     case 10:
     case 11: {
         u8 *p = *(u8 **)(o + 0xBC);
-        s32 r = func_002A7010(a, o);
-        func_002BDF68((s32)(p + 0x60), r);
-        if (op == 10) func_002BA658((s32)func_002AFF08, (s32)p, (s32)b, 1);
-        else func_002BA658((s32)func_002B0150, (s32)p, (s32)b, 1);
+        s32 r = ef_task_get_parent_matrix_002A7010(a, o);
+        mat_copy_002BDF68((s32)(p + 0x60), r);
+        if (op == 10) task_add_group96_002BA658((s32)ef_shatter_draw_a_002AFF08, (s32)p, (s32)b, 1);
+        else task_add_group96_002BA658((s32)ef_shatter_draw_b_002B0150, (s32)p, (s32)b, 1);
         b += 0xA;
         break;
     }
@@ -3725,53 +3725,53 @@ u8 *func_002AE1E0(u8 *a, u8 *b) {
         __asm__ volatile("sq $0, 0x0(%0)" : : "r"(a) : "memory");
         *(s32 *)(a + 0) = 0;
         *(s32 *)(a + 4) = 0;
-        func_002B03D0(0x1D00000, a);
+        ef_screen_particles_init_002B03D0(0x1D00000, a);
         b += 2;
         break;
     case 13:
         __asm__ volatile("sq $0, 0x0(%0)" : : "r"(a) : "memory");
         ((U_002AE1E0 *)(a + 0))->f = 2048.0f;
         ((U_002AE1E0 *)(a + 4))->f = 2048.0f;
-        func_002B0650(a, o, 0x1D00000, o + 0x90, ((U_002AE1E0 *)(a + 0x328))->i);
+        ef_screen_particles_update_002B0650(a, o, 0x1D00000, o + 0x90, ((U_002AE1E0 *)(a + 0x328))->i);
         b += 2;
         break;
     case 14: {
         u8 *p;
         b += 4;
-        p = func_002AE760(a);
+        p = ef_alloc_1024_002AE760(a);
         D_004559B8 = *(s8 *)(o + 0xA8);
         D_00384870[*(s8 *)(o + 0xA8)](*(s8 *)(o + 0xA9));
-        func_002AE850(p);
+        ef_free_block_002AE850(p);
         break;
     }
     case 15: {
         u8 *p;
         b += 4;
-        p = func_002AE760(a);
+        p = ef_alloc_1024_002AE760(a);
         D_00384888[*(s8 *)(o + 0xA8)](*(s8 *)(o + 0xA9));
-        func_002AE850(p);
+        ef_free_block_002AE850(p);
         break;
     }
     case 16: {
         u8 *p;
         b += 4;
-        p = func_002AE760(a);
+        p = ef_alloc_1024_002AE760(a);
         D_003848A0[*(s8 *)(o + 0xA8)](*(s8 *)(o + 0xA9));
-        func_002AE850(p);
+        ef_free_block_002AE850(p);
         break;
     }
     case 17: {
         u8 *q;
-        if (*(s32 *)(o + 0xBC)) func_00291D30(*(s32 *)(s + 0xA8), *(s32 *)(o + 0xBC));
-        q = func_00291BC8(*(s32 *)(s + 0xA8), 0x260);
+        if (*(s32 *)(o + 0xBC)) op_free(*(s32 *)(s + 0xA8), *(s32 *)(o + 0xBC));
+        q = op_malloc(*(s32 *)(s + 0xA8), 0x260);
         b += 4;
         *(u8 **)(o + 0xBC) = q;
-        func_002B0A88((s32 *)q);
+        ef_point_list_init_002B0A88((s32 *)q);
         break;
     }
     case 19:
         b += 4;
-        func_002B0A98(*(s32 *)(o + 0xBC), *(f32 *)(o + 0x90), *(f32 *)(o + 0x94), *(f32 *)(o + 0x4C) * 0.0625f);
+        ef_point_list_add_002B0A98(*(s32 *)(o + 0xBC), *(f32 *)(o + 0x90), *(f32 *)(o + 0x94), *(f32 *)(o + 0x4C) * 0.0625f);
         break;
     case 18: {
         u8 *p = *(u8 **)(o + 0xBC);
@@ -3783,38 +3783,38 @@ u8 *func_002AE1E0(u8 *a, u8 *b) {
         *(u16 *)(p + 0x18) = *(u16 *)(a + 0x212);
         *(s32 *)(p + 0x1C) = *(s16 *)(b + 4) << 16;
         b += 6;
-        func_002BDF08(v, *(f32 *)(o + 0x3C) * 4.7683716e-07f * 64.0f);
-        func_002BDA28(v, v, o + 0x30, o + 0x90);
-        func_002BDDB8(v, (void *)func_002A7010(a, o), v);
-        ((void (*)(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32))func_003209E8)(mtx, 512.0f, 0.7968f, 0.79603922f, 2047.5f, 2047.5f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
-        func_002BDDB8(p + 0x20, mtx, v);
-        func_002BA658((s32)func_002B09E8, (s32)p, 0, 1);
+        mat_scale_uniform_002BDF08(v, *(f32 *)(o + 0x3C) * 4.7683716e-07f * 64.0f);
+        mat_rot_trans_zyx_002BDA28(v, v, o + 0x30, o + 0x90);
+        mat_mul_002BDDB8(v, (void *)ef_task_get_parent_matrix_002A7010(a, o), v);
+        ((void (*)(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32))sceVu0ViewScreenMatrix)(mtx, 512.0f, 0.7968f, 0.79603922f, 2047.5f, 2047.5f, 1.0f, 16777215.0f, 1.0f, 65536.0f);
+        mat_mul_002BDDB8(p + 0x20, mtx, v);
+        task_add_group96_002BA658((s32)ef_screen_wave_draw_task_002B09E8, (s32)p, 0, 1);
         break;
     }
     }
     return b;
 }
 
-u8 *func_00291BC8(s32, s32);
+u8 *op_malloc(s32, s32);
 
 typedef struct { s32 w[0x100]; } Block_002AE760;
 
-u8 *func_002AE760(u8 *a) {
-    u8 *p = func_00291BC8(*(s32 *)(a + 0x3A8), 0x400);
+u8 *ef_alloc_1024_002AE760(u8 *a) {
+    u8 *p = op_malloc(*(s32 *)(a + 0x3A8), 0x400);
     *(Block_002AE760 *)p = *(Block_002AE760 *)a;
-    func_002BB730(0x400);
+    op_spr_free(0x400);
     return p;
 }
 
 typedef struct { s32 w[0x100]; } Block_002AE850;
-void func_00291D30(s32, s32);
+void op_free(s32, s32);
 
-void func_002AE850(u8 *a) {
-    u8 *p = (u8 *)func_002BB5F8(0x400);
+void ef_free_block_002AE850(u8 *a) {
+    u8 *p = (u8 *)op_spr_alloc(0x400);
     u8 *q;
     *(Block_002AE850 *)p = *(Block_002AE850 *)a;
     q = p + 0x300;
-    func_00291D30(*(s32 *)(q + 0xA8), (s32)a);
+    op_free(*(s32 *)(q + 0xA8), (s32)a);
 }
 
 typedef struct { f32 pos[4]; f32 st[4]; } Vtx_002AE938;
@@ -3831,7 +3831,7 @@ typedef struct {
     Vtx_002AE938 v[1];
 } Grid_002AE938;
 
-void func_002AE938(u8 *a) {
+void ef_grid_mesh_init_002AE938(u8 *a) {
     Grid_002AE938 *g = (Grid_002AE938 *)a;
     Vtx_002AE938 *v = g->v;
     s32 i, j, k;
@@ -3872,7 +3872,7 @@ typedef union { f32 f[16]; s64 d[8]; } U_002AEA48;
 
 typedef struct { s32 x0; s32 x4; u16 x8; u8 padA[2]; s32 xC; union { s64 d; s32 w[2]; } x10; union { s32 w; f32 f; u8 b[4]; } x18; s32 x1C; s32 x20; u8 pad24[0xC]; s32 x30; s32 x34; union { u64 d; s32 w[2]; } x38; s32 x40; s32 x44; } PK_002AEA48;
 typedef union { s64 d; u64 u; s32 i; f32 f; u8 b[8]; u16 h; void *p; } AA_002AEA48;
-void func_002AEA48(u8 *a, u8 *o, s32 data) {
+void ef_grid_mesh_animate_002AEA48(u8 *a, u8 *o, s32 data) {
     u8 *s;
     u8 *c;
     u8 *t;
@@ -3922,7 +3922,7 @@ void func_002AEA48(u8 *a, u8 *o, s32 data) {
     ((PK_002AEA48 *)q)->x40 = *(s32 *)(o + 0xC4);
     ((PK_002AEA48 *)q)->x20 = (s32)c;
     *(s32 *)(q + 4) = w5;
-    func_002BDF08(t, k);
+    mat_scale_uniform_002BDF08(t, k);
     ((U_002AEA48 *)(a + 0x40))->f[5] *= *(f32 *)(o + 0x4C) * 0.00390625f;
     mod = *(u16 *)((u8 *)data + 2) << 6;
     half = mod / 2;
@@ -3955,13 +3955,13 @@ void func_002AEA48(u8 *a, u8 *o, s32 data) {
         x -= half;
         *(f32 *)(a + 8) = (f32)x;
         *(f32 *)(a + 0xC) = 1.0f;
-        func_002BDA28(a + 0x80, t, (u8 *)(v + 4), a);
+        mat_rot_trans_zyx_002BDA28(a + 0x80, t, (u8 *)(v + 4), a);
         v += 8;
-        func_002BDDB8(a + 0x80, (void *)func_002A7010(a, o), a + 0x80);
-        func_002BDDB8(c, a + 0x2C0, a + 0x80);
+        mat_mul_002BDDB8(a + 0x80, (void *)ef_task_get_parent_matrix_002A7010(a, o), a + 0x80);
+        mat_mul_002BDDB8(c, a + 0x2C0, a + 0x80);
         *(u8 **)(q + 0x30) = a + 0x80;
         *(void **)(q + 0x34) = (void *) *(s32 *)(s + 0x54);
-        *(s32 *)(s + 0x54) = ((s32 (*)(s32 *, void *))func_002C0D18)(*(s32 **)((u8 *)data + 8), q);
+        *(s32 *)(s + 0x54) = ((s32 (*)(s32 *, void *))md_draw_002C0D18)(*(s32 **)((u8 *)data + 8), q);
     }
 }
 
@@ -3971,9 +3971,9 @@ typedef struct {
     u8 pad[0xC];
 } W_002AED58;
 
-u8 *func_002AEEE8(u8 *, u8 *, u64 *, u8 *, u8 *);
+u8 *ef_distortion_build_packet_002AEEE8(u8 *, u8 *, u64 *, u8 *, u8 *);
 
-void func_002AED58(u8 *a) {
+void ef_distortion_draw_task_002AED58(u8 *a) {
     W_002AED58 w;
     u8 *h;
     u8 *q;
@@ -3985,20 +3985,20 @@ void func_002AED58(u8 *a) {
     register s32 w1 asm("$3"); /* pinned only to reproduce the original register choice */
     s32 w2;
 
-    h = (u8 *)func_002BB5F8(0x400);
+    h = (u8 *)op_spr_alloc(0x400);
     q = *(u8 **)(a + 0x10);
     d = h + 0x100;
     o = *(u8 **)(a + 4);
     c = *(u8 **)(a + 0);
     n = *(s32 *)(a + 8);
-    func_002E0D90(*(s32 *)(a + 0xC), *(s16 *)(q + 6), &w);
+    op_get_texture_info_002E0D90(*(s32 *)(a + 0xC), *(s16 *)(q + 6), &w);
     w.x20 = *(s32 *)(c + 0x28);
-    func_002AEEE8(o, (u8 *)n, (u64 *)&w, (u8 *)w.x20, a);
-    func_002B5D68(d, h, c, o, -1);
+    ef_distortion_build_packet_002AEEE8(o, (u8 *)n, (u64 *)&w, (u8 *)w.x20, a);
+    fx_init_draw_param_002B5D68(d, h, c, o, -1);
     *(s32 *)(h + 0x100) = 0x44C;
     *(s32 *)(d + 0x1C) = 0;
     *(s32 *)(d + 4) = 0x1F80000;
-    func_002B5FF0(d, h, c, o, (s16 *)(q + 8));
+    fx_copy_quad_verts_002B5FF0(d, h, c, o, (s16 *)(q + 8));
     ((volatile u8 *)d)[0x4C] = (s32)(*(f32 *)(o + 0x3C) * 0.5f);
     w1 = 0x1FF;
     w2 = 1;
@@ -4008,12 +4008,12 @@ void func_002AED58(u8 *a) {
     *(volatile s16 *)(d + 0x56) = 0x19F;
     *(volatile s16 *)(d + 0x50) = w2;
     d[0x4D] = (s32)(g);
-    func_002BDF68((s32)(h + 0x80), (s32)(a + 0x20));
-    func_002BDDB8(h + 0xC0, a + 0x60, h + 0x80);
-    func_002BDDB8(h + 0xC0, a + 0xA0, h + 0xC0);
-    func_002B92F8(0);
-    func_002C0D18(w.x20, d);
-    func_002BB730(0x400);
+    mat_copy_002BDF68((s32)(h + 0x80), (s32)(a + 0x20));
+    mat_mul_002BDDB8(h + 0xC0, a + 0x60, h + 0x80);
+    mat_mul_002BDDB8(h + 0xC0, a + 0xA0, h + 0xC0);
+    gs_fill_work_buffer_002B92F8(0);
+    md_draw_002C0D18(w.x20, d);
+    op_spr_free(0x400);
 }
 
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; s16 x10; s16 x12; s16 x14; } P_002AEEE8;
@@ -4021,7 +4021,7 @@ typedef struct { s32 col[4]; s16 idx[4]; s16 uv[8]; s16 idx2[4]; } Q_002AEEE8;
 
 typedef struct { u8 b0; s8 type; u16 n; s32 w4; u64 tex; } T_002AEEE8;
 
-u8 *func_002AEEE8(u8 *a, u8 *b, u64 *c, u8 *p, u8 *o) {
+u8 *ef_distortion_build_packet_002AEEE8(u8 *a, u8 *b, u64 *c, u8 *p, u8 *o) {
     f32 m[16];
     s32 v1[4];
     f32 v2[4];
@@ -4105,7 +4105,7 @@ u8 *func_002AEEE8(u8 *a, u8 *b, u64 *c, u8 *p, u8 *o) {
     }
 
     w = (f32 *)(p + h->x8);
-    ang = func_002BEDC0(0, w[0], w[2], w[4], w[6]);
+    ang = math_distance_angle_2d_002BEDC0(0, w[0], w[2], w[4], w[6]);
     a0 = (s32)ang;
     a0 = (a0 - 0x400) & 0xFFF;
     for (i = 0; i < 25; i++) {
@@ -4119,7 +4119,7 @@ u8 *func_002AEEE8(u8 *a, u8 *b, u64 *c, u8 *p, u8 *o) {
                 u8 *t0 = p + h->x8;
                 off = i * 16;
                 w = (f32 *)(t0 + off);
-                ang = func_002BEDC0(0, w[0], w[2], w[4], w[6]);
+                ang = math_distance_angle_2d_002BEDC0(0, w[0], w[2], w[4], w[6]);
             }
             n = (s32)ang;
             n = (n - 0x400) & 0xFFF;
@@ -4146,25 +4146,25 @@ u8 *func_002AEEE8(u8 *a, u8 *b, u64 *c, u8 *p, u8 *o) {
         rad += d;
     }
 
-    func_002BDDB8(m, o6, o2);
-    func_002BDDB8(m, o + 0xA0, m);
+    mat_mul_002BDDB8(m, o6, o2);
+    mat_mul_002BDDB8(m, o + 0xA0, m);
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v2) : "memory");
-    func_002BDFE8(v1, m, v2);
+    mat_project_to_gs_002BDFE8(v1, m, v2);
     x0 = (f32)(v1[0] - 0x7000) * (1.0f / 8192.0f);
     v2[0] = rad;
     y0 = (f32)(v1[1] - 0x7300) * (1.0f / 8192.0f);
-    func_002BDFE8(v1, m, v2);
+    mat_project_to_gs_002BDFE8(v1, m, v2);
     v2[0] = -rad;
     dx1 = (f32)(v1[0] - 0x7000) * (1.0f / 8192.0f);
-    func_002BDFE8(v1, m, v2);
+    mat_project_to_gs_002BDFE8(v1, m, v2);
     dx2 = (f32)(v1[0] - 0x7000) * (1.0f / 8192.0f);
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v2) : "memory");
     v2[1] = rad;
-    func_002BDFE8(v1, m, v2);
+    mat_project_to_gs_002BDFE8(v1, m, v2);
     dx1 -= x0;
     v2[1] = -rad;
     dy1 = (f32)(v1[1] - 0x7300) * (1.0f / 8192.0f);
-    func_002BDFE8(v1, m, v2);
+    mat_project_to_gs_002BDFE8(v1, m, v2);
     dy2 = (f32)(v1[1] - 0x7300) * (1.0f / 8192.0f);
     if (dx1 < 0.0f) dx1 = 0.0f - dx1;
     dx2 -= x0;
@@ -4246,20 +4246,20 @@ u8 *func_002AEEE8(u8 *a, u8 *b, u64 *c, u8 *p, u8 *o) {
     return p + h->xC + h->x14 * 16;
 }
 
-s32 func_002AF6A0(u8 *a, s32 b, s32 c) {
+s32 ef_shatter_calc_size_002AF6A0(u8 *a, s32 b, s32 c) {
     s32 i;
     s32 sum = 0;
 
     for (i = 0; i < c; i++) {
-        sum += *(s16 *)(((u8 *(*)(u8 *, s32, s32))func_002BCFF8)(a, 4, b++) + 0x12);
+        sum += *(s16 *)(((u8 *(*)(u8 *, s32, s32))oef_get_data_002BCFF8)(a, 4, b++) + 0x12);
     }
     return sum * 0x10 + (c * 0x70 + 0x110);
 }
 
-f32 func_002BBC28(f32, f32);
+f32 rand_float_signed_min_002BBC28(f32, f32);
 typedef struct { s32 a0; s32 a4; s32 vofs; s32 nofs; u16 p10; u16 nv; u16 nn; } H_002AF730;
 
-void func_002AF730(u8 *p, u8 *m, s32 a2, u8 *o, u8 *b) {
+void ef_shatter_init_002AF730(u8 *p, u8 *m, s32 a2, u8 *o, u8 *b) {
     u8 *e = p + 0x110;
     u8 *out;
     s32 i;
@@ -4290,7 +4290,7 @@ void func_002AF730(u8 *p, u8 *m, s32 a2, u8 *o, u8 *b) {
         e[0] = 1;
         e[1] = 0;
         *(s16 *)(e + 2) = 0;
-        h = (H_002AF730 *)func_002BCFF8((s32)m, 4, idx);
+        h = (H_002AF730 *)oef_get_data_002BCFF8((s32)m, 4, idx);
         d = (s16 *)((u8 *)h + h->vofs);
         *(H_002AF730 **)(e + 4) = h;
         x = y = z = 0.0f;
@@ -4316,7 +4316,7 @@ void func_002AF730(u8 *p, u8 *m, s32 a2, u8 *o, u8 *b) {
         if (cx < *(f32 *)(p + 0xF0)) *(f32 *)(p + 0xF0) = cx;
         if (cy < *(f32 *)(p + 0xF0)) *(f32 *)(p + 0xF4) = cy;
         if (cz < *(f32 *)(p + 0xF0)) *(f32 *)(p + 0xF8) = cz;
-        *(f32 *)(e + 0x64) = func_002BEDC0(e + 0x60, 0.0f, 0.0f, cx, cz);
+        *(f32 *)(e + 0x64) = math_distance_angle_2d_002BEDC0(e + 0x60, 0.0f, 0.0f, cx, cz);
         if (*(f32 *)(p + 0x100) < *(f32 *)(e + 0x60)) *(f32 *)(p + 0x100) = *(f32 *)(e + 0x60);
         d = (s16 *)((u8 *)h + h->vofs);
         *(u8 **)(e + 8) = out;
@@ -4355,15 +4355,15 @@ void func_002AF730(u8 *p, u8 *m, s32 a2, u8 *o, u8 *b) {
         __asm__ volatile("sq $0, 0x0(%0)" : : "r"(e + 0x20) : "memory");
         __asm__ volatile("sq $0, 0x0(%0)" : : "r"(e + 0x30) : "memory");
         __asm__ volatile("sq $0, 0x0(%0)" : : "r"(e + 0x40) : "memory");
-        *(f32 *)(e + 0x50) = func_002BBC28(16.0f, 0.5f);
-        *(f32 *)(e + 0x54) = func_002BBC28(16.0f, 0.5f);
-        *(f32 *)(e + 0x58) = func_002BBC28(16.0f, 0.5f);
+        *(f32 *)(e + 0x50) = rand_float_signed_min_002BBC28(16.0f, 0.5f);
+        *(f32 *)(e + 0x54) = rand_float_signed_min_002BBC28(16.0f, 0.5f);
+        *(f32 *)(e + 0x58) = rand_float_signed_min_002BBC28(16.0f, 0.5f);
         e += 0x70;
         idx++;
     }
 }
 
-s32 func_002AFB70(s32 a0, u8 *a, u8 *s, u8 *o, u8 *q, u8 *b) {
+s32 ef_shatter_update_002AFB70(s32 a0, u8 *a, u8 *s, u8 *o, u8 *q, u8 *b) {
     u8 *p = (u8 *)a0;
     u8 *e;
     f32 d;
@@ -4388,19 +4388,19 @@ s32 func_002AFB70(s32 a0, u8 *a, u8 *s, u8 *o, u8 *q, u8 *b) {
                             case 2:
                                 e[1] |= 1;
                                 *(f32 *)(e + 0x40) = -48.0f;
-                                *(f32 *)(e + 0x40) += func_002BBBA0(16.0f);
+                                *(f32 *)(e + 0x40) += rand_float_signed_002BBBA0(16.0f);
                                 *(f32 *)(e + 0x34) = -512.0f;
-                                *(f32 *)(e + 0x34) += func_002BBBA0(128.0f);
-                                *(f32 *)(e + 0x38) = func_002BBBA0(64.0f);
+                                *(f32 *)(e + 0x34) += rand_float_signed_002BBBA0(128.0f);
+                                *(f32 *)(e + 0x38) = rand_float_signed_002BBBA0(64.0f);
                                 break;
                             case 1:
                             case 3:
                                 e[1] |= 1;
                                 *(f32 *)(e + 0x40) = 48.0f;
-                                *(f32 *)(e + 0x40) += func_002BBBA0(16.0f);
+                                *(f32 *)(e + 0x40) += rand_float_signed_002BBBA0(16.0f);
                                 *(f32 *)(e + 0x34) = -512.0f;
-                                *(f32 *)(e + 0x34) += func_002BBBA0(128.0f);
-                                *(f32 *)(e + 0x38) = func_002BBBA0(64.0f);
+                                *(f32 *)(e + 0x34) += rand_float_signed_002BBBA0(128.0f);
+                                *(f32 *)(e + 0x38) = rand_float_signed_002BBBA0(64.0f);
                                 break;
                             }
                         }
@@ -4441,7 +4441,7 @@ s32 func_002AFB70(s32 a0, u8 *a, u8 *s, u8 *o, u8 *q, u8 *b) {
 
 typedef struct { s32 x0; s32 x4; s32 x8 : 16; s32 xC; union { u64 d; s32 w[2]; } x10; s32 x18; s32 x1C; f32 *x20; f32 *x24; f32 *x28; f32 *x2C; s32 x30; s32 x34; s32 x38; s32 x3C; s32 x40; s32 x44; u8 pad48[0x28]; } S_002AFF08;
 
-void func_002AFF08(u8 *a, u8 *b) {
+void ef_shatter_draw_a_002AFF08(u8 *a, u8 *b) {
     f32 vec[4];
     f32 m0[16];
     f32 m1[16];
@@ -4456,12 +4456,12 @@ void func_002AFF08(u8 *a, u8 *b) {
     u8 *g = *(u8 **)(a + 0x10);
     u8 *h = *(u8 **)(a + 0x14);
     s32 i = 0;
-    u8 *o = func_00294A40(g, h, *(s16 *)(b + 4));
+    u8 *o = ef_task_find_by_id_00294A40(g, h, *(s16 *)(b + 4));
     S_002AFF08 *ps;
     f32 *p3;
     f32 *p4;
 
-    ((void (*)(f32 *))func_002A7170)(m0);
+    ((void (*)(f32 *))ef_build_default_screen_matrix_002A7170)(m0);
     s.x0 = 0x45C;
     ps = &s;
     p3 = m3;
@@ -4477,21 +4477,21 @@ void func_002AFF08(u8 *a, u8 *b) {
     ps->x2C = p3;
     ps->x44 = 0;
     ps->x28 = m2;
-    ((s32 (*)(u8 *, s32, u8 *, u8 *, s16 *))func_002B5FF0)((u8 *)ps, 0, g, h, (s16 *)(b + *(s16 *)(b + 6) - 2));
+    ((s32 (*)(u8 *, s32, u8 *, u8 *, s16 *))fx_copy_quad_verts_002B5FF0)((u8 *)ps, 0, g, h, (s16 *)(b + *(s16 *)(b + 6) - 2));
     for (; i < *(u16 *)(a + 6); i++, e += 0x70) {
         if (e[0]) {
-            func_002BE1C0((u8 *)v1, 0.001953125f, e + 0x10);
-            func_002BE1C0((u8 *)v0, (*(f32 *)(o + 0x3C) - 4096.0f) * 0.015625f + (f32)*(u16 *)(e + 2) * 4.0f, e + 0x50);
+            vec3_scale_002BE1C0((u8 *)v1, 0.001953125f, e + 0x10);
+            vec3_scale_002BE1C0((u8 *)v0, (*(f32 *)(o + 0x3C) - 4096.0f) * 0.015625f + (f32)*(u16 *)(e + 2) * 4.0f, e + 0x50);
             vec[0] = k;
             vec[1] = k * 0.5f;
             vec[2] = k;
-            func_002BDF30((u8 *)p3, (u8 *)vec);
-            func_002BDA28((u8 *)p3, (u8 *)p3, (u8 *)v0, (u8 *)v1);
-            func_002BDDB8(p4, m0, a + 0x60);
-            func_002BDDB8(p4, p4, p3);
+            mat_scale_vec_002BDF30((u8 *)p3, (u8 *)vec);
+            mat_rot_trans_zyx_002BDA28((u8 *)p3, (u8 *)p3, (u8 *)v0, (u8 *)v1);
+            mat_mul_002BDDB8(p4, m0, a + 0x60);
+            mat_mul_002BDDB8(p4, p4, p3);
             ps->x38 = *(s32 *)(e + 8);
             ps->x3C = *(s32 *)(e + 0xC);
-            func_002C0D18(*(s32 *)(e + 4), ps);
+            md_draw_002C0D18(*(s32 *)(e + 4), ps);
         }
     }
 }
@@ -4506,7 +4506,7 @@ void func_002AFF08(u8 *a, u8 *b) {
 
 typedef struct { s32 x0; s32 x4; s32 x8 : 16; s32 xC; s32 x10; s32 x14; s32 x18; s32 x1C; f32 *x20; f32 *x24; f32 *x28; f32 *x2C; s32 x30; s32 x34; s32 x38; s32 x3C; s32 x40; s32 x44; u8 pad48[0x28]; } S_002B0150;
 
-void func_002B0150(u8 *a, u8 *b) {
+void ef_shatter_draw_b_002B0150(u8 *a, u8 *b) {
     f32 vec[4];
     f32 m0[16];
     f32 m1[16];
@@ -4521,14 +4521,14 @@ void func_002B0150(u8 *a, u8 *b) {
     u8 *g = *(u8 **)(a + 0x10);
     u8 *h = *(u8 **)(a + 0x14);
     s32 i = 0;
-    u8 *o = func_00294A40(g, h, *(s16 *)(b + 4));
+    u8 *o = ef_task_find_by_id_00294A40(g, h, *(s16 *)(b + 4));
     s32 *r;
     f32 fw;
     f32 fh;
     S_002B0150 *ps;
     f32 *p3;
     f32 *p4;
-    ((void (*)(f32 *))func_002A7170)(m0);
+    ((void (*)(f32 *))ef_build_default_screen_matrix_002A7170)(m0);
     fw = *(f32 *)(o + 0x30);
     s.x0 = 0x45C;
     ps = &s;
@@ -4547,23 +4547,23 @@ void func_002B0150(u8 *a, u8 *b) {
     ps->x20 = p4;
     ps->x2C = p3;
     ps->x44 = 0;
-    ((s32 (*)(u8 *, s32, u8 *, u8 *, s16 *))func_002B5FF0)((u8 *)ps, 0, g, h, (s16 *)(b + *(s16 *)(b + 6) - 2));
+    ((s32 (*)(u8 *, s32, u8 *, u8 *, s16 *))fx_copy_quad_verts_002B5FF0)((u8 *)ps, 0, g, h, (s16 *)(b + *(s16 *)(b + 6) - 2));
     g += h[0x1E] * 4;
-    r = func_002BCFF8(*(s32 *)(g + 0x60), 2, 1);
+    r = oef_get_data_002BCFF8(*(s32 *)(g + 0x60), 2, 1);
     for (; i < *(u16 *)(a + 6); i++, e += 0x70) {
         if (e[0]) {
-            func_002BE1C0((u8 *)v1, 0.001953125f, e + 0x10);
-            func_002BE1C0((u8 *)v0, (*(f32 *)(o + 0x3C) - 4096.0f) * 0.015625f + (f32)*(u16 *)(e + 2) * 4.0f, e + 0x50);
+            vec3_scale_002BE1C0((u8 *)v1, 0.001953125f, e + 0x10);
+            vec3_scale_002BE1C0((u8 *)v0, (*(f32 *)(o + 0x3C) - 4096.0f) * 0.015625f + (f32)*(u16 *)(e + 2) * 4.0f, e + 0x50);
             vec[0] = k;
             vec[1] = k * 0.5f;
             vec[2] = k;
-            func_002BDF30((u8 *)p3, (u8 *)vec);
-            func_002BDA28((u8 *)p3, (u8 *)p3, (u8 *)v0, (u8 *)v1);
-            func_002BDDB8(p4, m0, a + 0x60);
-            func_002BDDB8(p4, p4, p3);
+            mat_scale_vec_002BDF30((u8 *)p3, (u8 *)vec);
+            mat_rot_trans_zyx_002BDA28((u8 *)p3, (u8 *)p3, (u8 *)v0, (u8 *)v1);
+            mat_mul_002BDDB8(p4, m0, a + 0x60);
+            mat_mul_002BDDB8(p4, p4, p3);
             ps->x38 = *(s32 *)(e + 8);
             ps->x3C = *(s32 *)(e + 0xC);
-            ((void (*)(s32, S_002B0150 *, s32 *, f32))func_002D3748)(*(s32 *)(e + 4), ps, r, *(f32 *)(o + 0x4C) * 16.0f);
+            ((void (*)(s32, S_002B0150 *, s32 *, f32))md_draw_002D3758_default_002D3748)(*(s32 *)(e + 4), ps, r, *(f32 *)(o + 0x4C) * 16.0f);
         }
     }
 }
@@ -4582,7 +4582,7 @@ typedef struct {
     f32 speed;
 } Elem_002B03D0;
 
-void func_002B03D0(s32 work, u8 *pos) {
+void ef_screen_particles_init_002B03D0(s32 work, u8 *pos) {
     Elem_002B03D0 *p = (Elem_002B03D0 *)(work + 0x20);
     Elem_002B03D0 *e = p;
     f32 cx = ((f32 *)pos)[0] + 2048.0f;
@@ -4635,14 +4635,14 @@ void func_002B03D0(s32 work, u8 *pos) {
         p->unk48 = 0;
         p->unk4C = 0;
         p->unk50 = 0;
-        p->speed = func_002BBBE8(0.001f) + 0.002f;
+        p->speed = rand_float_002BBBE8(0.001f) + 0.002f;
     }
 }
 
 typedef struct { f32 x0; f32 y0; u8 pad8[8]; f32 x10; f32 y14; u8 pad18[0x17]; u8 a2F; f32 x30; f32 y34; f32 x38; f32 y3C; u8 pad40[8]; f32 t48; f32 d4C; f32 t50; f32 d54; } P_002B0650;
 typedef struct { f32 s; f32 t; f32 q; f32 pad; s32 r; s32 g; s32 b; s32 a; s32 x; s32 y; s32 z; s32 f; } V_002B0650;
 
-void func_002B0650(u8 *a, u8 *o, s32 src, u8 *off, s32 pkt) {
+void ef_screen_particles_update_002B0650(u8 *a, u8 *o, s32 src, u8 *off, s32 pkt) {
     u8 *k = (u8 *)pkt;
     P_002B0650 *p;
     V_002B0650 *v;
@@ -4721,37 +4721,37 @@ void func_002B0650(u8 *a, u8 *o, s32 src, u8 *off, s32 pkt) {
     i -= 7;
     *(u64 *)(k + 0x70) = (u64)((i / 6) | 0x8000) | 0x602CC00000000000UL;
     *(u64 *)(k + 0x78) = 0x412412;
-    func_0031D4C8(0, 0);
+    sceGsSyncPath(0, 0);
     ((void (*)(s32))FlushCache)(0);
-    func_0031E940(D_00404BDC, pkt);
-    func_0031D4C8(0, 0);
+    sceDmaSend(D_00404BDC, pkt);
+    sceGsSyncPath(0, 0);
 }
 
-void func_002B09E8(u8 *a) {
+void ef_screen_wave_draw_task_002B09E8(u8 *a) {
     s16 buf[8];
     u8 *s18;
     u8 *s17;
     s18 = *(u8 **)(a + 0x10);
     s17 = *(u8 **)(a + 0x14);
-    buf[0] = func_002E0F18(2, 1);
+    buf[0] = gs_get_buffer_address_002E0F18(2, 1);
     buf[1] = 8;
     buf[2] = 1;
     buf[3] = 0;
     buf[4] = 0;
     buf[5] = 0x200;
     buf[6] = 0x1A0;
-    func_002DF3F8(buf, *(s32 *)(a + 0x1C));
-    func_002B0F08(a, 0x1E00000, 0x1E80000, *(s32 *)(s18 + 0x28), a + 0x20, *(s32 *)(s17 + 0xC8), *(s16 *)(a + 0x18));
+    gs_load_image_split_002DF3F8(buf, *(s32 *)(a + 0x1C));
+    ef_screen_wave_build_packet_002B0F08(a, 0x1E00000, 0x1E80000, *(s32 *)(s18 + 0x28), a + 0x20, *(s32 *)(s17 + 0xC8), *(s16 *)(a + 0x18));
 }
 
-void func_002B0A88(s32 *arg0) {
+void ef_point_list_init_002B0A88(s32 *arg0) {
     arg0[0] = 0x20;
     arg0[1] = 0;
 }
 
 typedef struct { f32 x; f32 y; s32 z; f32 w; } E_2B0A98;
 typedef struct { s32 max; s32 n; u8 pad[0x58]; E_2B0A98 e[1]; } S_2B0A98;
-void func_002B0A98(s32 o, f32 x, f32 y, f32 z) {
+void ef_point_list_add_002B0A98(s32 o, f32 x, f32 y, f32 z) {
     S_2B0A98 *p = (S_2B0A98 *)o;
     s32 n;
     s32 m;
@@ -4791,7 +4791,7 @@ typedef struct {
     f32 w;
 } Pos002B0AE0;
 
-void func_002B0AE0(StVtx002B0AE0 *st, Pos002B0AE0 *pos) {
+void ef_screen_grid_init_002B0AE0(StVtx002B0AE0 *st, Pos002B0AE0 *pos) {
     s32 i;
     s32 j;
     f32 dx = 8.0f;
@@ -4822,7 +4822,7 @@ void func_002B0AE0(StVtx002B0AE0 *st, Pos002B0AE0 *pos) {
 typedef struct { f32 x, y, z, w; } P_002B0BC8;
 typedef struct { u8 pad0[0x20]; s32 r, g, b, a; } V_002B0BC8;
 typedef struct { s32 x0; s32 n; u8 pad8[0x58]; P_002B0BC8 e[1]; } W_002B0BC8;
-void func_002B0AE0();
+void ef_screen_grid_init_002B0AE0();
 
 static inline f32 dist_002B0BC8(void *p, void *q) {
     f32 r;
@@ -4830,7 +4830,7 @@ static inline f32 dist_002B0BC8(void *p, void *q) {
     return r;
 }
 
-void func_002B0BC8(W_002B0BC8 *w, V_002B0BC8 *st, P_002B0BC8 *pos, s32 col, s32 flag) {
+void ef_screen_wave_update_002B0BC8(W_002B0BC8 *w, V_002B0BC8 *st, P_002B0BC8 *pos, s32 col, s32 flag) {
     f32 v[4] __attribute__((aligned(16)));
     P_002B0BC8 *base;
     P_002B0BC8 *d;
@@ -4844,7 +4844,7 @@ void func_002B0BC8(W_002B0BC8 *w, V_002B0BC8 *st, P_002B0BC8 *pos, s32 col, s32 
     s32 x;
     s32 cnt = 0x6DB;
 
-    func_002B0AE0(st, pos);
+    ef_screen_grid_init_002B0AE0(st, pos);
     base = pos;
     if (flag == 0) {
         d = w->e;
@@ -4934,12 +4934,12 @@ void func_002B0BC8(W_002B0BC8 *w, V_002B0BC8 *st, P_002B0BC8 *pos, s32 col, s32 
     }
 }
 
-void func_002B0BC8();
+void ef_screen_wave_update_002B0BC8();
 typedef u128 q_002B0F08;
 typedef struct { u128 q[12]; } O_002B0F08;
 typedef struct { u8 x[0x30]; } V_002B0F08;
 
-s32 func_002B0F08(u8 *a, u8 *src, u8 *src2, u8 *pkt, u8 *mtx, s32 p5, s32 p6) {
+s32 ef_screen_wave_build_packet_002B0F08(u8 *a, u8 *src, u8 *src2, u8 *pkt, u8 *mtx, s32 p5, s32 p6) {
     u8 *g = D_005770F0;
     u8 *base = src;
     u8 *q = pkt + 0x50;
@@ -4948,13 +4948,13 @@ s32 func_002B0F08(u8 *a, u8 *src, u8 *src2, u8 *pkt, u8 *mtx, s32 p5, s32 p6) {
     s32 i, j, k;
     u64 t;
 
-    ((void (*)(u8 *, u8 *, u8 *, s32, s32))func_002B0BC8)(a, src, src2, p5, p6);
+    ((void (*)(u8 *, u8 *, u8 *, s32, s32))ef_screen_wave_update_002B0BC8)(a, src, src2, p5, p6);
     for (i = 0x6DA; i >= 0; i--) {
-        func_002BE028(src + 0x10, mtx, src2);
+        mat_project_to_gs_xyzw_002BE028(src + 0x10, mtx, src2);
         src += 0x30;
         src2 += 0x10;
     }
-    t = ((u64)func_002E0F18(2, 1) & 0xFFFF) | 0x264120000UL;
+    t = ((u64)gs_get_buffer_address_002E0F18(2, 1) & 0xFFFF) | 0x264120000UL;
     *(u64 *)(pkt + 0x10) = 0x5000000000000001L;
     *(u64 *)(pkt + 0x18) = 0xEEEEEEEEEEUL;
     *(u64 *)(pkt + 0x20) = 0x30003;
@@ -4982,24 +4982,24 @@ s32 func_002B0F08(u8 *a, u8 *src, u8 *src2, u8 *pkt, u8 *mtx, s32 p5, s32 p6) {
     *(u64 *)(pkt + 8) = 0;
     j = (s32)(out - pkt);
     *(u64 *)pkt = j / 16 + 0x6FFFFFFF;
-    func_0031D4C8(0, 0);
+    sceGsSyncPath(0, 0);
     ((void (*)(s32))FlushCache)(0);
-    func_0031E940(D_00404BDC, (s32)pkt);
-    func_0031D4C8(0, 0);
-    ((void (*)(void))func_002B8AA0)();
+    sceDmaSend(D_00404BDC, (s32)pkt);
+    sceGsSyncPath(0, 0);
+    ((void (*)(void))gs_send_env_packet_002B8AA0)();
 }
 
-u8 *func_002B11C8(u8 *a, u8 *p) {
+u8 *ef_op_wait_resource_commands_002B11C8(u8 *a, u8 *p) {
     s32 k;
     s32 r;
     u8 *q;
     switch (*(s16 *)(p + 2)) {
     case 0:
-        func_0011FB80(*(s16 *)(p + 4));
+        chr_data_request_chr_read_0011FB80(*(s16 *)(p + 4));
         p += 6;
         break;
     case 1:
-        r = func_0011FD08(*(s16 *)(p + 4));
+        r = chr_data_check_read_sync_0011FD08(*(s16 *)(p + 4));
         if (r == 1) {
             a[0x210] = r;
         } else {
@@ -5007,33 +5007,33 @@ u8 *func_002B11C8(u8 *a, u8 *p) {
         }
         break;
     case 2:
-        ((void (*)(s32, s32))func_00107358)(*(s16 *)(p + 4), *(s16 *)(p + 6));
+        ((void (*)(s32, s32))chr_load_motion_group_thunk_00107358)(*(s16 *)(p + 4), *(s16 *)(p + 6));
         p += 8;
         break;
     case 3:
-        r = func_00107360(*(s16 *)(p + 4), *(s16 *)(p + 6));
+        r = chr_motion_group_status_00107360(*(s16 *)(p + 4), *(s16 *)(p + 6));
         if (r == 1) {
             a[0x210] = r;
         } else {
-            func_001073B8(*(s16 *)(p + 4), *(s16 *)(p + 6));
+            chr_mgrp_load_event_001073B8(*(s16 *)(p + 4), *(s16 *)(p + 6));
             p += 8;
         }
         break;
     case 4:
         k = *(s16 *)(p + 4);
         p += 6;
-        ((void (*)(s32))func_00104780)(k);
-        func_00298328(k);
+        ((void (*)(s32))Ch_Allocate)(k);
+        ef_chr_find_index_00298328(k);
         break;
     case 5:
         k = *(s16 *)(p + 4);
-        r = func_00298328(k);
+        r = ef_chr_find_index_00298328(k);
         if (r >= 0) {
             q = *(u8 **)(D_00453BB0 + r * 32);
             if (q != 0) {
-                func_00104E90(q);
-                func_001037F0(k, 1);
-                func_00107230(k, *(s16 *)(p + 6));
+                Ch_Dispose(q);
+                Ch_DataDispose(k, 1);
+                chr_mgrp_remove_event_00107230(k, *(s16 *)(p + 6));
             }
         }
         p += 8;
@@ -5042,122 +5042,122 @@ u8 *func_002B11C8(u8 *a, u8 *p) {
     return p;
 }
 
-u8 *func_002B1318(s32 a0, u8 *p) {
+u8 *u_file_tc(s32 a0, u8 *p) {
     char path[0x200];
     s32 w, h, sz, id, n2;
     s32 k, obj, n1, cnt, i, data, fd;
     if (*(s16 *)(p + 2) == 0) { id = *(s16 *)(p + 4);
-    i = func_00298328(id);
+    i = ef_chr_find_index_00298328(id);
     if (i >= 0 && (obj = *(s32 *)(D_00453BB0 + i * 32)) != 0) { n1 = *(s16 *)(p + 6);
     n2 = *(s16 *)(p + 8);
-    func_0034B160(D_004884D8, id);
-    cnt = func_00121008(obj);
-    if (cnt != n1) func_0034B160(D_00488518, cnt);
-    else func_0034B160(D_00488540, cnt);
+    scePrintf(D_004884D8, id);
+    cnt = chr_tex_get_count_c_00121008(obj);
+    if (cnt != n1) scePrintf(D_00488518, cnt);
+    else scePrintf(D_00488540, cnt);
     for (i = 0;
     i < cnt;
-    i++) { data = func_00121188(obj, i, &w, &h);
-    func_0034B160(D_00488560, i, w * h);
-    func_0033FF08((s32)path, D_00488590, id, i);
-    fd = func_0034D160((s32)path, 0x602);
-    if (fd >= 0) { func_0034DA10(fd, data, w * h);
-    func_0034D3E8(fd);
-    } } cnt = func_001210C8(obj);
-    if (cnt != n2) func_0034B160(D_004885C0, cnt);
-    else func_0034B160(D_004885E8, cnt);
+    i++) { data = chr_tex_get_animation_info_00121188(obj, i, &w, &h);
+    scePrintf(D_00488560, i, w * h);
+    sprintf((s32)path, D_00488590, id, i);
+    fd = sceOpen((s32)path, 0x602);
+    if (fd >= 0) { sceWrite(fd, data, w * h);
+    sceClose(fd);
+    } } cnt = chr_tex_get_count_8_001210C8(obj);
+    if (cnt != n2) scePrintf(D_004885C0, cnt);
+    else scePrintf(D_004885E8, cnt);
     for (i = 0;
     i < cnt;
-    i++) { data = func_00121330(obj, i, &sz);
-    func_0034B160(D_00488600, i, sz);
-    func_0033FF08((s32)path, D_00488628, id, i);
-    fd = func_0034D160((s32)path, 0x602);
-    if (fd >= 0) { func_0034DA10(fd, data, sz * 4);
-    func_0034D3E8(fd);
+    i++) { data = chr_tex_get_image_entry_00121330(obj, i, &sz);
+    scePrintf(D_00488600, i, sz);
+    sprintf((s32)path, D_00488628, id, i);
+    fd = sceOpen((s32)path, 0x602);
+    if (fd >= 0) { sceWrite(fd, data, sz * 4);
+    sceClose(fd);
     } } } p += 0xA;
     } return p;
 }
 
-void func_002B1588(void) {
-    D_003849C8 = ((s32 (*)(void))func_001D7178)();
+void ef_store_001D7178_002B1588(void) {
+    D_003849C8 = ((s32 (*)(void))btl_setup_temp_chr_slot_12_001D7178)();
 }
 
-s32 func_002B15B0(void) {
-    return func_001D7568() == 0;
+s32 ef_is_001D7568_zero_a_002B15B0(void) {
+    return btl_get_location_code_001D7568() == 0;
 }
 
-void func_002B15D0(void) {
+void ef_call_001D7278_global_002B15D0(void) {
     s32 old = D_004559BC;
     D_004559BC = 0;
-    ((u8 (*)())func_001D7278)(D_003849C8);
+    ((u8 (*)())btl_request_chr_action_37_001D7278)(D_003849C8);
     D_004559BC = old;
 }
 
 extern s32 D_003849CC;
-void func_00298738(s32, s32);
-s32 func_002B1618(s32 a) {
+void opus_change_chrhd_to_en(s32, s32);
+s32 ef_change_chr_to_en_002B1618(s32 a) {
     s32 save = D_004559BC;
     s32 obj;
     D_004559BC = 0;
-    obj = func_001D6460(a);
+    obj = get_low_byte_001D6460(a);
     obj = D_00459A00[obj];
-    D_003849CC = ((s32 (*)(s32))func_001D72A8)(a);
-    func_00298738(obj, D_003849CC);
+    D_003849CC = ((s32 (*)(s32))btl_start_dressphere_change_001D72A8)(a);
+    opus_change_chrhd_to_en(obj, D_003849CC);
     D_004559BC = save;
     return D_003849CC;
 }
 
-s32 func_002B1698(void) {
-    return func_001D7568() == 0;
+s32 ef_is_001D7568_zero_b_002B1698(void) {
+    return btl_get_location_code_001D7568() == 0;
 }
 
-void func_002B16B8(void) {
+void ef_replace_chr_13_002B16B8(void) {
     s32 save = D_004559BC;
     s32 r;
     s32 i;
     s32 *p;
     D_004559BC = 0;
-    func_001C5918(0xD);
-    r = func_001D6460(D_0058863C);
+    btl_chr_destroy_resources_001C5918(0xD);
+    r = get_low_byte_001D6460(D_0058863C);
     for (i = 15, p = &D_004559C0;
     i >= 0;
-    i--, p++) if (*p) func_00299C18(*p, 0xD, r);
-    func_0029A358(0xD, r);
+    i--, p++) if (*p) ef_task_replace_index_00299C18(*p, 0xD, r);
+    ef_status_replace_chr_0029A358(0xD, r);
     D_004559BC = save;
 }
 
-void func_002B1758(void) {
+void ef_call_001D7278_for_current_002B1758(void) {
     s32 s = D_004559BC;
-    s32 v = func_001D6460(D_0058863C);
+    s32 v = get_low_byte_001D6460(D_0058863C);
     D_004559BC = 0;
-    ((void (*)(s32))func_001D7278)(v);
+    ((void (*)(s32))btl_request_chr_action_37_001D7278)(v);
     D_004559BC = s;
 }
 
-void func_002B17A8(s32 arg0) {
-    func_001F4FB0(arg0, 1, 0x1D80000, 0x80000);
+void ef_wrap_001F4FB0_mode1_002B17A8(s32 arg0) {
+    btl_request_job_change_effect_001F4FB0(arg0, 1, 0x1D80000, 0x80000);
 }
 
-void func_002B17B8(s32 arg0) {
-    func_001F4FB0(arg0, 2, 0x1D00000, 0x100000);
+void ef_wrap_001F4FB0_mode2_002B17B8(s32 arg0) {
+    btl_request_job_change_effect_001F4FB0(arg0, 2, 0x1D00000, 0x100000);
 }
 
-s32 func_002B17C8(void) {
+s32 ef_is_load_idle_002B17C8(void) {
     s32 r = 1;
-    if (func_001F5078() == r) return 0;
-    if (func_001D7568()) r = 0;
+    if (btl_get_byte_36b017_001F5078() == r) return 0;
+    if (btl_get_location_code_001D7568()) r = 0;
     return r;
 }
 
-void func_002B1808(s32 arg0) {
-    func_001F5088(arg0);
-    func_002975A8();
+void ef_wrap_001F5088_then_ovl_free_002B1808(s32 arg0) {
+    btl_advance_action_state_6_to_f_001F5088(arg0);
+    op_ovl_effect_free();
 }
 
 extern u16 D_003848B8[][4];
 extern u16 D_00384938[];
 extern u16 D_00384940[][4];
 extern u16 D_003849C0[];
-s32 func_002B1828(s32 h) {
+s32 ef_get_ovl_category_002B1828(s32 h) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
@@ -5181,7 +5181,7 @@ extern u16 D_003848B8[][4];
 extern u16 D_00384938[];
 extern u16 D_00384940[][4];
 
-s32 func_002B1910(s32 h) {
+s32 ef_get_ovl_param_002B1910(s32 h) {
     s32 i;
     s32 k;
     u16 *t;
@@ -5212,78 +5212,78 @@ found:
     return 0;
 }
 
-s32 func_002B1828(s32);
+s32 ef_get_ovl_category_002B1828(s32);
 
-void func_002B19D8(void) {
-    s32 h = func_001D6568();
-    s32 r = func_002B1828(h);
+void ef_ovl_start_sound_002B19D8(void) {
+    s32 h = btl_get_value_36c400_001D6568();
+    s32 r = ef_get_ovl_category_002B1828(h);
     s32 v;
 
     if (r == 0) {
-        if (D_00566C98) func_003199A8(D_00566C98);
+        if (D_00566C98) tk_snd_stop_se_003199A8(D_00566C98);
         v = 0x8000002E;
-        if (func_002B1910(h) & 1) v = 0x8000003D;
-        ((s32 (*)(s32, s32, s32))func_00319558)(v, 0x40, 0x7F);
+        if (ef_get_ovl_param_002B1910(h) & 1) v = 0x8000003D;
+        ((s32 (*)(s32, s32, s32))tk_snd_play_se_vol_pan_00319558)(v, 0x40, 0x7F);
         D_00566C98 = v;
         D_00566C9C = 0;
     }
     if (r == 2) {
         if (D_00566C98) {
-            func_00319738(D_00566C98, 0x1E, 0);
+            tk_snd_call_2546c8_00319738(D_00566C98, 0x1E, 0);
             D_00566C9C = 1;
         }
     }
 }
 
-void func_002B1AA8(void) {
-    func_00319738(D_00566C98, 0x1E, 0);
+void ef_ovl_fade_sound_002B1AA8(void) {
+    tk_snd_call_2546c8_00319738(D_00566C98, 0x1E, 0);
 }
 
-void func_002B1AC0(s32 a0) {
+void ef_ovl_start_sound_b_002B1AC0(s32 a0) {
     s32 v;
-    if (D_00566C98) func_003199A8(D_00566C98);
+    if (D_00566C98) tk_snd_stop_se_003199A8(D_00566C98);
     v = 0x8000002F;
-    if (func_002B1910(func_001D91C0(a0, 2)) & 1) v = 0x80000040;
-    ((s32 (*)(s32, s32, s32))func_00319558)(v, 0x40, 0x7F);
+    if (ef_get_ovl_param_002B1910(btl_get_job_table_entry_a_001D91C0(a0, 2)) & 1) v = 0x80000040;
+    ((s32 (*)(s32, s32, s32))tk_snd_play_se_vol_pan_00319558)(v, 0x40, 0x7F);
     D_00566C98 = v;
     D_00566C9C = 0;
 }
 
-void func_002B1B48(void) {
+void stub_002B1B48(void) {
 }
 
-void func_002B1B50(void) {
+void stub_002B1B50(void) {
 }
 
-s32 func_002B1B58(void) {
+s32 return_zero_002B1B58(void) {
     return 0;
 }
 
-s32 func_002B1B60(void) {
+s32 return_zero_002B1B60(void) {
     return 0;
 }
 
-void func_002B1B68(u8 *a, s32 b, s32 c) {
+void stub_002B1B68(u8 *a, s32 b, s32 c) {
 }
 
-u8 *func_002B1B70(u8 *a0, u8 *p) {
+u8 *ef_op_chr_call_002FE940_002B1B70(u8 *a0, u8 *p) {
     u8 *q = *(u8 **)(a0 + 0x220);
     if (!*(s16 *)(p + 2)) { p += 4;
-    func_002FE940(D_00459A00[q[0x18]]);
+    dng_apply_next_damage_002FE940(D_00459A00[q[0x18]]);
     } return p;
 }
 
 extern u8 D_00405240[];
 extern void (*D_003849D0[])(u8 *, u8 *);
-s32 func_00294270();
+s32 ef_task_check_visible_00294270();
 
 static inline void copy64_002B1BC0(void *d, void *s) {
     __asm__ volatile("lq $2, 0x0(%1)\n\tlq $3, 0x10(%1)\n\tlq $4, 0x20(%1)\n\tlq $5, 0x30(%1)\n\tsq $2, 0x0(%0)\n\tsq $3, 0x10(%0)\n\tsq $4, 0x20(%0)\n\tsq $5, 0x30(%0)" : : "r"(d), "r"(s) : "$2", "$3", "$4", "$5");
 }
 
-void func_002B1BC0(s32 a0) {
+void ef_system_draw_002B1BC0(s32 a0) {
     u16 i = a0;
-    u8 *w = (u8 *)func_002BB5F8(0x400);
+    u8 *w = (u8 *)op_spr_alloc(0x400);
     u8 *o = ((u8 **)&D_004559C0)[i];
     u8 *tbl = *(u8 **)(o + 0x20);
     s16 *list;
@@ -5291,12 +5291,12 @@ void func_002B1BC0(s32 a0) {
     u8 *p;
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(w + 0x210) : "memory");
     p = D_005892A0;
-    if ((p[0] & p[1]) || !func_0011D4C8()) {
+    if ((p[0] & p[1]) || !sys_get_frame_step_count_0011D4C8()) {
         *(s16 *)(w + 0x212) = 1;
     } else {
         *(s16 *)(w + 0x212) = 0;
     }
-    if (func_001BEAD8()) w[0x21E] = 1;
+    if (btl_has_chr_memory_001BEAD8()) w[0x21E] = 1;
     *(s32 *)(w + 0x22C) = D_00588644;
     copy64_002B1BC0(w + 0x280, D_004051C0);
     copy64_002B1BC0(w + 0x2C0, D_00405200);
@@ -5307,7 +5307,7 @@ void func_002B1BC0(s32 a0) {
         s32 t;
         *(s16 *)(w + 0x214) = n;
         *(u8 **)(w + 0x220) = e;
-        if (*(s32 *)(w + 0x22C)) func_00294270(w, o, e);
+        if (*(s32 *)(w + 0x22C)) ef_task_check_visible_00294270(w, o, e);
         if (e[0x19] & 0x80) copy64_002B1BC0(w + 0x2C0, D_00405240);
         c = e[0xBB];
         if (c & 0x80) {
@@ -5324,14 +5324,14 @@ void func_002B1BC0(s32 a0) {
         *(s16 *)(w + 0x218) += 1;
         if (e[0x19] & 0x80) copy64_002B1BC0(w + 0x2C0, D_00405200);
     }
-    func_002BB730(0x400);
+    op_spr_free(0x400);
 }
 
 extern u8 D_00459DC0[];
 
 typedef union { s32 w; s16 h; } UU_002B1E28;
 
-void func_002B1E28(u8 *e, u8 *w) {
+void ef_sprite_draw_002B1E28(u8 *e, u8 *w) {
     u8 *o = *(u8 **)(e + 0x220);
     f32 f;
     f32 rot;
@@ -5369,15 +5369,15 @@ void func_002B1E28(u8 *e, u8 *w) {
     m = e + 0x80;
     *(u16 *)(e + 2) = *(u16 *)(o + 0xC0);
     *(s32 *)(e + 8) = *(s32 *)(o + 0xD0);
-    func_002BDF08(m, f * (1.0f / 4096.0f));
+    mat_scale_uniform_002BDF08(m, f * (1.0f / 4096.0f));
     if (*(s8 *)(s + 2)) {
-        func_002BD9A0(m, m, o + 0x30);
+        mat_rotate_zyx_002BD9A0(m, m, o + 0x30);
     } else if (rot != 0.0f) {
-        func_002BD8B8(m, m, rot);
+        mat_rotate_z_002BD8B8(m, m, rot);
     }
     __asm__ volatile("lq $2, 0x90(%1)\n\tsq $2, 0x40(%0)" : : "r"(e), "r"(o) : "$2", "memory");
-    r = func_002A7010(e, o);
-    func_002BDFB8((s32)(e + 0xB0), (void *)r, (s32)(e + 0x40));
+    r = ef_task_get_parent_matrix_002A7010(e, o);
+    mat_apply_vec_002BDFB8((s32)(e + 0xB0), (void *)r, (s32)(e + 0x40));
     if (*(u16 *)(o + 0xC0) & 0x100) {
         *(f32 *)(e + 0xB0) += *(f32 *)(o + 0x30) * 0.0625f;
         *(f32 *)(e + 0xB4) += *(f32 *)(o + 0x34) * 0.0625f;
@@ -5385,15 +5385,15 @@ void func_002B1E28(u8 *e, u8 *w) {
     }
     s3 = e + 0xC0;
     m = e + 0x80;
-    func_002BDDB8(s3, e + 0x2C0, m);
+    mat_mul_002BDDB8(s3, e + 0x2C0, m);
     *(u8 **)(e + 0x10) = s3;
     *(s32 *)(e + 0x14) = *(s32 *)(w + 0x54);
     if (*(s16 *)(o + 0xC6)) {
         s = e + 0x100;
         *(u8 **)(e + 0x1C) = s;
-        func_002BDF68(s, m);
+        mat_copy_002BDF68(s, m);
         *(f32 *)(e + 0x138) += *(s16 *)(o + 0xC6) * 0.0625f;
-        func_002BDDB8(s, e + 0x2C0, s);
+        mat_mul_002BDDB8(s, e + 0x2C0, s);
     } else {
         *(s32 *)(e + 0x1C) = 0;
     }
@@ -5411,7 +5411,7 @@ void func_002B1E28(u8 *e, u8 *w) {
                 } else if (*(u16 *)(o + 0xC0) & 0x8000) {
                     goto zero;
                 } else {
-                    func_002949E0(w, *(s16 *)(e + 0x214));
+                    ef_task_list_remove_002949E0(w, *(s16 *)(e + 0x214));
                     --*(u16 *)(e + 0x218);
                     *(u16 *)(o + 0xB0) |= 0x8000;
                     return;
@@ -5426,7 +5426,7 @@ void func_002B1E28(u8 *e, u8 *w) {
         }
     }
     if (!(D_00459DC0[o[0x18]] & o[0xB3])) {
-        *(s32 *)(w + 0x54) = ((s32 (*)(s32, u8 *))func_002DC4F0)(*(s32 *)(o + 0xE8), e);
+        *(s32 *)(w + 0x54) = ((s32 (*)(s32, u8 *))oef_draw_model_002DC4F0)(*(s32 *)(o + 0xE8), e);
     }
 }
 
@@ -5437,7 +5437,7 @@ typedef union { volatile s32 w; f32 f; } Un002B21B8;
 typedef union { s32 w; s16 h; u8 b; f32 f; u8 *p; } Uw002B21B8;
 typedef struct { f32 x, y, z, w; } Pt002B21B8;
 
-void func_002B21B8(u8 *w, u8 *o) {
+void ef_trail_draw_a_002B21B8(u8 *w, u8 *o) {
     u8 *e = *(u8 **)(w + 0x220);
     u8 *q;
     u8 *d;
@@ -5526,8 +5526,8 @@ void func_002B21B8(u8 *w, u8 *o) {
     {
         w2 = w;
         t = 0.0f;
-        mat = func_002A7010(w, e);
-        ((void (*)(u8 *, s32))func_002BDF68)(w + 0x40, mat);
+        mat = ef_task_get_parent_matrix_002A7010(w, e);
+        ((void (*)(u8 *, s32))mat_copy_002BDF68)(w + 0x40, mat);
         i = 0;
         k = 0;
         /* Steering: volatile keeps the next two stores in source order. */
@@ -5588,15 +5588,15 @@ void func_002B21B8(u8 *w, u8 *o) {
                         ".set reorder"
                         : "=&r"(r) : "r"(a), "r"(b), "f"(t), "r"(w), "r"(scr) : "memory");
                     p100 = w + 0x100;
-                    func_002BDF08(p100, tr->t * (1.0f / 4096.0f));
+                    mat_scale_uniform_002BDF08(p100, tr->t * (1.0f / 4096.0f));
                     p2C0 = w + 0x2C0;
-                    ((void (*)(u8 *, s32, u8 *))func_002BDFB8)(w + 0x130, mat, w + 0xF0);
-                    func_002BDDB8(w + 0x80, p2C0, p100);
+                    ((void (*)(u8 *, s32, u8 *))mat_apply_vec_002BDFB8)(w + 0x130, mat, w + 0xF0);
+                    mat_mul_002BDDB8(w + 0x80, p2C0, p100);
                     if (*(s16 *)(e + 0xC6)) {
                         ((Uw002B21B8 *)(w + 0x1C))->p = p100;
                         y = *(s16 *)(e + 0xC6);
                         *(f32 *)(w + 0x138) += y * 0.0625f;
-                        func_002BDDB8(p100, p2C0, p100);
+                        mat_mul_002BDDB8(p100, p2C0, p100);
                     } else {
                         ((Uw002B21B8 *)(w + 0x1C))->w = 0;
                     }
@@ -5618,7 +5618,7 @@ void func_002B21B8(u8 *w, u8 *o) {
                         "sqc2 $vf28, 0x10(%1)"
                         : "=r"(c) : "r"(tr), "r"(w2), "0"(c) : "memory");
                     len = 0; /* steering: dead store, only lengthens the life of len */
-                    tag = ((s32 (*)(s32, u8 *))func_002DC4F0)(ent, w2);
+                    tag = ((s32 (*)(s32, u8 *))oef_draw_model_002DC4F0)(ent, w2);
                     t += step;
                     i++;
                     ofs = (s32)*(f32 *)(e + 0x38);
@@ -5682,7 +5682,7 @@ static inline void Vu0Pull002B2688(Pt002B2688 *p, u8 *g, f32 len, f32 t, f32 y) 
         : : "r"(p), "r"(g), "f"(len), "f"(t), "f"(y) : "$2", "$f12");
 }
 
-void func_002B2688(u8 *w, u8 *o) {
+void ef_trail_draw_b_002B2688(u8 *w, u8 *o) {
     u8 *e = *(u8 **)(w + 0x220);
     u8 *q;
     u8 *d;
@@ -5707,18 +5707,18 @@ void func_002B2688(u8 *w, u8 *o) {
     f32 rate;
 
     if (D_00459DC0[e[0x18]] & e[0xB3]) return;
-    q = func_00294A40(o, e, *(s16 *)(e + 0xA8));
+    q = ef_task_find_by_id_00294A40(o, e, *(s16 *)(e + 0xA8));
     y = *(s16 *)(e + 0xAA);
     d = *(u8 **)(e + 0xBC);
     if (10000.0f <= y) y = 65536.0f;
-    else y = func_001C68C0(e[0x18]) + y * 0.0625f;
+    else y = btl_chr_get_ground_height_001C68C0(e[0x18]) + y * 0.0625f;
     fr = (Pt002B2688 *)(d + 0x10);
     p = (Pt002B2688 *)(d + *(u16 *)(d + 4) * 32);
     step = *(f32 *)(e + 0x4C) / *(u16 *)(d + 4) * 0.0625f;
     t = 0.0f;
     n = *(u16 *)(d + 6);
     p40 = w + 0x40;
-    func_002BE1C0(p40, 1.0f / 256.0f, q + 0x40);
+    vec3_scale_002BE1C0(p40, 1.0f / 256.0f, q + 0x40);
     ((Un002B2688 *)(w + 0x50))->w = 0;
     ofs = (n % *(u16 *)(d + 4)) * 16;
     __asm__ volatile("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r"(p), "r"((u8 *)fr + ofs) : "$2");
@@ -5805,8 +5805,8 @@ void func_002B2688(u8 *w, u8 *o) {
     {
         w2 = w;
         t = 0.0f;
-        mat = func_002A7010(w, e);
-        ((void (*)(u8 *, s32))func_002BDF68)(p40, mat);
+        mat = ef_task_get_parent_matrix_002A7010(w, e);
+        ((void (*)(u8 *, s32))mat_copy_002BDF68)(p40, mat);
         i = 0;
         k = 0;
         ((Uw002B2688 *)(w + 0x18))->b = 0;
@@ -5868,17 +5868,17 @@ void func_002B2688(u8 *w, u8 *o) {
                         ".set reorder"
                         : "=r"(r) : "r"(a), "r"(b), "f"(t), "r"(w), "0"(r) : "memory");
                     p100 = w + 0x100;
-                    func_002BDF08(p100, tr->t * (1.0f / 4096.0f));
+                    mat_scale_uniform_002BDF08(p100, tr->t * (1.0f / 4096.0f));
                     len = (s32)(w + 0x2C0);
-                    ((void (*)(u8 *, s32, u8 *))func_002BDFB8)(w + 0x130, mat, w + 0xF0);
-                    func_002BDDB8(w + 0x80, (u8 *)len, p100);
+                    ((void (*)(u8 *, s32, u8 *))mat_apply_vec_002BDFB8)(w + 0x130, mat, w + 0xF0);
+                    mat_mul_002BDDB8(w + 0x80, (u8 *)len, p100);
                     /* Steering, no code: one more use of len gives it $20 and e $21. */
                     __asm__("" : : "r"(len));
                     if (*(s16 *)(e + 0xC6)) {
                         ((Uw002B2688 *)(w + 0x1C))->p = p100;
                         y = *(s16 *)(e + 0xC6);
                         *(f32 *)(w + 0x138) += y * 0.0625f;
-                        func_002BDDB8(p100, (u8 *)len, p100);
+                        mat_mul_002BDDB8(p100, (u8 *)len, p100);
                     } else {
                         ((Uw002B2688 *)(w + 0x1C))->w = 0;
                     }
@@ -5899,7 +5899,7 @@ void func_002B2688(u8 *w, u8 *o) {
                         "sw %0, 0x4(%2)\n\t"
                         "sqc2 $vf28, 0x10(%1)"
                         : "=r"(c) : "r"(tr), "r"(w2), "0"(c) : "memory");
-                    tag = ((s32 (*)(s32, u8 *))func_002DC4F0)(ent, w2);
+                    tag = ((s32 (*)(s32, u8 *))oef_draw_model_002DC4F0)(ent, w2);
                     t += step;
                     i++;
                     ofs = (s32)*(f32 *)(q + 0x38);

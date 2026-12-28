@@ -1,38 +1,38 @@
 
-s32 func_001A4520(void) {
-    s32 r = func_0019F180(0x140, (s32)D_00481388, 0x1c);
-    func_001A4588(r);
+s32 rcbg_model_create_001A4520(void) {
+    s32 r = rc_malloc_0019F180(0x140, (s32)D_00481388, 0x1c);
+    rcbg_model_init_001A4588(r);
     return r;
 }
 
-void func_001A4560(s32 arg0) {
-    func_001A4618(arg0);
-    func_0019F1F8(arg0);
+void rcbg_model_delete_001A4560(s32 arg0) {
+    rcbg_model_free_data_001A4618(arg0);
+    rc_free_0019F1F8(arg0);
 }
 
-void func_001A4CF0();
+void rcbg_model_draw_001A4CF0();
 void D_001A4CE8(void);
 
 typedef struct { s32 flags; void (*f4)(s32); void (*f8)(void); void (*fC)(void); s32 x10; s32 x14; u8 pad18[8]; u8 x20[0x70]; u8 x90[0x20]; f32 xB0; f32 xB4; f32 xB8; f32 xBC; u8 xC0[0x40]; u8 x100[0x40]; } Obj_001A4588;
 
-void func_001A4588(s32 arg0) {
+void rcbg_model_init_001A4588(s32 arg0) {
     Obj_001A4588 *o = (Obj_001A4588 *)arg0;
     o->x10 = 0;
     o->x14 = 0;
     o->flags = 0x20001;
-    o->f4 = func_001A4560;
+    o->f4 = rcbg_model_delete_001A4560;
     o->f8 = D_001A4CE8;
-    o->fC = func_001A4CF0;
-    func_0033EBE0((s32)o->x20, 0, 0x70);
-    func_0019E8C8((s32)o->x90);
+    o->fC = rcbg_model_draw_001A4CF0;
+    memset_lib((s32)o->x20, 0, 0x70);
+    bbox_init_empty_0019E8C8((s32)o->x90);
     o->xB0 = o->xB4 = o->xB8 = o->xBC = 0.0f;
-    func_00320500(o->xC0);
-    func_00320500(o->x100);
+    sceVu0UnitMatrix(o->xC0);
+    sceVu0UnitMatrix(o->x100);
 }
 
-void func_001A4618(s32 arg0) {
+void rcbg_model_free_data_001A4618(s32 arg0) {
     s32 *p = (s32 *)arg0;
-    if (p[5]) { func_0019F1F8(p[5]);
+    if (p[5]) { rc_free_0019F1F8(p[5]);
     p[5] = 0;
     };
 }
@@ -62,7 +62,7 @@ static inline void init_001A4650(u8 *obj, P_001A4650 *p, u8 *tbl, s32 tex) {
     s->x30 = D_00366650;
 }
 
-void func_001A4650(u8 *obj, H_001A4650 *hd) {
+void rcbg_model_alloc_prims_001A4650(u8 *obj, H_001A4650 *hd) {
     s32 i;
     E_001A4650 *e;
     s32 total = 0;
@@ -89,8 +89,8 @@ void func_001A4650(u8 *obj, H_001A4650 *hd) {
     if (b & 0xF) b = (b & ~0xF) + 0x10;
     hl = a + 0x20;
     len = size + b + hl;
-    q = (u8 *)func_0019F180(len, (s32)D_00481388, 0x63);
-    func_0033EBE0((s32)q, 0, len);
+    q = (u8 *)rc_malloc_0019F180(len, (s32)D_00481388, 0x63);
+    memset_lib((s32)q, 0, len);
     p = (P_001A4650 *)q;
     ofs = size + 0x20;
     p->x4 = 0x20;
@@ -136,9 +136,9 @@ typedef struct {
 static inline void Vu0Ftoi_001A4910(s32 *d, f32 *s) {
     __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\t.word 0x4BFFF97C /* vftoi0.xyzw $vf31, $vf31 */\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
 }
-void func_001A4650();
-f32 func_0019EA10(u8 *);
-void func_001A4910(u8 *obj, s32 type, s32 num, s32 w, s32 h) {
+void rcbg_model_alloc_prims_001A4650();
+f32 bbox_max_abs_extent_scaled_0019EA10(u8 *);
+void rcbg_model_alloc_one_group_001A4910(u8 *obj, s32 type, s32 num, s32 w, s32 h) {
     E_001A4910 e;
     H_001A4910 hd;
     e.type = type;
@@ -148,9 +148,9 @@ void func_001A4910(u8 *obj, s32 type, s32 num, s32 w, s32 h) {
     hd.e = &e;
     e.num = num;
     e.x8 = 0;
-    ((void (*)(u8 *, H_001A4910 *))func_001A4650)(obj, &hd);
+    ((void (*)(u8 *, H_001A4910 *))rcbg_model_alloc_prims_001A4650)(obj, &hd);
 }
-void func_001A4950(u8 *obj, s32 n, f32 size) {
+void rcbg_model_make_grid_001A4950(u8 *obj, s32 n, f32 size) {
     f32 half = size * 0.5f;
     s32 i, j;
     Vtx_001A4910 *v;
@@ -161,8 +161,8 @@ void func_001A4950(u8 *obj, s32 n, f32 size) {
     f32 inv;
     f32 p[4] __attribute__((aligned(16)));
     s32 q[4] __attribute__((aligned(16)));
-    func_001A4910(obj, 6, n * n, (n + 1) * (n + 1), 0);
-    v = (Vtx_001A4910 *)func_001A4E88(obj, 0);
+    rcbg_model_alloc_one_group_001A4910(obj, 6, n * n, (n + 1) * (n + 1), 0);
+    v = (Vtx_001A4910 *)rcbg_model_get_group_verts_001A4E88(obj, 0);
     for (i = 0; i < n; i++) {
         for (j = 0; j < n; j++) {
             v->c0[0] = 0x80;
@@ -200,7 +200,7 @@ void func_001A4950(u8 *obj, s32 n, f32 size) {
     box[0] = box[2] = -half;
     box[4] = box[6] = half;
     box[1] = box[5] = 0.0f;
-    r = func_0019EA10(obj + 0x90);
+    r = bbox_max_abs_extent_scaled_0019EA10(obj + 0x90);
     m = *(u8 **)(obj + 0x14);
     inv = 1.0f / r;
     out = (s16 *)(m + *(s32 *)(m + 8));
@@ -217,14 +217,14 @@ void func_001A4950(u8 *obj, s32 n, f32 size) {
             out += 3;
         }
     }
-    func_001A4C00(obj, r);
+    rcbg_model_set_scale_001A4C00(obj, r);
 }
 
-void func_001A4BF8(void *arg0, s32 arg1) {
+void rcbg_model_set_data_001A4BF8(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0x14) = arg1;
 }
 
-void func_001A4C00(u8 *arg0, f32 arg1) {
+void rcbg_model_set_scale_001A4C00(u8 *arg0, f32 arg1) {
     arg1 *= 10.0f;
-    func_0019E818(arg0 + 0xC0, arg1, arg1, arg1);
+    mat_make_scale_0019E818(arg0 + 0xC0, arg1, arg1, arg1);
 }

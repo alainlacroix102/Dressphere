@@ -1,5 +1,5 @@
 
-void func_0016CF00(s32 dst, s32 src, s32 x0, s32 y0, s32 w, s32 h, s32 bw, s32 a7, s32 a8, s32 a9, s32 a10) {
+void movie_str_build_image_packet_0016CF00(s32 dst, s32 src, s32 x0, s32 y0, s32 w, s32 h, s32 bw, s32 a7, s32 a8, s32 a9, s32 a10) {
     s32 p;
     s32 q;
     s32 x;
@@ -20,7 +20,7 @@ void func_0016CF00(s32 dst, s32 src, s32 x0, s32 y0, s32 w, s32 h, s32 bw, s32 a
     size = 0x200;
     if (a9 == 0) size = 0x400;
     if (a10 == 0) {
-        func_00175ECC(src, w * h);
+        image_pack_rgba32_to_rgb24_00175ECC(src, w * h);
         size = 0x300;
     }
     /* steering only, emits nothing: instruction order of n and tbw below */
@@ -34,14 +34,14 @@ void func_0016CF00(s32 dst, s32 src, s32 x0, s32 y0, s32 w, s32 h, s32 bw, s32 a
         psm = 2;
     }
     p = dst | 0x20000000;
-    func_0016D208((u64 *)p, 0, 0, 0, 1, 0, 3);
+    dma_set_source_chain_tag_0016D208((u64 *)p, 0, 0, 0, 1, 0, 3);
     p += 0x10;
     yy = y0;
-    func_0016D258((u32 *)p, 0xE, 1, 0, 0, 0, 0, 2);
+    gif_set_tag_0016D258((u32 *)p, 0xE, 1, 0, 0, 0, 0, 2);
     p += 0x10;
-    func_0016D2D8(p, a7, tbw, psm, a10);
+    gs_set_bitbltbuf_0016D2D8(p, a7, tbw, psm, a10);
     p += 0x10;
-    func_0016D348(p, 0x10, 0x10);
+    gs_set_trxreg_0016D348(p, 0x10, 0x10);
     p += 0x10;
     j = 0;
     if (hn > 0) {
@@ -50,18 +50,18 @@ void func_0016CF00(s32 dst, s32 src, s32 x0, s32 y0, s32 w, s32 h, s32 bw, s32 a
             for (i = 0; i < wn;) {
                 last = 0;
                 if (j == hn - 1) last = i == wn - 1;
-                func_0016D208((u64 *)p, 0, 0, 0, 1, 0, 4);
+                dma_set_source_chain_tag_0016D208((u64 *)p, 0, 0, 0, 1, 0, 4);
                 p = q + 0x50;
-                func_0016D258((u32 *)q, 0xE, 1, 0, 0, 0, 0, 2);
+                gif_set_tag_0016D258((u32 *)q, 0xE, 1, 0, 0, 0, 0, 2);
                 x = i * 16;
                 i++;
-                func_0016D328(q + 0x10, 0, x0 + x, yy + j * 16);
-                func_0016D360(q + 0x20, 0);
-                func_0016D258((u32 *)(q + 0x30), 0, 0, 2, 0, 0, last, n);
-                ret = ((s32 (*)(u64 *, u32, u32, u32, u32, u32, u32))func_0016D208)((u64 *)(q + 0x40), 0, src, 0, 3, 0, n);
+                gs_set_trxpos_0016D328(q + 0x10, 0, x0 + x, yy + j * 16);
+                gs_set_trxdir_0016D360(q + 0x20, 0);
+                gif_set_tag_0016D258((u32 *)(q + 0x30), 0, 0, 2, 0, 0, last, n);
+                ret = ((s32 (*)(u64 *, u32, u32, u32, u32, u32, u32))dma_set_source_chain_tag_0016D208)((u64 *)(q + 0x40), 0, src, 0, 3, 0, n);
                 src += size;
                 /* steering only, emits nothing: q's increment after the call and the register order
-                   (as in func_0016D3A0); slot keeps an unused spill slot of the original frame */
+                   (as in movie_str_build_frame_packet_0016D3A0); slot keeps an unused spill slot of the original frame */
                 __asm__("" : "=r"(q), "=r"(last) : "0"(q), "r"(ret), "r"(j), "g"(slot));
                 q += 0x60;
             }
@@ -69,15 +69,15 @@ void func_0016CF00(s32 dst, s32 src, s32 x0, s32 y0, s32 w, s32 h, s32 bw, s32 a
             j++;
         } while (j < hn);
     }
-    func_0016D208((u64 *)p, 0, 0, 0, 7, 0, 0);
+    dma_set_source_chain_tag_0016D208((u64 *)p, 0, 0, 0, 7, 0, 0);
     FlushCache(0);
 }
 
-void func_0016D208(u64 *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
+void dma_set_source_chain_tag_0016D208(u64 *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
     *p = ((u64)a << 63) | ((u64)(b & ~0xF) << 32) | ((u64)c << 31) | ((u64)d << 28) | ((u64)e << 26) | ((u64)f);
 }
 
-void func_0016D258(u32 *p, u64 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
+void gif_set_tag_0016D258(u32 *p, u64 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     s32 x, y;
     x = (e << 14) | (b << 28);
     y = (c << 26) | (d << 15);
@@ -87,7 +87,7 @@ void func_0016D258(u32 *p, u64 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     p[3] = a >> 32;
 }
 
-void func_0016D2A8(s32 *p, s32 a, u64 x) {
+void gs_set_ad_reg_0016D2A8(s32 *p, s32 a, u64 x) {
     p[2] = a;
     p[3] = 0;
     p[1] = (s64)x >> 32;
@@ -96,7 +96,7 @@ void func_0016D2A8(s32 *p, s32 a, u64 x) {
 
 extern void t_0016D2A8(s32, s32, u64) __asm__("func_0016D2A8");
 
-void func_0016D2D8(s32 a, s32 b0, s32 c0, s32 d0, s32 e) {
+void gs_set_bitbltbuf_0016D2D8(s32 a, s32 b0, s32 c0, s32 d0, s32 e) {
     u32 b = b0, c = c0, d = d0;
     u64 v;
     if (e == 0) {
@@ -113,25 +113,25 @@ void func_0016D2D8(s32 a, s32 b0, s32 c0, s32 d0, s32 e) {
     t_0016D2A8(a, 0x50, v);
 }
 
-void func_0016D328(s32 arg0, u64 arg1, u64 arg2, u64 arg3) {
-    func_0016D2A8(arg0, 0x51, (arg1 << 59) | (arg3 << 48) | (arg2 << 32));
+void gs_set_trxpos_0016D328(s32 arg0, u64 arg1, u64 arg2, u64 arg3) {
+    gs_set_ad_reg_0016D2A8(arg0, 0x51, (arg1 << 59) | (arg3 << 48) | (arg2 << 32));
 }
 
-void func_0016D348(s32 arg0, u32 arg1, u32 arg2) {
-    func_0016D2A8(arg0, 0x52, ((u64)arg2 << 32) | arg1);
+void gs_set_trxreg_0016D348(s32 arg0, u32 arg1, u32 arg2) {
+    gs_set_ad_reg_0016D2A8(arg0, 0x52, ((u64)arg2 << 32) | arg1);
 }
 
-void func_0016D360(s32 arg0, u32 arg1) {
-    func_0016D2A8(arg0, 0x53, arg1);
+void gs_set_trxdir_0016D360(s32 arg0, u32 arg1) {
+    gs_set_ad_reg_0016D2A8(arg0, 0x53, arg1);
 }
 
-void func_0016D370(s32 arg0) {
+void dma_gif_kick_chain_0016D370(s32 arg0) {
     *(volatile s32 *)0x1000A030 = arg0;
     *(volatile s32 *)0x1000A020 = 0;
     *(volatile s32 *)0x1000A000 = 0x105;
 }
 
-void func_0016D3A0(s32 dst, s32 src, s32 stride, s32 w, s32 h, s32 a5, s32 a6, s32 a7, s32 y) {
+void movie_str_build_frame_packet_0016D3A0(s32 dst, s32 src, s32 stride, s32 w, s32 h, s32 a5, s32 a6, s32 a7, s32 y) {
     s32 p;
     s32 q;
     s32 ret;
@@ -150,13 +150,13 @@ void func_0016D3A0(s32 dst, s32 src, s32 stride, s32 w, s32 h, s32 a5, s32 a6, s
     p = dst | 0x20000000;
     n = 0x20;
     if (a6 == 0) n = 0x40;
-    func_0016D208((u64 *)p, 0, 0, 0, 1, 0, 3);
+    dma_set_source_chain_tag_0016D208((u64 *)p, 0, 0, 0, 1, 0, 3);
     p += 0x10;
-    func_0016D258((u32 *)p, 0xE, 1, 0, 0, 0, 0, 2);
+    gif_set_tag_0016D258((u32 *)p, 0xE, 1, 0, 0, 0, 0, 2);
     p += 0x10;
-    func_0016D2D8(p, a5, tbw, a6, a7);
+    gs_set_bitbltbuf_0016D2D8(p, a5, tbw, a6, a7);
     p += 0x10;
-    func_0016D348(p, 0x10, 0x10);
+    gs_set_trxreg_0016D348(p, 0x10, 0x10);
     p += 0x10;
     j = 0;
     if (h > 0) {
@@ -165,15 +165,15 @@ void func_0016D3A0(s32 dst, s32 src, s32 stride, s32 w, s32 h, s32 a5, s32 a6, s
             for (i = 0; i < wn;) {
                 last = 0;
                 if (j == h - 1) last = i == wn - 1;
-                func_0016D208((u64 *)p, 0, 0, 0, 1, 0, 4);
+                dma_set_source_chain_tag_0016D208((u64 *)p, 0, 0, 0, 1, 0, 4);
                 p = q + 0x50;
-                func_0016D258((u32 *)q, 0xE, 1, 0, 0, 0, 0, 2);
+                gif_set_tag_0016D258((u32 *)q, 0xE, 1, 0, 0, 0, 0, 2);
                 x = i * 16;
                 i++;
-                ((s32 (*)(s32, u64, u32, u64))func_0016D328)(q + 0x10, 0, x, y + j * 16);
-                func_0016D360(q + 0x20, 0);
-                func_0016D258((u32 *)(q + 0x30), 0, 0, 2, 0, 0, last, n);
-                ret = ((s32 (*)(u64 *, u32, u32, u32, u32, u32, u32))func_0016D208)((u64 *)(q + 0x40), 0, src, 0, 3, 0, n);
+                ((s32 (*)(s32, u64, u32, u64))gs_set_trxpos_0016D328)(q + 0x10, 0, x, y + j * 16);
+                gs_set_trxdir_0016D360(q + 0x20, 0);
+                gif_set_tag_0016D258((u32 *)(q + 0x30), 0, 0, 2, 0, 0, last, n);
+                ret = ((s32 (*)(u64 *, u32, u32, u32, u32, u32, u32))dma_set_source_chain_tag_0016D208)((u64 *)(q + 0x40), 0, src, 0, 3, 0, n);
                 src += stride;
                 /* steering only, emits nothing: keeps q's increment after the call and the
                    register order of j and last, as in the original */
@@ -183,10 +183,10 @@ void func_0016D3A0(s32 dst, s32 src, s32 stride, s32 w, s32 h, s32 a5, s32 a6, s
             j++;
         } while (j < h);
     }
-    ((s32 (*)(s32, s32, s32, s32, s32, s32, s32))func_0016D208)(p, 0, 0, 0, 7, 0, 0);
+    ((s32 (*)(s32, s32, s32, s32, s32, s32, s32))dma_set_source_chain_tag_0016D208)(p, 0, 0, 0, 7, 0, 0);
 }
 
-void func_0016D630(u32 a, u32 b, s32 c) {
+void dma_build_ref_tags_0016D630(u32 a, u32 b, s32 c) {
     s32 n = c;
     u64 *p = (u64 *)(a | 0x20000000);
     u32 addr = b;
@@ -201,7 +201,7 @@ void func_0016D630(u32 a, u32 b, s32 c) {
     }
 }
 
-s32 func_0016D6B8(u32 *a, u32 *b, u64 c, u64 d, s32 w, s32 h, s32 e, s32 f) {
+s32 gs_build_texture_upload_packet_0016D6B8(u32 *a, u32 *b, u64 c, u64 d, s32 w, s32 h, s32 e, s32 f) {
     s32 q = (w * h) / 16;
     e = (e + 63) / 64;
     a[0] = 0x10000006;
@@ -212,16 +212,16 @@ s32 func_0016D6B8(u32 *a, u32 *b, u64 c, u64 d, s32 w, s32 h, s32 e, s32 f) {
     a[4] = 0;
     a[5] = 0;
     a[6] = 0;
-    func_0016D258((s32)(a + 8), 0xE, 1, 0, 0, 0, 1, 4);
-    func_0016D2D8((s32)(a + 12), f, e, 0x13, 0);
-    func_0016D348((s32)(a + 16), w, h);
-    func_0016D328((s32)(a + 20), 0, c, d);
-    func_0016D360((s32)(a + 24), 0);
+    gif_set_tag_0016D258((s32)(a + 8), 0xE, 1, 0, 0, 0, 1, 4);
+    gs_set_bitbltbuf_0016D2D8((s32)(a + 12), f, e, 0x13, 0);
+    gs_set_trxreg_0016D348((s32)(a + 16), w, h);
+    gs_set_trxpos_0016D328((s32)(a + 20), 0, c, d);
+    gs_set_trxdir_0016D360((s32)(a + 24), 0);
     b[0] = 0;
     b[1] = 0;
     b[2] = 0;
     b[3] = (q + 1) | 0x50000000;
-    func_0016D258((s32)(b + 4), 0, 0, 2, 0, 0, 1, q);
+    gif_set_tag_0016D258((s32)(b + 4), 0, 0, 2, 0, 0, 1, q);
     a[28] = (q + 2) | 0x30000000;
     a[29] = (u32)b & 0x7FFFFFFF;
     a[30] = 0;
@@ -229,11 +229,11 @@ s32 func_0016D6B8(u32 *a, u32 *b, u64 c, u64 d, s32 w, s32 h, s32 e, s32 f) {
     return (s32)(a + 32);
 }
 
-void func_0016D868(u64 *arg0, u32 arg1, u32 arg2, u32 arg3) {
+void dma_set_tag_u64_0016D868(u64 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     *arg0 = ((u64)arg1 << 32) | ((u64)arg2 << 28) | (u64)arg3;
 }
 
-void func_0016D890(s32 *arg0, s32 arg1) {
+void dma_set_cnt_tag_0016D890(s32 *arg0, s32 arg1) {
     arg0[0] = arg1 | 0x10000000;
     arg0[1] = 0;
     arg0[2] = 0;
@@ -242,36 +242,36 @@ void func_0016D890(s32 *arg0, s32 arg1) {
 
 typedef struct { s32 v[12]; } E_0016D8B0;
 extern E_0016D8B0 D_t_0016D8B0[] __asm__("D_005B7228");
-s32 func_0016D8B0(s32 a) {
+s32 movie_get_entry_field4_0016D8B0(s32 a) {
     return D_t_0016D8B0[a].v[1];
 }
 __asm__(".balign 8");
 
 extern u8 D_0047DD38[];
-void func_0016D8D0(s32 a, s32 b) {
-    func_0033ED50(D_0047DD38, b);
+void movie_malloc_move_0016D8D0(s32 a, s32 b) {
+    printf(D_0047DD38, b);
     D_t_0016D8B0[a].v[1] += b;
 }
 
 typedef struct { u8 pad0[0xD]; s8 kind; u8 padE[0x22]; } Entry0016D930;
 
 extern u8 D_0047DD58[];
-void func_001718A8(s32, s32);
-void func_0016FF88(s32, s32);
+void tex_anim_old_refresh_pointers_001718A8(s32, s32);
+void tex_anim_refresh_pointers_0016FF88(s32, s32);
 
-void func_0016D930(s32 a, s32 b) {
-    func_0033ED50(D_0047DD58, a);
+void movie_memory_move_0016D930(s32 a, s32 b) {
+    printf(D_0047DD58, a);
     switch (((Entry0016D930 *)D_005B7228)[b].kind) {
     case 0:
-        func_001718A8(a, b);
+        tex_anim_old_refresh_pointers_001718A8(a, b);
         break;
     case 1:
-        func_0016FF88(a, b);
+        tex_anim_refresh_pointers_0016FF88(a, b);
         break;
     }
 }
 
-s32 func_0016D9C8(s32 a, u8 *b) {
+s32 tex_anim_slot_alloc_0016D9C8(s32 a, u8 *b) {
     u8 *e = D_005B7228;
     s32 i;
     for (i = 0; i < 0x40; i++, e += 0x30) { if (*(s32 *)e == 0) { u8 *s;
@@ -282,13 +282,13 @@ s32 func_0016D9C8(s32 a, u8 *b) {
     switch (*(s8 *)s) { case 1: D_004B57B0 = 1;
     D_004B57B1 = i;
     break;
-    case 2: switch ((s8)e[0xD]) { case 0: func_00170EF0(i, b, a);
+    case 2: switch ((s8)e[0xD]) { case 0: tex_anim_old_setup_slot_00170EF0(i, b, a);
     break;
-    case 1: func_00170000(i, b, a);
+    case 1: tex_anim_setup_slot_00170000(i, b, a);
     break;
     } break;
     } return i;
-    } } if (i == 0x40) func_0016B320(D_0047DD78, D_0047DD90, 0xB0C);
+    } } if (i == 0x40) movie_halt_error_0016B320(D_0047DD78, D_0047DD90, 0xB0C);
     return -1;
 }
 
@@ -297,7 +297,7 @@ typedef struct {
     u8 pad[0x2C];
 } E_16DAC8;
 
-void func_0016DAC8(s32 *a, s32 *b) {
+void tex_anim_slot_count_used_0016DAC8(s32 *a, s32 *b) {
     s32 i;
     s32 n = 0;
     E_16DAC8 *p = (E_16DAC8 *)D_005B7228;
@@ -323,14 +323,14 @@ typedef struct {
 
 extern Ent_16DB10 D_16DB10_ent[] __asm__("D_005B7228");
 
-void func_0016DB10(s32 i) {
-    if (i < 0) func_0016B320(D_0047DDA0, D_0047DD90, 0xB1D);
-    if (i >= 0x40) func_0016B320(D_0047DDA8, D_0047DD90, 0xB1E);
+void tex_anim_slot_free_0016DB10(s32 i) {
+    if (i < 0) movie_halt_error_0016B320(D_0047DDA0, D_0047DD90, 0xB1D);
+    if (i >= 0x40) movie_halt_error_0016B320(D_0047DDA8, D_0047DD90, 0xB1E);
     switch (D_16DB10_ent[i].xC) {
     case 1:
         if (D_16DB10_ent[i].x4) {
             (*(void (***)(void))(D_16DB10_ent[i].x4 + 0x460F8))[1]();
-            func_00127188(D_16DB10_ent[i].x4, 6);
+            mem_free_00127188(D_16DB10_ent[i].x4, 6);
             D_16DB10_ent[i].x4 = 0;
             D_004B57B0 = 0;
             D_004B57B1 = -1;
@@ -338,7 +338,7 @@ void func_0016DB10(s32 i) {
         break;
     case 2:
         if (D_16DB10_ent[i].x4) {
-            func_00127188(D_16DB10_ent[i].x4, 6);
+            mem_free_00127188(D_16DB10_ent[i].x4, 6);
             D_16DB10_ent[i].x4 = 0;
         }
         break;
@@ -347,51 +347,51 @@ void func_0016DB10(s32 i) {
     D_16DB10_ent[i].x8 = 0;
 }
 
-void func_0016DC40(void) {
+void stub_0016DC40(void) {
 }
 
-void func_0016DC48(s32 i) {
+void tex_anim_update_slot_0016DC48(s32 i) {
     u8 *p = D_005B7228 + i * 0x30;
-    switch (*(s8 *)(p + 0xD)) { case 0: func_00171920(i);
+    switch (*(s8 *)(p + 0xD)) { case 0: tex_anim_old_set_part_anim_00171920(i);
     break;
     case 1: func_00170D58(i);
     break;
     };
 }
 
-void func_0016DC88(s32 i, s32 b, s32 c) {
+void tex_anim_set_slot_0016DC88(s32 i, s32 b, s32 c) {
     u8 *p = D_005B7228 + i * 0x30;
-    switch (*(s8 *)(p + 0xD)) { case 0: func_001719D0(i, b, c & 0xFF);
+    switch (*(s8 *)(p + 0xD)) { case 0: tex_anim_old_set_all_parts_anim_001719D0(i, b, c & 0xFF);
     break;
-    case 1: func_00170E10(i, b, c & 0xFF, (c >> 8) & 0xFF);
+    case 1: tex_anim_change_pattern_00170E10(i, b, c & 0xFF, (c >> 8) & 0xFF);
     break;
     };
 }
 
-s32 func_0016DCD0(s32 arg0) {
+s32 tex_anim_get_slot_type_0016DCD0(s32 arg0) {
     u8 *p = D_005B7228;
     return *(s8 *)(p + arg0 * 0x30 + 0xD);
 }
 
-void func_0016DCF0(s32 i) {
+void tex_anim_load_slot_0016DCF0(s32 i) {
     u8 *p = D_005B7228 + i * 0x30;
-    switch (*(s8 *)(p + 0xD)) { case 0: func_001711C0(i);
+    switch (*(s8 *)(p + 0xD)) { case 0: tex_anim_old_load_images_001711C0(i);
     break;
-    case 1: func_00170338(i);
+    case 1: tex_anim_load_images_00170338(i);
     break;
     };
 }
 
-u8 *func_00171790(s32 a, u8 *p);
-u8 *func_00170B58(s32 a, u8 *p);
+u8 *tex_anim_old_build_upload_packet_00171790(s32 a, u8 *p);
+u8 *tex_anim_build_upload_packet_00170B58(s32 a, u8 *p);
 typedef struct { u8 pad0[0xD]; s8 xD; u8 padE[0x22]; } E_0016DD30;
-s32 func_0016DD30(s32 a, u8 *b, s32 c) {
+s32 tex_anim_build_packet_0016DD30(s32 a, u8 *b, s32 c) {
     switch (((E_0016DD30 *)D_005B7228)[a].xD) {
     case 0:
-        b = func_00171790(a, b);
+        b = tex_anim_old_build_upload_packet_00171790(a, b);
         break;
     case 1:
-        b = func_00170B58(a, b);
+        b = tex_anim_build_upload_packet_00170B58(a, b);
         break;
     }
     return (s32)b;
@@ -410,7 +410,7 @@ typedef struct {
 
 extern Ent_16DD98 D_16DD98_ent[] __asm__("D_005B7228");
 
-void func_0016DD98(void) {
+void tex_anim_slot_init_all_0016DD98(void) {
     s32 i;
     s32 j;
     for (i = 0; i < 0x40; i++) {
@@ -426,7 +426,7 @@ void func_0016DD98(void) {
 }
 
 extern void a_0016DC40(s32) __asm__("func_0016DC40");
-void func_0016DE40(void) {
+void movie_tex_anim_tick_0016DE40(void) {
     if (D_004B57B0) {
         s32 b = D_004B57B1;
         if (b >= 0) a_0016DC40(b);
@@ -434,104 +434,104 @@ void func_0016DE40(void) {
 }
 __asm__(".balign 8");
 
-void func_0016DE70(void) {
+void stub_0016DE70(void) {
 }
 
-void func_0016DE78(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void movie_font_draw_char_0016DE78(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 tbl[2];
     s32 i;
     s32 b;
     b = a3 + 0x400;
     tbl[0] = 0x1A0;
     tbl[1] = 0;
-    if (a4 == 0) { ((void (*)(s32 *))func_00100398)(&i);
+    if (a4 == 0) { ((void (*)(s32 *))gfx_get_display_buffer_00100398)(&i);
     i &= 1;
-    func_0016BFD8(a3, a2);
-    func_0016CF00(b, a3, a0, a1 + tbl[i], 0x10, 0x10, 0x200, 0, 0, 0, 0);
-    func_0016D370(b);
-    func_0031D4C8(0, 0);
+    movie_font_expand_glyph_0016BFD8(a3, a2);
+    movie_str_build_image_packet_0016CF00(b, a3, a0, a1 + tbl[i], 0x10, 0x10, 0x200, 0, 0, 0, 0);
+    dma_gif_kick_chain_0016D370(b);
+    sceGsSyncPath(0, 0);
     } else { for (i = 0;
     i < 2;
-    i++) { func_0016BFD8(a3, a2);
-    func_0016CF00(b, a3, a0, a1 + tbl[i], 0x10, 0x10, 0x200, 0, 0, 0, 0);
-    func_0016D370(b);
-    func_0031D4C8(0, 0);
+    i++) { movie_font_expand_glyph_0016BFD8(a3, a2);
+    movie_str_build_image_packet_0016CF00(b, a3, a0, a1 + tbl[i], 0x10, 0x10, 0x200, 0, 0, 0, 0);
+    dma_gif_kick_chain_0016D370(b);
+    sceGsSyncPath(0, 0);
     } };
 }
 
-void func_0016DFD8(s32 a, s32 b, u8 *c, s32 d, s32 e) {
+void movie_font_draw_string_0016DFD8(s32 a, s32 b, u8 *c, s32 d, s32 e) {
     u8 ch;
-    func_0031D4C8(0, 0);
+    sceGsSyncPath(0, 0);
     for (ch = *c++;
     ch != 0;
-    ch = *c++) { if ((u32)(ch - 0x20) < 0x60) func_0016DE78(a, b, ch, d, e);
+    ch = *c++) { if ((u32)(ch - 0x20) < 0x60) movie_font_draw_char_0016DE78(a, b, ch, d, e);
     a += 0x10;
     };
 }
 
 extern u8 D_0047DDC0[];
 extern void a_0016DE70(s32, s32, u8 *) __asm__("func_0016DE70");
-void func_0016E070(void) {
-    if (func_0021A6A8()) a_0016DE70(0x20, 0x4C, D_0047DDC0);
+void movie_show_sync_wait_0016E070(void) {
+    if (return_zero_0021A6A8()) a_0016DE70(0x20, 0x4C, D_0047DDC0);
 }
 
 extern s32 func_208BFF8();
 
-s32 func_0016E0A8(s32 a) {
-    if (((s32 (*)(void))func_0031C610)() == 1) {
+s32 movie_call_208bff8_if_dvd_0016E0A8(s32 a) {
+    if (((s32 (*)(void))tk_sys_get_debug_build_flag_0031C610)() == 1) {
         return func_208BFF8(a);
     }
     return 0;
 }
 
-s32 func_0016E0E8(void) {
+s32 return_const_1fa0040_0016E0E8(void) {
     return 0x1FA0040;
 }
 
-s32 func_0016E0F8(void) {
+s32 return_const_60000_0016E0F8(void) {
     return 0x60000;
 }
 
-s32 func_0016E100(void) {
-    func_00172340();
+s32 ipu_movie_get_work_value_0016E100(void) {
+    mscd_get_env_00172340();
     return *(s32 *)D_0035F498;
 }
 
-void func_0016E128(s32 arg0) {
+void movie_str_set_stream_cb_0016E128(s32 arg0) {
     D_004B57BC = arg0;
 }
 
-s32 func_0016E138(void) {
+s32 movie_str_get_stream_cb_0016E138(void) {
     return D_004B57BC;
 }
 
-void func_0016E148(s32 arg0) {
+void movie_str_set_stream_prev_0016E148(s32 arg0) {
     D_004B57C0 = arg0;
 }
 
-s32 func_0016E158(void) {
+s32 movie_str_get_stream_prev_0016E158(void) {
     return D_004B57C0;
 }
 
-void func_0016E168(s32 arg0) {
+void movie_str_save_callback_0016E168(s32 arg0) {
     D_004B57BC = arg0;
-    D_004B57C0 = func_00325190(arg0);
+    D_004B57C0 = sceCdGetError(arg0);
 }
 
-s32 func_0016E190(s32 arg0) {
+s32 movie_str_set_cd_callback_0016E190(s32 arg0) {
     s32 r;
-    func_0033ED50(D_0047DDD0, arg0);
-    r = func_00323B10(arg0);
+    printf(D_0047DDD0, arg0);
+    r = sceCdCallback(arg0);
     return r;
 }
 
-void func_0016E1C8(void) {
+void stub_0016E1C8(void) {
 }
 
-void func_0016E1D0(void) {
+void stub_0016E1D0(void) {
 }
 
-void func_0016E1D8(s16 *dst, s16 *src, s32 n) {
+void audio_downmix_mono_0016E1D8(s16 *dst, s16 *src, s32 n) {
     s32 j, i;
     s16 v;
     s32 m = n / 1024;
@@ -547,30 +547,30 @@ void func_0016E1D8(s16 *dst, s16 *src, s32 n) {
     };
 }
 
-void func_0016E260(s32 a0, s32 a1) {
-    if (D_004B58D8[D_004B58E4]) { func_0033ED50(D_0047DDE8);
+void movie_audio_push_block_0016E260(s32 a0, s32 a1) {
+    if (D_004B58D8[D_004B58E4]) { printf(D_0047DDE8);
     return;
-    } func_0033EA2C(D_004B5888[D_004B58E4], (u8 *)a0, a1);
+    } memcpy_lib(D_004B5888[D_004B58E4], (u8 *)a0, a1);
     D_004B58B0[D_004B58E4] = a1;
     D_004B58D8[D_004B58E4] = 1;
     D_004B58E4 = (D_004B58E4 + 1) % 4;
 }
 
-void func_0016E338(u8 *src) {
+void movie_audio_queue_pcm_0016E338(u8 *src) {
     if (D_004B58D0[D_004B58DC] == 0) {
         if (D_0035F4C8 == 0) {
             *(B6400_0016E338 *)((s32 *)&D_004B5868)[D_004B58DC] = *(B6400_0016E338 *)src;
         } else {
-            func_0016E1D8((s16 *)((s32 *)&D_004B5868)[D_004B58DC], (s16 *)src, 0x6400);
+            audio_downmix_mono_0016E1D8((s16 *)((s32 *)&D_004B5868)[D_004B58DC], (s16 *)src, 0x6400);
         }
         D_004B58D0[D_004B58DC] = 1;
         D_004B58DC = (D_004B58DC + 1) % 4;
     } else {
-        func_0033ED50(D_0047DDE8);
+        printf(D_0047DDE8);
     }
 }
 
-void func_0016E4C0(u8 *src, u8 *dst, s32 size) {
+void movie_audio_delta_decode_0016E4C0(u8 *src, u8 *dst, s32 size) {
     u8 unused[16];
     s32 i;
     s16 *out;
@@ -612,7 +612,7 @@ void func_0016E4C0(u8 *src, u8 *dst, s32 size) {
     }
 }
 
-void func_0016E548(u8 *p) {
+void movie_audio_decode_chunk_0016E548(u8 *p) {
     typedef struct { u8 b[0x200]; } Blk200;
     u8 *d = D_004B58A8;
     s32 i;
@@ -623,37 +623,37 @@ void func_0016E548(u8 *p) {
             p += 0x201;
         } else {
             n = p[1] + (p[2] << 8);
-            func_0016E4C0(p + 3, d, n);
+            movie_audio_delta_decode_0016E4C0(p + 3, d, n);
             p += n + 5;
         }
         i++;
         d += 0x200;
     }
-    func_0016E338(D_004B58A8);
+    movie_audio_queue_pcm_0016E338(D_004B58A8);
 }
 
-void func_0016E6B0(void) {
+void stub_0016E6B0(void) {
 }
 
-void func_0016E6B8(void) {
+void stub_0016E6B8(void) {
 }
 
-extern s32 func_0016E158();
-extern s32 func_0016E138();
+extern s32 movie_str_get_stream_prev_0016E158();
+extern s32 movie_str_get_stream_cb_0016E138();
 
-s32 func_0016E6C0(void) {
-    if (!func_0016E158()) {
-        return func_0016E138() == 1 ? 0 : -1;
+s32 movie_str_get_cd_status_0016E6C0(void) {
+    if (!movie_str_get_stream_prev_0016E158()) {
+        return movie_str_get_stream_cb_0016E138() == 1 ? 0 : -1;
     }
-    return func_0016E158();
+    return movie_str_get_stream_prev_0016E158();
 }
 
-void func_0016E708(void) {
-    func_0016E128(0);
-    func_0016E148(0);
+void movie_str_clear_callbacks_0016E708(void) {
+    movie_str_set_stream_cb_0016E128(0);
+    movie_str_set_stream_prev_0016E148(0);
 }
 
-void *func_0016E728(void) {
+void *movie_str_get_cd_mode_0016E728(void) {
     return &D_0035F488;
 }
 
@@ -662,7 +662,7 @@ extern u8 D_0047DE38[];
 extern u8 D_0047DE58[];
 extern u8 D_0047DE78[];
 
-void func_0016E738(s32 a, s32 b, s32 c) {
+void movie_str_cd_read_0016E738(s32 a, s32 b, s32 c) {
     s32 i;
 
     D_004B591C = a;
@@ -670,29 +670,29 @@ void func_0016E738(s32 a, s32 b, s32 c) {
     D_004B5914 = c;
     for (;;) {
         for (i = 0; i < 60; i++) {
-            if (func_00324AD8(1) == 2) {
-                func_0016E708();
-                if (func_0016E158() == 0) {
+            if (sceCdDiskReady(1) == 2) {
+                movie_str_clear_callbacks_0016E708();
+                if (movie_str_get_stream_prev_0016E158() == 0) {
                     if (a & 0x3F) {
-                        func_0033ED50(D_0047DE08, a);
+                        printf(D_0047DE08, a);
                     }
                     FlushCache(0);
-                    if (func_00324D98(b, c, a, func_0016E728()) == 1) {
+                    if (sceCdRead(b, c, a, movie_str_get_cd_mode_0016E728()) == 1) {
                         return;
                     }
                 }
-                func_0033ED50(D_0047DE38);
+                printf(D_0047DE38);
             }
-            func_00175C50(1);
+            task_sleep_00175C50(1);
         }
-        func_0033ED50(D_0047DE58);
-        func_0033ED50(D_0047DE78);
-        func_003252E0();
-        func_00175C50(1);
+        printf(D_0047DE58);
+        printf(D_0047DE78);
+        sceCdBreak();
+        task_sleep_00175C50(1);
     }
 }
 
-s32 func_0016E880(s32 *p, s32 n) {
+s32 movie_str_checksum_0016E880(s32 *p, s32 n) {
     s32 s = 0;
     n <<= 9;
     if (n > 0) { do { s += *p++;
@@ -700,19 +700,19 @@ s32 func_0016E880(s32 *p, s32 n) {
     } return s;
 }
 
-void func_0016E8B8(void) {
-    for (;;) { s32 r = func_0016CB30();
+void movie_str_cd_sync_0016E8B8(void) {
+    for (;;) { s32 r = movie_cd_get_read_status_0016CB30();
     if (r == 0) { u8 *g = D_0035F498;
-    if (*(s32 *)(g + 0x18) > 0) { s32 v = func_0016E880(D_004B591C, D_004B5914);
-    func_0033ED50(D_0047DE88, v, *(s32 *)(g + 0x18));
+    if (*(s32 *)(g + 0x18) > 0) { s32 v = movie_str_checksum_0016E880(D_004B591C, D_004B5914);
+    printf(D_0047DE88, v, *(s32 *)(g + 0x18));
     if (((s32 *)D_0035F488)[D_004B57B8] != v) r = 1;
     else D_004B57B8++;
     } if (r == 0) { D_004B5920 = 0;
     D_004B5904 = 0;
     } return;
-    } if (r != -1) { func_0033ED50(D_0047DE98);
-    func_0016E738(D_004B591C, D_004B5918, D_004B5914);
-    } else func_00175C50(1);
+    } if (r != -1) { printf(D_0047DE98);
+    movie_str_cd_read_0016E738(D_004B591C, D_004B5918, D_004B5914);
+    } else task_sleep_00175C50(1);
     };
 }
 
@@ -721,7 +721,7 @@ extern u8 D_0047DEB0[];
 extern u8 D_0047DEC8[];
 extern u8 D_0047DEE0[];
 
-s32 func_0016E9C0(s32 dst, s32 sector, s32 hdr) {
+s32 movie_str_open_disc_0016E9C0(s32 dst, s32 sector, s32 hdr) {
     u8 *g = D_0035F498;
     u32 size;
     u32 rest;
@@ -730,9 +730,9 @@ s32 func_0016E9C0(s32 dst, s32 sector, s32 hdr) {
     D_004B57B8 = 0;
     D_004B58FC = 1;
     *(s32 *)(g + 0x18) = 0;
-    func_0016E738(hdr, sector, 1);
+    movie_str_cd_read_0016E738(hdr, sector, 1);
     sector++;
-    func_0016E8B8();
+    movie_str_cd_sync_0016E8B8();
     ((void (*)(s32))FlushCache)(0);
     *(s32 *)(g + 0x28) = *(s32 *)(hdr + 0xC);
     *(u16 *)(g + 0x1C) = ((U16_0016E9C0 *)(hdr + 8))->h;
@@ -740,30 +740,30 @@ s32 func_0016E9C0(s32 dst, s32 sector, s32 hdr) {
     D_004B58EC += 0x20;
     size = *(u32 *)(hdr + 0x24);
     D_004B58EC += 0x10;
-    ((void *(*)(s32, u8 *, s32))func_0033EA2C)(dst, (u8 *)(hdr + 0x30), 0x7D0);
+    ((void *(*)(s32, u8 *, s32))memcpy_lib)(dst, (u8 *)(hdr + 0x30), 0x7D0);
     dst += 0x7D0;
     rest = size - 0x7D0;
-    func_0016E738(hdr, sector, (size + 0x2F) >> 11);
-    func_0016E8B8();
+    movie_str_cd_read_0016E738(hdr, sector, (size + 0x2F) >> 11);
+    movie_str_cd_sync_0016E8B8();
     ((void (*)(s32))FlushCache)(0);
-    ((void *(*)(s32, u8 *, s32))func_0033EA2C)(dst, (u8 *)hdr, rest);
+    ((void *(*)(s32, u8 *, s32))memcpy_lib)(dst, (u8 *)hdr, rest);
     D_004B58EC += size;
-    func_0033ED50(D_0047DEB0, size);
-    func_0033ED50(D_0047DEC8, D_004B58EC);
-    func_0033ED50(D_0047DEE0);
+    printf(D_0047DEB0, size);
+    printf(D_0047DEC8, D_004B58EC);
+    printf(D_0047DEE0);
     return 1;
 }
 
-void func_0016EB10(s32 a, s32 n) {
-    if (D_004B58FC >= 0) { func_0016E738(a, D_004B5910 + (D_004B58EC >> 11), n / 2048);
-    func_0016E8B8();
+void movie_str_read_next_disc_0016EB10(s32 a, s32 n) {
+    if (D_004B58FC >= 0) { movie_str_cd_read_0016E738(a, D_004B5910 + (D_004B58EC >> 11), n / 2048);
+    movie_str_cd_sync_0016E8B8();
     ((void (*)(s32))FlushCache)(0);
     D_004B58EC += n;
     };
 }
 
-void func_0016EB98(void) {
-    if (D_004B58FC >= 0) { if (D_004B58F4 == 0) func_0034D3E8(D_004B58FC);
+void movie_str_close_file_0016EB98(void) {
+    if (D_004B58FC >= 0) { if (D_004B58F4 == 0) sceClose(D_004B58FC);
     D_004B58FC = -1;
     };
 }
@@ -780,10 +780,10 @@ extern s32 D_004B5860;
 extern u8 D_004B5820[];
 extern s32 D_004B58F8;
 extern s32 D_004B57C8[];
-void func_0016FBA8(void *dst, s32 size);
+void movie_str_read_file_0016FBA8(void *dst, s32 size);
 typedef struct { u8 p0[0x1C]; s16 w; s16 h; s32 flags; s32 count; s32 total; s32 idx; } G_0016EBE0;
 
-void func_0016EBE0(void) {
+void movie_str_reader_thread_0016EBE0(void) {
     s32 i = 0, size = 0, dst, j, rem, base, len, limit, k;
     s32 *tbl;
     for (k = 0; k < 3; k++) {
@@ -793,22 +793,22 @@ void func_0016EBE0(void) {
     }
     while (1) {
         dst = 0;
-        func_0016FB38((s32)D_004B5820);
+        movie_str_open_0016FB38((s32)D_004B5820);
         j = 0;
         rem = 0;
-        func_0033ED50(D_0047DEF0, ((G_0016EBE0 *)D_0035F498)->w);
-        func_0033ED50(D_0047DF00, ((G_0016EBE0 *)D_0035F498)->h);
-        func_0033ED50(D_0047DF10, ((G_0016EBE0 *)D_0035F498)->total);
+        printf(D_0047DEF0, ((G_0016EBE0 *)D_0035F498)->w);
+        printf(D_0047DF00, ((G_0016EBE0 *)D_0035F498)->h);
+        printf(D_0047DF10, ((G_0016EBE0 *)D_0035F498)->total);
         tbl = (s32 *)D_004B58F0;
         D_004B5860 = 0;
-        func_0033ED50(D_0047DF20, tbl);
+        printf(D_0047DF20, tbl);
         for (;; i = (i + 1) % 3) {
-            while (D_004B57E8[i]) func_00175C50(1);
+            while (D_004B57E8[i]) task_sleep_00175C50(1);
             D_004B57E8[i] = 1;
             if (rem == 0) {
                 limit = D_004B58F8;
             } else {
-                func_0033EA2C((s32)((u8 *)D_004B57C8[i] - (rem - 0x800)), (u8 *)(dst + size - rem), rem);
+                memcpy_lib((s32)((u8 *)D_004B57C8[i] - (rem - 0x800)), (u8 *)(dst + size - rem), rem);
                 limit = D_004B58F8 - 0x800;
             }
             base = tbl[j] + rem;
@@ -828,26 +828,26 @@ void func_0016EBE0(void) {
                 D_004B57F8[i] = (u8 *)dst - rem;
             }
             size = (len + 0x7FF) & 0xFFFFF800;
-            if (D_004B58F4) func_0016EB10(dst, size);
-            else func_0016FBA8((void *)dst, size);
+            if (D_004B58F4) movie_str_read_next_disc_0016EB10(dst, size);
+            else movie_str_read_file_0016FBA8((void *)dst, size);
             D_004B5808[i] = j++;
             rem = size - len;
             D_004B57E8[i] = 2;
             if (!((u32)j < (u32)((G_0016EBE0 *)D_0035F498)->total)) break;
         }
-        func_0016EB98();
-        func_0033ED50(D_0047DF30);
-        while (1) func_00175C50(1);
+        movie_str_close_file_0016EB98();
+        printf(D_0047DF30);
+        while (1) task_sleep_00175C50(1);
     }
 }
 
-void func_0016EEB0(s32 arg0) {
+void dma_toipu_kick_chain_0016EEB0(s32 arg0) {
     *(volatile s32 *)0x1000B430 = arg0;
     *(volatile s32 *)0x1000B420 = 0;
     *(volatile s32 *)0x1000B400 = 0x105;
 }
 
-void func_0016EEE0(s32 arg0, s32 arg1) {
+void dma_fromipu_kick_0016EEE0(s32 arg0, s32 arg1) {
     *(volatile s32 *)0x1000B010 = arg0;
     *(volatile s32 *)0x1000B020 = arg1 << 6;
     *(volatile s32 *)0x1000B000 = 0x100;
@@ -878,17 +878,17 @@ extern s32 D_004B57D8[];
 extern s32 D_004B57C8[];
 extern s32 D_004B5878[];
 extern s32 D_004B58AC;
-void func_0016D3A0(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_0016D630(u32, u32, s32);
-s32 func_00325D30(s32, s32);
-void func_00325E00(void);
-void func_00175ECC(u32 *, u32);
-void func_0016EBE0(void);
-void func_0016EF10(void);
+void movie_str_build_frame_packet_0016D3A0(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void dma_build_ref_tags_0016D630(u32, u32, s32);
+s32 sceIpuSync(s32, s32);
+void sceIpuInit(void);
+void image_pack_rgba32_to_rgb24_00175ECC(u32 *, u32);
+void movie_str_reader_thread_0016EBE0(void);
+void movie_str_play_ipu_0016EF10(void);
 
 typedef struct { u8 p0[0x1C]; s16 w; s16 h; s32 flags; s32 count; s32 total; s32 idx; } G_0016EF10;
 
-void func_0016EF10(void) {
+void movie_str_play_ipu_0016EF10(void) {
     u32 m;
     s32 h;
     u32 n;
@@ -911,19 +911,19 @@ void func_0016EF10(void) {
     s32 size;
     s32 w;
 
-    func_0016E1C8();
+    stub_0016E1C8();
     while (1) {
         for (c = 0, i = 0; i < 3; i++) if (D_004B57E8[i] == 2) c++;
         if (c > 0 && D_004B58FC < 0) break;
         if (c >= 3) break;
-        func_00175C50(1);
+        task_sleep_00175C50(1);
     }
     ((G_0016EF10 *)D_0035F498)->flags |= 0x10;
     while (((G_0016EF10 *)D_0035F498)->flags & 8) {
         if (((G_0016EF10 *)D_0035F498)->flags & 2) break;
-        func_00175C50(1);
+        task_sleep_00175C50(1);
     }
-    func_0033ED50(D_0047DF40);
+    printf(D_0047DF40);
     for (i = 0; i < 4; i++) {
         D_004B58D0[i] = 0;
         D_004B58D8[i] = 0;
@@ -964,24 +964,24 @@ void func_0016EF10(void) {
     a = (q + 0x3F) & m;
     q = a + t;
     b = (q + 0x3F) & m;
-    func_0031D4C8(0, 0);
-    func_00325E00();
-    func_0016D3A0(buf[0], a, 0x400, w, h, 0, 0, D_0035F490, D_004B590C);
-    func_0016D3A0(buf[1], a, 0x400, w, h, 0, 0, D_0035F490, D_004B5908 + D_004B590C);
-    func_0033ED50(D_0047DF58);
+    sceGsSyncPath(0, 0);
+    sceIpuInit();
+    movie_str_build_frame_packet_0016D3A0(buf[0], a, 0x400, w, h, 0, 0, D_0035F490, D_004B590C);
+    movie_str_build_frame_packet_0016D3A0(buf[1], a, 0x400, w, h, 0, 0, D_0035F490, D_004B5908 + D_004B590C);
+    printf(D_0047DF58);
     do {
         D_004B5904 = 0;
         if (D_004B57E8[cur] != 2) {
             D_004B5904 = 1;
-            func_0016E1D0();
+            stub_0016E1D0();
             D_004B5814 = 0;
             D_004B5818 = 0;
-            func_0033ED50(D_0047DF70);
+            printf(D_0047DF70);
             while (1) {
                 for (c = 0, i = 0; i < 3; i++) if (D_004B57E8[i] == 2) c++;
                 if (c > 0) break;
-                if (shown) func_0016D370(buf[((G_0016EF10 *)D_0035F498)->idx]);
-                func_00175C50(1);
+                if (shown) dma_gif_kick_chain_0016D370(buf[((G_0016EF10 *)D_0035F498)->idx]);
+                task_sleep_00175C50(1);
             }
         }
         p = D_004B57F8[cur];
@@ -995,7 +995,7 @@ void func_0016EF10(void) {
                 switch (hdr[8]) {
                 case 0:
                 default:
-                    func_0016E338(data);
+                    movie_audio_queue_pcm_0016E338(data);
                     break;
                 case 1:
                 case 2:
@@ -1016,29 +1016,29 @@ void func_0016EF10(void) {
             /* Steering, emits nothing: raises the allocation priority of hdr above data. */
             __asm__("" : "=r"(hdr) : "0"(hdr), "r"(hdr));
             size = *(s32 *)(hdr + 8);
-            func_0031D4C8(0, 0);
+            sceGsSyncPath(0, 0);
             break;
             }
             } while (1);
             p = data;
             dst = a;
-            func_0016D630(b, (u32)p, size + 0x10);
+            dma_build_ref_tags_0016D630(b, (u32)p, size + 0x10);
             do {
             FlushCache(0);
             *(volatile s32 *)0x10002010 = 0x40000000;
-            func_00325D30(0, 0);
+            sceIpuSync(0, 0);
             *(volatile s32 *)0x10002000 = 0;
-            func_00325D30(0, 0);
-            func_0016EEB0(b);
-            func_00325D30(0, 0);
+            sceIpuSync(0, 0);
+            dma_toipu_kick_chain_0016EEB0(b);
+            sceIpuSync(0, 0);
             *(volatile s32 *)0x10002000 = 0x40000000;
-            func_00325D30(0, 0);
+            sceIpuSync(0, 0);
             *(volatile s32 *)0x10002010 = *(s32 *)(hdr + 0xC);
             n = (w / 16) * (h / 16);
             *(volatile s32 *)0x10002000 = 0x10010000;
             while (n != 0) {
                 k = n < 0x400 ? n : 0x3FF;
-                func_0016EEE0(dst, k);
+                dma_fromipu_kick_0016EEE0(dst, k);
                 {
                     u32 rest = n - k;
                     while ((*(volatile u32 *)0x1000B000 >> 8) & 1) {
@@ -1047,39 +1047,39 @@ void func_0016EF10(void) {
                 }
                 dst += k << 10;
             }
-            func_00325D30(0, 0);
+            sceIpuSync(0, 0);
             if (D_0035F490 == 0) {
                 FlushCache(0);
-                func_00175ECC((u32 *)a, w * h);
+                image_pack_rgba32_to_rgb24_00175ECC((u32 *)a, w * h);
             }
             p += size;
             shown = 1;
             FlushCache(0);
-            func_0016D370(buf[((G_0016EF10 *)D_0035F498)->idx]);
-            func_0031D4C8(0, 0);
+            dma_gif_kick_chain_0016D370(buf[((G_0016EF10 *)D_0035F498)->idx]);
+            sceGsSyncPath(0, 0);
             } while (0);
-            func_0016E6B0();
+            stub_0016E6B0();
             ((G_0016EF10 *)D_0035F498)->count = counter;
             if (D_004B5860 == 0 && counter == ((G_0016EF10 *)D_0035F498)->total - 30) {
-                func_0033ED50(D_0047DF80);
-                ((void (*)(s32, s32))func_0016E6B8)(0, 0xEF);
+                printf(D_0047DF80);
+                ((void (*)(s32, s32))stub_0016E6B8)(0, 0xEF);
                 D_004B5860 = shown;
             }
             ((G_0016EF10 *)D_0035F498)->flags |= 1;
             counter++;
-            func_00175C50(1);
+            task_sleep_00175C50(1);
             if (D_004B5808[cur] < counter) {
                 D_004B57E8[cur] = 0;
                 break;
             }
             if (((G_0016EF10 *)D_0035F498)->flags & 4) {
-                func_0016E1D0();
+                stub_0016E1D0();
                 D_004B5814 = 0;
                 D_004B5818 = 0;
                 while (!(((G_0016EF10 *)D_0035F498)->flags & 2)) {
                     if (!(((G_0016EF10 *)D_0035F498)->flags & 4)) break;
-                    func_0016D370(buf[((G_0016EF10 *)D_0035F498)->idx]);
-                    func_00175C50(1);
+                    dma_gif_kick_chain_0016D370(buf[((G_0016EF10 *)D_0035F498)->idx]);
+                    task_sleep_00175C50(1);
                 }
             }
             if (((G_0016EF10 *)D_0035F498)->flags & 2) break;
@@ -1089,19 +1089,19 @@ void func_0016EF10(void) {
         if (counter >= ((G_0016EF10 *)D_0035F498)->total) break;
     } while (1);
     *(volatile s32 *)0x10002010 = 0x40000000;
-    func_00325D30(0, 0);
-    func_0016E1D0();
+    sceIpuSync(0, 0);
+    stub_0016E1D0();
     ((G_0016EF10 *)D_0035F498)->flags |= 0x20;
-    func_0033ED50(D_0047DF98);
+    printf(D_0047DF98);
     while (1) {
-        func_00175C50(1);
+        task_sleep_00175C50(1);
         ((G_0016EF10 *)D_0035F498)->flags |= 0x40;
     }
 }
 
 typedef struct { s32 a; s32 b; void (*fn)(void *, s32, s32); } Task_0016F6F8;
 
-void func_0016F6F8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void movie_str_start_0016F6F8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 i;
     s32 p;
     s32 r;
@@ -1109,9 +1109,9 @@ void func_0016F6F8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     Task_0016F6F8 *t;
     u8 *g;
     void (*fn)(void *, s32, s32);
-    func_0034062C((s32)D_004B5820, a1);
+    strcpy((s32)D_004B5820, a1);
     D_004B58F4 = a0;
-    if (a0) D_0035F48C = func_0016E190((s32)func_0016E168);
+    if (a0) D_0035F48C = movie_str_set_cd_callback_0016E190((s32)movie_str_save_callback_0016E168);
     D_004B5910 = a2;
     D_004B58FC = -1;
     D_004B5908 = a3;
@@ -1120,13 +1120,13 @@ void func_0016F6F8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     g = D_0035F498;
     *(s32 *)(g + 0x20) = 8;
     *(s32 *)(g + 0x2C) = 0;
-    D_0035F494 = func_0017A678(2);
-    ((Task_0016F6F8 *)D_0035F494)->fn(func_0016EBE0, 1, 0);
-    (*(void (**)(void *, s32, s32))(D_0035F494 + 8))(func_0016EF10, 2, 0);
+    D_0035F494 = task_group_create_0017A678(2);
+    ((Task_0016F6F8 *)D_0035F494)->fn(movie_str_reader_thread_0016EBE0, 1, 0);
+    (*(void (**)(void *, s32, s32))(D_0035F494 + 8))(movie_str_play_ipu_0016EF10, 2, 0);
     for (i = 0; i < 3; i++) {
         p = ((s32 (*)(s32))D_0035F480)(0x5003F);
         if (p == 0) {
-            func_0033ED50(D_0047DFB0);
+            printf(D_0047DFB0);
             __asm__ volatile("break 0");
         }
         D_004B57D8[i] = p;
@@ -1135,7 +1135,7 @@ void func_0016F6F8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     for (i = 0; i < 4; i++) {
         p = ((s32 (*)(s32))D_0035F480)(0x5000F);
         if (p == 0) {
-            func_0033ED50(D_0047DFB0);
+            printf(D_0047DFB0);
             __asm__ volatile("break 0");
         }
         D_004B5878[i] = p;
@@ -1143,7 +1143,7 @@ void func_0016F6F8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     }
     p = ((s32 (*)(s32))D_0035F480)(0x640F);
     if (p == 0) {
-        func_0033ED50(D_0047DFB0);
+        printf(D_0047DFB0);
         __asm__ volatile("break 0");
     }
     D_004B58AC = p;
@@ -1151,7 +1151,7 @@ void func_0016F6F8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     q = ((s32 (*)(s32))D_0035F480)(0x1E000);
     D_004B58F0 = q;
     if (q == 0) {
-        func_0033ED50(D_0047DFB0);
+        printf(D_0047DFB0);
         __asm__ volatile("break 0");
     }
 }
@@ -1159,26 +1159,26 @@ void func_0016F6F8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
 extern u8 D_0047DF30[];
 extern u8 D_0047DFC0[];
 extern u8 D_0047DFD0[];
-s32 func_0034DCD0(s32, s32, void *);
+s32 sceIoctl(s32, s32, void *);
 
 
 typedef union { u32 u; s32 s; } Un16F958;
 
-s32 func_0016F958(s32 a, s32 b) {
+s32 movie_str_open_file_0016F958(s32 a, s32 b) {
     s32 stat;
     s32 size;
     u8 *g;
     D_004B58EC = 0;
-    D_004B58FC = func_0034D160(a, 0x8001);
+    D_004B58FC = sceOpen(a, 0x8001);
     if (D_004B58FC < 0) {
-        func_0033ED50(D_0047DFC0, a);
-        while (1) func_00175C50(1);
+        printf(D_0047DFC0, a);
+        while (1) task_sleep_00175C50(1);
     }
-    func_0034D7A0(D_004B58FC, (void *)b, 0x20);
+    sceRead(D_004B58FC, (void *)b, 0x20);
     while (1) {
-        func_0034DCD0(D_004B58FC, 1, &stat);
+        sceIoctl(D_004B58FC, 1, &stat);
         if (stat == 0) break;
-        func_00175C50(1);
+        task_sleep_00175C50(1);
     }
     FlushCache(0);
     g = D_0035F498;
@@ -1186,54 +1186,54 @@ s32 func_0016F958(s32 a, s32 b) {
     *(u16 *)(g + 0x1C) = *(u16 *)(b + 8);
     ((Un16F958 *)&D_004B58EC)->u += 0x20;
     *(u16 *)(g + 0x1E) = *(u16 *)(b + 0xA);
-    func_0034D7A0(D_004B58FC, (void *)b, 0x10);
+    sceRead(D_004B58FC, (void *)b, 0x10);
     while (1) {
-        func_0034DCD0(D_004B58FC, 1, &stat);
+        sceIoctl(D_004B58FC, 1, &stat);
         if (stat == 0) break;
-        func_00175C50(1);
+        task_sleep_00175C50(1);
     }
     FlushCache(0);
     size = *(s32 *)(b + 4);
     D_004B58EC += 0x10;
-    func_0033ED50(D_0047DFD0, size);
-    func_0034D7A0(D_004B58FC, (void *)b, size);
+    printf(D_0047DFD0, size);
+    sceRead(D_004B58FC, (void *)b, size);
     while (1) {
-        func_0034DCD0(D_004B58FC, 1, &stat);
+        sceIoctl(D_004B58FC, 1, &stat);
         if (stat == 0) break;
-        func_00175C50(1);
+        task_sleep_00175C50(1);
     }
     ((void (*)(s32))FlushCache)(0);
     D_004B58EC += size;
-    func_0033EA2C(D_004B58F0, (u8 *)b, size);
-    func_0033ED50(D_0047DF30);
+    memcpy_lib(D_004B58F0, (u8 *)b, size);
+    printf(D_0047DF30);
     return 1;
 }
 
-void func_0016FB38(s32 a) {
-    func_0033ED50(D_0047DFE8, a);
-    if (D_004B58F4) func_0016E9C0(D_004B58F0, D_004B5910, D_004B5868);
-    else func_0016F958(a, D_004B5868);
+void movie_str_open_0016FB38(s32 a) {
+    printf(D_0047DFE8, a);
+    if (D_004B58F4) movie_str_open_disc_0016E9C0(D_004B58F0, D_004B5910, D_004B5868);
+    else movie_str_open_file_0016F958(a, D_004B5868);
 }
 
 extern u8 D_0047DFF0[];
-s32 func_0034DCD0(s32, s32, void *);
+s32 sceIoctl(s32, s32, void *);
 
-void func_0016FBA8(void *dst, s32 size) {
+void movie_str_read_file_0016FBA8(void *dst, s32 size) {
     s32 stat;
     if (D_004B58FC < 0) {
-        func_0033ED50(D_0047DFF0);
+        printf(D_0047DFF0);
         __asm__ volatile("break 0");
     }
-    func_0034D7A0(D_004B58FC, dst, size);
+    sceRead(D_004B58FC, dst, size);
     while (1) {
-        func_0034DCD0(D_004B58FC, 1, &stat);
+        sceIoctl(D_004B58FC, 1, &stat);
         if (stat == 0) break;
-        func_00175C50(1);
+        task_sleep_00175C50(1);
     }
     FlushCache(0);
 }
 
-void func_0016FC40(void) {
+void movie_str_clear_flag8_0016FC40(void) {
     u8 *p = D_0035F498;
     *(u32 *)(p + 0x20) &= 0xFFFFFFF7;
 }
@@ -1246,13 +1246,13 @@ extern s32 D_004B58AC;
 extern s32 D_004B58C4;
 extern s32 D_0035F48C;
 
-s32 func_00325D30(s32, s32);
+s32 sceIpuSync(s32, s32);
 
-void func_0016FC60(void) {
+void movie_str_release_all_0016FC60(void) {
     s32 i;
 
     *(volatile u32 *)0x10002010 = 0x40000000;
-    func_00325D30(0, 0);
+    sceIpuSync(0, 0);
     if (D_004B5900) ((void (*)(s32))D_0035F484)(D_004B5900);
     D_004B5900 = 0;
     for (i = 0; i < 3; i++) {
@@ -1274,27 +1274,27 @@ void func_0016FC60(void) {
     if (D_0035F494) (*(void (**)(void))(D_0035F494 + 4))();
     D_0035F494 = 0;
     if (D_004B58F4 && D_0035F48C) {
-        func_0016E190(D_0035F48C);
+        movie_str_set_cd_callback_0016E190(D_0035F48C);
         D_0035F48C = 0;
     }
 }
 
-void func_0016FE30(void) {
+void movie_str_call_hook_0016FE30(void) {
     if (D_0035F494 != 0) (**(void (**)(void))D_0035F494)();
 }
 
-void func_0016FE60(s32 arg0, s32 arg1) {
+void movie_str_set_allocator_0016FE60(s32 arg0, s32 arg1) {
     D_0035F480 = arg0;
     D_0035F484 = arg1;
 }
 
-s32 func_0016FE78(void) {
+s32 movie_str_test_flag_20_0016FE78(void) {
     if (D_0035F4B8 & 0x20) return 1;
     return 0;
 }
 
-void func_0016FE90(void) {
+void stub_0016FE90(void) {
 }
 
-void func_0016FE98(void) {
+void stub_0016FE98(void) {
 }

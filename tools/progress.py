@@ -66,7 +66,15 @@ def main():
     left_n = sum(1 for n in funcs if n in remaining)
     left_b = sum(funcs[n] for n in funcs if n in remaining)
     done_n, done_b = total_n - left_n, total_b - left_b
-    named = sum(1 for n in funcs if not n.startswith("func_"))
+    tiers = {}
+    names = ROOT / "config" / "names.txt"
+    if names.exists():
+        for line in names.read_text().splitlines():
+            if line.startswith("func_"):
+                func, _, tier = line.split()[:3]
+                tiers[func] = tier
+    named = sum(1 for n in funcs if not n.startswith("func_") or tiers.get(n) == "verified")
+    inferred = sum(1 for n in funcs if tiers.get(n) == "inferred")
 
     pct_n = 100 * done_n / total_n
     pct_b = 100 * done_b / total_b
@@ -87,6 +95,7 @@ def main():
         f"| Functions decompiled | {done_n:,} | {total_n:,} | **{pct_n:.2f}%** |\n"
         f"| Code bytes decompiled | {done_b:,} | {total_b:,} | **{pct_b:.2f}%** |\n"
         f"| Functions with verified names | {named:,} | {total_n:,} | {100*named/total_n:.2f}% |\n"
+        f"| Functions with inferred names | {inferred:,} | {total_n:,} | {100*inferred/total_n:.2f}% |\n"
     )
     summary = (
         f"`{bar(pct_n/100)}` **{pct_n:.2f}%** of functions decompiled "

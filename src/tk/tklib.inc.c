@@ -5,27 +5,27 @@ __asm__(".balign 8");
    turning it into a %gp_rel access. */
 extern volatile s32 D_0049B760_v __asm__(" D_0049B760") __attribute__((section(".sdata")));
 
-s32 func_0012FA20(void) {
+s32 vumatrix_get_value_0049B760_0012FA20(void) {
     return D_0049B760_v;
 }
 __asm__(".balign 16");
 
-/* See func_0012FA08: .sdata makes cc1 emit the assembler-macro load; the space in
+/* See vumatrix_set_table_pointers_0012FA08: .sdata makes cc1 emit the assembler-macro load; the space in
    the asm label keeps fix_cc_asm.py from turning it into a %gp_rel access. */
 extern volatile s32 D_0049B764_m __asm__(" D_0049B764") __attribute__((section(".sdata")));
 
-s32 func_0012FA30(void) {
+s32 vumatrix_get_value_0049B764_0012FA30(void) {
     return D_0049B764_m;
 }
 __asm__(".balign 16");
 
-void func_0012FA40(u8 *a) {
+void vu0_set_quadword_0049B750_0012FA40(u8 *a) {
     /* Fixed-register asm block: exists only to reproduce the original qword copy. */
     __asm__ volatile("lq $8, 0(%0)\n\tlui $9, %%hi(D_0049B750)\n\taddiu $9, $9, %%lo(D_0049B750)\n\tsq $8, 0($9)" : : "r"(a) : "$8", "$9");
 }
 __asm__(".balign 8");
 
-u8 *func_0012FA58(u8 *out, u8 *data) {
+u8 *vu0_skin_transform_a_0012FA58(u8 *out, u8 *data) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $15, %%hi(D_0049B760)\n\t"
@@ -104,7 +104,7 @@ u8 *func_0012FA58(u8 *out, u8 *data) {
     return out;
 }
 
-u8 *func_0012FB5C(u8 *d, u8 *src, s32 n) {
+u8 *vu0_skin_transform_b_0012FB5C(u8 *d, u8 *src, s32 n) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $8, (0x70003F00 >> 16)\n\t"
@@ -243,7 +243,7 @@ u8 *func_0012FB5C(u8 *d, u8 *src, s32 n) {
     return d;
 }
 
-void func_0012FD3C(u8 *d, u16 *idx, s32 n) {
+void vu0_skin_copy_indexed_0012FD3C(u8 *d, u16 *idx, s32 n) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $15, %%hi(D_0049B760)\n\t"
@@ -270,7 +270,7 @@ void func_0012FD3C(u8 *d, u16 *idx, s32 n) {
         : : : "$4", "$5", "$6", "$8", "$9", "$10", "$11", "$15", "$24", "memory");
 }
 
-void func_0012FD90(u128 *d, s32 *s) {
+void vu0_unpack_and_transform_0012FD90(u128 *d, s32 *s) {
     __asm__ volatile("lw $8, 0x4(%1)\n\t"
         "dsll32 $8, $8, 0\n\t"
         "lw $10, 0x0(%1)\n\t"
@@ -289,7 +289,7 @@ void func_0012FD90(u128 *d, s32 *s) {
         ".set reorder" : : "r"(d), "r"(s) : "$8", "$9", "$10", "memory");
 }
 
-void func_0012FDD0(u32 a) {
+void vu0_start_microprogram_0012FDD0(u32 a) {
     u32 st;
     /* one hand-written VU0 block: status poll loop, then ctc2 */
     __asm__ volatile(
@@ -305,17 +305,17 @@ void func_0012FDD0(u32 a) {
         : "=&r"(st) : "r"(a));
 }
 
-s32 func_0012FDF0(void) {
+s32 vu0_read_vi28_0012FDF0(void) {
     s32 r;
     __asm__ __volatile__("cfc2.ni %0, $vi28" : "=r"(r));
     return r;
 }
 
-void func_0012FDFC(void) {
+void sys_break_trap_0012FDFC(void) {
     __asm__ volatile("break 0");
 }
 
-void func_0012FE08(u8 *d, u8 *idx, s32 n, s32 stride) {
+void vu0_transform_indexed_list_0012FE08(u8 *d, u8 *idx, s32 n, s32 stride) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $15, %%hi(D_0049B760)\n\t"
@@ -345,10 +345,10 @@ void func_0012FE08(u8 *d, u8 *idx, s32 n, s32 stride) {
         : "$8", "$9", "$15", "memory");
 }
 
-void func_0012FE60(void) {
+void stub_0012FE60(void) {
 }
 
-void func_0012FE68(s32 a, s32 b, void *m) {
+void vu0_calc_node_matrices_a_0012FE68(s32 a, s32 b, void *m) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $1, %%hi(D_0049B770)\n\t"
@@ -489,7 +489,7 @@ void func_0012FE68(s32 a, s32 b, void *m) {
         : "$8", "$9", "$10", "$11", "$12", "$13", "$24", "memory");
 }
 
-void func_00130054(s32 a, s32 b, void *m) {
+void vu0_calc_node_matrices_b_00130054(s32 a, s32 b, void *m) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lqc2 $vf4, 0x0(%2)\n\t"
@@ -604,7 +604,7 @@ void func_00130054(s32 a, s32 b, void *m) {
         : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$24", "memory");
 }
 
-void func_001301E8(s32 a, s32 b, void *c) {
+void vu0_calc_node_matrices_c_001301E8(s32 a, s32 b, void *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         ".set noat\n\t"
@@ -755,7 +755,7 @@ void func_001301E8(s32 a, s32 b, void *c) {
         : "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$15", "$24", "memory");
 }
 
-void func_001303F0(s32 a, s32 b, void *c) {
+void vu0_calc_node_matrices_d_001303F0(s32 a, s32 b, void *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         ".set noat\n\t"
@@ -868,7 +868,7 @@ void func_001303F0(s32 a, s32 b, void *c) {
         : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$24", "memory");
 }
 
-void func_00130578(s32 p, s32 n) {
+void vu0_calc_vector_lengths_00130578(s32 p, s32 n) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "beqz %1, 2f\n\t"
@@ -898,78 +898,78 @@ void func_00130578(s32 p, s32 n) {
         : "memory");
 }
 
-void func_001305D0(void) {
-    D_0049B7A8 = func_0031C688();
+void tk_save_value_0049B7A8_001305D0(void) {
+    D_0049B7A8 = tk_sys_get_language_0031C688();
 }
 
-s32 func_001305F8(void) {
+s32 tk_get_value_0049B7A8_001305F8(void) {
     return D_0049B7A8;
 }
 
-void func_00130608(s32 arg0) {
+void tk_set_byte_0049B7A7_00130608(s32 arg0) {
     D_0049B7A7 = arg0;
 }
 
-s32 func_00130618(void) {
+s32 tk_get_byte_0049B7A7_00130618(void) {
     return D_0049B7A7;
 }
 
-void *func_00130628(void) {
+void *tk_get_address_004AB800_00130628(void) {
     return &D_004AB800;
 }
 
-void func_00130638(s32 arg0) {
+void tk_set_byte_004761C6_00130638(s32 arg0) {
     D_004761C6 = arg0;
 }
 
-void func_00130648(void) {
-    func_0031C738();
+void tk_call_31C738_00130648(void) {
+    tk_sys_get_flag_004761c9_0031C738();
 }
 
-s32 func_00130650(void) {
+s32 tk_get_byte_004761C6_00130650(void) {
     return D_004761C6;
 }
 
-void func_00130660(s32 arg0) {
+void tk_set_byte_004761C7_00130660(s32 arg0) {
     D_004761C7 = arg0;
 }
 
-s32 func_00130670(void) {
+s32 tk_get_byte_004761C7_00130670(void) {
     return D_004761C7;
 }
 
-void func_00130680(s32 arg0) {
+void tk_set_byte_004761C8_00130680(s32 arg0) {
     D_004761C8 = arg0;
 }
 
-s32 func_00130690(void) {
+s32 tk_get_byte_004761C8_00130690(void) {
     return D_004761C8;
 }
 
-void *func_001306A0(void) {
+void *tk_get_address_004AB7C0_001306A0(void) {
     return &D_004AB7C0;
 }
 
-void func_001306B0(s32 arg0) {
-    func_001DFF58(arg0);
-    if ((u32)(arg0 - 0x700A) < 0x1A) func_002171C0(arg0 - 0x700A);
+void tk_forward_event_id_001306B0(s32 arg0) {
+    save_give_important_item_001DFF58(arg0);
+    if ((u32)(arg0 - 0x700A) < 0x1A) meswin_set_font_flag_mask_002171C0(arg0 - 0x700A);
 }
 
-void func_001306F0(void) {
-    func_001DFFB0();
+void tk_call_1DFFB0_001306F0(void) {
+    save_remove_important_item_001DFFB0();
 }
 
-s32 func_001306F8(void) {
+s32 tk_take_flag_00359A8E_001306F8(void) {
     u8 old = D_00359A8E;
     D_00359A8E = 0;
     return old;
 }
 
-s32 func_00130708(void) {
+s32 tk_get_flag_00359A8E_00130708(void) {
     return D_00359A8E;
 }
 
-void func_00130718(u16 *p) {
+void tk_copy_fields_to_backup_00130718(u16 *p) {
     u16 a = p[0], b = p[1], c = p[2], d = p[3], e = p[4], g = p[5];
     u8 h = ((u8 *)p)[0xC], i = ((u8 *)p)[0xD];
     p[0x67] = i;
@@ -982,139 +982,139 @@ void func_00130718(u16 *p) {
     p[0x60] = a;
 }
 
-void func_00130760(void *arg0) {
+void tk_set_byte_2A_00130760(void *arg0) {
     *(u8 *)((u8 *)arg0 + 0x2A) = 1;
 }
 
-void func_00130770(u8 *p) {
-    func_0033ED50(D_0047B3F8);
+void tk_work_pop_status_00130770(u8 *p) {
+    printf(D_0047B3F8);
     *(s16 *)(p + 2) = *(u16 *)(p + 0xC2);
     p[0xD] = p[0xCE];
 }
 
-void func_001307B0(u8 *p) {
-    func_0033ED50(D_0047B430);
+void tk_work_pop_maps_001307B0(u8 *p) {
+    printf(D_0047B430);
     *(s16 *)(p + 6) = *(u16 *)(p + 0xC6);
     *(s16 *)(p + 0xA) = *(u16 *)(p + 0xCA);
 }
 
-void *func_001307F0(void) {
+void *tk_get_address_0049B7C0_001307F0(void) {
     return &D_0049B7C0;
 }
 
-s32 func_00130800(void) {
+s32 tk_get_value_004AF800_00130800(void) {
     return D_004AF800;
 }
 
-void func_00130810(s32 arg0) {
+void tk_set_byte_0049B7A6_00130810(s32 arg0) {
     D_0049B7A6 = arg0;
 }
 
-s32 func_00130820(void) {
+s32 tk_get_byte_0049B7A6_00130820(void) {
     return D_0049B7A6;
 }
 
-void func_00130830(s32 arg0) {
+void tk_set_byte_0049B7A5_00130830(s32 arg0) {
     D_0049B7A5 = arg0;
 }
 
-s32 func_00130840(void) {
+s32 tk_get_byte_0049B7A5_00130840(void) {
     return D_0049B7A5;
 }
 
-s32 func_00130850(void) {
+s32 tk_get_value_0049B7A0_00130850(void) {
     return D_0049B7A0;
 }
 
-s32 func_00130860(void) {
-    return *((u8 *)func_00130A40() + 0x2B);
+s32 tk_get_work_byte_2B_00130860(void) {
+    return *((u8 *)tk_get_work_00130A40() + 0x2B);
 }
 
-void func_00130880(s32 arg0) {
-    ((u8 *)func_00130A40())[0x2B] = arg0;
+void tk_set_work_byte_2B_00130880(s32 arg0) {
+    ((u8 *)tk_get_work_00130A40())[0x2B] = arg0;
 }
 
-void func_001308A8(s32 arg0) {
+void tk_set_flag_0049B7A4_001308A8(s32 arg0) {
     D_0049B7A4 = arg0 != 0;
 }
 
-s32 func_001308B8(void) {
+s32 tk_get_flag_0049B7A4_001308B8(void) {
     return D_0049B7A4;
 }
 
-s32 func_001308C8(s32 a) {
+s32 tk_alloc_sector_aligned_001308C8(s32 a) {
     s32 n = (a + 0x7FF) / 0x800 * 0x800;
     s32 r;
-    func_00125AA8(0x40);
-    r = func_00126F68(n, 3, 0, -1);
+    mem_set_next_alignment_00125AA8(0x40);
+    r = mem_alloc_named_00126F68(n, 3, 0, -1);
     return r;
 }
 
-void func_00130920(void) {
-    func_00125A40(0, D_0047B468, 0x196);
-    func_00125A40(1, D_0047B468, 0x197);
+void tk_check_memory_checksums_a_00130920(void) {
+    mem_check_heap_checksums_00125A40(0, D_0047B468, 0x196);
+    mem_check_heap_checksums_00125A40(1, D_0047B468, 0x197);
 }
 
-void func_00130960(void) {
-    func_00125A40(0, D_0047B468, 0x1A1);
-    func_00125A40(1, D_0047B468, 0x1A2);
+void tk_check_memory_checksums_b_00130960(void) {
+    mem_check_heap_checksums_00125A40(0, D_0047B468, 0x1A1);
+    mem_check_heap_checksums_00125A40(1, D_0047B468, 0x1A2);
 }
 
 extern u8 D_0047B468[];
 
-void func_001309A0(s32 a) {
-    ((void (*)(s32, s32))func_00127188)(a, 3);
-    ((void (*)(s32, u8 *, s32))func_00125A40)(0, D_0047B468, 0x1B1);
-    ((void (*)(s32, u8 *, s32))func_00125A40)(1, D_0047B468, 0x1B2);
+void tk_free_001309A0(s32 a) {
+    ((void (*)(s32, s32))mem_free_00127188)(a, 3);
+    ((void (*)(s32, u8 *, s32))mem_check_heap_checksums_00125A40)(0, D_0047B468, 0x1B1);
+    ((void (*)(s32, u8 *, s32))mem_check_heap_checksums_00125A40)(1, D_0047B468, 0x1B2);
 }
 
-void func_001309E8(s32 a, s32 b) {
-    s32 v = func_00183628();
+void tk_modify_flag_bit_001309E8(s32 a, s32 b) {
+    s32 v = map_get_draw_mask_00183628();
     if (b) v |= 1 << a;
     else v &= ~(1 << a);
-    func_00183610(v);
+    map_set_draw_mask_00183610(v);
 }
 
-void *func_00130A40(void) {
-    void *r = func_001D0670();
+void *tk_get_work_00130A40(void) {
+    void *r = save_get_data_ptr_001D0670();
     return r;
 }
 
-void func_00130A60(s32 arg0) {
+void tk_set_value_0049B788_00130A60(s32 arg0) {
     D_0049B788 = arg0;
 }
 
-void func_00130A70(s32 arg0, s32 arg1) {
+void tk_set_pair_0049B790_00130A70(s32 arg0, s32 arg1) {
     D_0049B790 = arg0;
     D_0049B794 = arg1;
 }
 
-void func_00130A88(s32 arg0, s32 arg1) {
+void tk_set_pair_0049B798_00130A88(s32 arg0, s32 arg1) {
     D_0049B798 = arg0;
     D_0049B79C = arg1;
 }
 
-s32 func_00130AA0(void) {
+s32 tk_get_value_0049B790_00130AA0(void) {
     return D_0049B790;
 }
 
-s32 func_00130AB0(void) {
+s32 tk_get_value_0049B794_00130AB0(void) {
     return D_0049B794;
 }
 
-s32 func_00130AC0(void) {
+s32 tk_get_value_0049B798_00130AC0(void) {
     return D_0049B798;
 }
 
-s32 func_00130AD0(void) {
+s32 tk_get_value_0049B79C_00130AD0(void) {
     return D_0049B79C;
 }
 
 extern u8 D_0047B470[];
 extern u8 D_0047B490[];
-s32 func_0033C950(u8 *);
+s32 atoi(u8 *);
 
-void func_00130AE0(u8 *p) {
+void tk_parse_startmap_00130AE0(u8 *p) {
     u8 name[0x200];
     u8 word[0x1000];
     u8 *w = word;
@@ -1125,9 +1125,9 @@ void func_00130AE0(u8 *p) {
     u8 c;
 
     name[0] = 0;
-    func_0033ED50(D_0047B470);
-    if (func_00100150()) {
-        func_0033ED50(D_0047B490, func_00100150());
+    printf(D_0047B470);
+    if (sys_get_value_00351480_00100150()) {
+        printf(D_0047B490, sys_get_value_00351480_00100150());
         for (;;) {
             c = *p++;
             if (c == 9 || c == ' ' || c == 13 || c == 10 || c == 26 || c == 0) {
@@ -1135,13 +1135,13 @@ void func_00130AE0(u8 *p) {
                     *w = 0;
                     switch (state) {
                     case 0:
-                        func_0034062C((s32)name, (s32)word);
+                        strcpy((s32)name, (s32)word);
                         break;
                     case 1:
-                        id = func_0033C950(word);
+                        id = atoi(word);
                         break;
                     case 2:
-                        val = func_0033C950(word);
+                        val = atoi(word);
                         break;
                     }
                     state++;
@@ -1149,8 +1149,8 @@ void func_00130AE0(u8 *p) {
                 w = word;
                 word[0] = 0;
                 if (c == 13 || c == 10 || c == 26 || c == 0) {
-                    if (active && func_003404E8((s32)name, func_00100150()) == 0 && id >= 0) {
-                        func_00130A88(id, val);
+                    if (active && strcmp((s32)name, sys_get_value_00351480_00100150()) == 0 && id >= 0) {
+                        tk_set_pair_0049B798_00130A88(id, val);
                     }
                     active = 1;
                     val = 0;
@@ -1175,73 +1175,73 @@ extern s32 func_2068920(s32);
 extern s32 func_2068AF0(s32);
 extern void func_2068A78(s32, u32, s32);
 extern void func_2068B58(s32);
-void func_00130AE0(u8 *p);
+void tk_parse_startmap_00130AE0(u8 *p);
 
-void func_00130CD8(void) {
+void tk_load_startmap_file_00130CD8(void) {
     s32 fd = func_2068920((s32)D_00359A70);
     if (fd >= 0) {
         s32 size = func_2068AF0(fd);
         s32 total = size + 4;
-        s32 buf = func_001308C8(total);
-        func_0033EBE0(buf, 0, total);
+        s32 buf = tk_alloc_sector_aligned_001308C8(total);
+        memset_lib(buf, 0, total);
         func_2068A78(fd, buf, size);
         func_2068B58(fd);
-        func_00130AE0((u8 *)buf);
-        func_001309A0(buf);
+        tk_parse_startmap_00130AE0((u8 *)buf);
+        tk_free_001309A0(buf);
     } else {
-        func_0033ED50(D_0047B4A0);
+        printf(D_0047B4A0);
     }
 }
 
-s32 func_00130D98(void) {
+s32 tk_get_value_0049B780_00130D98(void) {
     return D_0049B780;
 }
 
-void func_00130DA8(s32 a, s32 b) {
-    u8 *p = (u8 *)func_00130A40();
+void tk_work_set_map_00130DA8(s32 a, s32 b) {
+    u8 *p = (u8 *)tk_get_work_00130A40();
     *(u16 *)(p + 6) = *(u16 *)(p + 4);
     *(u16 *)(p + 0xA) = *(u16 *)(p + 8);
-    if (p[0x2A]) func_001307B0(p);
+    if (p[0x2A]) tk_work_pop_maps_001307B0(p);
     *(s16 *)(p + 8) = b;
     *(s16 *)(p + 4) = a;
     p[0x2A] = 0;
 }
 
-s32 func_00130E10(void) {
-    return *(u16 *)((u8 *)func_00130A40() + 0x2);
+s32 tk_work_get_byte_2_00130E10(void) {
+    return *(u16 *)((u8 *)tk_get_work_00130A40() + 0x2);
 }
 
-s32 func_00130E30(void) {
-    return *(u16 *)((u8 *)func_00130A40() + 0x6);
+s32 tk_work_get_field_6_00130E30(void) {
+    return *(u16 *)((u8 *)tk_get_work_00130A40() + 0x6);
 }
 
-s32 func_00130E50(void) {
-    return *(u16 *)((u8 *)func_00130A40() + 0xA);
+s32 tk_work_get_field_A_00130E50(void) {
+    return *(u16 *)((u8 *)tk_get_work_00130A40() + 0xA);
 }
 
-s32 func_00130E70(void) {
-    return *((u8 *)func_00130A40() + 0xD);
+s32 tk_work_get_byte_D_00130E70(void) {
+    return *((u8 *)tk_get_work_00130A40() + 0xD);
 }
 
-s32 func_00130E90(void) {
-    return *(u16 *)((u8 *)func_00130A40() + 0x0);
+s32 tk_work_get_field_0_00130E90(void) {
+    return *(u16 *)((u8 *)tk_get_work_00130A40() + 0x0);
 }
 
-s32 func_00130EB0(void) {
-    return *(u16 *)((u8 *)func_00130A40() + 0x4);
+s32 tk_work_get_field_4_00130EB0(void) {
+    return *(u16 *)((u8 *)tk_get_work_00130A40() + 0x4);
 }
 
-s32 func_00130ED0(void) {
-    return *(u16 *)((u8 *)func_00130A40() + 0x8);
+s32 tk_work_get_field_8_00130ED0(void) {
+    return *(u16 *)((u8 *)tk_get_work_00130A40() + 0x8);
 }
 
-s32 func_00130EF0(void) {
-    return *((u8 *)func_00130A40() + 0xC);
+s32 tk_work_get_byte_C_00130EF0(void) {
+    return *((u8 *)tk_get_work_00130A40() + 0xC);
 }
 
 /* 0 diffs */
-void func_00130F10(s32 id, s32 v) {
-    u8 *q = (u8 *)func_00130A40();
+void tk_request_scene_change_00130F10(s32 id, s32 v) {
+    u8 *q = (u8 *)tk_get_work_00130A40();
     s32 old = id;
     if (old < 0) {
         v = *(u16 *)(q + 0xB8);
@@ -1252,124 +1252,124 @@ void func_00130F10(s32 id, s32 v) {
     *(u16 *)(q + 2) = *(u16 *)q;
     *(u16 *)q = id;
     q[0xC] = v;
-    if (old < 0) func_00130770(q);
+    if (old < 0) tk_work_pop_status_00130770(q);
     D_0049B784 = 1;
 }
 
-void func_00130F88(void) {
+void tk_request_scene_none_00130F88(void) {
     D_0049B788 = 0;
-    func_00130F10(-1, 0);
+    tk_request_scene_change_00130F10(-1, 0);
     D_0049B78C = 0;
 }
 
-void func_00130FB8(s32 arg0) {
+void tk_set_thread_priority_00130FB8(s32 arg0) {
     ChangeThreadPriority(GetThreadId(), arg0);
 }
 
-void func_00130FE8(void) {
-    func_0033ED50(D_0047B4B0);
-    if (D_0049B78C) { if (func_0031C5E8() && D_0049B7A5) { func_0033ED50(D_0047B4C8);
+void tk_remove_scene_00130FE8(void) {
+    printf(D_0047B4B0);
+    if (D_0049B78C) { if (tk_sys_is_host_available_0031C5E8() && D_0049B7A5) { printf(D_0047B4C8);
     func_206A088();
-    } func_0033ED50(D_0047B4E0);
-    func_00217838();
-    func_0033ED50(D_0047B500);
-    func_0015E588();
+    } printf(D_0047B4E0);
+    meswin_init_all_windows_00217838();
+    printf(D_0047B500);
+    atel_system_reset_0015E588();
     D_0049B78C = 0;
-    } else func_0033ED50(D_0047B520);
-    func_0033ED50(D_0047B538);
+    } else printf(D_0047B520);
+    printf(D_0047B538);
 }
 
-u32 func_00131090(u32 a, u32 b) {
+u32 math_round_up_to_multiple_00131090(u32 a, u32 b) {
     return (a + b - 1) / b * b;
 }
 
-void func_001310B0(s32 a) {
-    func_001B4D10(a);
-    func_00217FE8();
-    func_00217838();
-    func_0033ED50(D_0047B550, a);
-    func_00130FE8();
-    func_0033ED50(D_0047B568);
-    func_0015DEA0(a);
+void tk_init_scene_001310B0(s32 a) {
+    cam_system_init_001B4D10(a);
+    meswin_request_close_all_00217FE8();
+    meswin_init_all_windows_00217838();
+    printf(D_0047B550, a);
+    tk_remove_scene_00130FE8();
+    printf(D_0047B568);
+    atel_system_init_0015DEA0(a);
     D_0049B784 = 0;
     D_0049B78C = 1;
     D_0049B788 = 0;
-    D_0049B7A0 = func_001D08B0();
+    D_0049B7A0 = save_get_value_373ef4_001D08B0();
 }
 
-void func_00131138(void) {
-    func_0015DD50();
+void tk_call_15DD50_set_flag_00131138(void) {
+    stub_0015DD50();
     D_0049B780 = 1;
 }
 
-s32 func_00131160(void) {
+s32 return_zero_00131160(void) {
     return 0;
 }
 
 void func_206B6D0(void);
 
-void func_00131168(void) {
+void tk_scene_frame_update_00131168(void) {
     if (D_0049B784) {
         if (D_0049B788 <= 0) {
-            func_001310B0(*(u16 *)func_00130A40());
+            tk_init_scene_001310B0(*(u16 *)tk_get_work_00130A40());
         } else {
             D_0049B788--;
         }
     }
-    func_0015DC90();
+    atel_frame_update_0015DC90();
     D_0049B780 = 0;
-    func_00131138();
-    ((void (*)(s32))func_001480D8)(1);
-    if (func_0031C5E8()) {
-        if (func_00315218()) {
+    tk_call_15DD50_set_flag_00131138();
+    ((void (*)(s32))stub_001480D8)(1);
+    if (tk_sys_is_host_available_0031C5E8()) {
+        if (ffx_get_flag_005b2c68_00315218()) {
             func_206B6D0();
-            func_003151F8();
+            ffx_clear_flag_005b2c68_003151F8();
         }
     }
-    func_00317C00();
+    tk_snd_frame_update_if_pending_00317C00();
 }
 
-void func_00131200(void) {
-    func_001312E0(0, 0);
+void tk_flip_display_zero_00131200(void) {
+    tk_call_31D4C8_001312E0(0, 0);
 }
 
-void func_00131210(s32 a) {
+void tk_vsync_wait_setup_00131210(s32 a) {
     s32 *p;
-    func_00131200();
+    tk_flip_display_zero_00131200();
     FlushCache(0);
     __asm__ volatile("sync");
     __asm__ volatile("sync.p");
-    p = (s32 *)func_0031E5F0(1);
+    p = (s32 *)sceDmaGetChan(1);
     *p |= 0x40;
-    func_0031E940((s32)p, a);
+    sceDmaSend((s32)p, a);
 }
 
 extern s32 func_2077300();
-void func_0015DE50(void);
+void atel_call_20741F0_0015DE50(void);
 
 
-void func_00131260(a, b)
+void tk_movie_frame_sync_00131260(a, b)
 s32 a;
 s32 b;
 {
     s32 r;
-    ((s32 (*)(s32, s32))func_0015DE50)(a, b);
+    ((s32 (*)(s32, s32))atel_call_20741F0_0015DE50)(a, b);
     r = ((s32 (*)(s32, s32, s32))func_2077300)(0, 0, 0);
     
-    if (((s32 (*)(void))func_00130820)()) {
-        ((void (*)(s32))func_00131210)(r);
-        ((void (*)(s32, s32))func_001312E0)(0, 0);
+    if (((s32 (*)(void))tk_get_byte_0049B7A6_00130820)()) {
+        ((void (*)(s32))tk_vsync_wait_setup_00131210)(r);
+        ((void (*)(s32, s32))tk_call_31D4C8_001312E0)(0, 0);
     }
-    ((void (*)(s32))func_00130810)(0);
+    ((void (*)(s32))tk_set_byte_0049B7A6_00130810)(0);
 }
 
-void func_001312C0(void) {
-    func_0015DD58();
-    func_00317C00();
+void tk_scene_call_15DD58_001312C0(void) {
+    atel_frame_draw_0015DD58();
+    tk_snd_frame_update_if_pending_00317C00();
 }
 
-s32 func_001312E0(s32 arg0, s32 arg1) {
-    s32 r = func_0031D4C8(arg0, arg1 & 0xFFFF);
+s32 tk_call_31D4C8_001312E0(s32 arg0, s32 arg1) {
+    s32 r = sceGsSyncPath(arg0, arg1 & 0xFFFF);
     return r;
 }
 
@@ -1378,83 +1378,83 @@ void func_2077590(s32);
 void func_2073EB8(s32);
 void func_2077698(void);
 s32 func_2075F08(void);
-void func_00131210(s32);
-void func_00131260();
+void tk_vsync_wait_setup_00131210(s32);
+void tk_movie_frame_sync_00131260();
 
-void func_00131300(void) {
-    if (func_0031C5E8()) {
-        if (func_00315218()) {
+void tk_scene_end_frame_00131300(void) {
+    if (tk_sys_is_host_available_0031C5E8()) {
+        if (ffx_get_flag_005b2c68_00315218()) {
             func_206B6D0();
-            func_003151F8();
+            ffx_clear_flag_005b2c68_003151F8();
         }
         func_2077590(0);
         func_2073EB8(0);
         func_2077590(1);
         func_2073EB8(1);
         func_2077698();
-        if (func_00130820()) {
-            func_00131210(func_2075F08());
-            func_001312E0(0, 0);
+        if (tk_get_byte_0049B7A6_00130820()) {
+            tk_vsync_wait_setup_00131210(func_2075F08());
+            tk_call_31D4C8_001312E0(0, 0);
         }
-        func_00131260();
+        tk_movie_frame_sync_00131260();
     }
 }
 
-void func_001313A0(void) {
-    func_0015DD78();
+void tk_call_15DD78_001313A0(void) {
+    atel_update_letterbox_flag_0015DD78();
 }
 
-void func_001313A8(void) {
+void stub_001313A8(void) {
 }
 
-void func_001313B0(void) {
+void stub_001313B0(void) {
 }
 
-void func_001313B8(void) {
-    func_00315628();
-    func_00315150();
-    func_00130F88();
+void tk_reset_scene_001313B8(void) {
+    stub_00315628();
+    ffx_pad_init_all_ports_00315150();
+    tk_request_scene_none_00130F88();
     D_0049B780 = 1;
 }
 
-void func_001313F0(void) {
-    func_00315150();
+void tk_call_315150_001313F0(void) {
+    ffx_pad_init_all_ports_00315150();
 }
 
-void func_001313F8(void) {
-    func_001313F0();
-    func_001313B8();
+void tk_reset_all_001313F8(void) {
+    tk_call_315150_001313F0();
+    tk_reset_scene_001313B8();
 }
 
 extern u8 D_0047B578[];
 extern u8 D_0047B598[];
 extern void func_20749C8(void);
-extern void func_00313918(void);
-extern void func_00314EF8(s32 a, s32 b);
+extern void ffx_threads_shutdown_00313918(void);
+extern void ffx_pad_close_port_00314EF8(s32 a, s32 b);
 
-void func_00131418(void) {
-    func_00153348();
-    func_0031B848();
-    func_00314EF8(-1, 0);
-    func_00313918();
-    if (func_0031C5E8()) {
+void tk_shutdown_for_exit_00131418(void) {
+    atel_call_15DE58_00153348();
+    stub_0031B848();
+    ffx_pad_close_port_00314EF8(-1, 0);
+    ffx_threads_shutdown_00313918();
+    if (tk_sys_is_host_available_0031C5E8()) {
         func_20749C8();
     }
-    func_00321230();
-    if (func_0031C5E8()) {
-        func_0033ED50(D_0047B578);
-        ((void (*)(void))func_0031AE58)();
-        func_0033ED50(D_0047B598);
+    scePadEnd();
+    if (tk_sys_is_host_available_0031C5E8()) {
+        printf(D_0047B578);
+        ((void (*)(void))tk_dbg_free_buffer_0031AE58)();
+        printf(D_0047B598);
     }
-    func_00130FB8(0);
-    func_00217870();
+    tk_set_thread_priority_00130FB8(0);
+    stub_00217870();
 }
 
-s32 func_001314A8(s32 a, s32 b) {
-    u8 *t = func_00172340();
+s32 tk_file_load_alloc_001314A8(s32 a, s32 b) {
+    u8 *t = mscd_get_env_00172340();
     u8 *p;
     (*(s32 (**)(s32))(t + 0x10))(a);
-    p = (u8 *)func_001308C8((*(s32 (**)(s32))(t + 0x14))(b));
+    p = (u8 *)tk_alloc_sector_aligned_001308C8((*(s32 (**)(s32))(t + 0x14))(b));
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;
@@ -1470,30 +1470,30 @@ extern u8 D_0047B5D0[];
 extern u8 D_0047B5E8[];
 extern u8 D_0047B5F8[];
 
-u8 *func_00131548(s32 a, s32 b) {
-    u8 *t = func_00172340();
+u8 *tk_file_load_event_00131548(s32 a, s32 b) {
+    u8 *t = mscd_get_env_00172340();
     u8 *p;
     s32 r;
     (*(s32 (**)(s32))(t + 0x10))(a);
     r = (*(s32 (**)(s32))(t + 0x14))(b);
-    ((void (*)(u8 *))func_0015C090)(D_0047B5C0);
-    p = (u8 *)func_001308C8(r);
-    ((void (*)(u8 *))func_0015C090)(D_0047B5D0);
+    ((void (*)(u8 *))dbg_print_line0_0015C090)(D_0047B5C0);
+    p = (u8 *)tk_alloc_sector_aligned_001308C8(r);
+    ((void (*)(u8 *))dbg_print_line0_0015C090)(D_0047B5D0);
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;
     p[3] = 0;
     FlushCache(0);
-    ((void (*)(u8 *))func_0015C090)(D_0047B5E8);
+    ((void (*)(u8 *))dbg_print_line0_0015C090)(D_0047B5E8);
     (*(s32 (**)(s32, u8 *, s32, s32))(t + 0))(b, p, 0, 0);
-    ((void (*)(u8 *))func_0015C090)(D_0047B5F8);
+    ((void (*)(u8 *))dbg_print_line0_0015C090)(D_0047B5F8);
     (*(s32 (**)(s32))(t + 8))(0);
     FlushCache(0);
     return p;
 }
 
-void func_00131628(s32 a, s32 b, void *c) {
-    u8 *t = func_00172340();
+void tk_file_read_into_00131628(s32 a, s32 b, void *c) {
+    u8 *t = mscd_get_env_00172340();
     (*(s32 (**)(s32))(t + 0x10))(a);
     (*(s32 (**)(s32))(t + 0x14))(b);
     FlushCache(0);
@@ -1502,28 +1502,28 @@ void func_00131628(s32 a, s32 b, void *c) {
     FlushCache(0);
 }
 
-void func_001316B8(s32 a, s32 b, s32 c) {
+void tk_file_read_nonblock_001316B8(s32 a, s32 b, s32 c) {
     void **p;
-    func_0033ED50(D_0047B608, a, b, c);
-    p = func_00172340();
+    printf(D_0047B608, a, b, c);
+    p = mscd_get_env_00172340();
     ((void (*)(s32))p[4])(a);
     FlushCache(0);
     ((s32 (*)(s32, s32, s32, s32))p[0])(b, c, 0, 0);
 }
 
-s32 func_00131748(s32 arg0) {
-    s32 r = ((s32 (*)(s32))*(s32 *)((u8 *)func_00172340() + 8))(arg0);
+s32 tk_file_sync_00131748(s32 arg0) {
+    s32 r = ((s32 (*)(s32))*(s32 *)((u8 *)mscd_get_env_00172340() + 8))(arg0);
     return r;
 }
 
-s32 func_00131778(s32 a, s32 b, s32 c) {
-    u8 *t = func_00172340();
+s32 tk_file_load_alloc_min_00131778(s32 a, s32 b, s32 c) {
+    u8 *t = mscd_get_env_00172340();
     u8 *p;
     s32 r;
     (*(s32 (**)(s32))(t + 0x10))(a);
     r = (*(s32 (**)(s32))(t + 0x14))(b);
     if (r < c) r = c;
-    p = (u8 *)func_001308C8(r);
+    p = (u8 *)tk_alloc_sector_aligned_001308C8(r);
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;
@@ -1536,133 +1536,133 @@ s32 func_00131778(s32 a, s32 b, s32 c) {
 }
 
 typedef struct { u8 pad[0x10]; void (*f10)(s32); s32 (*f14)(s32); } S_00131838;
-s32 func_00131838(s32 a, s32 b) {
-    S_00131838 *s = (S_00131838 *)func_00172340();
+s32 tk_file_get_size_00131838(s32 a, s32 b) {
+    S_00131838 *s = (S_00131838 *)mscd_get_env_00172340();
     s->f10(a);
     return s->f14(b);
 }
 __asm__(".balign 8");
 
-void func_00131890(void) {
-    D_00359A94 = func_001314A8(0x18, 4);
-    func_0033ED50(D_0047B630);
+void tk_read_event_mapinfo_00131890(void) {
+    D_00359A94 = tk_file_load_alloc_001314A8(0x18, 4);
+    printf(D_0047B630);
 }
 
-void func_001318C0(void) {
+void stub_001318C0(void) {
 }
 
-void func_001318C8(s32 arg0) {
-    ((u8 *)func_001306A0())[0xC] = arg0;
+void tk_boot_log_set_enabled_001318C8(s32 arg0) {
+    ((u8 *)tk_get_address_004AB7C0_001306A0())[0xC] = arg0;
 }
 
-void func_001318F0(void) {
+void tk_boot_log_reset_line_001318F0(void) {
     D_0049B7AC = 0;
 }
 
-void func_00131900(void) {
+void tk_boot_log_next_line_00131900(void) {
     D_0049B7B0++;
     if (D_0049B7AC < 0x14C) D_0049B7AC += 0x14;
     else D_0049B7AC = 0;
 }
 
-void func_00131938(u8 *s) {
+void tk_boot_log_print_00131938(u8 *s) {
     u8 buf[0x20];
     u8 out[0x100];
     s32 i;
-    if (!*(s8 *)((u8 *)func_001306A0() + 0xC)) return;
-    func_0031D4C8(0, 0);
-    func_00340B10(buf, (s32)s, 0x17);
-    for (i = func_00340740((s32)s); i < 0x17; i++) buf[i] = ' ';
+    if (!*(s8 *)((u8 *)tk_get_address_004AB7C0_001306A0() + 0xC)) return;
+    sceGsSyncPath(0, 0);
+    strncpy(buf, (s32)s, 0x17);
+    for (i = strlen((s32)s); i < 0x17; i++) buf[i] = ' ';
     buf[0x17] = 0;
-    func_0033FF08((s32)out, D_0047B648, D_0049B7B0, buf);
-    func_0016DFD8(0x30, D_0049B7AC + 0x20, out, func_00105830(), 1);
-    func_00131900();
+    sprintf((s32)out, D_0047B648, D_0049B7B0, buf);
+    movie_font_draw_string_0016DFD8(0x30, D_0049B7AC + 0x20, out, sys_get_stack_top_003543C8_00105830(), 1);
+    tk_boot_log_next_line_00131900();
 }
 
-void func_00131A20(void) {
-    if (D_00359A90) func_001309A0(D_00359A90);
-    D_00359A90 = func_00131778(0x19, 0, 0x8000);
+void tk_load_group19_file_00131A20(void) {
+    if (D_00359A90) tk_free_001309A0(D_00359A90);
+    D_00359A90 = tk_file_load_alloc_min_00131778(0x19, 0, 0x8000);
 }
 
-void func_00131A68(void) {
+void tk_init_work_00131A68(void) {
     s32 *p;
-    func_001318F0();
+    tk_boot_log_reset_line_001318F0();
     D_0049B7B0 = 0;
-    func_00315660();
-    func_00314FD8();
-    func_00315598();
+    stub_00315660();
+    ffx_pad_clear_open_flags_00314FD8();
+    ffx_frame_system_init_00315598();
     D_0049B7A4 = 1;
     D_0049B7A5 = 0;
     D_00359A90 = 0;
-    func_00130608(0);
-    func_00130880(0);
-    func_00130810(0);
-    p = func_00130A40();
+    tk_set_byte_0049B7A7_00130608(0);
+    tk_set_work_byte_2B_00130880(0);
+    tk_set_byte_0049B7A6_00130810(0);
+    p = tk_get_work_00130A40();
     p[4] = (p[4] | 0x2000000) & ~0x4000000;
 }
 
-void func_00131AF8(void) {
-    func_0033ED50(D_0047B650, 0);
-    if (func_00130650() != 0) { S12_00131AF8 t = D_0047B6B0;
-    if (D_0048CEA1 == 0) { func_0033ED50(D_0047B6C0, t.a);
-    func_0033ED50(D_0047B6D0, t.b);
-    func_0033ED50(D_0047B6E0, t.c);
-    func_001757A8(&t);
-    } } func_001741A8(0);
-    func_0033ED50(D_0047B6F0);
-    func_0016B4C0(0);
-    func_0033ED50(D_0047B708);
-    func_0033ED50(D_0047B728);
-    func_00130A70(0x17, 0);
-    func_00130A88(0x17, 0);
+void tk_init_disc_callback_00131AF8(void) {
+    printf(D_0047B650, 0);
+    if (tk_get_byte_004761C6_00130650() != 0) { S12_00131AF8 t = D_0047B6B0;
+    if (D_0048CEA1 == 0) { printf(D_0047B6C0, t.a);
+    printf(D_0047B6D0, t.b);
+    printf(D_0047B6E0, t.c);
+    mscd_search_data_files_001757A8(&t);
+    } } mscd_set_value_0035f51c_001741A8(0);
+    printf(D_0047B6F0);
+    filesystem_mode_init_0016B4C0(0);
+    printf(D_0047B708);
+    printf(D_0047B728);
+    tk_set_pair_0049B790_00130A70(0x17, 0);
+    tk_set_pair_0049B798_00130A88(0x17, 0);
     D_00359A94 = 0;
-    if (func_0031C5E8()) { func_0033ED50(D_0047B748);
-    func_00130CD8();
+    if (tk_sys_is_host_available_0031C5E8()) { printf(D_0047B748);
+    tk_load_startmap_file_00130CD8();
     };
 }
 
-void func_00131C00(void) {
+void TkInitReadSoundShoutFile(void) {
     s32 x;
     s32 y;
-    func_00131938(D_0047B760);
-    func_0033ED50(D_0047B768);
-    x = func_00131838(0x18, 5);
-    y = func_001314A8(0x18, 5);
-    func_00131938(D_0047B788);
-    func_0033ED50(D_0047B790, y, x);
-    func_00319280(y, x);
-    func_00131938(D_0047B7A8);
-    func_0031A7D0(1);
-    if (y) func_001309A0(y);
-    func_0033ED50(D_0047B7B0);
-    func_00131938(D_0047B7D8);
+    tk_boot_log_print_00131938(D_0047B760);
+    printf(D_0047B768);
+    x = tk_file_get_size_00131838(0x18, 5);
+    y = tk_file_load_alloc_001314A8(0x18, 5);
+    tk_boot_log_print_00131938(D_0047B788);
+    printf(D_0047B790, y, x);
+    tk_snd_standby_shout_stream_00319280(y, x);
+    tk_boot_log_print_00131938(D_0047B7A8);
+    tk_snd_call_253498_status_0031A7D0(1);
+    if (y) tk_free_001309A0(y);
+    printf(D_0047B7B0);
+    tk_boot_log_print_00131938(D_0047B7D8);
 }
 
-void func_00131CC0(void) {
+void TkInitReadSoundBattleMusicFile(void) {
     s32 v;
-    func_00131938(D_0047B7E0);
-    func_0033ED50(D_0047B7F0);
-    v = func_00131838(0x26, 0xE);
-    func_0033ED50(D_0047B818, 0xE, v);
-    if (v > 0x7FFF) func_0033ED50(D_0047B848);
-    func_00131938(D_0047B8A8);
-    func_00131628(0x26, 0xE, func_001307F0());
+    tk_boot_log_print_00131938(D_0047B7E0);
+    printf(D_0047B7F0);
+    v = tk_file_get_size_00131838(0x26, 0xE);
+    printf(D_0047B818, 0xE, v);
+    if (v > 0x7FFF) printf(D_0047B848);
+    tk_boot_log_print_00131938(D_0047B8A8);
+    tk_file_read_into_00131628(0x26, 0xE, tk_get_address_0049B7C0_001307F0());
     D_004AF800 = v;
-    func_0033ED50(D_0047B8B8);
+    printf(D_0047B8B8);
 }
 
-void func_00131D68(void) {
+void tk_init_sound_save_block_00131D68(void) {
     s32 h;
-    func_00131938(D_0047B8E0);
-    func_00131838(0x18, 0);
-    h = func_001314A8(0x18, 0);
-    func_00131938(D_0047B8F0);
-    func_00254258((u8 *)h);
-    func_00131938(D_0047B900);
-    func_0031A7D0(1);
-    func_002534E0(1);
-    func_00131938(D_0047B910);
-    func_001309A0(h);
+    tk_boot_log_print_00131938(D_0047B8E0);
+    tk_file_get_size_00131838(0x18, 0);
+    h = tk_file_load_alloc_001314A8(0x18, 0);
+    tk_boot_log_print_00131938(D_0047B8F0);
+    snd_cmd_28_send_00254258((u8 *)h);
+    tk_boot_log_print_00131938(D_0047B900);
+    tk_snd_call_253498_status_0031A7D0(1);
+    snd_sync_commands_002534E0(1);
+    tk_boot_log_print_00131938(D_0047B910);
+    tk_free_001309A0(h);
 }
 
 extern void t_00131938(u8 *) __asm__("func_00131938");
@@ -1675,7 +1675,7 @@ extern u8 D_0047B930[];
 extern u8 D_0047B948[];
 extern u8 D_0047B960[];
 
-void func_00131DF0(void) {
+void TkInitSoundSave(void) {
     s32 i;
     t_00131938(D_0047B920);
     t_0033ED50(D_0047B930);
@@ -1687,90 +1687,90 @@ void func_00131DF0(void) {
     t_0033ED50(D_0047B960);
 }
 
-void func_00131E68(s32 a) {
+void tk_init_wave_info_00131E68(s32 a) {
     s32 x;
     s32 y;
     u8 *v;
     s32 n;
     if (D_0048CEA1) return;
-    func_00131938(D_0047B980);
-    if (a) { x = func_001314A8(0x2C, 1);
-    y = func_00131838(0x2C, 1);
+    tk_boot_log_print_00131938(D_0047B980);
+    if (a) { x = tk_file_load_alloc_001314A8(0x2C, 1);
+    y = tk_file_get_size_00131838(0x2C, 1);
     } else { x = 0;
     y = 0;
-    } func_00131938(D_0047B9A0);
-    v = func_00172340();
+    } tk_boot_log_print_00131938(D_0047B9A0);
+    v = mscd_get_env_00172340();
     ((s32 (*)(s32))*(s32 *)(v + 0x10))(0x2C);
     n = ((s32 (*)(s32))*(s32 *)(v + 4))(0);
-    func_0033ED50(D_0047B9B8, n);
-    func_00131938(D_0047B9D8);
-    func_00253B78(x, y, n);
-    func_00131938(D_0047B9F0);
-    if (x) func_001309A0(x);
+    printf(D_0047B9B8, n);
+    tk_boot_log_print_00131938(D_0047B9D8);
+    snd_send_bank_rpc4_00253B78(x, y, n);
+    tk_boot_log_print_00131938(D_0047B9F0);
+    if (x) tk_free_001309A0(x);
 }
 
-void func_00131F60(s32 a) {
+void tk_init_music_info_00131F60(s32 a) {
     s32 x;
     s32 y;
     u8 *v;
     s32 n;
     if (D_0048CEA1) return;
-    func_00131938(D_0047BA08);
-    if (a) { x = func_001314A8(0x2D, 1);
-    y = func_00131838(0x2D, 1);
+    tk_boot_log_print_00131938(D_0047BA08);
+    if (a) { x = tk_file_load_alloc_001314A8(0x2D, 1);
+    y = tk_file_get_size_00131838(0x2D, 1);
     } else { x = 0;
     y = 0;
-    } v = func_00172340();
+    } v = mscd_get_env_00172340();
     ((s32 (*)(s32))*(s32 *)(v + 0x10))(0x2D);
     n = ((s32 (*)(s32))*(s32 *)(v + 4))(0);
-    func_0033ED50(D_0047BA20, n);
-    func_00131938(D_0047BA48);
-    func_00253BF0(x, y, n);
-    func_00131938(D_0047BA60);
-    if (x) func_001309A0(x);
+    printf(D_0047BA20, n);
+    tk_boot_log_print_00131938(D_0047BA48);
+    snd_send_bank_rpc5_00253BF0(x, y, n);
+    tk_boot_log_print_00131938(D_0047BA60);
+    if (x) tk_free_001309A0(x);
 }
 
-void func_00132048(void) {
-    func_00131938(D_0047BA78);
-    func_0031A0B0();
-    func_00131938(D_0047BA88);
-    func_00131E68(1);
-    func_00131938(D_0047BA98);
-    func_0031A028(0);
-    func_00131938(D_0047BAA8);
-    func_00131D68();
-    func_00131938(D_0047BAB8);
-    func_00131DF0();
-    func_00131938(D_0047BAC8);
-    func_00131F60(1);
-    func_00131938(D_0047BAD8);
-    func_00131C00();
-    func_00131938(D_0047BAE0);
-    func_00131CC0();
+void tk_init_sound_00132048(void) {
+    tk_boot_log_print_00131938(D_0047BA78);
+    tk_snd_clear_status_0031A0B0();
+    tk_boot_log_print_00131938(D_0047BA88);
+    tk_init_wave_info_00131E68(1);
+    tk_boot_log_print_00131938(D_0047BA98);
+    tk_snd_sort_common_wave_with_set_0031A028(0);
+    tk_boot_log_print_00131938(D_0047BAA8);
+    tk_init_sound_save_block_00131D68();
+    tk_boot_log_print_00131938(D_0047BAB8);
+    TkInitSoundSave();
+    tk_boot_log_print_00131938(D_0047BAC8);
+    tk_init_music_info_00131F60(1);
+    tk_boot_log_print_00131938(D_0047BAD8);
+    TkInitReadSoundShoutFile();
+    tk_boot_log_print_00131938(D_0047BAE0);
+    TkInitReadSoundBattleMusicFile();
 }
 
-void func_001320F8(void) {
+void TkInitWaveInfoHdd(void) {
     s32 def = (s32)D_0047BAE8;
     s32 r = def;
-    func_0033ED50(D_0047BAF0);
-    if (D_00473A58) r = (s32)func_00176868(0x2C);
-    func_0033ED50(D_0047BB08, r);
-    func_00253C68(r);
+    printf(D_0047BAF0);
+    if (D_00473A58) r = (s32)hdd_make_file_path_00176868(0x2C);
+    printf(D_0047BB08, r);
+    snd_rpc_06_name_00253C68(r);
     r = def;
-    func_0033ED50(D_0047BB20);
-    func_0033ED50(D_0047BB48);
-    if (D_00473A58) r = (s32)func_00176868(0x2D);
-    func_0033ED50(D_0047BB60, r);
-    func_00253C98(r);
-    func_0033ED50(D_0047BB80);
+    printf(D_0047BB20);
+    printf(D_0047BB48);
+    if (D_00473A58) r = (s32)hdd_make_file_path_00176868(0x2D);
+    printf(D_0047BB60, r);
+    snd_rpc_07_name_00253C98(r);
+    printf(D_0047BB80);
 }
 
-void func_001321C0(void) {
-    func_00131E68(0);
+void tk_init_wave_info_thunk_001321C0(void) {
+    tk_init_wave_info_00131E68(0);
 }
 
-void func_001321C8(void) {
-    func_001321C0();
+void tk_init_wave_info_thunk2_001321C8(void) {
+    tk_init_wave_info_thunk_001321C0();
 }
 
 typedef struct {
@@ -1802,12 +1802,12 @@ typedef struct {
 extern char D_0047BBA8[];
 extern char D_0047BBC0[];
 
-void func_001321D0(void) {
+void tk_init_save_work_001321D0(void) {
     S001321D0 *p;
     s32 i;
 
-    func_0033ED50(D_0047BBA8);
-    p = (S001321D0 *)func_00130A40();
+    printf(D_0047BBA8);
+    p = (S001321D0 *)tk_get_work_00130A40();
     p->x0 = 0;
     p->xC = 0;
     p->x4 = 0xFFFF;
@@ -1847,23 +1847,23 @@ void func_001321D0(void) {
     p->xE8 = 0;
     p->xEA = 0;
     p->xEC = 0;
-    func_001536B0();
-    func_001589C8();
-    if (func_00145618()) {
-        func_0033ED50(D_0047BBC0);
-        func_001CF738(1);
+    save_clear_area_001536B0();
+    config_apply_display_mode_001589C8();
+    if (is_1BF7D8_active_00145618()) {
+        printf(D_0047BBC0);
+        config_set_bit15_001CF738(1);
     }
 }
 
-u16 func_00132398(s32 arg0) {
+u16 tk_vibration_curve_value_00132398(s32 arg0) {
     return D_00359A98[arg0 / 64];
 }
 
-u16 func_001323C8(s32 arg0) {
+u16 tk_vibration_curve_value_inverted_001323C8(s32 arg0) {
     return D_00359A98[(0x1000 - arg0) / 64];
 }
 
-void func_00132400(void) {
+void tk_init_vibration_curve_00132400(void) {
     u16 *p = (u16 *)D_00359A98;
     s32 v = 0x1000;
     s32 i = 0;
@@ -1877,13 +1877,13 @@ void func_00132400(void) {
     p[-1] = 0;
 }
 
-void func_00132458(s32 arg0, s32 arg1) {
-    func_0033ED50(D_0047BBE0, arg1);
-    func_00131628(0x18, 8, D_004AB800);
+void tk_load_vibration_file_00132458(s32 arg0, s32 arg1) {
+    printf(D_0047BBE0, arg1);
+    tk_file_read_into_00131628(0x18, 8, D_004AB800);
 }
 
-void func_00132488(s32 arg0, s32 arg1) {
-    func_00132458(arg0, arg1);
+void tk_load_vibration_file_thunk_00132488(s32 arg0, s32 arg1) {
+    tk_load_vibration_file_00132458(arg0, arg1);
 }
 
 extern u8 D_0047BBF8[];
@@ -1926,14 +1926,14 @@ extern u8 D_0047BF60[];
 extern u8 D_0047BF70[];
 extern u8 D_0047BF88[];
 extern s32 func_2074968(void);
-extern void func_0031AF58(void);
-extern void func_00313750(void);
-extern void func_00217230(void);
-extern void func_0031AE68(void);
-extern void func_001533F0(void);
-extern void func_00132400(void);
+extern void ffx_host_link_bind_0031AF58(void);
+extern void ffx_threads_init_00313750(void);
+extern void meswin_init_system_00217230(void);
+extern void tk_dbg_init_0031AE68(void);
+extern void atel_boot_init_001533F0(void);
+extern void tk_init_vibration_curve_00132400(void);
 
-void func_00132490(void) {
+void tk_init_00132490(void) {
     u8 *p;
     u8 *d;
     u8 *t;
@@ -1942,25 +1942,25 @@ void func_00132490(void) {
     s32 i;
     s32 v;
 
-    func_00130FB8(0x20);
-    func_0033ED50(D_0047BBF8);
-    func_0033ED50(D_0047BC08);
-    ((void (*)(void))func_00131A68)();
-    func_0033ED50(D_0047BC20);
-    if (func_0031C5E8()) {
+    tk_set_thread_priority_00130FB8(0x20);
+    printf(D_0047BBF8);
+    printf(D_0047BC08);
+    ((void (*)(void))tk_init_work_00131A68)();
+    printf(D_0047BC20);
+    if (tk_sys_is_host_available_0031C5E8()) {
         v = func_2074968();
-        func_0033ED50(D_0047BC38, v);
-        ((void (*)(void))func_0031AF58)();
+        printf(D_0047BC38, v);
+        ((void (*)(void))ffx_host_link_bind_0031AF58)();
     }
-    ((void (*)(void))func_00313750)();
-    ((void (*)(void))func_001313B8)();
-    func_00314DF8(0, 0);
-    func_00314DF8(1, 0);
-    func_0033ED50(D_0047BC58);
-    ((void (*)(void))func_0031B770)();
-    func_00315440(2);
-    func_0033EBE0((s32)func_001306A0(), 0, 0x40);
-    d = func_001306A0();
+    ((void (*)(void))ffx_threads_init_00313750)();
+    ((void (*)(void))tk_reset_scene_001313B8)();
+    ffx_pad_open_port_00314DF8(0, 0);
+    ffx_pad_open_port_00314DF8(1, 0);
+    printf(D_0047BC58);
+    ((void (*)(void))tk_mc_init_0031B770)();
+    ffx_wait_vsync_00315440(2);
+    memset_lib((s32)tk_get_address_004AB7C0_001306A0(), 0, 0x40);
+    d = tk_get_address_004AB7C0_001306A0();
     d[0xE] = D_00473A58;
     d[0xF] = 1;
     d[0x10] = 1;
@@ -1971,102 +1971,102 @@ void func_00132490(void) {
     d[0x13] |= 0x20;
     d[0x17] |= 2;
     d[0x14] |= 0xA;
-    if (!func_00130650()) {
-        func_0033ED50(D_0047BC70);
-        func_0031BDC0(D_0047BC88, (s32)func_001306A0(), 0x40);
-        func_0033ED50(D_0047BC98);
+    if (!tk_get_byte_004761C6_00130650()) {
+        printf(D_0047BC70);
+        tk_mc_read_file_0031BDC0(D_0047BC88, (s32)tk_get_address_004AB7C0_001306A0(), 0x40);
+        printf(D_0047BC98);
     }
-    p = func_001306A0();
-    func_00175380(((s8 *)p)[8]);
-    func_0033ED50(D_0047BCB0);
-    func_0033ED50(D_0047BCE8, ((s8 *)p)[8]);
-    func_0033ED50(D_0047BD08, ((s8 *)p)[0xA]);
-    func_0033ED50(D_0047BD28, ((s8 *)p)[0xF]);
-    func_0033ED50(D_0047BD48, ((s8 *)p)[0xB]);
-    func_0033ED50(D_0047BD68, ((s8 *)p)[9]);
-    func_0033ED50(D_0047BD88, ((s8 *)p)[0xC]);
-    func_0033ED50(D_0047BDA8, ((s8 *)p)[0xD]);
-    func_0033ED50(D_0047BDC8, ((s8 *)p)[0xE]);
-    func_0033ED50(D_0047BDE8, ((s8 *)p)[0x10]);
-    func_0033ED50(D_0047BCB0);
-    func_00317560(((s8 *)p)[0xD]);
+    p = tk_get_address_004AB7C0_001306A0();
+    debug_printf_enable_00175380(((s8 *)p)[8]);
+    printf(D_0047BCB0);
+    printf(D_0047BCE8, ((s8 *)p)[8]);
+    printf(D_0047BD08, ((s8 *)p)[0xA]);
+    printf(D_0047BD28, ((s8 *)p)[0xF]);
+    printf(D_0047BD48, ((s8 *)p)[0xB]);
+    printf(D_0047BD68, ((s8 *)p)[9]);
+    printf(D_0047BD88, ((s8 *)p)[0xC]);
+    printf(D_0047BDA8, ((s8 *)p)[0xD]);
+    printf(D_0047BDC8, ((s8 *)p)[0xE]);
+    printf(D_0047BDE8, ((s8 *)p)[0x10]);
+    printf(D_0047BCB0);
+    tk_snd_set_flag_005b4adc_00317560(((s8 *)p)[0xD]);
     D_00473A58 = ((s8 *)p)[0xE];
-    func_00131AF8();
-    func_00172330();
-    m = func_00172340();
-    t = func_001306A0();
+    tk_init_disc_callback_00131AF8();
+    mscd_register_handler_00172330();
+    m = mscd_get_env_00172340();
+    t = tk_get_address_004AB7C0_001306A0();
     (*(void (**)(s32))(m + 0x7C))(((s8 *)t)[0xA]);
     (*(void (**)(s32))(m + 0x84))(((s8 *)t)[0xF]);
-    func_00131938(D_0047BE08);
-    ((void (*)(void))func_00131890)();
-    func_00131938(D_0047BE18);
-    func_0033ED50(D_0047BE20);
-    ((void (*)(void))func_00217230)();
-    func_0033ED50(D_0047BE38);
-    ((void (*)(void))func_001318C0)();
-    func_0033ED50(D_0047BE50);
-    if (func_0031C5E8()) {
-        func_0033ED50(D_0047BE68);
-        ((void (*)(void))func_0031AE68)();
-        func_0033ED50(D_0047BE88);
+    tk_boot_log_print_00131938(D_0047BE08);
+    ((void (*)(void))tk_read_event_mapinfo_00131890)();
+    tk_boot_log_print_00131938(D_0047BE18);
+    printf(D_0047BE20);
+    ((void (*)(void))meswin_init_system_00217230)();
+    printf(D_0047BE38);
+    ((void (*)(void))stub_001318C0)();
+    printf(D_0047BE50);
+    if (tk_sys_is_host_available_0031C5E8()) {
+        printf(D_0047BE68);
+        ((void (*)(void))tk_dbg_init_0031AE68)();
+        printf(D_0047BE88);
     }
-    func_00131938(D_0047BEB0);
-    func_0033ED50(D_0047BEC0);
-    ((void (*)(void))func_001533F0)();
-    func_0033ED50(D_0047BED8);
-    func_00131938(D_0047BEF0);
-    ((void (*)(void))func_00132400)();
-    v = func_0031C688();
+    tk_boot_log_print_00131938(D_0047BEB0);
+    printf(D_0047BEC0);
+    ((void (*)(void))atel_boot_init_001533F0)();
+    printf(D_0047BED8);
+    tk_boot_log_print_00131938(D_0047BEF0);
+    ((void (*)(void))tk_init_vibration_curve_00132400)();
+    v = tk_sys_get_language_0031C688();
     if (v == 0) {
-        func_00317950((s32)D_0047BEF8);
+        tk_snd_set_project_base_00317950((s32)D_0047BEF8);
     } else if (v >= 0) {
         if (v < 7) {
-            func_00317950((s32)D_0047BF10);
+            tk_snd_set_project_base_00317950((s32)D_0047BF10);
         }
     }
-    switch (func_0031C720()) {
+    switch (tk_sys_get_video_mode_0031C720()) {
     case 0:
-        func_00317988(0);
+        tk_snd_call_255c60_00317988(0);
         break;
     case 1:
-        func_00317988(1);
+        tk_snd_call_255c60_00317988(1);
         break;
     }
     fmt = D_0047BF70;
-    func_00131938(D_0047BF28);
-    ((void (*)(void))func_00132048)();
-    func_00131938(D_0047BF38);
-    ((void (*)(void))func_00131A20)();
-    func_00131938(D_0047BF48);
-    ((void (*)(void))func_001320F8)();
-    func_00131938(D_0047BF50);
-    ((void (*)(void))func_00132488)();
-    func_00131938(D_0047BF58);
-    func_00131938(D_0047BF60);
-    ((void (*)(void))func_002356F8)();
-    ((void (*)(void))func_001305D0)();
-    func_0033ED50(fmt, func_0031C720());
-    func_00131938(D_0047BF88);
+    tk_boot_log_print_00131938(D_0047BF28);
+    ((void (*)(void))tk_init_sound_00132048)();
+    tk_boot_log_print_00131938(D_0047BF38);
+    ((void (*)(void))tk_load_group19_file_00131A20)();
+    tk_boot_log_print_00131938(D_0047BF48);
+    ((void (*)(void))TkInitWaveInfoHdd)();
+    tk_boot_log_print_00131938(D_0047BF50);
+    ((void (*)(void))tk_load_vibration_file_thunk_00132488)();
+    tk_boot_log_print_00131938(D_0047BF58);
+    tk_boot_log_print_00131938(D_0047BF60);
+    ((void (*)(void))stub_002356F8)();
+    ((void (*)(void))tk_save_value_0049B7A8_001305D0)();
+    printf(fmt, tk_sys_get_video_mode_0031C720());
+    tk_boot_log_print_00131938(D_0047BF88);
 }
 
-void *func_00132908(void) {
+void *tk_get_build_date_00132908(void) {
     return &D_0047BF98;
 }
 
-s32 func_00132918(s32 arg0, s32 arg1, s32 arg2) {
-    s32 r = func_0014A470(arg0, arg2);
+s32 math_call_14A470_00132918(s32 arg0, s32 arg1, s32 arg2) {
+    s32 r = atel_pop_int_0014A470(arg0, arg2);
     return r;
 }
 
-s32 func_00132938(s32 arg0, s32 arg1, s32 arg2) {
-    return func_0014A470(arg0, arg2) << 15;
+s32 math_call_14A470_shift15_00132938(s32 arg0, s32 arg1, s32 arg2) {
+    return atel_pop_int_0014A470(arg0, arg2) << 15;
 }
 
-s32 func_00132958(s32 a, s32 b, s32 c) {
-    return func_0014A538(a, c) * 32768.0f;
+s32 math_call_14A538_scale32768_00132958(s32 a, s32 b, s32 c) {
+    return atel_pop_float_0014A538(a, c) * 32768.0f;
 }
 
-f32 func_00132988(s32 arg0, s32 arg1, s32 arg2) {
-    f32 r = ((f32 (*)(f32))func_00315CD8)(func_0014A538(arg0, arg2));
+f32 math_call_14A538_315CD8_00132988(s32 arg0, s32 arg1, s32 arg2) {
+    f32 r = ((f32 (*)(f32))math_radians_to_angle15_00315CD8)(atel_pop_float_0014A538(arg0, arg2));
     return r;
 }

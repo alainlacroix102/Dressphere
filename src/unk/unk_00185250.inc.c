@@ -1,19 +1,19 @@
 
-void func_00185250(s32 arg0, s32 arg1) {
-    func_0019C718(D_004BBC00, arg0, arg1);
+void map_call_0019c718_00185250(s32 arg0, s32 arg1) {
+    color_apply_matrix_all_cluts_0019C718(D_004BBC00, arg0, arg1);
 }
 
-u8 *func_00185268(s32 i) {
+u8 *map_get_entry_a_00185268(s32 i) {
     if (i >= 0x48) i = 0x47;
     return D_004BBC70 + i * 0x460;
 }
 
-u8 *func_00185290(s32 i) {
+u8 *map_get_entry_b_00185290(s32 i) {
     if (i >= 0x48) i = 0x47;
     return D_004CF790 + i * 0x460;
 }
 
-s32 func_001852B8(u32 a, s32 *b, s32 *c) {
+s32 map_obj_set_colors_001852B8(u32 a, s32 *b, s32 *c) {
     u8 *d = D_004BBC00;
     u8 *base = d + 0x28000;
     if (a >= *(u32 *)(base + 0xB40)) return -1;
@@ -28,7 +28,7 @@ s32 func_001852B8(u32 a, s32 *b, s32 *c) {
     return 0;
 }
 
-s32 func_00185380(u32 a, s32 *b, s32 *c) {
+s32 map_obj_get_colors_00185380(u32 a, s32 *b, s32 *c) {
     u8 *d = D_004BBC00;
     u8 *base = d + 0x28000;
     if (a >= *(u32 *)(base + 0xB40)) return -1;
@@ -43,8 +43,8 @@ s32 func_00185380(u32 a, s32 *b, s32 *c) {
     return 0;
 }
 
-s32 func_00185440(s32 arg0) {
-    s32 r = func_001892E8(D_004BBC00, arg0);
+s32 map_obj_clone_00185440(s32 arg0) {
+    s32 r = map_obj_duplicate_001892E8(D_004BBC00, arg0);
     return r;
 }
 
@@ -55,7 +55,7 @@ typedef struct {
     u32 count;
 } func_00185468_obj;
 
-void func_00185468(func_00185468_obj *obj) {
+void map_upload_vu_data_00185468(func_00185468_obj *obj) {
     u128 *dst;
     u128 *src;
     u32 done;
@@ -66,7 +66,7 @@ void func_00185468(func_00185468_obj *obj) {
     __asm__ volatile ("sync");
     __asm__ volatile ("sync.p");
     done = 0;
-    dst = (u128 *)func_001149D0();
+    dst = (u128 *)pkt_get_current_buffer_thunk2_001149D0();
     src = obj->data;
     while (done < obj->count) {
         n = obj->count - done;
@@ -75,15 +75,15 @@ void func_00185468(func_00185468_obj *obj) {
         for (i = 0; i < n; i++) {
             *dst++ = *src++;
         }
-        dst = (u128 *)func_001149F0((s32)dst);
+        dst = (u128 *)pkt_flush_or_get_001149F0((s32)dst);
     }
 }
 
-s32 func_00185528(void) {
+s32 get_value_003514ac_00185528(void) {
     return D_003514AC;
 }
 
-s32 func_00185538(void) {
+s32 get_double_003514a8_00185538(void) {
     return D_003514A8 << 1;
 }
 
@@ -113,7 +113,7 @@ typedef struct {
     f32 unk88;
 } Func00185548Obj;
 
-void func_00185548(Func00185548Obj *a) {
+void map_material_init_00185548(Func00185548Obj *a) {
     s32 i;
 
     a->unk0 = 0;
@@ -137,7 +137,7 @@ void func_00185548(Func00185548Obj *a) {
     a->unk74 = 0;
 }
 
-void func_001855E8(u8 *p) {
+void map_update_fog_coefficients_001855E8(u8 *p) {
     u8 *q = p + 0x28000;
     f32 s;
     f32 a;
@@ -167,11 +167,11 @@ typedef struct { s64 d[8]; } M_00185678;
 extern V_00185678 D_0047FDD0;
 extern const f32 D_0047FDE0;
 extern const f32 D_0047FDE4;
-void func_0018EC30(s32, s32);
-void func_00188ED8();
-void func_0019C130(u8 *, s32, s32, s32);
+void gs_vram_area_init_0018EC30(s32, s32);
+void map_build_matrix_unpack_00188ED8();
+void yi_build_tex_upload_packets_0019C130(u8 *, s32, s32, s32);
 
-void func_00185678(u8 *a0, s32 a1, s32 a2, s32 a3) {
+void map_work_setup_00185678(u8 *a0, s32 a1, s32 a2, s32 a3) {
     V_00185678 v;
     V_00185678 up;
     M_00185678 m;
@@ -190,20 +190,20 @@ void func_00185678(u8 *a0, s32 a1, s32 a2, s32 a3) {
     s32 r;
     s32 t;
 
-    func_0033EBE0((s32)&v, 0, 0x10);
+    memset_lib((s32)&v, 0, 0x10);
     ((f32 *)&v)[3] = 1.0f;
     up = D_0047FDD0;
-    func_0033EBE0((s32)&m, 0, 0x40);
+    memset_lib((s32)&m, 0, 0x40);
     ((f32 *)&m)[0] = 1.0f;
     ((f32 *)&m)[5] = 1.0f;
     ((f32 *)&m)[10] = 1.0f;
     ((f32 *)&m)[15] = 1.0f;
-    func_0033EBE0((s32)&a, 0, 0x40);
+    memset_lib((s32)&a, 0, 0x40);
     ((f32 *)&a)[3] = 1.0f;
     ((f32 *)&a)[7] = 1.0f;
     ((f32 *)&a)[11] = 1.0f;
     ((f32 *)&a)[15] = 1.0f;
-    func_0033EBE0((s32)&b, 0, 0x40);
+    memset_lib((s32)&b, 0, 0x40);
     ((f32 *)&b)[3] = 1.0f;
     ((f32 *)&b)[7] = 1.0f;
     ((f32 *)&b)[11] = 1.0f;
@@ -226,7 +226,7 @@ void func_00185678(u8 *a0, s32 a1, s32 a2, s32 a3) {
     *(f32 *)(w + 0xD8) = 0.0f;
     *(f32 *)(w + 0xDC) = 0.0f;
     *(f32 *)(w + 0xFC) = -1.0f;
-    ((void (*)(u8 *, f32, f32, f32, f32, f32, f32, f32, f32, f32))func_003209E8)(a0 + 0x27ED0, 512.0f, 1.0f, 0.47f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 2.0f, 65536.0f);
+    ((void (*)(u8 *, f32, f32, f32, f32, f32, f32, f32, f32, f32))sceVu0ViewScreenMatrix)(a0 + 0x27ED0, 512.0f, 1.0f, 0.47f, 2048.0f, 2048.0f, 1.0f, 16777215.0f, 2.0f, 65536.0f);
     *(M_00185678 *)(a0 + 0x27F10) = m;
     *(M_00185678 *)(a0 + 0x27F50) = m;
     *(M_00185678 *)(a0 + 0x27F90) = m;
@@ -234,13 +234,13 @@ void func_00185678(u8 *a0, s32 a1, s32 a2, s32 a3) {
     *(M_00185678 *)(w + 0x50) = a;
     *(M_00185678 *)(w + 0x90) = b;
     *(M_00185678 *)(w + 0x10) = m;
-    func_00188ED8(a0 + 0x27ED0, a0 + 0x27B40, 8);
-    func_00188ED8(a0 + 0x27F10, a0 + 0x27BA0, 0xC);
-    func_00188ED8(a0 + 0x27F50, a0 + 0x27C00, 0xC);
-    func_00188ED8(a0 + 0x27F90, a0 + 0x27C60, 0xC);
-    func_00188ED8(a0 + 0x28050, a0 + 0x27D80, 0x18);
-    func_00188ED8(a0 + 0x28090, a0 + 0x27DE0, 0x1C);
-    func_00188ED8(a0 + 0x28010, a0 + 0x27E40, 0x20);
+    map_build_matrix_unpack_00188ED8(a0 + 0x27ED0, a0 + 0x27B40, 8);
+    map_build_matrix_unpack_00188ED8(a0 + 0x27F10, a0 + 0x27BA0, 0xC);
+    map_build_matrix_unpack_00188ED8(a0 + 0x27F50, a0 + 0x27C00, 0xC);
+    map_build_matrix_unpack_00188ED8(a0 + 0x27F90, a0 + 0x27C60, 0xC);
+    map_build_matrix_unpack_00188ED8(a0 + 0x28050, a0 + 0x27D80, 0x18);
+    map_build_matrix_unpack_00188ED8(a0 + 0x28090, a0 + 0x27DE0, 0x1C);
+    map_build_matrix_unpack_00188ED8(a0 + 0x28010, a0 + 0x27E40, 0x20);
 
     z = 0.0f;
     *(f32 *)(w + 0x140) = 2048.0f;
@@ -301,14 +301,14 @@ void func_00185678(u8 *a0, s32 a1, s32 a2, s32 a3) {
     z3 = 0.0f;
     *(f32 *)(w2 + 0x1D0) = *(f32 *)(w2 + 0x1D4) = *(f32 *)(w2 + 0x1D8) = z3;
     *(f32 *)(w2 + 0x1DC) = 1.0f;
-    ((s32 (*)(u8 *))func_001985A0)(a0 + 0x29584);
+    ((s32 (*)(u8 *))map_anim_tracks_init_001985A0)(a0 + 0x29584);
     *(s32 *)(w2 + 0x2490) = 0;
     *(s32 *)(a0 + 0x27EB4) = 0;
-    func_0018EC30(0, 0);
+    gs_vram_area_init_0018EC30(0, 0);
 
     if (a1 != 0) {
         s32 n1 = a1 << 4;
-        p = func_0018EB38(n1);
+        p = yi_mem_alloc_0018EB38(n1);
         *(s32 *)(a0 + 0x46E98) = p;
         *(s32 *)(a0 + 0x46E9C) = p;
         *(s32 *)(a0 + 0x46EA4) = a1;
@@ -328,19 +328,19 @@ void func_00185678(u8 *a0, s32 a1, s32 a2, s32 a3) {
     *(f32 *)(a0 + 0x46EEC) = 1.0f;
     *(f32 *)(a0 + 0x46EE8) = 1.0f;
     *(f32 *)(a0 + 0x46EE4) = 1.0f;
-    p2 = func_0018EB38(a2 << 4);
+    p2 = yi_mem_alloc_0018EB38(a2 << 4);
     *(s32 *)(a0 + 0x46EA8) = p2;
     *(s32 *)(a0 + 0x46EAC) = p2;
     *(s32 *)(a0 + 0x46EB0) = p2 + (a2 << 4);
     *(s32 *)(a0 + 0x46EB4) = a2;
-    r = func_0018EB38(a3 << 4);
+    r = yi_mem_alloc_0018EB38(a3 << 4);
     *(s32 *)(a0 + 0x46EC4) = 0;
     *(s32 *)(a0 + 0x46EBC) = r;
     *(s32 *)(a0 + 0x46EC8) = a3;
     *(void **)(a0 + 0x46EB8) = (void *)r;
     *(s32 *)(a0 + 0x55994) = 0;
     *(s32 *)(a0 + 0x55998) = 0;
-    t = func_00122F28();
+    t = gfx_get_z_buffer_address_00122F28();
     w3 = a0 + 0x28000;
     *(s32 *)(w3 + 0x1580) = t;
     *(s32 *)(w3 + 0x1E0) = 0;
@@ -354,69 +354,69 @@ void func_00185678(u8 *a0, s32 a1, s32 a2, s32 a3) {
     *(f32 *)(w3 + 0x31C) = 2048.0f;
     *(f32 *)(w3 + 0x320) = 2048.0f;
     *(f32 *)(w3 + 0x324) = z2;
-    func_00199DC0(a0);
-    func_00199DD0(a0);
-    func_0019B948(*(s32 *)(a0 + 0x27EB8));
-    func_0019C130(a0, 0, 0x48, *(s32 *)(a0 + 0x27EB8));
+    map_clear_55960_00199DC0(a0);
+    map_reset_params_55960_00199DD0(a0);
+    yi_texaddr_reset_by_mode_0019B948(*(s32 *)(a0 + 0x27EB8));
+    yi_build_tex_upload_packets_0019C130(a0, 0, 0x48, *(s32 *)(a0 + 0x27EB8));
 }
 
-void func_00185E08(u8 *p, s32 a, s32 b) {
-    s32 r1 = func_0018EB38(a * 0xC0);
+void map_alloc_objects_00185E08(u8 *p, s32 a, s32 b) {
+    s32 r1 = yi_mem_alloc_0018EB38(a * 0xC0);
     s32 r2;
     p += 0x28000;
     *(s32 *)(p + 0xB48) = r1;
-    r2 = func_0018EB38(b * 0x60);
+    r2 = yi_mem_alloc_0018EB38(b * 0x60);
     *(s32 *)(p + 0xB50) = b;
     *(s32 *)(p + 0xB44) = a;
     *(s32 *)(p + 0xB54) = r2;
 }
 
-void func_00185E78(u8 *p) {
-    if (*(s32 *)(p + 0x27630) == 0) { *(s32 *)(p + 0x27630) = func_0018EB60(0x40080);
-    func_001868D8(p);
+void map_alloc_clear_packet_00185E78(u8 *p) {
+    if (*(s32 *)(p + 0x27630) == 0) { *(s32 *)(p + 0x27630) = yi_mem_alloc_align64_0018EB60(0x40080);
+    map_build_clear_image_packet_001868D8(p);
     };
 }
 
-void func_00185ED8(u8 *p) {
+void map_build_matrix_packets_00185ED8(u8 *p) {
     f32 m[4][4];
-    func_00188F60(p + 0x27ED0, p + 0x27B40, 8);
-    func_00188F60(p + 0x27F10, p + 0x27BA0, 0xC);
-    func_00188F60(p + 0x27F50, p + 0x27C00, 0xC);
-    func_00188F60(p + 0x27F90, p + 0x27C60, 0xC);
-    func_00188F60(p + 0x28050, p + 0x27D80, 0x18);
-    func_00188F60(p + 0x28090, p + 0x27DE0, 0x1C);
-    func_00188F60(p + 0x28010, p + 0x27E40, 0x20);
-    func_00320500(m);
+    map_vif_unpack_matrix_00188F60(p + 0x27ED0, p + 0x27B40, 8);
+    map_vif_unpack_matrix_00188F60(p + 0x27F10, p + 0x27BA0, 0xC);
+    map_vif_unpack_matrix_00188F60(p + 0x27F50, p + 0x27C00, 0xC);
+    map_vif_unpack_matrix_00188F60(p + 0x27F90, p + 0x27C60, 0xC);
+    map_vif_unpack_matrix_00188F60(p + 0x28050, p + 0x27D80, 0x18);
+    map_vif_unpack_matrix_00188F60(p + 0x28090, p + 0x27DE0, 0x1C);
+    map_vif_unpack_matrix_00188F60(p + 0x28010, p + 0x27E40, 0x20);
+    sceVu0UnitMatrix(m);
     m[0][0] = *(f32 *)(p + 0x28190);
     m[1][1] = *(f32 *)(p + 0x28194);
     m[2][2] = *(f32 *)(p + 0x28198);
-    func_00188F60(m, p + 0x27D20, 0x10);
+    map_vif_unpack_matrix_00188F60(m, p + 0x27D20, 0x10);
 }
 
-void func_00186020(u8 *p) {
-    func_0018EC08(*(s32 *)(p + 0x46E98));
-    func_0018EC08(*(s32 *)(p + 0x46EA8));
+void map_free_buffers_00186020(u8 *p) {
+    yi_mem_free_0018EC08(*(s32 *)(p + 0x46E98));
+    yi_mem_free_0018EC08(*(s32 *)(p + 0x46EA8));
 }
 
 typedef struct { u8 pad[0xB60]; s32 x; } Sb_00186050;
 typedef struct { u8 pad[0x27630]; void *h; u8 p1[0x27ECC - 0x27634]; s32 e; u8 p2[0x28000 - 0x27ED0]; Sb_00186050 b; u8 p3[0x55994 - 0x28B64]; s32 c; s32 d; } O_00186050;
-void func_00186050(s32 a) {
+void map_reset_state_00186050(s32 a) {
     O_00186050 *p = (O_00186050 *)a;
     p->b.x = 0;
     p->c = 0;
     p->d = 0;
     p->e = -1;
     if (p->h) {
-        func_0018EC08(p->h);
+        yi_mem_free_0018EC08(p->h);
         p->h = 0;
     }
 }
 
-void func_001885D0(u8 *);
-void func_001887F8(u8 *);
-void func_00198688(u8 *);
+void map_build_view_packet_001885D0(u8 *);
+void map_build_gs_setup_packet_001887F8(u8 *);
+void map_anim_work_clear_00198688(u8 *);
 
-void func_001860B0(s32 arg0) {
+void map_free_objects_001860B0(s32 arg0) {
     u8 *p = (u8 *)arg0;
     u8 *b = p + 0x28000;
     s32 i;
@@ -426,15 +426,15 @@ void func_001860B0(s32 arg0) {
     u8 *c;
 
     if (*(s32 *)(b + 0x1574) != 0) {
-        func_0018EC08(*(s32 *)(b + 0x1574));
+        yi_mem_free_0018EC08(*(s32 *)(b + 0x1574));
         *(s32 *)(b + 0x1574) = 0;
     }
     if (*(s32 *)(b + 0xB48) != 0) {
-        func_0018EC08(*(s32 *)(b + 0xB48));
+        yi_mem_free_0018EC08(*(s32 *)(b + 0xB48));
         *(s32 *)(b + 0xB48) = 0;
     }
     if (*(s32 *)(b + 0xB54) != 0) {
-        func_0018EC08(*(s32 *)(b + 0xB54));
+        yi_mem_free_0018EC08(*(s32 *)(b + 0xB54));
         *(s32 *)(b + 0xB54) = 0;
     }
     x = *(s32 *)(p + 0x46E98);
@@ -458,24 +458,24 @@ void func_001860B0(s32 arg0) {
     c = p + 0x28000;
     *(f32 *)(c + 0x1C0) = *(f32 *)(c + 0x1C4) = *(f32 *)(c + 0x1C8) = *(f32 *)(c + 0x1CC) = 0.0f;
     *(f32 *)(c + 0x1B0) = *(f32 *)(c + 0x1B4) = *(f32 *)(c + 0x1B8) = *(f32 *)(c + 0x1BC) = 1.0f;
-    func_00320500(p + 0x27FD0);
-    func_001885D0(p);
-    func_001887F8(p);
-    func_001985A0(p + 0x29584);
+    sceVu0UnitMatrix(p + 0x27FD0);
+    map_build_view_packet_001885D0(p);
+    map_build_gs_setup_packet_001887F8(p);
+    map_anim_tracks_init_001985A0(p + 0x29584);
     /* Called as returning a value: this only affects which register the next constant gets. */
-    ((s32 (*)(u8 *))func_00198688)(p);
+    ((s32 (*)(u8 *))map_anim_work_clear_00198688)(p);
     *(s32 *)(p + 0x27EC8) = -1;
 }
 
-void func_00186248(s32 arg0) {
-    func_001860B0(arg0);
-    func_00186050(arg0);
+void map_release_00186248(s32 arg0) {
+    map_free_objects_001860B0(arg0);
+    map_reset_state_00186050(arg0);
 }
 
-void func_00186270(u8 *p) {
-    func_00186248((s32)p);
-    func_0018EC08(*(s32 *)(p + 0x46E98));
-    func_0018EC08(*(s32 *)(p + 0x46EA8));
+void map_destroy_00186270(u8 *p) {
+    map_release_00186248((s32)p);
+    yi_mem_free_0018EC08(*(s32 *)(p + 0x46E98));
+    yi_mem_free_0018EC08(*(s32 *)(p + 0x46EA8));
     *(s32 *)(p + 0x46E98) = 0;
     *(s32 *)(p + 0x46E9C) = 0;
     *(s32 *)(p + 0x46EA8) = 0;
@@ -508,7 +508,7 @@ typedef struct {
     Model1862C0 *models[1];
 } Scene1862C0;
 
-void func_001862C0(Scene1862C0 *scene) {
+void map_compute_bounds_001862C0(Scene1862C0 *scene) {
     u32 i;
     u32 j;
     s32 k;
@@ -547,7 +547,7 @@ extern f32 D_00513DBC;
 extern f32 D_00513DC0;
 extern f32 D_00513DC4;
 
-void func_00186450(f32 a, f32 b) {
+void map_compute_frustum_planes_00186450(f32 a, f32 b) {
     D_00513DB0 = (b * 3.0f + 512.0f) / 1.6f / a;
     D_00513DB4 = (b * 3.0f + 416.0f) / 1.6f / a;
     D_00513DB8 = sqrt(1.0f / (D_00513DB0 * D_00513DB0 + 1.0f));
@@ -556,7 +556,7 @@ void func_00186450(f32 a, f32 b) {
     D_00513DC4 = -(1.0 / sqrt(D_00513DB4 * D_00513DB4 + 1.0f));
 }
 
-void func_00186678(void) {
+void stub_00186678(void) {
 }
 
 typedef struct {
@@ -570,7 +570,7 @@ typedef struct {
     u32 max;
 } Ctx186680;
 
-void func_00186680(Ctx186680 *ctx, u32 addr, u32 *data, u32 count) {
+void map_add_unpack_packet_00186680(Ctx186680 *ctx, u32 addr, u32 *data, u32 count) {
     u32 *tag = ctx->tag;
     u32 *pkt;
     u32 size;
@@ -637,7 +637,7 @@ static inline void two_001867B0(u32 *d, u32 *s) {
     d[1] = s[1];
 }
 
-void func_001867B0(Ctx_001867B0 *ctx, Qw_001867B0 *src, u32 n) {
+void map_add_gif_packet_001867B0(Ctx_001867B0 *ctx, Qw_001867B0 *src, u32 n) {
     u32 *tag = ctx->tag;
     u32 *pkt;
     u32 i;
@@ -684,7 +684,7 @@ static inline void ad_001868D8(Q_001868D8 *p, long data, u32 reg) {
     p->d = 0;
 }
 
-void func_001868D8(u8 *p) {
+void map_build_clear_image_packet_001868D8(u8 *p) {
     Q_001868D8 *q = *(Q_001868D8 **)(p + 0x27630);
 
     q->d = 0x51000005;
@@ -712,7 +712,7 @@ void func_001868D8(u8 *p) {
     q->d = 0;
 }
 
-void func_001867B0(); /* defined earlier in main.c with its own context/qword types */
+void map_add_gif_packet_001867B0(); /* defined earlier in main.c with its own context/qword types */
 
 typedef struct { u32 a; u32 b; u32 c; u32 d; } Q_001869D8;
 
@@ -723,7 +723,7 @@ static inline void ad_001869D8(Q_001869D8 *p, u64 data, u32 reg) {
     p->d = 0;
 }
 
-void func_001869D8(u8 *p) {
+void map_add_zbuf_test_packet_001869D8(u8 *p) {
     Q_001869D8 buf[16];
     Q_001869D8 *q = buf;
     u32 data;
@@ -735,7 +735,7 @@ void func_001869D8(u8 *p) {
     ad_001869D8(q + 1, data, 0x4F);
     ad_001869D8(q + 2, 0x70000, 0x48);
     q->a = 0x8002;
-    func_001867B0(p, buf, 3);
+    map_add_gif_packet_001867B0(p, buf, 3);
 }
 
 typedef struct Node186A80 {
@@ -849,13 +849,13 @@ typedef struct {
 } Col186A80;
 
 extern const Col186A80 D_0047FDF0;
-void func_00186450(f32 a, f32 b);
-void func_00186680();
-void func_001885D0(u8 *p);
-void func_001887F8(u8 *p);
-void func_001869D8(u8 *p);
-void func_0019C5B8(u8 *p);
-void func_00185468();
+void map_compute_frustum_planes_00186450(f32 a, f32 b);
+void map_add_unpack_packet_00186680();
+void map_build_view_packet_001885D0(u8 *p);
+void map_build_gs_setup_packet_001887F8(u8 *p);
+void map_add_zbuf_test_packet_001869D8(u8 *p);
+void yi_apply_filter_by_type_0019C5B8(u8 *p);
+void map_upload_vu_data_00185468();
 extern u32 D_00361DA0[];
 extern u32 D_00361DC0[];
 extern u32 D_00361DE0[];
@@ -929,7 +929,7 @@ static inline f32 cull186A80(f32 *pos, f32 *ext, f32 *col, f32 *out40, f32 *out3
     return root[0];
 }
 
-void func_00186A80(void *arg0, s32 sel) {
+void map_build_draw_list_00186A80(void *arg0, s32 sel) {
     Ctx186A80 *ctx = (Ctx186A80 *)arg0;
     u32 data[4];
     f32 vec[4];
@@ -960,15 +960,15 @@ void func_00186A80(void *arg0, s32 sel) {
     ctx->num = 0;
     ctx->tag = ctx->base;
     if (sel == 0) {
-        func_00185ED8((u8 *)ctx);
-        func_001887F8((u8 *)ctx);
-        func_001885D0((u8 *)ctx);
+        map_build_matrix_packets_00185ED8((u8 *)ctx);
+        map_build_gs_setup_packet_001887F8((u8 *)ctx);
+        map_build_view_packet_001885D0((u8 *)ctx);
         if (ctx->x27EC8 == ctx->x27ECC) {
             for (i = 0; i < ctx->nanim; i++) {
                 if (ctx->anim[i].flags & 1) {
                     add186A80(ctx, (void *)ctx->anim[i].f[ctx->anim[i].cur].addr, ctx->anim[i].f[ctx->anim[i].cur].qwc);
                     ctx->anim[i].flags ^= 1;
-                    func_00188FC0((s32)ctx, (u8 *)&ctx->anim[i].f[ctx->anim[i].cur]);
+                    map_apply_tex_load_00188FC0((s32)ctx, (u8 *)&ctx->anim[i].f[ctx->anim[i].cur]);
                 }
             }
         }
@@ -979,29 +979,29 @@ void func_00186A80(void *arg0, s32 sel) {
         add186A80(ctx, ctx->x27630, 0x4008);
     }
     if (ctx->flags & 0x100) {
-        func_0019C5B8((u8 *)ctx);
+        yi_apply_filter_by_type_0019C5B8((u8 *)ctx);
         add186A80(ctx, ctx->x13B20, ctx->x13B10);
     } else if (ctx->flags & 0x200) {
         add186A80(ctx, ctx->x13B20, ctx->x13B10);
     } else {
         add186A80(ctx, ctx, ctx->x13B10);
     }
-    ((s32 (*)())func_00185468)(ctx);
+    ((s32 (*)())map_upload_vu_data_00185468)(ctx);
     ctx->num = 0;
     ctx->tag = ctx->base;
-    func_00320210(m0, ctx->x27ED0, ctx->x27F10);
-    func_00186450(ctx->x28310, ctx->x28324);
-    func_00320500(m1);
+    sceVu0MulMatrix(m0, ctx->x27ED0, ctx->x27F10);
+    map_compute_frustum_planes_00186450(ctx->x28310, ctx->x28324);
+    sceVu0UnitMatrix(m1);
     m1[0][0] = ctx->x28190;
     m1[1][1] = ctx->x28194;
     m1[2][2] = ctx->x28198;
-    func_00320210(m1, ctx->x27F10, m1);
+    sceVu0MulMatrix(m1, ctx->x27F10, m1);
     __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)" : : "r"(m1));
-    func_00320500(m1);
+    sceVu0UnitMatrix(m1);
     m1[0][0] = ctx->x28190;
     m1[1][1] = ctx->x28194;
     m1[2][2] = ctx->x28198;
-    func_00320210(m3, ctx->x27F10, m1);
+    sceVu0MulMatrix(m3, ctx->x27F10, m1);
     ref186A80(ctx, D_00361DC0);
     ref186A80(ctx, D_00494180);
     ref186A80(ctx, ctx->x27740 + sel * 0x40);
@@ -1020,9 +1020,9 @@ void func_00186A80(void *arg0, s32 sel) {
     }
     data[2] = 0;
     data[3] = 0;
-    ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+    ((s32 (*)())map_add_unpack_packet_00186680)(ctx, 5, data, 1);
     last = -1;
-    func_00186680(ctx, 0x2C, D_00361E40, 1);
+    map_add_unpack_packet_00186680(ctx, 0x2C, D_00361E40, 1);
     if (ctx->flags & 0x10) {
         if (ctx->flags & 4) {
             for (i = 0; i < ctx->nobj; i++) {
@@ -1051,19 +1051,19 @@ void func_00186A80(void *arg0, s32 sel) {
                         } else {
                             data[1] = 1;
                         }
-                        ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                        ((s32 (*)())map_add_unpack_packet_00186680)(ctx, 5, data, 1);
                         add186A80(ctx, &ctx->objs[last], 5);
                         if (ctx->flags & 0x40000) {
                             vec[0] = ctx->objs[last].colA[0] - 128.0f;
                             vec[1] = ctx->objs[last].colA[1] - 128.0f;
                             vec[2] = ctx->objs[last].colA[2] - 128.0f;
                             vec[3] = ctx->objs[last].colA[3] - 128.0f;
-                            ((s32 (*)())func_00186680)(ctx, 7, vec, 1);
+                            ((s32 (*)())map_add_unpack_packet_00186680)(ctx, 7, vec, 1);
                             vec[0] = ctx->objs[last].colB[0] * 0.0078125f;
                             vec[1] = ctx->objs[last].colB[1] * 0.0078125f;
                             vec[2] = ctx->objs[last].colB[2] * 0.0078125f;
                             vec[3] = ctx->objs[last].colB[3] * 0.0078125f;
-                            ((s32 (*)())func_00186680)(ctx, 6, vec, 1);
+                            ((s32 (*)())map_add_unpack_packet_00186680)(ctx, 6, vec, 1);
                         }
                     }
                     add186A80(ctx, (void *)n->addr, n->qwc);
@@ -1093,7 +1093,7 @@ void func_00186A80(void *arg0, s32 sel) {
                         }
                         data[2] = ctx->objs[n->idx].xA0;
                         data[3] = ctx->objs[n->idx].x9C;
-                        ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                        ((s32 (*)())map_add_unpack_packet_00186680)(ctx, 5, data, 1);
                         last = n->idx;
                         add186A80(ctx, &ctx->objs[last], 5);
                     }
@@ -1119,8 +1119,8 @@ void func_00186A80(void *arg0, s32 sel) {
         if (ctx->objs[i].flags & 0x2000) continue;
         if (ctx->objs[i].type == 1) continue;
         if (!(((s32)ctx->mask >> ctx->objs[i].bit) & 1)) continue;
-        func_00320210(m1, (u8 *)&ctx->objs[i] + 0x10, ctx->x27D30);
-        func_00320210(m1, ctx->x27F10, m1);
+        sceVu0MulMatrix(m1, (u8 *)&ctx->objs[i] + 0x10, ctx->x27D30);
+        sceVu0MulMatrix(m1, ctx->x27F10, m1);
         __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)" : : "r"(m1));
         for (n = ctx->objs[i].nodes; n; n = n->next) {
             if (n->group != sel) continue;
@@ -1182,7 +1182,7 @@ void func_00186A80(void *arg0, s32 sel) {
         {
             f32 zero[4];
 
-            func_0033EBE0((s32)zero, 0, 0x10);
+            memset_lib((s32)zero, 0, 0x10);
         }
         last = -1;
         for (i = 0x1FF; i >= 0; i--) {
@@ -1209,15 +1209,15 @@ void func_00186A80(void *arg0, s32 sel) {
                             vec[1] = ctx->objs[last].colA[1] - 128.0f;
                             vec[2] = ctx->objs[last].colA[2] - 128.0f;
                             vec[3] = ctx->objs[last].colA[3] - 128.0f;
-                            ((s32 (*)())func_00186680)(ctx, 7, vec, 1);
+                            ((s32 (*)())map_add_unpack_packet_00186680)(ctx, 7, vec, 1);
                             vec[0] = ctx->objs[last].colB[0] * 0.0078125f;
                             vec[1] = ctx->objs[last].colB[1] * 0.0078125f;
                             vec[2] = ctx->objs[last].colB[2] * 0.0078125f;
                             vec[3] = ctx->objs[last].colB[3] * 0.0078125f;
-                            ((s32 (*)())func_00186680)(ctx, 6, vec, 1);
+                            ((s32 (*)())map_add_unpack_packet_00186680)(ctx, 6, vec, 1);
                         }
                     }
-                    ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                    ((s32 (*)())map_add_unpack_packet_00186680)(ctx, 5, data, 1);
                     add186A80(ctx, (void *)n->addr, n->qwc);
                     ctx->verts += n->cnt;
                     ctx->parts++;
@@ -1238,7 +1238,7 @@ void func_00186A80(void *arg0, s32 sel) {
                     }
                     data[2] = ctx->objs[n->idx].xA0;
                     data[3] = ctx->objs[n->idx].x9C;
-                    ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                    ((s32 (*)())map_add_unpack_packet_00186680)(ctx, 5, data, 1);
                     if (last != n->idx) {
                         last = n->idx;
                         add186A80(ctx, &ctx->objs[last], 5);
@@ -1270,7 +1270,7 @@ void func_00186A80(void *arg0, s32 sel) {
                     }
                     add186A80(ctx, &ctx->objs[last], 5);
                 }
-                ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                ((s32 (*)())map_add_unpack_packet_00186680)(ctx, 5, data, 1);
                 add186A80(ctx, (void *)n->addr, n->qwc);
                 ctx->verts += n->cnt;
                 ctx->parts++;
@@ -1286,7 +1286,7 @@ void func_00186A80(void *arg0, s32 sel) {
                     data[0] = 0;
                 }
                 data[3] = ctx->objs[n->idx].x9C;
-                ((s32 (*)())func_00186680)(ctx, 5, data, 1);
+                ((s32 (*)())map_add_unpack_packet_00186680)(ctx, 5, data, 1);
                 if (last != n->idx) {
                     last = n->idx;
                     add186A80(ctx, &ctx->objs[last], 5);
@@ -1297,16 +1297,16 @@ void func_00186A80(void *arg0, s32 sel) {
             }
         }
     }
-    func_001869D8((u8 *)ctx);
+    map_add_zbuf_test_packet_001869D8((u8 *)ctx);
     ref186A80(ctx, D_00361DE0);
-    func_00185468(ctx);
+    map_upload_vu_data_00185468(ctx);
 }
 
 typedef union D_001885D0 { u32 w[4]; u64 d[2]; } Q_001885D0;
 
-void func_001855E8(u8 *p);
+void map_update_fog_coefficients_001855E8(u8 *p);
 
-void func_001885D0(u8 *p) {
+void map_build_view_packet_001885D0(u8 *p) {
     f32 x;
     f32 y;
     f32 fx;
@@ -1321,7 +1321,7 @@ void func_001885D0(u8 *p) {
     u32 *pkt;
     u8 *s;
 
-    func_001855E8(p);
+    map_update_fog_coefficients_001855E8(p);
     q = p + 0x28000;
     x = *(f32 *)(q + 0x31C) - 2048.0f;
     y = *(f32 *)(q + 0x320) - 2048.0f;
@@ -1397,7 +1397,7 @@ static inline void ad_001887F8(Q_001887F8 *p, long data, u32 reg) {
     p->d = 0;
 }
 
-void func_001887F8(u8 *a) {
+void map_build_gs_setup_packet_001887F8(u8 *a) {
     f32 v[4];
     s32 i;
     {
@@ -1473,7 +1473,7 @@ typedef union {
     u64 d[2];
 } Pk188ED8;
 
-void func_00188ED8(u64 *src, Pk188ED8 *p, u32 a) {
+void map_build_matrix_unpack_00188ED8(u64 *src, Pk188ED8 *p, u32 a) {
     u64 *d;
 
     p->w[0] = 0x20000005;
@@ -1497,7 +1497,7 @@ void func_00188ED8(u64 *src, Pk188ED8 *p, u32 a) {
     d[7] = src[7];
 }
 
-void func_00188F60(void *src, void *dst, s32 n) {
+void map_vif_unpack_matrix_00188F60(void *src, void *dst, s32 n) {
     u32 *d = (u32 *)dst;
 
     d[0] = 0;
@@ -1508,48 +1508,48 @@ void func_00188F60(void *src, void *dst, s32 n) {
     *(S64x8 *)dst = *(S64x8 *)src;
 }
 
-void func_00188FC0(s32 a, u8 *p) {
-    switch (*(u16 *)(p + 0x18)) { case 0x10: func_0019C4E0(a, *(s32 *)(p + 0x10), *(u16 *)(p + 0x1A), *(u16 *)(p + 0x16));
+void map_apply_tex_load_00188FC0(s32 a, u8 *p) {
+    switch (*(u16 *)(p + 0x18)) { case 0x10: yi_patch_clut_entry_0019C4E0(a, *(s32 *)(p + 0x10), *(u16 *)(p + 0x1A), *(u16 *)(p + 0x16));
     break;
-    case 0x100: func_0019C490(a, *(s32 *)(p + 0x10), *(u16 *)(p + 0x1A));
+    case 0x100: yi_copy_quads_0x40_0019C490(a, *(s32 *)(p + 0x10), *(u16 *)(p + 0x1A));
     break;
     };
 }
 
 typedef struct { u8 dir : 1; u8 pad1 : 1; u8 mod : 2; u8 asp : 2; u8 tte : 1; u8 tie : 1; } DmaChcr_00189000;
-extern s32 func_0031EA18(s32 ch, u32 *tag, s32 qwc);
+extern s32 sceDmaSendN(s32 ch, u32 *tag, s32 qwc);
 
-void func_00189000(s32 a, s32 b) {
+void vif1_send_chain_sync_00189000(s32 a, s32 b) {
     volatile DmaChcr_00189000 *p;
 
-    func_00114AC8();
-    func_0031D4C8(0, 0);
-    p = (volatile DmaChcr_00189000 *)func_0031E5F0(2);
-    func_0031EE90((s32)p, 0, 0x100);
+    dma_sync_vif1_with_timeout_00114AC8();
+    sceGsSyncPath(0, 0);
+    p = (volatile DmaChcr_00189000 *)sceDmaGetChan(2);
+    sceDmaSync((s32)p, 0, 0x100);
     p->dir = 1;
     p->tte = 1;
     p->tie = 0;
     p->mod = 0;
     FlushCache(0);
-    func_0031EA18((s32)p, (u32 *)a, b);
-    func_0031D4C8(0, 0);
+    sceDmaSendN((s32)p, (u32 *)a, b);
+    sceGsSyncPath(0, 0);
 }
 
-void func_001890B8(u8 *p) {
+void map_send_clear_packet_001890B8(u8 *p) {
     s32 v = *(s32 *)(p + 0x27630);
-    if (v) { func_00189000(v + 0x10, 0x4007);
-    func_00189168(p);
+    if (v) { vif1_send_chain_sync_00189000(v + 0x10, 0x4007);
+    gs_send_finish_packet_00189168(p);
     };
 }
 
-void func_00189108(u8 *p) {
+void map_send_draw_list_00189108(u8 *p) {
     u32 v = *(u32 *)(p + 0x27EB8);
-    if (v >= 2) { if (v < 5) func_00189000((s32)(p + 0x10), *(s32 *)(p + 0x13B10) - 1);
-    } func_00189168(p);
+    if (v >= 2) { if (v < 5) vif1_send_chain_sync_00189000((s32)(p + 0x10), *(s32 *)(p + 0x13B10) - 1);
+    } gs_send_finish_packet_00189168(p);
 }
 
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; s32 x10[4]; u8 pad[0x20]; } P_00189168;
-void func_00189168(u8 *a) {
+void gs_send_finish_packet_00189168(u8 *a) {
  P_00189168 p; s32 *q;
  p.xC = 0;
  q = (s32 *)&p.x10;
@@ -1560,10 +1560,10 @@ void func_00189168(u8 *a) {
  q[1] = 0;
  q[3] = 0;
  p.x0 = 0x8001;
- ((void (*)(P_00189168 *, s32))func_00189000)(&p, 2);
+ ((void (*)(P_00189168 *, s32))vif1_send_chain_sync_00189000)(&p, 2);
 }
 
-void func_001891C0(u8 *p) {
+void map_obj_init_001891C0(u8 *p) {
     Q64 m;
     f32 v[4];
     s32 i;
@@ -1571,7 +1571,7 @@ void func_001891C0(u8 *p) {
     f32 *b;
     f32 *c;
     u16 *d;
-    func_0033EBE0((s32)v, 0, 0x10);
+    memset_lib((s32)v, 0, 0x10);
     v[3] = 1.0f;
     d = (u16 *)(p + 0x94);
     c = (f32 *)(p + 0x50);
@@ -1594,7 +1594,7 @@ void func_001891C0(u8 *p) {
     *(s32 *)(p + 0x4) = 0;
     *(s32 *)(p + 0x8) = 0;
     *(s32 *)(p + 0xC) = 0x6C040014;
-    func_00320500(&m);
+    sceVu0UnitMatrix(&m);
     *(Q64 *)(p + 0x10) = m;
 }
 
@@ -1602,7 +1602,7 @@ typedef struct N_001892E8 { u64 d0[6]; u8 pad30[4]; u16 h34; u8 pad36[0x16]; str
 typedef struct E_001892E8 { u8 pad0[0x10]; Q64 m; u8 v50[0x10]; u8 v60[0x10]; u8 pad70[0x16]; u16 h86; u16 h88; u8 pad8A[0x22]; N_001892E8 *list; s32 xB0; u8 padB4[0xC]; } E_001892E8;
 typedef struct G_001892E8 { u8 pad0[0xB40]; u32 n; u32 max; E_001892E8 *tbl; u32 nn; u32 nmax; N_001892E8 *nodes; } G_001892E8;
 
-s32 func_001892E8(u8 *a0, s32 a1) {
+s32 map_obj_duplicate_001892E8(u8 *a0, s32 a1) {
     G_001892E8 *g = (G_001892E8 *)(a0 + 0x28000);
     u32 idx = g->n;
     E_001892E8 *e;
@@ -1616,7 +1616,7 @@ s32 func_001892E8(u8 *a0, s32 a1) {
     }
     g->n = idx + 1;
     e = &g->tbl[idx];
-    func_001891C0((u8 *)e);
+    map_obj_init_001891C0((u8 *)e);
     e->h88 = a1;
     prev = 0;
     dst = 0;
@@ -1645,21 +1645,21 @@ s32 func_001892E8(u8 *a0, s32 a1) {
     }
     if (dst) dst->next = 0;
     e->xB0 = ((G_001892E8 *)(a0 + 0x28000))->tbl[e->h88].xB0;
-    func_00320500(&m);
-    ((void (*)(Q64 *, u8 *, u32))func_00198918)(&m, e->v50, e->h86);
-    ((void (*)(Q64 *, Q64 *, u8 *))func_00320458)(&m, &m, e->v60);
+    sceVu0UnitMatrix(&m);
+    ((void (*)(Q64 *, u8 *, u32))math_matrix_rotate_by_order_00198918)(&m, e->v50, e->h86);
+    ((void (*)(Q64 *, Q64 *, u8 *))sceVu0TransMatrix)(&m, &m, e->v60);
     e->m = m;
     return idx;
 }
 
-void func_001894E8(s32 arg0, s32 arg1) {
+void debug_font_set_target_001894E8(s32 arg0, s32 arg1) {
     D_00361E50 = arg0;
     D_00361E54 = arg1;
 }
 
-/* MATCH: func_00189500 (try_c 1/1) */
+/* MATCH: debug_font_print_00189500 (try_c 1/1) */
 
-s32 func_0031EA18(s32, u32 *, s32);
+s32 sceDmaSendN(s32, u32 *, s32);
 extern u8 D_0018B300[];
 typedef struct { u32 a; u32 b; u32 c; u32 d; } Q_00189500;
 extern Q_00189500 D_00513DD0[];
@@ -1728,26 +1728,26 @@ static __inline__ s32 draw_00189500(u8 ch, s32 tx, s32 ty, u32 color, s32 *flag)
         }
     }
     FlushCache(0);
-    func_0031EE90(func_0031E5F0(2), 0, 0x100);
-    func_0031D4C8(0, 0);
-    func_0031EA18(func_0031E5F0(2), (u32 *)base, q - base);
-    func_0031D4C8(0, 0);
-    func_0031EE90(func_0031E5F0(2), 0, 0x1000);
+    sceDmaSync(sceDmaGetChan(2), 0, 0x100);
+    sceGsSyncPath(0, 0);
+    sceDmaSendN(sceDmaGetChan(2), (u32 *)base, q - base);
+    sceGsSyncPath(0, 0);
+    sceDmaSync(sceDmaGetChan(2), 0, 0x1000);
     return 0;
 }
 
-s32 func_00189500(u8 *str, s32 x, s32 y, s32 center, u8 *rgba) {
+s32 debug_font_print_00189500(u8 *str, s32 x, s32 y, s32 center, u8 *rgba) {
     s32 h;
     u32 color;
     s32 cx;
     s32 cy;
 
-    D_00361E50 = (s32)func_00100398(&h);
+    D_00361E50 = (s32)gfx_get_display_buffer_00100398(&h);
     color = rgba[0] | (rgba[1] << 8) | (rgba[2] << 16) | (rgba[3] << 24);
     cy = y;
     cx = x;
     if (center) {
-        cx -= func_00340740((s32)str) << 2;
+        cx -= strlen((s32)str) << 2;
     }
     while (*str != 0) {
         if (*str == '\n') {
@@ -1798,7 +1798,7 @@ nx = tx + 8;
             bits <<= 1;
         }
     }
-    base = (Q_00189908 *)D_00513DD0; /* declared as Q_00189500[] (same layout) before func_00189500 */
+    base = (Q_00189908 *)D_00513DD0; /* declared as Q_00189500[] (same layout) before debug_font_print_00189500 */
     ((Q_00189908 *)D_00513DD0)->a = 0;
     base->b = 0x10030000;
     base->c = 0xE;
@@ -1833,15 +1833,15 @@ nx = tx + 8;
         }
     }
     FlushCache(0);
-    func_0031EE90(func_0031E5F0(2), 0, 0x100);
-    func_0031D4C8(0, 0);
-    func_0031EA18(func_0031E5F0(2), (u32 *)base, q - base);
-    func_0031D4C8(0, 0);
-    func_0031EE90(func_0031E5F0(2), 0, 0x1000);
+    sceDmaSync(sceDmaGetChan(2), 0, 0x100);
+    sceGsSyncPath(0, 0);
+    sceDmaSendN(sceDmaGetChan(2), (u32 *)base, q - base);
+    sceGsSyncPath(0, 0);
+    sceDmaSync(sceDmaGetChan(2), 0, 0x1000);
 return tx + 8;
 }
 
-s32 func_00189908(u8 *str, s32 x, s32 y, s32 width, s32 lines, s32 center, Rgba_00189D78_00189908 *col) {
+s32 debug_font_print_box_00189908(u8 *str, s32 x, s32 y, s32 width, s32 lines, s32 center, Rgba_00189D78_00189908 *col) {
     s32 h;
     u32 color;
     s32 cx;
@@ -1852,14 +1852,14 @@ s32 func_00189908(u8 *str, s32 x, s32 y, s32 width, s32 lines, s32 center, Rgba_
     u8 *n;
 u8 ch;
 
-    D_00361E50 = (s32)func_00100398(&h);
+    D_00361E50 = (s32)gfx_get_display_buffer_00100398(&h);
     color = col->r | (col->g << 8) | (col->b << 16) | (col->a << 24);
 cy = y;
 cx = x;
 count = 0;
 line = 0;
     if (center) {
-        cx -= func_00340740((s32)str) << 2;
+        cx -= strlen((s32)str) << 2;
     }
     while ((c = *str) != 0) {
 ch = c;
@@ -1895,12 +1895,12 @@ extern u8 D_0047FE40[];
 extern u8 D_0047FE58[];
 extern u8 D_0047FE70[];
 extern u8 D_0047FE80[];
-void func_0031C900(void);
-s32 func_0031EA18(s32, u32 *, s32);
-s32 func_00321600(s32, s32, u8 *);
-s32 func_00189908();
+void sceGsResetPath(void);
+s32 sceDmaSendN(s32, u32 *, s32);
+s32 scePadRead(s32, s32, u8 *);
+s32 debug_font_print_box_00189908();
 
-void func_00189D78(s32 a0, u8 *str, u8 *fmt, ...) {
+void assert_dialog_00189D78(s32 a0, u8 *str, u8 *fmt, ...) {
     u8 buf[0x1000];
     Blk8_00189D78 sm;
     u8 pad[0x20];
@@ -1918,29 +1918,29 @@ void func_00189D78(s32 a0, u8 *str, u8 *fmt, ...) {
     s32 x0, y0, cx, cy, n, i;
 
     col = &c0;
-    func_0033EBE0((s32)col, 0, 4);
+    memset_lib((s32)col, 0, 4);
     c0.a = 0xFF;
     c1 = D_0047FE08;
     c2 = D_0047FE10;
-    D_00361E50 = (s32)func_00100398(&flag);
+    D_00361E50 = (s32)gfx_get_display_buffer_00100398(&flag);
     ap = (char *)__builtin_next_arg(fmt) - (6 - __builtin_args_info(0)) * 8;
-    func_0033ED50(D_0047FE18);
-    func_0033ED50(D_0047FE30, str);
-    func_0033ED50(D_0047FE40);
-    func_003452C8((s32)fmt, (s32)ap);
-    func_0033ED50(D_0047FE58);
+    printf(D_0047FE18);
+    printf(D_0047FE30, str);
+    printf(D_0047FE40);
+    vprintf((s32)fmt, (s32)ap);
+    printf(D_0047FE58);
     if (D_00361E50 == 0) {
         if (a0 == 0) {
             return;
         }
         for (i = 0x77; i >= 0; i--) {
-            func_0031D430(0);
+            sceGsSyncV(0);
         }
-        func_0033ED50(D_0047FE70);
-        func_00336D60(1);
+        printf(D_0047FE70);
+        exit(1);
     }
-    func_0031D4C8(0, 0);
-    func_0031C900();
+    sceGsSyncPath(0, 0);
+    sceGsResetPath();
     pk = D_00513DD0;
     pk->a = 0x8000;
     pk->b = 0x10030000;
@@ -2050,34 +2050,34 @@ void func_00189D78(s32 a0, u8 *str, u8 *fmt, ...) {
         n = p - pk;
         pk->a |= n - 1;
         FlushCache(0);
-        func_0031EE90(func_0031E5F0(2), 0, 0x100);
-        func_0031D4C8(0, 0);
-        func_0031EA18(func_0031E5F0(2), (u32 *)pk, n);
-        func_0031D4C8(0, 0);
-        func_0031EE90(func_0031E5F0(2), 0, 0x100);
-        func_00189908(D_0047FE80, cx, cy - 0xB8, 0x2E, 1, 1, &c1);
+        sceDmaSync(sceDmaGetChan(2), 0, 0x100);
+        sceGsSyncPath(0, 0);
+        sceDmaSendN(sceDmaGetChan(2), (u32 *)pk, n);
+        sceGsSyncPath(0, 0);
+        sceDmaSync(sceDmaGetChan(2), 0, 0x100);
+        debug_font_print_box_00189908(D_0047FE80, cx, cy - 0xB8, 0x2E, 1, 1, &c1);
         zero.r = 0;
         zero.g = 0;
         zero.b = 0;
         zero.a = 0;
         if (str != 0) {
-            if ((u32)func_00340740((s32)str) > 0x2E) {
+            if ((u32)strlen((s32)str) > 0x2E) {
                 str[0x2E] = 0;
             }
-            func_00189908(str, x1, y1, 0x2E, 1, 0, col);
+            debug_font_print_box_00189908(str, x1, y1, 0x2E, 1, 0, col);
         }
         if (fmt != 0) {
-            func_003452F8(buf, (s32)fmt, ap);
-            func_00189908(buf, x0 + 8, y0 + 0x40, 0x2E, 0x13, 0, col);
+            vsprintf(buf, (s32)fmt, ap);
+            debug_font_print_box_00189908(buf, x0 + 8, y0 + 0x40, 0x2E, 0x13, 0, col);
         }
         pp = pad;
         if (a0 != 0) {
             for (i = 0x77; i >= 0; i--) {
-                func_0031D430(0);
+                sceGsSyncV(0);
             }
             while (1) {
                 s32 v;
-                if (func_00321600(0, 0, pp) > 0) {
+                if (scePadRead(0, 0, pp) > 0) {
                     v = ((pad[2] << 8) | pad[3]) ^ 0xFFFF;
                 } else {
                     v = 0;
@@ -2085,15 +2085,15 @@ void func_00189D78(s32 a0, u8 *str, u8 *fmt, ...) {
                 if (v != 0) {
                     break;
                 }
-                func_0031D430(0);
+                sceGsSyncV(0);
             }
             return;
         }
         for (i = 0x77; i >= 0; i--) {
-            func_0031D430(0);
+            sceGsSyncV(0);
         }
         __asm__ volatile("break 0");
-        func_00336D60(1);
+        exit(1);
     }
 }
 
@@ -2120,7 +2120,7 @@ extern const Rgba_0018A6D8 D_0047FEA0;
 extern const Rgba_0018A6D8 D_0047FEA8;
 extern const Rgba_0018A6D8 D_0047FEB0;
 
-void func_0018A6D8(Quad_0018A6D8 *pk, u32 a, u32 b, u32 c, s32 flag) {
+void debug_draw_assert_frame_0018A6D8(Quad_0018A6D8 *pk, u32 a, u32 b, u32 c, s32 flag) {
     Rgba_0018A6D8 c0;
     Rgba_0018A6D8 c1;
     Rgba_0018A6D8 c2;
@@ -2137,7 +2137,7 @@ void func_0018A6D8(Quad_0018A6D8 *pk, u32 a, u32 b, u32 c, s32 flag) {
     s32 n;
 
     left = 0x710;
-    func_0033EBE0((s32)&c0, 0, 4);
+    memset_lib((s32)&c0, 0, 4);
     c0.a = 0x60;
     c1 = D_0047FE90;
     c2 = D_0047FE98;
@@ -2177,40 +2177,40 @@ void func_0018A6D8(Quad_0018A6D8 *pk, u32 a, u32 b, u32 c, s32 flag) {
     n = p - pk;
     pk->a |= n - 1;
     FlushCache(0);
-    func_0031D4C8(0, 0);
-    func_0031EA18(func_0031E5F0(2), (u32 *)pk, n);
+    sceGsSyncPath(0, 0);
+    sceDmaSendN(sceDmaGetChan(2), (u32 *)pk, n);
 }
 
-void func_0018ADD8(f32 *m) {
+void mat4_print_0018ADD8(f32 *m) {
     s32 i;
     s32 j;
     for (i = 0;
     i < 4;
     i++) { for (j = 0;
     j < 4;
-    j++) func_0033ED50(D_0047FEB8, m[i * 4 + j]);
-    func_0033ED50(D_0047FEC0);
-    } func_0033ED50(D_0047FEC0);
+    j++) printf(D_0047FEB8, m[i * 4 + j]);
+    printf(D_0047FEC0);
+    } printf(D_0047FEC0);
 }
 
 extern char D_0047FEC8[];
 extern char D_0047FED8[];
 extern char D_0047FEE0[];
 
-void func_0018AE80(void) {
+void vu1_dump_code_mem_0018AE80(void) {
     u32 i;
     u32 *p = (u32 *)0x1100C000;
 
-    func_0031D4C8(0, 0);
-    func_0031D430(0);
+    sceGsSyncPath(0, 0);
+    sceGsSyncV(0);
     for (i = 0; i < 0x400; i++) {
-        func_0033ED50(D_0047FEC8, i, i);
-        func_0033ED50(D_0047FED8, *p++);
-        func_0033ED50(D_0047FED8, *p++);
-        func_0033ED50(D_0047FED8, *p++);
-        func_0033ED50(D_0047FEE0, *p++);
+        printf(D_0047FEC8, i, i);
+        printf(D_0047FED8, *p++);
+        printf(D_0047FED8, *p++);
+        printf(D_0047FED8, *p++);
+        printf(D_0047FEE0, *p++);
         if ((i & 0xF) == 0) {
-            func_0031D430(0);
+            sceGsSyncV(0);
         }
     }
 }
@@ -2219,24 +2219,24 @@ extern char D_0047FEC8[];
 extern char D_0047FED8[];
 extern char D_0047FEE8[];
 
-void func_0018AF70(void) {
+void vu1_dump_code_mem_lower_0018AF70(void) {
     u32 *p;
     u32 i;
 
-    func_0031D4C8(0, 0);
-    func_0031D430(0);
+    sceGsSyncPath(0, 0);
+    sceGsSyncV(0);
     p = (u32 *)0x11008000;
     for (i = 0; i < 0x800; i++) {
-        func_0033ED50(D_0047FEC8, i, i);
-        func_0033ED50(D_0047FED8, *p++);
-        func_0033ED50(D_0047FEE8, *p++);
+        printf(D_0047FEC8, i, i);
+        printf(D_0047FED8, *p++);
+        printf(D_0047FEE8, *p++);
         if ((i & 0xF) == 0) {
-            func_0031D430(0);
+            sceGsSyncV(0);
         }
     }
 }
 
-s32 func_0018B030(s32 arg0) {
+s32 bit_highest_set16_0018B030(s32 arg0) {
     s32 r = -1;
     s32 i;
     for (i = 0;
@@ -2245,7 +2245,7 @@ s32 func_0018B030(s32 arg0) {
     } return r;
 }
 
-void func_0018B060(void) {
+void gs_build_test_packet_0018B060(void) {
     Q_0018B060 buf[16];
     Q_0018B060 *p0, *p1, *p2, *p3, *p4, *p5, *p6, *p7, *p8, *p9, *p10;
     p0 = &buf[0];
@@ -2303,11 +2303,11 @@ void func_0018B060(void) {
     p10->b = 0x0;
     p10->c = 0x5;
     p10->d = 0x0;
-    func_00195E80(buf, 0xB);
+    gif_send_chain_sync_00195E80(buf, 0xB);
 }
 
-void func_0018B1D0(u8 *fmt, ...) {
-    ((void (*)(u8 *, char *))func_003452C8)(fmt, (char *)__builtin_next_arg(fmt) - (8 - __builtin_args_info(0)) * 8);
+void debug_vprintf_0018B1D0(u8 *fmt, ...) {
+    ((void (*)(u8 *, char *))vprintf)(fmt, (char *)__builtin_next_arg(fmt) - (8 - __builtin_args_info(0)) * 8);
 }
 /* the original block is followed by 0x100 bytes of zero padding up to func_0018B308 */
 __asm__(".section .text\n\t.space 0x100");
@@ -2379,41 +2379,41 @@ u8 func_0018B308[504] __attribute__((section(".text"), aligned(8))) = {
     0x00, 0x00, 0x00, 0x30, 0x6B, 0x06, 0x00, 0x00,
 };
 
-void func_0018B500(s32 a, char *d, char *n, char *e) {
+void path_split_0018B500(s32 a, char *d, char *n, char *e) {
     char *s = (char *)a;
-    char *p = (char *)func_00340CD0((u8 *)s, 0x2F);
+    char *p = (char *)strrchr((u8 *)s, 0x2F);
     char *q;
-    if (!p) p = (char *)((s32 (*)(char *, s32))func_00340358)(s, 0x3A);
+    if (!p) p = (char *)((s32 (*)(char *, s32))strchr)(s, 0x3A);
     if (!p) { p = s;
     if (d) *d = 0;
     } else { p++;
     if (d) { char c = *p;
     *p = 0;
-    func_0034062C((s32)d, (s32)s);
+    strcpy((s32)d, (s32)s);
     *p = c;
-    } } q = (char *)func_00340CD0((u8 *)p, 0x2E);
-    if (!q) { if (n) func_0034062C((s32)n, (s32)p);
+    } } q = (char *)strrchr((u8 *)p, 0x2E);
+    if (!q) { if (n) strcpy((s32)n, (s32)p);
     if (e) *e = 0;
     } else { *q = 0;
-    if (n) func_0034062C((s32)n, (s32)p);
+    if (n) strcpy((s32)n, (s32)p);
     *q = 0x2E;
-    if (e) func_0034062C((s32)e, (s32)q);
+    if (e) strcpy((s32)e, (s32)q);
     };
 }
 
-void func_0018B630(s8 *s) {
-    while (*s) { *s = func_00342010(*s);
+void str_to_case_0018B630(s8 *s) {
+    while (*s) { *s = tolower(*s);
     s++;
     };
 }
 
-void func_0018B678(s8 *s) {
-    while (*s) { *s = func_00342030(*s);
+void str_to_case_0018B678(s8 *s) {
+    while (*s) { *s = toupper(*s);
     s++;
     };
 }
 
-void func_0018B6C0(u8 *p) {
+void map_obj_init_0018B6C0(u8 *p) {
     Q64 m;
     f32 v[4];
     s32 i;
@@ -2421,7 +2421,7 @@ void func_0018B6C0(u8 *p) {
     f32 *b;
     f32 *c;
     u16 *d;
-    func_0033EBE0((s32)v, 0, 0x10);
+    memset_lib((s32)v, 0, 0x10);
     v[3] = 1.0f;
     d = (u16 *)(p + 0x94);
     c = (f32 *)(p + 0x50);
@@ -2444,11 +2444,11 @@ void func_0018B6C0(u8 *p) {
     *(s32 *)(p + 0x4) = 0;
     *(s32 *)(p + 0x8) = 0;
     *(s32 *)(p + 0xC) = 0x6C040014;
-    func_00320500(&m);
+    sceVu0UnitMatrix(&m);
     *(Q64 *)(p + 0x10) = m;
 }
 
-void func_0018B7E8(u8 *p) {
+void struct_clear_fields_30_58_0018B7E8(u8 *p) {
     *(s16 *)(p + 0x30) = 0;
     *(s16 *)(p + 0x32) = 0;
     *(s16 *)(p + 0x36) = 0;
@@ -2462,56 +2462,56 @@ void func_0018B7E8(u8 *p) {
 
 typedef struct { u8 b[4]; } W4_0018B810;
 
-void func_0018B810(u8 *d, u8 *s) {
+void vec4_copy_0018B810(u8 *d, u8 *s) {
     f32 *a = (f32 *)d;
     f32 *b = (f32 *)s;
     s32 i;
     for (i = 3; i >= 0; i--) *a++ = *b++;
 }
 
-void func_0018B840(u8 *d, u8 *s) {
+void struct_copy_ids_vectors_0018B840(u8 *d, u8 *s) {
     *(u16 *)(d + 0x80) = *(u16 *)s;
     *(u16 *)(d + 0x82) = *(u16 *)(s + 2);
     *(u16 *)(d + 0x84) = *(u16 *)(s + 4);
-    func_0018B810(d + 0x50, s + 0x50);
-    func_0018B810(d + 0x60, s + 0x60);
-    func_0018B810(d + 0x70, s + 0x70);
+    vec4_copy_0018B810(d + 0x50, s + 0x50);
+    vec4_copy_0018B810(d + 0x60, s + 0x60);
+    vec4_copy_0018B810(d + 0x70, s + 0x70);
 }
 
-void func_0018B8A8(u8 *d, u8 *s) {
+void struct_copy_ids_vectors_rev_0018B8A8(u8 *d, u8 *s) {
     *(u16 *)d = *(u16 *)(s + 0x80);
     *(u16 *)(d + 2) = *(u16 *)(s + 0x82);
     *(u16 *)(d + 4) = *(u16 *)(s + 0x84);
-    func_0018B810(d + 0x50, s + 0x50);
-    func_0018B810(d + 0x60, s + 0x60);
-    func_0018B810(d + 0x70, s + 0x70);
+    vec4_copy_0018B810(d + 0x50, s + 0x50);
+    vec4_copy_0018B810(d + 0x60, s + 0x60);
+    vec4_copy_0018B810(d + 0x70, s + 0x70);
 }
 
-void func_0018B910(u8 *d, u8 *s) {
+void struct_load_anim_params_0018B910(u8 *d, u8 *s) {
     *(u16 *)(d + 0x30) = *(u16 *)s;
     *(u16 *)(d + 0x32) = *(u16 *)(s + 2);
     *(u16 *)(d + 0x36) = *(s32 *)(s + 4);
     *(f32 *)(d + 0x38) = *(f32 *)(s + 0x40);
     *(f32 *)(d + 0x3C) = *(f32 *)(s + 0x44);
     *(s32 *)(d + 0x48) = *(s32 *)(s + 0x4C);
-    func_0018B810(d, s + 0x10);
-    func_0018B810(d + 0x10, s + 0x20);
-    func_0018B810(d + 0x20, s + 0x30);
+    vec4_copy_0018B810(d, s + 0x10);
+    vec4_copy_0018B810(d + 0x10, s + 0x20);
+    vec4_copy_0018B810(d + 0x20, s + 0x30);
 }
 
-void func_0018B988(u8 *d, u8 *s) {
+void struct_save_anim_params_0018B988(u8 *d, u8 *s) {
     *(u16 *)d = *(u16 *)(s + 0x30);
     *(f32 *)(d + 0x40) = *(f32 *)(s + 0x38);
     *(u16 *)(d + 2) = *(u16 *)(s + 0x32);
     *(f32 *)(d + 0x44) = *(f32 *)(s + 0x3C);
     *(s32 *)(d + 4) = *(u16 *)(s + 0x36);
     *(s32 *)(d + 0x4C) = *(s32 *)(s + 0x48);
-    func_0018B810(d + 0x10, s);
-    func_0018B810(d + 0x20, s + 0x10);
-    func_0018B810(d + 0x30, s + 0x20);
+    vec4_copy_0018B810(d + 0x10, s);
+    vec4_copy_0018B810(d + 0x20, s + 0x10);
+    vec4_copy_0018B810(d + 0x30, s + 0x20);
 }
 
-void func_0018BA00(u8 *d, u8 *s) {
+void map_load_fog_settings_0018BA00(u8 *d, u8 *s) {
     u8 *p = d + 0x28000;
     W4_0018B810 *a;
     W4_0018B810 *b;
@@ -2529,7 +2529,7 @@ void func_0018BA00(u8 *d, u8 *s) {
     }
 }
 
-void func_0018BA78(s32 *d, s32 *s) {
+void struct_copy_8words_0018BA78(s32 *d, s32 *s) {
     d[0] = s[0];
     *(s64 *)(d + 8) = *(s64 *)(s + 8);
     d[1] = s[1];
@@ -2539,7 +2539,7 @@ void func_0018BA78(s32 *d, s32 *s) {
     d[5] = s[5];
 }
 
-void func_0018BAB8(s32 *d, s32 *s) {
+void struct_copy_8words_0018BAB8(s32 *d, s32 *s) {
     d[0] = s[0];
     *(s64 *)(d + 8) = *(s64 *)(s + 8);
     d[1] = s[1];
@@ -2549,7 +2549,7 @@ void func_0018BAB8(s32 *d, s32 *s) {
     d[5] = s[5];
 }
 
-void func_0018BAF8(u8 *a, u8 *b) {
+void map_obj_unpack_record_0018BAF8(u8 *a, u8 *b) {
     s32 i;
     u16 *d;
     u16 *s;
@@ -2558,8 +2558,8 @@ void func_0018BAF8(u8 *a, u8 *b) {
     *(u16 *)(a + 0x84) = *(s32 *)(b + 4);
     *(u16 *)(a + 0x86) = *(u16 *)(b + 0x30);
     *(s32 *)(a + 0x8C) = *(s32 *)(b + 8);
-    ((s32 (*)(u8 *, u8 *))func_0018B810)(a + 0x50, b + 0x10);
-    ((s32 (*)(u8 *, u8 *))func_0018B810)(a + 0x60, b + 0x20);
+    ((s32 (*)(u8 *, u8 *))vec4_copy_0018B810)(a + 0x50, b + 0x10);
+    ((s32 (*)(u8 *, u8 *))vec4_copy_0018B810)(a + 0x60, b + 0x20);
     *(s32 *)(a + 0x90) = *(s32 *)(b + 0x34);
     d = (u16 *)(a + 0x94);
     s = (u16 *)(b + 0x38);
@@ -2567,7 +2567,7 @@ void func_0018BAF8(u8 *a, u8 *b) {
     *(u16 *)(a + 0x88) = *(u16 *)(b + 0x32);
 }
 
-void func_0018BBA0(u8 *a, u8 *b) {
+void map_obj_pack_record_0018BBA0(u8 *a, u8 *b) {
     s32 i;
     u16 *d;
     u16 *s;
@@ -2576,8 +2576,8 @@ void func_0018BBA0(u8 *a, u8 *b) {
     *(s32 *)(a + 4) = *(u16 *)(b + 0x84);
     *(u16 *)(a + 0x30) = *(u16 *)(b + 0x86);
     *(s32 *)(a + 8) = *(s32 *)(b + 0x8C);
-    ((s32 (*)(u8 *, u8 *))func_0018B810)(a + 0x10, b + 0x50);
-    ((s32 (*)(u8 *, u8 *))func_0018B810)(a + 0x20, b + 0x60);
+    ((s32 (*)(u8 *, u8 *))vec4_copy_0018B810)(a + 0x10, b + 0x50);
+    ((s32 (*)(u8 *, u8 *))vec4_copy_0018B810)(a + 0x20, b + 0x60);
     *(s32 *)(a + 0x34) = *(s32 *)(b + 0x90);
     d = (u16 *)(a + 0x38);
     s = (u16 *)(b + 0x94);
@@ -2585,7 +2585,7 @@ void func_0018BBA0(u8 *a, u8 *b) {
     *(u16 *)(a + 0x32) = *(u16 *)(b + 0x88);
 }
 
-s32 func_0018BC48(u8 *d, u8 *s) {
+s32 struct_load_anim_params_0018BC48(u8 *d, u8 *s) {
     s32 r;
     *(u16 *)(d + 0x30) = *(u16 *)(s + 0);
     *(s32 *)(d + 0x48) = *(s32 *)(s + 0xC);
@@ -2593,29 +2593,29 @@ s32 func_0018BC48(u8 *d, u8 *s) {
     *(f32 *)(d + 0x38) = *(f32 *)(s + 8);
     *(u16 *)(d + 0x36) = *(u16 *)(s + 4);
     *(u16 *)(d + 0x34) = *(u16 *)(s + 6);
-    ((void (*)(u8 *, u8 *))func_0018B810)(d, s + 0x10);
-    ((void (*)(u8 *, u8 *))func_0018B810)(d + 0x10, s + 0x20);
-    r = ((s32 (*)(u8 *, u8 *))func_0018B810)(d + 0x20, s + 0x30);
+    ((void (*)(u8 *, u8 *))vec4_copy_0018B810)(d, s + 0x10);
+    ((void (*)(u8 *, u8 *))vec4_copy_0018B810)(d + 0x10, s + 0x20);
+    r = ((s32 (*)(u8 *, u8 *))vec4_copy_0018B810)(d + 0x20, s + 0x30);
     return r;
 }
 
-void func_0018BCC8(u8 *d, u8 *s) {
+void struct_save_anim_params_0018BCC8(u8 *d, u8 *s) {
     *(u16 *)d = *(u16 *)(s + 0x30);
     *(s32 *)(d + 0xC) = *(s32 *)(s + 0x48);
     *(u16 *)(d + 2) = *(u16 *)(s + 0x32);
     *(f32 *)(d + 8) = *(f32 *)(s + 0x38);
     *(u16 *)(d + 4) = *(u16 *)(s + 0x36);
     *(u16 *)(d + 6) = *(u16 *)(s + 0x34);
-    func_0018B810(d + 0x10, s);
-    func_0018B810(d + 0x20, s + 0x10);
-    func_0018B810(d + 0x30, s + 0x20);
+    vec4_copy_0018B810(d + 0x10, s);
+    vec4_copy_0018B810(d + 0x20, s + 0x10);
+    vec4_copy_0018B810(d + 0x30, s + 0x20);
 }
 
 typedef struct { u8 b[4]; } W4_0018BD40;
 typedef struct { W4_0018BD40 a[3]; W4_0018BD40 c; f32 f10; f32 f14; f32 f18; f32 f1C; f32 f20; f32 f24; u16 h28; u16 h2A; u8 pad[4]; u8 m[0x10]; } D_0018BD40_t;
 typedef struct { u8 pad0[0x2F0]; W4_0018BD40 c; f32 f2F4; f32 f2F8; f32 f2FC; u8 pad300[0x18]; f32 f318; u8 pad31C[0xB44 - 0x31C]; s32 wB44; u8 padB48[8]; s32 wB50; } S_0018BD40_t;
 
-void func_0018BD40(u8 *s, u8 *dp) {
+void map_load_settings_0018BD40(u8 *s, u8 *dp) {
     D_0018BD40_t *d = (D_0018BD40_t *)dp;
     S_0018BD40_t *p = (S_0018BD40_t *)(s + 0x28000);
     u8 *q = d->m;
@@ -2636,7 +2636,7 @@ void func_0018BD40(u8 *s, u8 *dp) {
         b++;
         a++;
     }
-    ((s32 (*)(u8 *, u8 *))func_0018B810)(s + 0x281D0, q);
+    ((s32 (*)(u8 *, u8 *))vec4_copy_0018B810)(s + 0x281D0, q);
     r = (S_0018BD40_t *)(s + 0x28000);
     r->f318 = d->f24;
     r->wB44 = d->h28;
@@ -2647,7 +2647,7 @@ typedef struct { u8 b[4]; } W4_0018BE30;
 typedef struct { W4_0018BE30 a[3]; W4_0018BE30 c; f32 f10; f32 f14; f32 f18; f32 f1C; f32 f20; union { f32 f; s32 i; } f24; u16 h28; u16 h2A; u8 pad[4]; u8 m[0x10]; } D_0018BE30_t;
 typedef struct { u8 pad0[0x2F0]; W4_0018BE30 c; f32 f2F4; f32 f2F8; f32 f2FC; u8 pad300[0x18]; f32 f318; u8 pad31C[0xB44 - 0x31C]; u16 hB44; u8 padB46[0xA]; u16 hB50; } S_0018BE30_t;
 
-void func_0018BE30(u8 *dp, u8 *s) {
+void map_save_settings_0018BE30(u8 *dp, u8 *s) {
     D_0018BE30_t *d = (D_0018BE30_t *)dp;
     S_0018BE30_t *p = (S_0018BE30_t *)(s + 0x28000);
     u8 *q = d->m;
@@ -2668,14 +2668,14 @@ void func_0018BE30(u8 *dp, u8 *s) {
         a++;
         b++;
     }
-    ((s32 (*)(u8 *, u8 *))func_0018B810)(q, s + 0x281D0);
+    ((s32 (*)(u8 *, u8 *))vec4_copy_0018B810)(q, s + 0x281D0);
     r = (S_0018BE30_t *)(s + 0x28000);
     d->f24.f = r->f318;
     d->h28 = r->hB44;
     d->h2A = r->hB50;
 }
 
-void func_0018BF20(s32 *d, s32 *s) {
+void struct_copy_8words_0018BF20(s32 *d, s32 *s) {
     d[0] = s[0];
     *(s64 *)(d + 14) = *(s64 *)(s + 8);
     d[1] = s[1];
@@ -2685,7 +2685,7 @@ void func_0018BF20(s32 *d, s32 *s) {
     d[5] = s[5];
 }
 
-void func_0018BF60(s32 *d, s32 *s) {
+void struct_copy_8words_rev_0018BF60(s32 *d, s32 *s) {
     d[0] = s[0];
     *(u64 *)(d + 8) = *(u64 *)(s + 14);
     d[1] = s[1];
@@ -2695,18 +2695,18 @@ void func_0018BF60(s32 *d, s32 *s) {
     d[5] = s[5];
 }
 
-void func_0018BFA0(u8 *d, u8 *s) {
+void struct_copy_header_4vec_0018BFA0(u8 *d, u8 *s) {
     *(u16 *)d = *(u16 *)s;
     *(s32 *)(d + 4) = *(s32 *)(s + 4);
     *(u16 *)(d + 2) = *(u16 *)(s + 2);
     *(s32 *)(d + 8) = *(s32 *)(s + 8);
-    func_0018B810(d + 0x10, s + 0x10);
-    func_0018B810(d + 0x20, s + 0x20);
-    func_0018B810(d + 0x30, s + 0x30);
-    func_0018B810(d + 0x40, s + 0x40);
+    vec4_copy_0018B810(d + 0x10, s + 0x10);
+    vec4_copy_0018B810(d + 0x20, s + 0x20);
+    vec4_copy_0018B810(d + 0x30, s + 0x30);
+    vec4_copy_0018B810(d + 0x40, s + 0x40);
 }
 
-void func_0018C018(u8 *o, u8 *src) {
+void map_load_matrix_281f0_0018C018(u8 *o, u8 *src) {
     s32 i;
     s32 j;
     f32 *s = (f32 *)(src + 0x40);

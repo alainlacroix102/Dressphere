@@ -1,5 +1,5 @@
 
-s32 func_002FD660(void) {
+s32 return_one_002FD660(void) {
     return 1;
 }
 
@@ -26,7 +26,7 @@ typedef struct {
     Slot_2FD668 slots[128];
 } Work_2FD668;
 
-s32 func_002FD668(s32 id, s32 handle) {
+s32 dng_add_object_entry_002FD668(s32 id, s32 handle) {
     s32 i;
     if ((Work_2FD668 *)D_0046C7B0 == 0) return 0;
     if (((Work_2FD668 *)D_0046C7B0)->ents[id].f6 != -1) {
@@ -37,7 +37,7 @@ s32 func_002FD668(s32 id, s32 handle) {
             ((Work_2FD668 *)D_0046C7B0)->slots[i].serial = ((Work_2FD668 *)D_0046C7B0)->serial;
             ((Work_2FD668 *)D_0046C7B0)->slots[i].idByte = id;
             ((Work_2FD668 *)D_0046C7B0)->slots[i].active = 1;
-            func_0029C568(handle, ((Work_2FD668 *)D_0046C7B0)->serial);
+            ef_play_effect_D_00588650_0029C568(handle, ((Work_2FD668 *)D_0046C7B0)->serial);
             ((Work_2FD668 *)D_0046C7B0)->serial = (((Work_2FD668 *)D_0046C7B0)->serial + 1) & 0xFFFFFF;
             return 1;
         }
@@ -46,7 +46,7 @@ s32 func_002FD668(s32 id, s32 handle) {
     return 0;
 }
 
-s32 func_002FD760(s32 i, s32 v) {
+s32 dng_check_object_exists_002FD760(s32 i, s32 v) {
     u8 *p = (u8 *)D_0046C7B0;
     u8 *e;
     if (p == 0) return 0;
@@ -59,7 +59,7 @@ s32 func_002FD760(s32 i, s32 v) {
 
 typedef struct { u8 p0[2]; s16 a; u8 pad[0x14]; s32 d; u8 pad2[0x38 - 0x1C]; } E_2FD7A8;
 typedef struct { u8 pad[0x42C4]; E_2FD7A8 e[1]; } S_2FD7A8;
-s32 func_002FD7A8(s32 i, s32 v) {
+s32 dng_set_object_field_d_002FD7A8(s32 i, s32 v) {
     S_2FD7A8 *p = (S_2FD7A8 *)D_0046C7B0;
     if (p == 0) return 0;
     if (p->e[i].a != -1) {
@@ -68,7 +68,7 @@ s32 func_002FD7A8(s32 i, s32 v) {
     }
 }
 
-s32 func_002FD7F0(s32 i, s32 j, s32 v) {
+s32 dng_set_object_param_002FD7F0(s32 i, s32 j, s32 v) {
     s32 t = D_0046C7B0;
     s32 o;
     if (!t) return 0;
@@ -78,8 +78,8 @@ s32 func_002FD7F0(s32 i, s32 j, s32 v) {
     };
 }
 
-s32 func_002FD840(s32 a) {
-    u8 *p = ((u8 *(*)(s32))func_002FEC60)(a);
+s32 dng_has_object_value_c_002FD840(s32 a) {
+    u8 *p = ((u8 *(*)(s32))dng_find_object_002FEC60)(a);
     s32 r;
     r = 0;
     if (p) {
@@ -89,62 +89,62 @@ s32 func_002FD840(s32 a) {
     return r;
 }
 
-u8 *func_002FD870(void) {
-    u8 *p = ((u8 *(*)(void))func_002FEC60)();
+u8 *dng_get_object_data_002FD870(void) {
+    u8 *p = ((u8 *(*)(void))dng_find_object_002FEC60)();
     if (p != 0) return p + 0x24;
     return 0;
 }
 
-s32 func_002FD898(s32 arg0) {
+s32 dng_is_initialized_002FD898(s32 arg0) {
     u8 *p = (u8 *)D_0046C7B0;
     if (!p) return 0;
     *(s32 *)(p + 0x24) = arg0;
     return 1;
 }
 
-s32 func_002FD8B8(void) {
+s32 dng_get_work_field_24_002FD8B8(void) {
     u8 *p = (u8 *)D_0046C7B0;
     if (!p) return 0;
     return *(s32 *)(p + 0x24);
 }
 
-void func_002FD8D8(void) {
+void dng_draw_002FD8D8(void) {
     s32 i;
     s32 *p;
     s32 *q;
     if (D_0046C7B0 != 0) {
-        func_002EB2B8();
+        kypar_reset_packet_ptr_002EB2B8();
         for (i = 0; i < 5; i++) {
-            p = func_002BCFF8(*(s32 *)(D_0046C7B0 + 0x426C), 2, i);
-            q = func_002BCFF8(*(s32 *)(D_0046C7B0 + 0x426C), 3, i);
-            func_002DF988(p, 0);
-            func_002DFC70(q, 0);
+            p = oef_get_data_002BCFF8(*(s32 *)(D_0046C7B0 + 0x426C), 2, i);
+            q = oef_get_data_002BCFF8(*(s32 *)(D_0046C7B0 + 0x426C), 3, i);
+            op_oef2_texture_load(p, 0);
+            op_oef2_clut_load(q, 0);
         }
-        func_002EA838();
-        func_002ED708();
-        func_002EBCC0(0x4E, 0x101000108ULL);
-        func_002EBCC0(0x3B, 0x8000000080ULL);
-        func_002EBCC0(0x14, 0x41);
-        func_002EBCC0(0x47, 0x2001D);
-        func_002EBCC0(0x41, 0x19F000001FF0000ULL);
-        func_002EA878();
-        func_00303F90();
-        func_002EB2D8();
-        func_0031D4C8(0, 0);
-        func_003071D0();
+        kydraw_begin_002EA838();
+        kydraw_set_default_gs_regs_002ED708();
+        kydraw_set_gs_reg_002EBCC0(0x4E, 0x101000108ULL);
+        kydraw_set_gs_reg_002EBCC0(0x3B, 0x8000000080ULL);
+        kydraw_set_gs_reg_002EBCC0(0x14, 0x41);
+        kydraw_set_gs_reg_002EBCC0(0x47, 0x2001D);
+        kydraw_set_gs_reg_002EBCC0(0x41, 0x19F000001FF0000ULL);
+        kydraw_flush_002EA878();
+        dng_draw_damage_numbers_00303F90();
+        kypar_update_and_report_002EB2D8();
+        sceGsSyncPath(0, 0);
+        dng_draw_menu_003071D0();
         D_0046C7B4++;
     }
 }
 
-void func_002FDA38(void) {
-    func_003070C0();
+void dng_call_3070c0_002FDA38(void) {
+    dng_update_menu_fade_003070C0();
 }
 
-s32 func_002FDA40(void) {
+s32 return_one_002FDA40(void) {
     return 1;
 }
 
-s32 func_002FDA48(s32 i, s32 v) {
+s32 dng_set_object_field_42ca_002FDA48(s32 i, s32 v) {
     s32 t = D_0046C7B0;
     u8 *e;
     if (!t) return 0;
@@ -154,34 +154,34 @@ s32 func_002FDA48(s32 i, s32 v) {
     } return 0;
 }
 
-s32 func_002FDA90(s32 a) {
+s32 dng_effect_terminate_002FDA90(s32 a) {
     s32 *p;
-    func_0033ED50(D_00489EE0);
-    p = (s32 *)func_00304140(a);
+    printf(D_00489EE0);
+    p = (s32 *)dng_find_effect_00304140(a);
     if (p) { *p = -1;
-    func_0033ED50(D_00489F00);
+    printf(D_00489F00);
     return 1;
-    } func_0033ED50(D_00489F20);
+    } printf(D_00489F20);
     return 0;
 }
 
-s32 func_002FDAF8(void) {
+s32 dng_get_effect_count_002FDAF8(void) {
     return *(s32 *)(D_0046C7B0 + 0x18);
 }
 
-s32 func_002FDB08(void) {
+s32 return_one_002FDB08(void) {
     return 1;
 }
 
-s32 func_002FDB10(s32 a) {
-    func_0033ED50(D_00489F40, D_00489F60, D_00489F70);
-    func_0033ED50(D_00489F80, 0xAD70);
+s32 dng_print_version_002FDB10(s32 a) {
+    printf(D_00489F40, D_00489F60, D_00489F70);
+    printf(D_00489F80, 0xAD70);
     *(s32 *)((u8 *)D_0046C7B0 + 0x2C) ^= 1;
     return 1;
 }
 
 extern char D_00489F98[];
-void func_002FECB8(s32 *);
+void dng_relocate_resource_002FECB8(s32 *);
 
 typedef struct { s32 v; u8 pad[0x1C]; } Ent20_2FDB68;
 typedef struct { s32 v; u8 pad[0x8C]; } Ent90_2FDB68;
@@ -220,29 +220,29 @@ typedef struct {
     s32 (*f14)(s32);
 } Vt_2FDB68;
 
-s32 func_002FDB68(void) {
+s32 dng_init_002FDB68(void) {
     s32 i;
 
-    func_0033ED50(D_00489F98);
+    printf(D_00489F98);
     if (D_0046C7B0) {
         return 0;
     }
-    D_0046C7B0 = func_00126F68(0xAD70, 8, (s32)D_00489FB0, 0x241);
-    ((Work_2FDB68 *)D_0046C7B0)->f4278 = func_00126F68(0x10000, 8, (s32)D_00489FB0, 0x243);
+    D_0046C7B0 = mem_alloc_named_00126F68(0xAD70, 8, (s32)D_00489FB0, 0x241);
+    ((Work_2FDB68 *)D_0046C7B0)->f4278 = mem_alloc_named_00126F68(0x10000, 8, (s32)D_00489FB0, 0x243);
     ((Work_2FDB68 *)D_0046C7B0)->f4270 = 0;
     ((Work_2FDB68 *)D_0046C7B0)->f4274 = 0;
-    ((Vt_2FDB68 *)func_00172340())->f10(7);
-    ((Work_2FDB68 *)D_0046C7B0)->f426C = func_00126F68(((Vt_2FDB68 *)func_00172340())->f14(1), 8, (s32)D_00489FB0, 0x249);
-    ((Vt_2FDB68 *)func_00172340())->f0(1, ((Work_2FDB68 *)D_0046C7B0)->f426C, 0, 0);
-    ((Vt_2FDB68 *)func_00172340())->f8(0);
-    func_002BCFD8((void *)((Work_2FDB68 *)D_0046C7B0)->f426C);
+    ((Vt_2FDB68 *)mscd_get_env_00172340())->f10(7);
+    ((Work_2FDB68 *)D_0046C7B0)->f426C = mem_alloc_named_00126F68(((Vt_2FDB68 *)mscd_get_env_00172340())->f14(1), 8, (s32)D_00489FB0, 0x249);
+    ((Vt_2FDB68 *)mscd_get_env_00172340())->f0(1, ((Work_2FDB68 *)D_0046C7B0)->f426C, 0, 0);
+    ((Vt_2FDB68 *)mscd_get_env_00172340())->f8(0);
+    oef_set_from_header_002BCFD8((void *)((Work_2FDB68 *)D_0046C7B0)->f426C);
     for (i = 0; i < 0x2D; i++) {
-        func_002FECB8(func_002BCFF8(((Work_2FDB68 *)D_0046C7B0)->f426C, 9, i));
+        dng_relocate_resource_002FECB8(oef_get_data_002BCFF8(((Work_2FDB68 *)D_0046C7B0)->f426C, 9, i));
     }
     for (i = 0x1F; i >= 0; i--) {
         ((Work_2FDB68 *)D_0046C7B0)->e20[i].v = 0;
     }
-    func_002FE458(-1);
+    dng_remove_object_002FE458(-1);
     for (i = 0x7F; i >= 0; i--) {
         ((Work_2FDB68 *)D_0046C7B0)->e90[i].v = -1;
     }
@@ -254,56 +254,56 @@ s32 func_002FDB68(void) {
     ((Work_2FDB68 *)D_0046C7B0)->f4280 = 0;
     ((Work_2FDB68 *)D_0046C7B0)->f4284 = 0;
     ((Work_2FDB68 *)D_0046C7B0)->f427C = 0;
-    ((void (*)(void))func_0030E3D8)();
-    ((Work_2FDB68 *)D_0046C7B0)->fAD60 = (void *)func_00126F68(0x60000, 8, (s32)D_00489FB0, 0x26A);
-    func_002EAC88((s32)func_002BCFF8(((Work_2FDB68 *)D_0046C7B0)->f426C, 8, 0), (s32)((Work_2FDB68 *)D_0046C7B0)->fAD60);
-    func_0029C470();
-    func_0029C490((s32)func_002BCFF8(((Work_2FDB68 *)D_0046C7B0)->f426C, 9, 0x30));
-    func_00306FD0();
+    ((void (*)(void))kz_lm_battle_init_0030E3D8)();
+    ((Work_2FDB68 *)D_0046C7B0)->fAD60 = (void *)mem_alloc_named_00126F68(0x60000, 8, (s32)D_00489FB0, 0x26A);
+    kypar_init_002EAC88((s32)oef_get_data_002BCFF8(((Work_2FDB68 *)D_0046C7B0)->f426C, 8, 0), (s32)((Work_2FDB68 *)D_0046C7B0)->fAD60);
+    ef_set_mode_D_00588639_on_0029C470();
+    ef_start_data_D_00588650_0029C490((s32)oef_get_data_002BCFF8(((Work_2FDB68 *)D_0046C7B0)->f426C, 9, 0x30));
+    dng_init_menu_00306FD0();
     return 1;
 }
 
-s32 func_002FDDD0(void) {
-    if (D_0046C7B0) { func_0029C480();
-    func_0012A370(0);
-    func_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0x4278), 8);
-    func_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0x426C), 8);
-    func_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0x4270), 8);
-    func_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0x4274), 8);
-    ((void (*)(s32))func_0029C658)(*(s32 *)((u8 *)D_0046C7B0 + 0x4280));
-    func_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0x427C), 8);
-    func_002EADE0();
-    func_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0xAD60), 8);
-    ((void (*)(void))func_0030E408)();
-    func_00127188(D_0046C7B0, 8);
+s32 dng_exit_002FDDD0(void) {
+    if (D_0046C7B0) { ef_set_mode_D_00588639_off_0029C480();
+    mapid_set_data_0012A370(0);
+    mem_free_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0x4278), 8);
+    mem_free_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0x426C), 8);
+    mem_free_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0x4270), 8);
+    mem_free_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0x4274), 8);
+    ((void (*)(s32))ef_thunk_weapon_free_0029C658)(*(s32 *)((u8 *)D_0046C7B0 + 0x4280));
+    mem_free_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0x427C), 8);
+    kypar_stop_all_002EADE0();
+    mem_free_00127188(*(s32 *)((u8 *)D_0046C7B0 + 0xAD60), 8);
+    ((void (*)(void))kz_lm_battle_exit_0030E408)();
+    mem_free_00127188(D_0046C7B0, 8);
     D_0046C7B0 = 0;
-    ((void (*)(void))func_003070B0)();
+    ((void (*)(void))dng_end_menu_003070B0)();
     return 1;
     } return 0;
 }
 
-void func_002FDEA8(void) {
+void dng_start_effects_002FDEA8(void) {
     u8 *p;
-    func_0033ED50(D_00489FC8, *(s32 *)((u8 *)D_0046C7B0 + 0x18));
+    printf(D_00489FC8, *(s32 *)((u8 *)D_0046C7B0 + 0x18));
     p = (u8 *)D_0046C7B0;
-    func_0029C528(*(s32 *)(p + 0x4280), 0x20, *(s32 *)(p + 0x18));
+    ef_play_effect_flag14_0029C528(*(s32 *)(p + 0x4280), 0x20, *(s32 *)(p + 0x18));
 }
 
-s32 func_002FDEF0(s32 a) {
+s32 dng_generate_floor_002FDEF0(s32 a) {
     s32 d = D_0046C7B0;
     if (d) { *(s32 *)(d + 8) = 0;
-    func_002FECE8();
-    func_002FEDD8(a);
-    func_00303AF8();
-    func_00303B60();
-    func_0012A370(D_0046C7B0 + 0x4288);
-    func_00303D40();
+    dng_clear_map_002FECE8();
+    dng_generate_map_002FEDD8(a);
+    dng_init_mesh_header_00303AF8();
+    dng_build_cell_tables_00303B60();
+    mapid_set_data_0012A370(D_0046C7B0 + 0x4288);
+    dng_setup_lights_or_objects_00303D40();
     *(s32 *)(D_0046C7B0 + 0x28) = 0;
     return 1;
     } return 0;
 }
 
-s32 func_002FDF70(s32 a0, s32 a1) {
+s32 dng_load_weapon_002FDF70(s32 a0, s32 a1) {
     u8 buf[0x20];
     s32 idx;
     s32 r;
@@ -311,24 +311,24 @@ s32 func_002FDF70(s32 a0, s32 a1) {
     s32 t;
     if (D_0046C7B0 == 0) return 0;
     a1 = (u8)a1;
-    (*(s32 (**)(s32))((u8 *)func_00172340() + 0x10))(0x28);
+    (*(s32 (**)(s32))((u8 *)mscd_get_env_00172340() + 0x10))(0x28);
     t = a0 * 0x1D - 1;
     idx = t + a1;
-    r = (*(s32 (**)(s32))((u8 *)func_00172340() + 0x14))(idx);
+    r = (*(s32 (**)(s32))((u8 *)mscd_get_env_00172340() + 0x14))(idx);
     q = (s32 *)(D_0046C7B0 + 0x8000);
     q[0xB54] = a0;
     q[0xB55] = a1;
-    func_0033ED50(D_00489FE0, a0, a1, r);
-    if (*(s32 *)(D_0046C7B0 + 0x427C) != 0) { ((void (*)(s32))func_0029C658)(*(s32 *)(D_0046C7B0 + 0x4280));
-    func_00127188(*(s32 *)(D_0046C7B0 + 0x427C), 8);
+    printf(D_00489FE0, a0, a1, r);
+    if (*(s32 *)(D_0046C7B0 + 0x427C) != 0) { ((void (*)(s32))ef_thunk_weapon_free_0029C658)(*(s32 *)(D_0046C7B0 + 0x4280));
+    mem_free_00127188(*(s32 *)(D_0046C7B0 + 0x427C), 8);
     *(s32 *)(D_0046C7B0 + 0x427C) = 0;
-    } *(s32 *)(D_0046C7B0 + 0x427C) = func_00126F68(r, 8, (s32)D_00489FB0, 0x2C7);
-    (*(s32 (**)(s32, s32, void *, void *))func_00172340())(idx, *(s32 *)(D_0046C7B0 + 0x427C), func_002FEB40, buf);
+    } *(s32 *)(D_0046C7B0 + 0x427C) = mem_alloc_named_00126F68(r, 8, (s32)D_00489FB0, 0x2C7);
+    (*(s32 (**)(s32, s32, void *, void *))mscd_get_env_00172340())(idx, *(s32 *)(D_0046C7B0 + 0x427C), dng_weapon_loaded_callback_002FEB40, buf);
     *(s32 *)(D_0046C7B0 + 0x1C) |= 1;
     return 1;
 }
 
-s32 func_002FE0B8(s32 a, s32 b) {
+s32 dng_get_height_002FE0B8(s32 a, s32 b) {
     u8 *p = (u8 *)D_0046C7B0;
     if (p != 0) {
         if ((u32)a >= 0x40) {
@@ -341,7 +341,7 @@ s32 func_002FE0B8(s32 a, s32 b) {
     return -1;
 }
 
-s32 func_002FE0F8(s32 a, s32 b) {
+s32 dng_get_cell_type_002FE0F8(s32 a, s32 b) {
     s32 t = D_0046C7B0;
     s32 c;
     if (t) {
@@ -357,8 +357,8 @@ s32 func_002FE0F8(s32 a, s32 b) {
     return -1;
 }
 
-s32 func_002FE170(s32 a, f32 *out) {
-    s16 *p = (s16 *)((u8 *(*)(s32, f32 *))func_002FEC60)(a, out);
+s32 dng_get_object_position_002FE170(s32 a, f32 *out) {
+    s16 *p = (s16 *)((u8 *(*)(s32, f32 *))dng_find_object_002FEC60)(a, out);
     if (p) { out[0] = p[0] * 15 + 7.5f;
     out[1] = p[1] * -10.0f;
     out[2] = p[2] * 15 + 7.5f;
@@ -366,12 +366,12 @@ s32 func_002FE170(s32 a, f32 *out) {
     } return 0;
 }
 
-s32 func_002FE208(s32 arg0, s32 arg1, s32 arg2) {
-    s32 r = func_00306820(arg0, arg1, arg2, -1, 0);
+s32 dng_spawn_at_random_002FE208(s32 arg0, s32 arg1, s32 arg2) {
+    s32 r = dng_pick_random_position_00306820(arg0, arg1, arg2, -1, 0);
     return r;
 }
 
-s32 func_002FE228(s32 a, s32 b) {
+s32 dng_find_object_at_002FE228(s32 a, s32 b) {
     s32 t = D_0046C7B0;
     s32 i;
     u8 *p;
@@ -385,7 +385,7 @@ s32 func_002FE228(s32 a, s32 b) {
 typedef struct { s16 x0; s16 x2; s16 x4; s16 d; s16 x8; s16 x10; s16 x12; s16 x12b; s32 x10w; s32 x14; s32 x18; s32 x1C; s32 x20; s32 x24; s32 x28; s32 x2C; s32 x30; s32 x34; } E_002FE290;
 typedef struct { u8 pad0[0x42C0]; E_002FE290 e[128]; u8 pad1[0xAD58 - 0x42C0 - 128 * 0x38]; s32 fAD58; } W_002FE290;
 
-s32 func_002FE290(s32 a, s32 v) {
+s32 dng_add_object_002FE290(s32 a, s32 v) {
     s32 i;
     s32 type;
     if (D_0046C7B0) {
@@ -401,10 +401,10 @@ s32 func_002FE290(s32 a, s32 v) {
                 ((W_002FE290 *)D_0046C7B0)->e[i].x28 = -1;
                 ((W_002FE290 *)D_0046C7B0)->e[i].x2C = -1;
                 ((W_002FE290 *)D_0046C7B0)->e[i].x30 = -1;
-                func_0033ED50(D_0048A010, i, a, v);
+                printf(D_0048A010, i, a, v);
                 if (type == 0) ((W_002FE290 *)D_0046C7B0)->fAD58 = i;
-                func_00310450(i, v, 0);
-                ((W_002FE290 *)D_0046C7B0)->e[i].x20 = func_003069C0(v);
+                kz_chr_create_00310450(i, v, 0);
+                ((W_002FE290 *)D_0046C7B0)->e[i].x20 = dng_get_type_size_003069C0(v);
                 return i;
             }
         }
@@ -412,13 +412,13 @@ s32 func_002FE290(s32 a, s32 v) {
     return -1;
 }
 
-s32 func_002FE3B0(s32 a0, s32 a1, s32 a2, s32 a3, f32 f) {
+s32 dng_set_object_position_002FE3B0(s32 a0, s32 a1, s32 a2, s32 a3, f32 f) {
     if (D_0046C7B0 == 0) { return 0;
     } if (((struct BigC *)D_0046C7B0)->e[a0].d == -1) { return 0;
     } ((struct BigC *)D_0046C7B0)->e[a0].a = a1;
     ((struct BigC *)D_0046C7B0)->e[a0].c = a2;
-    ((struct BigC *)D_0046C7B0)->e[a0].b = func_002FE0B8(a1, a2);
-    ((struct BigC *)D_0046C7B0)->e[a0].e = func_002FEBC0(f);
+    ((struct BigC *)D_0046C7B0)->e[a0].b = dng_get_height_002FE0B8(a1, a2);
+    ((struct BigC *)D_0046C7B0)->e[a0].e = dng_angle_to_dir8_002FEBC0(f);
     ((struct BigC *)D_0046C7B0)->e[a0].f = a3;
     return 0;
 }
@@ -426,7 +426,7 @@ s32 func_002FE3B0(s32 a0, s32 a1, s32 a2, s32 a3, f32 f) {
 typedef struct { u8 pad0[6]; s16 d; u8 pad8[0xC]; s32 x14; s32 x18; u8 pad1C[0x1C]; } E_002FE458;
 typedef struct { u8 pad0[0x14]; s32 cur; u8 pad18[0x42C0 - 0x18]; E_002FE458 e[128]; } W_002FE458;
 
-s32 func_002FE458(s32 id) {
+s32 dng_remove_object_002FE458(s32 id) {
     s32 i;
 
     if (D_0046C7B0 != 0) {
@@ -440,11 +440,11 @@ s32 func_002FE458(s32 id) {
         return 1;
     }
     if (((W_002FE458 *)D_0046C7B0)->e[id].d == -1) return 0;
-    if (id == ((W_002FE458 *)D_0046C7B0)->cur) func_002FE5B8(id);
+    if (id == ((W_002FE458 *)D_0046C7B0)->cur) dng_select_next_object_002FE5B8(id);
     ((W_002FE458 *)D_0046C7B0)->e[id].x14 = -1;
     ((W_002FE458 *)D_0046C7B0)->e[id].d = -1;
     ((W_002FE458 *)D_0046C7B0)->e[id].x18 = 0;
-    func_00310710(id);
+    kz_chr_destroy_00310710(id);
     return 1;
     }
     return 0;
@@ -452,7 +452,7 @@ s32 func_002FE458(s32 id) {
 
 typedef struct { u8 h[2]; s16 id; u8 p[0x34]; } I2FE;
 typedef struct { u8 p[0x42C4]; I2FE e[64]; } S3FE;
-s32 func_002FE538(s32 a) {
+s32 dng_get_object_state_002FE538(s32 a) {
     u8 *b = (u8 *)D_0046C7B0;
     s32 *p;
     s32 f;
@@ -471,7 +471,7 @@ s32 func_002FE538(s32 a) {
 }
 __asm__(".balign 8");
 
-s32 func_002FE5B8(s32 a) {
+s32 dng_select_next_object_002FE5B8(s32 a) {
     s32 i;
     if (D_0046C7B0 == 0) return -1;
     for (i = a + 1;
@@ -486,16 +486,16 @@ s32 func_002FE5B8(s32 a) {
 }
 
 extern char D_0048A028[];
-s32 func_00304228(s32 id, s32 cmd, s8 *out);
-u8 *func_003041A0(void);
-s32 func_0030E430(void *);
+s32 dng_get_command_targets_00304228(s32 id, s32 cmd, s8 *out);
+u8 *dng_alloc_effect_003041A0(void);
+s32 kz_lm_calc_action_result_0030E430(void *);
 
 typedef struct { s16 a; s16 b; s16 c; s16 d; s16 e; s8 pad[6]; s16 f10; s16 f12; s32 f14; s8 pad2[0x1C]; s32 f34; } E_002FE658;
 typedef struct { u8 pad0[0x18]; s32 f18; s32 f1C; s32 f20; u8 pad24[0x42C0 - 0x24]; E_002FE658 e[128]; } W_002FE658;
 typedef struct { s32 id; s32 count; s32 x8; s32 xC; u8 list[0x10]; } R_002FE658;
 typedef struct { s32 cmd; s32 x4; s32 id; s32 count; s32 t[8]; } M_002FE658;
 
-s32 func_002FE658(s32 id, s32 cmd) {
+s32 dng_make_attack_targets_002FE658(s32 id, s32 cmd) {
     M_002FE658 msg;
     s8 out[0x80];
     R_002FE658 *rec;
@@ -506,9 +506,9 @@ s32 func_002FE658(s32 id, s32 cmd) {
 
     if (D_0046C7B0 == 0) return -1;
     x = (cmd >> 12) & 0xF;
-    if ((x == 3 || x == 4) && ((W_002FE658 *)D_0046C7B0)->e[id].d != -1 && (n = func_00304228(id, cmd, out)) > 0) {
-        rec = (R_002FE658 *)func_003041A0();
-        func_0033ED50(D_0048A028, ((W_002FE658 *)D_0046C7B0)->e[id].f14);
+    if ((x == 3 || x == 4) && ((W_002FE658 *)D_0046C7B0)->e[id].d != -1 && (n = dng_get_command_targets_00304228(id, cmd, out)) > 0) {
+        rec = (R_002FE658 *)dng_alloc_effect_003041A0();
+        printf(D_0048A028, ((W_002FE658 *)D_0046C7B0)->e[id].f14);
         for (i = 0; i < n; i++) {
             rec->list[i] = out[i];
             msg.t[i] = out[i];
@@ -521,7 +521,7 @@ s32 func_002FE658(s32 id, s32 cmd) {
         rec->x8 = 0;
         msg.cmd = cmd;
         msg.id = id;
-        h = func_0030E430(&msg);
+        h = kz_lm_calc_action_result_0030E430(&msg);
         ((W_002FE658 *)D_0046C7B0)->e[id].f12 = -1;
         ((W_002FE658 *)D_0046C7B0)->e[id].f34 = h;
         ((W_002FE658 *)D_0046C7B0)->e[id].f10 = 0;
@@ -544,12 +544,12 @@ s32 func_002FE658(s32 id, s32 cmd) {
     return -1;
 }
 
-s32 func_002FE898(u32 a0) {
+s32 dng_get_chr_handle_002FE898(u32 a0) {
     struct BigC *b;
     if (D_0046C7B0 == 0) { goto bad;
-    } func_0033ED50(D_0048A038, a0);
+    } printf(D_0048A038, a0);
     if (a0 == 0xFF) { return *(s32 *)((u8 *)D_0046C7B0 + 0xAD64);
-    } if (a0 >= 0x80) { func_0033ED50(D_0048A058);
+    } if (a0 >= 0x80) { printf(D_0048A058);
     return a0;
     } b = (struct BigC *)D_0046C7B0;
     if (b->e[a0].d == -1) { goto bad;
@@ -564,41 +564,41 @@ typedef struct { Cmd_002FE940 v[28]; } Row_002FE940;
 typedef struct { u8 pad0[4]; Cmd_002FE940 single[29]; Row_002FE940 rows[1]; } Script_002FE940;
 typedef struct { u8 pad0[0x10]; s16 pos; s16 row; u8 pad14[4]; s32 flags; u8 pad1C[0x18]; Script_002FE940 *script; } Ent_002FE940;
 
-s32 func_002FE940(s32 id) {
+s32 dng_apply_next_damage_002FE940(s32 id) {
     Ent_002FE940 *e;
     s32 v;
     if (id == *(s32 *)((u8 *)D_0046C7B0 + 0xAD64)) return 0;
-    e = ((Ent_002FE940 *(*)(s32))func_002FEC60)(id);
+    e = ((Ent_002FE940 *(*)(s32))dng_find_object_002FEC60)(id);
     if (e) {
         if (e->row < 0) {
             v = e->script->single[e->pos].v;
         } else {
             v = e->script->rows[e->row].v[e->pos].v;
         }
-        func_00303F10(id, v);
+        dng_start_damage_effect_00303F10(id, v);
         e->pos++;
         e->flags |= 1;
         return 1;
     }
-    func_0033ED50(D_0048A078);
+    printf(D_0048A078);
     return 0;
 }
 
 typedef struct { u8 p0[0x10]; s32 v; u8 pad2[0x24]; } E_2FEA18;
 typedef struct { u8 pad[0x42C4]; E_2FEA18 e[1]; } S_2FEA18;
-s32 func_002FEA18(s32 a) {
-    s32 *r = (s32 *)func_00304140(a);
+s32 dng_get_effect_object_field_002FEA18(s32 a) {
+    s32 *r = (s32 *)dng_find_effect_00304140(a);
     if (r != 0) return ((S_2FEA18 *)D_0046C7B0)->e[*r].v;
     return -1;
 }
 
-s32 func_002FEA60(void) {
+s32 return_zero_002FEA60(void) {
     return 0;
 }
 
 typedef struct { u8 pad0[6]; s16 id; u8 pad1[0xC]; s32 key; u8 pad2[0x20]; } E_2FEA68;
 typedef struct { u8 pad[0x42C0]; E_2FEA68 e[0x80]; u8 pad3[0xA750 - 0x42C0 - 0x80 * 0x38]; s32 list[0x80]; } S_2FEA68;
-s32 *func_002FEA68(u8 *a) {
+s32 *dng_list_object_keys_002FEA68(u8 *a) {
     s32 *count = (s32 *)a;
     S_2FEA68 *p;
     s32 n;
@@ -614,28 +614,28 @@ s32 *func_002FEA68(u8 *a) {
     return ((S_2FEA68 *)D_0046C7B0)->list;
 }
 
-u8 *func_002FEAD0(s32 arg0, s32 *arg1) {
-    u8 *r = func_002FEAF0(arg0, arg1);
+u8 *dng_get_effect_data_002FEAD0(s32 arg0, s32 *arg1) {
+    u8 *r = dng_get_effect_data_impl_002FEAF0(arg0, arg1);
     return r;
 }
 
-u8 *func_002FEAF0(s32 arg0, s32 *arg1) {
-    u8 *p = func_00304140(arg0);
+u8 *dng_get_effect_data_impl_002FEAF0(s32 arg0, s32 *arg1) {
+    u8 *p = dng_find_effect_00304140(arg0);
     if (p) { *arg1 = *(s32 *)(p + 4);
     return p + 0x10;
     } return 0;
 }
 
-s32 func_002FEB28(void) {
+s32 return_zero_002FEB28(void) {
     return 0;
 }
 
-s32 func_002FEB30(void) {
+s32 dng_is_active_002FEB30(void) {
     return D_0046C7B0 != 0;
 }
 
 extern u8 D_0048A090[];
-void func_002FEB40(void) {
+void dng_weapon_loaded_callback_002FEB40(void) {
     u8 *d = (u8 *)D_0046C7B0;
     s32 *h = *(s32 **)(d + 0x427C);
     if (h[2]) *(u8 **)(d + 0x4280) = (u8 *)h + h[2];
@@ -643,12 +643,12 @@ void func_002FEB40(void) {
         *(u8 **)(d + 0x4284) = (u8 *)h + h[1];
         d = (u8 *)D_0046C7B0;
     }
-    if (*(s32 *)(d + 0x4280)) func_0029C650(*(s32 *)(d + 0x4280), *(s32 *)(d + 0x8000 + 0x2D50));
-    func_0033ED50(D_0048A090);
+    if (*(s32 *)(d + 0x4280)) ef_thunk_weapon_add_0029C650(*(s32 *)(d + 0x4280), *(s32 *)(d + 0x8000 + 0x2D50));
+    printf(D_0048A090);
     *(s32 *)((u8 *)D_0046C7B0 + 0x1C) ^= 1;
 }
 
-s32 func_002FEBC0(f32 x) {
+s32 dng_angle_to_dir8_002FEBC0(f32 x) {
     s32 n;
     x *= 1.2738853693008423f;
     if (0.0f <= x) n = x + 0.5f;
@@ -659,13 +659,13 @@ s32 func_002FEBC0(f32 x) {
     return D_0048A0A8[n];
 }
 
-f32 func_002FEC48(s32 arg0) {
+f32 dng_get_table_0048a0c8_002FEC48(s32 arg0) {
     return D_0048A0C8[arg0];
 }
 
 typedef struct { u8 pad[0x14]; s32 id; u8 pad2[0x20]; } E_002FEC60;
 typedef struct { u8 pad[0x42C0]; E_002FEC60 e[0x80]; } S_002FEC60;
-u8 *func_002FEC60(s32 id) {
+u8 *dng_find_object_002FEC60(s32 id) {
     s32 i;
     if (!D_0046C7B0) return 0;
     for (i = 0; i < 0x80; i++) {
@@ -676,7 +676,7 @@ u8 *func_002FEC60(s32 id) {
 __asm__(".balign 8");
 
 /* the empty asm statements exist only to reproduce the original register allocation */
-void func_002FECB8(s32 *a) {
+void dng_relocate_resource_002FECB8(s32 *a) {
     u8 *p = (u8 *)a;
     __asm__("" ::: "$2");{ s32 t = *(s32 *)(p + 0x18) + (s32)p; *(s32 *)(p + 0x18) = t; __asm__(""); }
     __asm__("" ::: "$2");{ s32 t = *(s32 *)(p + 0x1C) + (s32)p; s32 q; __asm__("" : "=r"(q) : "0"(t)); *(s32 *)(p + 0x1C) = t; t = *(s32 *)(t + 0xC); t += (s32)p; *(s32 *)(q + 0xC) = t; }
@@ -696,7 +696,7 @@ typedef struct {
     Ent_002FECE8 ent[25];
 } Work_002FECE8;
 
-void func_002FECE8(void) {
+void dng_clear_map_002FECE8(void) {
     s32 i;
     s32 j;
     for (i = 0; i < 64; i++) {
@@ -723,7 +723,7 @@ void func_002FECE8(void) {
 }
 
 extern const s16 D_00489EC8[];
-void func_002FEDD8(s32 a) {
+void dng_generate_map_002FEDD8(s32 a) {
     s8 grid[25];
     s8 reach[25];
     s8 sum[25];
@@ -742,13 +742,13 @@ void func_002FEDD8(s32 a) {
         grid[0] = '#';
         grid[2] = '#';
     } else {
-        v = func_0033F888() % 7 + 2;
+        v = rand() % 7 + 2;
         for (i = 0;
     i < v;
     i++) grid[D_00489EC8[i]] = '#';
         for (i = 0; i < 50; i++) {
-            v = func_0033F888() % 9;
-            y = func_0033F888() % 9;
+            v = rand() % 9;
+            y = rand() % 9;
             if (v != y) {
                 s8 t = grid[D_00489EC8[v]];
                 grid[D_00489EC8[v]] = grid[D_00489EC8[y]];
@@ -759,23 +759,23 @@ void func_002FEDD8(s32 a) {
     do {
         for (i = 0; i < 9; i++) {
             switch (D_0048A0E8[i]) {
-            case 0: func_00300140(grid, 2, 0, 2, 0xA);
+            case 0: dng_connect_rooms_randomly_00300140(grid, 2, 0, 2, 0xA);
     break;
-            case 4: func_00300140(grid, 2, 4, 2, 0xE);
+            case 4: dng_connect_rooms_randomly_00300140(grid, 2, 4, 2, 0xE);
     break;
-            case 0x14: func_00300140(grid, 2, 0x14, 0xA, 0x16);
+            case 0x14: dng_connect_rooms_randomly_00300140(grid, 2, 0x14, 0xA, 0x16);
     break;
-            case 0x18: func_00300140(grid, 2, 0x18, 0xE, 0x16);
+            case 0x18: dng_connect_rooms_randomly_00300140(grid, 2, 0x18, 0xE, 0x16);
     break;
-            case 2: func_00300140(grid, 3, 2, 0, 4, 0xC);
+            case 2: dng_connect_rooms_randomly_00300140(grid, 3, 2, 0, 4, 0xC);
     break;
-            case 0xA: func_00300140(grid, 3, 0xA, 0, 0x14, 0xC);
+            case 0xA: dng_connect_rooms_randomly_00300140(grid, 3, 0xA, 0, 0x14, 0xC);
     break;
-            case 0xE: func_00300140(grid, 3, 0xE, 4, 0x18, 0xC);
+            case 0xE: dng_connect_rooms_randomly_00300140(grid, 3, 0xE, 4, 0x18, 0xC);
     break;
-            case 0x16: func_00300140(grid, 3, 0x16, 0x14, 0x18, 0xC);
+            case 0x16: dng_connect_rooms_randomly_00300140(grid, 3, 0x16, 0x14, 0x18, 0xC);
     break;
-            case 0xC: func_00300140(grid, 4, 0xC, 2, 0xA, 0xE, 0x16);
+            case 0xC: dng_connect_rooms_randomly_00300140(grid, 4, 0xC, 2, 0xA, 0xE, 0x16);
     break;
             }
             for (n = 0;
@@ -783,22 +783,22 @@ void func_002FEDD8(s32 a) {
     n++) reach[n] = 0;
             v = 1;
             for (n = 0; n < 25; n++) {
-                if (func_00300368(grid, reach, n % 5, n / 5, v)) v++;
+                if (dng_flood_fill_group_00300368(grid, reach, n % 5, n / 5, v)) v++;
             }
             v = v < 3;
-            if (v && func_0033F888() % 100 < 80) break;
+            if (v && rand() % 100 < 80) break;
         }
     } while (!v);
     
     for (i = 0; i < 9; i++) {
-        if (grid[D_00489EC8[i]] == '#') func_00300478(grid, D_00489EC8[i], 1);
-        else if (grid[D_00489EC8[i]] == '*') func_00300478(grid, D_00489EC8[i], 0);
+        if (grid[D_00489EC8[i]] == '#') dng_place_room_00300478(grid, D_00489EC8[i], 1);
+        else if (grid[D_00489EC8[i]] == '*') dng_place_room_00300478(grid, D_00489EC8[i], 0);
     }
     
     for (y = 0; y < 5; y += 2) {
         for (v = 0; v < 5; v += 2) {
-            if (v + 1 < 5 && grid[y * 5 + v + 1] == '*') func_003008F0(grid, y * 5 + v, y * 5 + v + 2);
-            if (y + 1 < 5 && grid[(y + 1) * 5 + v] == '*') func_003008F0(grid, y * 5 + v, (y + 2) * 5 + v);
+            if (v + 1 < 5 && grid[y * 5 + v + 1] == '*') dng_dig_corridor_003008F0(grid, y * 5 + v, y * 5 + v + 2);
+            if (y + 1 < 5 && grid[(y + 1) * 5 + v] == '*') dng_dig_corridor_003008F0(grid, y * 5 + v, (y + 2) * 5 + v);
         }
     }
     
@@ -810,16 +810,16 @@ void func_002FEDD8(s32 a) {
     for (i = 0; i < 9; i++) {
         if (grid[D_00489EC8[i]] != ' ') {
             start = D_00489EC8[i];
-            if (func_0033F888() % 3 == 0) break;
+            if (rand() % 3 == 0) break;
         }
     }
-    func_002FFD68(start, (u8 *)reach, grid);
+    dng_compute_room_distances_002FFD68(start, (u8 *)reach, grid);
     
     do {
         n = 0;
         for (i = 0; i < 9; i++) {
             p = D_00489EC8[i];
-            if (grid[p] != ' ') n += func_002FFFD8(p, reach, grid);
+            if (grid[p] != ' ') n += dng_count_extra_links_002FFFD8(p, reach, grid);
         }
         if (n > 0) {
             for (i = 0;
@@ -832,7 +832,7 @@ void func_002FEDD8(s32 a) {
         if (reach[D_00489EC8[i]] >= n) {
             n = reach[D_00489EC8[i]];
             goal = D_00489EC8[i];
-            if (func_0033F888() % 10 == 0) break;
+            if (rand() % 10 == 0) break;
         }
     }
     
@@ -861,17 +861,17 @@ void func_002FEDD8(s32 a) {
             *(s32 *)(D_0046C7B0 + 8) += 1;
         }
     }
-    func_00301B48(reach, sum);
-    func_00303200();
-    func_002FF660(start, 0x23, D_0046C7B0 + 0x42B8);
-    func_002FF660(goal, 0x23, D_0046C7B0 + 0x42BC);
+    dng_build_corridor_shapes_00301B48(reach, sum);
+    dng_build_geometry_00303200();
+    dng_pick_random_floor_cell_002FF660(start, 0x23, D_0046C7B0 + 0x42B8);
+    dng_pick_random_floor_cell_002FF660(goal, 0x23, D_0046C7B0 + 0x42BC);
 }
 
 extern const s16 D_00489EC8[];
 extern s32 D_0048A178[];
 extern u8 D_0048A190[];
 
-s32 func_002FF660(s32 a0, s32 a1, s16 *a2) {
+s32 dng_pick_random_floor_cell_002FF660(s32 a0, s32 a1, s16 *a2) {
     s8 c = a1;
     u8 buf[0x1D0];
     s32 n;
@@ -884,10 +884,10 @@ s32 func_002FF660(s32 a0, s32 a1, s16 *a2) {
             }
         }
         if (n == 0) {
-            func_0033ED50(D_0048A190, 0x5E9);
+            printf(D_0048A190, 0x5E9);
             a0 = 0;
         } else {
-            a0 = (s8)buf[func_0033F888() % n];
+            a0 = (s8)buf[rand() % n];
         }
     }
     {
@@ -908,10 +908,10 @@ s32 func_002FF660(s32 a0, s32 a1, s16 *a2) {
             }
         }
         if (n == 0) {
-            func_0033ED50(D_0048A190, 0x5FE);
+            printf(D_0048A190, 0x5FE);
             a0 = 0;
         } else {
-            a0 = func_0033F888() % n;
+            a0 = rand() % n;
         }
     }
     a2[0] = (s8)buf[a0 * 2];
@@ -926,7 +926,7 @@ extern u8 D_0048A190[];
 typedef struct { s16 x; s16 unk2; s16 y; s16 id; u8 pad[0x18]; s32 size; u8 pad2[0x14]; } Area_002FF8E0;
 typedef struct { u8 pad[0x42C0]; Area_002FF8E0 area[128]; } Map_002FF8E0;
 
-s32 func_002FF8E0(s32 id, s8 type, s16 *out, s32 extra) {
+s32 dng_pick_random_free_cell_002FF8E0(s32 id, s8 type, s16 *out, s32 extra) {
     s8 mark[64][64];
     s8 list[0x1D0];
     s32 x, y, k, m, num, cnt;
@@ -956,16 +956,16 @@ s32 func_002FF8E0(s32 id, s8 type, s16 *out, s32 extra) {
             if (((Dun_003008F0 *)D_0046C7B0)->rooms[k % 3][k / 3].unk4[2] != -1) list[cnt++] = D_00489EC8[k];
         }
         if (cnt == 0) {
-            func_0033ED50(D_0048A190, 0x62E);
+            printf(D_0048A190, 0x62E);
         } else {
-            m = func_0033F888() % 5 + 5;
-            y = func_0033F888() % cnt;
+            m = rand() % 5 + 5;
+            y = rand() % cnt;
             num = list[0];
             list[0] = list[y];
             list[y] = num;
             for (k = 0; k < m; k++) {
-                y = func_0033F888() % cnt;
-                x = func_0033F888() % cnt;
+                y = rand() % cnt;
+                x = rand() % cnt;
                 if (y != x) {
                     num = list[y];
                     list[y] = list[x];
@@ -994,7 +994,7 @@ s32 func_002FF8E0(s32 id, s8 type, s16 *out, s32 extra) {
             }
         }
         if (cnt) {
-            y = func_0033F888() % cnt;
+            y = rand() % cnt;
             out[0] = list[y * 2];
             out[1] = list[y * 2 + 1];
             return 1;
@@ -1003,7 +1003,7 @@ s32 func_002FF8E0(s32 id, s8 type, s16 *out, s32 extra) {
     return 0;
 }
 
-void func_002FFD68(s32 idx, u8 *b, s8 *c) {
+void dng_compute_room_distances_002FFD68(s32 idx, u8 *b, s8 *c) {
     s32 x, y;
     u8 *t;
     x = idx % 5;
@@ -1013,46 +1013,46 @@ void func_002FFD68(s32 idx, u8 *b, s8 *c) {
         s32 n0 = idx - 2;
         t = (u8 *)D_0046C7B0 + 0x4030;
         if (t[n0] == 0) {
-            b[idx - 2] = b[idx] + func_002FFF70(t[idx - 1]);
-            func_002FFD68(n0, b, c);
+            b[idx - 2] = b[idx] + dng_random_count_002FFF70(t[idx - 1]);
+            dng_compute_room_distances_002FFD68(n0, b, c);
         }
     }
     if (x + 1 < 5 && c[idx + 1] != ' ') {
         s32 n1 = idx + 2;
         t = (u8 *)D_0046C7B0 + 0x4030;
         if (t[n1] == 0) {
-            b[idx + 2] = b[idx] + func_002FFF70(t[idx + 1]);
-            func_002FFD68(n1, b, c);
+            b[idx + 2] = b[idx] + dng_random_count_002FFF70(t[idx + 1]);
+            dng_compute_room_distances_002FFD68(n1, b, c);
         }
     }
     if (y - 1 >= 0 && c[idx - 5] != ' ') {
         s32 n2 = idx - 10;
         t = (u8 *)D_0046C7B0 + 0x4030;
         if (t[n2] == 0) {
-            b[idx - 10] = b[idx] + func_002FFF70(t[idx - 5]);
-            func_002FFD68(n2, b, c);
+            b[idx - 10] = b[idx] + dng_random_count_002FFF70(t[idx - 5]);
+            dng_compute_room_distances_002FFD68(n2, b, c);
         }
     }
     if (y + 1 < 5 && c[idx + 5] != ' ') {
         s32 n3 = idx + 10;
         t = (u8 *)D_0046C7B0 + 0x4030;
         if (t[n3] == 0) {
-            b[idx + 10] = b[idx] + func_002FFF70(t[idx + 5]);
-            func_002FFD68(n3, b, c);
+            b[idx + 10] = b[idx] + dng_random_count_002FFF70(t[idx + 5]);
+            dng_compute_room_distances_002FFD68(n3, b, c);
         }
     }
 }
 
-s32 func_002FFF70(s32 n) {
+s32 dng_random_count_002FFF70(s32 n) {
     s32 i;
     s32 r = 0;
     for (i = 0; i < n; i++) {
-        if (func_0033F888() % 3 > 0) r++;
+        if (rand() % 3 > 0) r++;
     }
     return r;
 }
 
-s32 func_002FFFD8(s32 idx, s8 *b, s8 *c) {
+s32 dng_count_extra_links_002FFFD8(s32 idx, s8 *b, s8 *c) {
     s32 x, y, n, v;
     x = idx % 5;
     y = idx / 5;
@@ -1064,7 +1064,7 @@ s32 func_002FFFD8(s32 idx, s8 *b, s8 *c) {
     return n;
 }
 
-void func_00300140(s8 *grid, s32 n, s32 base, ...) {
+void dng_connect_rooms_randomly_00300140(s8 *grid, s32 n, s32 base, ...) {
     s32 list[4];
     s32 mid[4];
     s32 off[4];
@@ -1077,7 +1077,7 @@ void func_00300140(s8 *grid, s32 n, s32 base, ...) {
 
     p = grid + base;
     if (*p == ' ') {
-        if (func_0033F888() % 10 != 0) return;
+        if (rand() % 10 != 0) return;
         *p = '*';
     }
     ap = (char *)__builtin_next_arg(base) - (8 - __builtin_args_info(2)) * 8;
@@ -1092,30 +1092,30 @@ void func_00300140(s8 *grid, s32 n, s32 base, ...) {
         if (grid[mid[i]] == ' ' && grid[off[i]] != ' ') list[count++] = mid[i];
     }
     if (count > 0) {
-        grid[list[func_0033F888() % count]] = '*';
+        grid[list[rand() % count]] = '*';
     } else {
         count = 0;
         for (i = 0; i < n; i++) {
             if (grid[mid[i]] == ' ') list[count++] = i;
         }
         if (count > 0) {
-            k = list[func_0033F888() % count];
+            k = list[rand() % count];
             grid[mid[k]] = '*';
             grid[off[k]] = '*';
         }
     }
 }
 
-s32 func_00300368(s8 *a, s8 *b, s32 x, s32 y, s32 v) {
+s32 dng_flood_fill_group_00300368(s8 *a, s8 *b, s32 x, s32 y, s32 v) {
     if (x < 0) return 0;
     if (x >= 5) return 0;
     if (y < 0) return 0;
     if (y < 5) { if (b[y * 5 + x] > 0) return 0;
     if (a[y * 5 + x] != 0x20) { b[y * 5 + x] = v;
-    func_00300368(a, b, x - 1, y, v);
-    func_00300368(a, b, x + 1, y, v);
-    func_00300368(a, b, x, y - 1, v);
-    func_00300368(a, b, x, y + 1, v);
+    dng_flood_fill_group_00300368(a, b, x - 1, y, v);
+    dng_flood_fill_group_00300368(a, b, x + 1, y, v);
+    dng_flood_fill_group_00300368(a, b, x, y - 1, v);
+    dng_flood_fill_group_00300368(a, b, x, y + 1, v);
     return 1;
     } } return 0;
 }
@@ -1134,7 +1134,7 @@ typedef struct {
 } Room_00300478;
 extern char D_0048A1C0[];
 
-void func_00300478(s8 *grid, s32 pos, s32 kind) {
+void dng_place_room_00300478(s8 *grid, s32 pos, s32 kind) {
     Room_00300478 room;
     s32 want[4];
     s8 list[0xC0];
@@ -1155,7 +1155,7 @@ void func_00300478(s8 *grid, s32 pos, s32 kind) {
         want[i] = (j & 0xF) | ((j & 0xF0) >> 4);
     }
     for (i = 0; i < 45; i++) {
-        r = (Room_00300478 *)((u8 *)func_002BCFF8(*(s32 *)(D_0046C7B0 + 0x426C), 9, i) + 0x20);
+        r = (Room_00300478 *)((u8 *)oef_get_data_002BCFF8(*(s32 *)(D_0046C7B0 + 0x426C), 9, i) + 0x20);
         if (r->n == num) {
             for (j = 0; j < 4; j++) {
                 if (r->unk0 == want[j]) {
@@ -1168,10 +1168,10 @@ void func_00300478(s8 *grid, s32 pos, s32 kind) {
             }
         }
     }
-    if (cnt == 0) func_0033ED50(D_0048A1C0, 0x72D);
-    i = list[func_0033F888() % cnt];
+    if (cnt == 0) printf(D_0048A1C0, 0x72D);
+    i = list[rand() % cnt];
     ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unk4[2] = i;
-    r = (Room_00300478 *)((u8 *)func_002BCFF8(*(s32 *)(D_0046C7B0 + 0x426C), 9, i) + 0x20);
+    r = (Room_00300478 *)((u8 *)oef_get_data_002BCFF8(*(s32 *)(D_0046C7B0 + 0x426C), 9, i) + 0x20);
     for (j = 0; j < 4; j++) {
         if (r->unk0 == want[j]) {
             ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unkA = -j & 3;
@@ -1186,13 +1186,13 @@ void func_00300478(s8 *grid, s32 pos, s32 kind) {
         w = r->w;
         h = r->h;
     }
-    px = x * 18 + func_0033F888() % (16 - w);
-    py = y * 18 + func_0033F888() % (16 - h);
+    px = x * 18 + rand() % (16 - w);
+    py = y * 18 + rand() % (16 - h);
     ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].x = px;
     ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].y = py;
     ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unk4[0] = w;
     ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unk4[1] = h;
-    func_003015B0((s32)r, &room, ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unkA);
+    dng_rotate_room_003015B0((s32)r, &room, ((Dun_003008F0 *)D_0046C7B0)->rooms[x][y].unkA);
     for (y = 0; y < h; y++) {
         for (x = 0; x < w; x++) {
             if (room.cells[x][y] != -1) *((u8 *)D_0046C7B0 + ((py + y) + ((px + x) << 6)) + 0x30) = '#';
@@ -1206,7 +1206,7 @@ static inline void func_003008F0_addcost(s32 mid, s32 n) {
     ((Dun_003008F0 *)D_0046C7B0)->cost[mid] += n % 4 % 3 / 2;
 }
 
-void func_003008F0(s8 *grid, s32 a, s32 b) {
+void dng_dig_corridor_003008F0(s8 *grid, s32 a, s32 b) {
     RoomExits_003008F0 e1;
     RoomExits_003008F0 e2;
     s32 ax, bx, len2, len1, m, p, q, ay, by, mid;
@@ -1220,23 +1220,23 @@ void func_003008F0(s8 *grid, s32 a, s32 b) {
     bx = (b % 5) / 2;
     by = b / 10;
     mid = (a + b) / 2;
-    func_003015B0(((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].unkC, &e1, ((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].unkA);
-    func_003015B0(((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].unkC, &e2, ((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].unkA);
+    dng_rotate_room_003015B0(((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].unkC, &e1, ((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].unkA);
+    dng_rotate_room_003015B0(((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].unkC, &e2, ((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].unkA);
     if (ax == bx) {
         for (i = 0; i < e1.n; i++) {
             if (e1.dir[i] == 2) { p = i; break; }
         }
-        if (i == e1.n) func_0033ED50(D_0048A1E0, 0x784);
+        if (i == e1.n) printf(D_0048A1E0, 0x784);
         for (i = 0; i < e2.n; i++) {
             if (e2.dir[i] == 0) { q = i; break; }
         }
-        if (i == e2.n) func_0033ED50(D_0048A200, 0x78C);
+        if (i == e2.n) printf(D_0048A200, 0x78C);
         x1 = ((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].x + e1.x[p];
         x2 = ((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].x + e2.x[q];
         y1 = ((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].y + e1.y[p] + 1;
         y2 = ((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].y + e2.y[q] - 1;
         len1 = y2 - y1 + 1;
-        m = func_0033F888() % (y2 - y1 - 1) + y1 + 1;
+        m = rand() % (y2 - y1 - 1) + y1 + 1;
         ((Dun_003008F0 *)D_0046C7B0)->corr[mid].x1 = x1;
         ((Dun_003008F0 *)D_0046C7B0)->corr[mid].y1 = y1;
         ((Dun_003008F0 *)D_0046C7B0)->corr[mid].x2 = x2;
@@ -1256,16 +1256,16 @@ void func_003008F0(s8 *grid, s32 a, s32 b) {
         }
         j = x1;
         for (i = y1; i < y1 + len1; i++) {
-            func_003014E0(j, i, mid);
+            dng_mark_corridor_cell_003014E0(j, i, mid);
             if (m == i) {
                 if (x1 <= x2) {
                     for (j = x1;
     j <= x2;
-    j++) func_003014E0(j, i, mid);
+    j++) dng_mark_corridor_cell_003014E0(j, i, mid);
                 } else {
                     for (j = x2;
     j <= x1;
-    j++) func_003014E0(j, i, mid);
+    j++) dng_mark_corridor_cell_003014E0(j, i, mid);
                 }
                 j = x2;
             }
@@ -1274,17 +1274,17 @@ void func_003008F0(s8 *grid, s32 a, s32 b) {
         for (i = 0; i < e1.n; i++) {
             if (e1.dir[i] == 1) { p = i; break; }
         }
-        if (i == e1.n) func_0033ED50(D_0048A220, 0x7CB);
+        if (i == e1.n) printf(D_0048A220, 0x7CB);
         for (i = 0; i < e2.n; i++) {
             if (e2.dir[i] == 3) { q = i; break; }
         }
-        if (i == e2.n) func_0033ED50(D_0048A240, 0x7D3);
+        if (i == e2.n) printf(D_0048A240, 0x7D3);
         y1 = ((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].y + e1.y[p];
         y2 = ((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].y + e2.y[q];
         x1 = ((Dun_003008F0 *)D_0046C7B0)->rooms[ax][ay].x + e1.x[p] + 1;
         x2 = ((Dun_003008F0 *)D_0046C7B0)->rooms[bx][by].x + e2.x[q] - 1;
         len2 = x2 - x1 + 1;
-        m = func_0033F888() % (x2 - x1 - 1) + x1 + 1;
+        m = rand() % (x2 - x1 - 1) + x1 + 1;
         ((Dun_003008F0 *)D_0046C7B0)->corr[mid].x1 = x1;
         ((Dun_003008F0 *)D_0046C7B0)->corr[mid].y1 = y1;
         ((Dun_003008F0 *)D_0046C7B0)->corr[mid].x2 = x2;
@@ -1304,16 +1304,16 @@ void func_003008F0(s8 *grid, s32 a, s32 b) {
         }
         j = y1;
         for (i = x1; i < x1 + len2; i++) {
-            func_003014E0(i, j, mid);
+            dng_mark_corridor_cell_003014E0(i, j, mid);
             if (m == i) {
                 if (y1 <= y2) {
                     for (j = y1;
     j <= y2;
-    j++) func_003014E0(i, j, mid);
+    j++) dng_mark_corridor_cell_003014E0(i, j, mid);
                 } else {
                     for (j = y2;
     j <= y1;
-    j++) func_003014E0(i, j, mid);
+    j++) dng_mark_corridor_cell_003014E0(i, j, mid);
                 }
                 j = y2;
             }
@@ -1331,7 +1331,7 @@ typedef struct {
 
 extern s32 D_0048A260[];
 
-void func_003014E0(s32 x, s32 y, s32 id) {
+void dng_mark_corridor_cell_003014E0(s32 x, s32 y, s32 id) {
     s32 i;
     s32 nx;
     s32 ny;
@@ -1374,7 +1374,7 @@ extern s32 D_00489E98[];
 extern s32 D_0048A280[];
 extern s32 D_0048A290[];
 
-void func_003015B0(s32 a, void *b, s32 rot) {
+void dng_rotate_room_003015B0(s32 a, void *b, s32 rot) {
     Room_003015B0 *src = (Room_003015B0 *)a;
     Room_003015B0 *dst = b;
     s32 i, j;
@@ -1424,9 +1424,9 @@ void func_003015B0(s32 a, void *b, s32 rot) {
     }
 }
 
-extern void func_00301E90(s32, s32, s32, s32, s32, s32, u8 *, u8 *);
+extern void dng_compute_corridor_heights_00301E90(s32, s32, s32, s32, s32, s32, u8 *, u8 *);
 
-void func_00301B48(u8 *reach, u8 *sum) {
+void dng_build_corridor_shapes_00301B48(u8 *reach, u8 *sum) {
     s32 x, y, i, f;
 
     for (x = 0; x < 64; x++) {
@@ -1439,10 +1439,10 @@ void func_00301B48(u8 *reach, u8 *sum) {
         for (y = 0; y < 64; y++) {
             if (*(s8 *)((u8 *)D_0046C7B0 + (x + (y << 6)) + 0x30) == '*') {
                 f = 0;
-                if (func_00302E48(y, x - 1) != ' ') f |= 1;
-                if (func_00302E48(y + 1, x) != ' ') f |= 2;
-                if (func_00302E48(y, x + 1) != ' ') f |= 4;
-                if (func_00302E48(y - 1, x) != ' ') f |= 8;
+                if (dng_get_map_char_00302E48(y, x - 1) != ' ') f |= 1;
+                if (dng_get_map_char_00302E48(y + 1, x) != ' ') f |= 2;
+                if (dng_get_map_char_00302E48(y, x + 1) != ' ') f |= 4;
+                if (dng_get_map_char_00302E48(y - 1, x) != ' ') f |= 8;
                 *((u8 *)D_0046C7B0 + (x + (y << 6)) + 0x2030) = f;
                 *((u8 *)D_0046C7B0 + (x + (y << 6)) + 0x3030) = 1;
             }
@@ -1451,19 +1451,19 @@ void func_00301B48(u8 *reach, u8 *sum) {
     for (i = 0; i < 25; i++) {
         if (((Dun_003008F0 *)D_0046C7B0)->corr[i].dir == 0) {
             if (((Dun_003008F0 *)D_0046C7B0)->corr[i].x1 == ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2) {
-                func_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
+                dng_compute_corridor_heights_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
             } else {
-                func_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m - 1, sum, reach);
-                func_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, sum, reach);
-                func_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m + 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
+                dng_compute_corridor_heights_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m - 1, sum, reach);
+                dng_compute_corridor_heights_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, sum, reach);
+                dng_compute_corridor_heights_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m + 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
             }
         } else if (((Dun_003008F0 *)D_0046C7B0)->corr[i].dir == 1) {
             if (((Dun_003008F0 *)D_0046C7B0)->corr[i].y1 == ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2) {
-                func_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, sum, reach);
+                dng_compute_corridor_heights_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, sum, reach);
             } else {
-                func_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m - 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, sum, reach);
-                func_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
-                func_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m + 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
+                dng_compute_corridor_heights_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m - 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, sum, reach);
+                dng_compute_corridor_heights_00301E90(i, 0, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
+                dng_compute_corridor_heights_00301E90(i, 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].m + 1, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].x2, ((Dun_003008F0 *)D_0046C7B0)->corr[i].y2, sum, reach);
             }
         }
     }
@@ -1471,7 +1471,7 @@ void func_00301B48(u8 *reach, u8 *sum) {
 
 typedef struct { u8 pad[0x2030]; s8 g[64][64]; s8 n[64][64]; } Grid_00301E90;
 
-void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, u8 *arrB) {
+void dng_compute_corridor_heights_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, u8 *arrB) {
     s32 r;
     s32 lo;
     s32 hi;
@@ -1506,9 +1506,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                             if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] >= 4) {
                                 if (((s8 *)arrB)[idx] >= 3) {
                                     if (dir > 0) {
-                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 4, 3);
+                                        dng_select_passage_part_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 4, 3);
                                     } else {
-                                        func_00302E88(r + k - 3, c0, ((s8 *)arrA)[idx] + 3, 10, 4, -3);
+                                        dng_select_passage_part_00302E88(r + k - 3, c0, ((s8 *)arrA)[idx] + 3, 10, 4, -3);
                                     }
                                     k += dir * 4;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 4;
@@ -1517,9 +1517,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                                     continue;
                                 } else if (((s8 *)arrB)[idx] < -2) {
                                     if (dir > 0) {
-                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 4, -3);
+                                        dng_select_passage_part_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 4, -3);
                                     } else {
-                                        func_00302E88(r + k - 3, c0, ((s8 *)arrA)[idx] - 3, 10, 4, 3);
+                                        dng_select_passage_part_00302E88(r + k - 3, c0, ((s8 *)arrA)[idx] - 3, 10, 4, 3);
                                     }
                                     k += dir * 4;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 4;
@@ -1531,9 +1531,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                             if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] >= 3) {
                                 if (((s8 *)arrB)[idx] >= 2) {
                                     if (dir > 0) {
-                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 3, 2);
+                                        dng_select_passage_part_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 3, 2);
                                     } else {
-                                        func_00302E88(r + k - 2, c0, ((s8 *)arrA)[idx] + 2, 10, 3, -2);
+                                        dng_select_passage_part_00302E88(r + k - 2, c0, ((s8 *)arrA)[idx] + 2, 10, 3, -2);
                                     }
                                     k += dir * 3;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 3;
@@ -1542,9 +1542,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                                     continue;
                                 } else if (((s8 *)arrB)[idx] < -1) {
                                     if (dir > 0) {
-                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 3, -2);
+                                        dng_select_passage_part_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 3, -2);
                                     } else {
-                                        func_00302E88(r + k - 2, c0, ((s8 *)arrA)[idx] - 2, 10, 3, 2);
+                                        dng_select_passage_part_00302E88(r + k - 2, c0, ((s8 *)arrA)[idx] - 2, 10, 3, 2);
                                     }
                                     k += dir * 3;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 3;
@@ -1556,9 +1556,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                             if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] >= 2) {
                                 if (((s8 *)arrB)[idx] > 0) {
                                     if (dir > 0) {
-                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 2, 1);
+                                        dng_select_passage_part_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 2, 1);
                                     } else {
-                                        func_00302E88(r + k - 1, c0, ((s8 *)arrA)[idx] + 1, 10, 2, -1);
+                                        dng_select_passage_part_00302E88(r + k - 1, c0, ((s8 *)arrA)[idx] + 1, 10, 2, -1);
                                     }
                                     k += dir * 2;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 2;
@@ -1567,9 +1567,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                                     continue;
                                 } else if (((s8 *)arrB)[idx] < 0) {
                                     if (dir > 0) {
-                                        func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 2, -1);
+                                        dng_select_passage_part_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 2, -1);
                                     } else {
-                                        func_00302E88(r + k - 1, c0, ((s8 *)arrA)[idx] - 1, 10, 2, 1);
+                                        dng_select_passage_part_00302E88(r + k - 1, c0, ((s8 *)arrA)[idx] - 1, 10, 2, 1);
                                     }
                                     k += dir * 2;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 2;
@@ -1578,28 +1578,28 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                                     continue;
                                 }
                             }
-                            func_00302E88(r + k, c0, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r + k][c0], 1, 0);
+                            dng_select_passage_part_00302E88(r + k, c0, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r + k][c0], 1, 0);
                             k += dir;
                             ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 1;
                         } else {
                             if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] >= 4) {
                                 if (dir > 0) {
-                                    func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 4, 0);
+                                    dng_select_passage_part_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 4, 0);
                                 } else {
-                                    func_00302E88(r + k - 3, c0, ((s8 *)arrA)[idx], 10, 4, 0);
+                                    dng_select_passage_part_00302E88(r + k - 3, c0, ((s8 *)arrA)[idx], 10, 4, 0);
                                 }
                                 k += dir * 4;
                                 ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 4;
                             } else if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] >= 2) {
                                 if (dir > 0) {
-                                    func_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 2, 0);
+                                    dng_select_passage_part_00302E88(r + k, c0, ((s8 *)arrA)[idx], 10, 2, 0);
                                 } else {
-                                    func_00302E88(r + k - 1, c0, ((s8 *)arrA)[idx], 10, 2, 0);
+                                    dng_select_passage_part_00302E88(r + k - 1, c0, ((s8 *)arrA)[idx], 10, 2, 0);
                                 }
                                 k += dir * 2;
                                 ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 2;
                             } else {
-                                func_00302E88(r + k, c0, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r + k][c0], 1, 0);
+                                dng_select_passage_part_00302E88(r + k, c0, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r + k][c0], 1, 0);
                                 k += dir;
                                 ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] -= 1;
                             }
@@ -1607,7 +1607,7 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                     }
                 }
             } else if (((Grid_00301E90 *)D_0046C7B0)->n[r][c0] == 1) {
-                func_00302E88(r, c0, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c0], 1, 0);
+                dng_select_passage_part_00302E88(r, c0, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c0], 1, 0);
                 ((Grid_00301E90 *)D_0046C7B0)->n[r][c0] = 0;
             }
             r += dir;
@@ -1639,9 +1639,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                             if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] >= 4) {
                                 if (((s8 *)arrB)[idx] >= 3) {
                                     if (dir > 0) {
-                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 4, 3);
+                                        dng_select_passage_part_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 4, 3);
                                     } else {
-                                        func_00302E88(r0, c + k - 3, ((s8 *)arrA)[idx] + 3, 5, 4, -3);
+                                        dng_select_passage_part_00302E88(r0, c + k - 3, ((s8 *)arrA)[idx] + 3, 5, 4, -3);
                                     }
                                     k += dir * 4;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 4;
@@ -1650,9 +1650,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                                     continue;
                                 } else if (((s8 *)arrB)[idx] < -2) {
                                     if (dir > 0) {
-                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 4, -3);
+                                        dng_select_passage_part_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 4, -3);
                                     } else {
-                                        func_00302E88(r0, c + k - 3, ((s8 *)arrA)[idx] - 3, 5, 4, 3);
+                                        dng_select_passage_part_00302E88(r0, c + k - 3, ((s8 *)arrA)[idx] - 3, 5, 4, 3);
                                     }
                                     k += dir * 4;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 4;
@@ -1664,9 +1664,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                             if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] >= 3) {
                                 if (((s8 *)arrB)[idx] >= 2) {
                                     if (dir > 0) {
-                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 3, 2);
+                                        dng_select_passage_part_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 3, 2);
                                     } else {
-                                        func_00302E88(r0, c + k - 2, ((s8 *)arrA)[idx] + 2, 5, 3, -2);
+                                        dng_select_passage_part_00302E88(r0, c + k - 2, ((s8 *)arrA)[idx] + 2, 5, 3, -2);
                                     }
                                     k += dir * 3;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 3;
@@ -1675,9 +1675,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                                     continue;
                                 } else if (((s8 *)arrB)[idx] < -1) {
                                     if (dir > 0) {
-                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 3, -2);
+                                        dng_select_passage_part_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 3, -2);
                                     } else {
-                                        func_00302E88(r0, c + k - 2, ((s8 *)arrA)[idx] - 2, 5, 3, 2);
+                                        dng_select_passage_part_00302E88(r0, c + k - 2, ((s8 *)arrA)[idx] - 2, 5, 3, 2);
                                     }
                                     k += dir * 3;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 3;
@@ -1689,9 +1689,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                             if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] >= 2) {
                                 if (((s8 *)arrB)[idx] > 0) {
                                     if (dir > 0) {
-                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 2, 1);
+                                        dng_select_passage_part_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 2, 1);
                                     } else {
-                                        func_00302E88(r0, c + k - 1, ((s8 *)arrA)[idx] + 1, 5, 2, -1);
+                                        dng_select_passage_part_00302E88(r0, c + k - 1, ((s8 *)arrA)[idx] + 1, 5, 2, -1);
                                     }
                                     k += dir * 2;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 2;
@@ -1700,9 +1700,9 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                                     continue;
                                 } else if (((s8 *)arrB)[idx] < 0) {
                                     if (dir > 0) {
-                                        func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 2, -1);
+                                        dng_select_passage_part_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 2, -1);
                                     } else {
-                                        func_00302E88(r0, c + k - 1, ((s8 *)arrA)[idx] - 1, 5, 2, 1);
+                                        dng_select_passage_part_00302E88(r0, c + k - 1, ((s8 *)arrA)[idx] - 1, 5, 2, 1);
                                     }
                                     k += dir * 2;
                                     ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 2;
@@ -1711,28 +1711,28 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                                     continue;
                                 }
                             }
-                            func_00302E88(r0, c + k, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c + k], 1, 0);
+                            dng_select_passage_part_00302E88(r0, c + k, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c + k], 1, 0);
                             k += dir;
                             ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 1;
                         } else {
                             if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] >= 4) {
                                 if (dir > 0) {
-                                    func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 4, 0);
+                                    dng_select_passage_part_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 4, 0);
                                 } else {
-                                    func_00302E88(r0, c + k - 3, ((s8 *)arrA)[idx], 5, 4, 0);
+                                    dng_select_passage_part_00302E88(r0, c + k - 3, ((s8 *)arrA)[idx], 5, 4, 0);
                                 }
                                 k += dir * 4;
                                 ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 4;
                             } else if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] >= 2) {
                                 if (dir > 0) {
-                                    func_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 2, 0);
+                                    dng_select_passage_part_00302E88(r0, c + k, ((s8 *)arrA)[idx], 5, 2, 0);
                                 } else {
-                                    func_00302E88(r0, c + k - 1, ((s8 *)arrA)[idx], 5, 2, 0);
+                                    dng_select_passage_part_00302E88(r0, c + k - 1, ((s8 *)arrA)[idx], 5, 2, 0);
                                 }
                                 k += dir * 2;
                                 ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 2;
                             } else {
-                                func_00302E88(r0, c + k, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c + k], 1, 0);
+                                dng_select_passage_part_00302E88(r0, c + k, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c + k], 1, 0);
                                 k += dir;
                                 ((Grid_00301E90 *)D_0046C7B0)->n[r][c] -= 1;
                             }
@@ -1740,7 +1740,7 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
                     }
                 }
             } else if (((Grid_00301E90 *)D_0046C7B0)->n[r][c] == 1) {
-                func_00302E88(r0, c, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c], 1, 0);
+                dng_select_passage_part_00302E88(r0, c, ((s8 *)arrA)[idx], ((Grid_00301E90 *)D_0046C7B0)->g[r][c], 1, 0);
                 ((Grid_00301E90 *)D_0046C7B0)->n[r][c] = 0;
             }
             c += dir;
@@ -1748,7 +1748,7 @@ void func_00301E90(s32 idx, s32 vert, s32 r0, s32 c0, s32 r2, s32 c2, u8 *arrA, 
     }
 }
 
-s32 func_00302E48(s32 a, s32 b) {
+s32 dng_get_map_char_00302E48(s32 a, s32 b) {
     if (a < 0 || b < 0 || a >= 0x40 || b >= 0x40) return 0x20;
     return *(s8 *)((u8 *)D_0046C7B0 + (b + (a << 6)) + 0x30);
 }
@@ -1776,7 +1776,7 @@ extern int abs(int);
 extern u8 D_0048A2A0[];
 extern u8 D_0048A2C0[];
 
-void func_00302E88(s32 x, s32 z, s32 y, s32 mask, s32 len, s32 dy) {
+void dng_select_passage_part_00302E88(s32 x, s32 z, s32 y, s32 mask, s32 len, s32 dy) {
     s32 sides[4];
     s8 list[180];
     s32 cnt = 0;
@@ -1790,7 +1790,7 @@ void func_00302E88(s32 x, s32 z, s32 y, s32 mask, s32 len, s32 dy) {
         cnt += (mask >> i) & 1;
     }
     for (i = 0; i < 45; i++) {
-        e = (u8 *)func_002BCFF8(((Dun_00302E88 *)D_0046C7B0)->tbl, 9, i) + 0x20;
+        e = (u8 *)oef_get_data_002BCFF8(((Dun_00302E88 *)D_0046C7B0)->tbl, 9, i) + 0x20;
         if (e[1] == cnt) {
             for (j = 0; j < 4; j++) {
                 if (e[0] == sides[j]) {
@@ -1802,15 +1802,15 @@ void func_00302E88(s32 x, s32 z, s32 y, s32 mask, s32 len, s32 dy) {
         }
     }
     if (num == 0) {
-        func_0033ED50(D_0048A2A0, 0xA55);
+        printf(D_0048A2A0, 0xA55);
         num = 1;
-        func_0033ED50(D_0048A2C0, x, z, mask, len, cnt);
+        printf(D_0048A2C0, x, z, mask, len, cnt);
         list[0] = 4;
     }
-    i = list[func_0033F888() % num];
+    i = list[rand() % num];
     ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].type = 1;
     ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].id = i;
-    e = (u8 *)func_002BCFF8(((Dun_00302E88 *)D_0046C7B0)->tbl, 9, i) + 0x20;
+    e = (u8 *)oef_get_data_002BCFF8(((Dun_00302E88 *)D_0046C7B0)->tbl, 9, i) + 0x20;
     ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].x = x;
     if (dy < 0) {
         ((Dun_00302E88 *)D_0046C7B0)->rooms[((Dun_00302E88 *)D_0046C7B0)->n].y = y + dy;
@@ -1848,50 +1848,50 @@ typedef struct { u8 pad0[8]; s32 count; s32 totalY; s32 totalX; u8 pad14[0x4258]
 extern char D_0048A2E0[];
 extern char D_0048A2F0[];
 extern char D_0048A300[];
-void func_00303488();
-void func_00303760(void);
+void dng_add_part_geometry_00303488();
+void dng_weld_vertices_00303760(void);
 
-void func_00303200() {
+void dng_build_geometry_00303200() {
     s32 i, x, y;
     s32 *r;
 
-    func_0033ED50(D_0048A2E0, ((Work_00303200 *)D_0046C7B0)->count);
+    printf(D_0048A2E0, ((Work_00303200 *)D_0046C7B0)->count);
     x = 0;
     y = 0;
     for (i = 0; i < ((Work_00303200 *)D_0046C7B0)->count; i++) {
         if (((Work_00303200 *)D_0046C7B0)->list[i].used) {
-            r = func_002BCFF8(((Work_00303200 *)D_0046C7B0)->res, 9, ((Work_00303200 *)D_0046C7B0)->list[i].type);
+            r = oef_get_data_002BCFF8(((Work_00303200 *)D_0046C7B0)->res, 9, ((Work_00303200 *)D_0046C7B0)->list[i].type);
             ((Work_00303200 *)D_0046C7B0)->list[i].y = y;
             ((Work_00303200 *)D_0046C7B0)->list[i].x = x;
             x += *(s16 *)(r[7] + 8);
             y += *(s16 *)((u8 *)r + 0xA);
         }
     }
-    func_0033ED50(D_0048A2F0, y);
-    func_0033ED50(D_0048A300, x);
+    printf(D_0048A2F0, y);
+    printf(D_0048A300, x);
     ((Work_00303200 *)D_0046C7B0)->totalY = y;
     ((Work_00303200 *)D_0046C7B0)->totalX = x;
     if (((Work_00303200 *)D_0046C7B0)->bufY) {
-        func_00127188(((Work_00303200 *)D_0046C7B0)->bufY, 8);
+        mem_free_00127188(((Work_00303200 *)D_0046C7B0)->bufY, 8);
         ((Work_00303200 *)D_0046C7B0)->bufY = 0;
     }
     if (((Work_00303200 *)D_0046C7B0)->bufX) {
-        func_00127188(((Work_00303200 *)D_0046C7B0)->bufX, 8);
+        mem_free_00127188(((Work_00303200 *)D_0046C7B0)->bufX, 8);
         ((Work_00303200 *)D_0046C7B0)->bufX = 0;
     }
-    ((Work_00303200 *)D_0046C7B0)->bufY = func_00126F68(y * 8, 8, (s32)D_00489FB0, 0xAA1);
-    ((Work_00303200 *)D_0046C7B0)->bufX = func_00126F68(x * 16, 8, (s32)D_00489FB0, 0xAA2);
+    ((Work_00303200 *)D_0046C7B0)->bufY = mem_alloc_named_00126F68(y * 8, 8, (s32)D_00489FB0, 0xAA1);
+    ((Work_00303200 *)D_0046C7B0)->bufX = mem_alloc_named_00126F68(x * 16, 8, (s32)D_00489FB0, 0xAA2);
     for (i = 0; i < ((Work_00303200 *)D_0046C7B0)->count; i++) {
         if (((Work_00303200 *)D_0046C7B0)->list[i].used) {
-            r = func_002BCFF8(((Work_00303200 *)D_0046C7B0)->res, 9, ((Work_00303200 *)D_0046C7B0)->list[i].type);
-            func_00303488(r, &((Work_00303200 *)D_0046C7B0)->list[i]);
+            r = oef_get_data_002BCFF8(((Work_00303200 *)D_0046C7B0)->res, 9, ((Work_00303200 *)D_0046C7B0)->list[i].type);
+            dng_add_part_geometry_00303488(r, &((Work_00303200 *)D_0046C7B0)->list[i]);
         }
     }
-    func_00303760();
+    dng_weld_vertices_00303760();
     for (i = 0; i < ((Work_00303200 *)D_0046C7B0)->count; i++) {
         if (((Work_00303200 *)D_0046C7B0)->list[i].used) {
-            r = func_002BCFF8(((Work_00303200 *)D_0046C7B0)->res, 9, ((Work_00303200 *)D_0046C7B0)->list[i].type);
-            func_00303928((u8 *)r, (u8 *)&((Work_00303200 *)D_0046C7B0)->list[i]);
+            r = oef_get_data_002BCFF8(((Work_00303200 *)D_0046C7B0)->res, 9, ((Work_00303200 *)D_0046C7B0)->list[i].type);
+            dng_link_adjacent_faces_00303928((u8 *)r, (u8 *)&((Work_00303200 *)D_0046C7B0)->list[i]);
         }
     }
 }
@@ -1940,7 +1940,7 @@ typedef struct {
 extern s32 D_00489E88[];
 extern s32 D_00489E98[];
 
-void func_00303488(Obj_00303488 *obj, Ent_00303488 *e) {
+void dng_add_part_geometry_00303488(Obj_00303488 *obj, Ent_00303488 *e) {
     Vtx_00303488 *v = (Vtx_00303488 *)*(u8 **)((u8 *)D_0046C7B0 + 0x4270) + e->vbase;
     Face_00303488 *f = (Face_00303488 *)*(u8 **)((u8 *)D_0046C7B0 + 0x4274) + e->fbase;
     s32 minx = 0x7FFF;
@@ -1984,7 +1984,7 @@ typedef struct { s16 x; s16 y; s16 z; s16 w; } Vtx_00303760;
 typedef struct { s16 v[3]; s16 n[3]; s32 col; } Face_00303760;
 typedef struct { u8 unk0[0xC]; s32 nv; s32 nf; u8 unk14[0x425C]; Vtx_00303760 *verts; Face_00303760 *faces; } Work_00303760;
 
-void func_00303760(void) {
+void dng_weld_vertices_00303760(void) {
     s32 i, j, k;
 
     for (i = 0; i < ((Work_00303760 *)D_0046C7B0)->nv - 1; i++) {
@@ -2004,7 +2004,7 @@ void func_00303760(void) {
     for (i = 0; i < ((Work_00303760 *)D_0046C7B0)->nv; i++) ((Work_00303760 *)D_0046C7B0)->verts[i].w = 0;
 }
 
-void func_00303928(u8 *a0, u8 *a1) {
+void dng_link_adjacent_faces_00303928(u8 *a0, u8 *a1) {
     S20_00303928 *p;
     s32 i;
     s32 k;
@@ -2014,9 +2014,9 @@ void func_00303928(u8 *a0, u8 *a1) {
     i < p->cnt;
     i++) { k = *(u16 *)(a1 + 0xE) + p->arr[i];
     e = *(u8 **)(D_0046C7B0 + 0x4274) + k * 16;
-    if (*(s16 *)(e + 6) == -1) *(s16 *)(e + 6) = func_00303A38(*(s16 *)(e + 0), *(s16 *)(e + 2), k);
-    if (*(s16 *)(e + 8) == -1) *(s16 *)(e + 8) = func_00303A38(*(s16 *)(e + 2), *(s16 *)(e + 4), k);
-    if (*(s16 *)(e + 0xA) == -1) *(s16 *)(e + 0xA) = func_00303A38(*(s16 *)(e + 4), *(s16 *)(e + 0), k);
+    if (*(s16 *)(e + 6) == -1) *(s16 *)(e + 6) = dng_find_face_with_edge_00303A38(*(s16 *)(e + 0), *(s16 *)(e + 2), k);
+    if (*(s16 *)(e + 8) == -1) *(s16 *)(e + 8) = dng_find_face_with_edge_00303A38(*(s16 *)(e + 2), *(s16 *)(e + 4), k);
+    if (*(s16 *)(e + 0xA) == -1) *(s16 *)(e + 0xA) = dng_find_face_with_edge_00303A38(*(s16 *)(e + 4), *(s16 *)(e + 0), k);
     };
 }
 
@@ -2033,7 +2033,7 @@ typedef struct {
     Face_00303A38 *faces;
 } Work_00303A38;
 
-s32 func_00303A38(s32 a, s32 b, s32 skip) {
+s32 dng_find_face_with_edge_00303A38(s32 a, s32 b, s32 skip) {
     s32 i;
 
     for (i = 0; i < ((Work_00303A38 *)D_0046C7B0)->nf; i++) {
@@ -2062,7 +2062,7 @@ typedef struct {
     s32 x4288; u16 x428C; u16 x428E; u8 pad4290[2]; u16 x4292; f32 x4294; s32 x4298; s32 x429C;
     s32 x42A0; s32 *x42A4; s32 x42A8; s32 x42AC; u16 x42B0; u16 x42B2; s32 x42B4;
 } S_00303AF8;
-void func_00303AF8(void) {
+void dng_init_mesh_header_00303AF8(void) {
     S_00303AF8 *s = (S_00303AF8 *)D_0046C7B0;
     s->x428C = 0x1203;
     s->x428E = 1;
@@ -2111,7 +2111,7 @@ typedef struct {
     s8 map[16][16];
 } Buf_303B60;
 
-void func_00303B60(void) {
+void dng_build_cell_tables_00303B60(void) {
     Buf_303B60 buf;
     Item_303B60 *p;
     s32 i;
@@ -2126,7 +2126,7 @@ void func_00303B60(void) {
     p = ((Work_303B60 *)D_0046C7B0)->items;
     for (i = 0; i < ((Work_303B60 *)D_0046C7B0)->count; i++, p++) {
         if (p->f0) {
-            func_003015B0((s32)((u8 *)func_002BCFF8(((Work_303B60 *)D_0046C7B0)->f426C, 9, p->f1) + 0x20), &buf, p->f5);
+            dng_rotate_room_003015B0((s32)((u8 *)oef_get_data_002BCFF8(((Work_303B60 *)D_0046C7B0)->f426C, 9, p->f1) + 0x20), &buf, p->f5);
             for (x = 0; x < buf.h; x++) {
                 for (y = 0; y < buf.w; y++) {
                     s32 v = buf.map[y][x];
@@ -2140,7 +2140,7 @@ void func_00303B60(void) {
     }
 }
 
-void func_00303D40(void) {
+void dng_setup_lights_or_objects_00303D40(void) {
     f32 a[4];
     f32 b[4];
     s32 i;
@@ -2153,7 +2153,7 @@ void func_00303D40(void) {
     e = *(u8 **)((u8 *)D_0046C7B0 + 0x4278);
     for (i = 0; i < *(s32 *)((u8 *)D_0046C7B0 + 8); i++, e += 0x10) {
         if (e[0] != 0) {
-            h = func_00185440(e[1]);
+            h = map_obj_clone_00185440(e[1]);
             if (h != -1) {
                 a[1] = D_0048A310[e[5]];
                 b[0] = e[2] * 1.5f * 10.0f;
@@ -2161,16 +2161,16 @@ void func_00303D40(void) {
                 b[2] = e[4] * 1.5f * 10.0f;
                 b[0] -= *(s16 *)(e + 8) * 0.0625f * 10.0f;
                 b[2] -= *(s16 *)(e + 0xA) * 0.0625f * 10.0f;
-                func_00183C88(h, (S16_001599A8 *)a, (S16_001599A8 *)b);
-                func_001847F0(h, 0);
+                map_obj_set_transform_00183C88(h, (S16_001599A8 *)a, (S16_001599A8 *)b);
+                map_obj_or_flags_001847F0(h, 0);
             } else {
-                func_0033ED50(D_0048A320, i);
+                printf(D_0048A320, i);
             }
         }
     }
 }
 
-s32 func_00303F10(s32 a, s32 b) {
+s32 dng_start_damage_effect_00303F10(s32 a, s32 b) {
     s32 i;
     u8 *p;
     for (i = 0;
@@ -2181,34 +2181,34 @@ s32 func_00303F10(s32 a, s32 b) {
     *(s32 *)(p + 0x295C) = 0;
     *(s32 *)(p + 0x2958) = 0;
     *(s32 *)(p + 0x2950) = 1;
-    func_0010B548(a, 1, (s32)g->e[i].data);
+    chr_get_locator_position_0010B548(a, 1, (s32)g->e[i].data);
     return 1;
     } } return 0;
 }
 
 extern s16 D_0048A338[];
-s32 func_0020F9E0();
+s32 draw_build_digits_left_0020F9E0();
 struct R_00303F90 { u8 pad[0xA950]; s32 f0; s32 f4; s32 f8; s32 fC; };
 struct Spr_00303F90 { s32 x0; s32 x4; s32 x8; };
 
-s32 func_00303F90(void) {
+s32 dng_draw_damage_numbers_00303F90(void) {
     u8 m0[0x40];
     u8 m1[0x40];
     u8 m2[0x40];
     s32 v[4];
     s32 i;
     s32 n = 0;
-    func_001B9608((s32)m0);
-    func_001BA528((s32)m1);
-    func_00320210(m2, m0, D_0046BBA0);
-    func_00320210(m2, m1, m2);
+    cam_copy_matrix_367060_001B9608((s32)m0);
+    cam_copy_view_matrix_001BA528((s32)m1);
+    sceVu0MulMatrix(m2, m0, D_0046BBA0);
+    sceVu0MulMatrix(m2, m1, m2);
     for (i = 0; i < 32; i++) {
         if (((struct R_00303F90 *)(D_0046C7B0 + (i << 5)))->f0 != 0) {
-            func_00320CD8(v, m2, ((struct G_00303F10 *)D_0046C7B0)->e[i].data, 0);
+            sceVu0RotTransPers(v, m2, ((struct G_00303F10 *)D_0046C7B0)->e[i].data, 0);
             { s32 x = v[0] / 16 - 0x711; s32 t = D_0048A338[((struct R_00303F90 *)(D_0046C7B0 + (i << 5)))->fC] + 0x737;
-            ((struct Spr_00303F90 *)0x70000000)->x8 = func_0020F9E0(((struct Spr_00303F90 *)0x70000000)->x8, ((struct R_00303F90 *)(D_0046C7B0 + (i << 5)))->f4, x, v[1] / 16 - t, 0x80, 0x80, 0x80, 0x80 - ((struct R_00303F90 *)(D_0046C7B0 + (i << 5)))->fC * 4); }
+            ((struct Spr_00303F90 *)0x70000000)->x8 = draw_build_digits_left_0020F9E0(((struct Spr_00303F90 *)0x70000000)->x8, ((struct R_00303F90 *)(D_0046C7B0 + (i << 5)))->f4, x, v[1] / 16 - t, 0x80, 0x80, 0x80, 0x80 - ((struct R_00303F90 *)(D_0046C7B0 + (i << 5)))->fC * 4); }
             ((struct Spr_00303F90 *)0x70000000)->x4 = 0;
-            func_002EA878();
+            kydraw_flush_002EA878();
             ((struct R_00303F90 *)(D_0046C7B0 + (i << 5)))->fC += 1;
             if (((struct R_00303F90 *)(D_0046C7B0 + (i << 5)))->fC >= 30) ((struct R_00303F90 *)(D_0046C7B0 + (i << 5)))->f0 = 0;
             n++;
@@ -2220,7 +2220,7 @@ s32 func_00303F90(void) {
 typedef struct { s32 id; s32 p4; s32 p8; s32 key; u8 pad[0x80]; } E_304140;
 typedef struct { u8 pad[0x5EC0]; E_304140 e[0x81]; } W_304140;
 
-u8 *func_00304140(s32 a) {
+u8 *dng_find_effect_00304140(s32 a) {
     s32 i;
     if (!(W_304140 *)D_0046C7B0) return 0;
     for (i = 0; i < 0x81; i++) {
@@ -2232,31 +2232,31 @@ u8 *func_00304140(s32 a) {
 typedef struct { s32 id; u8 pad[0x8C]; } E_003041A0;
 typedef struct { u8 pad[0x5EC0]; E_003041A0 e[0x80]; } S_003041A0;
 extern u8 D_0048A378[];
-u8 *func_003041A0(void) {
+u8 *dng_alloc_effect_003041A0(void) {
     s32 i;
     if (!D_0046C7B0) return 0;
     for (i = 0; i < 0x80; i++) {
         if (((S_003041A0 *)D_0046C7B0)->e[i].id == -1) return (u8 *)&((S_003041A0 *)D_0046C7B0)->e[i];
     }
-    ((s32 (*)(void *, s32))func_0033ED50)(D_0048A378, 0xC02);
+    ((s32 (*)(void *, s32))printf)(D_0048A378, 0xC02);
     return 0;
 }
 __asm__(".balign 8");
 
-s32 func_00304220(s32 arg0) {
+s32 dng_identity_00304220(s32 arg0) {
     return arg0;
 }
 
 extern char D_0048A388[];
 extern char D_0048A3A0[];
 
-s32 func_00304498(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 count, s32 dir);
-s32 func_00304738(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 count, s32 mode);
+s32 dng_scan_targets_line_00304498(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 count, s32 dir);
+s32 dng_scan_targets_area_00304738(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 count, s32 mode);
 
 typedef struct { s16 dir; u8 pad[0x36]; } S_00304228_Rec;
 typedef struct { u8 pad[0x42C8]; S_00304228_Rec r[1]; } S_00304228;
 
-s32 func_00304228(s32 id, s32 cmd, s8 *out) {
+s32 dng_get_command_targets_00304228(s32 id, s32 cmd, s8 *out) {
     s32 buf[4];
     s32 type;
     s32 shape;
@@ -2269,10 +2269,10 @@ s32 func_00304228(s32 id, s32 cmd, s8 *out) {
     s32 x;
 
     count = 0;
-    type = func_0030FEF8(cmd);
-    shape = func_0030FF50(cmd);
+    type = kz_lm_command_get_field_1a_0030FEF8(cmd);
+    shape = kz_lm_command_get_field_19_0030FF50(cmd);
     x = (cmd >> 12) & 0xF;
-    e = (u8 *)func_0030FEC8(x, cmd & 0xFFF, buf);
+    e = (u8 *)kz_lm_db_get_record_0030FEC8(x, cmd & 0xFFF, buf);
     if (x == 3) {
         kind = e[0x1D];
         flag = e[0x1E];
@@ -2282,30 +2282,30 @@ s32 func_00304228(s32 id, s32 cmd, s8 *out) {
         flag = e[0x1E];
         check = e[0x1B];
     }
-    func_0033ED50(D_0048A388, type, shape);
+    printf(D_0048A388, type, shape);
     switch (shape) {
     case 0:
     case 1:
         break;
     case 2:
-        count = func_00304498(id, type, kind, flag, check, out, 0, ((S_00304228 *)D_0046C7B0)->r[id].dir);
-        func_0033ED50(D_0048A3A0, count);
+        count = dng_scan_targets_line_00304498(id, type, kind, flag, check, out, 0, ((S_00304228 *)D_0046C7B0)->r[id].dir);
+        printf(D_0048A3A0, count);
         return count;
     case 4:
         for (i = 0; i < 4; i++) {
-            count = func_00304498(id, type, kind, flag, check, out, count, ((S_00304228 *)D_0046C7B0)->r[id].dir + i * 2);
+            count = dng_scan_targets_line_00304498(id, type, kind, flag, check, out, count, ((S_00304228 *)D_0046C7B0)->r[id].dir + i * 2);
         }
         break;
     case 5:
         for (i = 0; i < 3; i++) {
-            count = func_00304498(id, type, kind, flag, check, out, count, ((S_00304228 *)D_0046C7B0)->r[id].dir + i - 1);
+            count = dng_scan_targets_line_00304498(id, type, kind, flag, check, out, count, ((S_00304228 *)D_0046C7B0)->r[id].dir + i - 1);
         }
         break;
     case 3:
-        count = func_00304738(id, type, kind, flag, check, out, 0, -1);
+        count = dng_scan_targets_area_00304738(id, type, kind, flag, check, out, 0, -1);
         break;
     case 6:
-        count = func_00304738(id, type, kind, flag, check, out, 0, ((S_00304228 *)D_0046C7B0)->r[id].dir);
+        count = dng_scan_targets_area_00304738(id, type, kind, flag, check, out, 0, ((S_00304228 *)D_0046C7B0)->r[id].dir);
         break;
     }
     return count;
@@ -2315,7 +2315,7 @@ extern char D_0048A3D0[];
 extern s16 D_00489EA8[];
 extern s16 D_00489EB8[];
 
-s32 func_00304498(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 count, s32 dir) {
+s32 dng_scan_targets_line_00304498(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 count, s32 dir) {
     s32 r;
     s32 x, y;
     s32 i;
@@ -2332,22 +2332,22 @@ s32 func_00304498(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 
     x = *(s16 *)(p + 0x42C0);
     y = *(s16 *)(p + 0x42C4);
     group = *(u16 *)(p + 0x42C6) >> 12;
-    h = func_002FE0F8(x, y);
-    h2 = func_002FE0B8(x, y);
+    h = dng_get_cell_type_002FE0F8(x, y);
+    h2 = dng_get_height_002FE0B8(x, y);
     for (i = 0; i < r; i++) {
         s32 a;
         x += D_00489EA8[dir];
         y += D_00489EB8[dir];
         if (x < 0 || y < 0 || x >= 0x40 || y >= 0x40) break;
-        a = func_002FE0F8(x, y);
+        a = dng_get_cell_type_002FE0F8(x, y);
         {
-            s32 t = func_002FE0B8(x, y);
+            s32 t = dng_get_height_002FE0B8(x, y);
             if (check != 0 && h2 != t) break;
             if (type == 4 && h != a) break;
             if (type == 6 && t == -1) break;
         }
-        func_0033ED50(D_0048A3D0, i, x, y);
-        n = func_002FE228(x, y);
+        printf(D_0048A3D0, i, x, y);
+        n = dng_find_object_at_002FE228(x, y);
         if (n != -1) {
             u8 *q = (u8 *)(D_0046C7B0 + n * 0x38);
             s32 g = *(u16 *)(q + 0x42C6) >> 12;
@@ -2377,7 +2377,7 @@ s32 func_00304498(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 
 
 extern char D_0048A3D0[];
 
-s32 func_00304738(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 count, s32 mode) {
+s32 dng_scan_targets_area_00304738(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 count, s32 mode) {
     s32 r;
     s32 x, y;
     s32 best;
@@ -2395,25 +2395,25 @@ s32 func_00304738(s32 id, s32 type, s32 kind, s32 flag, s32 check, s8 *out, s32 
     x = *(s16 *)(p + 0x42C0);
     y = *(s16 *)(p + 0x42C4);
     group = *(u16 *)(p + 0x42C6) >> 12;
-    func_002FE0F8(x, y);
-    h = func_002FE0B8(x, y);
+    dng_get_cell_type_002FE0F8(x, y);
+    h = dng_get_height_002FE0B8(x, y);
     for (dy = -r; dy <= r; dy++) {
         if ((u32)(y + dy) < 0x40) {
             for (dx = -r; dx <= r; dx++) {
                 if ((u32)(x + dx) < 0x40) {
                     if (mode != -1 && (dx != 0 || dy != 0)) {
-                        v = func_00306640(dx, dy);
+                        v = dng_vector_to_dir8_00306640(dx, dy);
                         if (mode != 7 || (!((v - 1) & 1) && !((v + 1) & 1))) {
                             if (v != mode) continue;
                         }
                     }
-                    func_002FE0F8(x, y);
+                    dng_get_cell_type_002FE0F8(x, y);
                     {
-                        s32 t = func_002FE0B8(x, y);
+                        s32 t = dng_get_height_002FE0B8(x, y);
                         if (check != 0 && h != t) continue;
                     }
-                    func_0033ED50(D_0048A3D0, best, x, y);
-                    n = func_002FE228(x, y);
+                    printf(D_0048A3D0, best, x, y);
+                    n = dng_find_object_at_002FE228(x, y);
                     if (n != -1) {
                         u8 *q = (u8 *)(D_0046C7B0 + n * 0x38);
                         s32 g = *(u16 *)(q + 0x42C6) >> 12;

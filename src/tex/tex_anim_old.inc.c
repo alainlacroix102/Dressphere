@@ -1,5 +1,5 @@
 
-void func_00170E90(s32 i, s32 j, s32 v) {
+void tex_anim_old_reset_part_00170E90(s32 i, s32 j, s32 v) {
     u8 *e = D_005B7228 + i * 0x30;
     if (*(s32 *)e) { u8 *q = *(u8 **)(e + 4) + (j * 0x34 + 0x408);
     *(s16 *)(q + 0x1A) = 0;
@@ -28,7 +28,7 @@ typedef union { Ent_170EF0 *e; u16 h[2]; } UEnt_170EF0;
 
 typedef union { s32 i; f32 f; } UOfs_170EF0;
 static inline s32 get_170EF0(s8 *m, s32 n) { return m[n]; }
-void func_00170EF0(s32 a, u8 *b, s32 c) {
+void tex_anim_old_setup_slot_00170EF0(s32 a, u8 *b, s32 c) {
     u8 *base = D_005B7228;
     u8 *e = base + a * 0x30;
     u8 *d = *(u8 **)e;
@@ -40,8 +40,8 @@ void func_00170EF0(s32 a, u8 *b, s32 c) {
     s32 j;
     s8 *map;
 
-    func_0033ED50(D_0047E180);
-    obj = (Obj_170EF0 *)func_00126F68(0x5D8, 6, (s32)D_0047E190, 0x69);
+    printf(D_0047E180);
+    obj = (Obj_170EF0 *)mem_alloc_named_00126F68(0x5D8, 6, (s32)D_0047E190, 0x69);
     map = obj->map;
     *(s32 *)(D_005B7228 + a * 0x30 + 4) = (s32)obj;
     *(s32 *)(D_005B7228 + a * 0x30 + 8) = 0;
@@ -67,21 +67,21 @@ void func_00170EF0(s32 a, u8 *b, s32 c) {
         if (k != -1) {
             switch (k) {
             case 0:
-                func_00170E90(a, i, 2);
-                ((void (*)(s32, s32, s32))func_00171920)(a, i, 0);
+                tex_anim_old_reset_part_00170E90(a, i, 2);
+                ((void (*)(s32, s32, s32))tex_anim_old_set_part_anim_00171920)(a, i, 0);
                 break;
             case 4:
-                func_00170E90(a, i, 0);
-                ((void (*)(s32, s32, s32))func_00171920)(a, i, 0);
+                tex_anim_old_reset_part_00170E90(a, i, 0);
+                ((void (*)(s32, s32, s32))tex_anim_old_set_part_anim_00171920)(a, i, 0);
                 break;
             case 1:
             case 3:
-                func_00170E90(a, i, 1);
-                ((void (*)(s32, s32, s32))func_00171920)(a, i, 0);
+                tex_anim_old_reset_part_00170E90(a, i, 1);
+                ((void (*)(s32, s32, s32))tex_anim_old_set_part_anim_00171920)(a, i, 0);
                 break;
             case 2:
-                func_00170E90(a, i, 3);
-                ((void (*)(s32, s32, s32))func_00171920)(a, i, 0);
+                tex_anim_old_reset_part_00170E90(a, i, 3);
+                ((void (*)(s32, s32, s32))tex_anim_old_set_part_anim_00171920)(a, i, 0);
                 j = get_170EF0(obj->map, i);
                 if (j != -1) {
                     Rec_170EF0 *r = &((Rec_170EF0 *)(d + ((UOfs_170EF0 *)(d + 8))->i))[i];
@@ -101,8 +101,8 @@ void func_00170EF0(s32 a, u8 *b, s32 c) {
         obj->w[j] = ((UEnt_170EF0 *)(c + 0x1C))->e[j].w;
         obj->h[j] = ((UEnt_170EF0 *)(c + 0x1C))->e[j].h;
     }
-    func_0033ED50(D_0047E1A0, b);
-    func_0033ED50(D_0047E1B0, obj->count);
+    printf(D_0047E1A0, b);
+    printf(D_0047E1B0, obj->count);
 }
 
 typedef union { f32 f; s16 h[2]; } Fl_1711C0;
@@ -115,7 +115,7 @@ typedef union { u8 *p; s16 h[2]; } Ptr_1711C0;
 typedef struct { Ptr_1711C0 data; s32 frame; s16 x8; s16 xA; s16 xC; s16 xE; s16 x10; s16 x12; s16 x14; s16 x16; s16 x18; s16 x1A; s16 x1C; s16 x1E; s16 x20; s16 x22; f32 x24; f32 x28; Fl_1711C0 x2C; Fl_1711C0 x30; } Slot_1711C0;
 typedef struct { u8 pad0[0x400]; s32 count; s32 x404; u8 slots[0x1A0]; s8 map[0x10]; u8 *dst[4]; s16 w[4]; } Obj_1711C0;
 
-void func_001711C0(s32 a) {
+void tex_anim_old_load_images_001711C0(s32 a) {
     u8 *e = D_005B7228 + a * 0x30;
     u8 *d;
     u8 *obj;
@@ -161,7 +161,7 @@ void func_001711C0(s32 a) {
                                 slot->frame = 0;
                                 f = (Key_1711C0 *)tbl;
                             }
-                            slot->x16 = (func_0033F888() & 0xFF) * f->b3 / 256;
+                            slot->x16 = (rand() & 0xFF) * f->b3 / 256;
                         }
                     }
                 }
@@ -180,7 +180,7 @@ void func_001711C0(s32 a) {
                     tbl = d + r->e[idx].off;
                     switch (slot->x1A) {
                     case 0:
-                        slot->x18 = func_0033F888() % 0x5A + 0x3C;
+                        slot->x18 = rand() % 0x5A + 0x3C;
                         slot->x1A = 1;
                         slot->frame = 0;
                         break;
@@ -220,7 +220,7 @@ void func_001711C0(s32 a) {
                                 slot->frame = 0;
                                 f = (Key_1711C0 *)tbl;
                             }
-                            slot->x16 = (func_0033F888() & 0xFF) * f->b3 / 256;
+                            slot->x16 = (rand() & 0xFF) * f->b3 / 256;
                         }
                     }
                     slot->x2C.f += slot->x24;
@@ -254,7 +254,7 @@ void func_001711C0(s32 a) {
                     dst += slot->x8;
                     for (k = 0; k < fr->h; k++) {
                         s32 m = (k + yoff) % slot->xE;
-                        ((s32 (*)(s32, u8 *, s32))func_0033EA2C)((s32)(dst + w * (k + slot->xA)),
+                        ((s32 (*)(s32, u8 *, s32))memcpy_lib)((s32)(dst + w * (k + slot->xA)),
                             src + slot->xC * m, slot->xC);
                     }
                 }
@@ -268,7 +268,7 @@ void func_001711C0(s32 a) {
 typedef struct { u32 *data; s32 frame; s16 x8; s16 xA; s16 xC; s16 xE; s16 x10; s16 x12; s16 x14; s16 x16; s16 x18; s16 x1A; s16 x1C; s16 x1E; s16 x20; s16 x22; u8 pad24[0x10]; } Slot_00171790;
 typedef struct { u8 pad0[0x400]; s32 count; u8 *x4; Slot_00171790 slots[8]; s8 map[8]; } Obj_00171790;
 
-u8 *func_00171790(s32 a, u8 *p) {
+u8 *tex_anim_old_build_upload_packet_00171790(s32 a, u8 *p) {
     u8 *e = D_005B7228 + a * 0x30;
     u8 *d = *(u8 **)e;
     Obj_00171790 *obj;
@@ -284,8 +284,8 @@ u8 *func_00171790(s32 a, u8 *p) {
             slot = &obj->slots[i];
             if (slot->x1E != 0) continue;
             if (slot->x1C == 3) continue;
-            t = func_00113758(obj->x4, slot->x20);
-            p = (u8 *)((s32 (*)(u32 *, u32 *, s32, s32, s32, s32, s32, s32))func_0016D6B8)((u32 *)p, slot->data, slot->x8, slot->xA, slot->xC, slot->xE, slot->x10, t);
+            t = chr_get_texture_offset_a_00113758(obj->x4, slot->x20);
+            p = (u8 *)((s32 (*)(u32 *, u32 *, s32, s32, s32, s32, s32, s32))gs_build_texture_upload_packet_0016D6B8)((u32 *)p, slot->data, slot->x8, slot->xA, slot->xC, slot->xE, slot->x10, t);
         }
     }
     return p;
@@ -294,7 +294,7 @@ u8 *func_00171790(s32 a, u8 *p) {
 typedef struct { s32 x; s32 t; s32 pad[10]; } E_001718A8;
 typedef union { s32 v; u16 h[2]; } U_001718A8;
 typedef struct { u8 p[0x5B8]; U_001718A8 v[1]; } T_001718A8;
-void func_001718A8(s32 x, s32 b) {
+void tex_anim_old_refresh_pointers_001718A8(s32 x, s32 b) {
     u8 *a = (u8 *)x;
     s32 i;
     T_001718A8 *q;
@@ -309,7 +309,7 @@ void func_001718A8(s32 x, s32 b) {
 typedef struct { s32 x0; s32 frame; u8 pad8[0xC]; s16 x14; s16 x16; s16 x18; s16 x1A; u8 pad1C[8]; s32 x24; s32 x28; s32 x2C; s32 x30; } Slot_00171920;
 typedef struct { u8 pad0[0x408]; Slot_00171920 slots[8]; s8 map[8]; } Obj_00171920;
 
-void func_00171920(s32 i, s32 m, s32 v) {
+void tex_anim_old_set_part_anim_00171920(s32 i, s32 m, s32 v) {
     u8 *e = D_005B7228 + i * 0x30;
     Obj_00171920 *obj;
     Slot_00171920 *s;
@@ -348,7 +348,7 @@ void func_00171920(s32 i, s32 m, s32 v) {
     }
 }
 
-void func_001719D0(s32 i, s32 m, s32 v) {
+void tex_anim_old_set_all_parts_anim_001719D0(s32 i, s32 m, s32 v) {
     u8 *e;
     u8 *q;
     s32 k;

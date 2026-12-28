@@ -1,7 +1,7 @@
 
 __asm__(".balign 64");
 
-void func_00348C40(void) {
+void syscall_00_00348C40(void) {
     __asm__ volatile("addiu $3, $0, 0x0\n\tsyscall");
 }
 
@@ -15,7 +15,7 @@ void SetGsCrt(s32 inter, s32 mode, s32 field) {
     __asm__ volatile("addiu $3, $0, 0x2\n\tsyscall");
 }
 
-void func_00348C70(void) {
+void syscall_03_00348C70(void) {
     __asm__ volatile("addiu $3, $0, 0x3\n\tsyscall 0" : : : "$3");
 }
 
@@ -80,11 +80,11 @@ void SetVInterruptHandler(void) {
 }
 
 /* Kernel syscall stub (hand-written). */
-s32 func_00348D40(s32 a, s32 b, s32 c) {
+s32 syscall_add_intc_handler_00348D40(s32 a, s32 b, s32 c) {
     __asm__ volatile("addiu $3, $0, 0x10\n\tsyscall");
 }
 
-void func_00348D50(void) {
+void syscall_add_intc_handler_00348D50(void) {
     __asm__ volatile("addiu $3, $0, 0x10\n\tsyscall");
 }
 
@@ -93,12 +93,12 @@ s32 RemoveIntcHandler(s32 cause, s32 id) {
     __asm__ volatile("addiu $3, $0, 0x11\n\tsyscall");
 }
 
-s32 func_00348D70(s32 a, void *b, s32 c) {
+s32 syscall_add_dmac_handler_00348D70(s32 a, void *b, s32 c) {
     __asm__ volatile("addiu $3, $0, 0x12\n\tsyscall 0" : : : "$3");
 }
 
 /* Kernel syscall stub (hand-written). */
-void func_00348D80(void) {
+void syscall_add_dmac_handler_00348D80(void) {
     __asm__ volatile("addiu $3, $0, 0x12\n\tsyscall");
 }
 
@@ -132,7 +132,7 @@ s32 SetAlarm(u16 a, void (*b)(void), s32 c) {
     __asm__ volatile("addiu $3, $0, 0xFC\n\tsyscall");
 }
 
-void func_00348DF0(void) {
+void syscall_fd_00348DF0(void) {
     __asm__ volatile("addiu $3, $0, 0xFD\n\tsyscall");
 }
 
@@ -156,7 +156,7 @@ s32 _iDisableDmac(s32 ch) {
     __asm__ volatile("addiu $3, $0, -0x1D\n\tsyscall");
 }
 
-void func_00348E40(void) {
+void syscall_m_fe_00348E40(void) {
     __asm__ volatile("addiu $3, $0, -0xFE\n\tsyscall 0" : : : "$3");
 }
 
@@ -321,7 +321,7 @@ s32 EndOfHeap(void) {
 }
 
 /* Kernel syscall stub (hand-written). */
-void func_00349050(void) {
+void syscall_3f_00349050(void) {
     __asm__ volatile("addiu $3, $0, 0x3F\n\tsyscall");
 }
 
@@ -370,7 +370,7 @@ void iReferSemaStatus(void) {
     __asm__ volatile("addiu $3, $0, -0x48\n\tsyscall");
 }
 
-void func_003490F0(void) {
+void syscall_49_003490F0(void) {
     __asm__ volatile("addiu $3, $0, 0x49\n\tsyscall");
 }
 
@@ -419,7 +419,7 @@ void SetEventFlag(void) {
     __asm__ volatile("addiu $3, $0, 0x52\n\tsyscall");
 }
 
-void func_00349190(void) {
+void syscall_m_53_00349190(void) {
     __asm__ volatile("addiu $3, $0, -0x53\n\tsyscall 0" : : : "$3");
 }
 
@@ -454,11 +454,11 @@ void ExpandScratchPad(void) {
 }
 
 /* Kernel syscall stub (hand-written). */
-void func_00349200(void) {
+void syscall_m_5a_00349200(void) {
     __asm__ volatile("addiu $3, $0, -0x5A\n\tsyscall");
 }
 
-void func_00349210(void) {
+void syscall_5b_00349210(void) {
     __asm__ volatile("addiu $3, $0, 0x5B\n\tsyscall");
 }
 
@@ -602,7 +602,7 @@ void SetVSyncFlag(volatile s32 *a, u64 *b) {
     __asm__ volatile("addiu $3, $0, 0x73\n\tsyscall");
 }
 
-void func_003493E0(void) {
+void SetSyscall(void) {
     __asm__ volatile("addiu $3, $0, 0x74\n\tsyscall 0" : : : "$3");
 }
 
@@ -676,11 +676,11 @@ void GetMemorySize(void) {
     __asm__ volatile("addiu $3, $0, 0x7F\n\tsyscall");
 }
 
-void func_003494D0(void) {
+void tty_reset_flag_003494D0(void) {
     D_00477CE8 = 0;
 }
 
-void func_003494E0(void) {
+void wait_vblank_start_003494E0(void) {
     u32 v;
     *(volatile u32 *)0x1000F000 = 4;
 loop:
@@ -692,7 +692,7 @@ loop:
 
 void SetVSyncFlag(volatile s32 *, u64 *);
 
-s64 func_00349520(void) {
+s64 vsync_wait_csr_00349520(void) {
     volatile s32 flag;
     volatile u64 csr;
 
@@ -707,41 +707,41 @@ done:
     return csr;
 }
 
-s32 func_00349580(s32 fd, s32 buf, s32 n) {
-    if (fd == 1 || fd == 2) { if (!D_00477CE8) { if (!func_0034A788()) goto err;
+s32 write_lib(s32 fd, s32 buf, s32 n) {
+    if (fd == 1 || fd == 2) { if (!D_00477CE8) { if (!sceTtyInit()) goto err;
     D_00477CE8 = 1;
-    } return func_0034A568(buf, n);
+    } return sceTtyWrite(buf, n);
     } err: return -1;
 }
 
-s32 func_00349600(s32 fd, s32 buf, s32 n) {
-    if (fd == 0) { if (!D_00477CE8) { if (!func_0034A788()) goto err;
+s32 read_lib(s32 fd, s32 buf, s32 n) {
+    if (fd == 0) { if (!D_00477CE8) { if (!sceTtyInit()) goto err;
     D_00477CE8 = 1;
-    } return func_0034A6B8(buf, n);
+    } return sceTtyRead(buf, n);
     } err: return -1;
 }
 
-s32 func_00349678(void) {
-    *(s32 *)func_0033C9D0() = 5;
+s32 open_lib(void) {
+    *(s32 *)__errno() = 5;
     return -1;
 }
 
-s32 func_003496A0(void) {
+s32 close_lib(void) {
     return -1;
 }
 
-s32 func_003496A8(void) {
+s32 stub_return_neg1_003496A8(void) {
     return -1;
 }
 
-s32 func_003496B0(void) {
+s32 lseek(void) {
     return -1;
 }
 
 extern s32 D_00477CEC;
 extern s32 EndOfHeap(void);
 
-u32 func_003496B8(s32 incr) {
+u32 sbrk(s32 incr) {
     s32 eie;
     s32 status;
     u32 next;
@@ -760,7 +760,7 @@ u32 func_003496B8(s32 incr) {
     }
     next = D_00477CEC + incr;
     if ((u32)EndOfHeap() < next) {
-        *(s32 *)func_0033C9D0() = 12;
+        *(s32 *)__errno() = 12;
         if (eie) __asm__ volatile ("ei");
         return 0xFFFFFFFF;
     }
@@ -770,36 +770,36 @@ u32 func_003496B8(s32 incr) {
     return prev;
 }
 
-s32 func_00349768(void) {
+s32 isatty(void) {
     return 1;
 }
 
-s32 func_00349770(s32 arg0, u8 *arg1) {
+s32 fstat(s32 arg0, u8 *arg1) {
     *(s64 *)(arg1 + 0x48) = 0;
     *(s32 *)(arg1 + 4) = 0x2000;
     return 0;
 }
 
-s32 func_00349788(void) {
+s32 getpid(void) {
     return 1;
 }
 
-s32 func_00349790(s32 arg0, s32 arg1) {
+s32 kill(s32 arg0, s32 arg1) {
     if (arg0 == 1) KExit(arg1);
     return 0;
 }
 
-s32 func_003497B8(void) {
-    *(s32 *)func_0033C9D0() = 5;
+s32 stub_eio_003497B8(void) {
+    *(s32 *)__errno() = 5;
     return -1;
 }
 
-s32 func_003497E0(void) {
-    *(s32 *)func_0033C9D0() = 5;
+s32 stub_eio_003497E0(void) {
+    *(s32 *)__errno() = 5;
     return -1;
 }
 
-void func_00349808(u32 a, u32 b) {
+void _SyncDCache(u32 a, u32 b) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $7, (0xFFFFF000 >> 16)\n\t"
@@ -849,22 +849,22 @@ void func_00349808(u32 a, u32 b) {
 }
 __asm__(".balign 16");
 
-void func_003498B0(void *a, void *b) {
+void SyncDCache(void *a, void *b) {
     s32 eie;
 
     __asm__ volatile ("mfc0 %0, $12" : "=r" (eie));
     eie &= 0x10000;
-    if (eie) func_00351200();
-    func_00349808((u32)a & 0xFFFFFFC0, (u32)b & 0xFFFFFFC0);
-    if (eie) func_00351248();
+    if (eie) DIntr();
+    _SyncDCache((u32)a & 0xFFFFFFC0, (u32)b & 0xFFFFFFC0);
+    if (eie) EIntr();
 }
 
-void func_00349930(u32 arg0, u32 arg1) {
-    func_00349808(arg0 & ~0x3Fu, arg1 & ~0x3Fu);
+void iSyncDCache(u32 arg0, u32 arg1) {
+    _SyncDCache(arg0 & ~0x3Fu, arg1 & ~0x3Fu);
 }
 
 /* Hand-written data-cache writeback over [start, end] (both ways of the 8 KB cache). */
-void func_00349948(u32 start, u32 end) {
+void _InvalidDCache(u32 start, u32 end) {
     __asm__ volatile(
         ".set noreorder\n"
         "lui $7, 0xFFFF\n"
@@ -912,110 +912,110 @@ void func_00349948(u32 start, u32 end) {
         ".set reorder\n");
 }
 
-void func_003499F0(void *a, void *b) {
+void InvalidDCache(void *a, void *b) {
     s32 eie;
 
     __asm__ volatile ("mfc0 %0, $12" : "=r" (eie));
     eie &= 0x10000;
-    if (eie) func_00351200();
-    func_00349948((u32)a & 0xFFFFFFC0, (u32)b & 0xFFFFFFC0);
-    if (eie) func_00351248();
+    if (eie) DIntr();
+    _InvalidDCache((u32)a & 0xFFFFFFC0, (u32)b & 0xFFFFFFC0);
+    if (eie) EIntr();
 }
 
-void func_00349A70(u32 arg0, u32 arg1) {
-    func_00349948(arg0 & ~0x3Fu, arg1 & ~0x3Fu);
+void iInvalidDCache(u32 arg0, u32 arg1) {
+    _InvalidDCache(arg0 & ~0x3Fu, arg1 & ~0x3Fu);
 }
 
 extern s32 _DisableIntc(s32);
 
-s32 func_00349A88(s32 cause) {
+s32 DisableIntc(s32 cause) {
     s32 eie;
     s32 ret;
 
     __asm__ volatile ("mfc0 %0, $12" : "=r" (eie));
     eie &= 0x10000;
-    if (eie) func_00351200();
+    if (eie) DIntr();
     ret = ((s32 (*)(s32))_DisableIntc)(cause);
     __asm__ volatile ("sync");
-    if (eie) func_00351248();
+    if (eie) EIntr();
     return ret;
 }
 
 extern s32 _EnableIntc(s32);
 
-s32 func_00349AF0(s32 cause) {
+s32 EnableIntc(s32 cause) {
     s32 eie;
     s32 ret;
 
     __asm__ volatile ("mfc0 %0, $12" : "=r" (eie));
     eie &= 0x10000;
-    if (eie) func_00351200();
+    if (eie) DIntr();
     ret = ((s32 (*)(s32))_EnableIntc)(cause);
     __asm__ volatile ("sync");
-    if (eie) func_00351248();
+    if (eie) EIntr();
     return ret;
 }
 
 extern s32 _DisableDmac(s32);
 
-s32 func_00349B58(s32 cause) {
+s32 DisableDmac(s32 cause) {
     s32 eie;
     s32 ret;
 
     __asm__ volatile ("mfc0 %0, $12" : "=r" (eie));
     eie &= 0x10000;
-    if (eie) func_00351200();
+    if (eie) DIntr();
     ret = ((s32 (*)(s32))_DisableDmac)(cause);
     __asm__ volatile ("sync");
-    if (eie) func_00351248();
+    if (eie) EIntr();
     return ret;
 }
 
 extern s32 _EnableDmac(s32);
 
-s32 func_00349BC0(s32 cause) {
+s32 EnableDmac(s32 cause) {
     s32 eie;
     s32 ret;
 
     __asm__ volatile ("mfc0 %0, $12" : "=r" (eie));
     eie &= 0x10000;
-    if (eie) func_00351200();
+    if (eie) DIntr();
     ret = ((s32 (*)(s32))_EnableDmac)(cause);
     __asm__ volatile ("sync");
-    if (eie) func_00351248();
+    if (eie) EIntr();
     return ret;
 }
 
 s32 _iEnableIntc(s32);
-s32 func_00349C28(s32 a) {
+s32 iEnableIntc(s32 a) {
     s32 r = _iEnableIntc(a);
     __asm__ volatile ("sync");
     return r;
 }
 
 s32 _iDisableIntc(s32);
-s32 func_00349C48(s32 a) {
+s32 iDisableIntc(s32 a) {
     s32 r = _iDisableIntc(a);
     __asm__ volatile ("sync");
     return r;
 }
 
 s32 _iEnableDmac(s32);
-s32 func_00349C68(s32 a) {
+s32 iEnableDmac(s32 a) {
     s32 r = _iEnableDmac(a);
     __asm__ volatile ("sync");
     return r;
 }
 
 s32 _iDisableDmac(s32);
-s32 func_00349C88(s32 a) {
+s32 iDisableDmac(s32 a) {
     s32 r = _iDisableDmac(a);
     __asm__ volatile ("sync");
     return r;
 }
 
 /* Kernel syscall stub (hand-written). */
-void func_00349CA8(s32 a, s32 b) {
+void patch_set_syscall_00349CA8(s32 a, s32 b) {
     __asm__ volatile("addiu $3, $0, 0x74\n\tsyscall");
 }
 
@@ -1024,7 +1024,7 @@ void Copy(void *dst, void *src, s32 n) {
     __asm__ volatile("addiu $3, $0, 0x5A\n\tsyscall");
 }
 
-s32 func_00349CC8(s32 *d, s32 *s, u32 n) {
+s32 patch_copy_words_00349CC8(s32 *d, s32 *s, u32 n) {
     u32 i;
     n >>= 2;
     for (i = 0;
@@ -1033,7 +1033,7 @@ s32 func_00349CC8(s32 *d, s32 *s, u32 n) {
     return 0;
 }
 
-s32 func_00349D00(s32 a) {
+s32 patch_get_syscall_entry_00349D00(s32 a) {
     __asm__ volatile("addiu $3, $0, 0x5B\n\tsyscall");
 }
 
@@ -1045,22 +1045,22 @@ typedef struct {
 extern Syscall_00349D10 D_00478458[];
 extern u8 D_00477CF0[];
 extern u8 D_00478430[];
-void func_00349CA8(s32, s32);
-s32 func_00349D00(s32);
+void patch_set_syscall_00349CA8(s32, s32);
+s32 patch_get_syscall_entry_00349D00(s32);
 void Copy(void *, void *, s32);
 
-void func_00349D10(void) {
+void kernel_patch_install_00349D10(void) {
     u32 i;
 
     if (!(*(volatile s32 *)0x10001810 & 0x100)) {
-        func_00349CA8(D_00478458[0].num, D_00478458[0].addr);
+        patch_set_syscall_00349CA8(D_00478458[0].num, D_00478458[0].addr);
         Copy((void *)0x80076000, D_00477CF0, 0x740);
         Copy((void *)0x82000, D_00478430, 0x28);
         FlushCache(0);
         FlushCache(2);
-        func_00349CA8(D_00478458[1].num, D_00478458[1].addr);
+        patch_set_syscall_00349CA8(D_00478458[1].num, D_00478458[1].addr);
         for (i = 2; i < 8; i++) {
-            func_00349CA8(D_00478458[i].num, func_00349D00(D_00478458[i].num));
+            patch_set_syscall_00349CA8(D_00478458[i].num, patch_get_syscall_entry_00349D00(D_00478458[i].num));
         }
     }
 }
@@ -1100,7 +1100,7 @@ s32 StartThread(s32, void *);
 extern u8 D_005BB2D0[];
 extern u8 D_004902C8[];
 
-void func_00349DE8(Queue_00349DE8 *q) {
+void topThread(Queue_00349DE8 *q) {
     s32 i;
     while (1) {
         WaitSema(D_005BB6D0);
@@ -1117,13 +1117,13 @@ void func_00349DE8(Queue_00349DE8 *q) {
             SuspendThread(q->cmd[i].id);
             break;
         default:
-            ((void (*)(u8 *))func_0034B128)(D_004902C8);
+            ((void (*)(u8 *))kernel_printf_0034B128)(D_004902C8);
             break;
         }
     }
 }
 
-s32 func_00349EC0(void) {
+s32 InitThread(void) {
     Thr_00349DE8 t;
     Sema_00349DE8 s;
     s32 *q;
@@ -1133,7 +1133,7 @@ s32 func_00349EC0(void) {
     s.max = 0xFF;
     D_005BB6D0 = CreateSema((s32 *)&s);
     if (D_005BB6D0 < 0) return -1;
-    t.func = func_00349DE8;
+    t.func = topThread;
     t.stack = D_005BB2D0;
     t.size = 0x400;
     t.gp = D_0049EDF0;
@@ -1170,7 +1170,7 @@ static inline s32 getTid_00349F98(void) {
     return ret;
 }
 
-s32 func_00349F98(s32 tid) {
+s32 iWakeupThread(s32 tid) {
     s32 cur = getTid_00349F98();
     Queue_00349F98 *q;
     s32 i;
@@ -1205,7 +1205,7 @@ extern u8 D_005BB6D8[];
 extern s32 D_00478498;
 extern s32 D_005BB6D0;
 
-s32 func_0034A030(s32 prio) {
+s32 iRotateThreadReadyQueue(s32 prio) {
     Queue_0034A030 *q;
     s32 i;
 
@@ -1241,7 +1241,7 @@ static inline s32 getTid_0034A0B0(void) {
     return ret;
 }
 
-s32 func_0034A0B0(s32 tid) {
+s32 iSuspendThread(s32 tid) {
     s32 cur = getTid_0034A0B0();
     Queue_0034A0B0 *q;
     s32 i;
@@ -1261,7 +1261,7 @@ s32 func_0034A0B0(s32 tid) {
     return cur;
 }
 
-s32 func_0034A148(u16 a, s32 b, s32 c) {
+s32 sceDeci2Open(u16 a, s32 b, s32 c) {
     s32 buf[4];
     s32 r;
     buf[1] = b;
@@ -1272,7 +1272,7 @@ s32 func_0034A148(u16 a, s32 b, s32 c) {
     return r;
 }
 
-s32 func_0034A190(s32 arg0) {
+s32 sceDeci2Close(s32 arg0) {
     s32 buf[4];
     s32 r;
     buf[0] = arg0;
@@ -1280,7 +1280,7 @@ s32 func_0034A190(s32 arg0) {
     return r;
 }
 
-s32 func_0034A1B8(s32 arg0, s8 arg1) {
+s32 sceDeci2ReqSend(s32 arg0, s8 arg1) {
     s32 b[4];
     s32 r;
     b[0] = arg0;
@@ -1289,7 +1289,7 @@ s32 func_0034A1B8(s32 arg0, s8 arg1) {
     return r;
 }
 
-s32 func_0034A1E8(s32 arg0) {
+s32 sceDeci2Poll(s32 arg0) {
     s32 buf[4];
     s32 r;
     buf[0] = arg0;
@@ -1297,7 +1297,7 @@ s32 func_0034A1E8(s32 arg0) {
     return r;
 }
 
-s32 func_0034A210(s32 arg0, s32 arg1, u16 arg2) {
+s32 sceDeci2ExRecv(s32 arg0, s32 arg1, u16 arg2) {
     s32 b[4];
     s32 r;
     b[0] = arg0;
@@ -1307,7 +1307,7 @@ s32 func_0034A210(s32 arg0, s32 arg1, u16 arg2) {
     return r;
 }
 
-s32 func_0034A248(s32 arg0, s32 arg1, u16 arg2) {
+s32 sceDeci2ExSend(s32 arg0, s32 arg1, u16 arg2) {
     s32 b[4];
     s32 r;
     b[0] = arg0;
@@ -1317,7 +1317,7 @@ s32 func_0034A248(s32 arg0, s32 arg1, u16 arg2) {
     return r;
 }
 
-s32 func_0034A280(s32 arg0, s8 arg1) {
+s32 sceDeci2ExReqSend(s32 arg0, s8 arg1) {
     s32 b[4];
     s32 r;
     b[0] = arg0;
@@ -1326,7 +1326,7 @@ s32 func_0034A280(s32 arg0, s8 arg1) {
     return r;
 }
 
-s32 func_0034A2B0(s32 arg0) {
+s32 sceDeci2ExLock(s32 arg0) {
     s32 buf[4];
     s32 r;
     buf[0] = arg0;
@@ -1334,7 +1334,7 @@ s32 func_0034A2B0(s32 arg0) {
     return r;
 }
 
-s32 func_0034A2D8(s32 arg0) {
+s32 sceDeci2ExUnLock(s32 arg0) {
     s32 buf[4];
     s32 r;
     buf[0] = arg0;
@@ -1342,7 +1342,7 @@ s32 func_0034A2D8(s32 arg0) {
     return r;
 }
 
-s32 func_0034A300(s32 arg0) {
+s32 kputs(s32 arg0) {
     s32 buf[4];
     s32 r;
     buf[0] = arg0;
@@ -1350,7 +1350,7 @@ s32 func_0034A300(s32 arg0) {
     return r;
 }
 
-s32 *func_0034A328(s32 arg0) {
+s32 *tty_ring_init_0034A328(s32 arg0) {
     s32 *p = D_005BBB40;
     p[0] = arg0;
     p[1] = 0;
@@ -1359,7 +1359,7 @@ s32 *func_0034A328(s32 arg0) {
     return p;
 }
 
-void func_0034A350(s32 *p) {
+void tty_ring_advance_write_0034A350(s32 *p) {
     u8 *c;
     p[1]++;
     c = (u8 *)p[3] + 1;
@@ -1367,7 +1367,7 @@ void func_0034A350(s32 *p) {
     if (c == (u8 *)p + (p[0] + 0x10)) p[3] = (s32)(p + 4);
 }
 
-void func_0034A390(s32 *p) {
+void tty_ring_advance_read_0034A390(s32 *p) {
     u8 *c;
     p[1]--;
     c = (u8 *)p[2] + 1;
@@ -1375,7 +1375,7 @@ void func_0034A390(s32 *p) {
     if (c == (u8 *)p + (p[0] + 0x10)) p[2] = (s32)(p + 4);
 }
 
-void func_0034A3D0(s32 event, s32 param, s32 *o) {
+void tty_deci2_handler_0034A3D0(s32 event, s32 param, s32 *o) {
     s32 r;
     s32 n;
     u8 *b;
@@ -1384,27 +1384,27 @@ void func_0034A3D0(s32 event, s32 param, s32 *o) {
     case 2:
         if (param != 0) {
             if ((u32)(*(volatile s32 *)&o[2] + param) > 0x140) {
-                ((void (*)(u8 *))func_0034B128)(D_004902F0);
+                ((void (*)(u8 *))kernel_printf_0034B128)(D_004902F0);
             }
             n = *(volatile s32 *)&o[2];
-            param = func_0034A210(o[0], o[5] + n, param);
+            param = sceDeci2ExRecv(o[0], o[5] + n, param);
             if (param < 0) {
-                ((void (*)(u8 *))func_0034B128)(D_00490318);
+                ((void (*)(u8 *))kernel_printf_0034B128)(D_00490318);
             }
             *(volatile s32 *)&o[2] += param;
         } else {
             b = (u8 *)o[5];
             for (param = 12; param < *(u16 *)b; param++) {
                 *(u8 *)((s32 *)o[6])[3] = ((u8 *)o[5])[param];
-                func_0034A350((s32 *)o[6]);
+                tty_ring_advance_write_0034A350((s32 *)o[6]);
             }
             *(volatile s32 *)&o[2] = 0;
         }
         break;
     case 3:
-        r = func_0034A248(o[0], o[4], *(volatile s32 *)&o[1]);
+        r = sceDeci2ExSend(o[0], o[4], *(volatile s32 *)&o[1]);
         if (r < 0) {
-            func_0034B128(D_00490330, r);
+            kernel_printf_0034B128(D_00490330, r);
             goto close;
         }
         o[4] += r;
@@ -1412,7 +1412,7 @@ void func_0034A3D0(s32 event, s32 param, s32 *o) {
         break;
     case 4:
         if (*(volatile s32 *)&o[1] != 0) {
-            func_0034B128(D_00490348, *(volatile s32 *)&o[1]);
+            kernel_printf_0034B128(D_00490348, *(volatile s32 *)&o[1]);
         }
     close:
         *(volatile s32 *)&o[3] = 0;
@@ -1432,7 +1432,7 @@ typedef struct { u16 len; u8 pad[5]; s8 dest; } Hdr34A568;
 extern Tty34A568 D_005BBC50;
 extern u8 D_005BBC80[];
 
-s32 func_0034A568(s8 *str, s32 n) {
+s32 sceTtyWrite(s8 *str, s32 n) {
     Tty34A568 *t = &D_005BBC50;
     s32 count = 0;
     s32 i = 0;
@@ -1440,7 +1440,7 @@ s32 func_0034A568(s8 *str, s32 n) {
     u8 *p;
 
     if (t->writing) return -1;
-    func_00351200();
+    DIntr();
     t->writing = 1;
     hdr = (u8 *)((u32)D_005BBC80 | 0x20000000);
     t->wbuf = hdr;
@@ -1458,13 +1458,13 @@ s32 func_0034A568(s8 *str, s32 n) {
     } while (i < 0x100);
     D_005BBC50.wlen = i + 12;
     ((Hdr34A568 *)hdr)->len = D_005BBC50.wlen;
-    if (func_0034A1B8(D_005BBC50.socket, ((Hdr34A568 *)hdr)->dest) < 0) {
+    if (sceDeci2ReqSend(D_005BBC50.socket, ((Hdr34A568 *)hdr)->dest) < 0) {
         *(s32 *)&D_005BBC50.writing = 0;
-        func_00351248();
+        EIntr();
         return -1;
     }
-    while (D_005BBC50.writing) ((void (*)(s32))func_0034A1E8)(D_005BBC50.socket);
-    func_00351248();
+    while (D_005BBC50.writing) ((void (*)(s32))sceDeci2Poll)(D_005BBC50.socket);
+    EIntr();
     return count;
 }
 
@@ -1482,12 +1482,12 @@ typedef struct {
 extern Tty34A6B8 Tty_34A6B8 __asm__("D_005BBC50");
 extern Ring34A6B8 *D_005BBC68;
 
-s32 func_0034A6B8(s8 *str, s32 n) {
+s32 sceTtyRead(s8 *str, s32 n) {
     s32 i = 0;
     while (i < n) {
         while (D_005BBC68->count == 0);
         str[i] = *Tty_34A6B8.ring->rd;
-        func_0034A390((s32 *)Tty_34A6B8.ring);
+        tty_ring_advance_read_0034A390((s32 *)Tty_34A6B8.ring);
         if (str[i] == '\n' || str[i] == '\r') return i + 1;
         i++;
     }
@@ -1509,12 +1509,12 @@ extern Tty34A788 Tty_34A788 __asm__("D_005BBC50");
 extern u8 D_005BBC80[];
 extern u8 D_005BBDC0[];
 
-s32 func_0034A788() {
+s32 sceTtyInit() {
     Tty34A788 *t;
     Hdr34A788 *hdr;
     FlushCache(0);
     t = &Tty_34A788;
-    Tty_34A788.socket = func_0034A148(0x210, (s32)t, (s32)func_0034A3D0);
+    Tty_34A788.socket = sceDeci2Open(0x210, (s32)t, (s32)tty_deci2_handler_0034A3D0);
     if (Tty_34A788.socket < 0) return 0;
     t->writing = 0;
     t->wlen = 0;
@@ -1527,39 +1527,39 @@ s32 func_0034A788() {
     hdr->dest = 0x48;
     hdr->unk2 = 0;
     hdr->unk8 = 0;
-    t->ring = func_0034A328(0x100);
+    t->ring = tty_ring_init_0034A328(0x100);
     return 1;
 }
 
-s32 func_0034A848(s32 c) {
+s32 sio_putc_0034A848(s32 c) {
     while (*(volatile s32 *)0x1000F130 & 0x8000);
     *(volatile u8 *)0x1000F180 = c;
     return c;
 }
 
-void func_0034A880(s32 c) {
+void kernel_putchar_deci2_0034A880(s32 c) {
     s32 i = D_0047849C;
     if (i >= 0x7E) { D_0047849C = 0;
     D_005BBF00[0x7F] = 0;
-    func_0034A300((s32)D_005BBF00);
+    kputs((s32)D_005BBF00);
     i = D_0047849C;
     } if (c == 10) { D_0047849C = 0;
     D_005BBF00[i] = c;
     D_005BBF00[i + 1] = 0;
-    func_0034A300((s32)D_005BBF00);
+    kputs((s32)D_005BBF00);
     } else { D_0047849C = i + 1;
     D_005BBF00[i] = c;
     };
 }
 
-void func_0034A930(s32 arg0) {
-    if (arg0 == 10) { func_0034A848(13);
-    func_0034A848(10);
+void sio_putchar_crlf_0034A930(s32 arg0) {
+    if (arg0 == 10) { sio_putc_0034A848(13);
+    sio_putc_0034A848(10);
     return;
-    } func_0034A848(arg0);
+    } sio_putc_0034A848(arg0);
 }
 
-s32 func_0034A968(u64 x) {
+s32 printf_double_mantissa_0034A968(u64 x) {
     u64 m = x;
     s64 e = ((m << 1) >> 53);
     e -= 0x433;
@@ -1586,7 +1586,7 @@ s32 func_0034A968(u64 x) {
     return m;
 }
 
-void func_0034A9F8(double x) {
+void printf_print_float_0034A9F8(double x) {
     s32 e = 0;
     if (x < 0.0) { x = 0.0 - x;
     D_004784A0('-');
@@ -1594,13 +1594,13 @@ void func_0034A9F8(double x) {
     e--;
     } } else if (x >= 1.0) { while (x >= 1.0) { x = x / 10.0;
     e++;
-    } } { s32 m = func_0034A968(func_00351330(x * 1000000.0));
-    func_0034B128(D_00490360, m);
-    } if (e >= 0) func_0034B128(D_00490368, e);
-    else func_0034B128(D_00490370, e);
+    } } { s32 m = printf_double_mantissa_0034A968(__fixunsdfdi(x * 1000000.0));
+    kernel_printf_0034B128(D_00490360, m);
+    } if (e >= 0) kernel_printf_0034B128(D_00490368, e);
+    else kernel_printf_0034B128(D_00490370, e);
 }
 
-void func_0034AB60(s8 *s, u8 *ap) {
+void kernel_printf_core_0034AB60(s8 *s, u8 *ap) {
     s8 buf[32];
     s8 *p;
     s8 *pad;
@@ -1752,7 +1752,7 @@ void func_0034AB60(s8 *s, u8 *ap) {
                     p++;
                 } else {
                     p++;
-                    func_0034A9F8(f);
+                    printf_print_float_0034A9F8(f);
                 }
                 break;
             case 's' - '0':
@@ -1800,37 +1800,37 @@ void func_0034AB60(s8 *s, u8 *ap) {
     }
 }
 
-void func_0034B128(u8 *fmt, ...) {
-    func_0034AB60((s8 *)fmt, (u8 *)((char *)__builtin_next_arg(fmt) - (8 - __builtin_args_info(0)) * 8));
+void kernel_printf_0034B128(u8 *fmt, ...) {
+    kernel_printf_core_0034AB60((s8 *)fmt, (u8 *)((char *)__builtin_next_arg(fmt) - (8 - __builtin_args_info(0)) * 8));
 }
 
-void func_0034B160(void *fmt, ...) {
+void scePrintf(void *fmt, ...) {
     void (*old)(s32) = D_004784A0;
 
-    D_004784A0 = func_0034A880;
-    func_0034AB60((s8 *)fmt, (u8 *)((char *)__builtin_next_arg(fmt) - (8 - __builtin_args_info(0)) * 8));
+    D_004784A0 = kernel_putchar_deci2_0034A880;
+    kernel_printf_core_0034AB60((s8 *)fmt, (u8 *)((char *)__builtin_next_arg(fmt) - (8 - __builtin_args_info(0)) * 8));
     D_004784A0 = old;
 }
 
-void func_0034B1C0(u8 *arg0, u8 *arg1) {
+void _set_sreg(u8 *arg0, u8 *arg1) {
     s32 *t = *(s32 **)(arg1 + 0x1C);
     t[*(s32 *)(arg0 + 0x10)] = *(s32 *)(arg0 + 0x14);
 }
 
-void func_0034B1E0(void *arg0, void *arg1) {
+void _change_addr(void *arg0, void *arg1) {
     *(s32 *)((u8 *)arg1 + 0x8) = *(s32 *)((u8 *)arg0 + 0x10);
 }
 
-s32 func_0034B1F0(s32 arg0) {
+s32 sceSifGetSreg(s32 arg0) {
     return D_005BC180[arg0];
 }
 
-s32 func_0034B208(s32 arg0, s32 arg1) {
+s32 sceSifSetSreg(s32 arg0, s32 arg1) {
     D_005BC180[arg0] = arg1;
     return arg1;
 }
 
-void *func_0034B228(void) {
+void *sceSifGetDataTable(void) {
     return &D_005BC058;
 }
 
@@ -1841,19 +1841,19 @@ extern u8 D_005BBF80[];
 extern u8 D_005BC000[];
 extern SP_0034B238 D_005BC040;
 extern SH_0034B238 D_005BC080[];
-s32 func_0034B730(void);
+s32 _sceSifCmdIntrHandler(void);
 void sceSifSetDChain(void);
 s32 sceSifGetReg(u32);
 s32 sceSifSetReg(u32, s32);
 
-void func_0034B238(void) {
+void sceSifInitCmd(void) {
     SC_0034B238 *c;
     SC_0034B238 *p;
     SP_0034B238 *pk;
     s32 i;
-    func_00351200();
+    DIntr();
     if (D_004784A4 != 0) {
-        func_00351248();
+        EIntr();
         return;
     }
     D_004784A4 = 1;
@@ -1872,20 +1872,20 @@ void func_0034B238(void) {
     }
     for (i = 0; i < 32; i++) D_005BC180[i] = 0;
     p = (SC_0034B238 *)D_005BC058;
-    D_005BC080[0].func = (s32)func_0034B1E0;
+    D_005BC080[0].func = (s32)_change_addr;
     D_005BC080[0].data = (u8 *)p;
-    D_005BC080[1].func = (s32)func_0034B1C0;
+    D_005BC080[1].func = (s32)_set_sreg;
     D_005BC080[1].data = (u8 *)p;
-    func_00351248();
+    EIntr();
     ((void (*)(s32))FlushCache)(0);
     if (*(volatile u32 *)0x1000E010 & 0x20) *(volatile u32 *)0x1000E010 = 0x20;
     if (!(*(volatile u32 *)0x1000C000 & 0x100)) sceSifSetDChain();
-    D_005BC054 = func_00348D70(5, func_0034B730, 0);
-    func_00349BC0(5);
+    D_005BC054 = syscall_add_dmac_handler_00348D70(5, _sceSifCmdIntrHandler, 0);
+    EnableDmac(5);
     p->iopbuf = (void *)sceSifGetReg(0x80000000);
     if (p->iopbuf != 0) {
         D_005BC040.buf = D_005BBF80;
-        func_0034B6B0(0x80000000, (s32)&D_005BC040, 0x14, 0, 0, 0);
+        sceSifSendCmd(0x80000000, (s32)&D_005BC040, 0x14, 0, 0, 0);
         return;
     }
     while (!(sceSifGetReg(4) & 0x20000));
@@ -1895,19 +1895,19 @@ void func_0034B238(void) {
     pk = &D_005BC040;
     pk->buf = D_005BBF80;
     pk->hdr[3] = 0;
-    func_0034B6B0(0x80000002, (s32)pk, 0x14, 0, 0, 0);
+    sceSifSendCmd(0x80000002, (s32)pk, 0x14, 0, 0, 0);
 }
 
 s32 RemoveDmacHandler(s32, s32);
 extern s32 D_005BC054;
 extern s32 D_004784A4;
-void func_0034B4B8(void) {
-    func_00349B58(5);
+void sceSifExitCmd(void) {
+    DisableDmac(5);
     RemoveDmacHandler(5, D_005BC054);
     D_004784A4 = 0;
 }
 
-s32 func_0034B4F0(s32 arg0, s32 arg1) {
+s32 sceSifSetCmdBuffer(s32 arg0, s32 arg1) {
     u8 *p = D_005BC058;
     s32 old = *(s32 *)(p + 0x14);
     *(s32 *)(p + 0x14) = arg0;
@@ -1915,7 +1915,7 @@ s32 func_0034B4F0(s32 arg0, s32 arg1) {
     return old;
 }
 
-s32 func_0034B508(s32 arg0, s32 arg1) {
+s32 sceSifSetSysCmdBuffer(s32 arg0, s32 arg1) {
     u8 *p = D_005BC058;
     s32 old = *(s32 *)(p + 0xC);
     *(s32 *)(p + 0xC) = arg0;
@@ -1924,14 +1924,14 @@ s32 func_0034B508(s32 arg0, s32 arg1) {
 }
 
 typedef struct { s32 a; s32 b; } Ent_0034B520;
-void func_0034B520(s32 i, s32 a, s32 b) {
+void sceSifAddCmdHandler(s32 i, s32 a, s32 b) {
     Ent_0034B520 *e = (Ent_0034B520 *)(i * 8); if (i < 0) i = D_005BC064; else i = D_005BC06C; e = (Ent_0034B520 *)((s32)e + i); e->a = a; e->b = b; }
 
 typedef struct { s32 a; s32 b; } Ent_0034B550;
-void func_0034B550(s32 i) {
+void sceSifRemoveCmdHandler(s32 i) {
     Ent_0034B550 *e = (Ent_0034B550 *)(i * 8); if (i < 0) i = D_005BC064; else i = D_005BC06C; e = (Ent_0034B550 *)((s32)e + i); e->a = 0; }
 
-s32 func_0034B578(s32 cid, u32 mode, SifHdr *pkt, u32 pktsize, s32 src, s32 dest, s32 size) {
+s32 _sceSifSendCmd(s32 cid, u32 mode, SifHdr *pkt, u32 pktsize, s32 src, s32 dest, s32 size) {
     s32 n;
     SifDma d[2];
     if (pktsize - 0x10 >= 0x61) return 0;
@@ -1943,7 +1943,7 @@ s32 func_0034B578(s32 cid, u32 mode, SifHdr *pkt, u32 pktsize, s32 src, s32 dest
     pkt->dest = dest;
     d[0].size = size;
     d[0].attr = 0;
-    if (4 & mode) func_0034B858((void *)src, size);
+    if (4 & mode) sceSifWriteBackDCache((void *)src, size);
     } else { pkt->dsize = 0;
     pkt->dest = 0;
     } d[n].src = (s32)pkt;
@@ -1953,18 +1953,18 @@ s32 func_0034B578(s32 cid, u32 mode, SifHdr *pkt, u32 pktsize, s32 src, s32 dest
     pkt->psize = pktsize;
     d[n].attr = 0x44;
     n++;
-    func_0034B858(pkt, pktsize);
+    sceSifWriteBackDCache(pkt, pktsize);
     if (mode & 1) return isceSifSetDma(d, n);
     return sceSifSetDma(d, n);
 }
 
-s32 func_0034B6B0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 g) {
-    s32 r = func_0034B578(a, 0, b, c, d, e, g);
+s32 sceSifSendCmd(s32 a, s32 b, s32 c, s32 d, s32 e, s32 g) {
+    s32 r = _sceSifSendCmd(a, 0, b, c, d, e, g);
     return r;
 }
 
-s32 func_0034B6F0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 g) {
-    s32 r = func_0034B578(a, 1, b, c, d, e, g);
+s32 isceSifSendCmd(s32 a, s32 b, s32 c, s32 d, s32 e, s32 g) {
+    s32 r = _sceSifSendCmd(a, 1, b, c, d, e, g);
     return r;
 }
 
@@ -1972,7 +1972,7 @@ typedef struct { void (*func)(void *, void *); void *data; } SH_0034B730;
 typedef struct { u8 *pktbuf; void *rdata; void *iopbuf; SH_0034B730 *sys; s32 nsys; SH_0034B730 *usr; s32 nusr; s32 *sregs; } SC_0034B730;
 typedef struct { u32 w0; u32 dest; s32 cid; u32 opt; } HD_0034B730;
 void isceSifSetDChain(void);
-s32 func_0034B730(void) {
+s32 _sceSifCmdIntrHandler(void) {
     u128 buf[7];
     u128 *dst;
     u128 *src;
@@ -1982,7 +1982,7 @@ s32 func_0034B730(void) {
     s32 size;
     u8 *hdr;
     SC_0034B730 *c; void (*f)(void *, void *); volatile HD_0034B730 *h; s32 id;
-    func_00351248();
+    EIntr();
     c = (SC_0034B730 *)D_005BC058;
     hdr = c->pktbuf;
     size = *(volatile u8 *)hdr & 0xFF;
@@ -2017,7 +2017,7 @@ s32 func_0034B730(void) {
     return 0;
 }
 
-void func_0034B858(void *addr, s32 size) {
+void sceSifWriteBackDCache(void *addr, s32 size) {
     __asm__ volatile(
         ".set noreorder\n"
         "lui $25, (0xFFFFFFC0 >> 16)\n"
@@ -2083,24 +2083,24 @@ typedef struct { s32 pid; void *pkt; s32 npkt; s32 unused1; s32 unused2; void *r
 extern u8 D_005BC200[];
 extern u8 D_005BCA00[];
 extern u8 D_005BD200[];
-void func_0034B238(void);
+void sceSifInitCmd(void);
 s32 sceSifGetReg(u32);
 s32 sceSifSetReg(u32, s32);
-void func_0034BEC8();
-void func_0034C0B8();
-void func_0034BCC0();
-void func_0034B520();
-void func_0034B908(s32 arg0) {
+void _request_bind();
+void _request_call();
+void _request_rdata();
+void sceSifAddCmdHandler();
+void sceSifInitRpc(s32 arg0) {
     u8 *pk;
-    func_00351200();
+    DIntr();
     if (D_004784A8 != 0) {
-        func_00351248();
+        EIntr();
         return;
     }
     D_004784A8 = 1;
-    func_00351248();
-    func_0034B238();
-    func_00351200();
+    EIntr();
+    sceSifInitCmd();
+    DIntr();
     ((RD_0034B908 *)D_005BDA00)->pkt = (void *)((u32)D_005BC200 | 0x20000000);
     ((RD_0034B908 *)D_005BDA00)->npkt = 32;
     ((RD_0034B908 *)D_005BDA00)->unused1 = 0;
@@ -2111,21 +2111,21 @@ void func_0034B908(s32 arg0) {
     ((RD_0034B908 *)D_005BDA00)->client = (void *)((u32)D_005BD200 | 0x20000000);
     ((RD_0034B908 *)D_005BDA00)->nclient = 32;
     ((RD_0034B908 *)D_005BDA00)->pid = 1;
-    ((void (*)(u32, void *, void *))func_0034B520)(0x80000008, func_0034BC08, D_005BDA00);
-    ((void (*)(u32, void *, void *))func_0034B520)(0x80000009, func_0034BEC8, D_005BDA00);
-    ((void (*)(u32, void *, void *))func_0034B520)(0x8000000A, func_0034C0B8, D_005BDA00);
-    ((void (*)(u32, void *, void *))func_0034B520)(0x8000000C, func_0034BCC0, D_005BDA00);
-    func_00351248();
+    ((void (*)(u32, void *, void *))sceSifAddCmdHandler)(0x80000008, _request_end, D_005BDA00);
+    ((void (*)(u32, void *, void *))sceSifAddCmdHandler)(0x80000009, _request_bind, D_005BDA00);
+    ((void (*)(u32, void *, void *))sceSifAddCmdHandler)(0x8000000A, _request_call, D_005BDA00);
+    ((void (*)(u32, void *, void *))sceSifAddCmdHandler)(0x8000000C, _request_rdata, D_005BDA00);
+    EIntr();
     if (sceSifGetReg(0x80000002) != 0) return;
     pk = D_005BC200 + 0x40;
     *(s32 *)(pk + 0xC) = 1;
-    func_0034B6B0(0x80000002, (s32)pk, 0x10, 0, 0, 0);
-    while (func_0034B1F0(0) == 0);
+    sceSifSendCmd(0x80000002, (s32)pk, 0x10, 0, 0, 0);
+    while (sceSifGetSreg(0) == 0);
     sceSifSetReg(0x80000002, 1);
 }
 
-void func_0034BAA8(void) {
-    func_0034B4B8();
+void sceSifExitRpc(void) {
+    sceSifExitCmd();
     D_004784A8 = 0;
 }
 
@@ -2137,13 +2137,13 @@ typedef struct F34BAD0Pool {
     s32 pid; F34BAD0Pkt *pkts; s32 count;
 } F34BAD0Pool;
 
-u8 *func_0034BAD0(u8 *a) {
+u8 *_sceRpcGetPacket(u8 *a) {
     F34BAD0Pool *q = (F34BAD0Pool *)a;
     F34BAD0Pkt *p;
     s32 i;
     s32 n;
     s32 id;
-    func_00351200();
+    DIntr();
     n = q->count;
     p = q->pkts;
     for (i = 0; i < n; i++, p++) {
@@ -2157,33 +2157,33 @@ u8 *func_0034BAD0(u8 *a) {
             }
             p->self = p;
             p->rpcid = id;
-            func_00351248();
+            EIntr();
             return (u8 *)p;
         }
     }
-    func_00351248();
+    EIntr();
     return 0;
 }
 
-void func_0034BB78(u8 *arg0) {
+void _sceRpcFreePacket(u8 *arg0) {
     *(s32 *)(arg0 + 0x18) = 0;
     *(u32 *)(arg0 + 0x10) &= 0xFFFFFFFE;
 }
 
 typedef struct { u8 b[64]; } Pk_0034BB98;
 typedef struct { u8 pad[0x14]; Pk_0034BB98 *buf; s32 num; u8 pad2[8]; s32 idx; } Q_0034BB98;
-u8 *func_0034BB98(u8 *p) {
+u8 *_sceRpcGetFPacket(u8 *p) {
     Q_0034BB98 *q = (Q_0034BB98 *)p;
     Pk_0034BB98 *r; s32 i = q->idx % q->num; r = &q->buf[i]; q->idx = i + 1; return (u8 *)r; }
 
-u8 *func_0034BBC8(u8 *p, s32 i) {
+u8 *_sceRpcGetFPacket2(u8 *p, s32 i) {
     u8 *r;
-    if (i < 0 || !(i < *(s32 *)(p + 0x20))) r = ((u8 *(*)(void))func_0034BB98)();
+    if (i < 0 || !(i < *(s32 *)(p + 0x20))) r = ((u8 *(*)(void))_sceRpcGetFPacket)();
     else r = *(u8 **)(p + 0x1C) + (i << 6);
     return r;
 }
 
-void func_0034BC08(u8 *req) {
+void _request_end(u8 *req) {
     u8 *cd;
     switch (*(u32 *)(req + 0x20)) { case 0x8000000A: cd = *(u8 **)(req + 0x1C);
     if (*(void (**)(s32))(cd + 0x1C) != 0) (*(void (**)(s32))(cd + 0x1C))(*(s32 *)(cd + 0x20));
@@ -2196,25 +2196,25 @@ void func_0034BC08(u8 *req) {
     case 0x8000000C: break;
     } cd = *(u8 **)(req + 0x1C);
     if (*(s32 *)(cd + 8) >= 0) iSignalSema(*(s32 *)(cd + 8));
-    func_0034BB78(*(u8 **)cd);
+    _sceRpcFreePacket(*(u8 **)cd);
     *(u8 **)cd = 0;
 }
 
-void func_0034BCC0(s32 *s, s32 a) {
-    u8 *p = ((u8 *(*)(s32))func_0034BB98)(a);
+void _request_rdata(s32 *s, s32 a) {
+    u8 *p = ((u8 *(*)(s32))_sceRpcGetFPacket)(a);
     s32 x = s[5];
     s32 y = s[7];
 
     *(s32 *)(p + 0x14) = x;
     *(s32 *)(p + 0x1C) = y;
     *(u32 *)(p + 0x20) = 0x8000000C;
-    func_0034B6F0(0x80000008, (s32)p, 0x40, s[8], s[9], s[10]);
+    isceSifSendCmd(0x80000008, (s32)p, 0x40, s[8], s[9], s[10]);
 }
 
-s32 func_0034BD20(u8 *cd, s32 a, s32 bb, s32 c, u32 mode) {
+s32 sceSifGetOtherData(u8 *cd, s32 a, s32 bb, s32 c, u32 mode) {
     s32 sema[6];
     u8 *b;
-    b = func_0034BAD0(D_005BDA00);
+    b = _sceRpcGetPacket(D_005BDA00);
     if (b == 0) return -1;
     *(u8 **)cd = b;
     *(s32 *)(cd + 4) = *(s32 *)(b + 0x18);
@@ -2227,18 +2227,18 @@ s32 func_0034BD20(u8 *cd, s32 a, s32 bb, s32 c, u32 mode) {
         sema[1] = 1;
         sema[2] = 0;
         *(s32 *)(cd + 8) = CreateSema(sema);
-        if (*(s32 *)(cd + 8) < 0) { func_0034BB78(b); return -3; }
-        if (func_0034B6B0(0x8000000C, (s32)b, 0x40, 0, 0, 0) == 0) { func_0034BB78(b); DeleteSema(*(s32 *)(cd + 8)); return -2; }
+        if (*(s32 *)(cd + 8) < 0) { _sceRpcFreePacket(b); return -3; }
+        if (sceSifSendCmd(0x8000000C, (s32)b, 0x40, 0, 0, 0) == 0) { _sceRpcFreePacket(b); DeleteSema(*(s32 *)(cd + 8)); return -2; }
         WaitSema(*(s32 *)(cd + 8));
         DeleteSema(*(s32 *)(cd + 8));
         return 0;
     }
     *(s32 *)(cd + 8) = -1;
-    if (func_0034B6B0(0x8000000C, (s32)b, 0x40, 0, 0, 0) == 0) { func_0034BB78(b); return -2; }
+    if (sceSifSendCmd(0x8000000C, (s32)b, 0x40, 0, 0, 0) == 0) { _sceRpcFreePacket(b); return -2; }
     return 0;
 }
 
-u8 *func_0034BE78(s32 key, u8 *a1) {
+u8 *_search_svdata(s32 key, u8 *a1) {
     u8 *n = *(u8 **)(a1 + 0x28);
     while (n) { u8 *q = *(u8 **)(n + 8);
     while (q) { if (*(s32 *)q == key) return q;
@@ -2247,15 +2247,15 @@ u8 *func_0034BE78(s32 key, u8 *a1) {
     } return 0;
 }
 
-void func_0034BEC8(u8 *bind, u8 *srv) {
-    u8 *pkt = ((u8 *(*)(u8 *))func_0034BB98)(srv);
+void _request_bind(u8 *bind, u8 *srv) {
+    u8 *pkt = ((u8 *(*)(u8 *))_sceRpcGetFPacket)(srv);
     s32 b = *(s32 *)(bind + 0x14);
     s32 a = *(s32 *)(bind + 0x1C);
     s32 s;
     *(s32 *)(pkt + 0x1C) = a;
     *(s32 *)(pkt + 0x14) = b;
     *(s32 *)(pkt + 0x20) = 0x80000009;
-    s = (s32)func_0034BE78(*(s32 *)(bind + 0x20), srv);
+    s = (s32)_search_svdata(*(s32 *)(bind + 0x20), srv);
     if (s == 0) {
         *(s32 *)(pkt + 0x24) = 0;
         *(s32 *)(pkt + 0x28) = 0;
@@ -2265,15 +2265,15 @@ void func_0034BEC8(u8 *bind, u8 *srv) {
         *(s32 *)(pkt + 0x28) = *(s32 *)((u8 *)s + 8);
         *(s32 *)(pkt + 0x2C) = *(s32 *)((u8 *)s + 0x14);
     }
-    func_0034B6F0(0x80000008, (s32)pkt, 0x40, 0, 0, 0);
+    isceSifSendCmd(0x80000008, (s32)pkt, 0x40, 0, 0, 0);
 }
 
-s32 func_0034BF78(u8 *cd, s32 req, u32 mode) {
+s32 sceSifBindRpc(u8 *cd, s32 req, u32 mode) {
     s32 sema[6];
     u8 *b;
     *(s32 *)(cd + 0x10) = 0;
     *(s32 *)(cd + 0x24) = 0;
-    b = func_0034BAD0(D_005BDA00);
+    b = _sceRpcGetPacket(D_005BDA00);
     if (b == 0) return -1;
     *(u8 **)cd = b;
     *(s32 *)(cd + 4) = *(s32 *)(b + 0x18);
@@ -2284,18 +2284,18 @@ s32 func_0034BF78(u8 *cd, s32 req, u32 mode) {
         sema[1] = 1;
         sema[2] = 0;
         *(s32 *)(cd + 8) = CreateSema(sema);
-        if (*(s32 *)(cd + 8) < 0) { func_0034BB78(b); return -3; }
-        if (func_0034B6B0(0x80000009, (s32)b, 0x40, 0, 0, 0) == 0) { func_0034BB78(b); DeleteSema(*(s32 *)(cd + 8)); return -2; }
+        if (*(s32 *)(cd + 8) < 0) { _sceRpcFreePacket(b); return -3; }
+        if (sceSifSendCmd(0x80000009, (s32)b, 0x40, 0, 0, 0) == 0) { _sceRpcFreePacket(b); DeleteSema(*(s32 *)(cd + 8)); return -2; }
         WaitSema(*(s32 *)(cd + 8));
         DeleteSema(*(s32 *)(cd + 8));
         return 0;
     }
     *(s32 *)(cd + 8) = -1;
-    if (func_0034B6B0(0x80000009, (s32)b, 0x40, 0, 0, 0) == 0) { func_0034BB78(b); return -2; }
+    if (sceSifSendCmd(0x80000009, (s32)b, 0x40, 0, 0, 0) == 0) { _sceRpcFreePacket(b); return -2; }
     return 0;
 }
 
-s32 func_00349F98(s32 tid);
+s32 iWakeupThread(s32 tid);
 
 typedef struct SrvData_0034C0B8 SrvData_0034C0B8;
 
@@ -2337,7 +2337,7 @@ typedef struct {
     SrvData_0034C0B8 *server;
 } Pkt_0034C0B8;
 
-void func_0034C0B8(Pkt_0034C0B8 *request) {
+void _request_call(Pkt_0034C0B8 *request) {
     SrvData_0034C0B8 *server = request->server;
     Queue_0034C0B8 *base = server->base;
 
@@ -2356,7 +2356,7 @@ void func_0034C0B8(Pkt_0034C0B8 *request) {
     server->unk30 = request->unk30;
     server->unk34 = request->unk10;
     if (base->threadId >= 0 && base->active == 0) {
-        func_00349F98(base->threadId);
+        iWakeupThread(base->threadId);
     }
 }
 
@@ -2368,12 +2368,12 @@ typedef struct F34C148Cd {
     F34C148Pkt * volatile pkt; volatile s32 id; s32 sema; s32 unkC; s32 unk10; s32 buff; s32 unk18; s32 func; volatile s32 arg; s32 server;
 } F34C148Cd;
 
-s32 func_0034C148(u8 *cd, s32 req, s32 mode, u8 *send, s32 ssize, s32 recv, s32 rsize, s32 func, s32 arg) {
+s32 sceSifCallRpc(u8 *cd, s32 req, s32 mode, u8 *send, s32 ssize, s32 recv, s32 rsize, s32 func, s32 arg) {
     s32 sema[6];
     s32 id;
     F34C148Pkt *b;
     F34C148Cd *c = (F34C148Cd *)cd;
-    b = (F34C148Pkt *)func_0034BAD0(D_005BDA00);
+    b = (F34C148Pkt *)_sceRpcGetPacket(D_005BDA00);
     if (b == 0) return -1;
     id = b->rpcid;
     c->arg = arg;
@@ -2389,32 +2389,32 @@ s32 func_0034C148(u8 *cd, s32 req, s32 mode, u8 *send, s32 ssize, s32 recv, s32 
     b->server = c->server;
     if (!(mode & 2)) {
         if (send == (u8 *)recv) {
-            func_0034B858(send, ssize < rsize ? rsize : ssize);
+            sceSifWriteBackDCache(send, ssize < rsize ? rsize : ssize);
         } else {
-            if (ssize > 0) func_0034B858(send, ssize);
-            if (rsize > 0) func_0034B858((void *)recv, rsize);
+            if (ssize > 0) sceSifWriteBackDCache(send, ssize);
+            if (rsize > 0) sceSifWriteBackDCache((void *)recv, rsize);
         }
     }
     if (mode & 1) {
         if (func == 0) b->mode = 0;
         else b->mode = 1;
         c->sema = -1;
-        if (func_0034B6B0(0x8000000A, (s32)b, 0x40, (s32)send, c->buff, ssize) != 0) return 0;
-        func_0034BB78((u8 *)b);
+        if (sceSifSendCmd(0x8000000A, (s32)b, 0x40, (s32)send, c->buff, ssize) != 0) return 0;
+        _sceRpcFreePacket((u8 *)b);
         return -2;
     }
     sema[1] = 1;
     sema[2] = 0;
     c->sema = CreateSema(sema);
-    if (c->sema < 0) { func_0034BB78((u8 *)b); return -3; }
+    if (c->sema < 0) { _sceRpcFreePacket((u8 *)b); return -3; }
     b->mode = 1;
-    if (func_0034B6B0(0x8000000A, (s32)b, 0x40, (s32)send, c->buff, ssize) == 0) { DeleteSema(c->sema); func_0034BB78((u8 *)b); return -2; }
+    if (sceSifSendCmd(0x8000000A, (s32)b, 0x40, (s32)send, c->buff, ssize) == 0) { DeleteSema(c->sema); _sceRpcFreePacket((u8 *)b); return -2; }
     WaitSema(c->sema);
     DeleteSema(c->sema);
     return 0;
 }
 
-s32 func_0034C338(u8 *p) {
+s32 sceSifCheckStatRpc(u8 *p) {
     u8 *q = *(u8 **)p;
     if (q == 0) goto no;
     if (*(s32 *)(p + 4) != *(s32 *)(q + 0x18)) goto no;
@@ -2425,10 +2425,10 @@ yes:
     return 1;
 }
 
-void func_0034C378(s32 *x, s32 a) {
+void sceSifSetRpcQueue(s32 *x, s32 a) {
     u8 *p;
     u8 *h;
-    ((s32 (*)(void))func_00351200)();
+    ((s32 (*)(void))DIntr)();
     h = D_005BDA00;
     x[0] = a;
     x[1] = 0;
@@ -2439,13 +2439,13 @@ void func_0034C378(s32 *x, s32 a) {
     if (*(u8 **)(h + 0x28) == 0) { *(s32 **)(h + 0x28) = x;
     } else { for (p = *(u8 **)(h + 0x28); *(u8 **)(p + 0x14); p = *(u8 **)(p + 0x14));
     *(s32 **)(p + 0x14) = x;
-    } func_00351248();
+    } EIntr();
 }
 
-void func_0034C410(s32 *x, s32 a, s32 b, s32 c, s32 d, s32 e, s32 *q) {
+void sceSifRegisterRpc(s32 *x, s32 a, s32 b, s32 c, s32 d, s32 e, s32 *q) {
     s32 *p;
     s32 *head;
-    ((s32 (*)(void))func_00351200)();
+    ((s32 (*)(void))DIntr)();
     *(volatile s32 *)&x[15] = 0;
     *(volatile s32 *)&x[14] = 0;
     *(volatile s32 *)&x[0] = a;
@@ -2461,47 +2461,47 @@ void func_0034C410(s32 *x, s32 a, s32 b, s32 c, s32 d, s32 e, s32 *q) {
         for (p = head; p[14]; p = (s32 *)p[14]);
         p[14] = (s32)x;
     }
-    func_00351248();
+    EIntr();
 }
 
-u8 *func_0034C4E0(u8 *x, u8 *s) {
+u8 *sceSifRemoveRpc(u8 *x, u8 *s) {
     u8 *p;
-    func_00351200();
+    DIntr();
     p = *(u8 **)(s + 8);
     if (p == x) *(u8 **)(s + 8) = *(u8 **)(p + 0x38);
     else if (p) { while (*(u8 **)(p + 0x38) != x) { p = *(u8 **)(p + 0x38);
     if (!p) goto out;
     } *(u8 **)(p + 0x38) = *(u8 **)(x + 0x38);
-    } out: func_00351248();
+    } out: EIntr();
     return p;
 }
 
-u8 *func_0034C578(u8 *x) {
+u8 *sceSifRemoveRpcQueue(u8 *x) {
     u8 *p;
     u8 *h;
-    ((s32 (*)(void))func_00351200)();
+    ((s32 (*)(void))DIntr)();
     h = D_005BDA00;
     p = *(u8 **)(h + 0x28);
     if (p == x) *(u8 **)(h + 0x28) = *(u8 **)(p + 0x14);
     else if (p) { while (*(u8 **)(p + 0x14) != x) { p = *(u8 **)(p + 0x14);
     if (!p) goto out;
     } *(u8 **)(p + 0x14) = *(u8 **)(x + 0x14);
-    } out: func_00351248();
+    } out: EIntr();
     return p;
 }
 
-s32 func_0034C608(u8 *p) {
+s32 sceSifGetNextRequest(u8 *p) {
     u8 *e;
-    func_00351200();
+    DIntr();
     e = *(u8 **)(p + 0xC);
     if (!e) { *(s32 *)(p + 4) = 0;
     } else { *(s32 *)(p + 4) = 1;
     *(u8 **)(p + 0xC) = *(u8 **)(e + 0x3C);
-    } func_00351248();
+    } EIntr();
     return (s32)e;
 }
 
-/* MATCH func_0034C660 (try_c 1/1) */
+/* MATCH sceSifExecRequest (try_c 1/1) */
 
 typedef struct {
     s32 x0;
@@ -2528,11 +2528,11 @@ typedef struct {
 } Pkt_0034C660;
 
 static inline Pkt_0034C660 *getPacket_0034C660(void) {
-    Pkt_0034C660 *r = (Pkt_0034C660 *)((u8 *(*)(u8 *))func_0034BB98)(D_005BDA00);
+    Pkt_0034C660 *r = (Pkt_0034C660 *)((u8 *(*)(u8 *))_sceRpcGetFPacket)(D_005BDA00);
     if (r) return r;
     return 0;
 }
-void func_0034C660(Srv_0034C660 *s) {
+void sceSifExecRequest(Srv_0034C660 *s) {
     s32 size = 0;
     s32 ret;
     Pkt_0034C660 *pkt;
@@ -2543,16 +2543,16 @@ void func_0034C660(Srv_0034C660 *s) {
 
     ret = s->func(s->x24, s->x8, s->xC);
     if (ret) size = s->x2C;
-    if (s->xC > 0) func_0034B858(s->x8, s->xC);
-    if (size > 0) func_0034B858((void *)ret, size);
-    func_00351200();
-    if (s->x34 & 4) pkt = (Pkt_0034C660 *)func_0034BBC8(D_005BDA00, s->x34 >> 16);
+    if (s->xC > 0) sceSifWriteBackDCache(s->x8, s->xC);
+    if (size > 0) sceSifWriteBackDCache((void *)ret, size);
+    DIntr();
+    if (s->x34 & 4) pkt = (Pkt_0034C660 *)_sceRpcGetFPacket2(D_005BDA00, s->x34 >> 16);
     else pkt = getPacket_0034C660();
-    ((s32 (*)(void))func_00351248)();
+    ((s32 (*)(void))EIntr)();
     pkt->x20 = 0x8000000A;
     pkt->x1C = s->x1C;
     if (s->x30) {
-        while (func_0034B6B0(0x80000008, (s32)pkt, 0x40, ret, s->x28, size) == 0);
+        while (sceSifSendCmd(0x80000008, (s32)pkt, 0x40, ret, s->x28, size) == 0);
     } else {
         pkt->x18 = 0;
         n = 0;
@@ -2581,16 +2581,16 @@ void func_0034C660(Srv_0034C660 *s) {
     }
 }
 
-void func_0034C660();
-void func_0034C828(u8 *s) {
+void sceSifExecRequest();
+void sceSifRpcLoop(u8 *s) {
     u8 *x;
     for (;;) {
-        while ((x = (u8 *)func_0034C608(s)) != 0) ((void (*)(u8 *))func_0034C660)(x);
+        while ((x = (u8 *)sceSifGetNextRequest(s)) != 0) ((void (*)(u8 *))sceSifExecRequest)(x);
         SleepThread();
     }
 }
 
-void func_0034C868(void) {
+void fileio_iob_sema_init_0034C868(void) {
     s32 b[6];
     if (D_00478538 == -1) { b[5] = 0;
     b[2] = 1;
@@ -2600,9 +2600,9 @@ void func_0034C868(void) {
     };
 }
 
-u8 *func_0034C8C8(void) {
+u8 *fileio_new_iob_0034C8C8(void) {
     u8 *p;
-    func_0034C868();
+    fileio_iob_sema_init_0034C868();
     WaitSema(D_00478538);
     for (p = D_005BEB40; p < D_005BEB40 + 0x200; p += 16) { if (*(s32 *)(p + 4) == 0) { *(s32 *)(p + 4) = 0x10000000;
     SignalSema(D_00478538);
@@ -2611,9 +2611,9 @@ u8 *func_0034C8C8(void) {
     return 0;
 }
 
-u8 *func_0034C950(u32 i) {
+u8 *fileio_get_iob_0034C950(u32 i) {
     u8 *p;
-    func_0034C868();
+    fileio_iob_sema_init_0034C868();
     WaitSema(D_00478538);
     if (i >= 0x20) { SignalSema(D_00478538);
     return 0;
@@ -2643,7 +2643,7 @@ static inline void release_0034C9C0(s64 key) {
     }
 }
 
-void func_0034C9C0(void) {
+void fileio_rcv_intr_0034C9C0(void) {
     Word_0034C9C0 head[4];
     Word_0034C9C0 arg[2];
     Msg_0034C9C0 *m;
@@ -2656,7 +2656,7 @@ void func_0034C9C0(void) {
     head[2].r = *(Raw4_0034C9C0 *)((u32)(D_005BE700 + 8) | 0x20000000);
     head[3].r = *(Raw4_0034C9C0 *)((u32)(D_005BE700 + 0xC) | 0x20000000);
     if (head[0].i >= 0) {
-        ((void (*)(u8 *, u8 *, s32))func_0033EA2C)(head[2].p, (u8 *)((u32)(D_005BE700 + 0x10) | 0x20000000), head[3].i);
+        ((void (*)(u8 *, u8 *, s32))memcpy_lib)(head[2].p, (u8 *)((u32)(D_005BE700 + 0x10) | 0x20000000), head[3].i);
     }
     switch (head[1].i) {
     case 2:
@@ -2692,7 +2692,7 @@ void func_0034C9C0(void) {
             arg[1].u = 0x400;
             n = 0x400;
         }
-        ((void (*)(u8 *, u8 *, s32))func_0033EA2C)(arg[0].p, (u8 *)((u32)(D_005BE714 + 8) | 0x20000000), n);
+        ((void (*)(u8 *, u8 *, s32))memcpy_lib)(arg[0].p, (u8 *)((u32)(D_005BE714 + 8) | 0x20000000), n);
         break;
     }
     if (head[0].i < 0) {
@@ -2704,7 +2704,7 @@ void func_0034C9C0(void) {
     }
 }
 
-void func_0034CD80(void) {
+void fileio_sema_init_0034CD80(void) {
     s32 b[6];
     if (D_00478534 == -1) { b[5] = 0;
     b[2] = 1;
@@ -2713,32 +2713,32 @@ void func_0034CD80(void) {
     };
 }
 
-s32 func_0034CDD0(void) {
-    func_0034CD80();
+s32 fileio_wait_sema_0034CDD0(void) {
+    fileio_sema_init_0034CD80();
     WaitSema(D_00478534);
     return 0;
 }
 
-void func_0034CE00(void) {
+void fileio_signal_sema_0034CE00(void) {
     SignalSema(D_00478534);
 }
 
-s32 func_0034CE10(s32 a, s32 b) {
+s32 fileio_set_poff_callback_0034CE10(s32 a, s32 b) {
     s32 old;
     s32 *d = (s32 *)D_005BEDC0;
-    ((s32 (*)(s32))func_0034CDD0)(0x1B);
-    if (!D_00478530) func_0034CED0();
-    func_00351200();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0x1B);
+    if (!D_00478530) sceFsInit();
+    DIntr();
     old = d[0];
     d[1] = b;
     d[0] = a;
-    func_00351248();
-    func_0034CE00();
+    EIntr();
+    fileio_signal_sema_0034CE00();
     return old;
 }
 
 typedef struct { void (*fn)(s32); s32 arg; } Cb_0034CEA0;
-void func_0034CEA0(s32 a, Cb_0034CEA0 *c) {
+void fileio_poff_intr_0034CEA0(s32 a, Cb_0034CEA0 *c) {
     if (c->fn != 0) c->fn(c->arg);
     __asm__ volatile ("sync\n\tei");
 }
@@ -2746,49 +2746,49 @@ void func_0034CEA0(s32 a, Cb_0034CEA0 *c) {
 extern u8 D_005BED80[];
 extern u8 D_005BDA40[];
 extern u8 D_005BE700[];
-void func_0034C9C0();
-void func_0034CEA0();
+void fileio_rcv_intr_0034C9C0();
+void fileio_poff_intr_0034CEA0();
 
 typedef struct { void (*fn)(s32); s32 arg; } Cb_0034CEA0_0034CED0;
 
-s32 func_0034CED0(void) {
+s32 sceFsInit(void) {
     u8 *p;
     s32 i;
     Cb_0034CEA0_0034CED0 *c = (Cb_0034CEA0_0034CED0 *)D_005BEDC0;
-    func_0034B908(0);
+    sceSifInitRpc(0);
     c->fn = 0;
     c->arg = 0;
-    func_00351200();
-    func_0034B520(0x80000011, func_0034C9C0, D_005BED80);
-    func_0034B520(0x80000013, func_0034CEA0, c);
-    func_00351248();
+    DIntr();
+    sceSifAddCmdHandler(0x80000011, fileio_rcv_intr_0034C9C0, D_005BED80);
+    sceSifAddCmdHandler(0x80000013, fileio_poff_intr_0034CEA0, c);
+    EIntr();
     while (1) {
-        if (func_0034BF78(D_005BED40, 0x80000001, 0) < 0) return -1;
+        if (sceSifBindRpc(D_005BED40, 0x80000001, 0) < 0) return -1;
         if (*(s32 *)(D_005BED40 + 0x24) != 0) break;
         for (i = 0x100000; i != -1; i--);
     }
-    func_0034C868();
+    fileio_iob_sema_init_0034C868();
     WaitSema(D_00478538);
     for (p = D_005BEB40; p < D_005BEB40 + 0x200; p += 16) *(s32 *)(p + 4) = 0;
     SignalSema(D_00478538);
     *(u8 **)D_005BDA40 = D_005BE700;
-    if (func_0034C148(D_005BED40, 0xFF, 0, D_005BDA40, 4, (s32)D_005BE6C0, 4, 0, 0) < 0) return 0xFFFEFFFF;
+    if (sceSifCallRpc(D_005BED40, 0xFF, 0, D_005BDA40, 4, (s32)D_005BE6C0, 4, 0, 0) < 0) return 0xFFFEFFFF;
     *(struct S4_0034CED0 { u8 b[4]; } *)D_005BED68 = *(struct S4_0034CED0 *)((u32)D_005BE6C0 | 0x20000000);
     D_00478530 = 1;
     return 0;
 }
 
-s32 func_0034D098(void) {
+s32 fileio_version_mismatch_0034D098(void) {
     u8 *b = D_00477CE4;
     u8 *a = D_005BED68;
     s32 r = 0;
-    if (func_0033E998(a, b, 4) && func_0033E998(a, D_00478540, 4)) r = func_0033E998(b, D_00478540, 4) != 0;
+    if (memcmp(a, b, 4) && memcmp(a, D_00478540, 4)) r = memcmp(b, D_00478540, 4) != 0;
     return r;
 }
 
-s32 func_0034D128(void) {
+s32 sceFsReset(void) {
     D_00478530 = 0;
-    func_0033EBE0((s32)D_005BED68, 0, 4);
+    memset_lib((s32)D_005BED68, 0, 4);
     return 0;
 }
 
@@ -2796,7 +2796,7 @@ typedef struct { s32 sema; s32 *res; s32 size; s32 flags; s32 mode; s8 name[0x40
 typedef struct { s32 fd; s32 flags; s32 x8; s32 xC; } Ent_0034D160;
 typedef struct { s32 count; s32 max; s32 init; s32 wait; s32 attr; s32 option; } Sema_0034D160;
 
-s32 func_0034D160(s32 name, s32 flags, ...) {
+s32 sceOpen(s32 name, s32 flags, ...) {
     Sema_0034D160 sp;
     s32 res;
     Pkt_0034D160 *p = (Pkt_0034D160 *)D_005BDA80;
@@ -2808,15 +2808,15 @@ s32 func_0034D160(s32 name, s32 flags, ...) {
     s32 i;
     s32 n;
 
-    ((s32 (*)(s32))func_0034CDD0)(0);
-    if (D_00478530 == 0) func_0034CED0();
-    if (func_0034D098() != 0) {
-        func_0034CE00();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0);
+    if (D_00478530 == 0) sceFsInit();
+    if (fileio_version_mismatch_0034D098() != 0) {
+        fileio_signal_sema_0034CE00();
         return 0xFFFEFFFC;
     }
-    e = (Ent_0034D160 *)func_0034C8C8();
+    e = (Ent_0034D160 *)fileio_new_iob_0034C8C8();
     if (e == 0) {
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -0x13;
     }
     mode = *(s32 *)((char *)__builtin_next_arg(flags) - (8 - __builtin_args_info(0)) * 8 + 8);
@@ -2835,13 +2835,13 @@ s32 func_0034D160(s32 name, s32 flags, ...) {
     p->res = &res;
     p->sema = sema;
     p->size = 4;
-    if (((s32 (*)(u8 *, s32, s32, void *, s32, void *, s32, s32, s32))func_0034C148)(D_005BED40, 0, 0, D_005BDA80, 0x418, D_005BE6C0, 4, 0, 0) < 0) {
+    if (((s32 (*)(u8 *, s32, s32, void *, s32, void *, s32, s32, s32))sceSifCallRpc)(D_005BED40, 0, 0, D_005BDA80, 0x418, D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -0xB;
     }
     n = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (n == 0) {
         DeleteSema(sema);
         return -0xB;
@@ -2862,19 +2862,19 @@ s32 func_0034D160(s32 name, s32 flags, ...) {
     return n;
 }
 
-s32 func_0034D3E8(s32 a) {
+s32 sceClose(s32 a) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
     s32 sema;
     s32 v;
     s32 r;
-    s32 *p = (s32 *)func_0034C950(a);
-    r = ((s32 (*)(s32))func_0034CDD0)(1);
+    s32 *p = (s32 *)fileio_get_iob_0034C950(a);
+    r = ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(1);
     r = D_00478530;
-    if (r == 0) { func_0034CE00();
+    if (r == 0) { fileio_signal_sema_0034CE00();
     return -1;
-    } if (p == 0 || p[1] == 0) { func_0034CE00();
+    } if (p == 0 || p[1] == 0) { fileio_signal_sema_0034CE00();
     return -9;
     } *(s32 *)(s + 0xC) = p[0];
     *(s32 *)(s + 0x10) = ((u8 *)p - D_005BEB40) >> 4;
@@ -2885,12 +2885,12 @@ s32 func_0034D3E8(s32 a) {
     *(s32 *)D_005BDA80 = sema;
     *(s32 **)(s + 4) = res;
     *(s32 *)(s + 8) = 4;
-    if (func_0034C148(D_005BED40, 1, 0, s, 0x14, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
-    func_0034CE00();
+    if (sceSifCallRpc(D_005BED40, 1, 0, s, 0x14, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
+    fileio_signal_sema_0034CE00();
     return -11;
     } p[1] = 0;
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) { DeleteSema(sema);
     return -11;
     } WaitSema(sema);
@@ -2902,7 +2902,7 @@ s32 func_0034D3E8(s32 a) {
 
 extern s32 D_004784B0[];
 
-s32 func_0034D568(s32 fd, s32 offset, s32 whence) {
+s32 sceLseek(s32 fd, s32 offset, s32 whence) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
@@ -2910,11 +2910,11 @@ s32 func_0034D568(s32 fd, s32 offset, s32 whence) {
     s32 v;
     s32 flags;
     s32 i;
-    s32 *p = (s32 *)func_0034C950(fd);
-    ((s32 (*)(s32))func_0034CDD0)(4);
-    if (D_00478530 == 0) { func_0034CE00();
+    s32 *p = (s32 *)fileio_get_iob_0034C950(fd);
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(4);
+    if (D_00478530 == 0) { fileio_signal_sema_0034CE00();
     return -1;
-    } if (p == 0 || p[1] == 0) { func_0034CE00();
+    } if (p == 0 || p[1] == 0) { fileio_signal_sema_0034CE00();
     return -9;
     } flags = p[1];
     *(s32 *)(s + 0xC) = p[0];
@@ -2939,12 +2939,12 @@ s32 func_0034D568(s32 fd, s32 offset, s32 whence) {
         }
         SignalSema(D_0047853C);
     }
-    if (func_0034C148(D_005BED40, 4, 0, D_005BDA80, 0x1C, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
-    func_0034CE00();
+    if (sceSifCallRpc(D_005BED40, 4, 0, D_005BDA80, 0x1C, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
+    fileio_signal_sema_0034CE00();
     return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) { DeleteSema(sema);
     return -11;
     }
@@ -2959,7 +2959,7 @@ s32 func_0034D568(s32 fd, s32 offset, s32 whence) {
 extern u8 D_005BE700[];
 extern s32 D_004784B0[];
 
-s32 func_0034D7A0(s32 fd, void *buf, s32 size) {
+s32 sceRead(s32 fd, void *buf, s32 size) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
@@ -2967,11 +2967,11 @@ s32 func_0034D7A0(s32 fd, void *buf, s32 size) {
     s32 v;
     s32 flags;
     s32 i;
-    s32 *p = (s32 *)func_0034C950(fd);
-    ((s32 (*)(s32))func_0034CDD0)(2);
-    if (D_00478530 == 0) { func_0034CE00();
+    s32 *p = (s32 *)fileio_get_iob_0034C950(fd);
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(2);
+    if (D_00478530 == 0) { fileio_signal_sema_0034CE00();
     return -1;
-    } if (p == 0 || p[1] == 0) { func_0034CE00();
+    } if (p == 0 || p[1] == 0) { fileio_signal_sema_0034CE00();
     return -9;
     } flags = p[1];
     *(s32 *)(s + 0xC) = p[0];
@@ -2996,15 +2996,15 @@ s32 func_0034D7A0(s32 fd, void *buf, s32 size) {
         }
         SignalSema(D_0047853C);
     }
-    if (!(flags & 0x20000000)) func_0034B858(buf, size);
-    func_0034B858(D_005BE700, 0xA4);
-    func_0034B858(s, 0x20);
-    if (func_0034C148(D_005BED40, 2, 0, D_005BDA80, 0x20, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
-    func_0034CE00();
+    if (!(flags & 0x20000000)) sceSifWriteBackDCache(buf, size);
+    sceSifWriteBackDCache(D_005BE700, 0xA4);
+    sceSifWriteBackDCache(s, 0x20);
+    if (sceSifCallRpc(D_005BED40, 2, 0, D_005BDA80, 0x20, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
+    fileio_signal_sema_0034CE00();
     return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) { DeleteSema(sema);
     return -11;
     }
@@ -3019,7 +3019,7 @@ s32 func_0034D7A0(s32 fd, void *buf, s32 size) {
 extern s32 D_004784B0[];
 typedef struct { u8 a[0x1C]; u8 b[64]; } Msg_0034DA10;
 
-s32 func_0034DA10(s32 fd, void *buf, s32 size) {
+s32 sceWrite(s32 fd, void *buf, s32 size) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
@@ -3029,11 +3029,11 @@ s32 func_0034DA10(s32 fd, void *buf, s32 size) {
     s32 head;
     s32 i;
     s32 j;
-    s32 *p = (s32 *)func_0034C950(fd);
-    ((s32 (*)(s32))func_0034CDD0)(3);
-    if (D_00478530 == 0) { func_0034CE00();
+    s32 *p = (s32 *)fileio_get_iob_0034C950(fd);
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(3);
+    if (D_00478530 == 0) { fileio_signal_sema_0034CE00();
     return -1;
-    } if (p == 0 || p[1] == 0) { func_0034CE00();
+    } if (p == 0 || p[1] == 0) { fileio_signal_sema_0034CE00();
     return -9;
     } flags = p[1];
     *(s32 *)(s + 0xC) = p[0];
@@ -3064,18 +3064,18 @@ s32 func_0034DA10(s32 fd, void *buf, s32 size) {
         head = (((u32)buf >> 4) << 4) + 0x10 - (s32)buf;
     }
     if (size < head) head = size;
-    if (!(flags & 0x20000000)) func_0034B858(buf, size);
+    if (!(flags & 0x20000000)) sceSifWriteBackDCache(buf, size);
     buf = (void *)((u32)buf | 0x20000000);
     *(s32 *)(s + 0x18) = head;
     for (j = 0; j < head; j++) {
         ((Msg_0034DA10 *)s)->b[j] = ((u8 *)buf)[j];
     }
-    if (func_0034C148(D_005BED40, 3, 0, D_005BDA80, 0x30, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
-    func_0034CE00();
+    if (sceSifCallRpc(D_005BED40, 3, 0, D_005BDA80, 0x30, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
+    fileio_signal_sema_0034CE00();
     return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) { DeleteSema(sema);
     return -11;
     }
@@ -3091,7 +3091,7 @@ extern u8 D_005BE710[];
 extern s32 D_004784B0[];
 extern s32 *D_005BDA44;
 
-s32 func_0034DCD0(s32 fd, s32 req, void *argp) {
+s32 sceIoctl(s32 fd, s32 req, void *argp) {
     u8 *s = D_005BDA80;
     s32 sp[8];
     s32 res[4];
@@ -3099,11 +3099,11 @@ s32 func_0034DCD0(s32 fd, s32 req, void *argp) {
     s32 v;
     s32 i;
     s32 r = 1;
-    s32 *p = (s32 *)func_0034C950(fd);
-    ((s32 (*)(s32))func_0034CDD0)(5);
+    s32 *p = (s32 *)fileio_get_iob_0034C950(fd);
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(5);
     D_005BDA44 = (s32 *)argp;
-    if (!D_00478530) func_0034CED0();
-    if (p == 0 || p[1] == 0) { func_0034CE00();
+    if (!D_00478530) sceFsInit();
+    if (p == 0 || p[1] == 0) { fileio_signal_sema_0034CE00();
     return -9;
     } *(s32 *)(s + 0x414) = 0;
     *(s32 *)(s + 0x418) = 0;
@@ -3114,15 +3114,15 @@ s32 func_0034DCD0(s32 fd, s32 req, void *argp) {
         if (i == 0x20) *D_005BDA44 = 0;
         else *D_005BDA44 = 1;
         SignalSema(D_0047853C);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return 0;
     case 2:
         *(s32 *)argp = *(s32 *)((u32)D_005BE710 | 0x20000000);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return 0;
     case 3:
         *(s64 *)argp = *(s64 *)((u32)D_005BE710 | 0x20000000);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return 0;
     }
     *(s32 *)(s + 0xC) = p[0];
@@ -3140,13 +3140,13 @@ s32 func_0034DCD0(s32 fd, s32 req, void *argp) {
     *(s32 *)s = sema;
     *(s32 **)(s + 4) = res;
     *(s32 *)(s + 8) = 4;
-    func_0034B858(D_005BDA80, 0x420);
-    if (func_0034C148(D_005BED40, 5, 0, D_005BDA80, 0x420, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
-    func_0034CE00();
+    sceSifWriteBackDCache(D_005BDA80, 0x420);
+    if (sceSifCallRpc(D_005BED40, 5, 0, D_005BDA80, 0x420, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
+    fileio_signal_sema_0034CE00();
     return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) { DeleteSema(sema);
     return -11;
     } WaitSema(sema);
@@ -3155,7 +3155,7 @@ s32 func_0034DCD0(s32 fd, s32 req, void *argp) {
     return r;
 }
 
-s32 func_0034E020(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
+s32 sceIoctl2(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 sema[6];
     s32 res;
     u8 *r;
@@ -3163,18 +3163,18 @@ s32 func_0034E020(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     s32 sem;
     s32 v;
     g = D_005BDA80;
-    r = func_0034C950(a0);
-    ((void (*)(s32))func_0034CDD0)(0x1A);
-    if (D_00478530 == 0) func_0034CED0();
+    r = fileio_get_iob_0034C950(a0);
+    ((void (*)(s32))fileio_wait_sema_0034CDD0)(0x1A);
+    if (D_00478530 == 0) sceFsInit();
     if (r == 0 || *(s32 *)(r + 4) == 0) {
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -9;
     }
     if ((u32)a3 > 0x400 || (u32)a5 > 0x400) return -0x16;
     if (a2 == 0) {
         *(s32 *)(g + 0x41C) = 0;
     } else {
-        ((void (*)(u8 *, s32, s32))func_0033EA2C)(g + 0x14, a2, a3);
+        ((void (*)(u8 *, s32, s32))memcpy_lib)(g + 0x14, a2, a3);
     }
     *(s32 *)(g + 0xC) = *(s32 *)r;
     *(s32 *)(g + 0x10) = a1;
@@ -3188,14 +3188,14 @@ s32 func_0034E020(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     *(s32 *)(g + 8) = 4;
     *(s32 *)(g + 0x414) = a4;
     *(s32 *)(g + 0) = sem;
-    func_0034B858(D_005BDA80, 0x420);
-    if (func_0034C148(D_005BED40, 0x1A, 0, D_005BDA80, 0x420, (s32)D_005BE6C0, 4, 0, 0) < 0) {
+    sceSifWriteBackDCache(D_005BDA80, 0x420);
+    if (sceSifCallRpc(D_005BED40, 0x1A, 0, D_005BDA80, 0x420, (s32)D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sem);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -0xB;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sem);
         return -0xB;
@@ -3205,7 +3205,7 @@ s32 func_0034E020(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     return res;
 }
 
-s32 func_0034E1F8(s32 a0, s32 a1) {
+s32 fileio_path_call_0034E1F8(s32 a0, s32 a1) {
     u8 *name = (u8 *)a0;
     u8 *b = D_005BDA80;
     s32 param[6];
@@ -3213,8 +3213,8 @@ s32 func_0034E1F8(s32 a0, s32 a1) {
     s32 i;
     s32 sema;
     s32 v;
-    ((s32 (*)(s32))func_0034CDD0)(a1);
-    if (D_00478530 == 0) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(a1);
+    if (D_00478530 == 0) sceFsInit();
     for (i = 0; i < 0x400; i++) {
         if ((*(s8 *)(b + i + 0xC) = name[i]) == 0) break;
     }
@@ -3229,13 +3229,13 @@ s32 func_0034E1F8(s32 a0, s32 a1) {
     *(s32 **)(b + 4) = &result;
     *(s32 *)(b + 0) = sema;
     *(s32 *)(b + 8) = 4;
-    if (func_0034C148(D_005BED40, a1, 0, D_005BDA80, i + 0xD, (s32)D_005BE6C0, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(D_005BED40, a1, 0, D_005BDA80, i + 0xD, (s32)D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -0xB;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -0xB;
@@ -3245,12 +3245,12 @@ s32 func_0034E1F8(s32 a0, s32 a1) {
     return result;
 }
 
-s32 func_0034E3A0(s32 arg0) {
-    s32 r = func_0034E1F8(arg0, 6);
+s32 sceRemove(s32 arg0) {
+    s32 r = fileio_path_call_0034E1F8(arg0, 6);
     return r;
 }
 
-s32 func_0034E3C0(s32 a, s32 b) {
+s32 sceMkdir(s32 a, s32 b) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
@@ -3258,8 +3258,8 @@ s32 func_0034E3C0(s32 a, s32 b) {
     s32 v;
     s32 i;
     u8 *name = (u8 *)a;
-    ((s32 (*)(s32))func_0034CDD0)(7);
-    if (D_00478530 == 0) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(7);
+    if (D_00478530 == 0) sceFsInit();
     for (i = 0; i < 0x400 && (((s8 *)(s + i))[0x10] = name[i]) != 0; i++) {
     }
     if (i == 0x400) {
@@ -3274,13 +3274,13 @@ s32 func_0034E3C0(s32 a, s32 b) {
     *(s32 **)(s + 4) = res;
     *(s32 *)s = sema;
     *(s32 *)(s + 8) = 4;
-    if (func_0034C148(D_005BED40, 7, 0, D_005BDA80, i + 0x11, (s32)D_005BE6C0, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(D_005BED40, 7, 0, D_005BDA80, i + 0x11, (s32)D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -11;
@@ -3290,14 +3290,14 @@ s32 func_0034E3C0(s32 a, s32 b) {
     return res[0];
 }
 
-s32 func_0034E570(s32 arg0) {
-    s32 r = func_0034E1F8(arg0, 8);
+s32 sceRmdir(s32 arg0) {
+    s32 r = fileio_path_call_0034E1F8(arg0, 8);
     return r;
 }
 
 typedef struct { s32 sema; void *res; s32 ressize; s8 name1[0x400]; s8 name2[0x400]; u8 data[0x400]; s32 len; } Msg_0034E590;
 
-s32 func_0034E590(s8 *a, s8 *b, s32 *c, s32 d) {
+s32 sceFormat(s8 *a, s8 *b, s32 *c, s32 d) {
     Msg_0034E590 *s = (Msg_0034E590 *)D_005BDA80;
     s32 sp[8];
     s32 res[4];
@@ -3305,8 +3305,8 @@ s32 func_0034E590(s8 *a, s8 *b, s32 *c, s32 d) {
     s32 v;
     s32 i;
 
-    ((s32 (*)(s32))func_0034CDD0)(0xE);
-    if (!D_00478530) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0xE);
+    if (!D_00478530) sceFsInit();
     for (i = 0; i < 0x400; i++) {
         if ((s->name1[i] = a[i]) == 0) break;
     }
@@ -3320,7 +3320,7 @@ s32 func_0034E590(s8 *a, s8 *b, s32 *c, s32 d) {
         if (i == 0x400) s->name2[0x3FF] = 0;
     }
     if (d > 0x400) {
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -7;
     }
     for (i = 0; i < d; i++) {
@@ -3334,14 +3334,14 @@ s32 func_0034E590(s8 *a, s8 *b, s32 *c, s32 d) {
     s->res = res;
     s->sema = sema;
     s->ressize = 4;
-    func_0034B858(D_005BDA80, 0xC10);
-    if (func_0034C148(D_005BED40, 0xE, 0, D_005BDA80, 0xC10, (s32)D_005BE6C0, 4, 0, 0) < 0) {
+    sceSifWriteBackDCache(D_005BDA80, 0xC10);
+    if (sceSifCallRpc(D_005BED40, 0xE, 0, D_005BDA80, 0xC10, (s32)D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -11;
@@ -3351,15 +3351,15 @@ s32 func_0034E590(s8 *a, s8 *b, s32 *c, s32 d) {
     return res[0];
 }
 
-s32 func_0034E800(s32 a0) {
+s32 sceAddDrv(s32 a0) {
     s32 sema[6];
     s32 result;
     s32 sid;
     s32 r;
     u8 *p = D_005BDA80;
     
-    ((s32 (*)(s32))func_0034CDD0)(0xF);
-    if (D_00478530 == 0) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0xF);
+    if (D_00478530 == 0) sceFsInit();
     *(s32 *)(p + 0xC) = a0;
     sema[1] = 1;
     sema[2] = 0;
@@ -3368,13 +3368,13 @@ s32 func_0034E800(s32 a0) {
     *(s32 *)D_005BDA80 = sid;
     *(s32 **)(p + 4) = &result;
     *(s32 *)(p + 8) = 4;
-    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))func_0034C148)(D_005BED40, 0xF, 0, p, 0x10, D_005BE6C0, 4, 0, 0) < 0) {
+    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))sceSifCallRpc)(D_005BED40, 0xF, 0, p, 0x10, D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sid);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -1;
     }
     r = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (r == 0) {
         DeleteSema(sid);
         return -1;
@@ -3384,8 +3384,8 @@ s32 func_0034E800(s32 a0) {
     return result;
 }
 
-s32 func_0034E920(s32 arg0) {
-    s32 r = func_0034E1F8(arg0, 0x10);
+s32 sceDelDrv(s32 arg0) {
+    s32 r = fileio_path_call_0034E1F8(arg0, 0x10);
     return r;
 }
 
@@ -3397,20 +3397,20 @@ typedef struct {
 } Slot34E940;
 
 
-s32 func_0034E940(s32 path) {
+s32 sceDopen(s32 path) {
     Slot34E940 *slot;
     s32 ret;
 
-    ((s32 (*)(s32))func_0034CDD0)(9);
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(9);
     if (D_00478530 == 0) {
-        func_0034CED0();
+        sceFsInit();
     }
-    func_0034CE00();
-    slot = (Slot34E940 *)func_0034C8C8();
+    fileio_signal_sema_0034CE00();
+    slot = (Slot34E940 *)fileio_new_iob_0034C8C8();
     if (slot == 0) {
         return -0x13;
     }
-    ret = func_0034E1F8(path, 9);
+    ret = fileio_path_call_0034E1F8(path, 9);
     if (ret < 0) {
         WaitSema(D_00478538);
         slot->f4 = 0;
@@ -3424,20 +3424,20 @@ s32 func_0034E940(s32 path) {
     return ret;
 }
 
-s32 func_0034EA08(s32 a) {
+s32 sceDclose(s32 a) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
     s32 sema;
     s32 v;
-    s32 *p = (s32 *)func_0034C950(a);
-    ((s32 (*)(s32))func_0034CDD0)(0xA);
+    s32 *p = (s32 *)fileio_get_iob_0034C950(a);
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0xA);
     if (D_00478530 == 0) {
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -1;
     }
     if (p == 0 || p[1] == 0) {
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -9;
     }
     *(s32 *)(s + 0xC) = p[0];
@@ -3448,14 +3448,14 @@ s32 func_0034EA08(s32 a) {
     *(s32 *)D_005BDA80 = sema;
     *(s32 **)(s + 4) = res;
     *(s32 *)(s + 8) = 4;
-    if (func_0034C148(D_005BED40, 0xA, 0, s, 0x14, (s32)D_005BE6C0, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(D_005BED40, 0xA, 0, s, 0x14, (s32)D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -11;
     }
     p[1] = 0;
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -11;
@@ -3466,17 +3466,17 @@ s32 func_0034EA08(s32 a) {
     return 0;
 }
 
-s32 func_0034EB70(s32 a, void *b) {
+s32 sceDread(s32 a, void *b) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
     s32 sema;
     s32 v;
-    s32 *p = (s32 *)func_0034C950(a);
-    ((void (*)(s32))func_0034CDD0)(0xB);
-    if (D_00478530 == 0) { func_0034CE00();
+    s32 *p = (s32 *)fileio_get_iob_0034C950(a);
+    ((void (*)(s32))fileio_wait_sema_0034CDD0)(0xB);
+    if (D_00478530 == 0) { fileio_signal_sema_0034CE00();
     return -1;
-    } if (p == 0 || p[1] == 0) { func_0034CE00();
+    } if (p == 0 || p[1] == 0) { fileio_signal_sema_0034CE00();
     return -9;
     } *(s32 *)(s + 0xC) = p[0];
     *(void **)(s + 0x10) = b;
@@ -3487,11 +3487,11 @@ s32 func_0034EB70(s32 a, void *b) {
     *(s32 *)D_005BDA80 = sema;
     *(s32 **)(s + 4) = res;
     *(s32 *)(s + 8) = 4;
-    if (func_0034C148(D_005BED40, 0xB, 0, s, 0x20, (s32)D_005BE6C0, 4, 0, 0) < 0) { WaitSema(sema);
-    func_0034CE00();
+    if (sceSifCallRpc(D_005BED40, 0xB, 0, s, 0x20, (s32)D_005BE6C0, 4, 0, 0) < 0) { WaitSema(sema);
+    fileio_signal_sema_0034CE00();
     return -11;
     } v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) { DeleteSema(sema);
     return -11;
     } WaitSema(sema);
@@ -3499,7 +3499,7 @@ s32 func_0034EB70(s32 a, void *b) {
     return res[0];
 }
 
-s32 func_0034ECC8(s32 a, void *b) {
+s32 sceGetstat(s32 a, void *b) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
@@ -3507,8 +3507,8 @@ s32 func_0034ECC8(s32 a, void *b) {
     s32 v;
     s32 i;
     u8 *name = (u8 *)a;
-    ((s32 (*)(s32))func_0034CDD0)(0xC);
-    if (D_00478530 == 0) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0xC);
+    if (D_00478530 == 0) sceFsInit();
     for (i = 0; i < 0x400; i++) {
         if ((*(s + i + 0x10) = name[i]) == 0) break;
     }
@@ -3524,13 +3524,13 @@ s32 func_0034ECC8(s32 a, void *b) {
     *(s32 **)(s + 4) = res;
     *(s32 *)s = sema;
     *(s32 *)(s + 8) = 4;
-    if (func_0034C148(D_005BED40, 0xC, 0, D_005BDA80, i + 0x11, (s32)D_005BE6C0, 4, 0, 0) < 0) {
+    if (sceSifCallRpc(D_005BED40, 0xC, 0, D_005BDA80, i + 0x11, (s32)D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -11;
@@ -3543,15 +3543,15 @@ s32 func_0034ECC8(s32 a, void *b) {
 typedef struct { u8 b[0x40]; } Block0034EE68;
 typedef struct { s32 sema; s32 *res; s32 n; void *arg; Block0034EE68 blk; u8 name[0x400]; } Req0034EE68;
 
-s32 func_0034EE68(u8 *name, Block0034EE68 *blk, void *c) {
+s32 sceChstat(u8 *name, Block0034EE68 *blk, void *c) {
     Req0034EE68 *q = (Req0034EE68 *)D_005BDA80;
     s32 sp[6];
     s32 res[4];
     s32 sema;
     s32 v;
     s32 i;
-    ((s32 (*)(s32))func_0034CDD0)(0xD);
-    if (D_00478530 == 0) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0xD);
+    if (D_00478530 == 0) sceFsInit();
     for (i = 0; i < 0x400; i++) {
         if ((q->name[i] = name[i]) == 0) break;
     }
@@ -3568,14 +3568,14 @@ s32 func_0034EE68(u8 *name, Block0034EE68 *blk, void *c) {
     q->res = res;
     q->sema = sema;
     q->n = 4;
-    func_0034B858(D_005BDA80, 0x450);
-    if (func_0034C148(D_005BED40, 0xD, 0, D_005BDA80, i + 0x51, (s32)D_005BE6C0, 4, 0, 0) < 0) {
+    sceSifWriteBackDCache(D_005BDA80, 0x450);
+    if (sceSifCallRpc(D_005BED40, 0xD, 0, D_005BDA80, i + 0x51, (s32)D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -11;
@@ -3585,7 +3585,7 @@ s32 func_0034EE68(u8 *name, Block0034EE68 *blk, void *c) {
     return res[0];
 }
 
-s32 func_0034F0A8(s32 a, s32 b) {
+s32 sceRename(s32 a, s32 b) {
     typedef struct { s32 sema; s32 *res; s32 n; s8 a[0x400]; s8 b[0x400]; } Req;
     u8 *s = D_005BDA80;
     Req *q = (Req *)D_005BDA80;
@@ -3596,8 +3596,8 @@ s32 func_0034F0A8(s32 a, s32 b) {
     s32 i;
     u8 *name = (u8 *)a;
     u8 *name2 = (u8 *)b;
-    ((s32 (*)(s32))func_0034CDD0)(0x11);
-    if (D_00478530 == 0) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0x11);
+    if (D_00478530 == 0) sceFsInit();
     for (i = 0; i < 0x400; i++) {
         if ((*(s8 *)(s + i + 0xC) = name[i]) == 0) break;
     }
@@ -3613,14 +3613,14 @@ s32 func_0034F0A8(s32 a, s32 b) {
     *(s32 *)s = sema;
     *(s32 **)(s + 4) = res;
     *(s32 *)(s + 8) = 4;
-    func_0034B858(D_005BDA80, 0x80C);
-    if (func_0034C148(D_005BED40, 0x11, 0, D_005BDA80, 0x80C, (s32)D_005BE6C0, 4, 0, 0) < 0) {
+    sceSifWriteBackDCache(D_005BDA80, 0x80C);
+    if (sceSifCallRpc(D_005BED40, 0x11, 0, D_005BDA80, 0x80C, (s32)D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -11;
@@ -3630,20 +3630,20 @@ s32 func_0034F0A8(s32 a, s32 b) {
     return res[0];
 }
 
-s32 func_0034F298(s32 arg0) {
-    s32 r = func_0034E1F8(arg0, 0x12);
+s32 sceChdir(s32 arg0) {
+    s32 r = fileio_path_call_0034E1F8(arg0, 0x12);
     return r;
 }
 
-s32 func_0034F2B8(s8 *name, s32 b) {
+s32 sceSync(s8 *name, s32 b) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
     s32 sema;
     s32 v;
     s32 i;
-    ((s32 (*)(s32))func_0034CDD0)(0x13);
-    if (D_00478530 == 0) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0x13);
+    if (D_00478530 == 0) sceFsInit();
     for (i = 0; i < 0x400 && (((s8 *)(s + i))[0x14] = name[i]) != 0; i++) {
     }
     if (i == 0x400) s[0x413] = 0;
@@ -3655,13 +3655,13 @@ s32 func_0034F2B8(s8 *name, s32 b) {
     *(s32 **)(s + 4) = res;
     *(s32 *)s = sema;
     *(s32 *)(s + 8) = 4;
-    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))func_0034C148)(D_005BED40, 0x13, 0, D_005BDA80, 0x414, D_005BE6C0, 4, 0, 0) < 0) {
+    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))sceSifCallRpc)(D_005BED40, 0x13, 0, D_005BDA80, 0x414, D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -11;
@@ -3673,15 +3673,15 @@ s32 func_0034F2B8(s8 *name, s32 b) {
 
 typedef struct { s32 sema; s32 *res; s32 n; s8 a[0x400]; s8 b[0x400]; u8 data[0x400]; s32 xC0C; s32 size; } Req_0034F450;
 
-s32 func_0034F450(s8 *a, s8 *b, s32 c, u8 *data, s32 size) {
+s32 sceMount(s8 *a, s8 *b, s32 c, u8 *data, s32 size) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
     s32 sema;
     s32 v;
     s32 i;
-    ((s32 (*)(s32))func_0034CDD0)(0x14);
-    if (D_00478530 == 0) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0x14);
+    if (D_00478530 == 0) sceFsInit();
     for (i = 0; i < 0x400 && (((s8 *)(s + i))[0xC] = a[i]) != 0; i++) {
     }
     if (i == 0x400) s[0x40B] = 0;
@@ -3689,7 +3689,7 @@ s32 func_0034F450(s8 *a, s8 *b, s32 c, u8 *data, s32 size) {
     }
     if (i == 0x400) s[0x80B] = 0;
     if (size > 0x400) {
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -7;
     }
     for (i = 0; i < size; i++) {
@@ -3704,14 +3704,14 @@ s32 func_0034F450(s8 *a, s8 *b, s32 c, u8 *data, s32 size) {
     *(s32 **)(s + 4) = res;
     *(s32 *)s = sema;
     *(s32 *)(s + 8) = 4;
-    func_0034B858(D_005BDA80, 0xC14);
-    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))func_0034C148)(D_005BED40, 0x14, 0, D_005BDA80, 0xC14, D_005BE6C0, 4, 0, 0) < 0) {
+    sceSifWriteBackDCache(D_005BDA80, 0xC14);
+    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))sceSifCallRpc)(D_005BED40, 0x14, 0, D_005BDA80, 0xC14, D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -11;
@@ -3721,14 +3721,14 @@ s32 func_0034F450(s8 *a, s8 *b, s32 c, u8 *data, s32 size) {
     return res[0];
 }
 
-s32 func_0034F6C0(s32 arg0) {
-    s32 r = func_0034E1F8(arg0, 0x15);
+s32 sceUmount(s32 arg0) {
+    s32 r = fileio_path_call_0034E1F8(arg0, 0x15);
     return r;
 }
 
 extern s32 D_004784B0[];
 
-s64 func_0034F6E0(s32 fd, s64 off, s32 whence) {
+s64 sceLseek64(s32 fd, s64 off, s32 whence) {
     u8 *s = D_005BDA80;
     s32 sp[8];
     s64 res[2];
@@ -3736,11 +3736,11 @@ s64 func_0034F6E0(s32 fd, s64 off, s32 whence) {
     s32 v;
     s32 flags;
     s32 i;
-    s32 *p = (s32 *)func_0034C950(fd);
-    ((s32 (*)(s32))func_0034CDD0)(0x16);
-    if (D_00478530 == 0) { func_0034CE00();
+    s32 *p = (s32 *)fileio_get_iob_0034C950(fd);
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0x16);
+    if (D_00478530 == 0) { fileio_signal_sema_0034CE00();
     return -1;
-    } if (p == 0 || p[1] == 0) { func_0034CE00();
+    } if (p == 0 || p[1] == 0) { fileio_signal_sema_0034CE00();
     return -9;
     } flags = p[1];
     *(s32 *)(s + 0xC) = p[0];
@@ -3765,12 +3765,12 @@ s64 func_0034F6E0(s32 fd, s64 off, s32 whence) {
         }
         SignalSema(D_0047853C);
     }
-    if (func_0034C148(D_005BED40, 0x16, 0, D_005BDA80, 0x20, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
-    func_0034CE00();
+    if (sceSifCallRpc(D_005BED40, 0x16, 0, D_005BDA80, 0x20, (s32)D_005BE6C0, 4, 0, 0) < 0) { DeleteSema(sema);
+    fileio_signal_sema_0034CE00();
     return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) { DeleteSema(sema);
     return -11;
     }
@@ -3784,15 +3784,15 @@ s64 func_0034F6E0(s32 fd, s64 off, s32 whence) {
 
 typedef struct { s32 sema; s32 *res; s32 n; s8 name[0x400]; u8 data[0x400]; s32 x80C; u32 size; s32 x814; u32 x818; } Req_0034F918;
 
-s32 func_0034F918(u8 *name, s32 b, s32 data, s32 size, s32 e, s32 f) {
+s32 sceDevctl(u8 *name, s32 b, s32 data, s32 size, s32 e, s32 f) {
     u8 *s = D_005BDA80;
     s32 sp[8];
     s32 res[4];
     s32 sema;
     s32 v;
     u32 i;
-    ((s32 (*)(s32))func_0034CDD0)(0x17);
-    if (D_00478530 == 0) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0x17);
+    if (D_00478530 == 0) sceFsInit();
     for (i = 0; (s32)i < 0x400 && (((s8 *)(s + i))[0xC] = name[i]) != 0; i++) {
     }
     if (i == 0x400) s[0x40B] = 0;
@@ -3813,14 +3813,14 @@ s32 func_0034F918(u8 *name, s32 b, s32 data, s32 size, s32 e, s32 f) {
     *(s32 *)(s + 8) = 4;
     ((Req_0034F918 *)s)->x814 = e;
     *(s32 *)s = sema;
-    func_0034B858(D_005BDA80, 0x81C);
-    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))func_0034C148)(D_005BED40, 0x17, 0, D_005BDA80, 0x81C, D_005BE6C0, 4, 0, 0) < 0) {
+    sceSifWriteBackDCache(D_005BDA80, 0x81C);
+    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))sceSifCallRpc)(D_005BED40, 0x17, 0, D_005BDA80, 0x81C, D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -11;
@@ -3830,15 +3830,15 @@ s32 func_0034F918(u8 *name, s32 b, s32 data, s32 size, s32 e, s32 f) {
     return res[0];
 }
 
-s32 func_0034FB48(s8 *a, s8 *b) {
+s32 sceSymlink(s8 *a, s8 *b) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
     s32 sema;
     s32 v;
     s32 i;
-    ((s32 (*)(s32))func_0034CDD0)(0x11);
-    if (D_00478530 == 0) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0x11);
+    if (D_00478530 == 0) sceFsInit();
     for (i = 0; i < 0x400 && (((s8 *)(s + i))[0xC] = a[i]) != 0; i++) {
     }
     if (i == 0x400) s[0x40B] = 0;
@@ -3852,13 +3852,13 @@ s32 func_0034FB48(s8 *a, s8 *b) {
     *(s32 **)(s + 4) = res;
     *(s32 *)s = sema;
     *(s32 *)(s + 8) = 4;
-    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))func_0034C148)(D_005BED40, 0x18, 0, D_005BDA80, 0x80C, D_005BE6C0, 4, 0, 0) < 0) {
+    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))sceSifCallRpc)(D_005BED40, 0x18, 0, D_005BDA80, 0x80C, D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -11;
@@ -3868,22 +3868,22 @@ s32 func_0034FB48(s8 *a, s8 *b) {
     return res[0];
 }
 
-s32 func_0034FD28(s8 *name, void *buf, u32 size) {
+s32 sceReadlink(s8 *name, void *buf, u32 size) {
     u8 *s = D_005BDA80;
     s32 sp[6];
     s32 res[4];
     s32 sema;
     s32 v;
     s32 i;
-    ((s32 (*)(s32))func_0034CDD0)(0x11);
-    if (D_00478530 == 0) func_0034CED0();
+    ((s32 (*)(s32))fileio_wait_sema_0034CDD0)(0x11);
+    if (D_00478530 == 0) sceFsInit();
     for (i = 0; i < 0x400 && (((s8 *)(s + i))[0x14] = name[i]) != 0; i++) {
     }
     if (i == 0x400) s[0x413] = 0;
     if (size >= 0x400) size = 0x3FF;
     *(void **)(s + 0x10) = buf;
     *(s32 *)(s + 0xC) = size;
-    func_0034B858(buf, size);
+    sceSifWriteBackDCache(buf, size);
     sp[1] = 1;
     sp[2] = 0;
     sp[5] = 0;
@@ -3891,13 +3891,13 @@ s32 func_0034FD28(s8 *name, void *buf, u32 size) {
     *(s32 **)(s + 4) = res;
     *(s32 *)s = sema;
     *(s32 *)(s + 8) = 4;
-    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))func_0034C148)(D_005BED40, 0x19, 0, D_005BDA80, 0x80C, D_005BE6C0, 4, 0, 0) < 0) {
+    if (((s32 (*)(u8 *, s32, s32, u8 *, s32, u8 *, s32, s32, s32))sceSifCallRpc)(D_005BED40, 0x19, 0, D_005BDA80, 0x80C, D_005BE6C0, 4, 0, 0) < 0) {
         DeleteSema(sema);
-        func_0034CE00();
+        fileio_signal_sema_0034CE00();
         return -11;
     }
     v = *(s32 *)((u32)D_005BE6C0 | 0x20000000);
-    func_0034CE00();
+    fileio_signal_sema_0034CE00();
     if (v == 0) {
         DeleteSema(sema);
         return -11;
@@ -3907,13 +3907,13 @@ s32 func_0034FD28(s8 *name, void *buf, u32 size) {
     return res[0];
 }
 
-s32 func_0034BF78(u8 *cd, s32 req, u32 mode);
+s32 sceSifBindRpc(u8 *cd, s32 req, u32 mode);
 
 
-s32 func_0034FEF0(void) {
+s32 sceSifInitIopHeap(void) {
     s32 i;
     while (1) {
-        if (func_0034BF78(D_005BEE00, 0x80000003, 0) < 0) return -1;
+        if (sceSifBindRpc(D_005BEE00, 0x80000003, 0) < 0) return -1;
         if (*(s32 *)(D_005BEE00 + 0x24) != 0) { D_00478544 = 0; break; }
         i = 0x100000;
         do {
@@ -3923,37 +3923,37 @@ s32 func_0034FEF0(void) {
     return 0;
 }
 
-s32 func_0034FF78(s32 a) {
+s32 sceSifAllocIopHeap(s32 a) {
     if (D_00478544 < 0) return 0;
     *(s32 *)D_005BEE80 = a;
-    if (func_0034C148(D_005BEE00, 1, 0, D_005BEE80, 4, (s32)D_005BEE40, 4, 0, 0) < 0) return 0;
+    if (sceSifCallRpc(D_005BEE00, 1, 0, D_005BEE80, 4, (s32)D_005BEE40, 4, 0, 0) < 0) return 0;
     return *(s32 *)D_005BEE40;
 }
 
-s32 func_0034FFE8(s32 a, s32 b, s32 c) {
+s32 sceSifAllocSysMemory(s32 a, s32 b, s32 c) {
     if (D_00478544 < 0) return 0;
     ((s32 *)D_005BEE80)[0] = b;
     ((s32 *)D_005BEE80)[1] = a;
     ((s32 *)D_005BEE80)[2] = c;
-    if (func_0034C148(D_005BEE00, 4, 0, D_005BEE80, 0xC, (s32)D_005BEE40, 4, 0, 0) < 0) return 0;
+    if (sceSifCallRpc(D_005BEE00, 4, 0, D_005BEE80, 0xC, (s32)D_005BEE40, 4, 0, 0) < 0) return 0;
     return *(s32 *)D_005BEE40;
 }
 
-s32 func_00350068(s32 a) {
+s32 sifheap_free_rpc2_00350068(s32 a) {
     if (D_00478544 < 0) return 0;
     *(s32 *)D_005BEE80 = a;
-    if (func_0034C148(D_005BEE00, 2, 0, D_005BEE80, 4, (s32)D_005BEE40, 4, 0, 0) < 0) return -1;
+    if (sceSifCallRpc(D_005BEE00, 2, 0, D_005BEE80, 4, (s32)D_005BEE40, 4, 0, 0) < 0) return -1;
     return *(s32 *)D_005BEE40;
 }
 
-s32 func_003500E0(s32 arg0) {
-    s32 r = func_00350068(arg0);
+s32 sifheap_free_wrapper_003500E0(s32 arg0) {
+    s32 r = sifheap_free_rpc2_00350068(arg0);
     return r;
 }
 
 typedef struct { s32 flags; char name[0xFC]; } OpenPkt_00350100;
 
-s32 func_00350100(char *path, s32 flags) {
+s32 sceSifLoadIopHeap(char *path, s32 flags) {
     s32 i;
 
     if (D_00478544 < 0) return 0;
@@ -3966,21 +3966,21 @@ s32 func_00350100(char *path, s32 flags) {
     }
     ((OpenPkt_00350100 *)D_005BEEC0)->flags = flags;
     ((OpenPkt_00350100 *)D_005BEEC0)->name[0xFB] = 0;
-    if (func_0034C148(D_005BEE00, 3, 0, D_005BEEC0, i + 5, (s32)D_005BEE40, 4, 0, 0) < 0) return -1;
+    if (sceSifCallRpc(D_005BEE00, 3, 0, D_005BEEC0, i + 5, (s32)D_005BEE40, 4, 0, 0) < 0) return -1;
     return *(s32 *)D_005BEE40;
 }
 
 typedef struct { u8 b[4]; } B4_003501F0;
 
-s32 func_003501F0(void) {
+s32 _lf_bind(void) {
     s32 i;
 
     if (D_00478548 < 0) {
         while (1) {
-            if (func_0034BF78(D_005BF1C0, 0x80000006, 0) < 0) return -1;
+            if (sceSifBindRpc(D_005BF1C0, 0x80000006, 0) < 0) return -1;
             if (*(s32 *)(D_005BF1C0 + 0x24) != 0) {
                 D_00478548 = 0;
-                if (func_0034C148(D_005BF1C0, 0xFF, 0, 0, 0, (s32)D_005BEFC0, 4, 0, 0) < 0) return 0xFFFEFFFF;
+                if (sceSifCallRpc(D_005BF1C0, 0xFF, 0, 0, 0, (s32)D_005BEFC0, 4, 0, 0) < 0) return 0xFFFEFFFF;
                 *(B4_003501F0 *)D_005BF1E8 = *(B4_003501F0 *)D_005BEFC0;
                 return 0;
             }
@@ -3992,40 +3992,40 @@ s32 func_003501F0(void) {
     return 0;
 }
 
-s32 func_003502F0(void) {
+s32 _lf_version_mismatch_003502F0(void) {
     u8 *b = D_00477CE4;
     u8 *a = D_005BF1E8;
     s32 r = 0;
-    if (func_0033E998(a, b, 4) && func_0033E998(a, D_0047854C, 4)) r = func_0033E998(b, D_0047854C, 4) != 0;
+    if (memcmp(a, b, 4) && memcmp(a, D_0047854C, 4)) r = memcmp(b, D_0047854C, 4) != 0;
     return r;
 }
 
-s32 func_00350380(void) {
+s32 sceSifLoadFileReset(void) {
     D_00478548 = -1;
-    func_0033EBE0((s32)D_005BF1E8, 0, 4);
+    memset_lib((s32)D_005BF1E8, 0, 4);
     return 0;
 }
 
 typedef struct { u8 b[0xFC]; } BFC_003503B8;
 typedef struct { s32 x0; s32 x4; u8 pad8[0xFC]; u8 data[0xFC]; } PK_003503B8;
 
-s32 func_003503B8(s32 a, s32 n, s32 data, void *out) {
+s32 _sceSifLoadModuleBuffer(s32 a, s32 n, s32 data, void *out) {
 
-    if (func_003501F0() < 0) return 0xFFFF0000;
-    if (func_003502F0()) return 0xFFFEFFFC;
+    if (_lf_bind() < 0) return 0xFFFF0000;
+    if (_lf_version_mismatch_003502F0()) return 0xFFFEFFFC;
     ((PK_003503B8 *)D_005BEFC0)->x0 = a;
     if (data != 0) {
         if (n > 0xFC) {
             *(BFC_003503B8 *)((PK_003503B8 *)D_005BEFC0)->data = *(BFC_003503B8 *)data;
             ((PK_003503B8 *)D_005BEFC0)->x4 = 0xFC;
         } else {
-            func_0033EA2C((s32)((PK_003503B8 *)D_005BEFC0)->data, (u8 *)data, n);
+            memcpy_lib((s32)((PK_003503B8 *)D_005BEFC0)->data, (u8 *)data, n);
             ((PK_003503B8 *)D_005BEFC0)->x4 = n;
         }
     } else {
         ((PK_003503B8 *)D_005BEFC0)->x4 = 0;
     }
-    if (func_0034C148(D_005BF1C0, 6, 0, D_005BEFC0, 0x200, (s32)D_005BEFC0, 8, 0, 0) < 0) return 0xFFFEFFFF;
+    if (sceSifCallRpc(D_005BF1C0, 6, 0, D_005BEFC0, 0x200, (s32)D_005BEFC0, 8, 0, 0) < 0) return 0xFFFEFFFF;
     {
         s32 len = ((PK_003503B8 *)D_005BEFC0)->x4;
         s32 r = ((PK_003503B8 *)D_005BEFC0)->x0;
@@ -4038,23 +4038,23 @@ s32 func_003503B8(s32 a, s32 n, s32 data, void *out) {
 typedef struct { u8 b[0xFC]; } BFC_003505C0;
 typedef struct { s32 x0; s32 x4; u8 pad8[0xFC]; u8 data[0xFC]; } PK_003505C0;
 
-s32 func_003505C0(s32 a, s32 n, s32 data, void *out) {
+s32 sceSifStopModule(s32 a, s32 n, s32 data, void *out) {
 
-    if (func_003501F0() < 0) return 0xFFFF0000;
-    if (func_003502F0()) return 0xFFFEFFFC;
+    if (_lf_bind() < 0) return 0xFFFF0000;
+    if (_lf_version_mismatch_003502F0()) return 0xFFFEFFFC;
     ((PK_003505C0 *)D_005BEFC0)->x0 = a;
     if (data != 0) {
         if (n > 0xFC) {
             *(BFC_003505C0 *)((PK_003505C0 *)D_005BEFC0)->data = *(BFC_003505C0 *)data;
             ((PK_003505C0 *)D_005BEFC0)->x4 = 0xFC;
         } else {
-            func_0033EA2C((s32)((PK_003505C0 *)D_005BEFC0)->data, (u8 *)data, n);
+            memcpy_lib((s32)((PK_003505C0 *)D_005BEFC0)->data, (u8 *)data, n);
             ((PK_003505C0 *)D_005BEFC0)->x4 = n;
         }
     } else {
         ((PK_003505C0 *)D_005BEFC0)->x4 = 0;
     }
-    if (func_0034C148(D_005BF1C0, 7, 0, D_005BEFC0, 0x200, (s32)D_005BEFC0, 8, 0, 0) < 0) return 0xFFFEFFFF;
+    if (sceSifCallRpc(D_005BF1C0, 7, 0, D_005BEFC0, 0x200, (s32)D_005BEFC0, 8, 0, 0) < 0) return 0xFFFEFFFF;
     {
         s32 len = ((PK_003505C0 *)D_005BEFC0)->x4;
         s32 r = ((PK_003505C0 *)D_005BEFC0)->x0;
@@ -4064,54 +4064,54 @@ s32 func_003505C0(s32 a, s32 n, s32 data, void *out) {
     }
 }
 
-s32 func_003507C8(s32 a) {
-    if (func_003501F0() < 0) return 0xFFFF0000;
-    if (func_003502F0()) return 0xFFFEFFFC;
+s32 sceSifUnloadModule(s32 a) {
+    if (_lf_bind() < 0) return 0xFFFF0000;
+    if (_lf_version_mismatch_003502F0()) return 0xFFFEFFFC;
     *(s32 *)D_005BEFC0 = a;
-    if (func_0034C148(D_005BF1C0, 8, 0, D_005BEFC0, 4, (s32)D_005BEFC0, 4, 0, 0) < 0) return 0xFFFEFFFF;
+    if (sceSifCallRpc(D_005BF1C0, 8, 0, D_005BEFC0, 4, (s32)D_005BEFC0, 4, 0, 0) < 0) return 0xFFFEFFFF;
     return *(s32 *)D_005BEFC0;
 }
 
 typedef struct { s32 x0; s32 x4; u8 name[0xFC]; } PK_00350858;
 
-s32 func_00350858(s32 path) {
-    if (func_003501F0() < 0) return 0xFFFF0000;
-    if (func_003502F0()) return 0xFFFEFFFC;
-    ((u8 *(*)(u8 *, u8 *, s32))func_00340B10)(D_005BEFC8, (u8 *)path, 0xFC);
+s32 sceSifSearchModuleByName(s32 path) {
+    if (_lf_bind() < 0) return 0xFFFF0000;
+    if (_lf_version_mismatch_003502F0()) return 0xFFFEFFFC;
+    ((u8 *(*)(u8 *, u8 *, s32))strncpy)(D_005BEFC8, (u8 *)path, 0xFC);
     ((PK_00350858 *)(D_005BEFC8 - 8))->name[0xFB] = 0;
-    if (func_0034C148(D_005BF1C0, 9, 0, D_005BEFC8 - 8, 0x200, (s32)(D_005BEFC8 - 8), 4, 0, 0) < 0) return 0xFFFEFFFF;
+    if (sceSifCallRpc(D_005BF1C0, 9, 0, D_005BEFC8 - 8, 0x200, (s32)(D_005BEFC8 - 8), 4, 0, 0) < 0) return 0xFFFEFFFF;
     return *(s32 *)(D_005BEFC8 - 8);
 }
 
-s32 func_003508F8(s32 a) {
-    if (func_003501F0() < 0) return 0xFFFF0000;
-    if (func_003502F0()) return 0xFFFEFFFC;
+s32 sceSifSearchModuleByAddress(s32 a) {
+    if (_lf_bind() < 0) return 0xFFFF0000;
+    if (_lf_version_mismatch_003502F0()) return 0xFFFEFFFC;
     *(s32 *)D_005BEFC0 = a;
-    if (func_0034C148(D_005BF1C0, 0xA, 0, D_005BEFC0, 4, (s32)D_005BEFC0, 4, 0, 0) < 0) return 0xFFFEFFFF;
+    if (sceSifCallRpc(D_005BF1C0, 0xA, 0, D_005BEFC0, 4, (s32)D_005BEFC0, 4, 0, 0) < 0) return 0xFFFEFFFF;
     return *(s32 *)D_005BEFC0;
 }
 
-s32 func_00350988(s32 arg0, s32 arg1, s32 arg2) {
+s32 sceSifLoadModuleBuffer(s32 arg0, s32 arg1, s32 arg2) {
     u8 buf[16];
-    s32 r = func_003503B8(arg0, arg1, arg2, buf);
+    s32 r = _sceSifLoadModuleBuffer(arg0, arg1, arg2, buf);
     return r;
 }
 
-s32 func_003509A8(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
-    s32 r = func_003503B8(arg0, arg1, arg2, arg3);
+s32 sceSifLoadStartModuleBuffer(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    s32 r = _sceSifLoadModuleBuffer(arg0, arg1, arg2, arg3);
     return r;
 }
 
 typedef struct { u8 b[0xFC]; } BFC_003509C8;
 
-s32 func_003509C8(s32 a, s32 n, s32 data, s32 out, s32 cmd) {
+s32 _sceSifLoadModule(s32 a, s32 n, s32 data, s32 out, s32 cmd) {
     u8 *q;
     u8 *p;
 
-    if (func_003501F0() < 0) return 0xFFFF0000;
-    if (func_003502F0()) return 0xFFFEFFFC;
+    if (_lf_bind() < 0) return 0xFFFF0000;
+    if (_lf_version_mismatch_003502F0()) return 0xFFFEFFFC;
     q = D_005BEFC8;
-    func_00340B10(q, a, 0xFC);
+    strncpy(q, a, 0xFC);
     p = q - 8;
     p[0x103] = 0;
     if (data != 0) {
@@ -4119,14 +4119,14 @@ s32 func_003509C8(s32 a, s32 n, s32 data, s32 out, s32 cmd) {
             *(BFC_003509C8 *)(q + 0xFC) = *(BFC_003509C8 *)data;
             *(s32 *)D_005BEFC0 = 0xFC;
         } else {
-            func_0033EA2C((s32)(q + 0xFC), (u8 *)data, n);
+            memcpy_lib((s32)(q + 0xFC), (u8 *)data, n);
             *(s32 *)(q - 8) = n;
         }
     } else {
         p[0x104] = 0;
         *(s32 *)(q - 8) = 0;
     }
-    if (func_0034C148(D_005BF1C0, cmd, 0, D_005BEFC0, 0x200, (s32)D_005BEFC0, 8, 0, 0) < 0) return 0xFFFEFFFF;
+    if (sceSifCallRpc(D_005BF1C0, cmd, 0, D_005BEFC0, 0x200, (s32)D_005BEFC0, 8, 0, 0) < 0) return 0xFFFEFFFF;
     {
         s32 len = *(s32 *)(D_005BEFC0 + 4);
         s32 r = *(s32 *)D_005BEFC0;
@@ -4136,30 +4136,30 @@ s32 func_003509C8(s32 a, s32 n, s32 data, s32 out, s32 cmd) {
     }
 }
 
-s32 func_00350BF0(s32 arg0, s32 arg1, s32 arg2) {
+s32 sceSifLoadModule(s32 arg0, s32 arg1, s32 arg2) {
     s32 buf[4];
-    s32 r = func_003509C8(arg0, arg1, arg2, (s32)buf, 0);
+    s32 r = _sceSifLoadModule(arg0, arg1, arg2, (s32)buf, 0);
     return r;
 }
 
-s32 func_00350C10(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 r = func_003509C8(arg0, arg1, arg2, arg3, 0);
+s32 sceSifLoadStartModule(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 r = _sceSifLoadModule(arg0, arg1, arg2, arg3, 0);
     return r;
 }
 
-s32 func_00350C30(s32 a, s32 b, s32 c, s32 d) {
+s32 _sceSifLoadElfPart(s32 a, s32 b, s32 c, s32 d) {
     u8 *q;
     u8 *p;
     s32 r;
-    if (func_003501F0() < 0) return 0xFFFF0000;
-    if (func_003502F0() != 0) return 0xFFFEFFFC;
+    if (_lf_bind() < 0) return 0xFFFF0000;
+    if (_lf_version_mismatch_003502F0() != 0) return 0xFFFEFFFC;
     q = D_005BEFC8;
     p = q - 8;
-    func_00340B10(q, a, 0xFC);
+    strncpy(q, a, 0xFC);
     p[0x103] = 0;
-    func_00340B10(q + 0xFC, b, 0xFC);
+    strncpy(q + 0xFC, b, 0xFC);
     p[0x1FF] = 0;
-    if (func_0034C148(D_005BF1C0, d, 0, p, 0x200, (s32)p, 0x10, 0, 0) < 0) return 0xFFFEFFFF;
+    if (sceSifCallRpc(D_005BF1C0, d, 0, p, 0x200, (s32)p, 0x10, 0, 0) < 0) return 0xFFFEFFFF;
     r = *(s32 *)(q - 8);
     if (r == 0) return 0xFFFEFFFD;
     ((s32 *)c)[0] = r;
@@ -4167,22 +4167,22 @@ s32 func_00350C30(s32 a, s32 b, s32 c, s32 d) {
     return 0;
 }
 
-s32 func_00350D38(s32 arg0, s32 arg1, s32 arg2) {
-    s32 r = func_00350C30(arg0, arg1, arg2, 1);
+s32 sceSifLoadElfPart(s32 arg0, s32 arg1, s32 arg2) {
+    s32 r = _sceSifLoadElfPart(arg0, arg1, arg2, 1);
     return r;
 }
 
-s32 func_00350D58(s32 arg0, s32 arg1) {
-    s32 r = func_00350C30(arg0, (s32)D_00490538, arg1, 1);
+s32 sceSifLoadElf(s32 arg0, s32 arg1) {
+    s32 r = _sceSifLoadElfPart(arg0, (s32)D_00490538, arg1, 1);
     return r;
 }
 
-s32 func_00350D80(s32 a, void *out, u32 type) {
-    if (func_003501F0() < 0) return 0xFFFF0000;
+s32 sceSifGetIopAddr(s32 a, void *out, u32 type) {
+    if (_lf_bind() < 0) return 0xFFFF0000;
     if (type >= 3) return 0xFFFEFFFE;
     *(s32 *)D_005BEFC0 = a;
     *(s32 *)(D_005BEFC0 + 4) = type;
-    if (func_0034C148(D_005BF1C0, 3, 0, D_005BEFC0, 0x20, (s32)D_005BEFC0, 0x20, 0, 0) < 0) return 0xFFFEFFFF;
+    if (sceSifCallRpc(D_005BF1C0, 3, 0, D_005BEFC0, 0x20, (s32)D_005BEFC0, 0x20, 0, 0) < 0) return 0xFFFEFFFF;
     if (type == 0) *(u8 *)out = *(u8 *)D_005BEFC0;
     else if (type == 1) *(u16 *)out = *(u16 *)D_005BEFC0;
     else if (type == 2) *(s32 *)out = *(s32 *)D_005BEFC0;
@@ -4192,8 +4192,8 @@ s32 func_00350D80(s32 a, void *out, u32 type) {
 
 typedef struct { s32 x0; s32 x4; u8 data[4]; } PK_00350E70;
 
-s32 func_00350E70(s32 a, void *src, s32 type) {
-    if (func_003501F0() < 0) return 0xFFFF0000;
+s32 sceSifSetIopAddr(s32 a, void *src, s32 type) {
+    if (_lf_bind() < 0) return 0xFFFF0000;
     ((PK_00350E70 *)D_005BEFC0)->x0 = a;
     ((PK_00350E70 *)D_005BEFC0)->x4 = type;
     if (type == 0) {
@@ -4205,7 +4205,7 @@ s32 func_00350E70(s32 a, void *src, s32 type) {
     } else {
         return 0xFFFEFFFE;
     }
-    if (func_0034C148(D_005BF1C0, 2, 0, D_005BEFC0, 0x20, (s32)D_005BEFC0, 0x10, 0, 0) < 0) return 0xFFFEFFFF;
+    if (sceSifCallRpc(D_005BF1C0, 2, 0, D_005BEFC0, 0x20, (s32)D_005BEFC0, 0x10, 0, 0) < 0) return 0xFFFEFFFF;
     return 0;
 }
 
@@ -4226,7 +4226,7 @@ s32 sceSifStopDma();
 s32 sceSifGetReg(u32);
 s32 sceSifSetReg(u32, s32);
 
-s32 func_00350F50(char *arg, s32 mode) {
+s32 sceSifResetIop(char *arg, s32 mode) {
     SifDma dma;
     s32 iop;
     s32 i;
@@ -4246,7 +4246,7 @@ s32 func_00350F50(char *arg, s32 mode) {
     dma.dest = iop;
     dma.size = sizeof(Reset_00350F50);
     dma.attr = 0x44;
-    func_0034B858(&D_005BF200, sizeof(Reset_00350F50));
+    sceSifWriteBackDCache(&D_005BF200, sizeof(Reset_00350F50));
     sceSifSetReg(4, 0x40000);
     if (sceSifSetDma(&dma, 1)) {
         sceSifSetReg(4, 0x10000);
@@ -4259,22 +4259,22 @@ s32 func_00350F50(char *arg, s32 mode) {
 }
 
 s32 sceSifGetReg(u32);
-s32 func_00351090(void) {
+s32 sceSifIsAliveIop(void) {
     u32 r = sceSifGetReg(4) & 0x10000;
     return r > 0;
 }
 
-s32 func_003510B8(void) {
-    if (sceSifGetReg(4) & 0x40000) { func_003494D0();
+s32 sceSifSyncIop(void) {
+    if (sceSifGetReg(4) & 0x40000) { tty_reset_flag_003494D0();
     return 1;
     } return 0;
 }
 
 extern char D_00490540[];
 extern char D_00490550[];
-s32 func_00350F50(char *arg, s32 mode);
+s32 sceSifResetIop(char *arg, s32 mode);
 
-s32 func_003510F0(u8 *a) {
+s32 sceSifRebootIop(u8 *a) {
     char buf[0x50];
     char *img = (char *)a;
     char *s;
@@ -4287,11 +4287,11 @@ s32 func_003510F0(u8 *a) {
     }
     n = (long)p - (long)(img - 11);
     if ((u32)n > 0x50) {
-        func_0033ED50(D_00490550, img);
+        printf(D_00490550, img);
         return 0;
     }
-    func_0034B908(0);
-    func_0034BAA8();
+    sceSifInitRpc(0);
+    sceSifExitRpc();
     d = buf;
     while (*s != 0) {
         *d++ = *s++;
@@ -4300,10 +4300,10 @@ s32 func_003510F0(u8 *a) {
         *d++ = *img++;
     }
     *d = 0;
-    return func_00350F50(buf, 0);
+    return sceSifResetIop(buf, 0);
 }
 
-s32 func_00351200(void) {
+s32 DIntr(void) {
     s32 stat;
     s32 ret;
 
@@ -4320,7 +4320,7 @@ s32 func_00351200(void) {
     return ret;
 }
 
-s32 func_00351248(void) {
+s32 EIntr(void) {
     s32 stat;
 
     __asm__ volatile("mfc0 %0, $12" : "=r"(stat));
@@ -4329,7 +4329,7 @@ s32 func_00351248(void) {
     return stat != 0;
 }
 
-void func_00351260(void) {
+void kernel_lock_sema_init_00351260(void) {
     s32 a[8], b[8];
     a[1] = 1;
     a[2] = 1;
@@ -4339,20 +4339,20 @@ void func_00351260(void) {
     D_00478554 = CreateSema(b);
 }
 
-void func_003512A8(void) {
-    func_00351260();
-    func_00349D10();
-    func_00349EC0();
+void _InitSys(void) {
+    kernel_lock_sema_init_00351260();
+    kernel_patch_install_00349D10();
+    InitThread();
 }
 
-s64 func_003512D0(double a) {
-    if (((s32 (*)(double, double))func_00338BD0)(a, 0.0) < 0)
-        return -func_00351330(((double (*)(double, double))func_00338640)(0.0, a));
-    return func_00351330(a);
+s64 __fixdfdi(double a) {
+    if (((s32 (*)(double, double))dpcmp)(a, 0.0) < 0)
+        return -__fixunsdfdi(((double (*)(double, double))dpsub)(0.0, a));
+    return __fixunsdfdi(a);
 }
 __asm__(".balign 16");
 
-u64 func_00351330(double a) {
+u64 __fixunsdfdi(double a) {
     double b;
     u64 v;
     if (a < 0) return 0;

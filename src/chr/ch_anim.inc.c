@@ -1,5 +1,5 @@
 
-void func_0011D2D0(s32 arg0) {
+void pad_set_controlled_chr_0011D2D0(s32 arg0) {
     D_0049A2E8 = arg0;
     D_0049A2EC = 0;
     D_0049A2F0 = 0;
@@ -7,37 +7,37 @@ void func_0011D2D0(s32 arg0) {
     D_0049A2F8 = 0;
 }
 
-s32 func_0011D300(void) {
+s32 pad_get_controlled_chr_0011D300(void) {
     return D_0049A2E8;
 }
 
-s32 func_0011D310(f32 *o) {
+s32 pad_get_controlled_chr_position_0011D310(f32 *o) {
     f32 b[4];
     if (!D_0049A2E8) return 1;
-    func_00117068(D_0049A2E8, &b[0], &b[1], &b[2]);
+    chr_get_position_00117068(D_0049A2E8, &b[0], &b[1], &b[2]);
     o[0] = b[0];
     o[1] = b[1];
     o[2] = b[2];
     return 0;
 }
 
-void func_0011D370(void) {
+void pad_toggle_flag_00354728_0011D370(void) {
     D_00354728 = (D_00354728 + 1) & 1;
 }
 
-s32 func_0011D388(void) {
+s32 pad_get_flag_00354728_0011D388(void) {
     return D_00354728;
 }
 
-void func_0011D398(s32 arg0) {
+void pad_set_flag_0035472C_bit0_0011D398(s32 arg0) {
     D_0035472C = (s8)(D_0035472C & 0xFE) | (arg0 != 0);
 }
 
-s32 func_0011D3C0(void) {
+s32 pad_get_flag_0035472C_bit0_0011D3C0(void) {
     return D_0035472C & 1;
 }
 
-void func_0011D3D0(s32 a) {
+void pad_set_flag_0035472C_bit1_0011D3D0(s32 a) {
     s32 v = (s8)(D_0035472C & 0xFD);
     s32 w = v | 2;
     if (!a) w = v;
@@ -45,69 +45,69 @@ void func_0011D3D0(s32 a) {
 }
 __asm__(".balign 8");
 
-s32 func_0011D3F8(void) {
+s32 pad_get_flag_0035472C_bit1_0011D3F8(void) {
     return (D_0035472C >> 1) & 1;
 }
 
-void func_0011D410(void) {
+void sys_toggle_flag_00354730_0011D410(void) {
     D_00354730 = (D_00354730 + 1) & 1;
     if (D_00473A54) { if (D_00354730) func_203E658(0);
     else func_203E658(1);
     };
 }
 
-s32 func_0011D450(void) {
+s32 sys_get_flag_0049A318_0011D450(void) {
     return D_0049A318;
 }
 
-void func_0011D460(s32 arg0) {
+void sys_set_flag_0049A318_0011D460(s32 arg0) {
     D_0049A318 = arg0 & 1;
 }
 
-void func_0011D470(s32 arg0) {
+void sys_set_step_value_0049A31A_0011D470(s32 arg0) {
     D_0049A31A = arg0;
 }
 
-s32 func_0011D480(void) {
+s32 sys_get_frame_step_setting_0011D480(void) {
     return D_00354734;
 }
 
-void func_0011D490(s32 arg0) {
+void sys_set_frame_step_setting_0011D490(s32 arg0) {
     if (arg0 >= 100) arg0 = 99;
     if (arg0 < 0) arg0 = 0;
     D_00354734 = arg0;
 }
 
-s32 func_0011D4B8(void) {
+s32 sys_get_flag_0049A31B_0011D4B8(void) {
     return D_0049A31B;
 }
 
-s32 func_0011D4C8(void) {
-    s32 x = func_0011D4B8();
+s32 sys_get_frame_step_count_0011D4C8(void) {
+    s32 x = sys_get_flag_0049A31B_0011D4B8();
     return (*(s8 *)&D_0049A319 ? D_0049A31A : D_00354734) | x;
 }
 
-s32 func_0011D510(void) {
+s32 pad_get_value_0035474C_0011D510(void) {
     return D_0035474C;
 }
 
-void func_0011D520(void) {
+void pad_read_update_0011D520(void) {
     s32 cur;
     s32 old;
-    D_0035473C = func_00313D08(0, 0, 0);
-    D_00354744 = func_00313DD8(0, 0, 0, 0);
-    D_00354745 = func_00313DD8(0, 0, 1, 0);
-    D_00354746 = func_00313DD8(0, 0, 2, 0);
-    D_00354747 = func_00313DD8(0, 0, 3, 0);
+    D_0035473C = ffx_pad_get_sample_u16_4_00313D08(0, 0, 0);
+    D_00354744 = ffx_pad_get_sample_byte_00313DD8(0, 0, 0, 0);
+    D_00354745 = ffx_pad_get_sample_byte_00313DD8(0, 0, 1, 0);
+    D_00354746 = ffx_pad_get_sample_byte_00313DD8(0, 0, 2, 0);
+    D_00354747 = ffx_pad_get_sample_byte_00313DD8(0, 0, 3, 0);
     cur = D_0035473C;
     old = D_00354748;
     D_00354748 = cur;
     D_00354740 = (cur ^ old) & cur;
-    ((s32 (*)(void))func_00123998)();
+    ((s32 (*)(void))camera_pad_rotate_00123998)();
     D_0049A31B = 0;
     D_0035474C = 0;
     if (!D_00473A54) return;
-    if (func_0011D450()) return;
+    if (sys_get_flag_0049A318_0011D450()) return;
     if (D_0035473C & 1) D_0049A319 = 1;
     else D_0049A319 = 0;
     if (D_0035473C & 8) { if (!(D_0035473C & 4)) goto fin;
@@ -119,7 +119,7 @@ void func_0011D520(void) {
     };
 }
 
-void func_0011D6E0(s32 a, f32 x) {
+void chr_set_move_parameter_0011D6E0(s32 a, f32 x) {
     switch (a) { case 1: D_0049A320 = x;
     break;
     case 2: D_0049A324 = x;
@@ -131,7 +131,7 @@ void func_0011D6E0(s32 a, f32 x) {
     };
 }
 
-f32 func_0011D748(s32 i) {
+f32 chr_get_move_parameter_0011D748(s32 i) {
     switch (i) { case 1: return D_0049A320;
     case 2: return D_0049A324;
     case 0x12: return D_0049A328;
@@ -142,7 +142,7 @@ f32 func_0011D748(s32 i) {
 extern u8 D_0049A330;
 extern f32 D_0049A334;
 
-void func_0011D7C0(s32 arg0, f32 arg1) {
+void pad_set_camera_angle_offset_0011D7C0(s32 arg0, f32 arg1) {
     D_0049A330 = arg0;
     arg1 = arg1 * 3.141592f / 180.0f;
     while (3.141592f < arg1) {
@@ -154,21 +154,21 @@ void func_0011D7C0(s32 arg0, f32 arg1) {
     D_0049A334 = arg1;
 }
 
-void func_0011D860(void) {
-    D_0049A2FC = func_00123798();
+void pad_reset_camera_angle_0011D860(void) {
+    D_0049A2FC = camera_get_yaw_00123798();
     D_00354738 = 0;
 }
 
-void func_0011D890(s32 arg0) {
+void pad_set_move_enabled_value_0011D890(s32 arg0) {
     D_0049A338 = arg0;
 }
 
 extern f32 D_0049A308;
 
-void func_0011D8A0(f32 arg0) {
+void pad_set_camera_angle_relative_0011D8A0(f32 arg0) {
     f32 a;
     f32 *out;
-    D_0049A2FC = func_00123798();
+    D_0049A2FC = camera_get_yaw_00123798();
     out = (f32 *)&D_00354738;
     a = arg0 * 3.141592026f / 180.0f;
     while (3.141592026f < a) a -= 6.283184052f;
@@ -176,16 +176,16 @@ void func_0011D8A0(f32 arg0) {
     *out = D_0049A308 + a;
 }
 
-void func_0011D968(void) {
-    func_0011D2D0(0);
-    func_0011D890(1);
+void pad_reset_control_0011D968(void) {
+    pad_set_controlled_chr_0011D2D0(0);
+    pad_set_move_enabled_value_0011D890(1);
 }
 
-void func_0011D988(void) {
-    func_0011D968();
-    func_0011D6E0(1, 16.0f);
-    func_0011D6E0(2, 34.0f);
-    func_0011D6E0(0x12, 20.0f);
+void pad_init_control_0011D988(void) {
+    pad_reset_control_0011D968();
+    chr_set_move_parameter_0011D6E0(1, 16.0f);
+    chr_set_move_parameter_0011D6E0(2, 34.0f);
+    chr_set_move_parameter_0011D6E0(0x12, 20.0f);
 }
 
 extern s32 D_0049A300;
@@ -197,7 +197,7 @@ extern s32 D_0049A314;
 extern u8 D_0049A330;
 extern f32 D_0049A334;
 
-void func_0011D9D0(void) {
+void pad_update_chr_control_0011D9D0(void) {
     f32 fx = D_00354746;
     s32 y = D_00354747;
     u8 *p;
@@ -222,7 +222,7 @@ void func_0011D9D0(void) {
     flags = D_0035473C;
     p = (u8 *)D_0049A2E8;
     if (!p) return;
-    func_001179C8(p, 1);
+    chr_set_flag_1A8_bit42_001179C8(p, 1);
     dpad = flags & 0xF000;
     if (dpad) {
         if (flags & 0x1000) {
@@ -303,14 +303,14 @@ void func_0011D9D0(void) {
     }
     prev = D_0049A2FC; /* unused, but the original computes this address here */
     z = 0.0f;
-    D_0049A308 = ((f32 (*)(double))func_00338E78)(func_0032C430(((double (*)(f32))func_0033A1C8)(fx), ((double (*)(f32))func_0033A1C8)(fy)));
+    D_0049A308 = ((f32 (*)(double))dptofp)(atan2(((double (*)(f32))fptodp)(fx), ((double (*)(f32))fptodp)(fy)));
     three = 3;
     if (*(s8 *)&D_0035472C == three) {
-        D_0049A308 = ((f32 (*)(double))func_00338E78)(func_0032C430(((double (*)(f32))func_0033A1C8)(fx), ((double (*)(f32))func_0033A1C8)(fy)));
+        D_0049A308 = ((f32 (*)(double))dptofp)(atan2(((double (*)(f32))fptodp)(fx), ((double (*)(f32))fptodp)(fy)));
         D_0049A300 = dpad;
         if (flags & 0xF000) {
             if ((flags & 0xF000) != D_0049A304) {
-                D_0049A2FC = func_00123798();
+                D_0049A2FC = camera_get_yaw_00123798();
                 D_0049A304 = D_0049A300;
             }
         } else {
@@ -327,36 +327,36 @@ void func_0011D9D0(void) {
                 d = D_0049A308 - D_0049A30C;
                 if (!((d < 0.0f ? -d : d) > lim)) goto done;
             }
-            D_0049A2FC = func_00123798();
+            D_0049A2FC = camera_get_yaw_00123798();
             D_0049A30C = D_0049A308;
             if (moved) *(f32 *)&D_00354738 = 0.0f;
         }
     } else {
-        D_0049A2FC = func_00123798();
+        D_0049A2FC = camera_get_yaw_00123798();
         if (moved) *(f32 *)&D_00354738 = z;
     }
 done:
-    b = func_0011BDD0(p) == 1;
-    b |= func_0011BDD0(p) == 4;
+    b = chr_get_move_type_0011BDD0(p) == 1;
+    b |= chr_get_move_type_0011BDD0(p) == 4;
     if (moved) {
         f32 a;
         if (!b) {
-            if (func_0010A1A0(p) == 2) {
-                func_00117160(p, ((f32 (*)(s64))func_00338E78)(func_003386A8(((s64 (*)(f32))func_0033A1C8)(D_0049A328 * len), 0x3F70000000000000L)));
+            if (chr_get_byte_1A1_0010A1A0(p) == 2) {
+                chr_set_speed_00117160(p, ((f32 (*)(s64))dptofp)(dpmul(((s64 (*)(f32))fptodp)(D_0049A328 * len), 0x3F70000000000000L)));
             } else {
-                func_00117160(p, ((f32 (*)(s64))func_00338E78)(func_003386A8(((s64 (*)(f32))func_0033A1C8)(D_0049A324 * len), 0x3F70000000000000L)));
+                chr_set_speed_00117160(p, ((f32 (*)(s64))dptofp)(dpmul(((s64 (*)(f32))fptodp)(D_0049A324 * len), 0x3F70000000000000L)));
             }
         }
         a = D_0049A308 - *(f32 *)&D_00354738;
         a -= *(s8 *)&D_0049A330 ? D_0049A334 : D_0049A2FC;
-        if (!b) func_00117838(p, -a);
+        if (!b) chr_set_target_direction_00117838(p, -a);
     } else {
         *(f32 *)&D_00354738 = 0.0f;
-        if (!b) func_00117160(p, *(f32 *)&D_00354738);
+        if (!b) chr_set_speed_00117160(p, *(f32 *)&D_00354738);
     }
 }
 
-s32 func_0011E150(void *arg0) {
+s32 chr_get_motion_time_0011E150(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x76c);
 }
 
@@ -391,7 +391,7 @@ static inline s32 AngleLerp_0011E158(s16 *pa, s16 *pb, s32 frac) {
     }
 }
 
-void func_0011E158(u8 *obj, s32 data, s32 f1, s32 f2) {
+void chr_anim_apply_morph_data_0011E158(u8 *obj, s32 data, s32 f1, s32 f2) {
     u8 unused[0x80];
     s16 *anim = (s16 *)data;
     u8 *model;
@@ -497,7 +497,7 @@ typedef struct Chan_0011E610 {
     s16 unk18;
 } Chan_0011E610;
 
-void func_0011E610(u8 *p, s32 a) {
+void chr_anim_decode_channels_step_0011E610(u8 *p, s32 a) {
     Chan_0011E610 *ch;
     s32 i;
     s32 c;
@@ -541,9 +541,9 @@ typedef struct Chan_0011E6D8 {
     u16 unk1A;
 } Chan_0011E6D8;
 
-void func_0011E610(u8 *p, s32 a);
+void chr_anim_decode_channels_step_0011E610(u8 *p, s32 a);
 
-void func_0011E6D8(u8 *p) {
+void chr_anim_rewind_channels_0011E6D8(u8 *p) {
     Chan_0011E6D8 *ch;
 
     for (ch = *(Chan_0011E6D8 **)(p + 0x778); ch != 0; ch = ch->next) {
@@ -553,14 +553,14 @@ void func_0011E6D8(u8 *p) {
         ch->unk16 = 0;
         ch->unk14 = 0;
     }
-    func_0011E610(p, 1);
+    chr_anim_decode_channels_step_0011E610(p, 1);
     for (ch = *(Chan_0011E6D8 **)(p + 0x778); ch != 0; ch = ch->next) {
         ch->unk18 = ch->unk1A;
     }
     *(s32 *)(p + 0x808) = 1;
 }
 
-void func_0011E770(u8 *p, s32 off) {
+void chr_anim_relocate_channels_0011E770(u8 *p, s32 off) {
     if (*(s32 *)(p + 0x778)) {
         u8 *h;
         u8 *e;
@@ -606,9 +606,9 @@ typedef struct {
     s16 unk16;
 } Mot_0011E7C8;
 
-void func_0011E610(u8 *p, s32 a);
+void chr_anim_decode_channels_step_0011E610(u8 *p, s32 a);
 
-void func_0011E7C8(u8 *p, Mot_0011E7C8 *mot) {
+void chr_anim_setup_channels_0011E7C8(u8 *p, Mot_0011E7C8 *mot) {
     u64 *bits;
     u16 *data;
     Chan_0011E7C8 *ch;
@@ -672,7 +672,7 @@ void func_0011E7C8(u8 *p, Mot_0011E7C8 *mot) {
             ch++;
         }
         *(Chan_0011E7C8 **)(p + 0x778) = list;
-        func_0011E610(p, 1);
+        chr_anim_decode_channels_step_0011E610(p, 1);
         for (ch = *(Chan_0011E7C8 **)(p + 0x778); ch != 0; ch = ch->next) {
             ch->unk18 = ch->unk16;
         }
@@ -722,7 +722,7 @@ static inline s32 MotAngle_Step(s32 target, s32 cur, s32 n) {
     return cur;
 }
 
-void func_0011EA00(u8 *a, s32 n) {
+void chr_anim_interpolate_channels_0011EA00(u8 *a, s32 n) {
     MotChan *p;
     s32 i;
     s32 playing;
@@ -795,23 +795,23 @@ void func_0011EA00(u8 *a, s32 n) {
     }
 }
 
-void func_0011EE00(void *arg0, s32 arg1) {
+void chr_set_byte_752_0011EE00(void *arg0, s32 arg1) {
     *(s16 *)((u8 *)arg0 + 0x752) = arg1;
 }
 
-s32 func_0011EE08(u8 * a) {
+s32 chr_get_motion_field_750_0011EE08(u8 * a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
-    func_0012A130(1, D_0047A338, D_0047A340, 0x1D8, D_0047A358, ra);
-    } func_00105660((u8 *)a);
+    dbg_assert_printf_0012A130(1, D_0047A338, D_0047A340, 0x1D8, D_0047A358, ra);
+    } chr_history_record_00105660((u8 *)a);
     if (*(u16 *)(*(u8 **)((u8 *)a + 0x1DC) + 6) == 0) { s32 ra;
     SAVE_RA(ra);
-    func_0012A130(1, D_0047A378, D_0047A340, 0x1D8, 0, ra);
+    dbg_assert_printf_0012A130(1, D_0047A378, D_0047A340, 0x1D8, 0, ra);
     } return *(s16 *)((u8 *)a + 0x750);
 }
 
-s32 func_0011EEB8(void *arg0) {
+s32 chr_get_byte_762_0011EEB8(void *arg0) {
     return *(s8 *)((u8 *)arg0 + 0x762);
 }
 
@@ -832,7 +832,7 @@ typedef struct {
     u8 count;
 } Obj_0011EEC0;
 
-s32 func_0011EEC0(u8 *p) {
+s32 chr_anim_advance_time_0011EEC0(u8 *p) {
     Obj_0011EEC0 *a = (Obj_0011EEC0 *)p;
 
     if (a->time < 0) a->time = 0;
@@ -877,8 +877,8 @@ typedef struct Chan_0011EFC0 {
     s16 value;
 } Chan_0011EFC0;
 
-void func_0011E610(u8 *p, s32 a);
-void func_0011E6D8(u8 *p);
+void chr_anim_decode_channels_step_0011E610(u8 *p, s32 a);
+void chr_anim_rewind_channels_0011E6D8(u8 *p);
 
 static inline s32 Angle_Lerp_0011EFC0(s32 from, s32 to, s32 frac) {
     s32 d;
@@ -896,7 +896,7 @@ static inline s32 Angle_Lerp_0011EFC0(s32 from, s32 to, s32 frac) {
     return from + ((d * frac) >> 8);
 }
 
-void func_0011EFC0(u8 *p) {
+void chr_anim_decode_to_frame_0011EFC0(u8 *p) {
     s32 t;
     s32 frame;
     s32 end;
@@ -916,11 +916,11 @@ void func_0011EFC0(u8 *p) {
     }
     step = frame - *(s32 *)(p + 0x808);
     if (step < 0) {
-        func_0011E6D8(p);
+        chr_anim_rewind_channels_0011E6D8(p);
         step = frame - 1;
     }
     if (*(s32 *)(p + 0x808) < frame) {
-        func_0011E610(p, step);
+        chr_anim_decode_channels_step_0011E610(p, step);
         *(s32 *)(p + 0x808) += step;
     }
     D_0049A33C = *(s32 *)(p + 0x814);
@@ -961,14 +961,14 @@ typedef struct {
     u64 hi : 15;
 } BF_0011F1A0;
 
-void func_0011E7C8();
+void chr_anim_setup_channels_0011E7C8();
 
-s32 func_0011F1A0(u8 *a, s32 b, s32 c, s32 d, s32 e) {
+s32 chr_anim_start_0011F1A0(u8 *a, s32 b, s32 c, s32 d, s32 e) {
     S_0011F1A0 *s;
 
     *(s32 *)(a + 0x80C) = 0x1E00;
     s = (S_0011F1A0 *)(a + 0x738);
-    ((void (*)(u8 *, s32))func_0011E7C8)(a, b);
+    ((void (*)(u8 *, s32))chr_anim_setup_channels_0011E7C8)(a, b);
     s->xC = d;
     if (e < 0) e = *(s16 *)b << 8;
     s->x14 = e - d;
@@ -1001,7 +1001,7 @@ typedef struct {
 
 extern f32 D_0049A348;
 
-void func_0011F2A0(u8 *a) {
+void chr_anim_apply_node_keys_0011F2A0(u8 *a) {
     f32 scale;
     MotKeyObj *o;
     u8 *p;
@@ -1077,12 +1077,12 @@ void func_0011F2A0(u8 *a) {
     }
 }
 
-s32 func_0011F650(void) {
-    return func_00100C48();
+s32 chr_anim_get_byte_00497A14_0011F650(void) {
+    return sys_get_byte_00497A14_00100C48();
 }
 
-void func_0011F670(s32 arg0) {
-    func_00100C38(arg0);
+void chr_anim_set_byte_00497A14_0011F670(s32 arg0) {
+    sys_exchange_byte_00497A14_00100C38(arg0);
 }
 
 typedef struct {
@@ -1091,51 +1091,51 @@ typedef struct {
     u64 flag : 1;
 } S_11F678;
 
-u64 func_0011F678(u8 *p, s32 v) {
+u64 chr_anim_set_flags_1A8_0011F678(u8 *p, s32 v) {
     S_11F678 *s = (S_11F678 *)p;
     u64 old = s->flag;
     s->flag = v;
     return old;
 }
 
-s32 func_0011F6B8(void *arg0) {
+s32 chr_get_flag_1A8_bit52_0011F6B8(void *arg0) {
     return (s32)(*(u64 *)((u8 *)arg0 + 0x1A8) >> 52) & 1;
 }
 
-void func_0011F6C8(s32 arg0) {
+void chr_anim_set_half_rate_flag_0011F6C8(s32 arg0) {
     D_00354750 = arg0;
 }
 
-s32 func_0011F6D8(void) {
+s32 chr_anim_get_half_rate_flag_0011F6D8(void) {
     return D_00354750;
 }
 
-s32 func_0011EEC0(u8 *p);
-void func_0011EFC0(u8 *p);
-s32 func_001081E8(u8 *p);
-void func_0011E158(u8 *p, s32 data, s32 time, s32 next);
-void func_0011EA00(u8 *a, s32 n);
-void func_0011F2A0(u8 *a);
+s32 chr_anim_advance_time_0011EEC0(u8 *p);
+void chr_anim_decode_to_frame_0011EFC0(u8 *p);
+s32 chr_seq_frame_001081E8(u8 *p);
+void chr_anim_apply_morph_data_0011E158(u8 *p, s32 data, s32 time, s32 next);
+void chr_anim_interpolate_channels_0011EA00(u8 *a, s32 n);
+void chr_anim_apply_node_keys_0011F2A0(u8 *a);
 
 typedef struct { s16 frames; s16 pad2; s32 data; } Anim_0011F6E8;
 
 static inline void Upd_0011F6E8(u8 *p) {
-    func_0011EFC0(p);
-    func_0011EA00(p, *(s16 *)(p + 0x77E));
-    func_0011F2A0(p);
+    chr_anim_decode_to_frame_0011EFC0(p);
+    chr_anim_interpolate_channels_0011EA00(p, *(s16 *)(p + 0x77E));
+    chr_anim_apply_node_keys_0011F2A0(p);
     if (*(s16 *)(p + 0x77E) > 1) {
         if (--*(s16 *)(p + 0x77E) <= 0) *(s16 *)(p + 0x77E) = 1;
     }
 }
 
-void func_0011F6E8(u8 *p, u64 a) {
+void chr_anim_update_0011F6E8(u8 *p, u64 a) {
     s32 v;
     s32 v2;
     u64 f = *(u64 *)(p + 0x1A8);
     if ((u32)(f >> 38) & 1) {
         if ((*(Anim_0011F6E8 **)(p + 0x830)) == 0) return;
         if (!(u32)(f >> 63)) {
-            func_0011EEC0(p);
+            chr_anim_advance_time_0011EEC0(p);
             {
                 s32 fps = 0x1E00;
                 v = (*(s16 *)(p + 0x780) * *(s16 *)(p + 0x77C)) >> 8;
@@ -1154,7 +1154,7 @@ void func_0011F6E8(u8 *p, u64 a) {
             next = ((*(s32 *)(p + 0x76C)) >> 8) + 1;
             while (next >= (*(Anim_0011F6E8 **)(p + 0x830))->frames) next -= (*(Anim_0011F6E8 **)(p + 0x830))->frames;
             while (next < 0) next += (*(Anim_0011F6E8 **)(p + 0x830))->frames;
-            func_0011E158(p, (*(Anim_0011F6E8 **)(p + 0x830))->data, *(s32 *)(p + 0x76C), next);
+            chr_anim_apply_morph_data_0011E158(p, (*(Anim_0011F6E8 **)(p + 0x830))->data, *(s32 *)(p + 0x76C), next);
         }
     } else if (*(s32 *)(p + 0x740)) {
         {
@@ -1162,9 +1162,9 @@ void func_0011F6E8(u8 *p, u64 a) {
             v2 = (*(s16 *)(p + 0x780) * *(s16 *)(p + 0x77C)) >> 8;
             v2 = v2 * *(s32 *)(p + 0x80C) / fps;
         }
-        if (((u32)(f >> 52) & 1) && func_00100C48()) v2 = (u32)(v2 * D_003514B4) >> 8;
+        if (((u32)(f >> 52) & 1) && sys_get_byte_00497A14_00100C48()) v2 = (u32)(v2 * D_003514B4) >> 8;
         *(s16 *)(p + 0x782) = v2;
-        func_001081E8(p);
+        chr_seq_frame_001081E8(p);
         if (D_00354750) v2 /= 2;
         if (a) {
             Upd_0011F6E8(p);

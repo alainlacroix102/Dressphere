@@ -1,17 +1,17 @@
 
-void func_0026EB80(u8 *p, u8 *o) {
+void ppp_model_uvscroll_setup_0026EB80(u8 *p, u8 *o) {
     *(f32 *)(o + 4) = *(f32 *)(p + 8);
     *(u8 **)o = p;
     *(f32 *)(o + 0x10) = *(f32 *)(p + 0x14);
     *(f32 *)(o + 8) = *(f32 *)(o + 0xC) = *(f32 *)(o + 0x14) = *(f32 *)(o + 0x18) = 0.0f;
 }
 
-void func_0026EBB0(s32 arg0, void *arg1) {
+void ppp_model_uvscroll_init_0026EBB0(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 0x8) + arg0;
     *(s32 *)(p + 0xA0) = 0;
 }
 
-void func_0026EBC8(u8 *arg0, u8 *arg1) {
+void ppp_model_uvscroll_reset_0026EBC8(u8 *arg0, u8 *arg1) {
     f32 z = 0.0f;
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 8) + 0xA0);
     *(f32 *)(p + 0x18) = z;
@@ -20,7 +20,7 @@ void func_0026EBC8(u8 *arg0, u8 *arg1) {
     *(f32 *)(p + 0x8) = z;
 }
 
-void func_0026EBF0(void) {
+void stub_ppp_0026EBF0(void) {
 }
 
 typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; union { u64 d; s32 uv[2]; } f10; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_28F628_0026EBF8;
@@ -32,7 +32,7 @@ static inline void ColorMul_0026EBF8(void *d, void *x, void *y) {
 }
 extern u8 D_00556860[];
 extern u8 D_00556820[];
-void func_0026EBF8(u8 *a, u8 *o, u8 *c) {
+void ppp_model_uvscroll_draw_0026EBF8(u8 *a, u8 *o, u8 *c) {
     Spr_28F628_0026EBF8 s;
     f32 m[16];
     u8 *tex;
@@ -41,7 +41,7 @@ void func_0026EBF8(u8 *a, u8 *o, u8 *c) {
     s32 k;
     if (*(s32 *)(o + 4) != 0xFFFF) {
         { s32 n = *(s32 *)(o + 4); tex = ((SprTab_0026EBF8 *)D_00556614)->e[n].tex; }
-        if (*(s32 *)p == 0) func_0026EB80(o, (u8 *)p);
+        if (*(s32 *)p == 0) ppp_model_uvscroll_setup_0026EB80(o, (u8 *)p);
         if (D_005568B4 == 0) {
             if (*(s32 *)o == *(s32 *)(a + 0xC)) {
                 p[2] += *(f32 *)(o + 0xC);
@@ -53,8 +53,8 @@ void func_0026EBF8(u8 *a, u8 *o, u8 *c) {
             p[5] += p[6];
             p[1] += p[2];
             p[4] += p[5];
-            p[1] = func_0032C548(p[1], 32768.0);
-            p[4] = func_0032C548(p[4], 32768.0);
+            p[1] = fmod(p[1], 32768.0);
+            p[4] = fmod(p[4], 32768.0);
         }
         { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = a + off; ColorMul_0026EBF8(s.col, col, D_00556610 + 0xD0); }
         if (s.col[3] != 0) {
@@ -72,7 +72,7 @@ void func_0026EBF8(u8 *a, u8 *o, u8 *c) {
             if (o[0x25]) {
                 s.f0 = (s.f0 & ~0x10) | 0x2000;
                 s.f30 = m;
-                func_00320210(m, D_005566A0, q = a + 0x10);
+                sceVu0MulMatrix(m, D_005566A0, q = a + 0x10);
             } else {
                 s.f30 = 0;
                 q = a + 0x10;
@@ -95,24 +95,24 @@ void func_0026EBF8(u8 *a, u8 *o, u8 *c) {
             s.f3C = *(s32 *)(a + 0x94);
             s.f1C = 0;
             s.f40 = 0;
-            D_005568C8 = func_002C0D18((s32)tex, &s);
+            D_005568C8 = md_draw_002C0D18((s32)tex, &s);
         }
     }
 }
 
-void func_0026EF68(u8 *p, u8 *o) {
+void ppp_model_camera_uvscroll_setup_0026EF68(u8 *p, u8 *o) {
     *(f32 *)(o + 4) = *(f32 *)(p + 8);
     *(u8 **)o = p;
     *(f32 *)(o + 0x10) = *(f32 *)(p + 0x14);
     *(f32 *)(o + 8) = *(f32 *)(o + 0xC) = *(f32 *)(o + 0x14) = *(f32 *)(o + 0x18) = 0.0f;
 }
 
-void func_0026EF98(s32 arg0, void *arg1) {
+void ppp_model_camera_uvscroll_init_0026EF98(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 0x8) + arg0;
     *(s32 *)(p + 0xA0) = 0;
 }
 
-void func_0026EFB0(u8 *arg0, u8 *arg1) {
+void ppp_model_camera_uvscroll_reset_0026EFB0(u8 *arg0, u8 *arg1) {
     f32 z = 0.0f;
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 8) + 0xA0);
     *(f32 *)(p + 0x18) = z;
@@ -121,10 +121,10 @@ void func_0026EFB0(u8 *arg0, u8 *arg1) {
     *(f32 *)(p + 0x8) = z;
 }
 
-void func_0026EFD8(void) {
+void stub_ppp_0026EFD8(void) {
 }
 
-/* MATCH func_0026EFE0 */
+/* MATCH ppp_model_camera_uvscroll_draw_0026EFE0 */
 typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; s32 x10; s32 x14; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_26EFE0;
 /* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
 typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_0026EFE0;
@@ -135,7 +135,7 @@ static inline void ColorMul_0026EFE0(void *d, void *x, void *y) {
 extern u8 D_00556860[];
 extern u8 D_00556820[];
 extern u8 D_00556650[];
-void func_0026EFE0(u8 *a, u8 *o, u8 *c) {
+void ppp_model_camera_uvscroll_draw_0026EFE0(u8 *a, u8 *o, u8 *c) {
     Spr_26EFE0 pk;
     f32 m0[16];
     f32 m1[16];
@@ -146,7 +146,7 @@ void func_0026EFE0(u8 *a, u8 *o, u8 *c) {
     p = (f32 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0));
     if (*(s32 *)(o + 4) != 0xFFFF) {
         tex = ((SprTab_0026EFE0 *)D_00556614)->e[*(s32 *)(o + 4)].tex;
-        if (*(s32 *)p == 0) func_0026EF68(o, (u8 *)p);
+        if (*(s32 *)p == 0) ppp_model_camera_uvscroll_setup_0026EF68(o, (u8 *)p);
         if (D_005568B4 == 0) {
             if (*(s32 *)o == *(s32 *)(a + 0xC)) {
                 p[2] += *(f32 *)(o + 0xC);
@@ -158,18 +158,18 @@ void func_0026EFE0(u8 *a, u8 *o, u8 *c) {
             p[5] += p[6];
             p[1] += p[2];
             p[4] += p[5];
-            p[1] = func_0032C548(p[1], 32768.0);
-            p[4] = func_0032C548(p[4], 32768.0);
+            p[1] = fmod(p[1], 32768.0);
+            p[4] = fmod(p[4], 32768.0);
         }
         { s32 off = *(s32 *)*(u8 **)(c + 0xC) + 0xA0; u8 *col = a + off; ColorMul_0026EFE0(pk.col, col, D_00556610 + 0xD0); }
         if (pk.col[3] != 0) {
-            func_00320500(m2);
-            ((void (*)(f32 *, u8 *))func_00320488)(&m2[12], D_00556650);
+            sceVu0UnitMatrix(m2);
+            ((void (*)(f32 *, u8 *))sceVu0CopyVector)(&m2[12], D_00556650);
             m2[12] = -m2[12];
             m2[13] = -m2[13];
             m2[14] = -m2[14];
-            func_00320210(m0, m2, a + 0x10);
-            func_00320210(m1, D_005567A0, m0);
+            sceVu0MulMatrix(m0, m2, a + 0x10);
+            sceVu0MulMatrix(m1, D_005567A0, m0);
             pk.f0 = 0;
             if (o[0x22] & 2) {
                 pk.f0 = 4;
@@ -182,7 +182,7 @@ void func_0026EFE0(u8 *a, u8 *o, u8 *c) {
             if (o[0x24]) pk.f0 |= 0x100;
             if (o[0x25]) {
                 pk.f0 = (pk.f0 & ~0x10) | 0x2000;
-                func_00320210(pk.f30 = m3, D_005566A0, m0);
+                sceVu0MulMatrix(pk.f30 = m3, D_005566A0, m0);
             } else {
                 pk.f30 = 0;
             }
@@ -206,27 +206,27 @@ void func_0026EFE0(u8 *a, u8 *o, u8 *c) {
             pk.f1C = 0;
             pk.f40 = 0;
 
-            D_005568C8 = func_002C0D18((s32)tex, &pk);
+            D_005568C8 = md_draw_002C0D18((s32)tex, &pk);
         }
     }
 }
 
-s32 func_0026F3B8(u8 *a, u8 *b, u8 *c) {
+s32 ppp_particle_alloc_0026F3B8(u8 *a, u8 *b, u8 *c) {
     u8 *v = a + (**(s32 **)(c + 0xC) + 0xA0);
-    if ((*(s32 *)(v + 0x40) = func_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(b + 8) * 0xA0)) == 0) return 0;
-    func_0033EBE0(*(s32 *)(v + 0x40), 0, *(s32 *)(b + 8) * 0xA0);
-    if ((*(s32 *)(v + 0x44) = func_002581E8(D_00556614, D_00556614 + 0x10, 0xC)) == 0) return 0;
-    if ((*(s32 *)(v + 0x50) = func_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(v + 0x58) << 3)) == 0) return 0;
-    func_0033EBE0(*(s32 *)(v + 0x50), 0, *(s32 *)(v + 0x58) << 3);
-    if ((*(s32 *)(v + 0x54) = func_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(v + 0x58) << 4)) == 0) return 0;
-    func_0033EBE0(*(s32 *)(v + 0x54), 0, *(s32 *)(v + 0x58) << 4);
+    if ((*(s32 *)(v + 0x40) = ppp_mem_alloc_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(b + 8) * 0xA0)) == 0) return 0;
+    memset_lib(*(s32 *)(v + 0x40), 0, *(s32 *)(b + 8) * 0xA0);
+    if ((*(s32 *)(v + 0x44) = ppp_mem_alloc_002581E8(D_00556614, D_00556614 + 0x10, 0xC)) == 0) return 0;
+    if ((*(s32 *)(v + 0x50) = ppp_mem_alloc_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(v + 0x58) << 3)) == 0) return 0;
+    memset_lib(*(s32 *)(v + 0x50), 0, *(s32 *)(v + 0x58) << 3);
+    if ((*(s32 *)(v + 0x54) = ppp_mem_alloc_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(v + 0x58) << 4)) == 0) return 0;
+    memset_lib(*(s32 *)(v + 0x54), 0, *(s32 *)(v + 0x58) << 4);
     return 1;
 }
 
-void func_0026F4C8(u8 *a, u8 *b) {
+void ppp_particle_init_0026F4C8(u8 *a, u8 *b) {
     s32 *g = *(s32 **)*(u8 **)(a + 8);
     u8 *v = a + (**(s32 **)(b + 0xC) + 0xA0);
-    func_00320500(v);
+    sceVu0UnitMatrix(v);
     *(s32 *)(v + 0x48) = 0;
     *(s32 *)(v + 0x4C) = 0;
     *(s32 *)(v + 0x58) = (g[5] - g[4]) / 0x1000 + 1;
@@ -237,23 +237,23 @@ void func_0026F4C8(u8 *a, u8 *b) {
     *(s32 *)(v + 0x5C) = 0;
 }
 
-void func_0026F558(u8 *a, u8 *b) {
+void ppp_particle_destroy_0026F558(u8 *a, u8 *b) {
     u8 *p = a + (**(s32 **)(b + 0xC) + 0xA0);
-    if (*(s32 *)(p + 0x40)) { func_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(p + 0x40));
+    if (*(s32 *)(p + 0x40)) { ppp_mem_free_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(p + 0x40));
     *(s32 *)(p + 0x40) = 0;
-    } func_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(p + 0x44));
-    if (*(s32 *)(p + 0x50)) { func_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(p + 0x50));
+    } ppp_mem_free_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(p + 0x44));
+    if (*(s32 *)(p + 0x50)) { ppp_mem_free_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(p + 0x50));
     *(s32 *)(p + 0x50) = 0;
-    } if (*(s32 *)(p + 0x54)) { func_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(p + 0x54));
+    } if (*(s32 *)(p + 0x54)) { ppp_mem_free_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(p + 0x54));
     *(s32 *)(p + 0x54) = 0;
     };
 }
 
-void func_0026F908(u8 *, u8 *, u8 *);
-void func_0026F9F0(u8 *, u8 *, u8 *, u8 *);
-void func_00270628(u8 *, u8 *);
+void ppp_particle_emit_0026F908(u8 *, u8 *, u8 *);
+void ppp_particle_draw_0026F9F0(u8 *, u8 *, u8 *, u8 *);
+void ppp_particle_update_00270628(u8 *, u8 *);
 
-void func_0026F5E8(u8 *a, u8 *b, u8 *c) {
+void ppp_particle_calc_draw_0026F5E8(u8 *a, u8 *b, u8 *c) {
     u8 *g = *(u8 **)(*(u8 **)(a + 8));
     u8 *v = a + (**(s32 **)(c + 0xC) + 0xA0);
     s32 idx = *(s32 *)(b + 4);
@@ -263,7 +263,7 @@ void func_0026F5E8(u8 *a, u8 *b, u8 *c) {
     if (idx == 0xFFFF) return;
     if ((*(s32 **)(D_00556614 + 0x24))[idx] == 0) return;
     if (*(s32 *)(v + 0x40) == 0) {
-        if (!func_0026F3B8(a, b, c)) return;
+        if (!ppp_particle_alloc_0026F3B8(a, b, c)) return;
     }
     n = *(s32 *)(a + 0xC);
     k = n / 0x1000;
@@ -291,19 +291,19 @@ void func_0026F5E8(u8 *a, u8 *b, u8 *c) {
         *(s32 *)(v + 0x5C) = 1;
     }
     if (D_005568B4 == 0 && D_00556610[0x1D] == 0) {
-        func_0026F908(a, b, c);
+        ppp_particle_emit_0026F908(a, b, c);
     }
-    func_0026F9F0(a, b, c, v);
+    ppp_particle_draw_0026F9F0(a, b, c, v);
     if (D_005568B4 == 0) {
-        func_00270628(b, v);
+        ppp_particle_update_00270628(b, v);
     }
 }
 
-void func_0026F7F0(void) {
-    func_00263B90();
+void dma_send_vif1_indirect_thunk_0026F7F0(void) {
+    dma_send_vif1_indirect_00263B90();
 }
 
-void func_0026F7F8(u8 *a, u8 *b) {
+void ppp_particle_init_one_0026F7F8(u8 *a, u8 *b) {
     *(u16 *)(a + 4) = 0;
     *(u16 *)(a + 6) = 0;
     *(s32 *)a |= 1;
@@ -313,25 +313,25 @@ void func_0026F7F8(u8 *a, u8 *b) {
     *(f32 *)(a + 0x24) = *(f32 *)(b + 0x44);
     *(f32 *)(a + 0x28) = *(f32 *)(b + 0x48);
     *(f32 *)(a + 0x2C) = 0.0f;
-    func_00263D58(a + 0x20, b + 0x50, 0);
+    vec3_add_random_00263D58(a + 0x20, b + 0x50, 0);
     *(f32 *)(a + 0x30) = *(f32 *)(b + 0x60);
     *(f32 *)(a + 0x34) = *(f32 *)(b + 0x64);
     *(f32 *)(a + 0x38) = *(f32 *)(b + 0x68);
     *(f32 *)(a + 0x3C) = 0.0f;
-    func_00263E00((f32 *)(a + 0x30), (f32 *)(b + 0x70), 0);
+    vec3_add_random_spread_00263E00((f32 *)(a + 0x30), (f32 *)(b + 0x70), 0);
     *(f32 *)(a + 0x40) = *(f32 *)(b + 0x80);
     *(f32 *)(a + 0x44) = *(f32 *)(b + 0x84);
     *(f32 *)(a + 0x48) = *(f32 *)(b + 0x88);
     *(f32 *)(a + 0x4C) = 0.0f;
     __asm__ volatile ("sqc2 $vf0, 0x0(%0)" : : "r" (a + 0x50) : "memory");
-    func_00263D58(a + 0x50, b + 0xA0, 0);
-    func_00320500(a + 0x60);
-    func_002BD8B8(a + 0x60, a + 0x60, *(f32 *)(a + 0x58) * 4096.0f / 360.0f);
+    vec3_add_random_00263D58(a + 0x50, b + 0xA0, 0);
+    sceVu0UnitMatrix(a + 0x60);
+    mat_rotate_z_002BD8B8(a + 0x60, a + 0x60, *(f32 *)(a + 0x58) * 4096.0f / 360.0f);
 }
 
-void func_0026F7F8(u8 *a, u8 *b);
+void ppp_particle_init_one_0026F7F8(u8 *a, u8 *b);
 
-void func_0026F908(u8 *a, u8 *b, u8 *c) {
+void ppp_particle_emit_0026F908(u8 *a, u8 *b, u8 *c) {
     u8 *e = a + (**(s32 **)(c + 0xC) + 0xA0);
     s32 i;
     u8 *p;
@@ -341,10 +341,10 @@ void func_0026F908(u8 *a, u8 *b, u8 *c) {
     } else {
         for (i = 0; i < b[0xB0]; i++) {
             p = *(u8 **)(e + 0x40) + *(s32 *)(e + 0x4C) * 0xA0;
-            ((void (*)(u8 *, u8 *, u8 *))func_0026F7F8)(p, b, e);
+            ((void (*)(u8 *, u8 *, u8 *))ppp_particle_init_one_0026F7F8)(p, b, e);
             p += 0x10;
             __asm__ volatile ("sqc2 $vf0, 0x0(%0)" : : "r" (p) : "memory");
-            func_00263D58(p, b + 0x10, b[0x20]);
+            vec3_add_random_00263D58(p, b + 0x10, b[0x20]);
             if (!(++*(s32 *)(e + 0x4C) < *(u32 *)(b + 8)))
                 *(s32 *)(e + 0x4C) = 0;
         }
@@ -453,7 +453,7 @@ static inline void MulColor_0026F9F0(u32 *d, void *a, void *b) {
         : : "r"(d), "r"(a), "r"(b) : "$8", "$9", "memory");
 }
 
-void func_0026F9F0(u8 *a, u8 *b, u8 *c, u8 *e) {
+void ppp_particle_draw_0026F9F0(u8 *a, u8 *b, u8 *c, u8 *e) {
     Pkt0026F9F0 pkt;
     f32 m30[16];
     f32 m70[16];
@@ -490,17 +490,17 @@ void func_0026F9F0(u8 *a, u8 *b, u8 *c, u8 *e) {
     pkt.q8 = 0;
     pkt.x10 = m30;
     zero = 0.0f;
-    func_00320498((s32)mF0, D_00556660);
+    sceVu0CopyMatrix((s32)mF0, D_00556660);
     mF0[12] = mF0[13] = mF0[14] = zero;
-    func_00320320(mF0, mF0);
-    func_00320498((s32)m170, D_00556620);
-    func_003202A0((s32)m170, (s32)m170);
-    func_003202A0((s32)&m170[4], (s32)&m170[4]);
-    func_003202A0((s32)&m170[8], (s32)&m170[8]);
+    sceVu0InversMatrix(mF0, mF0);
+    sceVu0CopyMatrix((s32)m170, D_00556620);
+    sceVu0Normalize((s32)m170, (s32)m170);
+    sceVu0Normalize((s32)&m170[4], (s32)&m170[4]);
+    sceVu0Normalize((s32)&m170[8], (s32)&m170[8]);
     m170[12] = m170[13] = m170[14] = zero;
-    func_00320320(m170, m170);
-    ((void (*)(f32 *, f32 *, f32 *))func_00320210)(mF0, m170, mF0);
-    func_00320500(m170);
+    sceVu0InversMatrix(m170, m170);
+    ((void (*)(f32 *, f32 *, f32 *))sceVu0MulMatrix)(mF0, m170, mF0);
+    sceVu0UnitMatrix(m170);
     if (*(f32 *)(b + 0xD0) != zero || *(f32 *)(b + 0xD4) != zero || *(f32 *)(b + 0xD8) != zero) {
         m170[0] = *(f32 *)(b + 0xD0);
         m170[5] = *(f32 *)(b + 0xD4);
@@ -509,7 +509,7 @@ void func_0026F9F0(u8 *a, u8 *b, u8 *c, u8 *e) {
         m170[0] = m170[5] = m170[10] = 1.0f;
     }
     SetTrans_0026F9F0(m170, *(f32 *)(b + 0xC0), *(f32 *)(b + 0xC4), *(f32 *)(b + 0xC8));
-    func_00320500(m130);
+    sceVu0UnitMatrix(m130);
     MulMatrix_0026F9F0(m1B0, D_00556760, D_00556660);
     MulMatrix_0026F9F0(m1F0, m1B0, D_00556620);
     p = *(u8 **)(e + 0x40);
@@ -521,7 +521,7 @@ void func_0026F9F0(u8 *a, u8 *b, u8 *c, u8 *e) {
         frame = tex + *(s16 *)(tex + *(u16 *)(p + 6) * 8 + 0x10);
         col = *(u8 **)(e + 0x50) + *(s32 *)(p + 8) * 8;
         MulColor_0026F9F0(&pkt.color, col, D_00556610 + 0xD0);
-        func_00320500(mB0);
+        sceVu0UnitMatrix(mB0);
         mB0[0] = *(f32 *)(p + 0x30);
         mB0[5] = *(f32 *)(p + 0x34);
         mB0[10] = *(f32 *)(p + 0x38);
@@ -556,7 +556,7 @@ void func_0026F9F0(u8 *a, u8 *b, u8 *c, u8 *e) {
             }
         }
         pkt.x14 = D_005568C8;
-        D_005568C8 = ((s32 (*)(u8 *, Pkt0026F9F0 *))func_002DC4F0)(frame, &pkt);
+        D_005568C8 = ((s32 (*)(u8 *, Pkt0026F9F0 *))oef_draw_model_002DC4F0)(frame, &pkt);
     }
 }
 
@@ -581,7 +581,7 @@ typedef struct {
     f32 acc[3];
 } Emit270628;
 
-void func_00270628(u8 *a, u8 *b) {
+void ppp_particle_update_00270628(u8 *a, u8 *b) {
     Emit270628 *e = (Emit270628 *)a;
     Part270628 *q = *(Part270628 **)(b + 0x40);
     u8 *anim = *(u8 **)(*(u8 **)((u8 *)D_00556614 + 0x24) + e->index * 4);
@@ -592,7 +592,7 @@ void func_00270628(u8 *a, u8 *b) {
     for (i = 0; i < n; i++, q++) {
         if (q->flags & 1) {
             u8 *f = anim + (q->frame * 8 + 0x10);
-            func_003203F8((s32)q->vec, (s32)q->vec, (f32 *)(*(u8 **)(b + 0x54) + q->age * 16));
+            sceVu0AddVector((s32)q->vec, (s32)q->vec, (f32 *)(*(u8 **)(b + 0x54) + q->age * 16));
             q->vel[0] += e->acc[0];
             q->vel[1] += e->acc[1];
             q->vel[2] += e->acc[2];
@@ -620,14 +620,14 @@ void func_00270628(u8 *a, u8 *b) {
     }
 }
 
-void func_002707D0(u8 *a0, u8 *a1, u8 *a2) {
+void ppp_matrix_calc_002707D0(u8 *a0, u8 *a1, u8 *a2) {
     f32 m[4][4];
     u8 *g = D_00556610;
     u8 *c;
     u8 *dst = a0 + (**(s32 **)(a2 + 0xC) + 0xA0);
-    func_00320440(m[0], a0 + 0x10, *(f32 *)(a1 + 0x20));
-    func_00320440(m[1], a0 + 0x20, *(f32 *)(a1 + 0x24));
-    func_00320440(m[2], a0 + 0x30, *(f32 *)(a1 + 0x28));
+    sceVu0ScaleVector(m[0], a0 + 0x10, *(f32 *)(a1 + 0x20));
+    sceVu0ScaleVector(m[1], a0 + 0x20, *(f32 *)(a1 + 0x24));
+    sceVu0ScaleVector(m[2], a0 + 0x30, *(f32 *)(a1 + 0x28));
     c = D_00556620;
     m[3][0] = *(f32 *)(a0 + 0x40) - *(f32 *)(c + 0x30);
     m[3][1] = *(f32 *)(a0 + 0x44) - *(f32 *)(c + 0x34);
@@ -636,42 +636,42 @@ void func_002707D0(u8 *a0, u8 *a1, u8 *a2) {
     switch (a1[0x30]) { case 0: m[3][0] += *(f32 *)(a1 + 0x10);
     m[3][1] += *(f32 *)(a1 + 0x14);
     m[3][2] += *(f32 *)(a1 + 0x18);
-    func_00320210(m, D_005566A0, m);
+    sceVu0MulMatrix(m, D_005566A0, m);
     break;
-    case 1: func_00320210(m, D_005566A0, m);
+    case 1: sceVu0MulMatrix(m, D_005566A0, m);
     m[3][0] += *(f32 *)(a1 + 0x10);
     m[3][1] += *(f32 *)(a1 + 0x14);
     m[3][2] += *(f32 *)(a1 + 0x18);
     break;
-    case 2: func_00320210(m, c, m);
+    case 2: sceVu0MulMatrix(m, c, m);
     m[3][0] += *(f32 *)(a1 + 0x10) * *(f32 *)(g + 0x60);
     m[3][1] += *(f32 *)(a1 + 0x14) * *(f32 *)(g + 0x64);
     m[3][2] += *(f32 *)(a1 + 0x18) * *(f32 *)(g + 0x68);
-    func_00320210(m, D_00556660, m);
+    sceVu0MulMatrix(m, D_00556660, m);
     break;
-    } func_00320210(dst, D_00556760, m);
+    } sceVu0MulMatrix(dst, D_00556760, m);
 }
 
-s32 func_002709D0(u8 *a, u8 *b, u8 *c) {
+s32 ppp_particle_alloc_002709D0(u8 *a, u8 *b, u8 *c) {
     u8 *e = a + (**(s32 **)(c + 0xC) + 0xA0);
-    s32 r = func_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(b + 8) * 0xB0);
+    s32 r = ppp_mem_alloc_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(b + 8) * 0xB0);
     *(s32 *)(e + 0x40) = r;
     if (r == 0) return 0;
-    func_0033EBE0(r, 0, *(s32 *)(b + 8) * 0xB0);
-    r = func_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(e + 0x50) << 3);
+    memset_lib(r, 0, *(s32 *)(b + 8) * 0xB0);
+    r = ppp_mem_alloc_002581E8(D_00556614, D_00556614 + 0x10, *(s32 *)(e + 0x50) << 3);
     *(s32 *)(e + 0x4C) = r;
     if (r == 0) return 0;
-    func_0033EBE0(r, 0, *(s32 *)(e + 0x50) << 3);
+    memset_lib(r, 0, *(s32 *)(e + 0x50) << 3);
     return 1;
 }
 
 typedef struct { s32 unk0[6]; s32 start; s32 end; } Y_00270A98;
 typedef struct { u8 unk0[0x40]; f32 unk40; s32 unk44; s32 unk48; s32 unk4C; s32 unk50; s32 unk54; } E_00270A98;
-void func_00270A98(u8 *a, u8 *b) {
+void ppp_particle_init_00270A98(u8 *a, u8 *b) {
     Y_00270A98 *y = **(Y_00270A98 ***)(a + 8);
     E_00270A98 *p = (E_00270A98 *)(a + (**(s32 **)(b + 0xC) + 0xA0));
 
-    func_00320500(p);
+    sceVu0UnitMatrix(p);
     p->unk40 = 0;
     p->unk44 = 0;
     p->unk48 = 0;
@@ -680,19 +680,19 @@ void func_00270A98(u8 *a, u8 *b) {
     p->unk54 = 0;
 }
 
-void func_00270B20(u8 *a, u8 *b) {
+void ppp_particle_destroy_00270B20(u8 *a, u8 *b) {
     u8 *q = a + (*(s32 *)(*(u8 **)(b + 0xC) + 0) + 0xA0);
-    if (*(s32 *)(q + 0x40)) { func_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(q + 0x40));
+    if (*(s32 *)(q + 0x40)) { ppp_mem_free_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(q + 0x40));
     *(s32 *)(q + 0x40) = 0;
-    } if (*(s32 *)(q + 0x4C)) { func_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(q + 0x4C));
+    } if (*(s32 *)(q + 0x4C)) { ppp_mem_free_00258270((u8 *)D_00556614, D_00556614 + 0x10, *(s32 *)(q + 0x4C));
     *(s32 *)(q + 0x4C) = 0;
     };
 }
 
-void func_00270E90();
-void func_00270FC8();
+void ppp_particle_emit_00270E90();
+void ppp_particle_draw_00270FC8();
 
-void func_00270B88(u8 *a, u8 *b, u8 *c) {
+void ppp_particle_calc_draw_00270B88(u8 *a, u8 *b, u8 *c) {
     u8 *y = **(u8 ***)(a + 8);
     u8 *e = a + (**(s32 **)(c + 0xC) + 0xA0);
     u8 *tex;
@@ -705,7 +705,7 @@ void func_00270B88(u8 *a, u8 *b, u8 *c) {
     if (tex == 0)
         return;
     if (*(s32 *)(e + 0x40) == 0) {
-        if (func_002709D0(a, b, c) == 0)
+        if (ppp_particle_alloc_002709D0(a, b, c) == 0)
             return;
     }
     t = *(s32 *)(a + 0xC);
@@ -732,13 +732,13 @@ void func_00270B88(u8 *a, u8 *b, u8 *c) {
         *(s32 *)(e + 0x54) = 1;
     }
     if (D_005568B4 == 0 && D_00556610[0x1D] == 0)
-        func_00270E90(a, b, c);
-    func_00270FC8(a, b, c, e);
+        ppp_particle_emit_00270E90(a, b, c);
+    ppp_particle_draw_00270FC8(a, b, c, e);
     if (D_005568B4 == 0)
-        func_00271B28(b, e);
+        ppp_particle_update_00271B28(b, e);
 }
 
-void func_00270D68(u8 *a, u8 *b) {
+void ppp_particle_init_one_00270D68(u8 *a, u8 *b) {
     *(u16 *)(a + 4) = 0;
     *(u16 *)(a + 6) = 0;
     *(s32 *)a |= 1;
@@ -748,7 +748,7 @@ void func_00270D68(u8 *a, u8 *b) {
     *(f32 *)(a + 0x24) = *(f32 *)(b + 0x44);
     *(f32 *)(a + 0x28) = *(f32 *)(b + 0x48);
     *(f32 *)(a + 0x2C) = 0.0f;
-    func_00263D58(a + 0x20, b + 0x50, 0);
+    vec3_add_random_00263D58(a + 0x20, b + 0x50, 0);
     *(f32 *)(a + 0x30) = *(f32 *)(b + 0x60);
     *(f32 *)(a + 0x34) = *(f32 *)(b + 0x64);
     *(f32 *)(a + 0x38) = *(f32 *)(b + 0x68);
@@ -757,22 +757,22 @@ void func_00270D68(u8 *a, u8 *b) {
     *(f32 *)(a + 0x44) = *(f32 *)(b + 0x74);
     *(f32 *)(a + 0x48) = *(f32 *)(b + 0x78);
     *(f32 *)(a + 0x4C) = 0.0f;
-    func_00263E00((f32 *)(a + 0x40), (f32 *)(b + 0x80), 0);
+    vec3_add_random_spread_00263E00((f32 *)(a + 0x40), (f32 *)(b + 0x80), 0);
     *(f32 *)(a + 0x50) = *(f32 *)(b + 0x90);
     *(f32 *)(a + 0x54) = *(f32 *)(b + 0x94);
     *(f32 *)(a + 0x58) = *(f32 *)(b + 0x98);
     *(f32 *)(a + 0x5C) = 0.0f;
     __asm__ volatile ("sqc2 $vf0, 0x0(%0)" : : "r" (a + 0x60) : "memory");
-    func_00263D58(a + 0x60, b + 0xB0, 0);
-    func_00320500(a + 0x70);
-    func_002BD8B8(a + 0x70, a + 0x70, *(f32 *)(a + 0x68) * 4096.0f / 360.0f);
+    vec3_add_random_00263D58(a + 0x60, b + 0xB0, 0);
+    sceVu0UnitMatrix(a + 0x70);
+    mat_rotate_z_002BD8B8(a + 0x70, a + 0x70, *(f32 *)(a + 0x68) * 4096.0f / 360.0f);
 }
 
 extern u8 D_00556650[];
 static inline void Vu0Copy_00270E90(void *d, void *s) {
     __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
 }
-void func_00270E90(u8 *a, u8 *p, u8 *c) {
+void ppp_particle_emit_00270E90(u8 *a, u8 *p, u8 *c) {
     u8 *s = a + (**(s32 **)(c + 0xC) + 0xA0);
     s32 t = *(s32 *)(s + 0x44);
     if (t != 0) {
@@ -780,7 +780,7 @@ void func_00270E90(u8 *a, u8 *p, u8 *c) {
     } else {
         f32 m[4][4];
         s32 i;
-        func_00320498((s32)m, D_00556620);
+        sceVu0CopyMatrix((s32)m, D_00556620);
         {
             f32 z = 0.0f;
             m[3][2] = z;
@@ -789,11 +789,11 @@ void func_00270E90(u8 *a, u8 *p, u8 *c) {
         }
         for (i = 0; i < *(u8 *)(p + 0xC0); i++) {
             u8 *e = *(u8 **)(s + 0x40) + *(s32 *)(s + 0x48) * 0xB0;
-            ((void (*)(u8 *, u8 *, u8 *))func_00270D68)(e, p, s);
+            ((void (*)(u8 *, u8 *, u8 *))ppp_particle_init_one_00270D68)(e, p, s);
             Vu0Copy_00270E90(e + 0x10, D_00556650);
-            func_00263D58(e + 0x10, p + 0x10, *(u8 *)(p + 0x20));
-            func_003201E0(e + 0x20, m, e + 0x20);
-            func_003201E0(e + 0x30, m, e + 0x30);
+            vec3_add_random_00263D58(e + 0x10, p + 0x10, *(u8 *)(p + 0x20));
+            sceVu0ApplyMatrix(e + 0x20, m, e + 0x20);
+            sceVu0ApplyMatrix(e + 0x30, m, e + 0x30);
             if (++*(u32 *)(s + 0x48) >= *(u32 *)(p + 8)) *(u32 *)(s + 0x48) = 0;
         }
         *(s32 *)(s + 0x44) = *(u8 *)(p + 0xC1) - 1;
@@ -901,7 +901,7 @@ static inline void MulColor_00270FC8(u32 *d, void *a, void *b) {
         : : "r"(d), "r"(a), "r"(b) : "$8", "$9", "memory");
 }
 
-void func_00270FC8(u8 *a, u8 *b, u8 *c, u8 *e) {
+void ppp_particle_draw_00270FC8(u8 *a, u8 *b, u8 *c, u8 *e) {
     Pkt00270FC8 pkt;
     f32 m30[16];
     f32 m70[16];
@@ -938,10 +938,10 @@ void func_00270FC8(u8 *a, u8 *b, u8 *c, u8 *e) {
     pkt.q8 = 0;
     pkt.x10 = m30;
     zero = 0.0f;
-    func_00320498((s32)mF0, D_00556660);
+    sceVu0CopyMatrix((s32)mF0, D_00556660);
     mF0[12] = mF0[13] = mF0[14] = zero;
-    func_00320320(mF0, mF0);
-    func_00320500(m170);
+    sceVu0InversMatrix(mF0, mF0);
+    sceVu0UnitMatrix(m170);
     if (*(f32 *)(b + 0xE0) != zero || *(f32 *)(b + 0xE4) != zero || *(f32 *)(b + 0xE8) != zero) {
         m170[0] = *(f32 *)(b + 0xE0);
         m170[5] = *(f32 *)(b + 0xE4);
@@ -950,7 +950,7 @@ void func_00270FC8(u8 *a, u8 *b, u8 *c, u8 *e) {
         m170[0] = m170[5] = m170[10] = 1.0f;
     }
     SetTrans_00270FC8(m170, *(f32 *)(b + 0xD0), *(f32 *)(b + 0xD4), *(f32 *)(b + 0xD8));
-    func_00320500(m130);
+    sceVu0UnitMatrix(m130);
     MulMatrix_00270FC8(m1B0, D_00556760, D_00556660);
     p = *(u8 **)(e + 0x40);
     pos = (f32 *)(a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0));
@@ -961,7 +961,7 @@ void func_00270FC8(u8 *a, u8 *b, u8 *c, u8 *e) {
         frame = tex + *(s16 *)(tex + *(u16 *)(p + 6) * 8 + 0x10);
         col = *(u8 **)(e + 0x4C) + *(s32 *)(p + 8) * 8;
         MulColor_00270FC8(&pkt.color, col, D_00556610 + 0xD0);
-        func_00320500(mB0);
+        sceVu0UnitMatrix(mB0);
         mB0[0] = *(f32 *)(p + 0x40);
         mB0[5] = *(f32 *)(p + 0x44);
         mB0[10] = *(f32 *)(p + 0x48);
@@ -996,11 +996,11 @@ void func_00270FC8(u8 *a, u8 *b, u8 *c, u8 *e) {
             }
         }
         pkt.x14 = D_005568C8;
-        D_005568C8 = ((s32 (*)(u8 *, Pkt00270FC8 *))func_002DC4F0)(frame, &pkt);
+        D_005568C8 = ((s32 (*)(u8 *, Pkt00270FC8 *))oef_draw_model_002DC4F0)(frame, &pkt);
     }
 }
 
-void func_00271B28(u8 *a, u8 *b) {
+void ppp_particle_update_00271B28(u8 *a, u8 *b) {
     u8 *tbl = *(u8 **)(*(u8 **)(D_00556614 + 0x24) + *(s32 *)(a + 4) * 4);
     s32 n = *(s32 *)(a + 8);
     u8 *p = *(u8 **)(b + 0x40);
@@ -1013,8 +1013,8 @@ void func_00271B28(u8 *a, u8 *b) {
     *(u32 *)(p + 8) += 1;
     e = tbl + (*(u16 *)(p + 6) * 8 + 0x10);
     if (*(u32 *)(p + 8) >= *(u32 *)(b + 0x50)) *(u32 *)p &= ~1;
-    func_003203F8((s32)(p + 0x20), (s32)(p + 0x20), (f32 *)(p + 0x30));
-    func_003203F8((s32)(p + 0x10), (s32)(p + 0x10), (f32 *)(p + 0x20));
+    sceVu0AddVector((s32)(p + 0x20), (s32)(p + 0x20), (f32 *)(p + 0x30));
+    sceVu0AddVector((s32)(p + 0x10), (s32)(p + 0x10), (f32 *)(p + 0x20));
     *(f32 *)(p + 0x50) += *(f32 *)(a + 0xA0);
     *(f32 *)(p + 0x54) += *(f32 *)(a + 0xA4);
     *(f32 *)(p + 0x58) += *(f32 *)(a + 0xA8);
@@ -1031,31 +1031,31 @@ void func_00271B28(u8 *a, u8 *b) {
     } } };
 }
 
-void func_00271CD8(s32 arg0, s32 *arg1) {
+void ppp_screen_scroll_setup_00271CD8(s32 arg0, s32 *arg1) {
     arg1[1] = 0;
     arg1[2] = 0;
     arg1[0] = arg0;
 }
 
-void func_00271CE8(s32 arg0, void *arg1) {
+void ppp_screen_scroll_init_00271CE8(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 0x4) + arg0;
     *(s32 *)(p + 0xA0) = 0;
 }
 
-void func_00271D00(void) {
+void stub_ppp_00271D00(void) {
 }
 
-void func_00271D08(void) {
+void stub_ppp_00271D08(void) {
 }
 
-void func_00271D10(u8 *a, s32 b, u8 *c) {
+void ppp_screen_scroll_calc_draw_00271D10(u8 *a, s32 b, u8 *c) {
     u8 *e = a + (*(s32 *)(*(u8 **)(c + 0xC) + 4) + 0xA0);
-    if (!*(s32 *)e) func_00271CD8(b, (s32 *)e);
-    func_00271D88(a, b, c);
-    func_00271E20(a, b, c);
+    if (!*(s32 *)e) ppp_screen_scroll_setup_00271CD8(b, (s32 *)e);
+    ppp_screen_scroll_update_00271D88(a, b, c);
+    ppp_screen_scroll_draw_00271E20(a, b, c);
 }
 
-void func_00271D88(u8 *a, s32 b0, u8 *c) {
+void ppp_screen_scroll_update_00271D88(u8 *a, s32 b0, u8 *c) {
     u8 *b = (u8 *)b0;
     u8 *p = a + (*(s32 *)(*(u8 **)(c + 0xC) + 4) + 0xA0);
     u32 w;
@@ -1076,7 +1076,7 @@ static inline void ColorMul_271E20(void *d, void *x, void *y) {
 }
 typedef union { u64 d[2]; s32 w[4]; } GQ_271E20;
 static inline u64 tex0_271E20(u64 cld, u64 tbw, u64 tw, u64 psm, u64 th, u64 tcc, u64 cbp, u64 tbp) { return ((((tbp | ((psm << 20) | (tcc << 34))) | (tbw << 14)) | ((cbp << 37) | ((th << 30) | (tw << 26)))) | (cld << 61)); }
-void func_00271E20(u8 *o, s32 arg1, u8 *c) {
+void ppp_screen_scroll_draw_00271E20(u8 *o, s32 arg1, u8 *c) {
     s32 uvLeft; /* loaded before the packet is built, as in the original */
     u8 *item = (u8 *)arg1;
     Pkt_271E20 s;
@@ -1099,7 +1099,7 @@ void func_00271E20(u8 *o, s32 arg1, u8 *c) {
     s.cur = pk + 0x10;
     s.limit = 0x7FFFFFFF;
     ColorMul_271E20(&col, a, D_00556610 + 0xD0);
-    func_001A1C48(*(s32 *)(item + 0xC), *(s32 *)(item + 0x10), &tw, &th, &bw);
+    rcbg_calc_tex_size_001A1C48(*(s32 *)(item + 0xC), *(s32 *)(item + 0x10), &tw, &th, &bw);
     uvLeft = 0x6FF8;
     q = pk + 0x10;
     ((GQ_271E20 *)q)->d[0] = 0x1000000000000006UL;
@@ -1153,17 +1153,17 @@ void func_00271E20(u8 *o, s32 arg1, u8 *c) {
     ((GQ_271E20 *)q)->d[1] = 0x4E;
     q += 0x10;
     s.cur = q;
-    func_00263AD0(&s);
+    ppp_dma_packet_close_00263AD0(&s);
     s.cur += 0x10;
     D_005568C8 = (s32)s.cur;
-    func_002BA658((s32)func_002720C8, (s32)s.start, 0, 1);
+    task_add_group96_002BA658((s32)dma_send_vif1_thunk_002720C8, (s32)s.start, 0, 1);
 }
 
-void func_002720C8(s32 arg0) {
-    func_00263B98(arg0);
+void dma_send_vif1_thunk_002720C8(s32 arg0) {
+    dma_send_vif1_wait_00263B98(arg0);
 }
 
-s32 func_002720D0(u8 *a, u8 *b, void *fn, u8 *p, s32 idx, s32 rnd, s32 cnt) {
+s32 ppp_vertex_emit_run_002720D0(u8 *a, u8 *b, void *fn, u8 *p, s32 idx, s32 rnd, s32 cnt) {
     s32 out;
     u8 *g = (u8 *)D_00556614;
     u8 *e;
@@ -1177,7 +1177,7 @@ s32 func_002720D0(u8 *a, u8 *b, void *fn, u8 *p, s32 idx, s32 rnd, s32 cnt) {
         base = *(s32 *)(*(s16 *)e * 32 + *(u8 **)(g + 0x20) + 0x14);
     }
     if (r) {
-        j = func_00275578() % *(s16 *)(e + 2);
+        j = vu0_rand_int_00275578() % *(s16 *)(e + 2);
     } else {
         j = *(u16 *)p;
     }
@@ -1185,7 +1185,7 @@ s32 func_002720D0(u8 *a, u8 *b, void *fn, u8 *p, s32 idx, s32 rnd, s32 cnt) {
         ((void (*)(u8 *, u8 *, s32, s32 *))fn)(a, b, base + *(u16 *)(*(u8 **)(e + 4) + j * 2) * 6, &out);
         if (out == 0) return 0;
         if (r) {
-            j = func_00275578() % *(s16 *)(e + 2);
+            j = vu0_rand_int_00275578() % *(s16 *)(e + 2);
         } else {
             j++;
             if (j >= *(s16 *)(e + 2)) j = 0;
@@ -1196,7 +1196,7 @@ s32 func_002720D0(u8 *a, u8 *b, void *fn, u8 *p, s32 idx, s32 rnd, s32 cnt) {
     return 1;
 }
 
-void func_00272238(u8 *arg0, void *arg1) {
+void sprite_anim_reset_00272238(u8 *arg0, void *arg1) {
     *(s16 *)arg0 = *(u16 *)(*(u8 **)arg1 + 0x12);
     arg0[2] = 0;
 }
@@ -1207,7 +1207,7 @@ typedef struct { u8 v; } N_00272250;
 typedef struct { u16 time; N_00272250 frame; } S_00272250;
 typedef struct { A_00272250 **anim; S_00272250 *state; } I_00272250;
 
-void func_00272250(void *arg) {
+void sprite_anim_step_00272250(void *arg) {
     I_00272250 *it = (I_00272250 *)arg;
     S_00272250 *st = it->state;
     s32 n = st->time + 0x200;
@@ -1234,7 +1234,7 @@ typedef struct { s16 off; u8 pad[6]; } E_2722F0;
 typedef struct { u8 pad[0x10]; E_2722F0 e[1]; } H_2722F0;
 typedef struct { u8 *base; } P_2722F0;
 
-void func_002722F0(u8 *a) {
+void sprite_anim_draw_002722F0(u8 *a) {
     P_2722F0 *t = *(P_2722F0 **)a;
     s16 *e = &((H_2722F0 *)t->base)->e[(*(u8 **)(a + 4))[2]].off;
 
@@ -1243,7 +1243,7 @@ void func_002722F0(u8 *a) {
     *(s32 *)(a + 0x24) = D_005568C8;
     *(s16 *)(a + 0x1C) = 0x11;
     *(u16 *)(a + 0x12) |= 0xB0;
-    D_005568C8 = ((s32 (*)(u8 *, u8 *))func_002DC4F0)(t->base + *e, a + 0x10);
+    D_005568C8 = ((s32 (*)(u8 *, u8 *))oef_draw_model_002DC4F0)(t->base + *e, a + 0x10);
 }
 __asm__(".balign 8");
 
@@ -1252,9 +1252,9 @@ typedef struct { u8 *p; void *mtx; void *src; } A_00272368;
 extern u8 D_005566A0[];
 extern u8 D_00556760[];
 extern f32 D_005566D8;
-f32 func_002759D8(void *);
+f32 vec2_length_002759D8(void *);
 
-void func_00272368(void *a0) {
+void ppp_lensflare_source_update_00272368(void *a0) {
     A_00272368 *a = (A_00272368 *)a0;
     f32 m[4][4];
     f32 m2[4][4];
@@ -1266,41 +1266,41 @@ void func_00272368(void *a0) {
     f32 (*d)[4];
 
     p = a->p;
-    ((void (*)(void *, void *))func_00320498)(m2, a->src);
+    ((void (*)(void *, void *))sceVu0CopyMatrix)(m2, a->src);
     if (p[0x8F]) {
-        ((void (*)(void *, void *))func_00320498)(m, m2);
+        ((void (*)(void *, void *))sceVu0CopyMatrix)(m, m2);
         m[3][0] = 0.0f;
         m[3][1] = 0.0f;
         m[3][2] = 0.0f;
-        ((void (*)(void *, void *, void *))func_003201E0)(v80.f, m, a->mtx);
-        ((void (*)(void *, void *, f32))func_00320440)(v90.f, m2[3], -1.0f);
-        ((void (*)(void *, void *, void *))func_00320410)(vA0.f, v90.f, v80.f);
+        ((void (*)(void *, void *, void *))sceVu0ApplyMatrix)(v80.f, m, a->mtx);
+        ((void (*)(void *, void *, f32))sceVu0ScaleVector)(v90.f, m2[3], -1.0f);
+        ((void (*)(void *, void *, void *))sceVu0SubVector)(vA0.f, v90.f, v80.f);
     } else {
         v80.q = 0;
         v90.q = 0;
         v80.f[3] = 1.0f;
         v90.f[3] = 1.0f;
-        ((void (*)(void *))func_00320500)(m);
+        ((void (*)(void *))sceVu0UnitMatrix)(m);
         d = (f32 (*)[4])D_005566A0;
         m[3][0] = d[3][0] + *(f32 *)(p + 0x80);
         m[3][1] = d[3][1] + *(f32 *)(p + 0x84);
         m[3][2] = d[3][2] + *(f32 *)(p + 0x88);
-        ((void (*)(void *, void *, void *))func_00320210)(m, D_00556760, m);
-        ((void (*)(void *, void *, void *))func_003201E0)(v80.f, m, v80.f);
-        ((void (*)(void *, void *, f32))func_00320440)(v80.f, v80.f, 1.0f / v80.f[3]);
-        ((void (*)(void *))func_00320500)(m);
-        ((void (*)(void *, void *))func_00320488)(m[3], d[3]);
-        ((void (*)(void *, void *, void *))func_00320210)(m, D_00556760, m);
-        ((void (*)(void *, void *, void *))func_003201E0)(v90.f, m, v90.f);
-        ((void (*)(void *, void *, f32))func_00320440)(v90.f, v90.f, 1.0f / v90.f[3]);
-        ((void (*)(void *, void *, void *))func_00320410)(vA0.f, v90.f, v80.f);
+        ((void (*)(void *, void *, void *))sceVu0MulMatrix)(m, D_00556760, m);
+        ((void (*)(void *, void *, void *))sceVu0ApplyMatrix)(v80.f, m, v80.f);
+        ((void (*)(void *, void *, f32))sceVu0ScaleVector)(v80.f, v80.f, 1.0f / v80.f[3]);
+        ((void (*)(void *))sceVu0UnitMatrix)(m);
+        ((void (*)(void *, void *))sceVu0CopyVector)(m[3], d[3]);
+        ((void (*)(void *, void *, void *))sceVu0MulMatrix)(m, D_00556760, m);
+        ((void (*)(void *, void *, void *))sceVu0ApplyMatrix)(v90.f, m, v90.f);
+        ((void (*)(void *, void *, f32))sceVu0ScaleVector)(v90.f, v90.f, 1.0f / v90.f[3]);
+        ((void (*)(void *, void *, void *))sceVu0SubVector)(vA0.f, v90.f, v80.f);
         vA0.f[1] *= 0.92307687f;
         vA0.f[2] = 512.0f;
     }
-    ((void (*)(void *))func_00320500)(p);
-    ((void (*)(void *, void *, void *))func_003201E0)(p + 0x30, m2, a->mtx);
+    ((void (*)(void *))sceVu0UnitMatrix)(p);
+    ((void (*)(void *, void *, void *))sceVu0ApplyMatrix)(p + 0x30, m2, a->mtx);
     if (vA0.f[0] == 0.0f && vA0.f[1] == 0.0f) {
-        ((void (*)(void *, void *))func_00320488)(p + 0x70, p + 0x30);
+        ((void (*)(void *, void *))sceVu0CopyVector)(p + 0x70, p + 0x30);
     } else {
         __asm__ volatile(
             "lqc2 $vf18, 0x0(%0)\n\t"
@@ -1330,26 +1330,26 @@ void func_00272368(void *a0) {
     } else {
         *(f32 *)(p + 0x78) = (D_005566D8 + *(f32 *)(p + 0x88)) * 0.001953125f;
     }
-    ((void (*)(void *, void *))func_003202A0)(vA0.f, vA0.f);
+    ((void (*)(void *, void *))sceVu0Normalize)(vA0.f, vA0.f);
     *(f32 *)(p + 0x70) = vA0.f[0] * *(f32 *)(p + 0x78);
     *(f32 *)(p + 0x74) = vA0.f[1] * *(f32 *)(p + 0x78);
-    ((void (*)(void *, void *, void *))func_00320410)(v90.f, v90.f, v80.f);
-    f = func_002759A0((s32 *)v90.f);
-    *(f32 *)(p + 0xA4) = func_002759D8(v90.f);
-    ((void (*)(void *, void *))func_003202A0)(v80.f, v90.f);
+    ((void (*)(void *, void *, void *))sceVu0SubVector)(v90.f, v90.f, v80.f);
+    f = vec3_length_002759A0((s32 *)v90.f);
+    *(f32 *)(p + 0xA4) = vec2_length_002759D8(v90.f);
+    ((void (*)(void *, void *))sceVu0Normalize)(v80.f, v90.f);
     if (p[0x8F]) {
         v90.f[0] = 0.0f;
         v90.f[1] = 0.0f;
         v90.f[2] = 1.0f;
-        v90.f[0] = (1.0f - (1.0f - ((f32 (*)(void *, void *))func_00320278)(v90.f, v80.f)) * 0.5f) / 0.3f;
+        v90.f[0] = (1.0f - (1.0f - ((f32 (*)(void *, void *))sceVu0InnerProduct)(v90.f, v80.f)) * 0.5f) / 0.3f;
         *(f32 *)(p + 0x7C) = 1.0f < v90.f[0] ? 0.0f : 1.0f - v90.f[0];
         if (0.0f <= *(f32 *)(p + 0x9C)) {
-            ((void (*)(void *, void *))func_00320498)(m, m2);
+            ((void (*)(void *, void *))sceVu0CopyMatrix)(m, m2);
             m[3][0] = 0.0f;
             m[3][1] = 0.0f;
             m[3][2] = 0.0f;
-            ((void (*)(void *, void *, void *))func_003201E0)(v90.f, m, v90.f);
-            v90.f[0] = (1.0f - ((f32 (*)(void *, void *))func_00320278)(p + 0x90, v80.f)) * 0.5f;
+            ((void (*)(void *, void *, void *))sceVu0ApplyMatrix)(v90.f, m, v90.f);
+            v90.f[0] = (1.0f - ((f32 (*)(void *, void *))sceVu0InnerProduct)(p + 0x90, v80.f)) * 0.5f;
             v90.f[0] = v90.f[0] / *(f32 *)(p + 0x9C);
             v90.f[0] = 1.0f < v90.f[0] ? 0.0f : 1.0f - v90.f[0];
             *(f32 *)(p + 0x7C) *= v90.f[0];
@@ -1372,15 +1372,15 @@ void func_00272368(void *a0) {
     }
 }
 
-void func_00272878(u8 *arg0) {
-    func_00320500(arg0 + 0x40);
+void ppp_lensflare_source_init_00272878(u8 *arg0) {
+    sceVu0UnitMatrix(arg0 + 0x40);
     *(f32 *)(arg0 + 0xAC) = 1.0f;
 }
 
 typedef struct { s32 w0; u8 *w4; u8 pad8[8]; u16 h10; u16 h12; u32 col; s32 w18; u16 h1C; u16 h1E; f32 *w20; s32 w24; s32 w28; s32 w2C; s32 pad30[4]; } I_002728B0;
 extern f32 D_005566D8;
 
-void func_002728B0(s32 *a, s32 flags) {
+void ppp_lensflare_ghosts_draw_002728B0(s32 *a, s32 flags) {
     f32 m[16];
     f32 out[16];
     I_002728B0 it;
@@ -1397,9 +1397,9 @@ void func_002728B0(s32 *a, s32 flags) {
     s32 n;
     if (p != D_00566840 && *(s32 *)(s + 4) != 0 && *(f32 *)(p + 0x7C) != 0.0f) {
         if (p[0x8F]) {
-            func_00320498((s32)m, p);
+            sceVu0CopyMatrix((s32)m, p);
         } else {
-            func_00320500(m);
+            sceVu0UnitMatrix(m);
             m[14] = D_005566D8 + *(f32 *)(p + 0x88);
         }
         { s32 c = a[1]; u8 *v = *(u8 **)(s + 4);
@@ -1441,7 +1441,7 @@ void func_002728B0(s32 *a, s32 flags) {
         for (n = s[8]; n > 0; ) {
             f32 k = *(f32 *)(e + 4);
             it.w4 = e;
-            func_00272250(&it);
+            sprite_anim_step_00272250(&it);
             n--;
             e += 8;
             x += wx * k;
@@ -1452,8 +1452,8 @@ void func_002728B0(s32 *a, s32 flags) {
             k *= *(f32 *)&a[3];
             m[0] = *(f32 *)p * k * ((f32 *)a[5])[0];
             m[5] = *(f32 *)(p + 0x14) * k * ((f32 *)a[5])[1];
-            func_00320210(out, (void *)a[2], m);
-            func_002722F0(&it);
+            sceVu0MulMatrix(out, (void *)a[2], m);
+            sprite_anim_draw_002722F0(&it);
         }
     }
 }
@@ -1468,13 +1468,13 @@ typedef struct {
     Ent272B98 e[1];
 } Obj272B98;
 
-void func_00272B98(u8 *a, s32 b, s32 c) {
+void ppp_lensflare_ghosts_set_anim_00272B98(u8 *a, s32 b, s32 c) {
     s32 i;
     s32 r;
 
     *(s32 *)(a + 4) = b;
     for (i = 0; i < a[8]; i++) {
-        ((void (*)(u8 *, s32))func_00272238)(a + 0x10 + i * 8, b);
+        ((void (*)(u8 *, s32))sprite_anim_reset_00272238)(a + 0x10 + i * 8, b);
     }
     if (!(a[9] & 1)) {
         r = c;
@@ -1486,7 +1486,7 @@ void func_00272B98(u8 *a, s32 b, s32 c) {
     }
 }
 
-void func_00272C98(u8 *arg0) {
+void ppp_lensflare_ghosts_reset_00272C98(u8 *arg0) {
     *(s32 *)(arg0 + 4) = 0;
     arg0[9] = 0;
     *(void **)arg0 = D_00566840;
@@ -1494,7 +1494,7 @@ void func_00272C98(u8 *arg0) {
 
 typedef struct { s32 w0; u8 *w4; u8 pad8[8]; u16 h10; u16 h12; u32 col; s32 w18; s32 w1C; f32 *w20; s32 w24; s32 w28; s32 w2C; s32 pad30[4]; } I_00272CB0;
 
-void func_00272CB0(s32 *a, s32 flags) {
+void ppp_lensflare_glare_draw_00272CB0(s32 *a, s32 flags) {
     f32 m[16];
     I_00272CB0 it;
     u8 *s = (u8 *)a[0];
@@ -1502,10 +1502,10 @@ void func_00272CB0(s32 *a, s32 flags) {
     f32 t;
     if (p != D_00566840 && *(s32 *)(s + 4) != 0 && *(f32 *)(p + 0x7C) != 0.0f) {
         if (p[0x8F]) {
-            func_00320498((s32)m, p);
+            sceVu0CopyMatrix((s32)m, p);
         } else {
             u8 *q;
-            func_00320500(m);
+            sceVu0UnitMatrix(m);
             q = D_005566A0;
             m[12] = *(f32 *)(q + 0x30) + *(f32 *)(p + 0x80);
             m[13] = *(f32 *)(q + 0x34) + *(f32 *)(p + 0x84);
@@ -1514,25 +1514,25 @@ void func_00272CB0(s32 *a, s32 flags) {
         t = *(f32 *)&a[3];
         m[0] *= t;
         m[5] *= t;
-        func_00320440(&m[0], &m[0], ((f32 *)a[4])[0]);
-        func_00320440(&m[4], &m[4], ((f32 *)a[4])[1]);
-        func_00320440(&m[8], &m[8], ((f32 *)a[4])[2]);
-        func_00320210(m, (void *)a[2], m);
+        sceVu0ScaleVector(&m[0], &m[0], ((f32 *)a[4])[0]);
+        sceVu0ScaleVector(&m[4], &m[4], ((f32 *)a[4])[1]);
+        sceVu0ScaleVector(&m[8], &m[8], ((f32 *)a[4])[2]);
+        sceVu0MulMatrix(m, (void *)a[2], m);
         it.col = a[1];
         ((u8 *)&it.col)[3] = ((u8 *)&it.col)[3] * *(f32 *)(p + 0x7C);
         it.w0 = *(s32 *)(s + 4);
         it.w4 = s + 8;
-        func_00272250(&it);
+        sprite_anim_step_00272250(&it);
         it.h12 = flags;
         it.w20 = m;
         it.w2C = 0;
         it.w18 = 0;
         it.w1C = 0;
-        func_002722F0(&it);
+        sprite_anim_draw_002722F0(&it);
     }
 }
 
-void func_00272E50(s32 *arg0) {
+void ppp_lensflare_glare_reset_00272E50(s32 *arg0) {
     arg0[1] = 0;
     arg0[0] = (s32)D_00566840;
 }
@@ -1543,7 +1543,7 @@ static inline f32 min_00272E68(f32 a, f32 b) {
     return b < a ? b : a;
 }
 
-void func_00272E68(void *arg, s32 flags) {
+void ppp_lensflare_streak_draw_00272E68(void *arg, s32 flags) {
     s32 *a = (s32 *)arg;
     f32 m[16];
     I_00272E68 it;
@@ -1551,45 +1551,45 @@ void func_00272E68(void *arg, s32 flags) {
     u8 *p = *(u8 **)s;
     f32 t;
     if (p != D_00566840 && *(s32 *)(s + 4) != 0 && *(f32 *)(p + 0x7C) != 0.0f) {
-        func_00320488(&m[0], p + 0x40);
-        func_00320488(&m[4], p + 0x50);
-        func_00320488(&m[8], p + 0x60);
-        func_00320488(&m[12], p + 0x30);
+        sceVu0CopyVector(&m[0], p + 0x40);
+        sceVu0CopyVector(&m[4], p + 0x50);
+        sceVu0CopyVector(&m[8], p + 0x60);
+        sceVu0CopyVector(&m[12], p + 0x30);
         t = *(f32 *)&a[3] * *(f32 *)(p + 0xA4) / *(u16 *)&a[4];
-        func_00320440(&m[0], &m[0], -t);
-        func_00320440(&m[4], &m[4], t);
+        sceVu0ScaleVector(&m[0], &m[0], -t);
+        sceVu0ScaleVector(&m[4], &m[4], t);
         if (!p[0x8F]) {
             u8 *q = D_005566A0;
             m[12] = *(f32 *)(q + 0x30) + *(f32 *)(p + 0x80);
             m[13] = *(f32 *)(q + 0x34) + *(f32 *)(p + 0x84);
             m[14] = *(f32 *)(q + 0x38) + *(f32 *)(p + 0x88);
         }
-        func_00320440(&m[0], &m[0], ((f32 *)a[5])[0]);
-        func_00320440(&m[4], &m[4], ((f32 *)a[5])[1]);
-        func_00320440(&m[8], &m[8], ((f32 *)a[5])[2]);
-        func_00320210(m, (void *)a[2], m);
+        sceVu0ScaleVector(&m[0], &m[0], ((f32 *)a[5])[0]);
+        sceVu0ScaleVector(&m[4], &m[4], ((f32 *)a[5])[1]);
+        sceVu0ScaleVector(&m[8], &m[8], ((f32 *)a[5])[2]);
+        sceVu0MulMatrix(m, (void *)a[2], m);
         t = *(f32 *)(p + 0xA4) / *(u16 *)((u8 *)a + 0x12);
         it.col = a[1];
         ((u8 *)&it.col)[3] = ((u8 *)&it.col)[3] * *(f32 *)(p + 0x7C) * min_00272E68(t, 1.0f);
         it.w0 = *(s32 *)(s + 4);
         it.w4 = s + 8;
-        func_00272250(&it);
+        sprite_anim_step_00272250(&it);
         it.h12 = flags;
         it.w20 = m;
         it.w2C = 0;
         it.w18 = 0;
         it.h1C = 0;
         it.h1E = 0;
-        func_002722F0(&it);
+        sprite_anim_draw_002722F0(&it);
     }
 }
 
-void func_002730A0(s32 *arg0, s32 arg1) {
+void ppp_lensflare_streak_set_anim_002730A0(s32 *arg0, s32 arg1) {
     arg0[1] = arg1;
-    func_00272238((u8 *)(arg0 + 2), (void *)arg1);
+    sprite_anim_reset_00272238((u8 *)(arg0 + 2), (void *)arg1);
 }
 
-void func_002730B8(s32 *arg0) {
+void ppp_lensflare_streak_reset_002730B8(s32 *arg0) {
     arg0[1] = 0;
     arg0[0] = (s32)D_00566840;
 }
@@ -1597,7 +1597,7 @@ void func_002730B8(s32 *arg0) {
 typedef struct { s32 w0; u8 *w4; u8 pad8[8]; u16 h10; u16 h12; u32 col; s32 w18; u16 h1C; u16 h1E; f32 *w20; s32 w24; s32 w28; s32 w2C; s32 pad30[4]; } I_002730D0;
 typedef struct { u8 *s; u32 col; void *mtx; f32 f; u16 h10; u8 b12; u8 b13; f32 *scale; } A_002730D0;
 
-void func_002730D0(void *arg, s32 flags) {
+void ppp_lensflare_flash_draw_002730D0(void *arg, s32 flags) {
     A_002730D0 *a = (A_002730D0 *)arg;
     f32 m[16];
     I_002730D0 it;
@@ -1610,10 +1610,10 @@ void func_002730D0(void *arg, s32 flags) {
         t = *(f32 *)(p + 0xA4) / a->h10;
         if (!(t > 1.0f)) r = 1.0f - t;
         if (p[0x8F]) {
-            func_00320498((s32)m, p);
+            sceVu0CopyMatrix((s32)m, p);
         } else {
             u8 *q;
-            func_00320500(m);
+            sceVu0UnitMatrix(m);
             q = D_005566A0;
             m[12] = *(f32 *)(q + 0x30) + *(f32 *)(p + 0x80);
             m[13] = *(f32 *)(q + 0x34) + *(f32 *)(p + 0x84);
@@ -1629,30 +1629,30 @@ void func_002730D0(void *arg, s32 flags) {
         case 1: m[5] = a->f * r; break;
         case 2: m[5] = t * a->f + a->f; break;
         }
-        func_00320440(&m[0], &m[0], a->scale[0]);
-        func_00320440(&m[4], &m[4], a->scale[1]);
-        func_00320210(m, a->mtx, m);
+        sceVu0ScaleVector(&m[0], &m[0], a->scale[0]);
+        sceVu0ScaleVector(&m[4], &m[4], a->scale[1]);
+        sceVu0MulMatrix(m, a->mtx, m);
         it.col = a->col;
         ((u8 *)&it.col)[3] = ((u8 *)&it.col)[3] * *(f32 *)(p + 0x7C) * r;
         it.w0 = *(s32 *)(s + 4);
         it.w4 = s + 8;
-        func_00272250(&it);
+        sprite_anim_step_00272250(&it);
         it.h12 = flags;
         it.w20 = m;
         it.w2C = 0;
         it.w18 = 0;
         it.h1C = 0;
         it.h1E = 0;
-        func_002722F0(&it);
+        sprite_anim_draw_002722F0(&it);
     }
 }
 
-void func_002732F8(s32 *arg0) {
+void ppp_lensflare_flash_reset_002732F8(s32 *arg0) {
     arg0[1] = 0;
     arg0[0] = (s32)D_00566840;
 }
 
-void func_00273310(u8 *a0, s32 a1) {
+void ppp_trail_segment_list_set_flags_00273310(u8 *a0, s32 a1) {
     u8 *p = *(u8 **)(a0 + 0x18);
     a1 |= 8;
     while (p != 0) { *(s32 *)(p + 0xC) = 0;
@@ -1669,7 +1669,7 @@ extern Q16 D_00382B20[];
 extern u128 D_00382B50[];
 extern struct { s32 x, y; } D_00577150;
 
-s32 func_00273F60(S_002752A8 *a) {
+s32 ppp_trail_build_packet_00273F60(S_002752A8 *a) {
     struct { W_00273F60 *w; s32 pad[3]; } L;
     W_00273F60 *w;
     N_00273F60 *n;
@@ -1677,7 +1677,7 @@ s32 func_00273F60(S_002752A8 *a) {
     u8 *q;
 
     /* GNU nested functions: they reach L through the static chain ($2), as in the original. */
-    void func_00273348(void) {
+    void ppp_trail_draw_first_quad_00273348(void) {
         __asm__ volatile(
             ".set noreorder\n\t"
             "ori $2, $0, 0x8000\n\t"
@@ -1974,7 +1974,7 @@ s32 func_00273F60(S_002752A8 *a) {
             : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$10", "memory");
     }
 
-    void func_002737B0(void) {
+    void ppp_trail_draw_quads_002737B0(void) {
         __asm__ volatile(
             ".set noreorder\n\t"
             "ori $2, $0, 0x8000\n\t"
@@ -2304,7 +2304,7 @@ s32 func_00273F60(S_002752A8 *a) {
             : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "memory");
     }
 
-    void func_00273C78(void) {
+    void ppp_trail_draw_end_quad_00273C78(void) {
         *(W_00273F60 **)&L.w->x20 = (W_00273F60 *)L.w->x0; /* aliases L.w in the original */
         __asm__ volatile(
             ".set noreorder\n\t"
@@ -2468,20 +2468,20 @@ s32 func_00273F60(S_002752A8 *a) {
             : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "memory");
     }
 
-    void func_00273EE0(void) {
+    void ppp_trail_draw_helper_a_00273EE0(void) {
         __asm__ volatile("lqc2 $vf11, 0x0(%0)" : : "r"(L.w->x4));
         *(W_00273F60 **)&L.w->x4 = (W_00273F60 *)(L.w->x4 + L.w->x14); /* aliases L.w in the original */
         L.w->x1C--;
     }
 
-    void func_00273F20(void) {
+    void ppp_trail_draw_helper_b_00273F20(void) {
         __asm__ volatile("lqc2 $vf12, 0x0(%0)" : : "r"(L.w->x4));
         *(W_00273F60 **)&L.w->x4 = (W_00273F60 *)(L.w->x4 + L.w->x14); /* aliases L.w in the original */
         L.w->x1C--;
     }
 
     if (((N_00273F60 *)a->x4)->x38 + ((N_00273F60 *)a->x4)->x3C < 3) return 0;
-    L.w = (W_00273F60 *)func_002BB5F8(0x40);
+    L.w = (W_00273F60 *)op_spr_alloc(0x40);
     q = a->x8;
     w = L.w;
     w->x18 = (u64 *)q;
@@ -2583,23 +2583,23 @@ s32 func_00273F60(S_002752A8 *a) {
     if (w->x28 != 0) {
         w->x1C = w->x28;
         w->x4 = w->x30;
-        func_00273EE0();
+        ppp_trail_draw_helper_a_00273EE0();
         if (L.w->x1C == 0) {
             L.w->x4 = L.w->x34;
             L.w->x1C = L.w->x2C;
             goto s2;
         }
-        func_00273F20();
+        ppp_trail_draw_helper_b_00273F20();
         if (L.w->x1C == 0) {
             L.w->x4 = L.w->x34;
             L.w->x1C = L.w->x2C;
             goto s3;
         }
-        func_00273348();
+        ppp_trail_draw_first_quad_00273348();
         L.w->x28--;
-        func_002737B0();
+        ppp_trail_draw_quads_002737B0();
         if (L.w->x2C == 0) {
-            func_00273C78();
+            ppp_trail_draw_end_quad_00273C78();
             goto done;
         }
         L.w->x1C = L.w->x2C;
@@ -2608,14 +2608,14 @@ s32 func_00273F60(S_002752A8 *a) {
     } else {
         w->x4 = w->x34;
         w->x1C = w->x2C;
-        func_00273EE0();
+        ppp_trail_draw_helper_a_00273EE0();
     s2:
-        func_00273F20();
+        ppp_trail_draw_helper_b_00273F20();
     s3:
-        func_00273348();
+        ppp_trail_draw_first_quad_00273348();
     s4:
-        func_002737B0();
-        func_00273C78();
+        ppp_trail_draw_quads_002737B0();
+        ppp_trail_draw_end_quad_00273C78();
     }
 done:
     p = L.w->x0;
@@ -2623,7 +2623,7 @@ done:
     *(u128 *)p = D_00382B50[0];
     a->x8 = (u8 *)(p + 2);
     p[1].q = *(u128 *)&D_00577150;
-    func_002BB730(0x40);
+    op_spr_free(0x40);
     return 1;
 }
 
@@ -2631,7 +2631,7 @@ extern void (*D_00382B10[])(void *, void *, f32);
 
 typedef struct { f32 f0; f32 f1; f32 f2; f32 f3; f32 f4; f32 f5; f32 f6; f32 f7; } F_00274308;
 
-void func_00274308(void *argp) {
+void ppp_trail_update_00274308(void *argp) {
     u128 m[4];
     u128 v0[1];
     u128 v1[1];
@@ -2738,7 +2738,7 @@ void func_00274308(void *argp) {
     idx = *(u16 *)(n + 0x34);
     seg = base + idx * 0x30;
     for (i = over; i > 0; i--) {
-        func_00273310(seg, fl & 0x20);
+        ppp_trail_segment_list_set_flags_00273310(seg, fl & 0x20);
         idx++;
         if (idx == max) {
             idx = 0;
@@ -2755,31 +2755,31 @@ void func_00274308(void *argp) {
     f.f5 = *(f32 *)(node + 0x18);
     f.f6 = *(f32 *)(node + 0x14);
     f.f7 = *(f32 *)(node + 0xC);
-    func_00320488(v3, node);
-    func_002756E8((u8 *)v1, seg + 0x20);
+    sceVu0CopyVector(v3, node);
+    vec3_copy_002756E8((u8 *)v1, seg + 0x20);
     ((s32 *)v1)[3] = 0;
-    func_00320488(v2, seg);
+    sceVu0CopyVector(v2, seg);
     rem = start - end;
     last = rem + lim;
     i = 0;
     if ((fl & 0x120) == 0x100) {
-        func_00320410((s32 *)v0, (s32)v3, (s32)v2);
-        g = ((f32 (*)(void *))func_002759A0)(v0);
+        sceVu0SubVector((s32 *)v0, (s32)v3, (s32)v2);
+        g = ((f32 (*)(void *))vec3_length_002759A0)(v0);
         f.f1 = g;
         f.f2 = f.f3;
         if (g < f.f4) f.f2 = f.f3 + (f.f6 - f.f6 * (g - f.f5) / (f.f4 - f.f5));
-        func_003202A0((s32)v0, (s32)v0);
-        func_003203D0((f32 *)v1, (f32 *)v0, f.f2, (f32 *)v1);
-        if (norm) func_003202A0((s32)v1, (s32)v1);
-        r = func_00275578();
+        sceVu0Normalize((s32)v0, (s32)v0);
+        sceVu0InterVector((f32 *)v1, (f32 *)v0, f.f2, (f32 *)v1);
+        if (norm) sceVu0Normalize((s32)v1, (s32)v1);
+        r = vu0_rand_int_00275578();
         D_00382B10[r % 3](m, arg, *(f32 *)((u8 *)arg->c + 0x28) * (f32)(r % 1001 - 500) / 500.0f);
-        func_003201E0(v1, m, v1);
-        func_003203D0((f32 *)v1, (f32 *)v1, *(f32 *)((u8 *)arg->c + 0x24), (f32 *)(seg + 0x20));
-        if (norm) func_003202A0((s32)v1, (s32)v1);
+        sceVu0ApplyMatrix(v1, m, v1);
+        sceVu0InterVector((f32 *)v1, (f32 *)v1, *(f32 *)((u8 *)arg->c + 0x24), (f32 *)(seg + 0x20));
+        if (norm) sceVu0Normalize((s32)v1, (s32)v1);
     }
     while (1) {
-        func_00320410((s32 *)v0, (s32)v3, (s32)v2);
-        g = ((f32 (*)(void *))func_002759A0)(v0);
+        sceVu0SubVector((s32 *)v0, (s32)v3, (s32)v2);
+        g = ((f32 (*)(void *))vec3_length_002759A0)(v0);
         f.f1 = g;
         if ((f.f7 != 0.0f && *(f32 *)(node + 0x18) < g) || (f.f7 == 0.0f && g < *(f32 *)(node + 0x18))) {
             if (*(u8 **)(node + 0x1C) == 0) {
@@ -2795,13 +2795,13 @@ void func_00274308(void *argp) {
                     } else {
                         seg += 0x30;
                     }
-                    func_00273310(seg, fl & 0x20);
+                    ppp_trail_segment_list_set_flags_00273310(seg, fl & 0x20);
                 }
                 if (fl & 0x80) fl |= 0x20;
                 goto out;
             }
             node = *(u8 **)(node + 0x1C);
-            func_00320488(v3, node);
+            sceVu0CopyVector(v3, node);
             if (i == 0) *(u8 **)(n + 0x14) = node;
             f.f4 = *(f32 *)(node + 0x10);
             f.f5 = *(f32 *)(node + 0x18);
@@ -2821,11 +2821,11 @@ void func_00274308(void *argp) {
         } else {
             seg += 0x30;
         }
-        func_00320488(w1, v2);
-        func_002756E8((u8 *)w0, (u8 *)v1);
-        func_00320440(w2, v1, f.f0);
-        func_003203F8((s32)v2, (s32)v2, (f32 *)w2);
-        func_002756E8(seg, (u8 *)v2);
+        sceVu0CopyVector(w1, v2);
+        vec3_copy_002756E8((u8 *)w0, (u8 *)v1);
+        sceVu0ScaleVector(w2, v1, f.f0);
+        sceVu0AddVector((s32)v2, (s32)v2, (f32 *)w2);
+        vec3_copy_002756E8(seg, (u8 *)v2);
         f.f2 = f.f3;
         if (f.f1 < f.f4) {
             fl |= 0x2000;
@@ -2833,15 +2833,15 @@ void func_00274308(void *argp) {
         } else {
             fl &= ~0x2000;
         }
-        func_003202A0((s32)v0, (s32)v0);
-        func_003203D0((f32 *)v1, (f32 *)v0, f.f2, (f32 *)v1);
-        if (norm) func_003202A0((s32)v1, (s32)v1);
-        r = func_00275578();
+        sceVu0Normalize((s32)v0, (s32)v0);
+        sceVu0InterVector((f32 *)v1, (f32 *)v0, f.f2, (f32 *)v1);
+        if (norm) sceVu0Normalize((s32)v1, (s32)v1);
+        r = vu0_rand_int_00275578();
         D_00382B10[r % 3](m, arg, *(f32 *)((u8 *)arg->c + 0x28) * (f32)(r % 1001 - 500) / 500.0f);
-        func_003201E0(v1, m, v1);
+        sceVu0ApplyMatrix(v1, m, v1);
         if (i <= rem) {
-            func_003203D0((f32 *)v1, (f32 *)v1, *(f32 *)((u8 *)arg->c + 0x24), (f32 *)(seg + 0x20));
-            if (norm) func_003202A0((s32)v1, (s32)v1);
+            sceVu0InterVector((f32 *)v1, (f32 *)v1, *(f32 *)((u8 *)arg->c + 0x24), (f32 *)(seg + 0x20));
+            if (norm) sceVu0Normalize((s32)v1, (s32)v1);
             t = ((f32)r * 3.0517578125e-05f * 2.0f + -1.0f) * *(f32 *)((u8 *)arg->c + 0x3C);
             t += *(f32 *)(prev + 0x1C);
             if (1.0f < t) t = 1.0f;
@@ -2850,8 +2850,8 @@ void func_00274308(void *argp) {
             prev = *(u8 **)(seg + 0x18);
             while (prev != 0) {
                 u8 *p = prev + (*(u16 *)(prev + 0x34) * 0x30 + 0x40);
-                func_002756E8(p, (u8 *)w1);
-                func_002756E8(p + 0x20, (u8 *)w0);
+                vec3_copy_002756E8(p, (u8 *)w1);
+                vec3_copy_002756E8(p + 0x20, (u8 *)w0);
                 *(f32 *)(p + 0x1C) = *(f32 *)(seg + 0x1C);
                 *(u8 **)(prev + 0x14) = node;
                 prev = *(u8 **)(prev + 8);
@@ -2865,18 +2865,18 @@ void func_00274308(void *argp) {
             else if (t < 0.0f) t = 0.0f;
             *(f32 *)(seg + 0x1C) = t;
             if (spawn != 0 && !(r & mask)) {
-                q = (u8 *)func_00274F90((void **)arg->b);
+                q = (u8 *)freelist_pop_00274F90((void **)arg->b);
                 if (q != 0) {
                     n[0x1E]++;
                     s.p = q;
                     s.b = ((u8 *)arg->b)[1];
-                    func_00274E20(&s);
+                    ppp_trail_node_init_00274E20(&s);
                     *(u8 **)(q + 0x14) = node;
                     *(u16 *)(q + 0x3E) |= *(u16 *)(n + 0x3E) & 0x1400;
                     q[0x1E] = n[0x1E];
                     *(f32 *)(q + 0x30) = *(f32 *)(n + 0x30) + (f32)start + (f32)i - (f32)rem;
-                    func_002756E8(q + 0x40, (u8 *)w1);
-                    func_002756E8(q + 0x60, (u8 *)w0);
+                    vec3_copy_002756E8(q + 0x40, (u8 *)w1);
+                    vec3_copy_002756E8(q + 0x60, (u8 *)w0);
                     *(f32 *)(q + 0x5C) = *(f32 *)(prev + 0x1C);
                     x = *(u8 **)n;
                     if (x) *(u8 **)(x + 4) = q;
@@ -2897,7 +2897,7 @@ void func_00274308(void *argp) {
                 if (n[0x1E] >= ((u8 *)arg->c)[0x40]) spawn = 0;
             }
         }
-        func_002756E8(seg + 0x20, (u8 *)v1);
+        vec3_copy_002756E8(seg + 0x20, (u8 *)v1);
     }
 out:
     i = *(u16 *)(n + 0x34);
@@ -2942,7 +2942,7 @@ typedef struct Node_00274E20 {
 } Node_00274E20;
 typedef struct { Node_00274E20 *p; u8 b; } S_00274E20;
 
-void func_00274E20(void *a) {
+void ppp_trail_node_init_00274E20(void *a) {
     S_00274E20 *s = (S_00274E20 *)a;
     Node_00274E20 *p = s->p;
     V_00274E20 *q;
@@ -2973,7 +2973,7 @@ void func_00274E20(void *a) {
     q->w[3] = 0x11000000;
 }
 
-void func_00274ED0(u8 *a) {
+void ppp_trail_node_release_00274ED0(u8 *a) {
     u8 *p = a + 0x40;
     s32 n = *(u16 *)(a + 0x3C);
     s32 f = *(u16 *)(a + 0x3E) & 0x20;
@@ -2981,11 +2981,11 @@ void func_00274ED0(u8 *a) {
     u8 *c;
     for (;
     n > 0;
-    n--, p += 0x30) func_00273310(p, f);
+    n--, p += 0x30) ppp_trail_segment_list_set_flags_00273310(p, f);
     p = a + (*(u16 *)(a + 0x34) * 0x30 + 0x40);
     for (n = *(u16 *)(a + 0x38);
     n > 0;
-    n--, p += 0x30) func_00273310(p, f);
+    n--, p += 0x30) ppp_trail_segment_list_set_flags_00273310(p, f);
     c = *(u8 **)(a + 0xC);
     if (c) { b = *(u8 **)(a + 8);
     if (b) *(u8 **)(b + 0xC) = c;
@@ -2993,14 +2993,14 @@ void func_00274ED0(u8 *a) {
     };
 }
 
-void **func_00274F90(void **arg0) {
+void **freelist_pop_00274F90(void **arg0) {
     void **p = arg0[1];
     if (!p) return 0;
     arg0[1] = *p;
     return p;
 }
 
-void func_00274FB0(u8 *a, u8 b, u8 c) {
+void ppp_trail_pool_init_00274FB0(u8 *a, u8 b, u8 c) {
     u8 *p;
     s32 n;
     s32 sz;
@@ -3015,29 +3015,29 @@ void func_00274FB0(u8 *a, u8 b, u8 c) {
 }
 __asm__(".balign 8");
 
-void func_00275010(s32 *a, s32 *b) {
+void ppp_trail_release_all_00275010(s32 *a, s32 *b) {
     s32 *n = (s32 *)*a;
     while (n) {
         s32 *c = n;
         n = (s32 *)*n;
-        ((void (*)(s32 *))func_00274ED0)(c);
+        ((void (*)(s32 *))ppp_trail_node_release_00274ED0)(c);
         *c = b[1];
         b[1] = (s32)c;
     }
     *a = 0;
 }
 
-void func_00275078(u8 *a, u8 *b, u8 *c, u8 *d) {
+void ppp_trail_spawn_00275078(u8 *a, u8 *b, u8 *c, u8 *d) {
     u8 *p;
     struct S_00275078 s;
     u32 fl;
     u8 v;
     u8 *q;
-    p = (u8 *)func_00274F90((void **)b);
+    p = (u8 *)freelist_pop_00274F90((void **)b);
     if (p) { s.p = p;
     s.b = b[1];
     fl = 0x100;
-    func_00274E20(&s);
+    ppp_trail_node_init_00274E20(&s);
     *(s32 *)(p + 0x5C) = 0;
     *(s32 *)(p + 0x30) = 0;
     v = a[4];
@@ -3046,8 +3046,8 @@ void func_00275078(u8 *a, u8 *b, u8 *c, u8 *d) {
     if (v & 8) fl |= 0x400;
     if (v & 0x20) fl |= 0x1000;
     *(u16 *)(p + 0x3E) |= fl;
-    func_002756E8(p + 0x40, c);
-    func_002756E8(p + 0x60, d);
+    vec3_copy_002756E8(p + 0x40, c);
+    vec3_copy_002756E8(p + 0x60, d);
     q = *(u8 **)a;
     if (q) *(u8 **)(q + 4) = p;
     *(u8 **)p = q;
@@ -3056,37 +3056,37 @@ void func_00275078(u8 *a, u8 *b, u8 *c, u8 *d) {
     };
 }
 
-void func_00275168(A_00275168 *a) {
+void ppp_trail_update_list_00275168(A_00275168 *a) {
     u8 *p = a->w0;
     s32 fl = 0;
     B_00275168 b;
     u8 *n;
     if (p[4] & 2) { p[4] &= ~2;
     fl = 0x20;
-    } func_00320500(&b);
+    } sceVu0UnitMatrix(&b);
     b.a = a->w4;
     b.b = a->wC;
     b.c = a->w8;
     n = *(u8 **)p;
-    while (n != 0) { if (*(u16 *)(n + 0x3E) & 0x200) { func_002756E8(n + (*(u16 *)(n + 0x34) * 0x30 + 0x40), a->w10);
-    func_002756E8(n + *(u16 *)(n + 0x34) * 0x30 + 0x60, a->w14);
+    while (n != 0) { if (*(u16 *)(n + 0x3E) & 0x200) { vec3_copy_002756E8(n + (*(u16 *)(n + 0x34) * 0x30 + 0x40), a->w10);
+    vec3_copy_002756E8(n + *(u16 *)(n + 0x34) * 0x30 + 0x60, a->w14);
     } if (*(u16 *)(n + 0x3E) & 0x100) *(u16 *)(n + 0x3E) |= fl;
     b.n = n;
-    func_00274308(&b);
+    ppp_trail_update_00274308(&b);
     if (*(u16 *)(n + 0x3E) & 0x10) { N_00275168 *m = (N_00275168 *)n;
     N_00275168 *x;
     n = *(u8 **)n;
     x = m->next;
     if (x != 0) x->prev = m->prev;
     m->prev->next = x;
-    func_00274ED0((u8 *)m);
+    ppp_trail_node_release_00274ED0((u8 *)m);
     m->next = a->wC->prev;
     a->wC->prev = m;
     } else { n = *(u8 **)n;
     } };
 }
 
-void func_002752A8(u8 ***a, s32 b, s32 c, s32 d, u8 **e, s64 f, s64 g, s32 h) {
+void ppp_trail_draw_list_002752A8(u8 ***a, s32 b, s32 c, s32 d, u8 **e, s64 f, s64 g, s32 h) {
     S_002752A8 s;
     u8 *buf = *e;
     u8 **node = *a;
@@ -3103,7 +3103,7 @@ void func_002752A8(u8 ***a, s32 b, s32 c, s32 d, u8 **e, s64 f, s64 g, s32 h) {
     if (node != 0) {
         for (; node != 0; node = (u8 **)*node) {
             s.x4 = node;
-            if (func_00273F60(&s)) {
+            if (ppp_trail_build_packet_00273F60(&s)) {
                 last = buf;
                 buf = s.x8;
                 *(u128 *)last = 0;
@@ -3114,32 +3114,32 @@ void func_002752A8(u8 ***a, s32 b, s32 c, s32 d, u8 **e, s64 f, s64 g, s32 h) {
         }
     }
     if (buf != *e) {
-        r = func_0031E5F0(2);
+        r = sceDmaGetChan(2);
         *s.x14 |= 0x8000;
         last[3] = 0x70;
-        func_0031D4C8(0, 0);
+        sceGsSyncPath(0, 0);
         FlushCache(0);
-        func_0031E940(r, (s32)*e);
+        sceDmaSend(r, (s32)*e);
         *e = buf;
     }
 }
 
-void func_002753C8(void *arg0) {
+void ppp_trail_head_clear_002753C8(void *arg0) {
     *(s32 *)arg0 = 0;
     *((u8 *)arg0 + 4) = 0;
 }
 
-s32 func_002753D8(f32 *a, f32 *out) {
+s32 atan2f_checked_002753D8(f32 *a, f32 *out) {
     f32 x = a[0];
     f32 y = a[1];
     f32 r;
     r = x * y;
     if (r > 0.0f) {
         r = (x > 0.0f) ? 0.0f : -3.14159274f;
-        r = r + func_0032AED8(y / x);
+        r = r + atan(y / x);
     } else if (r < 0.0f) {
         r = (y > 0.0f) ? 1.57079637f : -1.57079637f;
-        r = r - func_0032AED8(x / y);
+        r = r - atan(x / y);
     } else if (x != 0.0f) {
         r = (x > 0.0f) ? 0.0f : 3.14159274f;
     } else {
@@ -3150,11 +3150,11 @@ s32 func_002753D8(f32 *a, f32 *out) {
     return 1;
 }
 
-void func_00275558(void) {
+void rand16_advance_00275558(void) {
     D_00382B60 = (D_00382B60 * 0x80D + 7) & 0xFFFF;
 }
 
-s32 func_00275578() {
+s32 vu0_rand_int_00275578() {
     s32 ret;
     __asm__ volatile(
         ".set noreorder\n\t"
@@ -3184,7 +3184,7 @@ s32 func_00275578() {
 
 typedef struct { f32 org[4]; f32 dir[4]; f32 radius; f32 t; } Ray_002755B8;
 
-s32 func_002755B8(Ray_002755B8 *ray) {
+s32 ray_sphere_intersect_002755B8(Ray_002755B8 *ray) {
     f32 d;
     f32 a;
     f32 c;
@@ -3203,12 +3203,12 @@ s32 func_002755B8(Ray_002755B8 *ray) {
     c = -b;
     b = a + a;
     if (d < 0.0f) return 0;
-    ray->t = (c - func_00275978(d)) / b;
+    ray->t = (c - vu0_sqrtf_00275978(d)) / b;
     return 1;
 }
 
 /* .word: vmaxy.x $vf1, $vf1, $vf1y */
-f32 func_002756A8(f32 x, f32 y) {
+f32 vu0_maxf_002756A8(f32 x, f32 y) {
     f32 v[4];
     v[0] = x;
     v[1] = y;
@@ -3216,7 +3216,7 @@ f32 func_002756A8(f32 x, f32 y) {
     return v[0];
 }
 
-void func_002756D0(void *d, void *s) {
+void vu0_move_xy_store_vf31_002756D0(void *d, void *s) {
     __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x0(%1)\n\t.word 0x4B81133C\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
 }
 
@@ -3231,7 +3231,7 @@ static inline void Vu0Scale_002756E8(f32 *v, u32 k) {
         : : "r"(v), "r"(k) : "memory");
 }
 
-void func_002756E8(u8 *d, u8 *s) {
+void vec3_copy_002756E8(u8 *d, u8 *s) {
     __asm__ __volatile__(
         "lqc2 $vf1, 0x0(%0)\n"
         "lqc2 $vf4, 0x0(%1)\n"
@@ -3241,23 +3241,23 @@ void func_002756E8(u8 *d, u8 *s) {
 }
 
 /* .word: vmulx.xyz $vf2, $vf2, $vf1x */
-void func_00275700(f32 *d, void *a, f32 s) {
+void vec3_scale_00275700(f32 *d, void *a, f32 s) {
     d[0] = s;
     __asm__ __volatile__("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x0(%1)\n\t.word 0x4BC11098\n\tsqc2 $vf2, 0x0(%0)" : : "r"(d), "r"(a) : "memory");
 }
 
-void func_00275718(f32 *d, void *s, f32 f) {
+void vec2_scale_00275718(f32 *d, void *s, f32 f) {
     d[0] = f;
     __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x0(%1)\n\t.word 0x4B811098 /* vmulx.xy $vf2, $vf2, $vf1x */\n\tsqc2 $vf2, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
 }
 
-void func_00275730(void *d, void *a, void *b) {
+void vec2_add_00275730(void *d, void *a, void *b) {
     __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x0(%2)\n\tlqc2 $vf3, 0x0(%0)\n\t.word 0x4B8208E8\n\tsqc2 $vf3, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
 typedef int q128_00275748 __attribute__((mode(TI)));
 
-void func_00275748(u8 *d, void *a, u8 *b) {
+void vec3_sub_00275748(u8 *d, void *a, u8 *b) {
     __asm__ __volatile__(
         "lqc2 $vf1, 0x0(%1)\n"
         "lqc2 $vf2, 0x0(%2)\n"
@@ -3268,15 +3268,15 @@ void func_00275748(u8 *d, void *a, u8 *b) {
 }
 
 /* .word: vadd.xyz $vf3, $vf1, $vf2 */
-void func_00275760(u8 *d, void *a, void *b) {
+void vec3_add_00275760(u8 *d, void *a, void *b) {
     __asm__ __volatile__("lqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x0(%2)\n\tlqc2 $vf3, 0x0(%0)\n\t.word 0x4BC208E8\n\tsqc2 $vf3, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-void func_00275778(void *d, void *a, void *b) {
+void vec2_sub_00275778(void *d, void *a, void *b) {
     __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x0(%2)\n\tlqc2 $vf3, 0x0(%0)\n\t.word 0x4B8208EC /* vsub.xy $vf3, $vf1, $vf2 */\n\tsqc2 $vf3, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-void func_00275790(void *d, void *s, void *t) {
+void vu0_offset_to_gs_xy_00275790(void *d, void *s, void *t) {
     u32 f;
     __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x0(%1)\n\t.word 0x4B820868 /* vadd.xy $vf1, $vf1, $vf2 */\n\t.word 0x4B9F097D /* vftoi4.xy $vf31, $vf1 */\n\t.word 0x4A7F097C /* vftoi0.zw $vf31, $vf1 */" : : "r"(s), "r"(t));
     __asm__ volatile("qmtc2.ni %1, $vf29\n\t.set noreorder\n\tctc2.ni $0, $vi16\n\t.word 0x4BA0082C /* vsub.xyw $vf0, $vf1, $vf0 */\n\t.word 0x4B81E82C /* vsub.xy $vf0, $vf29, $vf1 */\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\t.set reorder\n\tcfc2.ni %0, $vi16" : "=r"(f) : "r"(0x4580000045800000UL));
@@ -3286,7 +3286,7 @@ void func_00275790(void *d, void *s, void *t) {
     __asm__ volatile("sqc2 $vf31, 0x0(%0)" : : "r"(d) : "memory");
 }
 
-void func_00275800(void *d, void *s) {
+void vu0_vec_to_gs_xy_00275800(void *d, void *s) {
     u32 f;
     __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\t.word 0x4B82097D /* vftoi4.xy $vf2, $vf1 */\n\t.word 0x4A62097C /* vftoi0.zw $vf2, $vf1 */" : : "r"(s));
     __asm__ volatile("qmtc2.ni %1, $vf29\n\t.set noreorder\n\tctc2.ni $0, $vi16\n\t.word 0x4BA0082C /* vsub.xyw $vf0, $vf1, $vf0 */\n\t.word 0x4B81E82C /* vsub.xy $vf0, $vf29, $vf1 */\n\tvnop\n\tvnop\n\tvnop\n\tvnop\n\t.set reorder\n\tcfc2.ni %0, $vi16" : "=r"(f) : "r"(0x4580000045800000UL));
@@ -3296,12 +3296,12 @@ void func_00275800(void *d, void *s) {
     __asm__ volatile("sqc2 $vf2, 0x0(%0)" : : "r"(d) : "memory");
 }
 
-void func_00275868(void *d, void *s) {
+void vec2_normalize_00275868(void *d, void *s) {
     __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\t.word 0x4B810FEA\n\t.word 0x4B1FFFC1\n\t.word 0x4A1F03BD\n\tvwaitq\n\t.word 0x4B0007E0\n\t.word 0x4A7F03BC\n\tvwaitq\n\t.word 0x4B800FDC\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
 }
 
 /* cfc2.ni is emitted as a .word (fixed $2) so gas adds no hazard nop and can fill the jr delay slot */
-s32 func_00275898(void *d, void *m, void *p) {
+s32 vu0_project_clip_00275898(void *d, void *m, void *p) {
     s32 f;
     __asm__ volatile("lqc2 $vf1, 0x0(%0)\n\tlqc2 $vf2, 0x10(%0)\n\tlqc2 $vf3, 0x20(%0)\n\tlqc2 $vf4, 0x30(%0)\n\tlqc2 $vf5, 0x0(%1)\n\t.word 0x4BE509BC /* vmulax.xyzw ACC, $vf1, $vf5x */\n\t.word 0x4BE510BD /* vmadday.xyzw ACC, $vf2, $vf5y */\n\t.word 0x4BE518BE /* vmaddaz.xyzw ACC, $vf3, $vf5z */\n\t.word 0x4BE5214B /* vmaddw.xyzw $vf5, $vf4, $vf5w */\n\t.word 0x4BE503BC /* vdiv Q, $vf0w, $vf5w */" : : "r"(m), "r"(p) : "memory");
     __asm__ volatile("qmtc2.ni %0, $vf29" : : "r"(0x4580000045800000UL));
@@ -3311,11 +3311,11 @@ s32 func_00275898(void *d, void *m, void *p) {
     return f;
 }
 
-void func_00275918(void *d, void *s) {
+void vu0_persp_divide_ftoi_00275918(void *d, void *s) {
     __asm__ volatile("lqc2 $vf10, 0x0(%1)\n\t.word 0x4BEA03BC\n\tvwaitq\n\t.word 0x4BC0525C\n\t.word 0x4B89497D\n\t.word 0x4A49497C\n\t.word 0x4A29517C\n\tsqc2 $vf9, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
 }
 
-f32 func_00275940(s32 n, f32 x) {
+f32 float_pow_int_00275940(s32 n, f32 x) {
     f32 r = 1.0f;
     if (n > 0) { do { r *= x;
     } while (--n != 0);
@@ -3326,9 +3326,9 @@ typedef int q128_00275978 __attribute__((mode(TI)));
 typedef union { f32 f[4]; s32 i[4]; q128_00275978 q; } Vu0Buf_00275978;
 typedef union { Q16 s; q128_00275978 q; } Q16q_00275978;
 extern s32 D_005568B4;
-extern void func_002BEE60();
+extern void mat_from_direction_002BEE60();
 
-f32 func_00275978(f32 x) {
+f32 vu0_sqrtf_00275978(f32 x) {
     Vu0Buf_00275978 v;
     f32 r;
     s32 t;
@@ -3345,33 +3345,33 @@ f32 func_00275978(f32 x) {
     return r;
 }
 
-f32 func_002759A0(s32 *a) {
+f32 vec3_length_002759A0(s32 *a) {
     f32 v[4] __attribute__((aligned(16)));
     __asm__ volatile("lqc2 $vf10, 0x0(%1)\n\t.word 0x4BCA52AA /* vmul.xyz $vf10, $vf10, $vf10 */\n\t.word 0x4BC9533C /* vmove.xyz $vf9, $vf10 */\n\t.word 0x4A894A40 /* vaddx.y $vf9, $vf9, $vf9x */\n\t.word 0x4A494A41 /* vaddy.z $vf9, $vf9, $vf9y */\n\t.word 0x4B0903BD /* vsqrt Q, $vf9z */\n\tvwaitq\n\t.word 0x4B0002A0 /* vaddq.x $vf10, $vf0, Q */\n\tsqc2 $vf10, %0" : "=m"(*(u128 *)v) : "r"(a));
     return v[0];
 }
 
 /* .word: vmul.xy $vf10, $vf10, $vf10; vaddx.y $vf10, $vf10, $vf10x */
-f32 func_002759D8(void *a) {
+f32 vec2_length_002759D8(void *a) {
     f32 r;
     __asm__ __volatile__(".set noreorder\n\tlqc2 $vf10, 0x0(%1)\n\t.word 0x4B8A52AA\n\t.word 0x4A8A5280\n\t.word 0x4A8A03BD\n\tvwaitq\n\tcfc2.ni $2, $vi22\n\tmtc1 $2, %0\n\t.set reorder" : "=f"(r) : "r"(a) : "$2");
     return r;
 }
 
-s32 func_00275A00(s32 arg0, s32 arg1) {
+s32 vec3_distance_00275A00(s32 arg0, s32 arg1) {
     s32 b[4];
     s32 r;
-    func_00320410(b, arg0, arg1);
-    r = ((s32 (*)(s32 *))func_002759A0)(b);
+    sceVu0SubVector(b, arg0, arg1);
+    r = ((s32 (*)(s32 *))vec3_length_002759A0)(b);
     return r;
 }
 
 typedef struct { u16 *tbl; u16 unk4; u16 cur; } S275A30;
-u16 func_00275A30(S275A30 *a) {
+u16 index_freelist_alloc_00275A30(S275A30 *a) {
 u16 n; if (a->cur == 0xFFFF) return 0xFFFF; n = a->cur; a->cur = a->tbl[n]; return n;
 }
 
-void func_00275A60(u8 *p, u16 *b, u16 n) {
+void index_freelist_init_00275A60(u8 *p, u16 *b, u16 n) {
     u16 i = 1;
     *(u16 **)p = b;
     *(u16 *)(p + 6) = 0;
@@ -3383,13 +3383,13 @@ void func_00275A60(u8 *p, u16 *b, u16 n) {
 }
 
 extern u128 D_00275AA8_tbl[] __asm__("D_00382B70");
-void func_00320390(f32, f32 *, f32 *);
+void sceVu0DivVector(f32, f32 *, f32 *);
 extern s8 D_00382B90[];
 
-void func_00275AA8(s32 a, s32 b, u8 *c, f32 t) {
+void ppp_clut_build_threshold_00275AA8(s32 a, s32 b, u8 *c, f32 t) {
     f32 v[4];
     f32 w[4];
-    s8 *tbl = (s8 *)func_002BB5F8(0x20);
+    s8 *tbl = (s8 *)op_spr_alloc(0x20);
     s32 n = t;
     u32 *dst;
     s32 i;
@@ -3427,21 +3427,21 @@ void func_00275AA8(s32 a, s32 b, u8 *c, f32 t) {
     v[1] = ((u8 *)&a)[1];
     v[2] = ((u8 *)&a)[2];
     v[3] = ((u8 *)&a)[3];
-    func_00320410((s32 *)v, (s32)v, (s32)w);
-    func_00320390(len, v, v);
+    sceVu0SubVector((s32 *)v, (s32)v, (s32)w);
+    sceVu0DivVector(len, v, v);
     for (; i < n; i++) {
         col = (u32)w[3] << 24;
         col |= (u32)w[0];
         lo = (u32)w[1] << 8;
         lo |= (u32)w[2] << 16;
         *dst = col | lo;
-        func_003203F8((s32)w, (s32)w, v);
+        sceVu0AddVector((s32)w, (s32)w, v);
         dst += tbl[i & 0x1F];
     }
-    func_002BB730(0x20);
+    op_spr_free(0x20);
 }
 
-/* MATCH func_00275D88 */
+/* MATCH ppp_model_draw_with_flags_00275D88 */
 typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; u16 xC; u16 xE; s32 x10; s32 x14; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; s32 f44; u8 pad48[0x28]; } Spr_275D88;
 /* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
 typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_00275D88;
@@ -3451,7 +3451,7 @@ static inline void ColorMul_00275D88(void *d, void *x, void *y) {
 }
 extern u8 D_00556860[];
 extern u8 D_00556820[];
-void func_00275D88(u8 *a, s32 idx, u8 *col, s32 x, s32 y, s32 z, s32 flags, s32 mtx, u8 *unused, s32 v) {
+void ppp_model_draw_with_flags_00275D88(u8 *a, s32 idx, u8 *col, s32 x, s32 y, s32 z, s32 flags, s32 mtx, u8 *unused, s32 v) {
     f32 m[16];
     Spr_275D88 pk;
     u8 *tex;
@@ -3474,7 +3474,7 @@ void func_00275D88(u8 *a, s32 idx, u8 *col, s32 x, s32 y, s32 z, s32 flags, s32 
         if (k & 0x10) {
 pk.f30 = m;
 pk.f0 |= 0x2000;
-func_00320210(m, D_005566A0, q = a + 0x10);
+sceVu0MulMatrix(m, D_005566A0, q = a + 0x10);
         } else {
             q = a + 0x10;
         }
@@ -3497,16 +3497,16 @@ func_00320210(m, D_005566A0, q = a + 0x10);
         pk.f2C = q;
         pk.f34 = D_005568C8;
 
-        D_005568C8 = func_002C0D18((s32)tex, &pk);
+        D_005568C8 = md_draw_002C0D18((s32)tex, &pk);
     }
 }
 
 typedef struct { u64 x0 : 11; u64 p0 : 5; u64 x1 : 11; u64 p1 : 5; u64 y0 : 11; u64 p2 : 5; u64 y1 : 11; u64 p3 : 5; } Sc_00275FC0;
 
-void func_00275FC0(void *a0) {
+void ppp_quad_setup_gs_state_00275FC0(void *a0) {
     u8 *a = a0;
     u64 t;
-    u64 *p = (u64 *)func_002BB5F8(0x90);
+    u64 *p = (u64 *)op_spr_alloc(0x90);
     Sc_00275FC0 *s;
 
     p[0] = 0x4000000000000001;
@@ -3581,12 +3581,12 @@ void func_00275FC0(void *a0) {
         ".word 0x4A400683 /* vaddw.z $vf26, $vf0, $vf0w */\n\t"
         ".word 0x4A200787 /* vsubw.w $vf30, $vf0, $vf0w */\n\t"
         : : "r"(p), "r"(*(u8 **)(a + 0x28)), "r"(*(u8 **)(a + 0x20)), "r"(a) : "$2", "memory");
-    func_002BB730(0x90);
+    op_spr_free(0x90);
 }
 
 extern f32 D_00556AF0[];
 
-s32 func_00276210(void *a, s32 b) {
+s32 ppp_quad_build_billboard_00276210(void *a, s32 b) {
     s32 tmp[4] __attribute__((aligned(16)));
     u8 *p;
     s32 flag;
@@ -3779,7 +3779,7 @@ s32 func_00276210(void *a, s32 b) {
     return 0;
 }
 
-void func_002764F8(u8 *a, u8 *b, u8 *c) {
+void ppp_trail_calc_002764F8(u8 *a, u8 *b, u8 *c) {
     u8 *p = a + (**(s32 **)(c + 0xC) + 0xA0);
     u8 *q = p + 0x10;
     u8 *s = a + (*(s32 *)(*(u8 **)(c + 0xC) + 8) + 0xA0);
@@ -3788,12 +3788,12 @@ void func_002764F8(u8 *a, u8 *b, u8 *c) {
         f32 v[4];
         f32 w[4];
         A_00275168 r;
-        func_00320498((s32)m, a + 0x10);
+        sceVu0CopyMatrix((s32)m, a + 0x10);
         *(u128 *)m[3] = 0;
         m[3][3] = 1.0f;
-        func_003201E0(v, m, s);
-        func_003202A0((s32)v, (s32)v);
-        func_00320488(w, a + 0x40);
+        sceVu0ApplyMatrix(v, m, s);
+        sceVu0Normalize((s32)v, (s32)v);
+        sceVu0CopyVector(w, a + 0x40);
         if (*(s32 *)(a + 0xC) == *(s32 *)b) {
             if (*(s32 *)(a + 0xC) == 0) {
                 u8 *t = a + (*(s32 *)(*(u8 **)(c + 0xC) + 4) + 0xA0);
@@ -3808,7 +3808,7 @@ void func_002764F8(u8 *a, u8 *b, u8 *c) {
                 if (b[0x59]) p[4] |= 4;
                 if (b[0x5C]) p[4] |= 0x10;
                 if (b[0x5B]) p[4] |= 0x20;
-                func_00275078(p, *(u8 **)(p + 0x60), (u8 *)w, (u8 *)v);
+                ppp_trail_spawn_00275078(p, *(u8 **)(p + 0x60), (u8 *)w, (u8 *)v);
             }
             *(u16 *)(p + 0x70) += *(u16 *)(b + 0x10);
             *(u16 *)(p + 0x72) += *(u16 *)(b + 0x12);
@@ -3864,11 +3864,11 @@ void func_002764F8(u8 *a, u8 *b, u8 *c) {
         r.wC = *(N_00275168 **)(p + 0x60);
         r.w4 = *(s32 *)(p + 0x64);
         r.w0 = p;
-        func_00275168(&r);
+        ppp_trail_update_list_00275168(&r);
     }
 }
 
-void func_002769C0(u8 *a, u8 *b, u8 *c) {
+void ppp_trail_draw_002769C0(u8 *a, u8 *b, u8 *c) {
     f32 uv[4];
     f32 pos[2];
     u8 *v;
@@ -3898,15 +3898,15 @@ void func_002769C0(u8 *a, u8 *b, u8 *c) {
     uv[1] = *(u16 *)(D_00556610 + 0xD2) * scale;
     uv[2] = *(u16 *)(D_00556610 + 0xD4) * scale;
     uv[3] = *(u16 *)(D_00556610 + 0xD6) * scale;
-    func_002752A8((u8 ***)v, (s32)D_005567A0, (s32)pos, (s32)(v + 0x10), (u8 **)&D_005568C8, alpha, test, (s32)uv);
+    ppp_trail_draw_list_002752A8((u8 ***)v, (s32)D_005567A0, (s32)pos, (s32)(v + 0x10), (u8 **)&D_005568C8, alpha, test, (s32)uv);
 }
 
 typedef struct { u8 pad0[0xC]; s32 xC; u8 pad10[0x14]; s32 x24; u8 pad28[4]; s32 x2C; } R_276AC8;
 
-void func_00276AC8(u8 *a, u8 *b) {
+void ppp_trail_init_00276AC8(u8 *a, u8 *b) {
     u8 *q = a + (**(s32 **)(b + 0xC) + 0xA0);
     R_276AC8 *r = (R_276AC8 *)(q + 0x10);
-    func_002753C8(q);
+    ppp_trail_head_clear_002753C8(q);
     *(u64 *)(q + 0x70) = 0;
     *(u64 *)(q + 0x78) = 0;
     *(u64 *)(q + 0x80) = 0;
@@ -3917,7 +3917,7 @@ void func_00276AC8(u8 *a, u8 *b) {
     r->x2C = 0;
 }
 
-void func_00276B28(u8 *a, u8 *b) {
+void ppp_trail_reset_00276B28(u8 *a, u8 *b) {
     u8 *p = a + (**(s32 **)(b + 0xC) + 0xA0);
     u8 *q = p + 0x10;
     *(u64 *)(p + 0x70) = 0;
@@ -3930,10 +3930,10 @@ void func_00276B28(u8 *a, u8 *b) {
     *(s32 *)(q + 0x2C) = 0;
 }
 
-void func_00276B60(void) {
+void stub_ppp_00276B60(void) {
 }
 
-void func_00276B68(u8 *a, u8 *b, u8 *c) {
+void ppp_trail_target_calc_00276B68(u8 *a, u8 *b, u8 *c) {
     u8 *v = a + (**(s32 **)(c + 0xC) + 0xA0);
     u32 k;
     u8 *q;
@@ -3945,170 +3945,170 @@ void func_00276B68(u8 *a, u8 *b, u8 *c) {
     else q = D_00566840;
     *(u8 **)(v + 0x1C) = q;
     if (q == D_00566840) *(u8 **)(v + 0x1C) = 0;
-    } if (!D_005568B4) func_002756E8(v, a + 0x40);
+    } if (!D_005568B4) vec3_copy_002756E8(v, a + 0x40);
 }
 
-void func_00276C18(u8 *arg0, u8 *arg1) {
+void ppp_trail_target_init_00276C18(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
     *(s32 *)(p + 0x1C) = 0;
     *(s32 *)(p + 0xC) = 0;
 }
 
-void func_00276C38(u8 *arg0, u8 *arg1) {
+void ppp_trail_target_reset_00276C38(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (**(s32 **)(arg1 + 0xC) + 0xA0);
     *(f32 *)(p + 0xC) = 1.0f;
     *(s32 *)(p + 0x1C) = 0;
 }
 
-void func_00276C60(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x3);
+void ppp_trail_pool_init_1x3_00276C60(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x3);
 }
 
-void func_00276C80(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x8);
+void ppp_trail_pool_init_1x8_00276C80(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x8);
 }
 
-void func_00276CA0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x8);
+void ppp_trail_pool_init_4x8_00276CA0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x8);
 }
 
-void func_00276CC0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x80, 0x8);
+void ppp_trail_pool_init_128x8_00276CC0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x80, 0x8);
 }
 
-void func_00276CE0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x10);
+void ppp_trail_pool_init_1x16_00276CE0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x10);
 }
 
-void func_00276D00(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x10);
+void ppp_trail_pool_init_4x16_00276D00(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x10);
 }
 
-void func_00276D20(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x40, 0x10);
+void ppp_trail_pool_init_64x16_00276D20(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x40, 0x10);
 }
 
-void func_00276D40(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x18);
+void ppp_trail_pool_init_1x24_00276D40(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x18);
 }
 
-void func_00276D60(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x18);
+void ppp_trail_pool_init_4x24_00276D60(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x18);
 }
 
-void func_00276D80(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x20);
+void ppp_trail_pool_init_1x32_00276D80(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x20);
 }
 
-void func_00276DA0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x20);
+void ppp_trail_pool_init_4x32_00276DA0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x20);
 }
 
-void func_00276DC0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x20, 0x20);
+void ppp_trail_pool_init_32x32_00276DC0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x20, 0x20);
 }
 
-void func_00276DE0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x28);
+void ppp_trail_pool_init_1x40_00276DE0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x28);
 }
 
-void func_00276E00(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x28);
+void ppp_trail_pool_init_4x40_00276E00(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x28);
 }
 
-void func_00276E20(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x30);
+void ppp_trail_pool_init_1x48_00276E20(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x30);
 }
 
-void func_00276E40(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x30);
+void ppp_trail_pool_init_4x48_00276E40(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x30);
 }
 
-void func_00276E60(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x40);
+void ppp_trail_pool_init_1x64_00276E60(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x40);
 }
 
-void func_00276E80(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x40);
+void ppp_trail_pool_init_4x64_00276E80(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x40);
 }
 
-void func_00276EA0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x40);
+void ppp_trail_pool_init_16x64_00276EA0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x40);
 }
 
-void func_00276EC0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x80);
+void ppp_trail_pool_init_1x128_00276EC0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0x80);
 }
 
-void func_00276EE0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x80);
+void ppp_trail_pool_init_4x128_00276EE0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0x80);
 }
 
-void func_00276F00(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x80);
+void ppp_trail_pool_init_8x128_00276F00(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x80);
 }
 
-void func_00276F20(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0xFF);
+void ppp_trail_pool_init_1x255_00276F20(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x1, 0xFF);
 }
 
-void func_00276F40(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0xFF);
+void ppp_trail_pool_init_4x255_00276F40(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x4, 0xFF);
 }
 
-void func_00276F60(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x10);
+void ppp_trail_pool_init_8x16_00276F60(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x10);
 }
 
-void func_00276F80(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x10);
+void ppp_trail_pool_init_16x16_00276F80(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x10);
 }
 
-void func_00276FA0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x18, 0x10);
+void ppp_trail_pool_init_24x16_00276FA0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x18, 0x10);
 }
 
-void func_00276FC0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x18);
+void ppp_trail_pool_init_8x24_00276FC0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x18);
 }
 
-void func_00276FE0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x18);
+void ppp_trail_pool_init_16x24_00276FE0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x18);
 }
 
-void func_00277000(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x20);
+void ppp_trail_pool_init_8x32_00277000(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x20);
 }
 
-void func_00277020(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x20);
+void ppp_trail_pool_init_16x32_00277020(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x20);
 }
 
-void func_00277040(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x18, 0x20);
+void ppp_trail_pool_init_24x32_00277040(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x18, 0x20);
 }
 
-void func_00277060(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x28);
+void ppp_trail_pool_init_8x40_00277060(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x28);
 }
 
-void func_00277080(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x28);
+void ppp_trail_pool_init_16x40_00277080(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x28);
 }
 
-void func_002770A0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x30);
+void ppp_trail_pool_init_8x48_002770A0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x30);
 }
 
-void func_002770C0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x30);
+void ppp_trail_pool_init_16x48_002770C0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x10, 0x30);
 }
 
-void func_002770E0(u8 *arg0, u8 *arg1) {
-    func_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x40);
+void ppp_trail_pool_init_8x64_002770E0(u8 *arg0, u8 *arg1) {
+    ppp_trail_pool_init_00274FB0(arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0) + 0xA0), 0x8, 0x40);
 }
 
-void func_00277100(u8 *a0, u8 *a1, u8 *a2) {
+void ppp_trail_emit_at_head_00277100(u8 *a0, u8 *a1, u8 *a2) {
     u8 *p = a0 + (*(s32 *)(*(u8 **)(a2 + 0xC) + 0x4) + 0xA0);
     u8 *n;
     u8 *t;
@@ -4131,11 +4131,11 @@ void func_00277100(u8 *a0, u8 *a1, u8 *a2) {
                 if (t == 0) {
                     e = 0;
                 } else {
-                    e = func_00258568(D_00556610, t);
+                    e = ppp_obj_alloc_00258568(D_00556610, t);
                     if (e == 0) return;
                     *(u8 **)(e + 4) = a0;
                 }
-                func_002756E8(e + (*(s32 *)(a1 + 0x8) + 0xA0), n + (n[0x36] * 0x30 + 0x40));
+                vec3_copy_002756E8(e + (*(s32 *)(a1 + 0x8) + 0xA0), n + (n[0x36] * 0x30 + 0x40));
             }
         }
     } else {
@@ -4145,17 +4145,17 @@ void func_00277100(u8 *a0, u8 *a1, u8 *a2) {
                 if (t == 0) {
                     e = 0;
                 } else {
-                    e = func_00258568(D_00556610, t);
+                    e = ppp_obj_alloc_00258568(D_00556610, t);
                     if (e == 0) return;
                     *(u8 **)(e + 4) = a0;
                 }
-                func_002756E8(e + (*(s32 *)(a1 + 0x8) + 0xA0), n + (n[0x36] * 0x30 + 0x40));
+                vec3_copy_002756E8(e + (*(s32 *)(a1 + 0x8) + 0xA0), n + (n[0x36] * 0x30 + 0x40));
             }
         }
     }
 }
 
-void func_002772D8(s32 arg0, void *arg1) {
+void ppp_trail_flag_init_002772D8(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 0x4) + arg0;
     *(u8 *)(p + 0xA0) = 0;
 }
@@ -4184,7 +4184,7 @@ typedef struct {
 
 extern s32 D_005568B4;
 
-void func_002772F0(u8 *obj, Key2772F0 *key, u8 *info) {
+void ppp_trail_param_accum_002772F0(u8 *obj, Key2772F0 *key, u8 *info) {
     s32 *ofs;
     Add2772F0 *add;
     Dst2772F0 *dst;
@@ -4244,7 +4244,7 @@ void func_002772F0(u8 *obj, Key2772F0 *key, u8 *info) {
     }
 }
 
-void func_002775C8(u8 *a, u8 *b) {
+void ppp_trail_param_reset_002775C8(u8 *a, u8 *b) {
     a += *(s32 *)*(s32 *)(b + 0xC) + 0xA0;
     *(s32 *)(a + 0x28) = 0;
     *(s32 *)(a + 0x20) = 0;
@@ -4258,9 +4258,9 @@ void func_002775C8(u8 *a, u8 *b) {
 
 typedef struct { s16 x, y, z; } S277600Vtx;
 typedef struct { s16 bank; s16 count; u16 *list; } S277600Set;
-extern void func_00275748(u8 *, void *, u8 *);
+extern void vec3_sub_00275748(u8 *, void *, u8 *);
 
-void func_00277600(u8 *a, u8 *b, u8 *c) {
+void ppp_morph_vertex_emit_calc_00277600(u8 *a, u8 *b, u8 *c) {
     f32 m[16];
     f32 v[4];
     u16 *p;
@@ -4281,7 +4281,7 @@ void func_00277600(u8 *a, u8 *b, u8 *c) {
     u8 *d1;
 
     if (D_005568B4 != 0) return;
-    r = func_00275578();
+    r = vu0_rand_int_00275578();
     if (b[9] == 0xFF) return;
     if ((r >> 8) & b[9]) return;
     if (*(u32 *)(b + 0xC) == 0xFFFFFFFF) return;
@@ -4298,7 +4298,7 @@ void func_00277600(u8 *a, u8 *b, u8 *c) {
     mtx = a + 0x10;
     v[3] = 1.0f;
     flag = b[0xA];
-    func_00320498((s32)m, mtx);
+    sceVu0CopyMatrix((s32)m, mtx);
     if (flag != 0) {
         i = r % set->count;
     } else {
@@ -4311,7 +4311,7 @@ void func_00277600(u8 *a, u8 *b, u8 *c) {
         if (t == 0) {
             e = 0;
         } else {
-            e = func_00258568(g, t);
+            e = ppp_obj_alloc_00258568(g, t);
             if (e == 0) return;
             *(u8 **)(e + 4) = a;
         }
@@ -4321,15 +4321,15 @@ void func_00277600(u8 *a, u8 *b, u8 *c) {
         v[0] = src->x;
         v[1] = src->y;
         v[2] = src->z;
-        func_003201E0(d0, mtx, v);
+        sceVu0ApplyMatrix(d0, mtx, v);
         src = verts2 + k;
         v[0] = src->x;
         v[1] = src->y;
         v[2] = src->z;
-        func_003201E0(v, m, v);
-        func_00275748(d1, v, a + 0x40);
+        sceVu0ApplyMatrix(v, m, v);
+        vec3_sub_00275748(d1, v, a + 0x40);
         if (flag != 0) {
-            i = func_00275578() % set->count;
+            i = vu0_rand_int_00275578() % set->count;
         } else {
             i++;
             if (i >= set->count) i = 0;
@@ -4338,16 +4338,16 @@ void func_00277600(u8 *a, u8 *b, u8 *c) {
     *p = i;
 }
 
-void func_002778E8(s32 arg0, void *arg1) {
+void ppp_vertex_emit_init_002778E8(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 0x0) + arg0;
     *(s16 *)(p + 0xA0) = 0;
 }
 
-void func_00277900(u8 *a, u8 *b, s16 *c, u8 **out) {
+void ppp_vertex_emit_spawn_pos_vel_00277900(u8 *a, u8 *b, s16 *c, u8 **out) {
     u128 v[1]; u8 *g; u8 *p; u8 *e; u8 *d0; u8 *d1;
     g = D_00556610;
     p = *(u8 **)(g + 0x3C) + *(s32 *)(b + 0x10) * 16;
-    if (p == 0) *out = 0; else { e = func_00258568(g, p); *out = e; if (e == 0) return; *(u8 **)(e + 4) = a; }
+    if (p == 0) *out = 0; else { e = ppp_obj_alloc_00258568(g, p); *out = e; if (e == 0) return; *(u8 **)(e + 4) = a; }
     ((f32 *)v)[0] = c[0];
     ((f32 *)v)[1] = c[1];
     ((f32 *)v)[2] = c[2];
@@ -4355,30 +4355,30 @@ void func_00277900(u8 *a, u8 *b, s16 *c, u8 **out) {
     
     d0 = *out + (*(s32 *)(b + 0x14) + 0xA0);
     d1 = *out + (*(s32 *)(b + 0x1C) + 0xA0);
-    func_003201E0(v, a + 0x10, v);
-    func_002756E8(d0, (u8 *)v);
-    func_00320410((s32 *)v, (s32)v, (s32)(a + 0x40));
-    func_003202A0((s32)v, (s32)v);
-    func_00320440(v, v, *(f32 *)(b + 8));
-    func_002756E8(d1, (u8 *)v);
+    sceVu0ApplyMatrix(v, a + 0x10, v);
+    vec3_copy_002756E8(d0, (u8 *)v);
+    sceVu0SubVector((s32 *)v, (s32)v, (s32)(a + 0x40));
+    sceVu0Normalize((s32)v, (s32)v);
+    sceVu0ScaleVector(v, v, *(f32 *)(b + 8));
+    vec3_copy_002756E8(d1, (u8 *)v);
 }
 
-void func_00277A28(u8 *a, u8 *b, u8 *c) {
-    if (D_005568B4 == 0 && b[0xD] != 0xFF && !((func_00275578() >> 8) & b[0xD]) && *(u32 *)(b + 0x10) != 0xFFFFFFFF && *(u32 *)(b + 0x18) != 0xFFFFFFFF) {
-        ((void (*)(u8 *, u8 *, void *, u8 *, s32, s32, s32))func_002720D0)(a, b, func_00277900, a + (**(s32 **)(c + 0xC) + 0xA0), *(s16 *)(b + 4), b[0xE], b[0xC]);
+void ppp_vertex_emit_calc_00277A28(u8 *a, u8 *b, u8 *c) {
+    if (D_005568B4 == 0 && b[0xD] != 0xFF && !((vu0_rand_int_00275578() >> 8) & b[0xD]) && *(u32 *)(b + 0x10) != 0xFFFFFFFF && *(u32 *)(b + 0x18) != 0xFFFFFFFF) {
+        ((void (*)(u8 *, u8 *, void *, u8 *, s32, s32, s32))ppp_vertex_emit_run_002720D0)(a, b, ppp_vertex_emit_spawn_pos_vel_00277900, a + (**(s32 **)(c + 0xC) + 0xA0), *(s16 *)(b + 4), b[0xE], b[0xC]);
     }
 }
 
-void func_00277AE8(s32 arg0, void *arg1) {
+void ppp_vertex_emit_init_00277AE8(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 0x0) + arg0;
     *(s16 *)(p + 0xA0) = 0;
 }
 
-void func_00277B00(u8 *a, u8 *b, s16 *c, u8 **out) {
+void ppp_vertex_emit_spawn_pos_dir_00277B00(u8 *a, u8 *b, s16 *c, u8 **out) {
     u128 v[1]; u8 *g; u8 *p; u8 *e; u8 *d0; u8 *d1;
     g = D_00556610;
     p = *(u8 **)(g + 0x3C) + *(s32 *)(b + 0xC) * 16;
-    if (p == 0) *out = 0; else { e = func_00258568(g, p); *out = e; if (e == 0) return; *(u8 **)(e + 4) = a; }
+    if (p == 0) *out = 0; else { e = ppp_obj_alloc_00258568(g, p); *out = e; if (e == 0) return; *(u8 **)(e + 4) = a; }
     ((f32 *)v)[0] = c[0];
     ((f32 *)v)[1] = c[1];
     ((f32 *)v)[2] = c[2];
@@ -4386,25 +4386,25 @@ void func_00277B00(u8 *a, u8 *b, s16 *c, u8 **out) {
     
     d0 = *out + (*(s32 *)(b + 0x10) + 0xA0);
     d1 = *out + (*(s32 *)(b + 0x18) + 0xA0);
-    func_003201E0(v, a + 0x10, v);
-    func_002756E8(d0, (u8 *)v);
-    func_00320410((s32 *)v, (s32)v, (s32)(a + 0x40));
-    func_003202A0((s32)v, (s32)v);
-    func_002756E8(d1, (u8 *)v);
+    sceVu0ApplyMatrix(v, a + 0x10, v);
+    vec3_copy_002756E8(d0, (u8 *)v);
+    sceVu0SubVector((s32 *)v, (s32)v, (s32)(a + 0x40));
+    sceVu0Normalize((s32)v, (s32)v);
+    vec3_copy_002756E8(d1, (u8 *)v);
 }
 
-void func_00277C18(u8 *a, u8 *b, u8 *c) {
-    if (D_005568B4 == 0 && b[0x7] != 0xFF && !((func_00275578() >> 8) & b[0x7]) && *(u32 *)(b + 0xC) != 0xFFFFFFFF && *(u32 *)(b + 0x14) != 0xFFFFFFFF) {
-        ((void (*)(u8 *, u8 *, void *, u8 *, s32, s32, s32))func_002720D0)(a, b, func_00277B00, a + (**(s32 **)(c + 0xC) + 0xA0), *(s16 *)(b + 4), b[0x8], b[0x6]);
+void ppp_vertex_emit_calc_00277C18(u8 *a, u8 *b, u8 *c) {
+    if (D_005568B4 == 0 && b[0x7] != 0xFF && !((vu0_rand_int_00275578() >> 8) & b[0x7]) && *(u32 *)(b + 0xC) != 0xFFFFFFFF && *(u32 *)(b + 0x14) != 0xFFFFFFFF) {
+        ((void (*)(u8 *, u8 *, void *, u8 *, s32, s32, s32))ppp_vertex_emit_run_002720D0)(a, b, ppp_vertex_emit_spawn_pos_dir_00277B00, a + (**(s32 **)(c + 0xC) + 0xA0), *(s16 *)(b + 4), b[0x8], b[0x6]);
     }
 }
 
-void func_00277CD8(s32 arg0, void *arg1) {
+void ppp_vertex_emit_init_00277CD8(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 0x0) + arg0;
     *(s16 *)(p + 0xA0) = 0;
 }
 
-void func_00277CF0(u8 *a, u8 *b, s16 *c, u8 **out) {
+void ppp_vertex_emit_spawn_pos_dir_vel_00277CF0(u8 *a, u8 *b, s16 *c, u8 **out) {
     u128 v[1];
     u8 *g = D_00556610;
     u8 *t = *(u8 **)(g + 0x3C) + *(s32 *)(b + 0x10) * 16;
@@ -4416,7 +4416,7 @@ void func_00277CF0(u8 *a, u8 *b, s16 *c, u8 **out) {
     if (t == 0) {
         *out = 0;
     } else {
-        e = func_00258568(g, t);
+        e = ppp_obj_alloc_00258568(g, t);
         *out = e;
         if (e == 0) return;
         *(u8 **)(e + 4) = a;
@@ -4428,19 +4428,19 @@ void func_00277CF0(u8 *a, u8 *b, s16 *c, u8 **out) {
     p0 = *out + (*(s32 *)(b + 0x14) + 0xA0);
     p2 = *out + (*(s32 *)(b + 0x1C) + 0xA0);
     p1 = *out + (*(s32 *)(b + 0x24) + 0xA0);
-    func_003201E0(v, a + 0x10, v);
-    func_002756E8(p0, (u8 *)v);
-    func_00320410((s32 *)v, (s32)v, (s32)(a + 0x40));
-    func_003202A0((s32)v, (s32)v);
-    func_002756E8(p1, (u8 *)v);
-    func_00320440(v, v, *(f32 *)(b + 8));
-    func_002756E8(p2, (u8 *)v);
+    sceVu0ApplyMatrix(v, a + 0x10, v);
+    vec3_copy_002756E8(p0, (u8 *)v);
+    sceVu0SubVector((s32 *)v, (s32)v, (s32)(a + 0x40));
+    sceVu0Normalize((s32)v, (s32)v);
+    vec3_copy_002756E8(p1, (u8 *)v);
+    sceVu0ScaleVector(v, v, *(f32 *)(b + 8));
+    vec3_copy_002756E8(p2, (u8 *)v);
 }
 
 typedef struct { s16 x, y, z; } S277E38Vtx;
 typedef struct { s16 bank; s16 count; u16 *list; } S277E38Set;
 
-void func_00277E38(u8 *a, u8 *b, u8 *c) {
+void ppp_vertex_emit_twice_calc_00277E38(u8 *a, u8 *b, u8 *c) {
     f32 v[4];
     u16 *p;
     s32 flag;
@@ -4459,15 +4459,15 @@ void func_00277E38(u8 *a, u8 *b, u8 *c) {
 
     if (D_005568B4 != 0) return;
     if (b[0xD] != 0xFF) {
-        if (((func_00275578() >> 8) & b[0xD]) == 0) {
+        if (((vu0_rand_int_00275578() >> 8) & b[0xD]) == 0) {
             if (*(u32 *)(b + 0x10) == 0xFFFFFFFF) return;
             if (*(u32 *)(b + 0x18) == 0xFFFFFFFF) return;
             if (*(u32 *)(b + 0x20) == 0xFFFFFFFF) return;
-            if (func_002720D0(a, b, func_00277CF0, a + (**(s32 **)(c + 0xC) + 0xA0), *(s16 *)(b + 4), b[0xE], b[0xC]) == 0) return;
+            if (ppp_vertex_emit_run_002720D0(a, b, ppp_vertex_emit_spawn_pos_dir_vel_00277CF0, a + (**(s32 **)(c + 0xC) + 0xA0), *(s16 *)(b + 4), b[0xE], b[0xC]) == 0) return;
         }
     }
     if (D_005568B4 != 0) return;
-    r = func_00275578();
+    r = vu0_rand_int_00275578();
     if (b[0xD] == 0xFF) return;
     if ((r >> 8) & b[0xD]) return;
     if (*(u32 *)(b + 0x10) == 0xFFFFFFFF) return;
@@ -4491,7 +4491,7 @@ void func_00277E38(u8 *a, u8 *b, u8 *c) {
         if (t == 0) {
             e = 0;
         } else {
-            e = func_00258568(g, t);
+            e = ppp_obj_alloc_00258568(g, t);
             if (e == 0) return;
             *(u8 **)(e + 4) = a;
         }
@@ -4503,15 +4503,15 @@ void func_00277E38(u8 *a, u8 *b, u8 *c) {
         d0 = e + (*(s32 *)(b + 0x14) + 0xA0);
         d2 = e + (*(s32 *)(b + 0x1C) + 0xA0);
         d1 = e + (*(s32 *)(b + 0x24) + 0xA0);
-        func_003201E0(v, a + 0x10, v);
-        func_002756E8(d0, (u8 *)v);
-        func_00320410((s32 *)v, (s32)v, (s32)(a + 0x40));
-        func_003202A0((s32)v, (s32)v);
-        func_002756E8(d1, (u8 *)v);
-        func_00320440(v, v, *(f32 *)(b + 8));
-        func_002756E8(d2, (u8 *)v);
+        sceVu0ApplyMatrix(v, a + 0x10, v);
+        vec3_copy_002756E8(d0, (u8 *)v);
+        sceVu0SubVector((s32 *)v, (s32)v, (s32)(a + 0x40));
+        sceVu0Normalize((s32)v, (s32)v);
+        vec3_copy_002756E8(d1, (u8 *)v);
+        sceVu0ScaleVector(v, v, *(f32 *)(b + 8));
+        vec3_copy_002756E8(d2, (u8 *)v);
         if (flag != 0) {
-            i = func_00275578() % set->count;
+            i = vu0_rand_int_00275578() % set->count;
         } else {
             i++;
             if (i >= set->count) i = 0;
@@ -4520,12 +4520,12 @@ void func_00277E38(u8 *a, u8 *b, u8 *c) {
     *p = i;
 }
 
-void func_00278188(s32 arg0, void *arg1) {
+void ppp_vertex_emit_init_00278188(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 0x0) + arg0;
     *(s16 *)(p + 0xA0) = 0;
 }
 
-void func_002781A0(u8 *a0, u8 *a1, s16 *a2, u8 **a3) {
+void ppp_vertex_emit_spawn_pos_vel_002781A0(u8 *a0, u8 *a1, s16 *a2, u8 **a3) {
     u8 *g = D_00556610;
     u8 *t = *(u8 **)(g + 0x3C) + *(s32 *)(a1 + 0x10) * 16;
     f32 v[4];
@@ -4535,7 +4535,7 @@ void func_002781A0(u8 *a0, u8 *a1, s16 *a2, u8 **a3) {
     if (t == 0) {
         *a3 = 0;
     } else {
-        r = func_00258568(g, t);
+        r = ppp_obj_alloc_00258568(g, t);
         *a3 = r;
         if (r == 0) {
             return;
@@ -4548,15 +4548,15 @@ void func_002781A0(u8 *a0, u8 *a1, s16 *a2, u8 **a3) {
     v[3] = 1.0f;
     p = *a3 + (*(s32 *)(a1 + 0x14) + 0xA0);
     q = *a3 + (*(s32 *)(a1 + 0x1C) + 0xA0);
-    func_003201E0(v, a0 + 0x10, v);
-    func_002756E8(p, (u8 *)v);
-    func_00320410((s32 *)v, (s32)v, (s32)(a0 + 0x40));
-    func_003202A0((s32)v, (s32)v);
-    func_00320440(v, v, *(f32 *)(a1 + 8));
-    func_002756E8(q, (u8 *)v);
+    sceVu0ApplyMatrix(v, a0 + 0x10, v);
+    vec3_copy_002756E8(p, (u8 *)v);
+    sceVu0SubVector((s32 *)v, (s32)v, (s32)(a0 + 0x40));
+    sceVu0Normalize((s32)v, (s32)v);
+    sceVu0ScaleVector(v, v, *(f32 *)(a1 + 8));
+    vec3_copy_002756E8(q, (u8 *)v);
 }
 
-void func_002782C8(u8 *a, u8 *b, u8 *c) {
+void ppp_vertex_emit_interval_calc_002782C8(u8 *a, u8 *b, u8 *c) {
     u8 *p;
     if (D_005568B4) return;
     if (b[0xD] == 0) return;
@@ -4568,17 +4568,17 @@ void func_002782C8(u8 *a, u8 *b, u8 *c) {
     p[2] = b[0xD];
     if (*(u32 *)(b + 0x10) == 0xFFFFFFFF) return;
     if (*(u32 *)(b + 0x18) == 0xFFFFFFFF) return;
-    if (func_002720D0(a, b, func_002781A0, p, *(s16 *)(b + 4), b[0xE], b[0xC]) == 0) return;
+    if (ppp_vertex_emit_run_002720D0(a, b, ppp_vertex_emit_spawn_pos_vel_002781A0, p, *(s16 *)(b + 4), b[0xE], b[0xC]) == 0) return;
     p[2]--;
 }
 
-void func_00278368(u8 *arg0, u8 *arg1) {
+void ppp_vertex_emit_interval_init_00278368(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
     *(s16 *)(p + 0x0) = 0;
     *(s8 *)(p + 0x2) = 0;
 }
 
-void func_00278388(u8 *a0, u8 *a1, s16 *a2, u8 **a3) {
+void ppp_vertex_emit_spawn_space_00278388(u8 *a0, u8 *a1, s16 *a2, u8 **a3) {
     u8 *g = D_00556610;
     u8 *t = *(u8 **)(g + 0x3C) + *(s32 *)(a1 + 0x10) * 16;
     f32 v[4];
@@ -4589,7 +4589,7 @@ void func_00278388(u8 *a0, u8 *a1, s16 *a2, u8 **a3) {
     if (t == 0) {
         *a3 = 0;
     } else {
-        r = func_00258568(g, t);
+        r = ppp_obj_alloc_00258568(g, t);
         *a3 = r;
         if (r == 0) {
             return;
@@ -4602,21 +4602,21 @@ void func_00278388(u8 *a0, u8 *a1, s16 *a2, u8 **a3) {
     v[3] = 1.0f;
     p = *a3 + (*(s32 *)(a1 + 0x14) + 0xA0);
     q = *a3 + (*(s32 *)(a1 + 0x1C) + 0xA0);
-    func_0028DFC8(v, (s32)a0, (s32)v, 2);
+    ppp_transform_vec_by_space_0028DFC8(v, (s32)a0, (s32)v, 2);
     ((f32 *)p)[0] = v[0];
     ((f32 *)p)[1] = v[1];
     ((f32 *)p)[2] = v[2];
     __asm__("sq $0, 0(%0)" : : "r"(w) : "memory");
-    func_0028DFC8(w, (s32)a0, (s32)w, 2);
-    func_00320410((s32 *)v, (s32)v, (s32)w);
-    func_003202A0((s32)v, (s32)v);
-    func_00320440(v, v, *(f32 *)(a1 + 8));
+    ppp_transform_vec_by_space_0028DFC8(w, (s32)a0, (s32)w, 2);
+    sceVu0SubVector((s32 *)v, (s32)v, (s32)w);
+    sceVu0Normalize((s32)v, (s32)v);
+    sceVu0ScaleVector(v, v, *(f32 *)(a1 + 8));
     ((f32 *)q)[0] = v[0];
     ((f32 *)q)[1] = v[1];
     ((f32 *)q)[2] = v[2];
 }
 
-void func_002784F0(u8 *a, u8 *b, u8 *c) {
+void ppp_vertex_emit_interval_calc_002784F0(u8 *a, u8 *b, u8 *c) {
     u8 *p;
     if (D_005568B4) return;
     if (b[0xD] == 0) return;
@@ -4628,27 +4628,27 @@ void func_002784F0(u8 *a, u8 *b, u8 *c) {
     p[2] = b[0xD];
     if (*(u32 *)(b + 0x10) == 0xFFFFFFFF) return;
     if (*(u32 *)(b + 0x18) == 0xFFFFFFFF) return;
-    if (func_002720D0(a, b, func_00278388, p, *(s16 *)(b + 4), b[0xE], b[0xC]) == 0) return;
+    if (ppp_vertex_emit_run_002720D0(a, b, ppp_vertex_emit_spawn_space_00278388, p, *(s16 *)(b + 4), b[0xE], b[0xC]) == 0) return;
     p[2]--;
 }
 
-void func_00278590(u8 *arg0, u8 *arg1) {
+void ppp_vertex_emit_interval_init_00278590(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
     *(s16 *)(p + 0x0) = 0;
     *(s8 *)(p + 0x2) = 0;
 }
 
-s32 func_002785B0(f32 *a, f32 *out) {
+s32 atan2f_checked_002785B0(f32 *a, f32 *out) {
     f32 x = a[0];
     f32 y = a[1];
     f32 r;
     r = x * y;
     if (r > 0.0f) {
         r = (x > 0.0f) ? 0.0f : -3.14159274f;
-        r = r + func_0032AED8(y / x);
+        r = r + atan(y / x);
     } else if (r < 0.0f) {
         r = (y > 0.0f) ? 1.57079637f : -1.57079637f;
-        r = r - func_0032AED8(x / y);
+        r = r - atan(x / y);
     } else if (x != 0.0f) {
         r = (x > 0.0f) ? 0.0f : 3.14159274f;
     } else {
@@ -4659,7 +4659,7 @@ s32 func_002785B0(f32 *a, f32 *out) {
     return 1;
 }
 
-void func_00278730(s32 a0, u8 *a1, s16 *a2, u8 **a3) {
+void ppp_vertex_emit_spawn_oriented_00278730(s32 a0, u8 *a1, s16 *a2, u8 **a3) {
     u8 *base = D_00556610;
     u8 *t = *(u8 **)(base + 0x3C) + *(s32 *)(a1 + 0xC) * 16;
     u8 *q;
@@ -4669,7 +4669,7 @@ void func_00278730(s32 a0, u8 *a1, s16 *a2, u8 **a3) {
     if (t == 0) {
         *a3 = 0;
     } else {
-        u8 *r = func_00258568(base, t);
+        u8 *r = ppp_obj_alloc_00258568(base, t);
         *a3 = r;
         if (r == 0) return;
         *(s32 *)(r + 4) = a0;
@@ -4678,24 +4678,24 @@ void func_00278730(s32 a0, u8 *a1, s16 *a2, u8 **a3) {
     v[1] = a2[1];
     v[2] = a2[2];
     v[3] = 1.0f;
-    func_002756E8(*a3 + (*(s32 *)(a1 + 0x10) + 0xA0), (u8 *)v);
+    vec3_copy_002756E8(*a3 + (*(s32 *)(a1 + 0x10) + 0xA0), (u8 *)v);
     y = v[1];
     x = v[0];
     q = *a3 + (*(s32 *)(a1 + 0x18) + 0xA0);
     v[1] = x;
     v[0] = -y;
-    if (func_002785B0(v, o)) {
+    if (atan2f_checked_002785B0(v, o)) {
         *(s32 *)(q + 8) = (o[0] * 32768.0f) / 3.141592654;
     }
-    v[0] = func_00275978(y * y + x * x);
+    v[0] = vu0_sqrtf_00275978(y * y + x * x);
     v[1] = -v[2];
-    if (func_002785B0(v, o)) {
+    if (atan2f_checked_002785B0(v, o)) {
         *(s32 *)(q + 0) = (o[0] * 32768.0f) / 3.141592654;
     }
     *(s32 *)(q + 4) = 0;
 }
 
-void func_002788E0(u8 *a, u8 *b, u8 *c) {
+void ppp_vertex_emit_interval_calc_002788E0(u8 *a, u8 *b, u8 *c) {
     u8 *p;
     if (D_005568B4 != 0) return;
     if (b[7] == 0) return;
@@ -4707,17 +4707,17 @@ void func_002788E0(u8 *a, u8 *b, u8 *c) {
     p[2] = b[7];
     if (*(u32 *)(b + 0xC) == 0xFFFFFFFF) return;
     if (*(u32 *)(b + 0x14) == 0xFFFFFFFF) return;
-    if (func_002720D0(a, b, func_00278730, p, *(s16 *)(b + 4), b[8], b[6]) == 0) return;
+    if (ppp_vertex_emit_run_002720D0(a, b, ppp_vertex_emit_spawn_oriented_00278730, p, *(s16 *)(b + 4), b[8], b[6]) == 0) return;
     p[2]--;
 }
 
-void func_00278980(u8 *arg0, u8 *arg1) {
+void ppp_vertex_emit_interval_init_00278980(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
     *(s16 *)(p + 0x0) = 0;
     *(s8 *)(p + 0x2) = 0;
 }
 
-void func_002789A0(u8 *a0, u8 *a1, u8 *a2, u8 **a3) {
+void ppp_emit_along_path_spawn_002789A0(u8 *a0, u8 *a1, u8 *a2, u8 **a3) {
     u128 v0[1];
     u128 v1[1];
     u128 v2[1];
@@ -4731,63 +4731,63 @@ void func_002789A0(u8 *a0, u8 *a1, u8 *a2, u8 **a3) {
     p = *(u8 **)(D_00556610 + 0x3C) + *(s32 *)(a1 + 8) * 16;
     if (p == 0) *a3 = 0;
     else {
-        e = func_00258568(D_00556610, p);
+        e = ppp_obj_alloc_00258568(D_00556610, p);
         *a3 = e;
         if (e == 0) return;
         *(u8 **)(e + 4) = a0;
     }
     dst = *a3 + (*(s32 *)(a1 + 0xC) + 0xA0);
-    func_002756E8(dst, a0 + (*(s32 *)(*(u8 **)(a2 + 0xC) + 4) + 0xA0));
+    vec3_copy_002756E8(dst, a0 + (*(s32 *)(*(u8 **)(a2 + 0xC) + 4) + 0xA0));
     q = a0 + (*(s32 *)(*(u8 **)(a2 + 0xC) + 0) + 0xA0);
     p = *(u8 **)q;
     if (p == 0) {
         *(f32 *)(q + 8) = 1.0f / (a1[4] + 1);
     } else {
-        func_00320488(v0);
-        func_00320410((s32 *)v1, (s32)dst, (s32)v0);
+        sceVu0CopyVector(v0);
+        sceVu0SubVector((s32 *)v1, (s32)dst, (s32)v0);
         n = a1[4];
         w = *(f32 *)(q + 8);
         while (0.0f < n) {
             p = *(u8 **)(D_00556610 + 0x3C) + *(s32 *)(a1 + 8) * 16;
             if (p == 0) *a3 = 0;
             else {
-                e = func_00258568(D_00556610, p);
+                e = ppp_obj_alloc_00258568(D_00556610, p);
                 *a3 = e;
                 if (e == 0) return;
                 *(u8 **)(e + 4) = a0;
             }
             m = *a3 + (*(s32 *)(a1 + 0xC) + 0xA0);
-            func_00320440(v2, v1, w * n);
+            sceVu0ScaleVector(v2, v1, w * n);
             n -= 1.0f;
-            func_00275760(m, v0, v2);
+            vec3_add_00275760(m, v0, v2);
         }
     }
     *(u8 **)q = dst;
 }
 
-void func_00278BA8(u8 *a, u8 *b, u8 *c) {
+void ppp_emit_along_path_calc_00278BA8(u8 *a, u8 *b, u8 *c) {
     u8 *v[4];
     if (D_005568B4 == 0 && *(u32 *)(b + 8) != 0xFFFFFFFF && *(u32 *)(b + 0x10) != 0xFFFFFFFF) {
-        func_002789A0(a, b, c, v);
+        ppp_emit_along_path_spawn_002789A0(a, b, c, v);
     }
 }
 
-void func_00278BF0(s32 arg0, void *arg1) {
+void ppp_emit_along_path_init_00278BF0(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 0x0) + arg0;
     *(s32 *)(p + 0xA0) = 0;
 }
 
-s32 func_00278C08(f32 *a, f32 *out) {
+s32 atan2f_checked_00278C08(f32 *a, f32 *out) {
     f32 x = a[0];
     f32 y = a[1];
     f32 r;
     r = x * y;
     if (r > 0.0f) {
         r = (x > 0.0f) ? 0.0f : -3.14159274f;
-        r = r + func_0032AED8(y / x);
+        r = r + atan(y / x);
     } else if (r < 0.0f) {
         r = (y > 0.0f) ? 1.57079637f : -1.57079637f;
-        r = r - func_0032AED8(x / y);
+        r = r - atan(x / y);
     } else if (x != 0.0f) {
         r = (x > 0.0f) ? 0.0f : 3.14159274f;
     } else {
@@ -4798,9 +4798,9 @@ s32 func_00278C08(f32 *a, f32 *out) {
     return 1;
 }
 
-s32 func_00278C08(f32 *a, f32 *out);
+s32 atan2f_checked_00278C08(f32 *a, f32 *out);
 
-void func_00278D88(u8 *a0, u8 *a1, u8 *a2) {
+void ppp_angle_from_direction_calc_00278D88(u8 *a0, u8 *a1, u8 *a2) {
     f32 v[4];
     f32 o[4];
     f32 *q;
@@ -4816,18 +4816,18 @@ void func_00278D88(u8 *a0, u8 *a1, u8 *a2) {
         m = a0 + (*(s32 *)(t + 0) + 0xA0);
         v[1] = x;
         v[0] = -y;
-        if (func_00278C08(v, o)) {
+        if (atan2f_checked_00278C08(v, o)) {
             *(s32 *)(m + 8) = (o[0] * 32768.0f) / 3.141592654;
         }
-        v[0] = func_00275978(y * y + x * x);
+        v[0] = vu0_sqrtf_00275978(y * y + x * x);
         v[1] = -q[2];
-        if (func_00278C08(v, o)) {
+        if (atan2f_checked_00278C08(v, o)) {
             *(s32 *)(m + 0) = (o[0] * 32768.0f) / 3.141592654;
         }
     }
 }
 
-void func_00278EE0(u8 *a, u8 *b, u8 *c) {
+void ppp_clut_fade_draw_00278EE0(u8 *a, u8 *b, u8 *c) {
     f32 *q;
     u32 w;
     s32 k;
@@ -4850,25 +4850,25 @@ void func_00278EE0(u8 *a, u8 *b, u8 *c) {
         w = *(u32 *)(*(u8 **)(D_00556614 + 0x20) + (n << 5) + 0x10);
         k = b[0x1C] * 4;
         p = (u8 *)D_005568C8 + 0x10;
-        func_0031D7E0(p, ((w >> 5) & 0x3FFF) + k, 4, (w >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(p, ((w >> 5) & 0x3FFF) + k, 4, (w >> 19) & 0xF, 0, 0, 0x10, 0x10);
         *(u64 *)(p + 0x50) = 0x0800000000008100;
         p2 = (u8 *)D_005568C8;
-        func_00275AA8(*(s32 *)(b + 0x14), *(s32 *)(b + 0x18), p2 + 0x70, q[0]);
-        func_002BA1A0((u8 *)D_005568C8, 0x107, 0, 0);
+        ppp_clut_build_threshold_00275AA8(*(s32 *)(b + 0x14), *(s32 *)(b + 0x18), p2 + 0x70, q[0]);
+        ot_add_16_002BA1A0((u8 *)D_005568C8, 0x107, 0, 0);
         r = a + (*(s32 *)*(u8 **)(c + 0xC) + 0xA0);
         *(u8 **)&D_005568C8 = p2 + 0x1070;
-        func_00275D88(a, *(s32 *)(b + 4), r, k, 0, 0, 1, 0, D_00556610 + 0xD0, *(s32 *)(D_00556610 + 0xD8));
+        ppp_model_draw_with_flags_00275D88(a, *(s32 *)(b + 4), r, k, 0, 0, 1, 0, D_00556610 + 0xD0, *(s32 *)(D_00556610 + 0xD8));
     }
 }
 
-void func_00279098(u8 *arg0, u8 *arg1) {
+void ppp_clut_fade_init_00279098(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x8) + 0xA0);
     *(s32 *)(p + 0x0) = 0;
     *(s32 *)(p + 0x4) = 0;
     *(s32 *)(p + 0x8) = 0;
 }
 
-void func_002790B8(u8 *a, u8 *b, u8 *c) {
+void ppp_clut_fade_uv_draw_002790B8(u8 *a, u8 *b, u8 *c) {
     f32 *q;
     u32 w;
     s32 k;
@@ -4901,18 +4901,18 @@ void func_002790B8(u8 *a, u8 *b, u8 *c) {
         w = *(u32 *)(*(u8 **)(D_00556614 + 0x20) + (n << 5) + 0x10);
         k = b[0x1C] * 4;
         p = (u8 *)D_005568C8 + 0x10;
-        func_0031D7E0(p, ((w >> 5) & 0x3FFF) + k, 4, (w >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(p, ((w >> 5) & 0x3FFF) + k, 4, (w >> 19) & 0xF, 0, 0, 0x10, 0x10);
         *(u64 *)(p + 0x50) = 0x0800000000008100;
         p2 = (u8 *)D_005568C8;
-        func_00275AA8(*(s32 *)(b + 0x14), *(s32 *)(b + 0x18), p2 + 0x70, q[0]);
-        func_002BA1A0((u8 *)D_005568C8, 0x107, 0, 0);
+        ppp_clut_build_threshold_00275AA8(*(s32 *)(b + 0x14), *(s32 *)(b + 0x18), p2 + 0x70, q[0]);
+        ot_add_16_002BA1A0((u8 *)D_005568C8, 0x107, 0, 0);
         r = a + (*(s32 *)*(u8 **)(c + 0xC) + 0xA0);
         *(u8 **)&D_005568C8 = p2 + 0x1070;
-        func_00275D88(a, *(s32 *)(b + 4), r, k, (s32)q[4], (s32)q[7], 1, 0, D_00556610 + 0xD0, *(s32 *)(D_00556610 + 0xD8));
+        ppp_model_draw_with_flags_00275D88(a, *(s32 *)(b + 4), r, k, (s32)q[4], (s32)q[7], 1, 0, D_00556610 + 0xD0, *(s32 *)(D_00556610 + 0xD8));
     }
 }
 
-void func_00279300(u8 *a, u8 *b) {
+void ppp_clut_fade_uv_init_00279300(u8 *a, u8 *b) {
     u8 *p = a + ((*(s32 **)(b + 0xC))[2] + 0xA0);
     f32 z = 0.0f;
     *(f32 *)(p + 0x24) = z;
@@ -4926,7 +4926,7 @@ void func_00279300(u8 *a, u8 *b) {
     *(f32 *)p = z;
 }
 
-void func_00279340(u8 *a, u8 *b, u8 *c) {
+void ppp_clut_fade_opt_draw_00279340(u8 *a, u8 *b, u8 *c) {
     f32 *q;
     u32 w;
     s32 k;
@@ -4949,31 +4949,31 @@ void func_00279340(u8 *a, u8 *b, u8 *c) {
         w = *(u32 *)(*(u8 **)(D_00556614 + 0x20) + (n << 5) + 0x10);
         k = b[0x1C] * 4;
         p = (u8 *)D_005568C8 + 0x10;
-        func_0031D7E0(p, ((w >> 5) & 0x3FFF) + k, 4, (w >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(p, ((w >> 5) & 0x3FFF) + k, 4, (w >> 19) & 0xF, 0, 0, 0x10, 0x10);
         *(u64 *)(p + 0x50) = 0x0800000000008100;
         p2 = (u8 *)D_005568C8;
-        func_00275AA8(*(s32 *)(b + 0x14), *(s32 *)(b + 0x18), p2 + 0x70, q[0]);
+        ppp_clut_build_threshold_00275AA8(*(s32 *)(b + 0x14), *(s32 *)(b + 0x18), p2 + 0x70, q[0]);
         if (b[0x1D] & 2) {
             FlushCache(0);
-            func_0031DB08(p, (u32)(p2 + 0x70));
+            sceGsExecLoadImage(p, (u32)(p2 + 0x70));
         } else {
             *(u64 *)(p + 0x50) = 0x0800000000008100;
-            func_002BA1A0((u8 *)D_005568C8, 0x107, 0, 0);
+            ot_add_16_002BA1A0((u8 *)D_005568C8, 0x107, 0, 0);
             *(u8 **)&D_005568C8 = p2 + 0x1070;
         }
         r = a + (*(s32 *)*(u8 **)(c + 0xC) + 0xA0);
-        func_00275D88(a, *(s32 *)(b + 4), r, k, 0, 0, b[0x1D], 0, D_00556610 + 0xD0, *(s32 *)(D_00556610 + 0xD8));
+        ppp_model_draw_with_flags_00275D88(a, *(s32 *)(b + 4), r, k, 0, 0, b[0x1D], 0, D_00556610 + 0xD0, *(s32 *)(D_00556610 + 0xD8));
     }
 }
 
-void func_00279538(u8 *arg0, u8 *arg1) {
+void ppp_clut_fade_opt_init_00279538(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x8) + 0xA0);
     *(s32 *)(p + 0x0) = 0;
     *(s32 *)(p + 0x4) = 0;
     *(s32 *)(p + 0x8) = 0;
 }
 
-void func_00279558(u8 *a, u8 *b, u8 *c) {
+void ppp_clut_fade_opt_uv_draw_00279558(u8 *a, u8 *b, u8 *c) {
     f32 *q;
     u32 w;
     s32 k;
@@ -5006,19 +5006,19 @@ void func_00279558(u8 *a, u8 *b, u8 *c) {
         w = *(u32 *)(*(u8 **)(D_00556614 + 0x20) + (n << 5) + 0x10);
         k = b[0x1C] * 4;
         p = (u8 *)D_005568C8 + 0x10;
-        func_0031D7E0(p, ((w >> 5) & 0x3FFF) + k, 4, (w >> 19) & 0xF, 0, 0, 0x10, 0x10);
+        sceGsSetDefLoadImage(p, ((w >> 5) & 0x3FFF) + k, 4, (w >> 19) & 0xF, 0, 0, 0x10, 0x10);
         *(u64 *)(p + 0x50) = 0x0800000000008100;
         p2 = (u8 *)D_005568C8;
-        func_00275AA8(*(s32 *)(b + 0x14), *(s32 *)(b + 0x18), p2 + 0x70, q[0]);
+        ppp_clut_build_threshold_00275AA8(*(s32 *)(b + 0x14), *(s32 *)(b + 0x18), p2 + 0x70, q[0]);
         if (b[0x38] & 2) {
             FlushCache(0);
-            func_0031DB08(p, (u32)(p2 + 0x70));
+            sceGsExecLoadImage(p, (u32)(p2 + 0x70));
         } else {
             *(u64 *)(p + 0x50) = 0x0800000000008100;
-            func_002BA1A0((u8 *)D_005568C8, 0x107, 0, 0);
+            ot_add_16_002BA1A0((u8 *)D_005568C8, 0x107, 0, 0);
             *(u8 **)&D_005568C8 = p2 + 0x1070;
         }
         r = a + (*(s32 *)*(u8 **)(c + 0xC) + 0xA0);
-        func_00275D88(a, *(s32 *)(b + 4), r, k, (s32)q[4], (s32)q[7], b[0x38], 0, D_00556610 + 0xD0, *(s32 *)(D_00556610 + 0xD8));
+        ppp_model_draw_with_flags_00275D88(a, *(s32 *)(b + 4), r, k, (s32)q[4], (s32)q[7], b[0x38], 0, D_00556610 + 0xD0, *(s32 *)(D_00556610 + 0xD8));
     }
 }

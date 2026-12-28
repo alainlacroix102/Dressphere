@@ -2,7 +2,7 @@
 typedef void (*DtorFn_003355D8)(void);
 extern DtorFn_003355D8 *D_00476218;
 
-void func_003355D8(void) {
+void __do_global_dtors(void) {
     DtorFn_003355D8 f;
     while (*D_00476218) {
         D_00476218++;
@@ -17,7 +17,7 @@ static inline void nop_00335630(void) {
 }
 
 /* libgcc __do_global_ctors; D_004761F8 is __CTOR_LIST__. */
-void func_00335630(void) {
+void __do_global_ctors(void) {
     u64 nptrs = D_004761F8[0];
     u32 i;
 
@@ -32,9 +32,9 @@ void func_00335630(void) {
     }
 }
 
-void func_003356E0(void) {
+void __main(void) {
     if (!D_005BB190) { D_005BB190 = 1;
-    func_00335630();
+    __do_global_ctors();
     };
 }
 
@@ -275,7 +275,7 @@ static inline u64 udivmoddi4_i(u64 n, u64 d, u64 *rp) {
     return ww.ll;
 }
 
-s64 func_00335700(s64 u, s64 v) {
+s64 __divdi3(s64 u, s64 v) {
     s32 c = 0;
     DIunion uu, vv;
     s64 w;
@@ -298,52 +298,52 @@ s64 func_00335700(s64 u, s64 v) {
 }
 
 typedef void NoRet_00335DF0(void);
-void func_0033C8D8(void);
+void abort(void);
 
-void func_00335DF0(void) {
-    ((volatile NoRet_00335DF0 *)func_0033C8D8)();
+void __default_terminate(void) {
+    ((volatile NoRet_00335DF0 *)abort)();
 }
 
-void func_00335E00(void) {
+void __terminate(void) {
     ((void (*)(void))D_0047621C)();
 }
 
-s32 func_00335E28(s32 arg0, s32 arg1, s32 arg2) {
-    return func_003404E8(arg0, arg1) ? 0 : arg2;
+s32 eh_strcmp_match_00335E28(s32 arg0, s32 arg1, s32 arg2) {
+    return strcmp(arg0, arg1) ? 0 : arg2;
 }
 
-void func_00335E58(void) {
+void stub_00335E58(void) {
 }
 
-u8 *func_00335E60(void) {
-    u8 *p = ((u8 *(*)(s32))func_00127270)(0x18);
-    if (!p) func_00335E00();
-    func_0033EBE0((s32)p, 0, 0x18);
+u8 *new_eh_context(void) {
+    u8 *p = ((u8 *(*)(s32))malloc_wrapper_00127270)(0x18);
+    if (!p) __terminate();
+    memset_lib((s32)p, 0, 0x18);
     *(u8 **)(p + 4) = p + 0x10;
     return p;
 }
 
-s32 func_00335EB8(void) {
+s32 __get_eh_context(void) {
     s32 r = ((s32 (*)(void))D_00476220)();
     return r;
 }
 
-s32 func_00335EE0(void) {
+s32 __get_eh_info(void) {
     return ((s32 (*)(void))D_00476220)() + 8;
 }
 
-void func_00335F08(void) {
-    (*(void (**)(void))&D_00476220 = (void (*)(void))func_00335F30)();
+void eh_context_initialize(void) {
+    (*(void (**)(void))&D_00476220 = (void (*)(void))eh_context_static)();
 }
 
-u8 *func_00335F30(void) {
+u8 *eh_context_static(void) {
     if (!D_005BB1A8) { D_005BB1A8 = 1;
-    func_0033EBE0((s32)D_005BB198, 0, 0x10);
+    memset_lib((s32)D_005BB198, 0, 0x10);
     *(u8 **)(D_005BB198 + 4) = D_005BB1B0;
     } return D_005BB198;
 }
 
-s32 func_00335F98(void) {
+s32 __get_dynamic_handler_chain(void) {
     return ((s32 (*)(void))D_00476220)() + 4;
 }
 
@@ -356,9 +356,9 @@ typedef struct {
     void *table_index;
 } EH_00335FC0;
 
-void func_00335FC0(void) __attribute__((noreturn));
+void __sjthrow(void) __attribute__((noreturn));
 
-void func_00335FC0(void) {
+void __sjthrow(void) {
     EH_00335FC0 *eh = ((EH_00335FC0 *(*)(void))D_00476220)();
     void ***dhc = &eh->dynamic_handler_chain;
     void (*func)(void *, int);
@@ -381,10 +381,10 @@ void func_00335FC0(void) {
             }
             *dhc = buf[0];
         } else {
-            func_00335E00();
+            __terminate();
         }
     }
-    if (!eh->info || !(*dhc)[0]) func_00335E00();
+    if (!eh->info || !(*dhc)[0]) __terminate();
     {
         void *jmpbuf = &(*dhc)[2];
         *dhc = (void **)(*dhc)[0];
@@ -392,7 +392,7 @@ void func_00335FC0(void) {
     }
 }
 
-void func_0033613C(void) {
+void __sjpopnthrow(void) {
     EH_00335FC0 *eh = ((EH_00335FC0 *(*)(void))D_00476220)();
     void ***dhc = &eh->dynamic_handler_chain;
     void (*func)(void *, int);
@@ -415,32 +415,32 @@ void func_0033613C(void) {
             }
             *dhc = buf[0];
         } else {
-            func_00335E00();
+            __terminate();
         }
     }
     *dhc = (void **)(*dhc)[0];
-    func_00335FC0();
+    __sjthrow();
 }
 
 typedef struct {
     void *(*match_function)(void *, void *, void *);
 } EhInfo_00336250;
 
-s32 func_00336250(void *rtime) {
+s32 __eh_rtime_match(void *rtime) {
     void *info;
     void *(*matcher)(void *, void *, void *);
 
-    info = *((void **(*)(void))func_00335EE0)();
+    info = *((void **(*)(void))__get_eh_info)();
     matcher = ((EhInfo_00336250 *)info)->match_function;
     if (!matcher) return 0;
     return matcher(info, rtime, 0) != 0;
 }
 
-s32 func_00336298(void *arg0) {
+s32 eh_get_s16_field6_00336298(void *arg0) {
     return *(s16 *)((u8 *)arg0 + 0x6);
 }
 
-s32 func_003362A0(void *arg0) {
+s32 eh_get_s16_field4_003362A0(void *arg0) {
     return *(s16 *)((u8 *)arg0 + 0x4);
 }
 
@@ -450,7 +450,7 @@ typedef struct {
     void *handler;
 } ExcTable_003362A8;
 
-void *func_003362A8(void *pc, ExcTable_003362A8 *table) {
+void *old_find_exception_handler(void *pc, ExcTable_003362A8 *table) {
     if (table) {
         s32 pos;
         s32 best = -1;
@@ -468,7 +468,7 @@ void *func_003362A8(void *pc, ExcTable_003362A8 *table) {
     return 0;
 }
 
-void *func_00336380(void *pc, exception_descriptor *table, __eh_info *eh_info, s32 rethrow, s32 *cleanup) {
+void *find_exception_handler(void *pc, exception_descriptor *table, __eh_info *eh_info, s32 rethrow, s32 *cleanup) {
     void *retval = NULL;
     *cleanup = 1;
     if (table) {
@@ -513,9 +513,9 @@ typedef struct {
     s8 saved[80];
 } Frame_003364C8;
 
-extern void func_0033C8D8(void);
+extern void abort(void);
 
-s32 func_003364C8(s32 reg, void *frame, void *sub_udata) {
+s32 get_reg(s32 reg, void *frame, void *sub_udata) {
     Frame_003364C8 *udata = frame;
     while (udata->saved[reg] == 2) {
         reg = udata->reg_or_offset[reg];
@@ -524,33 +524,33 @@ s32 func_003364C8(s32 reg, void *frame, void *sub_udata) {
         return udata->cfa + (s32)udata->reg_or_offset[reg];
     }
     {
-        s32 r = ((s32 (*)(void))func_0033C8D8)();
+        s32 r = ((s32 (*)(void))abort)();
         return r;
     }
 }
 
-s32 func_003364C8();
+s32 get_reg();
 
-void func_00336550(s32 reg, void *udata, void *target) {
-    void *preg = (void *)func_003364C8(reg, udata, 0);
-    void *ptreg = (void *)func_003364C8(reg, target, 0);
-    ((void (*)(void *, void *, s32))func_0033EA2C)(ptreg, preg, reg <= 30 ? 16 : (reg <= 63 ? 4 : 8));
+void copy_reg(s32 reg, void *udata, void *target) {
+    void *preg = (void *)get_reg(reg, udata, 0);
+    void *ptreg = (void *)get_reg(reg, target, 0);
+    ((void (*)(void *, void *, s32))memcpy_lib)(ptreg, preg, reg <= 30 ? 16 : (reg <= 63 ? 4 : 8));
 }
 __asm__(".balign 8");
 
 typedef struct { s32 cfa; s32 eh_ptr; s32 cfa_offset; u8 padC[0x28C]; u16 cfa_reg; u16 retaddr_column; s8 saved[80]; } Frame_003365D0;
 
-s32 func_003364C8();
+s32 get_reg();
 
 static inline s64 get_word_003365D0(s64 *p) {
     return *p;
 }
 
-void *func_003365D0(void *pc, Frame_003365D0 *udata, Frame_003365D0 *caller) {
-    Frame_003365D0 *state = ((Frame_003365D0 *(*)(void *, Frame_003365D0 *))func_0033AEE8)(pc, caller);
+void *next_stack_level(void *pc, Frame_003365D0 *udata, Frame_003365D0 *caller) {
+    Frame_003365D0 *state = ((Frame_003365D0 *(*)(void *, Frame_003365D0 *))__frame_state_for)(pc, caller);
     if (state == 0) return 0;
     if (udata->saved[state->cfa_reg]) {
-        state->cfa = get_word_003365D0((s64 *)func_003364C8(state->cfa_reg, udata, 0));
+        state->cfa = get_word_003365D0((s64 *)get_reg(state->cfa_reg, udata, 0));
     } else {
         state->cfa = udata->cfa;
     }
@@ -559,12 +559,12 @@ void *func_003365D0(void *pc, Frame_003365D0 *udata, Frame_003365D0 *caller) {
 }
 __asm__(".balign 8");
 
-void func_00336660(void) {
+void __unwinding_cleanup(void) {
 }
 
-void *func_003365D0();
-void func_00336550();
-void *func_003362A8();
+void *next_stack_level();
+void copy_reg();
+void *old_find_exception_handler();
 
 typedef struct {
     u8 *cfa;
@@ -588,7 +588,7 @@ static inline s64 get_word_00336668(s64 *p) {
     return *p;
 }
 
-void *func_00336668(EH_00336668 *eh, u8 *pc, FS_00336668 *my_udata, FS_00336668 **udata_p) {
+void *throw_helper(EH_00336668 *eh, u8 *pc, FS_00336668 *my_udata, FS_00336668 **udata_p) {
     FS_00336668 *udata = *udata_p;
     FS_00336668 ustruct;
     FS_00336668 *sub_udata = &ustruct;
@@ -608,7 +608,7 @@ void *func_00336668(EH_00336668 *eh, u8 *pc, FS_00336668 *my_udata, FS_00336668 
     while (1) {
         FS_00336668 *p = udata;
         s32 new_model;
-        udata = func_003365D0(pc, p, sub_udata);
+        udata = next_stack_level(pc, p, sub_udata);
         sub_udata = p;
         if (udata == 0) break;
 
@@ -617,12 +617,12 @@ void *func_00336668(EH_00336668 *eh, u8 *pc, FS_00336668 *my_udata, FS_00336668 
 
         if (rethrow) {
             rethrow = 0;
-            handler = func_00336380(eh->table_index, udata->eh_ptr, eh_info, 1, &cleanup);
+            handler = find_exception_handler(eh->table_index, udata->eh_ptr, eh_info, 1, &cleanup);
             eh->table_index = 0;
         } else if (new_model) {
-            handler = func_00336380(pc, udata->eh_ptr, eh_info, 0, &cleanup);
+            handler = find_exception_handler(pc, udata->eh_ptr, eh_info, 0, &cleanup);
         } else {
-            handler = func_003362A8(pc, udata->eh_ptr);
+            handler = old_find_exception_handler(pc, udata->eh_ptr);
         }
 
         if (handler) {
@@ -639,17 +639,17 @@ void *func_00336668(EH_00336668 *eh, u8 *pc, FS_00336668 *my_udata, FS_00336668 
                 break;
             }
         }
-        pc = (u8 *)(s32)get_word_00336668((s64 *)func_003364C8(udata->retaddr_column, udata, sub_udata)) - 1;
+        pc = (u8 *)(s32)get_word_00336668((s64 *)get_reg(udata->retaddr_column, udata, sub_udata)) - 1;
     }
 
     if (saved_state) {
         udata = &saved_ustruct;
         handler = handler_p;
         pc = pc_p;
-        if (only_cleanup) func_00336660();
+        if (only_cleanup) __unwinding_cleanup();
     }
 
-    if (!handler) func_00335E00();
+    if (!handler) __terminate();
 
     eh->handler_label = handler;
 
@@ -664,14 +664,14 @@ void *func_00336668(EH_00336668 *eh, u8 *pc, FS_00336668 *my_udata, FS_00336668 
 
         while (pc != handler_pc) {
             FS_00336668 *p = udata;
-            udata = func_003365D0(pc, p, sub_udata);
+            udata = next_stack_level(pc, p, sub_udata);
             sub_udata = p;
 
             for (i = 0; i < 79; i++)
                 if (i != udata->retaddr_column && udata->saved[i])
-                    func_00336550(i, udata, my_udata);
+                    copy_reg(i, udata, my_udata);
 
-            pc = (u8 *)(s32)get_word_00336668((s64 *)func_003364C8(udata->retaddr_column, udata, sub_udata)) - 1;
+            pc = (u8 *)(s32)get_word_00336668((s64 *)get_reg(udata->retaddr_column, udata, sub_udata)) - 1;
         }
 
         if (udata->saved[udata->retaddr_column] == 2) {
@@ -683,12 +683,12 @@ void *func_00336668(EH_00336668 *eh, u8 *pc, FS_00336668 *my_udata, FS_00336668 
     return handler;
 }
 
-// MATCH only with cc1 -fexceptions (test: python3 wip/_agent/func_00336998/tryexc.py best.c); 51 diffs without (eh_return stub placement)
+// MATCH only with cc1 -fexceptions (test: python3 wip/_agent/__throw/tryexc.py best.c); 51 diffs without (eh_return stub placement)
 
 
 
 
-void func_00336998(void) {
+void __throw(void) {
     EH_00336668 *eh = ((EH_00336668 *(*)(void))D_00476220)();
     void *pc, *handler;
     FS_00336668 ustruct;
@@ -696,24 +696,24 @@ void func_00336998(void) {
     FS_00336668 my_ustruct;
     FS_00336668 *my_udata = &my_ustruct;
 
-    if (!eh->info) func_00335E00();
+    if (!eh->info) __terminate();
 label:
-    udata = ((FS_00336668 *(*)(void *, FS_00336668 *))func_0033AEE8)(&&label, udata);
-    if (!udata) func_00335E00();
+    udata = ((FS_00336668 *(*)(void *, FS_00336668 *))__frame_state_for)(&&label, udata);
+    if (!udata) __terminate();
     __builtin_unwind_init();
     udata->cfa = __builtin_dwarf_cfa();
     __builtin_memcpy(my_udata, udata, sizeof(*udata));
     pc = (char *)__builtin_extract_return_addr(__builtin_return_address(0)) - 1;
-    handler = func_00336668(eh, pc, my_udata, &udata);
+    handler = throw_helper(eh, pc, my_udata, &udata);
     __builtin_eh_return((void *)eh, udata->cfa - my_udata->cfa, handler);
 }
 
-// MATCH only with cc1 -fexceptions (test: python3 wip/_agent/func_00336998/tryexc.py best.c)
+// MATCH only with cc1 -fexceptions (test: python3 wip/_agent/__throw/tryexc.py best.c)
 
 
 
 
-void func_00336B78(void *index) {
+void __rethrow(void *index) {
     EH_00336668 *eh = ((EH_00336668 *(*)(void))D_00476220)();
     void *pc, *handler;
     FS_00336668 ustruct;
@@ -721,26 +721,26 @@ void func_00336B78(void *index) {
     FS_00336668 my_ustruct;
     FS_00336668 *my_udata = &my_ustruct;
 
-    if (!eh->info) func_00335E00();
+    if (!eh->info) __terminate();
     eh->table_index = index;
 label:
-    udata = ((FS_00336668 *(*)(void *, FS_00336668 *))func_0033AEE8)(&&label, udata);
-    if (!udata) func_00335E00();
+    udata = ((FS_00336668 *(*)(void *, FS_00336668 *))__frame_state_for)(&&label, udata);
+    if (!udata) __terminate();
     __builtin_unwind_init();
     udata->cfa = __builtin_dwarf_cfa();
     __builtin_memcpy(my_udata, udata, sizeof(*udata));
     pc = (char *)__builtin_extract_return_addr(__builtin_return_address(0)) - 1;
-    handler = func_00336668(eh, pc, my_udata, &udata);
+    handler = throw_helper(eh, pc, my_udata, &udata);
     __builtin_eh_return((void *)eh, udata->cfa - my_udata->cfa, handler);
 }
 
-void func_00336D60(s32 code) {
-    func_003355D8();
-    func_0033CDA8();
-    func_001000B8(code);
+void exit(s32 code) {
+    __do_global_dtors();
+    _cleanup();
+    sys_exit_program_001000B8(code);
 }
 
-u64 func_00336D90(float original_a) {
+u64 __fixunssfdi(float original_a) {
     double a = original_a;
     double b;
     u64 v;
@@ -754,7 +754,7 @@ u64 func_00336D90(float original_a) {
     return v;
 }
 
-double func_00336E88(s64 u) {
+double __floatdidf(s64 u) {
     double d;
     d = (s32)(u >> 32);
     d *= 65536.0;
@@ -763,7 +763,7 @@ double func_00336E88(s64 u) {
     return d;
 }
 
-f32 func_00336F20(s64 u) {
+f32 __floatdisf(s64 u) {
     double f;
 
     if (!(-((s64)1 << 53) < u && u < ((s64)1 << 53))) {
@@ -1009,7 +1009,7 @@ do {
     return ww.ll;
 }
 
-s64 func_00337000(s64 u, s64 v) {
+s64 __moddi3(s64 u, s64 v) {
     s32 c = 0;
     DIunion uu, vv;
     s64 w;
@@ -1030,7 +1030,7 @@ s64 func_00337000(s64 u, s64 v) {
     return w;
 }
 
-s64 func_00337668(s64 u, s64 v) {
+s64 __muldi3(s64 u, s64 v) {
     DWU w;
     DWU uu, vv;
     uu.ll = u, vv.ll = v;
@@ -1191,7 +1191,7 @@ static __inline__ u64 udivmoddi4_F030(u64 n, u64 d, u64 *rp)
     return ww.ll;
 }
 
-u64 func_003376C8(u64 n, u64 d)
+u64 __udivdi3(u64 n, u64 d)
 {
     return udivmoddi4_F030(n, d, (u64 *)0);
 }
@@ -1429,7 +1429,7 @@ do {
     return ww.ll;
 }
 
-u64 func_00337C98(u64 u, u64 v) {
+u64 __umoddi3(u64 u, u64 v) {
     u64 w;
 
     udivmoddi4_umod_i(u, v, &w);
@@ -1437,7 +1437,7 @@ u64 func_00337C98(u64 u, u64 v) {
     return w;
 }
 
-s64 func_003381D8(FPD *src) {
+s64 __pack_d(FPD *src) {
     FUD dst;
     u64 fraction = src->frac;
     s32 sign = src->sign;
@@ -1468,7 +1468,7 @@ s64 func_003381D8(FPD *src) {
     return dst.value;
 }
 
-void func_00338308(s64 *src, void *p) {
+void __unpack_d(s64 *src, void *p) {
     FPD *dst = p;
     u64 fraction = ((FUD *)src)->bits.fraction;
     s32 exp = ((FUD *)src)->bits.exp;
@@ -1494,7 +1494,7 @@ void func_00338308(s64 *src, void *p) {
     }
 }
 
-FPD *func_003383A8(FPD *a, FPD *b, FPD *tmp) {
+FPD *fpadd_parts_df_003383A8(FPD *a, FPD *b, FPD *tmp) {
     s64 tfraction;
     s32 a_normal_exp;
     s32 b_normal_exp;
@@ -1544,26 +1544,26 @@ FPD *func_003383A8(FPD *a, FPD *b, FPD *tmp) {
     } return tmp;
 }
 
-s32 func_003385E8(s64 a, s64 b) {
+s32 dpadd(s64 a, s64 b) {
     u8 x[0x20];
     u8 y[0x20];
     u8 z[0x20];
     s32 r;
-    func_00338308(&a, x);
-    func_00338308(&b, y);
-    r = ((s32 (*)(void *))func_003381D8)(func_003383A8(x, y, z));
+    __unpack_d(&a, x);
+    __unpack_d(&b, y);
+    r = ((s32 (*)(void *))__pack_d)(fpadd_parts_df_003383A8(x, y, z));
     return r;
 }
 
-s64 func_00338640(s64 arg_a, s64 arg_b) {
+s64 dpsub(s64 arg_a, s64 arg_b) {
     FPD a, b, tmp;
     FUD au, bu;
     au.value = arg_a;
     bu.value = arg_b;
-    func_00338308(&au.value, &a);
-    func_00338308(&bu.value, &b);
+    __unpack_d(&au.value, &a);
+    __unpack_d(&bu.value, &b);
     b.sign ^= 1;
-    return ((s64 (*)(s32 *))func_003381D8)(func_003383A8(&a, &b, &tmp));
+    return ((s64 (*)(s32 *))__pack_d)(fpadd_parts_df_003383A8(&a, &b, &tmp));
 }
 
 static __inline__ FPD *fpd_mul_parts(FPD *a, FPD *b, FPD *tmp) {
@@ -1614,35 +1614,35 @@ static __inline__ FPD *fpd_mul_parts(FPD *a, FPD *b, FPD *tmp) {
     return tmp;
 }
 
-s64 func_003386A8(s64 arg_a, s64 arg_b) {
+s64 dpmul(s64 arg_a, s64 arg_b) {
     FPD a, b, tmp;
     FPD *res;
     FUD au, bu;
     au.value = arg_a;
     bu.value = arg_b;
-    func_00338308(&au.value, &a);
-    func_00338308(&bu.value, &b);
+    __unpack_d(&au.value, &a);
+    __unpack_d(&bu.value, &b);
     res = fpd_mul_parts(&a, &b, &tmp);
-    return ((s64 (*)(FPD *))func_003381D8)(res);
+    return ((s64 (*)(FPD *))__pack_d)(res);
 }
 
 static __inline__ FPD *fpd_div_parts(FPD *a, FPD *b) {
     u64 bit, numerator, denominator, quotient; if (fpd_isnan(a)) return a; if (fpd_isnan(b)) return b; a->sign = a->sign ^ b->sign; if (fpd_isinf(a) || fpd_iszero(a)) { if (a->cls == b->cls) return &D_005BB1B8; return a; } if (fpd_isinf(b)) { a->frac = 0; a->exp = 0; return a; } if (fpd_iszero(b)) { a->cls = 4; return a; } a->exp = a->exp - b->exp; numerator = a->frac; denominator = b->frac; if (numerator < denominator) { numerator *= 2; a->exp--; } bit = (u64)1 << 60; quotient = 0; while (bit) { if (numerator >= denominator) { quotient |= bit; numerator -= denominator; } bit >>= 1; numerator *= 2; } if ((quotient & 0xFF) == 0x80) { if (quotient & 0x100) { quotient += 0x80; } else if (numerator) { quotient += 0x80; } } a->frac = quotient; return a;
 }
 
-s64 func_00338950(s64 arg_a, s64 arg_b) {
+s64 dpdiv(s64 arg_a, s64 arg_b) {
     FPD a, b;
     FPD *res;
     FUD au, bu;
     au.value = arg_a;
     bu.value = arg_b;
-    func_00338308(&au.value, &a);
-    func_00338308(&bu.value, &b);
+    __unpack_d(&au.value, &a);
+    __unpack_d(&bu.value, &b);
     res = fpd_div_parts(&a, &b);
-    return ((s64 (*)(FPD *))func_003381D8)(res);
+    return ((s64 (*)(FPD *))__pack_d)(res);
 }
 
-s32 func_00338AB8(FPD *a, FPD *b) {
+s32 __fpcmp_parts_d(FPD *a, FPD *b) {
     if (fpd_isnan(a) || fpd_isnan(b)) return 1;
     if (fpd_isinf(a) && fpd_isinf(b)) return b->sign - a->sign;
     if (fpd_isinf(a)) return a->sign ? -1 : 1;
@@ -1658,17 +1658,17 @@ s32 func_00338AB8(FPD *a, FPD *b) {
     return 0;
 }
 
-s32 func_00338BD0(s64 a, s64 b) {
+s32 dpcmp(s64 a, s64 b) {
     u8 x[0x20];
     u8 y[0x20];
     s32 r;
-    func_00338308(&a, x);
-    func_00338308(&b, y);
-    r = func_00338AB8(x, y);
+    __unpack_d(&a, x);
+    __unpack_d(&b, y);
+    r = __fpcmp_parts_d(x, y);
     return r;
 }
 
-s64 func_00338C20(s32 a) {
+s64 litodp(s32 a) {
     FPD in;
     in.cls = 3;
     in.sign = (u32)a >> 31;
@@ -1679,13 +1679,13 @@ s64 func_00338C20(s32 a) {
     } else in.frac = a;
     while (in.frac < ((u64)1 << 60)) { in.frac <<= 1;
     in.exp -= 1;
-    } } return ((s64 (*)(FPD *))func_003381D8)(&in);
+    } } return ((s64 (*)(FPD *))__pack_d)(&in);
 }
 
-s32 func_00338CD8(s64 arg) {
+s32 dptoli(s64 arg) {
     FPD a;
     s32 tmp;
-    func_00338308((FUD *)&arg, &a);
+    __unpack_d((FUD *)&arg, &a);
     if (({ s32 t = a.cls == 2; t; })) return 0;
     if (a.cls == 0 || a.cls == 1) return 0;
     if (({ s32 t = a.cls == 4; t; })) return a.sign ? (-0x7FFFFFFF) - 1 : 0x7FFFFFFF;
@@ -1695,9 +1695,9 @@ s32 func_00338CD8(s64 arg) {
     return a.sign ? -tmp : tmp;
 }
 
-u32 func_00338D70(s64 arg) {
+u32 dptoul(s64 arg) {
     FPD a;
-    func_00338308((FUD *)&arg, &a);
+    __unpack_d((FUD *)&arg, &a);
     if (({ s32 t = a.cls == 2; t; })) return 0;
     if (a.cls == 0 || a.cls == 1) return 0;
     if (a.sign) return 0;
@@ -1708,50 +1708,50 @@ u32 func_00338D70(s64 arg) {
     else return a.frac >> (60 - a.exp);
 }
 
-s64 func_00338E10(s64 arg_a) {
+s64 __negdf2(s64 arg_a) {
     FPD a;
     FUD au;
     au.value = arg_a;
-    func_00338308(&au.value, &a);
+    __unpack_d(&au.value, &a);
     a.sign = !a.sign;
-    return func_003381D8(&a);
+    return __pack_d(&a);
 }
 
-s64 func_00338E48(u32 cls, s32 sign, s32 exp, u64 frac) {
+s64 __make_dp(u32 cls, s32 sign, s32 exp, u64 frac) {
     FPD in;
     in.cls = cls;
     in.sign = sign;
     in.exp = exp;
     in.frac = frac;
-    return func_003381D8(&in);
+    return __pack_d(&in);
 }
 
-f32 func_00338E78(s64 arg_a) {
+f32 dptofp(s64 arg_a) {
     FPD in;
     u32 sffrac;
-    func_00338308(&arg_a, &in);
+    __unpack_d(&arg_a, &in);
     sffrac = in.frac >> 30;
     if (in.frac & ((1 << 30) - 1)) sffrac |= 1;
-    return ((f32 (*)(s32, s32, s32, s32))func_0033A198)(in.cls, in.sign, in.exp, sffrac);
+    return ((f32 (*)(s32, s32, s32, s32))__make_fp)(in.cls, in.sign, in.exp, sffrac);
 }
 
 typedef void NoRet_00338ED0(void);
 
-s32 func_00338ED0(void) {
+s32 terminate_lib(void) {
     ((volatile NoRet_00338ED0 *)D_0047621C)();
 }
 
-void func_00338EE8(void) {
-    ((volatile NoRet_00338ED0 *)func_00338ED0)();
+void __default_unexpected(void) {
+    ((volatile NoRet_00338ED0 *)terminate_lib)();
 }
 
-s32 func_00338EF8(s32 fn) {
+s32 set_terminate(s32 fn) {
     s32 old = D_0047621C;
     D_0047621C = fn;
     return old;
 }
 
-s32 func_00338F08(s32 arg0) {
+s32 set_unexpected(s32 arg0) {
     s32 old = D_00476814;
     D_00476814 = arg0;
     return old;
@@ -1759,21 +1759,21 @@ s32 func_00338F08(s32 arg0) {
 
 typedef void NoRet_00338F18(void);
 
-void func_00338F18(void) {
+void unexpected_lib(void) {
     ((volatile NoRet_00338F18 *)D_00476814)();
 }
 
-s32 func_00338F30(void) {
-    return *(s32 *)func_00335EE0() + 8;
+s32 __get_eh_info_addr_00338F30(void) {
+    return *(s32 *)__get_eh_info() + 8;
 }
 __asm__(".balign 8");
 
-s32 func_00338F58(void) {
-    return *(s32 *)((u8 *)func_00335EE0() + 0x0);
+s32 __cp_exception_info(void) {
+    return *(s32 *)((u8 *)__get_eh_info() + 0x0);
 }
 
-u8 *func_00338F78(void) {
-    u8 *p = *(u8 **)func_00335EE0();
+u8 *__start_cp_handler(void) {
+    u8 *p = *(u8 **)__get_eh_info();
     *(s32 *)(p + 0x14) = 1;
     *(s64 *)(p + 0x20) += 1;
     return p;
@@ -1781,29 +1781,29 @@ u8 *func_00338F78(void) {
 
 typedef void NoRet_00338FB0(void);
 
-u8 *func_00338FB0(s32 size) {
-    u8 *p = (u8 *)((s32 (*)(s32))func_00127270)(size);
+u8 *__eh_alloc(s32 size) {
+    u8 *p = (u8 *)((s32 (*)(s32))malloc_wrapper_00127270)(size);
     if (p == 0) {
-        ((volatile NoRet_00338FB0 *)func_00338ED0)();
+        ((volatile NoRet_00338FB0 *)terminate_lib)();
     }
     return p;
 }
 
-void func_00338FD8(void) {
-    ((s32 (*)(void))func_001272C0)();
+void __eh_free(void) {
+    ((s32 (*)(void))free_wrapper_001272C0)();
 }
 
-s32 func_00338FF8(u8 *s, void *fn, s16 *x) {
+s32 __cplus_type_matcher(u8 *s, void *fn, s16 *x) {
     s32 r;
     if (x && x[2] != 4) return 0;
     if (fn == (void *)-1) return *(s32 *)(s + 8);
-    r = func_0033BB80(((s32 (*)(void))fn)(), *(s32 *)(s + 0xC), *(s32 *)(s + 0x28));
+    r = __throw_type_match_rtti(((s32 (*)(void))fn)(), *(s32 *)(s + 0xC), *(s32 *)(s + 0x28));
     if (r) *(s32 *)(s + 8) = r;
     return r;
 }
 
-void func_00339068(s32 a, s32 b, s32 c) {
-    u8 *p = func_00338FB0(0x30);
+void __cp_push_exception(s32 a, s32 b, s32 c) {
+    u8 *p = __eh_alloc(0x30);
     u8 **q;
     *(s32 *)(p + 0xC) = b;
     *(s32 *)(p + 0x10) = c;
@@ -1811,10 +1811,10 @@ void func_00339068(s32 a, s32 b, s32 c) {
     *(s32 *)(p + 0x28) = a;
     *(s64 *)(p + 0x20) = 0;
     *(s32 *)(p + 0x14) = 0;
-    *(void **)p = func_00338FF8;
+    *(void **)p = __cplus_type_matcher;
     *(s16 *)(p + 4) = 4;
     *(s16 *)(p + 6) = 1;
-    q = (u8 **)func_00335EE0();
+    q = (u8 **)__get_eh_info();
     *(u8 **)(p + 0x18) = *q;
     *q = p;
 }
@@ -1834,20 +1834,20 @@ typedef struct Eh_003390F8 {
 
 typedef void NoRet_003390F8(void);
 
-void func_003390F8(Eh_003390F8 *p) {
-    Eh_003390F8 **q = (Eh_003390F8 **)func_00335EE0();
+void __cp_pop_exception(Eh_003390F8 *p) {
+    Eh_003390F8 **q = (Eh_003390F8 **)__get_eh_info();
     if (--p->handlers != 0) return;
     if (p == *q && p->caught == 0) return;
     for (; *q != 0; q = &(*q)->next) {
         if (*q == p) break;
     }
     if (*q == 0) {
-        ((volatile NoRet_003390F8 *)func_00338ED0)();
+        ((volatile NoRet_003390F8 *)terminate_lib)();
     }
     *q = p->next;
     if (p->cleanup != 0) p->cleanup(p->value, 2);
-    if (((s32 (*)(void *))func_0033C048)(p->type) == 0) ((void (*)(void *))func_00338FD8)(p->x28);
-    ((void (*)(void *))func_00338FD8)(p);
+    if (((s32 (*)(void *))__is_pointer)(p->type) == 0) ((void (*)(void *))__eh_free)(p->x28);
+    ((void (*)(void *))__eh_free)(p);
 }
 __asm__(".balign 8");
 
@@ -1855,65 +1855,65 @@ typedef struct { u8 pad[0x14]; s32 caught; } EhInfo_003391C0;
 
 typedef void NoRet_003391C0(void);
 
-void func_003391C0(void) {
-    EhInfo_003391C0 *p = *((EhInfo_003391C0 **(*)(void))func_00335EE0)();
+void __uncatch_exception(void) {
+    EhInfo_003391C0 *p = *((EhInfo_003391C0 **(*)(void))__get_eh_info)();
     if (p == 0) {
-        ((volatile NoRet_003391C0 *)func_00338ED0)();
+        ((volatile NoRet_003391C0 *)terminate_lib)();
     }
     p->caught = 0;
 }
 
 /* Bodies come from src/cxx.cpp (config/cxx_splice.txt). */
-void func_003391F0(s32 n, const void **spec) {
+void __check_eh_spec(s32 n, const void **spec) {
 }
 
-void func_003393A8(void) {
+void stub_003393A8(void) {
 }
 
-void func_00339428(void) {
+void stub_00339428(void) {
 }
 
-s32 func_003394A8(void) {
+s32 return_zero_003394A8(void) {
     return 0;
 }
 
-s32 func_003394E0(u8 **arg0) {
+s32 cxx_call_vfunc_4_003394E0(u8 **arg0) {
     return *((s32 *(*)(u8 **))*(s32 *)(*arg0 + 4))(arg0);
 }
 
-void func_00339508(s32 *a, s32 b) {
+void exception_dtor_00339508(s32 *a, s32 b) {
     *a = (s32)D_0048F248;
-    if (b & 1) ((s32 (*)(s32 *))func_0033B2E8)(a);
+    if (b & 1) ((s32 (*)(s32 *))__builtin_delete)(a);
 }
 
-void **func_00339538(void **arg0) {
+void **exception_set_vtable_00339538(void **arg0) {
     *arg0 = D_0048F230;
     return arg0;
 }
 
-void **func_00339550(void) {
-    if (!D_005BB1D0) { func_003395E8();
-    func_0033B520((void **)&D_005BB1D0, D_0048F260, &D_004974E0);
+void **__tf13bad_exception(void) {
+    if (!D_005BB1D0) { __tf9exception();
+    __rtti_si((void **)&D_005BB1D0, D_0048F260, &D_004974E0);
     } return (void **)&D_005BB1D0;
 }
 
-void func_003395A0(s32 *a, s32 b) {
+void exception_dtor_003395A0(s32 *a, s32 b) {
     *a = (s32)D_0048F248;
-    if (b & 1) ((s32 (*)(s32 *))func_0033B2E8)(a);
+    if (b & 1) ((s32 (*)(s32 *))__builtin_delete)(a);
 }
 
-void **func_003395D0(void **arg0) {
+void **exception_ctor_003395D0(void **arg0) {
     *arg0 = D_0048F248;
     return arg0;
 }
 
-void **func_003395E8(void) {
+void **__tf9exception(void) {
     void **p = (void **)&D_004974E0;
-    if (!*p) func_0033B540(p, D_0048F270);
+    if (!*p) __rtti_user(p, D_0048F270);
     return p;
 }
 
-f32 func_00339628(FPF *src) {
+f32 __pack_f(FPF *src) {
     FUF dst;
     u32 fraction = src->frac;
     s32 sign = src->sign;
@@ -1944,7 +1944,7 @@ f32 func_00339628(FPF *src) {
     return dst.value;
 }
 
-void func_00339738(FUF *src, FPF *dst) {
+void __unpack_f(FUF *src, FPF *dst) {
     u32 fraction;
     s32 exp;
     s32 sign;
@@ -1963,7 +1963,7 @@ void func_00339738(FUF *src, FPF *dst) {
     };
 }
 
-FPF *func_003397C8(FPF *a, FPF *b, FPF *tmp) {
+FPF *fpadd_parts_sf_003397C8(FPF *a, FPF *b, FPF *tmp) {
     s32 tfraction;
     s32 a_normal_exp;
     s32 b_normal_exp;
@@ -2013,52 +2013,52 @@ FPF *func_003397C8(FPF *a, FPF *b, FPF *tmp) {
     } return tmp;
 }
 
-s32 func_00339A00(f32 a, f32 b) {
+s32 fpadd(f32 a, f32 b) {
     u8 x[0x10];
     u8 y[0x10];
     u8 z[0x10];
     s32 r;
-    func_00339738(&a, x);
-    func_00339738(&b, y);
-    r = ((s32 (*)(void *))func_00339628)(func_003397C8(x, y, z));
+    __unpack_f(&a, x);
+    __unpack_f(&b, y);
+    r = ((s32 (*)(void *))__pack_f)(fpadd_parts_sf_003397C8(x, y, z));
     return r;
 }
 
-f32 func_00339A58(f32 arg_a, f32 arg_b) {
+f32 fpsub(f32 arg_a, f32 arg_b) {
     FPF a, b, tmp;
-    func_00339738((FUF *)&arg_a, &a);
-    func_00339738((FUF *)&arg_b, &b);
+    __unpack_f((FUF *)&arg_a, &a);
+    __unpack_f((FUF *)&arg_b, &b);
     b.sign ^= 1;
-    return ((f32 (*)(s32 *))func_00339628)(func_003397C8(&a, &b, &tmp));
+    return ((f32 (*)(s32 *))__pack_f)(fpadd_parts_sf_003397C8(&a, &b, &tmp));
 }
 
 static __inline__ FPF *fpf_mul_parts(FPF *a, FPF *b, FPF *tmp) {
     u32 low = 0; u32 high = 0; if (fpf_isnan(a)) { a->sign = a->sign != b->sign; return a; } if (fpf_isnan(b)) { b->sign = a->sign != b->sign; return b; } if (fpf_isinf(a)) { if (fpf_iszero(b)) return &D_005BB1E0; a->sign = a->sign != b->sign; return a; } if (fpf_isinf(b)) { if (fpf_iszero(a)) { return &D_005BB1E0; } b->sign = a->sign != b->sign; return b; } if (fpf_iszero(a)) { a->sign = a->sign != b->sign; return a; } if (fpf_iszero(b)) { b->sign = a->sign != b->sign; return b; } { s64 answer = (s64)a->frac * (s64)b->frac; high = answer >> 32; low = answer; } tmp->exp = a->exp + b->exp; tmp->sign = a->sign != b->sign; tmp->exp += 2; while (high >= (u32)1 << 31) { tmp->exp++; if (high & 1) { low >>= 1; low |= 0x80000000; } high >>= 1; } while (high < (u32)1 << 30) { tmp->exp--; high <<= 1; if (low & 0x80000000) high |= 1; low <<= 1; } if ((high & 0x7F) == 0x40) { if (high & (1 << 7)) { high += 0x3F + 1; } else if (low) { high += 0x3F + 1; } } tmp->frac = high; tmp->cls = 3; return tmp;
 }
 
-f32 func_00339AC0(f32 arg_a, f32 arg_b) {
+f32 fpmul(f32 arg_a, f32 arg_b) {
     FPF a, b, tmp;
     FPF *res;
-    func_00339738((FUF *)&arg_a, &a);
-    func_00339738((FUF *)&arg_b, &b);
+    __unpack_f((FUF *)&arg_a, &a);
+    __unpack_f((FUF *)&arg_b, &b);
     res = fpf_mul_parts(&a, &b, &tmp);
-    return func_00339628(res);
+    return __pack_f(res);
 }
 
 static __inline__ FPF *fpf_div_parts(FPF *a, FPF *b) {
     u32 bit, numerator, denominator, quotient; if (fpf_isnan(a)) return a; if (fpf_isnan(b)) return b; a->sign = a->sign ^ b->sign; if (fpf_isinf(a) || fpf_iszero(a)) { if (a->cls == b->cls) return &D_005BB1E0; return a; } if (fpf_isinf(b)) { a->frac = 0; a->exp = 0; return a; } if (fpf_iszero(b)) { a->cls = 4; return a; } a->exp = a->exp - b->exp; numerator = a->frac; denominator = b->frac; if (numerator < denominator) { numerator *= 2; a->exp--; } bit = (u32)1 << 30; quotient = 0; while (bit) { if (numerator >= denominator) { quotient |= bit; numerator -= denominator; } bit >>= 1; numerator *= 2; } if ((quotient & 0x7F) == 0x40) { if (quotient & 0x80) { quotient += 0x40; } else if (numerator) { quotient += 0x40; } } a->frac = quotient; return a;
 }
 
-f32 func_00339CB8(f32 arg_a, f32 arg_b) {
+f32 fpdiv(f32 arg_a, f32 arg_b) {
     FPF a, b;
     FPF *res;
-    func_00339738((FUF *)&arg_a, &a);
-    func_00339738((FUF *)&arg_b, &b);
+    __unpack_f((FUF *)&arg_a, &a);
+    __unpack_f((FUF *)&arg_b, &b);
     res = fpf_div_parts(&a, &b);
-    return ((f32 (*)(FPF *))func_00339628)(res);
+    return ((f32 (*)(FPF *))__pack_f)(res);
 }
 
-s32 func_00339E18(FPF *a, FPF *b) {
+s32 __fpcmp_parts_f(FPF *a, FPF *b) {
     if (fpf_isnan(a) || fpf_isnan(b)) return 1;
     if (fpf_isinf(a) && fpf_isinf(b)) return b->sign - a->sign;
     if (fpf_isinf(a)) return a->sign ? -1 : 1;
@@ -2074,17 +2074,17 @@ s32 func_00339E18(FPF *a, FPF *b) {
     return 0;
 }
 
-s32 func_00339F30(f32 a, f32 b) {
+s32 fpcmp(f32 a, f32 b) {
     u8 x[0x10];
     u8 y[0x10];
     s32 r;
-    func_00339738(&a, x);
-    func_00339738(&b, y);
-    r = func_00339E18(x, y);
+    __unpack_f(&a, x);
+    __unpack_f(&b, y);
+    r = __fpcmp_parts_f(x, y);
     return r;
 }
 
-f32 func_00339F80(s32 a) {
+f32 sitofp(s32 a) {
     FPF in;
     in.cls = 3;
     in.sign = (u32)a >> 31;
@@ -2095,13 +2095,13 @@ f32 func_00339F80(s32 a) {
     } else in.frac = a;
     while (in.frac < ((u32)1 << 30)) { in.frac <<= 1;
     in.exp -= 1;
-    } } return ((f32 (*)(FPF *))func_00339628)(&in);
+    } } return ((f32 (*)(FPF *))__pack_f)(&in);
 }
 
-s32 func_0033A038(f32 arg) {
+s32 fptosi(f32 arg) {
     FPF a;
     s32 tmp;
-    func_00339738((FUF *)&arg, &a);
+    __unpack_f((FUF *)&arg, &a);
     if (({ s32 t = a.cls == 2; t; })) return 0;
     if (a.cls == 0 || a.cls == 1) return 0;
     if (({ s32 t = a.cls == 4; t; })) return a.sign ? (-0x7FFFFFFF) - 1 : 0x7FFFFFFF;
@@ -2111,9 +2111,9 @@ s32 func_0033A038(f32 arg) {
     return a.sign ? -tmp : tmp;
 }
 
-u32 func_0033A0C8(f32 arg) {
+u32 fptoui(f32 arg) {
     FPF a;
-    func_00339738((FUF *)&arg, &a);
+    __unpack_f((FUF *)&arg, &a);
     if (({ s32 t = a.cls == 2; t; })) return 0;
     if (a.cls == 0 || a.cls == 1) return 0;
     if (a.sign) return 0;
@@ -2124,33 +2124,33 @@ u32 func_0033A0C8(f32 arg) {
     else return a.frac >> (30 - a.exp);
 }
 
-f32 func_0033A160(f32 arg_a) {
+f32 __negsf2(f32 arg_a) {
     FPF a;
-    func_00339738((FUF *)&arg_a, &a);
+    __unpack_f((FUF *)&arg_a, &a);
     a.sign = !a.sign;
-    return func_00339628(&a);
+    return __pack_f(&a);
 }
 
-s32 func_0033A198(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 __make_fp(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 b[4];
     s32 r;
     b[0] = arg0;
     b[1] = arg1;
     b[2] = arg2;
     b[3] = arg3;
-    r = ((s32 (*)(void *))func_00339628)(b);
+    r = ((s32 (*)(void *))__pack_f)(b);
     return r;
 }
 
-s64 func_00338E48(u32 cls, s32 sign, s32 exp, u64 frac);
+s64 __make_dp(u32 cls, s32 sign, s32 exp, u64 frac);
 
-s64 func_0033A1C8(f32 arg_a) {
+s64 fptodp(f32 arg_a) {
     FPF in;
-    func_00339738((FUF *)&arg_a, &in);
-    return func_00338E48(in.cls, in.sign, in.exp, (u64)in.frac << 30);
+    __unpack_f((FUF *)&arg_a, &in);
+    return __make_dp(in.cls, in.sign, in.exp, (u64)in.frac << 30);
 }
 
-u8 *func_0033A208(u8 *p, s32 *out) {
+u8 *read_uleb128(u8 *p, s32 *out) {
     u8 c = *p++;
     s32 v = c & 0x7F, sh = 0;
     while (c & 0x80) { c = *p++;
@@ -2160,7 +2160,7 @@ u8 *func_0033A208(u8 *p, s32 *out) {
     return p;
 }
 
-u8 *func_0033A250(u8 *p, s32 *out) {
+u8 *read_sleb128(u8 *p, s32 *out) {
     u32 sh = 0;
     s32 r = 0;
     u8 b;
@@ -2180,7 +2180,7 @@ static inline s32 cmp_0033A2A0(F_0033A2A0 *x, F_0033A2A0 *y) {
     return x->pc_begin - y->pc_begin;
 }
 
-void func_0033A2A0(V_0033A2A0 *v1, V_0033A2A0 *v2) {
+void fde_merge(V_0033A2A0 *v1, V_0033A2A0 *v2) {
     u32 i1, i2;
     F_0033A2A0 *f2;
 
@@ -2202,8 +2202,8 @@ void func_0033A2A0(V_0033A2A0 *v1, V_0033A2A0 *v2) {
 __asm__(".balign 16");
 
 typedef struct { u32 length; s32 cie_delta; u8 *pc_begin; u32 pc_range; } Fde_0033A3A0;
-void func_0033C8D8(void) __attribute__((noreturn));
-void func_0033B0C0();
+void abort(void) __attribute__((noreturn));
+void fde_split();
 
 static inline s32 cmp_0033A3A0(Fde_0033A3A0 *x, Fde_0033A3A0 *y) {
     return (s32)x->pc_begin - (s32)y->pc_begin;
@@ -2244,17 +2244,17 @@ static inline void sort_0033A3A0(FdeVec_0033A6D8 *erratic) {
     }
 }
 
-s32 *func_0033A3A0(FdeAccu_0033A6D8 *accu, s32 count) {
-    if (accu->linear.count != count) func_0033C8D8();
-    ((void (*)(FdeVec_0033A6D8 *, FdeVec_0033A6D8 *))func_0033B0C0)(&accu->linear, &accu->erratic);
-    if (accu->linear.count + accu->erratic.count != count) func_0033C8D8();
+s32 *end_fde_sort(FdeAccu_0033A6D8 *accu, s32 count) {
+    if (accu->linear.count != count) abort();
+    ((void (*)(FdeVec_0033A6D8 *, FdeVec_0033A6D8 *))fde_split)(&accu->linear, &accu->erratic);
+    if (accu->linear.count + accu->erratic.count != count) abort();
     sort_0033A3A0(&accu->erratic);
-    ((void (*)(FdeVec_0033A6D8 *, FdeVec_0033A6D8 *))func_0033A2A0)(&accu->linear, &accu->erratic);
-    func_001272C0((s32)accu->erratic.array);
+    ((void (*)(FdeVec_0033A6D8 *, FdeVec_0033A6D8 *))fde_merge)(&accu->linear, &accu->erratic);
+    free_wrapper_001272C0((s32)accu->erratic.array);
     return accu->linear.array;
 }
 
-s32 func_0033A608(s32 *fde) {
+s32 count_fdes(s32 *fde) {
     s32 count;
     for (count = 0; fde[0] != 0; fde = (s32 *)((u8 *)fde + fde[0] + 4)) {
         if (fde[1] == 0) {
@@ -2267,7 +2267,7 @@ s32 func_0033A608(s32 *fde) {
     return count;
 }
 
-void func_0033A650(s32 *p, s32 *list, u32 *lo, u32 *hi) {
+void add_fdes(s32 *p, s32 *list, u32 *lo, u32 *hi) {
     u32 l = *lo;
     u32 h = *hi;
     while (*p) { if (p[1] && p[2]) { ((s32 **)list[0])[list[1]++] = p;
@@ -2278,7 +2278,7 @@ void func_0033A650(s32 *p, s32 *list, u32 *lo, u32 *hi) {
     *hi = h;
 }
 
-void func_0033A6D8(FdeObj_0033A6D8 *ob) {
+void frame_init(FdeObj_0033A6D8 *ob) {
     s32 count;
     FdeAccu_0033A6D8 accu;
     u32 pc_begin, pc_end;
@@ -2288,14 +2288,14 @@ void func_0033A6D8(FdeObj_0033A6D8 *ob) {
         for (count = 0;
     *p;
     ++p)
-            count += func_0033A608(*p);
+            count += count_fdes(*p);
     } else
-        count = func_0033A608(ob->fde_begin);
+        count = count_fdes(ob->fde_begin);
     
     ob->count = count;
     
-    accu.linear.array = (s32 *)((s32 (*)(s32))func_00127270)(sizeof(s32 *) * count);
-    accu.erratic.array = (s32 *)((s32 (*)(s32))func_00127270)(sizeof(s32 *) * count);
+    accu.linear.array = (s32 *)((s32 (*)(s32))malloc_wrapper_00127270)(sizeof(s32 *) * count);
+    accu.erratic.array = (s32 *)((s32 (*)(s32))malloc_wrapper_00127270)(sizeof(s32 *) * count);
     accu.linear.count = 0;
     accu.erratic.count = 0;
     pc_begin = 0xFFFFFFFF;
@@ -2306,11 +2306,11 @@ void func_0033A6D8(FdeObj_0033A6D8 *ob) {
         for (;
     *p;
     ++p)
-            func_0033A650(*p, (s32 *)&accu, &pc_begin, &pc_end);
+            add_fdes(*p, (s32 *)&accu, &pc_begin, &pc_end);
     } else
-        func_0033A650(ob->fde_begin, (s32 *)&accu, &pc_begin, &pc_end);
+        add_fdes(ob->fde_begin, (s32 *)&accu, &pc_begin, &pc_end);
     
-    ob->fde_array = (s32 **)func_0033A3A0(&accu, count);
+    ob->fde_array = (s32 **)end_fde_sort(&accu, count);
     ob->pc_begin = pc_begin;
     ob->pc_end = pc_end;
 }
@@ -2319,13 +2319,13 @@ typedef struct { s32 length; s32 delta; u32 pc_begin; u32 pc_range; } Fde_0033A8
 typedef struct Ob_0033A818 { u32 pc_begin; u32 pc_end; s32 x8; Fde_0033A818 **fdes; u32 count; struct Ob_0033A818 *next; } Ob_0033A818;
 
 /* libgcc frame.c find_fde */
-u8 *func_0033A818(u8 *arg) {
+u8 *find_fde(u8 *arg) {
     u32 pc = (u32)arg;
     Ob_0033A818 *ob;
     u32 lo, hi;
     u8 *r;
     for (ob = (Ob_0033A818 *)D_005BB1F0; ob != 0; ob = ob->next) {
-        if (ob->pc_begin == 0) ((void (*)(Ob_0033A818 *))func_0033A6D8)(ob);
+        if (ob->pc_begin == 0) ((void (*)(Ob_0033A818 *))frame_init)(ob);
         if (pc >= ob->pc_begin && pc < ob->pc_end) break;
     }
     r = 0;
@@ -2340,35 +2340,35 @@ u8 *func_0033A818(u8 *arg) {
     return 0;
 }
 
-u8 *func_0033A900(u8 *a, s32 *o) {
+u8 *extract_cie_info(u8 *a, s32 *o) {
     s32 t;
     u8 *q, *p;
     o[0] = (s32)(a - *(s32 *)(a + 4) + 0xD);
-    if (func_003404E8(o[0], (s32)D_0048F280) != 0 && func_003404E8(o[0], (s32)D_0048F288) != 0) {
+    if (strcmp(o[0], (s32)D_0048F280) != 0 && strcmp(o[0], (s32)D_0048F288) != 0) {
         if (*(s8 *)o[0] != 'z') return 0;
     }
-    q = (u8 *)o[0] + func_00340740(o[0]);
+    q = (u8 *)o[0] + strlen(o[0]);
     p = q + 1;
-    if (func_003404E8(o[0], (s32)D_0048F288) == 0) {
+    if (strcmp(o[0], (s32)D_0048F288) == 0) {
         o[1] = ((UA32 *)p)->v;
         p = q + 5;
     } else {
         o[1] = 0;
     }
-    p = func_0033A208(p, o + 2);
-    p = func_0033A250(p, o + 3);
+    p = read_uleb128(p, o + 2);
+    p = read_sleb128(p, o + 3);
     o[4] = *p++;
     if (*(s8 *)o[0] == 'z') {
-        p = func_0033A208(p, &t);
+        p = read_uleb128(p, &t);
         p += t;
     }
     return p;
 }
 
 typedef struct { u16 v; } __attribute__((packed)) UA16;
-void func_0033C8D8(void);
+void abort(void);
 
-u8 *func_0033AA08(u8 *p, FrameStateInternal *state, s32 *info, u8 **pc) {
+u8 *execute_cfa_insn(u8 *p, FrameStateInternal *state, s32 *info, u8 **pc) {
     u32 insn = *p++;
     u32 reg;
     s32 offset;
@@ -2377,7 +2377,7 @@ u8 *func_0033AA08(u8 *p, FrameStateInternal *state, s32 *info, u8 **pc) {
         *pc += (insn & 0x3F) * info[2];
     } else if (insn & 0x80) {
         reg = insn & 0x3F;
-        p = func_0033A208(p, &offset);
+        p = read_uleb128(p, &offset);
         offset *= info[3];
         state->s.saved[reg] = 1;
         state->s.reg_or_offset[reg] = offset;
@@ -2403,14 +2403,14 @@ u8 *func_0033AA08(u8 *p, FrameStateInternal *state, s32 *info, u8 **pc) {
             p += 4;
             break;
         case 5:
-            p = func_0033A208(p, (s32 *)&reg);
-            p = func_0033A208(p, &offset);
+            p = read_uleb128(p, (s32 *)&reg);
+            p = read_uleb128(p, &offset);
             offset *= info[3];
             state->s.saved[reg] = 1;
             state->s.reg_or_offset[reg] = offset;
             break;
         case 6:
-            p = func_0033A208(p, (s32 *)&reg);
+            p = read_uleb128(p, (s32 *)&reg);
             state->s.saved[reg] = 0;
             break;
         case 0:
@@ -2420,29 +2420,29 @@ u8 *func_0033AA08(u8 *p, FrameStateInternal *state, s32 *info, u8 **pc) {
         case 9:
             {
                 u32 reg2;
-                p = func_0033A208(p, (s32 *)&reg);
-                p = func_0033A208(p, (s32 *)&reg2);
+                p = read_uleb128(p, (s32 *)&reg);
+                p = read_uleb128(p, (s32 *)&reg2);
                 state->s.saved[reg] = 2;
                 state->s.reg_or_offset[reg] = reg2;
             }
             break;
         case 0xC:
-            p = func_0033A208(p, (s32 *)&reg);
-            p = func_0033A208(p, &offset);
+            p = read_uleb128(p, (s32 *)&reg);
+            p = read_uleb128(p, &offset);
             state->s.cfa_reg = reg;
             state->s.cfa_offset = offset;
             break;
         case 0xD:
-            p = func_0033A208(p, (s32 *)&reg);
+            p = read_uleb128(p, (s32 *)&reg);
             state->s.cfa_reg = reg;
             break;
         case 0xE:
-            p = func_0033A208(p, &offset);
+            p = read_uleb128(p, &offset);
             state->s.cfa_offset = offset;
             break;
         case 0xA:
             {
-                FrameStateInternal *save = (FrameStateInternal *)((s32 (*)(s32))func_00127270)(sizeof(FrameStateInternal));
+                FrameStateInternal *save = (FrameStateInternal *)((s32 (*)(s32))malloc_wrapper_00127270)(sizeof(FrameStateInternal));
                 __builtin_memcpy(save, state, sizeof(FrameStateInternal));
                 state->saved_state = save;
             }
@@ -2451,7 +2451,7 @@ u8 *func_0033AA08(u8 *p, FrameStateInternal *state, s32 *info, u8 **pc) {
             {
                 FrameStateInternal *save = (FrameStateInternal *)state->saved_state;
                 __builtin_memcpy(state, save, sizeof(FrameStateInternal));
-                func_001272C0((s32)save);
+                free_wrapper_001272C0((s32)save);
             }
             break;
         case 0x2D:
@@ -2461,17 +2461,17 @@ u8 *func_0033AA08(u8 *p, FrameStateInternal *state, s32 *info, u8 **pc) {
             }
             break;
         case 0x2E:
-            p = func_0033A208(p, &offset);
+            p = read_uleb128(p, &offset);
             state->s.args_size = offset;
             break;
         default:
-            func_0033C8D8();
+            abort();
         }
     }
     return p;
 }
 
-void func_0033ADA0(s32 arg0, s32 *arg1) {
+void __register_frame_info(s32 arg0, s32 *arg1) {
     arg1[2] = arg0;
     arg1[5] = D_005BB1F0;
     D_005BB1F0 = (s32)arg1;
@@ -2481,12 +2481,12 @@ void func_0033ADA0(s32 arg0, s32 *arg1) {
     arg1[1] = 0;
 }
 
-void func_0033ADC8(s32 begin) {
-    s32 *ob = (s32 *)((s32 (*)(s32))func_00127270)(0x18);
-    func_0033ADA0(begin, ob);
+void __register_frame(s32 begin) {
+    s32 *ob = (s32 *)((s32 (*)(s32))malloc_wrapper_00127270)(0x18);
+    __register_frame_info(begin, ob);
 }
 
-void func_0033ADF8(s32 arg0, s32 *arg1) {
+void __register_frame_info_table(s32 arg0, s32 *arg1) {
     arg1[3] = arg0;
     arg1[5] = D_005BB1F0;
     D_005BB1F0 = (s32)arg1;
@@ -2496,9 +2496,9 @@ void func_0033ADF8(s32 arg0, s32 *arg1) {
     arg1[1] = 0;
 }
 
-void func_0033AE20(s32 begin) {
-    s32 *ob = (s32 *)((s32 (*)(s32))func_00127270)(0x18);
-    func_0033ADF8(begin, ob);
+void __register_frame_table(s32 begin) {
+    s32 *ob = (s32 *)((s32 (*)(s32))malloc_wrapper_00127270)(0x18);
+    __register_frame_info_table(begin, ob);
 }
 
 typedef struct Node_0033AE50 {
@@ -2510,27 +2510,27 @@ typedef struct Node_0033AE50 {
     struct Node_0033AE50 *next;
 } Node_0033AE50;
 
-extern void func_0033C8D8(void);
+extern void abort(void);
 
-s32 func_0033AE50(s32 key) {
+s32 __deregister_frame_info(s32 key) {
     Node_0033AE50 **p = (Node_0033AE50 **)&D_005BB1F0;
     while (*p) {
         Node_0033AE50 *n = *p;
         if (n->f8 == key) {
             *p = n->next;
-            if (n->f0) func_001272C0(n->fC);
+            if (n->f0) free_wrapper_001272C0(n->fC);
             return (s32)n;
         }
         p = &n->next;
     }
-    func_0033C8D8();
+    abort();
 }
 
-void func_0033AEC8(s32 a) {
-    func_001272C0(func_0033AE50(a));
+void __deregister_frame(s32 a) {
+    free_wrapper_001272C0(__deregister_frame_info(a));
 }
 
-FrameState *func_0033AEE8(u8 *pc_target, FrameState *state_in) {
+FrameState *__frame_state_for(u8 *pc_target, FrameState *state_in) {
     u8 *f;
     u8 *insn;
     u8 *end;
@@ -2538,11 +2538,11 @@ FrameState *func_0033AEE8(u8 *pc_target, FrameState *state_in) {
     s32 info[5];
     FrameStateInternal state;
     
-    f = func_0033A818(pc_target);
+    f = find_fde(pc_target);
     if (f == 0) return 0;
-    insn = func_0033A900(f, info);
+    insn = extract_cie_info(f, info);
     if (insn == 0) return 0;
-    func_0033EBE0((s32)&state, 0, sizeof(state));
+    memset_lib((s32)&state, 0, sizeof(state));
     state.s.retaddr_column = info[4];
     {
         u8 *cie = f + 4 - *(s32 *)(f + 4);
@@ -2550,18 +2550,18 @@ FrameState *func_0033AEE8(u8 *pc_target, FrameState *state_in) {
     }
     state.s.eh_ptr = info[1];
     while (insn < end) {
-        insn = func_0033AA08(insn, &state, info, 0);
+        insn = execute_cfa_insn(insn, &state, info, 0);
     }
     insn = f + 0x10;
     if (*(s8 *)info[0] == 'z') {
         s32 i;
-        insn = func_0033A208(insn, &i);
+        insn = read_uleb128(insn, &i);
         insn += i;
     }
     end = f + *(s32 *)f + 4;
     pc = *(u8 **)(f + 8);
     while (insn < end && pc <= pc_target) {
-        insn = func_0033AA08(insn, &state, info, &pc);
+        insn = execute_cfa_insn(insn, &state, info, &pc);
     }
     __builtin_memcpy(state_in, &state.s, sizeof(state.s));
     return state_in;
@@ -2582,7 +2582,7 @@ static inline s32 fdeCompare33B0C0(Fde33B0C0 *x, Fde33B0C0 *y) {
     return (s32)x->pc_begin - (s32)y->pc_begin;
 }
 
-void func_0033B0C0(FdeVec33B0C0 *linear, FdeVec33B0C0 *erratic) {
+void fde_split(FdeVec33B0C0 *linear, FdeVec33B0C0 *erratic) {
     u32 end = -1;
     u32 i;
     u32 count = linear->count;
@@ -2605,57 +2605,57 @@ void func_0033B0C0(FdeVec33B0C0 *linear, FdeVec33B0C0 *erratic) {
     linear->count = probe;
 }
 
-s32 func_0033B238(s32 arg0) {
+s32 set_new_handler(s32 arg0) {
     s32 old = D_00476BAC;
     D_00476BAC = arg0;
     return old;
 }
 
-s32 func_0033B248(s32 arg0, s32 arg1) {
+s32 placement_new_0033B248(s32 arg0, s32 arg1) {
     return arg1;
 }
 
-s32 func_0033B250(s32 arg0, s32 arg1) {
+s32 placement_new_0033B250(s32 arg0, s32 arg1) {
     return arg1;
 }
 
-void *func_0033B258(void) {
+void *bad_alloc_what_0033B258(void) {
     return &D_0048F350;
 }
 
-u8 *func_0033B268(void) {
-    if (*(s32 *)D_005BB1F8 == 0) { ((void (*)(void))func_003395E8)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB1F8, D_0048F380, &D_004974E0);
+u8 *__tf9bad_alloc(void) {
+    if (*(s32 *)D_005BB1F8 == 0) { ((void (*)(void))__tf9exception)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB1F8, D_0048F380, &D_004974E0);
     } return D_005BB1F8;
 }
 
-void func_0033B2B8(s32 *a, s32 b) {
+void exception_dtor_0033B2B8(s32 *a, s32 b) {
     *a = (s32)D_0048F248;
-    if (b & 1) ((s32 (*)(s32 *))func_0033B2E8)(a);
+    if (b & 1) ((s32 (*)(s32 *))__builtin_delete)(a);
 }
 
 /* C++ (exceptions): body comes from src/cxx.cpp, see tools/splice_eh.py. */
-void func_0033B2E8(s32 *p) {
+void __builtin_delete(s32 *p) {
 }
 
 /* C++ (exceptions): body comes from src/cxx.cpp, see tools/splice_eh.py. */
-void *func_0033B360(u32 sz) {
+void *__builtin_new(u32 sz) {
 }
 
-// MATCH only with cc1 -fexceptions (test: python3 wip/_agent/func_00336998/tryexc.py exc_big1.c)
+// MATCH only with cc1 -fexceptions (test: python3 wip/_agent/__throw/tryexc.py exc_big1.c)
 
-s32 func_0033B488(u8 *p, s32 flags) {
+s32 type_info_dtor_0033B488(u8 *p, s32 flags) {
     *(u8 **)(p + 4) = D_0048F438;
-    if (flags & 1) ((void (*)(u8 *))func_0033B2E8)(p);
+    if (flags & 1) ((void (*)(u8 *))__builtin_delete)(p);
 }
 
 typedef struct { char *name; } Ti_0033B4B8;
 
-s32 func_0033B4B8(Ti_0033B4B8 *a, Ti_0033B4B8 *b) {
-    return b == a || ((s32 (*)(char *, char *))func_003404E8)(a->name, b->name) == 0;
+s32 type_info_equal_0033B4B8(Ti_0033B4B8 *a, Ti_0033B4B8 *b) {
+    return b == a || ((s32 (*)(char *, char *))strcmp)(a->name, b->name) == 0;
 }
 
-void func_0033B4F8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void __rtti_class(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0) { arg0[3] = arg3;
     arg0[0] = arg1;
     arg0[2] = arg2;
@@ -2663,32 +2663,32 @@ void func_0033B4F8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     };
 }
 
-void func_0033B520(void **arg0, void *arg1, void *arg2) {
+void __rtti_si(void **arg0, void *arg1, void *arg2) {
     if (arg0) { arg0[2] = arg2;
     arg0[0] = arg1;
     arg0[1] = D_0048F3D8;
     };
 }
 
-void func_0033B540(void **arg0, void *arg1) {
+void __rtti_user(void **arg0, void *arg1) {
     if (arg0) { arg0[0] = arg1;
     arg0[1] = D_0048F3F0;
     };
 }
 
-s32 func_0033B560(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return ((s32 (*)())func_0033B4B8)() ? arg3 : 0;
+s32 user_type_dcast_0033B560(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    return ((s32 (*)())type_info_equal_0033B4B8)() ? arg3 : 0;
 }
 
-s32 func_0033B590(u8 *a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+s32 si_type_dcast_0033B590(u8 *a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     u8 *t, *v;
-    if (((s32 (*)(u8 *, s32))func_0033B4B8)(a, b)) return d;
+    if (((s32 (*)(u8 *, s32))type_info_equal_0033B4B8)(a, b)) return d;
     t = *(u8 **)(a + 8);
     v = *(u8 **)(t + 4);
     return (*(s32 (**)(u8 *, s32, s32, s32, s32, s32))(v + 0x14))(t + *(s16 *)(v + 0x10), b, c, d, e, f);
 }
 
-u8 *func_0033B628(u8 *self, u8 *desired, s32 is_public, u8 *objptr, u8 *sub, u8 *subptr) {
+u8 *class_type_dcast_0033B628(u8 *self, u8 *desired, s32 is_public, u8 *objptr, u8 *sub, u8 *subptr) {
     u8 *match;
     u8 *p;
     u8 *e;
@@ -2697,7 +2697,7 @@ u8 *func_0033B628(u8 *self, u8 *desired, s32 is_public, u8 *objptr, u8 *sub, u8 
     u8 *ns;
     u32 i;
     
-        if (((s32 (*)(u8 *, u8 *))func_0033B4B8)(self, desired)) {
+        if (((s32 (*)(u8 *, u8 *))type_info_equal_0033B4B8)(self, desired)) {
         return objptr;
     }
     match = 0;
@@ -2730,7 +2730,7 @@ u8 *func_0033B628(u8 *self, u8 *desired, s32 is_public, u8 *objptr, u8 *sub, u8 
     return match;
 }
 
-void **func_0033B800(void **arg0, void *arg1, void *arg2, void *arg3) {
+void **class_type_info_ctor_0033B800(void **arg0, void *arg1, void *arg2, void *arg3) {
     arg0[0] = arg1;
     arg0[1] = D_0048F3C0;
     arg0[2] = arg2;
@@ -2738,105 +2738,105 @@ void **func_0033B800(void **arg0, void *arg1, void *arg2, void *arg3) {
     return arg0;
 }
 
-u8 *func_0033B820(void) {
-    if (*(s32 *)D_005BB248 == 0) { ((void (*)(void))func_0033B938)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB248, D_0048F448, D_005BB228);
+u8 *__tf17__class_type_info(void) {
+    if (*(s32 *)D_005BB248 == 0) { ((void (*)(void))__tf16__user_type_info)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB248, D_0048F448, D_005BB228);
     } return D_005BB248;
 }
 
-s32 func_0033B870(void) {
-    s32 r = ((s32 (*)())func_0033B488)();
+s32 class_type_info_dtor_0033B870(void) {
+    s32 r = ((s32 (*)())type_info_dtor_0033B488)();
     return r;
 }
 
-void **func_0033B890(void **arg0, void *arg1, void *arg2) {
+void **si_type_info_ctor_0033B890(void **arg0, void *arg1, void *arg2) {
     arg0[0] = arg1;
     arg0[1] = D_0048F3D8;
     arg0[2] = arg2;
     return arg0;
 }
 
-u8 *func_0033B8B0(void) {
-    if (*(s32 *)D_005BB238 == 0) { ((void (*)(void))func_0033B938)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB238, D_0048F460, D_005BB228);
+u8 *__tf14__si_type_info(void) {
+    if (*(s32 *)D_005BB238 == 0) { ((void (*)(void))__tf16__user_type_info)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB238, D_0048F460, D_005BB228);
     } return D_005BB238;
 }
 
-s32 func_0033B900(void) {
-    s32 r = ((s32 (*)())func_0033B488)();
+s32 si_type_info_dtor_0033B900(void) {
+    s32 r = ((s32 (*)())type_info_dtor_0033B488)();
     return r;
 }
 
-void **func_0033B920(void **arg0, void *arg1) {
+void **user_type_info_ctor_0033B920(void **arg0, void *arg1) {
     arg0[0] = arg1;
     arg0[1] = D_0048F3F0;
     return arg0;
 }
 
-u8 *func_0033B938(void) {
-    if (*(s32 *)D_005BB228 == 0) { ((void (*)(void))func_0033BB18)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB228, D_0048F478, D_004974E8);
+u8 *__tf16__user_type_info(void) {
+    if (*(s32 *)D_005BB228 == 0) { ((void (*)(void))__tf9type_info)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB228, D_0048F478, D_004974E8);
     } return D_005BB228;
 }
 
-s32 func_0033B988(void) {
-    s32 r = ((s32 (*)())func_0033B488)();
+s32 user_type_info_dtor_0033B988(void) {
+    s32 r = ((s32 (*)())type_info_dtor_0033B488)();
     return r;
 }
 
-void func_0033B9A8(s32 *a, s32 b) {
+void exception_dtor_0033B9A8(s32 *a, s32 b) {
     *a = (s32)D_0048F248;
-    if (b & 1) ((s32 (*)(s32 *))func_0033B2E8)(a);
+    if (b & 1) ((s32 (*)(s32 *))__builtin_delete)(a);
 }
 
-void **func_0033B9D8(void **arg0) {
+void **exception_set_vtable_0033B9D8(void **arg0) {
     *arg0 = D_0048F408;
     return arg0;
 }
 
-u8 *func_0033B9F0(void) {
-    if (*(s32 *)D_005BB208 == 0) { ((void (*)(void))func_003395E8)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB208, D_0048F490, &D_004974E0);
+u8 *__tf10bad_typeid(void) {
+    if (*(s32 *)D_005BB208 == 0) { ((void (*)(void))__tf9exception)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB208, D_0048F490, &D_004974E0);
     } return D_005BB208;
 }
 
-void func_0033BA40(s32 *a, s32 b) {
+void exception_dtor_0033BA40(s32 *a, s32 b) {
     *a = (s32)D_0048F248;
-    if (b & 1) ((s32 (*)(s32 *))func_0033B2E8)(a);
+    if (b & 1) ((s32 (*)(s32 *))__builtin_delete)(a);
 }
 
-void **func_0033BA70(void **arg0) {
+void **exception_set_vtable_0033BA70(void **arg0) {
     *arg0 = D_0048F420;
     return arg0;
 }
 
-u8 *func_0033BA88(void) {
-    if (*(s32 *)D_005BB218 == 0) { ((void (*)(void))func_003395E8)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB218, D_0048F4A0, &D_004974E0);
+u8 *__tf8bad_cast(void) {
+    if (*(s32 *)D_005BB218 == 0) { ((void (*)(void))__tf9exception)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB218, D_0048F4A0, &D_004974E0);
     } return D_005BB218;
 }
 
-s32 func_0033BAD8(void) {
-    return ((s32 (*)())func_0033B4B8)() ^ 1;
+s32 type_info_not_equal_0033BAD8(void) {
+    return ((s32 (*)())type_info_equal_0033B4B8)() ^ 1;
 }
 
-s32 func_0033BAF8(void *arg0) {
+s32 type_info_name_0033BAF8(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x0);
 }
 
-void **func_0033BB00(void **arg0, void *arg1) {
+void **type_info_ctor_0033BB00(void **arg0, void *arg1) {
     arg0[0] = arg1;
     arg0[1] = D_0048F438;
     return arg0;
 }
 
-void *func_0033BB18(void) {
-    if (!*(s32 *)D_004974E8) func_0033B540((void **)D_004974E8, D_0048F4B0);
+void *__tf9type_info(void) {
+    if (!*(s32 *)D_004974E8) __rtti_user((void **)D_004974E8, D_0048F4B0);
     return D_004974E8;
 }
 
-u32 func_0033BB58(s32 *arg0, s32 *arg1) {
-    return (u32)func_003404E8(*arg0, *arg1) >> 31;
+u32 type_info_before_0033BB58(s32 *arg0, s32 *arg1) {
+    return (u32)strcmp(*arg0, *arg1) >> 31;
 }
 
 /* libgcc tinfo2.cc __throw_type_match_rtti, written in C */
@@ -2845,25 +2845,25 @@ typedef struct TI_0033BB80 { const char *name; VE_0033BB80 *vt; struct TI_0033BB
 typedef TI_0033BB80 *(*DynCast_0033BB80)(void *, void *, s32, void *, void *, void *);
 typedef s32 (*DCast_0033BB80)(void *, TI_0033BB80 *, s32, s32, s32, s32);
 typedef s32 (*TiEq_0033BB80)(TI_0033BB80 *, TI_0033BB80 *);
-void *func_0033C210(void);
+void *__tfv(void);
 
-s32 func_0033BB80(TI_0033BB80 *catch_type, TI_0033BB80 *throw_type, s32 objptr) {
+s32 __throw_type_match_rtti(TI_0033BB80 *catch_type, TI_0033BB80 *throw_type, s32 objptr) {
     s32 new_objptr;
     s32 *result = &new_objptr;
     TI_0033BB80 *user;
     TI_0033BB80 *tp;
     TI_0033BB80 *cp;
 
-    if (((TiEq_0033BB80)func_0033B4B8)(catch_type, throw_type)) return objptr;
+    if (((TiEq_0033BB80)type_info_equal_0033B4B8)(catch_type, throw_type)) return objptr;
     new_objptr = 0;
-    if (throw_type == 0) user = 0; else user = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033B938, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+    if (throw_type == 0) user = 0; else user = ((DynCast_0033BB80)__dynamic_cast_2)(throw_type->vt[0].fn, __tf16__user_type_info, 1, (u8 *)throw_type + throw_type->vt[0].delta, __tf9type_info, throw_type);
     if (user) {
         new_objptr = ((DCast_0033BB80)user->vt[2].fn)((u8 *)user + user->vt[2].delta, catch_type, 1, objptr, 0, 0);
     } else {
-        if (throw_type == 0) tp = 0; else tp = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C868, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+        if (throw_type == 0) tp = 0; else tp = ((DynCast_0033BB80)__dynamic_cast_2)(throw_type->vt[0].fn, __tf19__pointer_type_info, 1, (u8 *)throw_type + throw_type->vt[0].delta, __tf9type_info, throw_type);
         if (tp) {
             TI_0033BB80 *catch_ptr;
-            if (catch_type == 0) catch_ptr = 0; else catch_ptr = ((DynCast_0033BB80)func_0033C160)(catch_type->vt[0].fn, func_0033C868, 1, (u8 *)catch_type + catch_type->vt[0].delta, func_0033BB18, catch_type);
+            if (catch_type == 0) catch_ptr = 0; else catch_ptr = ((DynCast_0033BB80)__dynamic_cast_2)(catch_type->vt[0].fn, __tf19__pointer_type_info, 1, (u8 *)catch_type + catch_type->vt[0].delta, __tf9type_info, catch_type);
             if (catch_ptr) {
                 TI_0033BB80 *a;
                 s32 tq;
@@ -2875,13 +2875,13 @@ s32 func_0033BB80(TI_0033BB80 *catch_type, TI_0033BB80 *throw_type, s32 objptr) 
                 /* the do/while (0) and x are needed to match (register priority and order) */
                 do {
                     catch_type = catch_ptr->type;
-                    if (throw_type == 0) a = 0; else a = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C7F8, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+                    if (throw_type == 0) a = 0; else a = ((DynCast_0033BB80)__dynamic_cast_2)(throw_type->vt[0].fn, __tf16__attr_type_info, 1, (u8 *)throw_type + throw_type->vt[0].delta, __tf9type_info, throw_type);
                     tq = 0;
                     if (a) {
                         tq = a->attr;
                         throw_type = a->type;
                     }
-                    if (catch_type == 0) a = 0; else a = ((DynCast_0033BB80)func_0033C160)(catch_type->vt[0].fn, func_0033C7F8, 1, (u8 *)catch_type + catch_type->vt[0].delta, func_0033BB18, catch_type);
+                    if (catch_type == 0) a = 0; else a = ((DynCast_0033BB80)__dynamic_cast_2)(catch_type->vt[0].fn, __tf16__attr_type_info, 1, (u8 *)catch_type + catch_type->vt[0].delta, __tf9type_info, catch_type);
                     cq = 0;
                     if (a) {
                         cq = a->attr;
@@ -2892,29 +2892,29 @@ s32 func_0033BB80(TI_0033BB80 *catch_type, TI_0033BB80 *throw_type, s32 objptr) 
                 } while (0);
                 if (x > constp) goto out;
                 if ((tq & 2) > (cq & 2)) goto out;
-                if (((TiEq_0033BB80)func_0033B4B8)(catch_type, throw_type)) {
+                if (((TiEq_0033BB80)type_info_equal_0033B4B8)(catch_type, throw_type)) {
                     new_objptr = objptr;
-                } else if (((TiEq_0033BB80)func_0033B4B8)(catch_type, (TI_0033BB80 *)func_0033C210()) && !(throw_type ? ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C718, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type) : 0)) {
+                } else if (((TiEq_0033BB80)type_info_equal_0033B4B8)(catch_type, (TI_0033BB80 *)__tfv()) && !(throw_type ? ((DynCast_0033BB80)__dynamic_cast_2)(throw_type->vt[0].fn, __tf16__func_type_info, 1, (u8 *)throw_type + throw_type->vt[0].delta, __tf9type_info, throw_type) : 0)) {
                     new_objptr = objptr;
                 } else {
-                    if (throw_type == 0) user = 0; else user = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033B938, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+                    if (throw_type == 0) user = 0; else user = ((DynCast_0033BB80)__dynamic_cast_2)(throw_type->vt[0].fn, __tf16__user_type_info, 1, (u8 *)throw_type + throw_type->vt[0].delta, __tf9type_info, throw_type);
                     if (user) {
                         new_objptr = ((DCast_0033BB80)user->vt[2].fn)((u8 *)user + user->vt[2].delta, catch_type, 1, objptr, 0, 0);
                     } else {
-                        if (throw_type == 0) tp = 0; else tp = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C868, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+                        if (throw_type == 0) tp = 0; else tp = ((DynCast_0033BB80)__dynamic_cast_2)(throw_type->vt[0].fn, __tf19__pointer_type_info, 1, (u8 *)throw_type + throw_type->vt[0].delta, __tf9type_info, throw_type);
                         if (tp) {
-                            if (catch_type == 0) cp = 0; else cp = ((DynCast_0033BB80)func_0033C160)(catch_type->vt[0].fn, func_0033C868, 1, (u8 *)catch_type + catch_type->vt[0].delta, func_0033BB18, catch_type);
+                            if (catch_type == 0) cp = 0; else cp = ((DynCast_0033BB80)__dynamic_cast_2)(catch_type->vt[0].fn, __tf19__pointer_type_info, 1, (u8 *)catch_type + catch_type->vt[0].delta, __tf9type_info, catch_type);
                             if (cp) {
                                 catch_type = cp->type;
                                 throw_type = tp->type;
                                 for (;;) {
-                                    if (throw_type == 0) a = 0; else a = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C7F8, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+                                    if (throw_type == 0) a = 0; else a = ((DynCast_0033BB80)__dynamic_cast_2)(throw_type->vt[0].fn, __tf16__attr_type_info, 1, (u8 *)throw_type + throw_type->vt[0].delta, __tf9type_info, throw_type);
                                     tq = 0;
                                     if (a) {
                                         tq = a->attr;
                                         throw_type = a->type;
                                     }
-                                    if (catch_type == 0) a = 0; else a = ((DynCast_0033BB80)func_0033C160)(catch_type->vt[0].fn, func_0033C7F8, 1, (u8 *)catch_type + catch_type->vt[0].delta, func_0033BB18, catch_type);
+                                    if (catch_type == 0) a = 0; else a = ((DynCast_0033BB80)__dynamic_cast_2)(catch_type->vt[0].fn, __tf16__attr_type_info, 1, (u8 *)catch_type + catch_type->vt[0].delta, __tf9type_info, catch_type);
                                     cq = 0;
                                     if (a) {
                                         cq = a->attr;
@@ -2923,12 +2923,12 @@ s32 func_0033BB80(TI_0033BB80 *catch_type, TI_0033BB80 *throw_type, s32 objptr) 
                                     if ((tq & 1) > (cq & 1)) goto done;
                                     if ((tq & 2) > (cq & 2)) goto done;
                                     if (!constp && ((cq & 1) > (tq & 1) || (cq & 2) > (tq & 2))) goto done;
-                                    if (((TiEq_0033BB80)func_0033B4B8)(catch_type, throw_type)) {
+                                    if (((TiEq_0033BB80)type_info_equal_0033B4B8)(catch_type, throw_type)) {
                                         new_objptr = objptr;
                                         break;
                                     }
-                                    if (catch_type == 0) cp = 0; else cp = ((DynCast_0033BB80)func_0033C160)(catch_type->vt[0].fn, func_0033C868, 1, (u8 *)catch_type + catch_type->vt[0].delta, func_0033BB18, catch_type);
-                                    if (throw_type == 0) tp = 0; else tp = ((DynCast_0033BB80)func_0033C160)(throw_type->vt[0].fn, func_0033C868, 1, (u8 *)throw_type + throw_type->vt[0].delta, func_0033BB18, throw_type);
+                                    if (catch_type == 0) cp = 0; else cp = ((DynCast_0033BB80)__dynamic_cast_2)(catch_type->vt[0].fn, __tf19__pointer_type_info, 1, (u8 *)catch_type + catch_type->vt[0].delta, __tf9type_info, catch_type);
+                                    if (throw_type == 0) tp = 0; else tp = ((DynCast_0033BB80)__dynamic_cast_2)(throw_type->vt[0].fn, __tf19__pointer_type_info, 1, (u8 *)throw_type + throw_type->vt[0].delta, __tf9type_info, throw_type);
                                     if (!cp || !tp) goto done;
                                     catch_type = cp->type;
                                     throw_type = tp->type;
@@ -2946,21 +2946,21 @@ out:
     return new_objptr;
 }
 
-s32 func_0033C048(u8 *p) {
+s32 __is_pointer(u8 *p) {
     s32 r = 0;
     if (p) { u8 *q = *(u8 **)(p + 4);
-    r = ((s32 (*)())func_0033C160)(*(s32 *)(q + 4), func_0033C868, 1, p + *(s16 *)q, func_0033BB18, p);
+    r = ((s32 (*)())__dynamic_cast_2)(*(s32 *)(q + 4), __tf19__pointer_type_info, 1, p + *(s16 *)q, __tf9type_info, p);
     } return r != 0;
 }
 
-void func_0033C098(void **arg0, void *arg1, void *arg2) {
+void __rtti_ptr(void **arg0, void *arg1, void *arg2) {
     if (arg0) { arg0[2] = arg2;
     arg0[0] = arg1;
     arg0[1] = D_0048F5B8;
     };
 }
 
-void func_0033C0B8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void __rtti_attr(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 != 0) { arg0[3] = arg2;
     arg0[0] = arg1;
     arg0[2] = arg3;
@@ -2968,31 +2968,31 @@ void func_0033C0B8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     };
 }
 
-void func_0033C0E0(void **arg0, void *arg1) {
+void __rtti_func(void **arg0, void *arg1) {
     if (arg0) { arg0[0] = arg1;
     arg0[1] = D_0048F588;
     };
 }
 
-void func_0033C100(void **arg0, void *arg1) {
+void __rtti_ptmf(void **arg0, void *arg1) {
     if (arg0) { arg0[0] = arg1;
     arg0[1] = D_0048F578;
     };
 }
 
-void func_0033C120(void **arg0, void *arg1) {
+void __rtti_ptmd(void **arg0, void *arg1) {
     if (arg0) { arg0[0] = arg1;
     arg0[1] = D_0048F568;
     };
 }
 
-void func_0033C140(void **arg0, void *arg1) {
+void __rtti_array(void **arg0, void *arg1) {
     if (arg0) { arg0[0] = arg1;
     arg0[1] = D_0048F558;
     };
 }
 
-s32 func_0033C160(void *g, void *h, s32 c, s32 d, void *k, s32 e) {
+s32 __dynamic_cast_2(void *g, void *h, s32 c, s32 d, void *k, s32 e) {
     u8 *o = ((u8 *(*)(void))g)();
     u8 *vt = *(u8 **)(o + 4) + 0x10;
     s32 x, y;
@@ -3007,7 +3007,7 @@ extern Ti_0033C210 D_00477070;
 extern u8 D_0048F4D0[];
 extern u8 D_0048F598[];
 
-void *func_0033C210(void) {
+void *__tfv(void) {
     if (D_00477070.name == 0) {
         Ti_0033C210 *p = &D_00477070;
         if (p != 0) {
@@ -3023,7 +3023,7 @@ extern Ti_0033C248 D_00477078;
 extern u8 D_0048F4D8[];
 extern u8 D_0048F598[];
 
-void *func_0033C248(void) {
+void *__tfx(void) {
     if (D_00477078.name == 0) {
         Ti_0033C248 *p = &D_00477078;
         if (p != 0) {
@@ -3039,7 +3039,7 @@ extern Ti_0033C280 D_00477080;
 extern u8 D_0048F4E0[];
 extern u8 D_0048F598[];
 
-void *func_0033C280(void) {
+void *__tfl(void) {
     if (D_00477080.name == 0) {
         Ti_0033C280 *p = &D_00477080;
         if (p != 0) {
@@ -3055,7 +3055,7 @@ extern Ti_0033C2B8 D_00477088;
 extern u8 D_0048F4E8[];
 extern u8 D_0048F598[];
 
-void *func_0033C2B8(void) {
+void *__tfi(void) {
     if (D_00477088.name == 0) {
         Ti_0033C2B8 *p = &D_00477088;
         if (p != 0) {
@@ -3071,7 +3071,7 @@ extern Ti_0033C2F0 D_00477090;
 extern u8 D_0048F4F0[];
 extern u8 D_0048F598[];
 
-void *func_0033C2F0(void) {
+void *__tfs(void) {
     if (D_00477090.name == 0) {
         Ti_0033C2F0 *p = &D_00477090;
         if (p != 0) {
@@ -3087,7 +3087,7 @@ extern Ti_0033C328 D_00477098;
 extern u8 D_0048F4F8[];
 extern u8 D_0048F598[];
 
-void *func_0033C328(void) {
+void *__tfb(void) {
     if (D_00477098.name == 0) {
         Ti_0033C328 *p = &D_00477098;
         if (p != 0) {
@@ -3103,7 +3103,7 @@ extern Ti_0033C360 D_004770A0;
 extern u8 D_0048F500[];
 extern u8 D_0048F598[];
 
-void *func_0033C360(void) {
+void *__tfc(void) {
     if (D_004770A0.name == 0) {
         Ti_0033C360 *p = &D_004770A0;
         if (p != 0) {
@@ -3119,7 +3119,7 @@ extern Ti_0033C398 D_004770A8;
 extern u8 D_0048F508[];
 extern u8 D_0048F598[];
 
-void *func_0033C398(void) {
+void *__tfw(void) {
     if (D_004770A8.name == 0) {
         Ti_0033C398 *p = &D_004770A8;
         if (p != 0) {
@@ -3135,7 +3135,7 @@ extern Ti_0033C3D0 D_004770B0;
 extern u8 D_0048F510[];
 extern u8 D_0048F598[];
 
-void *func_0033C3D0(void) {
+void *__tfr(void) {
     if (D_004770B0.name == 0) {
         Ti_0033C3D0 *p = &D_004770B0;
         if (p != 0) {
@@ -3151,7 +3151,7 @@ extern Ti_0033C408 D_004770B8;
 extern u8 D_0048F518[];
 extern u8 D_0048F598[];
 
-void *func_0033C408(void) {
+void *__tfd(void) {
     if (D_004770B8.name == 0) {
         Ti_0033C408 *p = &D_004770B8;
         if (p != 0) {
@@ -3167,7 +3167,7 @@ extern Ti_0033C440 D_004770C0;
 extern u8 D_0048F520[];
 extern u8 D_0048F598[];
 
-void *func_0033C440(void) {
+void *__tff(void) {
     if (D_004770C0.name == 0) {
         Ti_0033C440 *p = &D_004770C0;
         if (p != 0) {
@@ -3183,7 +3183,7 @@ extern Ti_0033C478 D_004770C8;
 extern u8 D_0048F528[];
 extern u8 D_0048F598[];
 
-void *func_0033C478(void) {
+void *__tfUi(void) {
     if (D_004770C8.name == 0) {
         Ti_0033C478 *p = &D_004770C8;
         if (p != 0) {
@@ -3199,7 +3199,7 @@ extern Ti_0033C4B0 D_004770D0;
 extern u8 D_0048F530[];
 extern u8 D_0048F598[];
 
-void *func_0033C4B0(void) {
+void *__tfUl(void) {
     if (D_004770D0.name == 0) {
         Ti_0033C4B0 *p = &D_004770D0;
         if (p != 0) {
@@ -3215,7 +3215,7 @@ extern Ti_0033C4E8 D_004770D8;
 extern u8 D_0048F538[];
 extern u8 D_0048F598[];
 
-void *func_0033C4E8(void) {
+void *__tfUx(void) {
     if (D_004770D8.name == 0) {
         Ti_0033C4E8 *p = &D_004770D8;
         if (p != 0) {
@@ -3231,7 +3231,7 @@ extern Ti_0033C520 D_004770E0;
 extern u8 D_0048F540[];
 extern u8 D_0048F598[];
 
-void *func_0033C520(void) {
+void *__tfUs(void) {
     if (D_004770E0.name == 0) {
         Ti_0033C520 *p = &D_004770E0;
         if (p != 0) {
@@ -3247,7 +3247,7 @@ extern Ti_0033C558 D_004770E8;
 extern u8 D_0048F548[];
 extern u8 D_0048F598[];
 
-void *func_0033C558(void) {
+void *__tfUc(void) {
     if (D_004770E8.name == 0) {
         Ti_0033C558 *p = &D_004770E8;
         if (p != 0) {
@@ -3263,7 +3263,7 @@ extern Ti_0033C590 D_004770F0;
 extern u8 D_0048F550[];
 extern u8 D_0048F598[];
 
-void *func_0033C590(void) {
+void *__tfSc(void) {
     if (D_004770F0.name == 0) {
         Ti_0033C590 *p = &D_004770F0;
         if (p != 0) {
@@ -3274,147 +3274,147 @@ void *func_0033C590(void) {
     return &D_004770F0;
 }
 
-u8 *func_0033C5C8(void) {
-    if (*(s32 *)D_005BB288 == 0) { ((void (*)(void))func_0033BB18)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB288, D_0048F5C8, D_004974E8);
+u8 *__tf17__array_type_info(void) {
+    if (*(s32 *)D_005BB288 == 0) { ((void (*)(void))__tf9type_info)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB288, D_0048F5C8, D_004974E8);
     } return D_005BB288;
 }
 
-s32 func_0033C618(void) {
-    s32 r = ((s32 (*)())func_0033B488)();
+s32 array_type_info_dtor_0033C618(void) {
+    s32 r = ((s32 (*)())type_info_dtor_0033B488)();
     return r;
 }
 
-u8 *func_0033C638(void) {
-    if (*(s32 *)D_005BB2A8 == 0) { ((void (*)(void))func_0033BB18)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB2A8, D_0048F5E0, D_004974E8);
+u8 *__tf16__ptmd_type_info(void) {
+    if (*(s32 *)D_005BB2A8 == 0) { ((void (*)(void))__tf9type_info)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB2A8, D_0048F5E0, D_004974E8);
     } return D_005BB2A8;
 }
 
-s32 func_0033C688(void) {
-    s32 r = ((s32 (*)())func_0033B488)();
+s32 ptmd_type_info_dtor_0033C688(void) {
+    s32 r = ((s32 (*)())type_info_dtor_0033B488)();
     return r;
 }
 
-u8 *func_0033C6A8(void) {
-    if (*(s32 *)D_005BB278 == 0) { ((void (*)(void))func_0033BB18)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB278, D_0048F5F8, D_004974E8);
+u8 *__tf16__ptmf_type_info(void) {
+    if (*(s32 *)D_005BB278 == 0) { ((void (*)(void))__tf9type_info)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB278, D_0048F5F8, D_004974E8);
     } return D_005BB278;
 }
 
-s32 func_0033C6F8(void) {
-    s32 r = ((s32 (*)())func_0033B488)();
+s32 ptmf_type_info_dtor_0033C6F8(void) {
+    s32 r = ((s32 (*)())type_info_dtor_0033B488)();
     return r;
 }
 
-u8 *func_0033C718(void) {
-    if (*(s32 *)D_005BB258 == 0) { ((void (*)(void))func_0033BB18)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB258, D_0048F610, D_004974E8);
+u8 *__tf16__func_type_info(void) {
+    if (*(s32 *)D_005BB258 == 0) { ((void (*)(void))__tf9type_info)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB258, D_0048F610, D_004974E8);
     } return D_005BB258;
 }
 
-s32 func_0033C768(void) {
-    s32 r = ((s32 (*)())func_0033B488)();
+s32 wrapper_of_0033B488_0033C768(void) {
+    s32 r = ((s32 (*)())type_info_dtor_0033B488)();
     return r;
 }
 
-u8 *func_0033C788(void) {
-    if (*(s32 *)D_005BB2B8 == 0) { ((void (*)(void))func_0033BB18)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB2B8, D_0048F628, D_004974E8);
+u8 *__tf19__builtin_type_info(void) {
+    if (*(s32 *)D_005BB2B8 == 0) { ((void (*)(void))__tf9type_info)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB2B8, D_0048F628, D_004974E8);
     } return D_005BB2B8;
 }
 
-s32 func_0033C7D8(void) {
-    s32 r = ((s32 (*)())func_0033B488)();
+s32 builtin_type_info_dtor_0033C7D8(void) {
+    s32 r = ((s32 (*)())type_info_dtor_0033B488)();
     return r;
 }
 
-u8 *func_0033C7F8(void) {
-    if (*(s32 *)D_005BB268 == 0) { ((void (*)(void))func_0033BB18)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB268, D_0048F640, D_004974E8);
+u8 *__tf16__attr_type_info(void) {
+    if (*(s32 *)D_005BB268 == 0) { ((void (*)(void))__tf9type_info)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB268, D_0048F640, D_004974E8);
     } return D_005BB268;
 }
 
-s32 func_0033C848(void) {
-    s32 r = ((s32 (*)())func_0033B488)();
+s32 attr_type_info_dtor_0033C848(void) {
+    s32 r = ((s32 (*)())type_info_dtor_0033B488)();
     return r;
 }
 
-u8 *func_0033C868(void) {
-    if (*(s32 *)D_005BB298 == 0) { ((void (*)(void))func_0033BB18)();
-    ((void (*)(void *, void *, void *))func_0033B520)(D_005BB298, D_0048F658, D_004974E8);
+u8 *__tf19__pointer_type_info(void) {
+    if (*(s32 *)D_005BB298 == 0) { ((void (*)(void))__tf9type_info)();
+    ((void (*)(void *, void *, void *))__rtti_si)(D_005BB298, D_0048F658, D_004974E8);
     } return D_005BB298;
 }
 
-s32 func_0033C8B8(void) {
-    s32 r = ((s32 (*)())func_0033B488)();
+s32 pointer_type_info_dtor_0033C8B8(void) {
+    s32 r = ((s32 (*)())type_info_dtor_0033B488)();
     return r;
 }
 
-void func_0033C8D8(void) {
+void abort(void) {
     for (;;) {
-        func_0033FD78(6);
-        ((void (*)(s32))func_001000B8)(1);
+        raise(6);
+        ((void (*)(s32))sys_exit_program_001000B8)(1);
     }
 }
 
 extern u8 D_0048F670[];
 
-s32 func_0033CE48(s32 fp, u8 *fmt, ...);
-void func_0033C8D8(void) __attribute__((noreturn));
+s32 fiprintf(s32 fp, u8 *fmt, ...);
+void abort(void) __attribute__((noreturn));
 
-void func_0033C8F8(u8 *file, s32 line, u8 *expr) {
-    func_0033CE48(*(s32 *)(D_0047785C + 0xC), D_0048F670, expr, file, line);
-    func_0033C8D8();
+void __assert(u8 *file, s32 line, u8 *expr) {
+    fiprintf(*(s32 *)(D_0047785C + 0xC), D_0048F670, expr, file, line);
+    abort();
 }
 __asm__(".balign 8");
 
-s32 func_0033C930(s32 arg0) {
-    s32 r = func_00341C20(arg0, 0);
+s32 atof(s32 arg0) {
+    s32 r = strtod(arg0, 0);
     return r;
 }
 
-s32 func_0033C950(u8 *s) {
-    return ((s64 (*)(u8 *, s32, s32))func_00341F78)(s, 0, 10);
+s32 atoi(u8 *s) {
+    return ((s64 (*)(u8 *, s32, s32))strtol)(s, 0, 10);
 }
 
-s32 func_0033C978(s32 arg0) {
-    s32 r = func_00341F78(arg0, 0, 0xA);
+s32 atol(s32 arg0) {
+    s32 r = strtol(arg0, 0, 0xA);
     return r;
 }
 
-void func_0033C998(u8 *p, u32 n) {
+void bzero(u8 *p, u32 n) {
     while (n-- != 0) *p++ = 0;
 }
 
-s32 func_0033C9D0(void) {
+s32 __errno(void) {
     return D_0047785C;
 }
 
-s32 func_0033C9E0(NewlibFILE *fp) {
+s32 fclose(NewlibFILE *fp) {
     s32 r;
     if (fp == 0) return 0;
     do { if (fp->data == 0) fp->data = (u8 *)D_0047785C;
-    if (!*(s32 *)(fp->data + 0x38)) func_0033CDB8(fp->data);
+    if (!*(s32 *)(fp->data + 0x38)) __sinit(fp->data);
     } while (0);
     if (fp->flags == 0) return 0;
-    r = fp->flags & 8 ? func_0033CAE8(fp) : 0;
+    r = fp->flags & 8 ? fflush(fp) : 0;
     if (fp->close != 0 && ((s32 (*)(void *))fp->close)(fp->cookie) < 0) r = -1;
-    if (fp->flags & 0x80) func_0033CFC8(fp->data, fp->bf_base);
-    if (fp->ub_base != 0) { if (fp->ub_base != fp->ubuf) func_0033CFC8(fp->data, fp->ub_base);
+    if (fp->flags & 0x80) _free_r(fp->data, fp->bf_base);
+    if (fp->ub_base != 0) { if (fp->ub_base != fp->ubuf) _free_r(fp->data, fp->ub_base);
     fp->ub_base = 0;
-    } if (fp->lb_base != 0) { func_0033CFC8(fp->data, fp->lb_base);
+    } if (fp->lb_base != 0) { _free_r(fp->data, fp->lb_base);
     fp->lb_base = 0;
     } fp->flags = 0;
     return r;
 }
 
-s32 func_0033CAE8(NewlibFILE *fp) {
+s32 fflush(NewlibFILE *fp) {
     u8 *p;
     s32 n, t;
-    if (fp == 0) return func_0033D948((u8 *)D_0047785C, func_0033CAE8);
+    if (fp == 0) return _fwalk((u8 *)D_0047785C, fflush);
     do { if (fp->data == 0) fp->data = (u8 *)D_0047785C;
-    if (!*(s32 *)(fp->data + 0x38)) func_0033CDB8(fp->data);
+    if (!*(s32 *)(fp->data + 0x38)) __sinit(fp->data);
     } while (0);
     t = fp->flags;
     if ((t & 8) == 0 || (p = fp->bf_base) == 0) return 0;
@@ -3429,40 +3429,40 @@ s32 func_0033CAE8(NewlibFILE *fp) {
     } return 0;
 }
 
-void func_0033CBF0(u8 *fp, s32 flags, s32 file, u8 *data) {
+void std_lib(u8 *fp, s32 flags, s32 file, u8 *data) {
     *(s32 *)(fp + 0) = 0;
     *(s16 *)(fp + 0xC) = flags;
     *(s32 *)(fp + 4) = 0;
     *(s16 *)(fp + 0xE) = file;
-    *(void **)(fp + 0x20) = func_00340008;
+    *(void **)(fp + 0x20) = __sread;
     *(s32 *)(fp + 8) = 0;
     *(s32 *)(fp + 0x10) = 0;
-    *(void **)(fp + 0x24) = func_00340070;
-    *(void **)(fp + 0x28) = func_003400F0;
+    *(void **)(fp + 0x24) = __swrite;
+    *(void **)(fp + 0x28) = __sseek;
     *(s32 *)(fp + 0x18) = 0;
     *(u8 **)(fp + 0x1C) = fp;
-    *(void **)(fp + 0x2C) = func_00340158;
+    *(void **)(fp + 0x2C) = __sclose;
     *(u8 **)(fp + 0x54) = data;
 }
 
-u8 *func_0033CC48(u8 *d, s32 n) {
+u8 *__sfmoreglue(u8 *d, s32 n) {
     u8 *g;
-    g = (u8 *)func_0033E140(d, n * 0x58 + 0xC);
+    g = (u8 *)_malloc_r(d, n * 0x58 + 0xC);
     if (g == 0) return 0;
     *(s32 *)g = 0;
     *(s32 *)(g + 4) = n;
     *(u8 **)(g + 8) = g + 0xC;
-    func_0033EBE0((s32)(g + 0xC), 0, n * 0x58);
+    memset_lib((s32)(g + 0xC), 0, n * 0x58);
     return g;
 }
 
-NewlibFILE *func_0033CCB8(u8 *d) {
+NewlibFILE *__sfp(u8 *d) {
     NewlibFILE *fp;
     s32 n;
     u8 *g;
-    if (!*(s32 *)(d + 0x38)) func_0033CDB8(d);
+    if (!*(s32 *)(d + 0x38)) __sinit(d);
     for (g = d + 0x1D8;; g = *(u8 **)g) { for (fp = *(NewlibFILE **)(g + 8), n = *(s32 *)(g + 4); --n >= 0; fp++) if (fp->flags == 0) goto found;
-    if (*(u8 **)g == 0 && (*(u8 **)g = func_0033CC48(d, 4)) == 0) break;
+    if (*(u8 **)g == 0 && (*(u8 **)g = __sfmoreglue(d, 4)) == 0) break;
     } *(s32 *)d = 12;
     return 0;
     found: fp->flags = 1;
@@ -3481,55 +3481,55 @@ NewlibFILE *func_0033CCB8(u8 *d) {
     return fp;
 }
 
-void func_0033CD98(s32 arg0) {
-    func_0033D948(arg0, func_0033CAE8);
+void _cleanup_r(s32 arg0) {
+    _fwalk(arg0, fflush);
 }
 
-void func_0033CDA8(void) {
-    func_0033CD98(D_0047785C);
+void _cleanup(void) {
+    _cleanup_r(D_0047785C);
 }
 
-void func_0033CDB8(u8 *s) {
-    *(void **)(s + 0x3C) = func_0033CD98;
+void __sinit(u8 *s) {
+    *(void **)(s + 0x3C) = _cleanup_r;
     *(s32 *)(s + 0x38) = 1;
-    func_0033CBF0(s + 0x1E4, 4, 0, s);
-    func_0033CBF0(s + 0x23C, 9, 1, s);
-    func_0033CBF0(s + 0x294, 0xA, 2, s);
+    std_lib(s + 0x1E4, 4, 0, s);
+    std_lib(s + 0x23C, 9, 1, s);
+    std_lib(s + 0x294, 0xA, 2, s);
     *(u8 **)(s + 0x1E0) = s + 0x1E4;
     *(s32 *)(s + 0x1DC) = 3;
     *(s32 *)(s + 0x1D8) = 0;
 }
 
-s32 func_0033CE48(s32 fp, u8 *fmt, ...) {
-    return func_00342150((NewlibFILE *)fp, (s32)fmt, (s32)((char *)__builtin_next_arg(fmt) - (7 - __builtin_args_info(0)) * 8));
+s32 fiprintf(s32 fp, u8 *fmt, ...) {
+    return vfiprintf((NewlibFILE *)fp, (s32)fmt, (s32)((char *)__builtin_next_arg(fmt) - (7 - __builtin_args_info(0)) * 8));
 }
 __asm__(".balign 8");
 
-s32 func_0033CE80(s32 ptr, s32 file, s32 mode) {
+s32 _fopen_r(s32 ptr, s32 file, s32 mode) {
     NewlibFILE *fp;
     s32 f, flags, oflags;
-    if ((flags = func_00346910((s32 *)ptr, (s8 *)mode, &oflags)) == 0) return 0;
-    if ((fp = func_0033CCB8((u8 *)ptr)) == 0) return 0;
-    if ((f = func_0033ECB0((s32 *)fp->data, file, oflags, 0x1B6)) < 0) { fp->flags = 0;
+    if ((flags = __sflags((s32 *)ptr, (s8 *)mode, &oflags)) == 0) return 0;
+    if ((fp = __sfp((u8 *)ptr)) == 0) return 0;
+    if ((f = _open_r((s32 *)fp->data, file, oflags, 0x1B6)) < 0) { fp->flags = 0;
     return 0;
     } fp->file = f;
     fp->flags = flags;
     fp->cookie = fp;
-    fp->read = func_00340008;
-    fp->write = func_00340070;
-    fp->seek = func_003400F0;
-    fp->close = func_00340158;
-    if (fp->flags & 0x100) func_0033D458(fp, 0, 2);
+    fp->read = __sread;
+    fp->write = __swrite;
+    fp->seek = __sseek;
+    fp->close = __sclose;
+    if (fp->flags & 0x100) _fseek_r(fp, 0, 2);
     return (s32)fp;
 }
 
-s32 func_0033CF60(s32 arg0, s32 arg1) {
-    s32 r = func_0033CE80(D_0047785C, arg0, arg1);
+s32 fopen(s32 arg0, s32 arg1) {
+    s32 r = _fopen_r(D_0047785C, arg0, arg1);
     return r;
 }
 
-s32 func_0033CF90(s32 fp, u8 *fmt, ...) {
-    return func_00342E98((NewlibFILE *)fp, (s32)fmt, (s32)((char *)__builtin_next_arg(fmt) - (7 - __builtin_args_info(0)) * 8));
+s32 fprintf(s32 fp, u8 *fmt, ...) {
+    return vfprintf((NewlibFILE *)fp, (s32)fmt, (s32)((char *)__builtin_next_arg(fmt) - (7 - __builtin_args_info(0)) * 8));
 }
 __asm__(".balign 8");
 
@@ -3539,7 +3539,7 @@ extern void newlib_lock_0033CFC8(u8 *) __asm__("func_0033ECA0");
 extern void newlib_unlock_0033CFC8(u8 *) __asm__("func_0033ECA8");
 typedef struct FreeChunk_0033CFC8 { u32 prev_size; u32 size; struct FreeChunk_0033CFC8 *fd; struct FreeChunk_0033CFC8 *bk; } FreeChunk_0033CFC8;
 
-void func_0033CFC8(u8 *reent, u8 *mem) {
+void _free_r(u8 *reent, u8 *mem) {
     FreeChunk_0033CFC8 *p;
     u32 hd;
     u32 sz;
@@ -3571,7 +3571,7 @@ void func_0033CFC8(u8 *reent, u8 *mem) {
         }
         p->size = sz | 1;
         D_00477860[2] = (u8 *)p;
-        if ((u64)sz >= D_00477C68) func_0033D2E8((s32)reent, D_00477C70);
+        if ((u64)sz >= D_00477C68) malloc_trim((s32)reent, D_00477C70);
         newlib_unlock_0033CFC8(reent);
         return;
     }
@@ -3637,35 +3637,35 @@ void func_0033CFC8(u8 *reent, u8 *mem) {
     newlib_unlock_0033CFC8(reent);
 }
 
-s32 func_0033D2E8(s32 reent, u32 pad) {
+s32 malloc_trim(s32 reent, u32 pad) {
     s64 top_size;
     s64 extra;
     u8 *current_brk;
     u8 *new_brk;
     u64 pagesz = 4096;
-    ((void (*)(s32))func_0033ECA0)(reent);
+    ((void (*)(s32))__malloc_lock)(reent);
     top_size = *(u32 *)(D_00477860[2] + 4) & ~3;
     extra = ((top_size - pad - 16 + (pagesz - 1)) / pagesz - 1) * pagesz;
-    if (extra < (s64)pagesz) { ((void (*)(s32))func_0033ECA8)(reent);
+    if (extra < (s64)pagesz) { ((void (*)(s32))__malloc_unlock)(reent);
     return 0;
-    } else { current_brk = ((u8 *(*)(s32, s32))func_0033FA70)(reent, 0);
-    if (current_brk != D_00477860[2] + top_size) { ((void (*)(s32))func_0033ECA8)(reent);
+    } else { current_brk = ((u8 *(*)(s32, s32))_sbrk_r)(reent, 0);
+    if (current_brk != D_00477860[2] + top_size) { ((void (*)(s32))__malloc_unlock)(reent);
     return 0;
-    } else { new_brk = ((u8 *(*)(s32, s32))func_0033FA70)(reent, -extra);
-    if (new_brk == (u8 *)-1) { current_brk = ((u8 *(*)(s32, s32))func_0033FA70)(reent, 0);
+    } else { new_brk = ((u8 *(*)(s32, s32))_sbrk_r)(reent, -extra);
+    if (new_brk == (u8 *)-1) { current_brk = ((u8 *(*)(s32, s32))_sbrk_r)(reent, 0);
     top_size = current_brk - D_00477860[2];
     if (top_size >= 16) { D_00477C90 = current_brk - D_00477C78;
     *(u32 *)(D_00477860[2] + 4) = top_size | 1;
-    } ((void (*)(s32))func_0033ECA8)(reent);
+    } ((void (*)(s32))__malloc_unlock)(reent);
     return 0;
     } else { *(u32 *)(D_00477860[2] + 4) = (top_size - extra) | 1;
     D_00477C90 -= extra;
-    ((void (*)(s32))func_0033ECA8)(reent);
+    ((void (*)(s32))__malloc_unlock)(reent);
     return 1;
     } } };
 }
 
-s32 func_0033D458(NewlibFILE *fp, s64 offset, s32 whence) {
+s32 _fseek_r(NewlibFILE *fp, s64 offset, s32 whence) {
     u8 *ptr;
     s64 (*seekfn)(void *, s64, s32);
     s64 target, curoff;
@@ -3673,13 +3673,13 @@ s32 func_0033D458(NewlibFILE *fp, s64 offset, s32 whence) {
     s64 st[14];
     s32 havepos;
     do { if (fp->data == 0) fp->data = (u8 *)D_0047785C;
-    if (!*(s32 *)(fp->data + 0x38)) func_0033CDB8(fp->data);
+    if (!*(s32 *)(fp->data + 0x38)) __sinit(fp->data);
     } while (0);
     ptr = fp->data;
-    if (fp->flags & 0x100 && fp->flags & 8) { func_0033CAE8(fp);
+    if (fp->flags & 0x100 && fp->flags & 8) { fflush(fp);
     } if ((seekfn = (s64 (*)(void *, s64, s32))fp->seek) == 0) { *(s32 *)ptr = 29;
     return -1;
-    } switch (whence) { case 1: func_0033CAE8(fp);
+    } switch (whence) { case 1: fflush(fp);
     if (fp->flags & 0x1000) curoff = fp->offset;
     else { curoff = (*seekfn)(fp->cookie, (s64)0, 1);
     if (curoff == -1L) return -1;
@@ -3694,14 +3694,14 @@ s32 func_0033D458(NewlibFILE *fp, s64 offset, s32 whence) {
     break;
     default: *(s32 *)ptr = 22;
     return -1;
-    } if (fp->bf_base == 0) func_0033DB98(fp);
+    } if (fp->bf_base == 0) __smakebuf(fp);
     if (fp->flags & (8 | 0x10 | 2 | 0x800)) goto dumb;
-    if ((fp->flags & 0x400) == 0) { if (seekfn != (s64 (*)(void *, s64, s32))func_003400F0 || fp->file < 0 || func_0033D8E8((s32 *)ptr, fp->file, (u8 *)st) || (((s32 *)st)[1] & 0xF000) != 0x8000) { fp->flags |= 0x800;
+    if ((fp->flags & 0x400) == 0) { if (seekfn != (s64 (*)(void *, s64, s32))__sseek || fp->file < 0 || _fstat_r((s32 *)ptr, fp->file, (u8 *)st) || (((s32 *)st)[1] & 0xF000) != 0x8000) { fp->flags |= 0x800;
     goto dumb;
     } fp->blksize = 1024;
     fp->flags |= 0x400;
     } if (whence == 0) target = offset;
-    else { if (func_0033D8E8((s32 *)ptr, fp->file, (u8 *)st)) goto dumb;
+    else { if (_fstat_r((s32 *)ptr, fp->file, (u8 *)st)) goto dumb;
     target = st[2] + offset;
     } if (!havepos) { if (fp->flags & 0x1000) curoff = fp->offset;
     else { curoff = (*seekfn)(fp->cookie, 0L, 1);
@@ -3718,23 +3718,23 @@ s32 func_0033D458(NewlibFILE *fp, s64 offset, s32 whence) {
     } if ((fp->flags & 0x2000) == 0 && target >= curoff && target < curoff + n) { s32 o = target - curoff;
     fp->p = fp->bf_base + o;
     fp->r = n - o;
-    if (fp->ub_base != 0) { if (fp->ub_base != fp->ubuf) func_0033CFC8(fp->data, fp->ub_base);
+    if (fp->ub_base != 0) { if (fp->ub_base != fp->ubuf) _free_r(fp->data, fp->ub_base);
     fp->ub_base = 0;
     } fp->flags &= ~0x20;
     return 0;
     } curoff = target & ~(fp->blksize - 1);
     if ((*seekfn)(fp->cookie, curoff, 0) == -1) goto dumb;
     fp->r = 0;
-    if (fp->ub_base != 0) { if (fp->ub_base != fp->ubuf) func_0033CFC8(fp->data, fp->ub_base);
+    if (fp->ub_base != 0) { if (fp->ub_base != fp->ubuf) _free_r(fp->data, fp->ub_base);
     fp->ub_base = 0;
     } fp->flags &= ~0x20;
     n = target - curoff;
-    if (n) { if (func_0033F8D8(fp) || fp->r < n) goto dumb;
+    if (n) { if (__srefill(fp) || fp->r < n) goto dumb;
     fp->p += n;
     fp->r -= n;
     } return 0;
-    dumb: if (func_0033CAE8(fp) || (*seekfn)(fp->cookie, offset, whence) == -1) return -1;
-    if (fp->ub_base != 0) { if (fp->ub_base != fp->ubuf) func_0033CFC8(fp->data, fp->ub_base);
+    dumb: if (fflush(fp) || (*seekfn)(fp->cookie, offset, whence) == -1) return -1;
+    if (fp->ub_base != 0) { if (fp->ub_base != fp->ubuf) _free_r(fp->data, fp->ub_base);
     fp->ub_base = 0;
     } fp->p = fp->bf_base;
     fp->r = 0;
@@ -3742,15 +3742,15 @@ s32 func_0033D458(NewlibFILE *fp, s64 offset, s32 whence) {
     return 0;
 }
 
-s32 func_0033D8E8(s32 *a, s32 b, u8 *c) {
+s32 _fstat_r(s32 *a, s32 b, u8 *c) {
     s32 r;
     D_004974F0 = 0;
-    r = func_00349770(b, c);
+    r = fstat(b, c);
     if (r == -1 && D_004974F0) *a = D_004974F0;
     return r;
 }
 
-s32 func_0033D948(u8 *ptr, void *fn) {
+s32 _fwalk(u8 *ptr, void *fn) {
     u8 *fp;
     s32 n, ret;
     u8 *g;
@@ -3759,23 +3759,23 @@ s32 func_0033D948(u8 *ptr, void *fn) {
     return ret;
 }
 
-s32 func_0033D9E0(s32 arg0, s32 arg1) {
-    s32 r = func_0033DA38(D_0047785C, arg0, (void *)arg1);
+s32 _findenv(s32 arg0, s32 arg1) {
+    s32 r = _findenv_r(D_0047785C, arg0, (void *)arg1);
     return r;
 }
 
-s32 func_0033DA10(s32 arg0) {
+s32 getenv(s32 arg0) {
     s32 b[4];
-    s32 r = func_0033DA38(D_0047785C, arg0, b);
+    s32 r = _findenv_r(D_0047785C, arg0, b);
     return r;
 }
 
-s32 func_0033DA38(s32 reent, s32 name, void *offset) {
+s32 _findenv_r(s32 reent, s32 name, void *offset) {
     s32 len;
     u8 **p;
     u8 *c;
     
-    ((void (*)(s32))func_00346900)(reent);
+    ((void (*)(s32))__env_lock)(reent);
     if (D_00477CBC == NULL) return 0;
     c = (u8 *)name;
     len = 0;
@@ -3784,61 +3784,61 @@ s32 func_0033DA38(s32 reent, s32 name, void *offset) {
         len++;
     }
     for (p = D_00477CBC; *p; ++p) {
-        if (!func_00340958((s32)*p, name, len)) {
+        if (!strncmp((s32)*p, name, len)) {
             if (*(s8 *)(c = *p + len) == '=') {
                 *(s32 *)offset = p - D_00477CBC;
-                ((void (*)(s32))func_00346908)(reent);
+                ((void (*)(s32))__env_unlock)(reent);
                 return (s32)(++c);
             }
         }
     }
-    ((void (*)(s32))func_00346908)(reent);
+    ((void (*)(s32))__env_unlock)(reent);
     return 0;
 }
 
-s32 func_0033DB58(s32 arg0, s32 arg1) {
+s32 _getenv_r(s32 arg0, s32 arg1) {
     u8 buf[16];
-    s32 r = func_0033DA38(arg0, arg1, buf);
+    s32 r = _findenv_r(arg0, arg1, buf);
     return r;
 }
 
-s32 func_0033DB78(void) {
-    s32 r = func_00340358();
+s32 index_lib(void) {
+    s32 r = strchr();
     return r;
 }
 
-void func_0033DB98(NewlibFILE *fp) {
+void __smakebuf(NewlibFILE *fp) {
     u32 size, couldbetty;
     u8 *p;
     s32 st[28];
     if (fp->flags & 2) { fp->bf_base = fp->p = fp->nbuf;
     fp->bf_size = 1;
     return;
-    } if (fp->file < 0 || func_0033D8E8((s32 *)fp->data, fp->file, (u8 *)st) < 0) { couldbetty = 0;
+    } if (fp->file < 0 || _fstat_r((s32 *)fp->data, fp->file, (u8 *)st) < 0) { couldbetty = 0;
     size = 1024;
     fp->flags |= 0x800;
     } else { couldbetty = (st[1] & 0xF000) == 0x2000;
     size = 1024;
-    if ((st[1] & 0xF000) == 0x8000 && fp->seek == func_003400F0) { fp->flags |= 0x400;
+    if ((st[1] & 0xF000) == 0x8000 && fp->seek == __sseek) { fp->flags |= 0x400;
     fp->blksize = 1024;
     } else fp->flags |= 0x800;
-    } if ((p = (u8 *)func_0033E140(fp->data, size)) == 0) { fp->flags |= 2;
+    } if ((p = (u8 *)_malloc_r(fp->data, size)) == 0) { fp->flags |= 2;
     fp->bf_base = fp->p = fp->nbuf;
     fp->bf_size = 1;
-    } else { *(void **)(fp->data + 0x3C) = func_0033CD98;
+    } else { *(void **)(fp->data + 0x3C) = _cleanup_r;
     fp->flags |= 0x80;
     fp->bf_base = fp->p = p;
     fp->bf_size = size;
-    if (couldbetty && ((s32 (*)(s32))func_00349768)(fp->file)) fp->flags |= 1;
+    if (couldbetty && ((s32 (*)(s32))isatty)(fp->file)) fp->flags |= 1;
     };
 }
 
-s32 func_0033DCE8(s32 arg0, s32 arg1) {
-    s32 r = func_0033DD18(D_0047785C, arg0, arg1);
+s32 memalign(s32 arg0, s32 arg1) {
+    s32 r = _memalign_r(D_0047785C, arg0, arg1);
     return r;
 }
 
-s32 func_0033DD18(s32 reent, s32 al, s32 by) {
+s32 _memalign_r(s32 reent, s32 al, s32 by) {
     u32 alignment = al, bytes = by;
     u32 nb;
     u8 *m;
@@ -3849,12 +3849,12 @@ s32 func_0033DD18(s32 reent, s32 al, s32 by) {
     u32 leadsize;
     u8 *remainder;
     s64 remainder_size;
-    if (alignment <= 16) return func_0033E140(reent, bytes);
+    if (alignment <= 16) return _malloc_r(reent, bytes);
     if (alignment < 16) alignment = 16;
     nb = ((s64)(bytes + 19) < (s64)31) ? 16 : ((bytes + 19) & ~15);
-    m = (u8 *)func_0033E140(reent, nb + alignment + 16);
+    m = (u8 *)_malloc_r(reent, nb + alignment + 16);
     if (m == 0) return 0;
-    ((void (*)(s32))func_0033ECA0)(reent);
+    ((void (*)(s32))__malloc_lock)(reent);
     p = m - 8;
     if (((u64)m % alignment) == 0) { } else { brk = (u8 *)((((u32)(m + alignment - 1)) & -alignment) - 8);
     if ((s64)(brk - p) < 16) brk = brk + alignment;
@@ -3864,18 +3864,18 @@ s32 func_0033DD18(s32 reent, s32 al, s32 by) {
     *(u32 *)(newp + 4) = newsize | 1;
     *(u32 *)(newp + newsize + 4) |= 1;
     *(u32 *)(p + 4) = (*(u32 *)(p + 4) & 1) | leadsize;
-    func_0033CFC8((u8 *)reent, p + 8);
+    _free_r((u8 *)reent, p + 8);
     p = newp;
     } remainder_size = ((*(u32 *)(p + 4) & ~3) < nb) ? -(s64)(nb - (*(u32 *)(p + 4) & ~3)) : (s64)((*(u32 *)(p + 4) & ~3) - nb);
     if (remainder_size >= 16) { remainder = p + nb;
     *(u32 *)(remainder + 4) = remainder_size | 1;
     *(u32 *)(p + 4) = (*(u32 *)(p + 4) & 1) | nb;
-    func_0033CFC8((u8 *)reent, remainder + 8);
-    } ((void (*)(s32))func_0033ECA8)(reent);
+    _free_r((u8 *)reent, remainder + 8);
+    } ((void (*)(s32))__malloc_unlock)(reent);
     return (s32)(p + 8);
 }
 
-void func_0033DEE8(s32 reent, u32 nb) {
+void malloc_extend_top(s32 reent, u32 nb) {
     u8 *brk;
     u32 front_misalign;
     u32 correction;
@@ -3887,7 +3887,7 @@ void func_0033DEE8(s32 reent, u32 nb) {
     u32 sbrk_size = nb + D_00477C70 + 16;
     u64 pagesz = 4096;
     if (D_00477C78 != (u8 *)-1) sbrk_size = (sbrk_size + (pagesz - 1)) & ~(pagesz - 1);
-    brk = ((u8 *(*)(s32, s32))func_0033FA70)(reent, sbrk_size);
+    brk = ((u8 *(*)(s32, s32))_sbrk_r)(reent, sbrk_size);
     if (brk == (u8 *)-1 || (brk < old_end && old_top != (u8 *)D_00477860)) return;
     D_00477C90 += sbrk_size;
     if (brk == old_end) { top_size = sbrk_size + old_top_size;
@@ -3899,7 +3899,7 @@ void func_0033DEE8(s32 reent, u32 nb) {
     brk += correction;
     } else correction = 0;
     correction += pagesz - ((u64)(u32)(brk + sbrk_size) & (pagesz - 1));
-    new_brk = ((u8 *(*)(s32, s32))func_0033FA70)(reent, correction);
+    new_brk = ((u8 *(*)(s32, s32))_sbrk_r)(reent, correction);
     if (new_brk == (u8 *)-1) return;
     D_00477C90 += correction;
     D_00477860[2] = brk;
@@ -3911,7 +3911,7 @@ void func_0033DEE8(s32 reent, u32 nb) {
     *(u32 *)(old_top + 4) = (*(u32 *)(old_top + 4) & 1) | old_top_size;
     *(u32 *)(old_top + old_top_size + 4) = 5;
     *(u32 *)(old_top + old_top_size + 8) = 5;
-    if (old_top_size >= 16) func_0033CFC8((u8 *)reent, old_top + 8);
+    if (old_top_size >= 16) _free_r((u8 *)reent, old_top + 8);
     } } if ((u64)D_00477C90 > D_00477C80) D_00477C80 = D_00477C90;
     if ((u64)D_00477C90 > D_00477C88) D_00477C88 = D_00477C90;
 }
@@ -3920,7 +3920,7 @@ extern void newlib_malloc_lock(u8 *) __asm__("func_0033ECA0");
 extern void newlib_malloc_unlock(u8 *) __asm__("func_0033ECA8");
 typedef struct MChunk { u32 prev_size; u32 size; struct MChunk *fd; struct MChunk *bk; } MChunk;
 
-s32 func_0033E140(u8 *reent, u32 bytes) {
+s32 _malloc_r(u8 *reent, u32 bytes) {
     MChunk *victim;
     u32 victim_size;
     s32 idx;
@@ -4095,7 +4095,7 @@ s32 func_0033E140(u8 *reent, u32 bytes) {
 
     remainder_size = (((MChunk *)D_00477860)->fd->size & ~3) < nb ? -(s64)(nb - (((MChunk *)D_00477860)->fd->size & ~3)) : (s64)((((MChunk *)D_00477860)->fd->size & ~3) - nb);
     if (((((MChunk *)D_00477860)->fd)->size & ~3) < nb || remainder_size < 16) {
-        func_0033DEE8((s32)reent, nb);
+        malloc_extend_top((s32)reent, nb);
         remainder_size = ((((MChunk *)D_00477860)->fd)->size & ~3) < nb
             ? -(s64)(nb - ((((MChunk *)D_00477860)->fd)->size & ~3))
             : (s64)(((((MChunk *)D_00477860)->fd)->size & ~3) - nb);
@@ -4112,7 +4112,7 @@ s32 func_0033E140(u8 *reent, u32 bytes) {
     return (s32)((u8 *)victim + 8);
 }
 
-char *func_0033E8B8(char *s0, s32 c, s32 nn) {
+char *memchr(char *s0, s32 c, s32 nn) {
     /* newlib memchr. Register pins and empty asm below exist only to reproduce the original register choice and order. The MMI steps have no C form. */
     u8 *s = (u8 *)s0;
     u32 n = nn;
@@ -4171,7 +4171,7 @@ char *func_0033E8B8(char *s0, s32 c, s32 nn) {
     return (char *)s;
 }
 
-s32 func_0033E998(u8 *s1, u8 *s2, u32 n) {
+s32 memcmp(u8 *s1, u8 *s2, u32 n) {
     /* Register pins and empty asm below exist only to reproduce the original register choice and order. */
     u8 *b2;
     u128 x;
@@ -4218,7 +4218,7 @@ s32 func_0033E998(u8 *s1, u8 *s2, u32 n) {
     return 0;
 }
 
-s32 func_0033EA2C(s32 m, u8 *s, s32 n) {
+s32 memcpy_lib(s32 m, u8 *s, s32 n) {
     /* newlib memcpy. Apparently built by a newer compiler than the rest (short loops padded with nops, see PAD_BEFORE_BRANCH); register pins and empty asm below only reproduce its register choice and order. */
     u8 *r = (u8 *)m;
     u8 *d = r;
@@ -4264,7 +4264,7 @@ s32 func_0033EA2C(s32 m, u8 *s, s32 n) {
     return (s32)r;
 }
 
-void *func_0033EADC(void *m, u8 *s, s32 n) {
+void *memmove(void *m, u8 *s, s32 n) {
     /* newlib memmove. Built by a different compiler than the rest (short loops padded with nops, see PAD_BEFORE_BRANCH);
        the register pins and empty asm below only reproduce its register choice and order. */
     register void *r asm("$8") = m;
@@ -4332,7 +4332,7 @@ end:
     return r;
 }
 
-s32 func_0033EBE0(s32 m, s32 c, s32 nn) {
+s32 memset_lib(s32 m, s32 c, s32 nn) {
     /* newlib memset. Apparently built by a newer compiler than the rest (short loops padded with nops, see PAD_BEFORE_BRANCH); register pins and empty asm below only reproduce its register choice and order. The MMI steps have no C form. */
     u8 *s = (u8 *)m;
     u32 n = nn;
@@ -4392,35 +4392,35 @@ s32 func_0033EBE0(s32 m, s32 c, s32 nn) {
     return m;
 }
 
-void func_0033ECA0(void) {
+void __malloc_lock(void) {
 }
 
-void func_0033ECA8(void) {
+void __malloc_unlock(void) {
 }
 
-s32 func_0033ECB0(s32 *r, s32 a, s32 b, s32 c) {
+s32 _open_r(s32 *r, s32 a, s32 b, s32 c) {
     s32 ret;
     D_004974F0 = 0;
-    if ((ret = ((s32 (*)(s32, s32, s32))func_00349678)(a, b, c)) == -1 && D_004974F0 != 0) *r = D_004974F0;
+    if ((ret = ((s32 (*)(s32, s32, s32))open_lib)(a, b, c)) == -1 && D_004974F0 != 0) *r = D_004974F0;
     return ret;
 }
 
-s32 func_0033ED10(u8 *data, u8 *fmt, ...) {
-    return func_00342F10(data, *(NewlibFILE **)(data + 8), (char *)fmt, (u8 *)__builtin_next_arg(fmt) - (7 - __builtin_args_info(0)) * 8);
+s32 _printf_r(u8 *data, u8 *fmt, ...) {
+    return _vfprintf_r(data, *(NewlibFILE **)(data + 8), (char *)fmt, (u8 *)__builtin_next_arg(fmt) - (7 - __builtin_args_info(0)) * 8);
 }
 __asm__(".balign 8");
 
-s32 func_0033ED50(void *fmt, ...) {
+s32 printf(void *fmt, ...) {
     u8 *p = (u8 *)D_0047785C;
     *(u8 **)(*(u8 **)(p + 8) + 0x54) = p;
-    return func_00342E98(*(NewlibFILE **)(p + 8), (s32)fmt, (s32)((char *)__builtin_next_arg(fmt) - (8 - __builtin_args_info(0)) * 8));
+    return vfprintf(*(NewlibFILE **)(p + 8), (s32)fmt, (s32)((char *)__builtin_next_arg(fmt) - (8 - __builtin_args_info(0)) * 8));
 }
 
-s32 func_0033EDA0(u8 *r, u8 *s) {
+s32 _puts_r(u8 *r, u8 *s) {
     s32 c;
     s32 uio[3];
     void *iov[4];
-    c = func_00340740((s32)s);
+    c = strlen((s32)s);
     iov[0] = s;
     iov[1] = (void *)c;
     iov[2] = D_0048F7B0;
@@ -4428,11 +4428,11 @@ s32 func_0033EDA0(u8 *r, u8 *s) {
     uio[2] = c + 1;
     uio[0] = (s32)iov;
     uio[1] = 2;
-    return func_00346AD8(*(s32 *)(r + 8), uio) ? -1 : 10;
+    return __sfvwrite(*(s32 *)(r + 8), uio) ? -1 : 10;
 }
 
-s32 func_0033EE28(s32 arg0) {
-    s32 r = func_0033EDA0(D_0047785C, arg0);
+s32 puts(s32 arg0) {
+    s32 r = _puts_r(D_0047785C, arg0);
     return r;
 }
 
@@ -4467,7 +4467,7 @@ static inline char *med3(char *a, char *b, char *c, int (*cmp)()) {
            (cmp(b, c) < 0 ? b : (cmp(a, c) < 0 ? c : a ))
           :(cmp(b, c) > 0 ? b : (cmp(a, c) < 0 ? a : c ));
 }
-void func_0033EE50(void *a, u32 n, u32 es, int (*cmp)()) {
+void qsort(void *a, u32 n, u32 es, int (*cmp)()) {
     char *pa, *pb, *pc, *pd, *pl, *pm, *pn;
     int d, r, swaptype, swap_cnt;
 loop:
@@ -4560,7 +4560,7 @@ loop:
     r = (pd - pc) < (pn - pd - es) ? pd - pc : pn - pd - es;
     if ((r) > 0) swapfunc(pb, pn - r, r, swaptype);
     if ((r = pb - pa) > es)
-        func_0033EE50(a, r / es, es, cmp);
+        qsort(a, r / es, es, cmp);
     if ((r = pd - pc) > es) {
         a = pn - r;
         n = r / es;
@@ -4568,40 +4568,40 @@ loop:
     }
 }
 
-void func_0033F878(s32 arg0) {
+void srand(s32 arg0) {
     *(s32 *)(D_0047785C + 0x58) = arg0;
 }
 
-s32 func_0033F888(void) {
+s32 rand(void) {
     u8 *p = (u8 *)D_0047785C;
     s32 v = *(s32 *)(p + 0x58) * 0x41C64E6D + 0x3039;
     *(s32 *)(p + 0x58) = v;
     return v & 0x7FFFFFFF;
 }
 
-s32 func_0033F8B8(void) {
-    s32 r = ((s32 (*)(void))func_0033CAE8)();
+s32 fflush_wrapper_0033F8B8(void) {
+    s32 r = ((s32 (*)(void))fflush)();
     return r;
 }
 
-s32 func_0033F8D8(NewlibFILE *fp) {
+s32 __srefill(NewlibFILE *fp) {
     do { if (fp->data == 0) fp->data = (u8 *)D_0047785C;
-    if (!*(s32 *)(fp->data + 0x38)) func_0033CDB8(fp->data);
+    if (!*(s32 *)(fp->data + 0x38)) __sinit(fp->data);
     } while (0);
     fp->r = 0;
     if (fp->flags & 0x20) return -1;
     if ((fp->flags & 4) == 0) { if ((fp->flags & 0x10) == 0) return -1;
-    if (fp->flags & 8) { if (func_0033CAE8(fp)) return -1;
+    if (fp->flags & 8) { if (fflush(fp)) return -1;
     fp->flags &= ~8;
     fp->w = 0;
     fp->lbfsize = 0;
     } fp->flags |= 4;
-    } else { if (fp->ub_base != 0) { if (fp->ub_base != fp->ubuf) func_0033CFC8(fp->data, fp->ub_base);
+    } else { if (fp->ub_base != 0) { if (fp->ub_base != fp->ubuf) _free_r(fp->data, fp->ub_base);
     fp->ub_base = 0;
     if ((fp->r = fp->ur) != 0) { fp->p = fp->up;
     return 0;
-    } } } if (fp->bf_base == 0) func_0033DB98(fp);
-    if (fp->flags & 3) func_0033D948(fp->data, func_0033F8B8);
+    } } } if (fp->bf_base == 0) __smakebuf(fp);
+    if (fp->flags & 3) _fwalk(fp->data, fflush_wrapper_0033F8B8);
     fp->p = fp->bf_base;
     fp->r = ((s32 (*)(void *, u8 *, s32))fp->read)(fp->cookie, fp->p, fp->bf_size);
     fp->flags &= ~0x2000;
@@ -4612,38 +4612,38 @@ s32 func_0033F8D8(NewlibFILE *fp) {
     } return 0;
 }
 
-s32 func_0033FA50(u8 * arg0, s32 arg1) {
-    s32 r = func_00340CD0(arg0, arg1);
+s32 rindex(u8 * arg0, s32 arg1) {
+    s32 r = strrchr(arg0, arg1);
     return r;
 }
 
-s32 func_0033FA70(s32 *a, s32 b) {
+s32 _sbrk_r(s32 *a, s32 b) {
     u32 r;
     D_004974F0 = 0;
-    r = func_003496B8(b);
+    r = sbrk(b);
     if (r == 0xFFFFFFFF && D_004974F0) *a = D_004974F0;
     return r;
 }
 
-s32 func_0033FAD0(u8 *r) {
+s32 _init_signal_r(u8 *r) {
     s32 i;
-    if (*(s32 **)(r + 0x1D4) == 0) { *(s32 **)(r + 0x1D4) = (s32 *)func_0033E140(r, 0x80);
+    if (*(s32 **)(r + 0x1D4) == 0) { *(s32 **)(r + 0x1D4) = (s32 *)_malloc_r(r, 0x80);
     if (*(s32 **)(r + 0x1D4) == 0) return -1;
     for (i = 0; i < 32; i++) (*(s32 **)(r + 0x1D4))[i] = 0;
     } return 0;
 }
 
-void *func_0033FB40(s32 *r, u32 sig, void *func) {
+void *_signal_r(s32 *r, u32 sig, void *func) {
     void *old;
     if (sig >= 0x20) { *r = 0x16;
     return (void *)-1;
-    } if (*(void ***)((u8 *)r + 0x1D4) == 0 && func_0033FAD0((u8 *)r) != 0) return (void *)-1;
+    } if (*(void ***)((u8 *)r + 0x1D4) == 0 && _init_signal_r((u8 *)r) != 0) return (void *)-1;
     old = (*(void ***)((u8 *)r + 0x1D4))[sig];
     (*(void ***)((u8 *)r + 0x1D4))[sig] = func;
     return old;
 }
 
-s32 func_0033FBD0(s32 arg0, s32 arg1) {
+s32 _raise_r(s32 arg0, s32 arg1) {
     s32 *ptr = (s32 *)arg0;
     s32 ret = 0;
     void (*func)(s32);
@@ -4652,13 +4652,13 @@ s32 func_0033FBD0(s32 arg0, s32 arg1) {
         *ptr = 0x16;
         return -1;
     }
-    if (*(s32 *)((u8 *)ptr + 0x1D4) == 0 && ((s32 (*)(s32 *))func_0033FAD0)(ptr) != 0) {
+    if (*(s32 *)((u8 *)ptr + 0x1D4) == 0 && ((s32 (*)(s32 *))_init_signal_r)(ptr) != 0) {
         return -1;
     }
     func = (*(void (***)(s32))((u8 *)ptr + 0x1D4))[arg1];
     switch ((s32)func) {
     case 0:
-        return ((s32 (*)(s32 *, s32, s32))func_0033FE20)(ptr, ((s32 (*)(s32 *))func_0033FE80)(ptr), arg1);
+        return ((s32 (*)(s32 *, s32, s32))_kill_r)(ptr, ((s32 (*)(s32 *))_getpid_r)(ptr), arg1);
     case 1:
         break;
     case -1:
@@ -4674,10 +4674,10 @@ s32 func_0033FBD0(s32 arg0, s32 arg1) {
     return ret;
 }
 
-s32 func_0033FCC0(u8 *r, u32 sig) {
+s32 __sigtramp_r(u8 *r, u32 sig) {
     void (*f)(s32);
     if (sig >= 0x20) return -1;
-    if (*(void ***)(r + 0x1D4) == 0 && func_0033FAD0(r) != 0) return -1;
+    if (*(void ***)(r + 0x1D4) == 0 && _init_signal_r(r) != 0) return -1;
     switch ((s32)(*(void ***)(r + 0x1D4))[sig]) { case 0: return 1;
     case -1: return 2;
     case 1: return 3;
@@ -4688,35 +4688,35 @@ s32 func_0033FCC0(u8 *r, u32 sig) {
     };
 }
 
-s32 func_0033FD78(s32 arg0) {
-    s32 r = func_0033FBD0(D_0047785C, arg0);
+s32 raise(s32 arg0) {
+    s32 r = _raise_r(D_0047785C, arg0);
     return r;
 }
 
-s32 func_0033FDA0(s32 arg0, s32 arg1) {
-    s32 r = func_0033FB40(D_0047785C, arg0, arg1);
+s32 signal(s32 arg0, s32 arg1) {
+    s32 r = _signal_r(D_0047785C, arg0, arg1);
     return r;
 }
 
-s32 func_0033FDD0(void) {
-    s32 r = func_0033FAD0(D_0047785C);
+s32 _init_signal(void) {
+    s32 r = _init_signal_r(D_0047785C);
     return r;
 }
 
-s32 func_0033FDF8(s32 arg0) {
-    s32 r = func_0033FCC0(D_0047785C, arg0);
+s32 __sigtramp(s32 arg0) {
+    s32 r = __sigtramp_r(D_0047785C, arg0);
     return r;
 }
 
-s32 func_0033FE20(s32 *a, s32 b, s32 c) {
+s32 _kill_r(s32 *a, s32 b, s32 c) {
     s32 r;
     D_004974F0 = 0;
-    r = func_00349790(b, c);
+    r = kill(b, c);
     if (r == -1 && D_004974F0) *a = D_004974F0;
     return r;
 }
 
-s32 func_0033FE80(void) {
-    s32 r = func_00349788();
+s32 _getpid_r(void) {
+    s32 r = getpid();
     return r;
 }

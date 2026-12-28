@@ -7,10 +7,10 @@ extern s32 D_00577270[];
 extern u8 D_005771A0[];
 extern u32 D_00577FB0[];
 
-/* Draw routine (sibling of func_002D4AF0): VU0/MMI vertex and primitive loops are hand-written
+/* Draw routine (sibling of md_draw_zbuf): VU0/MMI vertex and primitive loops are hand-written
  * blocks, the rest is C. The register pins, the empty asm and the split temporaries only
  * reproduce the original register allocation and scheduling (steering). */
-s32 func_002C9C00(u8 *a0, u8 *b0) {
+s32 md_draw_flag4_300_002C9C00(u8 *a0, u8 *b0) {
     u8 pad[0xA0]; /* unused, but the original frame has it */
     register u8 *a asm("$15") = a0; /* pinned to the original register */
     register u8 *b asm("$14") = b0;
@@ -1712,7 +1712,7 @@ __asm__ volatile(
     }
     D_00577270[4] += *(s32 *)(w + 0x1E0);
     D_00577270[3] += *(s32 *)(w + 0x1E4);
-    if (*(s32 *)nb & 8) func_002B8B50();
+    if (*(s32 *)nb & 8) gs_send_reg_packet_002B8B50();
 end_wait: /* goto loop: the DMA register address is reloaded inside, as in the original */
     if (*(volatile u32 *)0x1000A000 & 0x100) goto end_wait;
     { s32 i3 = D_00405174; i3--; D_00405174 = i3; }
@@ -1731,11 +1731,11 @@ extern s32 D_00577270_e[] asm("D_00577270");
 extern u8 D_005770F0[];
 extern u8 D_005771A0[];
 
-/* Draw routine for primitives with flag 0x2000 (sibling of func_002C62A0). The VU0/MMI loops and DMA
+/* Draw routine for primitives with flag 0x2000 (sibling of md_draw_flag4_002C62A0). The VU0/MMI loops and DMA
  * kicks are hand-written blocks; the rest is C. Register pins, empty asm statements, unreferenced asm
  * operands, the extra clobbers and the D_00577270 aliases only reproduce the original register
  * allocation and scheduling (steering). */
-s32 func_002CB558(u8 *a0, u8 *b0) {
+s32 md_draw_flag2000_002CB558(u8 *a0, u8 *b0) {
     register u8 *a asm("$17") = a0;
     f32 one;
     register u8 *w asm("$21");
@@ -1822,14 +1822,14 @@ s32 func_002CB558(u8 *a0, u8 *b0) {
         register u8 *m asm("$16") = w + 0x200;
         __asm__("" : "+r"(m)); /* steering */
         one = 1.0f;
-        func_002BDEE0(m);
+        mat_identity_002BDEE0(m);
         *(f32 *)(w + 0x200) = one;
         *(f32 *)(m + 0x14) = one;
         *(f32 *)(m + 0x2C) = one;
         *(s32 *)(m + 0x3C) = 0;
         *(f32 *)(m + 0x28) = 1.000030517578125f;
         *(f32 *)(m + 0x38) = -2.000030517578125f;
-        func_002BDDB8(m, m, *(u8 **)(nb + 0x30));
+        mat_mul_002BDDB8(m, m, *(u8 **)(nb + 0x30));
         {
             register s32 c asm("$7");
             register s32 c15 asm("$15");
@@ -6393,7 +6393,7 @@ __asm__ volatile("lq $18, 0x3D0(%0)\n\tlq $17, 0x3E0(%0)\n\tlq $16, 0x3F0(%0)" :
         d5[3] += *(s32 *)(w + 0x1E4);
         if (*(s32 *)nb & 8) {
             __asm__("" : : "r"(d5)); /* steering: d5 lives across the branch, so %hi is not tied to it */
-            func_002B8B50();
+            gs_send_reg_packet_002B8B50();
         }
     }
 end_wait:
@@ -6415,11 +6415,11 @@ extern u8 D_005771A0[];
 extern u32 D_00577FB0[];
 extern u8 D_00488AA0[];
 
-/* Draw routine (sibling of func_002D18B0): VU0/MMI vertex loops and DMA kicks are hand-written
+/* Draw routine (sibling of op_md0_onef): VU0/MMI vertex loops and DMA kicks are hand-written
  * blocks, the rest is C. The register pins, the empty asm, the split temporaries, the reuse of v3C
  * and the goto layout around x/y only reproduce the original register allocation, block order and
  * scheduling (steering). */
-s32 func_002CFA58(u8 *a, u8 *b) {
+s32 md_draw_one8_002CFA58(u8 *a, u8 *b) {
     u8 pad[0xA0]; /* 0x20..0x60 is a matrix, the rest is unused */
     register u8 *w asm("$21");
     register u8 *q asm("$19");
@@ -6448,7 +6448,7 @@ s32 func_002CFA58(u8 *a, u8 *b) {
     register s32 src asm("$20");
     register s32 src2 asm("$23");
 
-    if (((s32 (*)(u8 *, s32, s32))func_002C0598)(a, *(s32 *)(b + 0x34), 1)) return *(s32 *)(b + 0x34);
+    if (((s32 (*)(u8 *, s32, s32))return_zero_002C0598)(a, *(s32 *)(b + 0x34), 1)) return *(s32 *)(b + 0x34);
     __asm__ volatile(""); /* steering */
     idx = D_00405174;
     tbl = (s32 *)D_00588540;
@@ -6616,7 +6616,7 @@ s32 func_002CFA58(u8 *a, u8 *b) {
         e = *(s16 *)(a + 0x14);
         if (e && !(v3C = flags & 0x20)) {
             dst = (u8 *)t;
-            ((void (*)(u8 *, s32, s32))func_002E17E8)(pad + 0x20, *(s32 *)(nb + 0x28), *(s32 *)(nb + 0x2C));
+            ((void (*)(u8 *, s32, s32))mat4_normalize_transpose_mul_002E17E8)(pad + 0x20, *(s32 *)(nb + 0x28), *(s32 *)(nb + 0x2C));
             __asm__ volatile("lqc2 $vf20, 0x0(%0)\n\tlqc2 $vf21, 0x10(%0)\n\tlqc2 $vf22, 0x20(%0)\n\tlqc2 $vf23, 0x30(%0)" : : "r"(pad + 0x20) : "memory");
             __asm__ volatile("lqc2 $vf24, 0x0(%0)\n\tlqc2 $vf25, 0x10(%0)\n\tlqc2 $vf26, 0x20(%0)\n\tlqc2 $vf27, 0x30(%0)" : : "r"(*(s32 *)(nb + 0x24)) : "memory");
             uv = *(u8 **)(nb + 0x3C);
@@ -6666,7 +6666,7 @@ s32 func_002CFA58(u8 *a, u8 *b) {
         }
     } else {
         if (*(s32 *)(nb + 0x44) == 0) *(s32 *)(nb + 0x44) = *(s32 *)(nb + 0x20);
-        ((void (*)(u8 *, u8 *, u8 *))func_002E22E0)(a, nb, w);
+        ((void (*)(u8 *, u8 *, u8 *))omd_light_vertices_4point_s16_002E22E0)(a, nb, w);
         x = *(s32 *)(w + 0x394);
         y = *(s32 *)(w + 0x390);
         goto done;
@@ -8303,8 +8303,8 @@ done:
             __asm__ volatile("lq $18, 0x3D0(%0)\n\tlq $17, 0x3E0(%0)\n\tlq $16, 0x3F0(%0)" : : "r"(q) : "memory");
             goto next;
         err:
-            func_0034B160(D_00488AA0);
-            func_00336D60(1);
+            scePrintf(D_00488AA0);
+            exit(1);
         default:
             goto end;
         }
@@ -8381,7 +8381,7 @@ extern u8 D_00488B10[];
 /* Draw routine: VU0/MMI vertex loops and DMA kicks are hand-written blocks, the rest is C.
  * The register pins, the empty asm, the split temporaries and the reuse of v3C only reproduce
  * the original register allocation and scheduling (steering). */
-s32 func_002D18B0(u8 *a, u8 *b) {
+s32 op_md0_onef(u8 *a, u8 *b) {
     u8 pad[0x80]; /* unused, but the original frame has it */
     register u8 *w asm("$21");
     register u8 *q asm("$25");
@@ -8405,7 +8405,7 @@ s32 func_002D18B0(u8 *a, u8 *b) {
     register s32 src asm("$20");
     register s32 src2 asm("$23");
 
-    if (((s32 (*)(u8 *, s32, s32))func_002C0598)(a, *(s32 *)(b + 0x34), 1)) return *(s32 *)(b + 0x34);
+    if (((s32 (*)(u8 *, s32, s32))return_zero_002C0598)(a, *(s32 *)(b + 0x34), 1)) return *(s32 *)(b + 0x34);
     __asm__ volatile(""); /* steering */
     idx = D_00405174;
     tbl = (s32 *)D_00588540;
@@ -10303,8 +10303,8 @@ s32 func_002D18B0(u8 *a, u8 *b) {
         case 3:
         case 5:
         case 7:
-            func_0034B160(D_00488B10);
-            func_00336D60(1);
+            scePrintf(D_00488B10);
+            exit(1);
         default:
             goto end;
         }
@@ -10369,11 +10369,11 @@ end:
     return *(s32 *)(w + 0x334) + 0x40;
 }
 
-void func_002D3748(s32 a, s32 b, s32 c) {
+void md_draw_002D3758_default_002D3748(s32 a, s32 b, s32 c) {
     func_002D3758(a, b, c, 0x4000);
 }
 
-void func_002D3750(void) {
+void md_draw_002D3758_wrapper_002D3750(void) {
     func_002D3758();
 }
 
@@ -10381,7 +10381,7 @@ extern u8 D_004055A0[];
 extern u8 D_00404B80[];
 extern s32 D_00577270[];
 
-void func_002E28C0();
+void omd_project_screen_uv_002E28C0();
 /* The shared header declares func_002D3758 without a prototype, which cannot describe the float
  * argument: define it under an alias with the real symbol name. */
 void draw_002D3758(u8 *a, u8 *b, u8 *c, s32 d, f32 f) __asm__("func_002D3758");
@@ -10400,9 +10400,9 @@ void draw_002D3758(u8 *a, u8 *b, u8 *c, s32 d, f32 f) {
     register s32 src2 asm("$22");
 
     __asm__ volatile("" : : : "$4"); /* steering: reproduces the original prologue save order */
-    w = (u8 *)((s32 (*)(s32))func_002BB5F8)(0x1800);
+    w = (u8 *)((s32 (*)(s32))op_spr_alloc)(0x1800);
     *(s32 *)a |= 4;
-    b = func_002C0AA0(a, b, w);
+    b = md_setup_draw_work_002C0AA0(a, b, w);
     v6 = *(s32 *)(b + 0x18);
     __asm__ volatile(
             ".set noreorder\n\t"
@@ -10547,7 +10547,7 @@ void draw_002D3758(u8 *a, u8 *b, u8 *c, s32 d, f32 f) {
         a0 = a;
         g2 <<= 4;
         __asm__("" : : "r"(a0), "r"(g2));
-        ((void (*)(u8 *, u8 *, u8 *, s32, s32, s32, s32))func_002E28C0)(a0, b, w, tt, fi, g1, g2);
+        ((void (*)(u8 *, u8 *, u8 *, s32, s32, s32, s32))omd_project_screen_uv_002E28C0)(a0, b, w, tt, fi, g1, g2);
     }
     *(f32 *)(w + 0x3A8) = (f32)(d / 16);
     src = *(s32 *)(w + 0x394);
@@ -11709,20 +11709,20 @@ next:
     D_00577270[3] += *(s32 *)(w + 0x1E4);
 end_wait: /* goto loop: the DMA register address is reloaded inside, as in the original */
     if (*(volatile u32 *)0x1000A000 & 0x100) goto end_wait;
-    func_002BB730(0x1800);
+    op_spr_free(0x1800);
 }
 
 extern u8 D_004055A0[];
 extern u8 D_00404B80[];
 extern s32 D_00577270[];
 extern u8 D_00488B60[];
-u8 *func_002C0AA0(u8 *, u8 *, u8 *);
-void func_002BAF80(void);
+u8 *md_setup_draw_work_002C0AA0(u8 *, u8 *, u8 *);
+void dma_wait_gif_002BAF80(void);
 
 /* The hand-written VU0/MMI blocks (vertex transform, DMA kick, primitive loops) are asm; the rest
  * is C. Register pins, empty asms and the order of the GS packet stores only reproduce the
  * original register allocation and scheduling. */
-s32 func_002D4AF0(u8 *a, u8 *b0, s32 c0, u32 d0) {
+s32 md_draw_zbuf(u8 *a, u8 *b0, s32 c0, u32 d0) {
     register s32 c asm("$17") = c0; /* pinned to the original register */
     register u32 d asm("$18") = d0;
     register u8 *b asm("$22") = b0; /* pinned to the original register */
@@ -11748,7 +11748,7 @@ s32 func_002D4AF0(u8 *a, u8 *b0, s32 c0, u32 d0) {
         q[idx] = (s32)(s + 0x1800);
     }
     __asm__("" : "=r"(s2) : "0"(s)); /* steering */
-    b = func_002C0AA0(a, b, s);
+    b = md_setup_draw_work_002C0AA0(a, b, s);
     __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(s2) : "memory");
     {
         register s32 v6 asm("$6") = *(s32 *)(b + 0x18);
@@ -12041,8 +12041,8 @@ s32 func_002D4AF0(u8 *a, u8 *b0, s32 c0, u32 d0) {
     *(u64 *)(s + 0x498) = 0xEEEEEEEE;
     *(u128 *)(s + 0x4C0) = *(u128 *)(g + 0x30);
     }
-    func_002BAF80();
-    func_0031E940(D_00404BDC, (s32)(s + 0x80000400));
+    dma_wait_gif_002BAF80();
+    sceDmaSend(D_00404BDC, (s32)(s + 0x80000400));
     p = a + *(s32 *)(a + 4);
     x394 = *(u32 *)(s + 0x394);
     x390 = *(u32 *)(s + 0x390);
@@ -13383,15 +13383,15 @@ loop:
     case 3:
     case 5:
     case 7:
-        func_0034B160(D_00488B60);
-        func_00336D60(1);
+        scePrintf(D_00488B60);
+        exit(1);
         break;
     }
     D_00577270[4] += *(s32 *)(s + 0x1E0);
     D_00577270[3] += *(s32 *)(s + 0x1E4);
-    func_002BAF80();
-    func_0031E940(D_00404BDC, (s32)(s + 0x80000480));
-    func_002BAF80();
+    dma_wait_gif_002BAF80();
+    sceDmaSend(D_00404BDC, (s32)(s + 0x80000480));
+    dma_wait_gif_002BAF80();
     {
         register s32 idx asm("$3") = D_00405174;
         idx--;

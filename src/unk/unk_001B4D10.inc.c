@@ -10,24 +10,24 @@ extern s32 D_003670A0;
 extern f32 D_00518640;
 extern s32 D_0036A6FC;
 void func_2045528(void);
-void func_001B9A30(void);
+void cam_globals_reset_001B9A30(void);
 
-void func_001B4D10(s32 a) {
+void cam_system_init_001B4D10(s32 a) {
     s32 i;
     s32 j;
     s32 k;
 
-    if (func_0031C620()) func_2045528();
+    if (tk_sys_get_debug_enable_flag_0031C620()) func_2045528();
     D_0036A6F0 = (s32)D_00367600;
     D_003675F0 = (s32)D_003670B0;
     D_003670A0 = 0;
     D_00518640 = 1024.0f;
     D_0036A6FC = 0;
-    func_001B9A30();
-    func_0016A9B8();
+    cam_globals_reset_001B9A30();
+    movie_vec_slot_clear_all_0016A9B8();
     for (i = 0; i < 3; i++) {
         E_001B4D10 *e = &((E_001B4D10 *)D_00367600)[i];
-        func_001D5968((s32)e, sizeof(E_001B4D10));
+        mem_clear_001D5968((s32)e, sizeof(E_001B4D10));
         *(f32 *)((u8 *)e + 4) = -1.0f;
         e->xF0C = -1;
         for (j = 0; j < 2; j++) {
@@ -46,7 +46,7 @@ void func_001B4D10(s32 a) {
     }
     for (i = 0; i < 3; i++) {
         G_001B4D10 *g = &((G_001B4D10 *)D_003670B0)[i];
-        func_001D5968((s32)g, sizeof(G_001B4D10));
+        mem_clear_001D5968((s32)g, sizeof(G_001B4D10));
         g->xC1 = i;
         g->xD0 = -1;
         g->x38 = D_00367010;
@@ -58,27 +58,27 @@ void func_001B4D10(s32 a) {
             *(f32 *)(q + 0x88) = D_00367010;
             *(f32 *)(q + 0x8C) = D_00367014;
         }
-        func_001BA558(i, 512.0f, 0.8f, 0.93333334f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 65536.0f);
+        cam_view_set_projection_001BA558(i, 512.0f, 0.8f, 0.93333334f, 2048.0f, 2048.0f, 1.0f, 16770000.0f, 1.0f, 65536.0f);
     }
     ((G_001B4D10 *)D_003670B0)->xC0 = 1;
-    func_001673C8();
+    effect_clear_bank_handles_001673C8();
 }
 
-/* func_001B5010: matches (2108 bytes) */
+/* cam_system_update_001B5010: matches (2108 bytes) */
 
 extern s32 D_003670A0;
 extern u8 D_00518650[];
 extern f32 D_00518640;
 extern f32 D_0036A6F8;
-s32 func_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h);
-void func_001B6CE0(s32, s32, u8 *, u8 *, u8 *);
-s32 func_001B84E8(s32 unused, u8 *a, u8 *c);
-void func_001BB110(E_001BB110 *, f32 *, f32);
-void func_001BC4E8(u8 *, u8 *, u8 *);
+s32 cam_eval_advanced_move_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h);
+void cam_eval_spline_static_001B6CE0(s32, s32, u8 *, u8 *, u8 *);
+s32 cam_apply_mesh_clip_001B84E8(s32 unused, u8 *a, u8 *c);
+void cam_eval_shake_001BB110(E_001BB110 *, f32 *, f32);
+void vec4_scale_about_pivot_001BC4E8(u8 *, u8 *, u8 *);
 
 typedef struct { u8 pad0[0x1C]; f32 x1C; u8 pad1[0xA0]; u8 on; u8 ch; u8 pad2[0x1C0 - 0xC2]; } Slot_001B5010;
 typedef struct { u8 pad[0x1050]; } Actor_001B5010;
-void func_001B5010(void) {
+void cam_system_update_001B5010(void) {
     s32 i;
     s32 j;
     s32 k;
@@ -102,8 +102,8 @@ void func_001B5010(void) {
 
     stride = 0x750;
     flag = 1;
-    if (func_001BE388()) {
-        if (func_0011D4C8() > 0) func_00203CD0();
+    if (btl_is_active_001BE388()) {
+        if (sys_get_frame_step_count_0011D4C8() > 0) btl_call_30ADE0_00203CD0();
     }
     for (i = 0; i < 3; i++) D_00367600[i * 0x1050 + 0xF09] = 1;
     for (i = 0; i < 3; i++) {
@@ -111,7 +111,7 @@ void func_001B5010(void) {
         g = (u8 *)&((Actor_001B5010 *)D_00367600)[((Slot_001B5010 *)D_003670B0)[i].ch];
         if (*(s8 *)(g + 0xF09) == 0) continue;
         *(s8 *)(g + 0xF09) = 0;
-        n = func_001B5C10(((Slot_001B5010 *)D_003670B0)[i].ch);
+        n = cam_find_top_request_slot_001B5C10(((Slot_001B5010 *)D_003670B0)[i].ch);
         for (j = 0; j < 2; j++) {
             r = g + (j * 0x750 + 0x40);
             o = g + ((1 - j) * 0x750 + 0x40);
@@ -137,52 +137,52 @@ void func_001B5010(void) {
                     *(f32 *)(r + 0x68) = *(f32 *)(q + 0x48);
                     break;
                 case 3:
-                    func_001B7100(g, r, q);
+                    cam_eval_follow_actors_001B7100(g, r, q);
                     break;
                 case 4:
-                    func_001B73E8(r, q);
+                    cam_eval_orbit_point_001B73E8(r, q);
                     break;
                 case 5:
-                    func_001B7648(r, q);
+                    cam_eval_orbit_a_001B7648(r, q);
                     break;
                 case 6:
-                    func_001B7718(r, q);
+                    cam_eval_orbit_b_001B7718(r, q);
                     break;
                 case 9:
-                    func_001B8070(r, q);
-                    func_001B7BD8(r, q);
+                    cam_eval_path_yaw_001B8070(r, q);
+                    cam_eval_path_weighted_001B7BD8(r, q);
                     break;
                 case 8:
-                    func_001B7BD8(r, q);
+                    cam_eval_path_weighted_001B7BD8(r, q);
                     break;
                 case 10:
-                    func_001B6788(g, r, q, oq);
+                    cam_apply_actor_relative_001B6788(g, r, q, oq);
                     break;
                 case 11:
-                    func_001BA940(v, 0, r, q, o, oq);
+                    cam_eval_advanced_move_001BA940(v, 0, r, q, o, oq);
                     break;
                 case 12:
-                    func_001BA940(v, 1, r, q, o, oq);
+                    cam_eval_advanced_move_001BA940(v, 1, r, q, o, oq);
                     break;
                 case 13:
-                    func_001BA940(v, 2, r, q, o, oq);
+                    cam_eval_advanced_move_001BA940(v, 2, r, q, o, oq);
                     break;
                 case 14:
-                    func_001B69A0(v, j, g, r, q);
+                    cam_eval_spline_move_001B69A0(v, j, g, r, q);
                     break;
                 case 15:
-                    func_001BA940(v, 3, r, q, o, oq);
+                    cam_eval_advanced_move_001BA940(v, 3, r, q, o, oq);
                     break;
                 case 16:
-                    func_001BA940(v, 4, r, q, o, oq);
+                    cam_eval_advanced_move_001BA940(v, 4, r, q, o, oq);
                     break;
                 case 17:
-                    func_001B6CE0(v, j, r, q, oq);
+                    cam_eval_spline_static_001B6CE0(v, j, r, q, oq);
                     break;
                 }
             }
-            if (*(s8 *)(g + 0xF0C) != n) func_001B84E8((s32)g, r, q);
-            q[1] = func_001B8600(r, o, q, *(s8 *)q);
+            if (*(s8 *)(g + 0xF0C) != n) cam_apply_mesh_clip_001B84E8((s32)g, r, q);
+            q[1] = cam_apply_constraints_001B8600(r, o, q, *(s8 *)q);
         }
         if (D_0036A700 == 0) {
             for (j = 0; j < 2; j++) {
@@ -197,19 +197,19 @@ void func_001B5010(void) {
                 if (q[2] == 0) continue;
                 mode = *(s8 *)(q + 1);
                 if (*(s8 *)(r + 1) == flag) {
-                    if (mode == 0) func_001BC208(r + 0x50, *(u8 **)(r + 0x8C), (s32)(r + 0x60), (s32)(r + 0x64), (s32)(r + 0x68));
-                    m = ((s32 (*)(s32, f32 *, s16 *, f32))func_001B58C8)(*(s8 *)(r + 4), (f32 *)(r + 0x60), (s16 *)(r + 0x6B0), *(f32 *)(r + 0x80));
-                    m += ((s32 (*)(s32, f32 *, s16 *, f32))func_001B58C8)(*(s8 *)(r + 5), (f32 *)(r + 0x64), (s16 *)(r + 0x6C0), *(f32 *)(r + 0x84));
-                    m += ((s32 (*)(s32, f32 *, s16 *, f32))func_001B58C8)(0, (f32 *)(r + 0x68), (s16 *)(r + 0x6D0), *(f32 *)(r + 0x88));
+                    if (mode == 0) vec3_to_spherical_001BC208(r + 0x50, *(u8 **)(r + 0x8C), (s32)(r + 0x60), (s32)(r + 0x64), (s32)(r + 0x68));
+                    m = ((s32 (*)(s32, f32 *, s16 *, f32))cam_interp_value_001B58C8)(*(s8 *)(r + 4), (f32 *)(r + 0x60), (s16 *)(r + 0x6B0), *(f32 *)(r + 0x80));
+                    m += ((s32 (*)(s32, f32 *, s16 *, f32))cam_interp_value_001B58C8)(*(s8 *)(r + 5), (f32 *)(r + 0x64), (s16 *)(r + 0x6C0), *(f32 *)(r + 0x84));
+                    m += ((s32 (*)(s32, f32 *, s16 *, f32))cam_interp_value_001B58C8)(0, (f32 *)(r + 0x68), (s16 *)(r + 0x6D0), *(f32 *)(r + 0x88));
                 } else {
-                    if (mode == flag) func_001BC150(r + 0x50, *(s32 *)(r + 0x8C), *(f32 *)(r + 0x60), *(f32 *)(r + 0x64), *(f32 *)(r + 0x68));
-                    m = ((s32 (*)(s32, f32 *, s16 *, f32))func_001B58C8)(0, (f32 *)(r + 0x50), (s16 *)(r + 0x6B0), *(f32 *)(r + 0x70));
-                    m += ((s32 (*)(s32, f32 *, s16 *, f32))func_001B58C8)(0, (f32 *)(r + 0x54), (s16 *)(r + 0x6C0), *(f32 *)(r + 0x74));
-                    m += ((s32 (*)(s32, f32 *, s16 *, f32))func_001B58C8)(0, (f32 *)(r + 0x58), (s16 *)(r + 0x6D0), *(f32 *)(r + 0x78));
+                    if (mode == flag) vec3_from_spherical_001BC150(r + 0x50, *(s32 *)(r + 0x8C), *(f32 *)(r + 0x60), *(f32 *)(r + 0x64), *(f32 *)(r + 0x68));
+                    m = ((s32 (*)(s32, f32 *, s16 *, f32))cam_interp_value_001B58C8)(0, (f32 *)(r + 0x50), (s16 *)(r + 0x6B0), *(f32 *)(r + 0x70));
+                    m += ((s32 (*)(s32, f32 *, s16 *, f32))cam_interp_value_001B58C8)(0, (f32 *)(r + 0x54), (s16 *)(r + 0x6C0), *(f32 *)(r + 0x74));
+                    m += ((s32 (*)(s32, f32 *, s16 *, f32))cam_interp_value_001B58C8)(0, (f32 *)(r + 0x58), (s16 *)(r + 0x6D0), *(f32 *)(r + 0x78));
                 }
                 if (m) mode = *(s8 *)(r + 1);
-                if (mode == 1) func_001BC150(r + 0x50, *(s32 *)(r + 0x8C), *(f32 *)(r + 0x60), *(f32 *)(r + 0x64), *(f32 *)(r + 0x68));
-                if (*(s8 *)(r + 3)) func_001B9150(r);
+                if (mode == 1) vec3_from_spherical_001BC150(r + 0x50, *(s32 *)(r + 0x8C), *(f32 *)(r + 0x60), *(f32 *)(r + 0x64), *(f32 *)(r + 0x68));
+                if (*(s8 *)(r + 3)) cam_apply_follow_lag_001B9150(r);
                 if (*(s8 *)(g + 0xF0C) == n) {
                     f32 *cur = (f32 *)(r + 0x50);
                     f32 *d = (f32 *)(q + 0x70);
@@ -229,12 +229,12 @@ void func_001B5010(void) {
                     if (r[0x6E0 + k * 0x24]) {
                         s = r + 0x6E0 + k * 0x24;
                         p = (f32 *)(r + 0x90) + k;
-                        func_001BB110((E_001BB110 *)s, p, p[4]);
+                        cam_eval_shake_001BB110((E_001BB110 *)s, p, p[4]);
                         p[4] += p[8];
                     }
                 }
-                func_001BBDD0(r + 0x10, r + 0x20, r + 0x90);
-                if (*(s8 *)(g + 0xF0A)) func_001BC4E8(r + 0x10, g + 0x10, g + 0x20);
+                vec3_add_vu0_001BBDD0(r + 0x10, r + 0x20, r + 0x90);
+                if (*(s8 *)(g + 0xF0A)) vec4_scale_about_pivot_001BC4E8(r + 0x10, g + 0x10, g + 0x20);
             }
         }
         f = g + (n * 0x30 + 0xF38);
@@ -246,13 +246,13 @@ void func_001B5010(void) {
         *(s32 *)(g + 0xF34) = *(s32 *)(f + 0x18);
         if (D_0036A700 == 0) {
             f32 w;
-            ((s32 (*)(s32, f32 *, s16 *, f32))func_001B58C8)(1, (f32 *)(g + 0xF14), (s16 *)(g + 0x1028), *(f32 *)(g + 0xF18));
+            ((s32 (*)(s32, f32 *, s16 *, f32))cam_interp_value_001B58C8)(1, (f32 *)(g + 0xF14), (s16 *)(g + 0x1028), *(f32 *)(g + 0xF18));
             one = 1;
-            ((s32 (*)(s32, f32 *, s16 *, f32))func_001B58C8)(0, (f32 *)(g + 0xF20), (s16 *)(g + 0x1038), *(f32 *)(g + 0xF24));
+            ((s32 (*)(s32, f32 *, s16 *, f32))cam_interp_value_001B58C8)(0, (f32 *)(g + 0xF20), (s16 *)(g + 0x1038), *(f32 *)(g + 0xF24));
             if (*(s8 *)(g + 0xF0C) == n) {
                 if (*(f32 *)(q + 0x7C) != 0.0) {
                     old = *(f32 *)(g + 0xF10);
-                    x = old + (func_001B5850(old, *(f32 *)(g + 0xF14)) - old) / *(f32 *)(q + 0x7C);
+                    x = old + (math_angle_nearest_001B5850(old, *(f32 *)(g + 0xF14)) - old) / *(f32 *)(q + 0x7C);
                     *(f32 *)(g + 0xF14) = x;
                     if (x != old) r[2] = one;
                 }
@@ -272,7 +272,7 @@ void func_001B5010(void) {
     }
 }
 
-f32 func_001B5850(f32 a, f32 b) {
+f32 math_angle_nearest_001B5850(f32 a, f32 b) {
     /* register pins only to reproduce the original allocation */
     register f32 x asm("$f3") = a;
     register f32 k asm("$f4") = 6.2831855f;
@@ -286,7 +286,7 @@ f32 func_001B5850(f32 a, f32 b) {
 
 typedef struct { s16 type; s16 x2; s16 div; s16 a; s16 b; s16 c; s16 dur; s16 t; } S_001B58C8;
 
-s32 func_001B58C8(s32 wrap, f32 *p, s16 *arg2, f32 from) {
+s32 cam_interp_value_001B58C8(s32 wrap, f32 *p, s16 *arg2, f32 from) {
     f32 v;
     f32 to;
 
@@ -294,8 +294,8 @@ s32 func_001B58C8(s32 wrap, f32 *p, s16 *arg2, f32 from) {
         v = *p;
         to = v;
         if (wrap != 0) {
-            from = func_001B5850(0.0f, from);
-            to = func_001B5850(from, v);
+            from = math_angle_nearest_001B5850(0.0f, from);
+            to = math_angle_nearest_001B5850(from, v);
         }
         switch (((S_001B58C8 *)arg2)->type) {
         case 1:
@@ -324,7 +324,7 @@ s32 func_001B58C8(s32 wrap, f32 *p, s16 *arg2, f32 from) {
             double a0 = from;
             double a1 = to - from;
 
-            v = a0 + a1 * (-func_0032BE50(((S_001B58C8 *)arg2)->t * 3.1415927f / ((S_001B58C8 *)arg2)->dur) + 1.0) * 0.5;
+            v = a0 + a1 * (-cosf(((S_001B58C8 *)arg2)->t * 3.1415927f / ((S_001B58C8 *)arg2)->dur) + 1.0) * 0.5;
             break;
         }
         }
@@ -336,7 +336,7 @@ s32 func_001B58C8(s32 wrap, f32 *p, s16 *arg2, f32 from) {
     return 0;
 }
 
-s32 func_001B5C10(s32 n) {
+s32 cam_find_top_request_slot_001B5C10(s32 n) {
     u8 *p;
     s32 best = 0;
     s32 max = 0;
@@ -354,7 +354,7 @@ s32 func_001B5C10(s32 n) {
     return best;
 }
 
-s32 func_001B5C90(s32 a) {
+s32 cam_request_id_normalize_001B5C90(s32 a) {
     s32 n = ((u32)a >> 16) & 0xF;
     a &= 0xFF00FFFF;
     return a | (n << 16);
@@ -373,7 +373,7 @@ typedef struct {
     u8 unkF08[0x1050 - 0xF08];
 } Actor001B5CB0;
 
-s32 func_001B5CB0(s32 a) {
+s32 cam_request_check_001B5CB0(s32 a) {
     s32 idx = a & 0xFF;
     s32 i;
 
@@ -395,15 +395,15 @@ s32 func_001B5CB0(s32 a) {
     return 0;
 }
 
-s32 func_001B5D68(s32 a) {
+s32 cam_get_active_request_001B5D68(s32 a) {
     u8 n = a;
-    s32 off = func_001B5C10(n) * 8 + n * 0x1050;
+    s32 off = cam_find_top_request_slot_001B5C10(n) * 8 + n * 0x1050;
     u8 *p = D_00367600 + off;
     return (*(s8 *)(p + 0xEE4) || *(s8 *)(p + 0xEE5)) ? 0 : *(s32 *)(D_00367600 + off + 0xEE0);
 }
 
-s32 func_001B5DD0(s32 a) {
-    u8 m = (u32)func_001B5D68(a) >> 16;
+s32 cam_get_active_request_kind_001B5DD0(s32 a) {
+    u8 m = (u32)cam_get_active_request_001B5D68(a) >> 16;
     s32 r = -1;
     switch (m) {
     case 3: r = 0; break;
@@ -414,8 +414,8 @@ s32 func_001B5DD0(s32 a) {
     return r;
 }
 
-s32 func_001B5E58(s32 arg0) {
-    return func_001B5D68(arg0) == arg0 ? -1 : 0;
+s32 cam_is_request_active_001B5E58(s32 arg0) {
+    return cam_get_active_request_001B5D68(arg0) == arg0 ? -1 : 0;
 }
 
 typedef struct { s32 key; u8 x4; u8 x5; u8 x6; u8 x7; } H_001B5E88;
@@ -424,7 +424,7 @@ typedef struct { u8 x0[4]; u8 x4; u8 x5[0x6B]; u128 x70; u8 x80[0xB0]; } S_001B5
 typedef struct { u8 pad0[0xC0]; S_001B5E88 s[5]; u8 pad6B0[0xA0]; } C_001B5E88;
 typedef struct { u8 pad0[0x40]; C_001B5E88 c[2]; H_001B5E88 h[5]; u8 padF08[0x30]; T_001B5E88 t[5]; u8 pad[0x28]; } E_001B5E88;
 
-s32 func_001B5E88(s32 a, s32 i, s32 c) {
+s32 cam_request_acquire_001B5E88(s32 a, s32 i, s32 c) {
     s32 b = c & 0xF;
     s32 v; s32 j; s32 k; u8 *e2; s32 idx; H_001B5E88 *p;
     if (b != 0 && i >= 0 && i < 3) {
@@ -440,7 +440,7 @@ s32 func_001B5E88(s32 a, s32 i, s32 c) {
             p = (H_001B5E88 *)(i * 0x1050 + k * 8 + (D_00367600 + 0xEE0));
             if ((((p->key & 0xFF0000) >> 16) & 0xF) == 0) {
                 e2 = D_00367600;
-                idx = func_001B5C10(i);
+                idx = cam_find_top_request_slot_001B5C10(i);
                 v = (a << 24) + (b << 16) + (k << 8) + i;
                 p->key = v;
                 e->h[k].x4 = 0;
@@ -464,11 +464,11 @@ s32 func_001B5E88(s32 a, s32 i, s32 c) {
     return 0;
 }
 
-s32 func_001B6120(s32 a) {
+s32 cam_request_release_001B6120(s32 a) {
     s32 n = 0;
     s32 i;
     u8 *e = D_00367600 + (u8)a * 0x1050;
-    for (i = 4; i >= 0; i--) { if (func_001B5C90(*(s32 *)(e + 0xEE0)) == func_001B5C90(a)) { *(s32 *)(e + 0xEE0) = 0;
+    for (i = 4; i >= 0; i--) { if (cam_request_id_normalize_001B5C90(*(s32 *)(e + 0xEE0)) == cam_request_id_normalize_001B5C90(a)) { *(s32 *)(e + 0xEE0) = 0;
     n++;
     e[0xEE4] = 0;
     e[0xEE5] = 0;
@@ -477,7 +477,7 @@ s32 func_001B6120(s32 a) {
     } return n;
 }
 
-void func_001B61C0(s32 a) {
+void cam_request_clear_all_001B61C0(s32 a) {
     s32 i;
     s32 *e = (s32 *)(D_00367600 + (u8)a * 0x1050);
     e += 0x3C0;
@@ -487,7 +487,7 @@ void func_001B61C0(s32 a) {
     }
 }
 
-void func_001B6208(s32 a, s32 b) {
+void cam_request_set_hold_001B6208(s32 a, s32 b) {
     u8 *t = D_00367600;
     u8 *p;
     s32 i;
@@ -502,7 +502,7 @@ void func_001B6208(s32 a, s32 b) {
 typedef struct { u32 v; u32 pad; } Ent_001B6250;
 typedef struct { u8 pad[0xEE0]; Ent_001B6250 e[5]; u8 pad2[0x1050 - 0xEE0 - 0x28]; } Chr_001B6250;
 
-s32 func_001B6250(s32 a, s32 b) {
+s32 cam_request_count_priority_001B6250(s32 a, s32 b) {
     s32 n = 0;
     s32 i;
     if ((u32)a < 3) {
@@ -518,7 +518,7 @@ s32 func_001B6250(s32 a, s32 b) {
 extern s32 D_0036A6FC;
 typedef struct { s32 id; u8 pad[2]; u8 flag; u8 pad2; } E_1B62B0;
 typedef struct { u8 pad[0xEE0]; E_1B62B0 e[5]; u8 rest[0x148]; } S_1B62B0;
-void func_001B62B0(s32 a, s32 b) {
+void cam_request_set_suspend_001B62B0(s32 a, s32 b) {
     s32 i;
     if (!D_0036A6FC) {
         for (i = 0; i < 5; i++) {
@@ -579,11 +579,11 @@ typedef struct {
 
 extern s32 D_0036A6FC;
 
-void func_001B6300(s32 a) {
+void cam_set_request_lock_001B6300(s32 a) {
     D_0036A6FC = a;
 }
 
-s32 func_001B6310(s32 a, s32 b, s32 c, s32 mode) {
+s32 cam_commit_channel_001B6310(s32 a, s32 b, s32 c, s32 mode) {
     B6310Ent *e = &((B6310Ent *)D_00367600)[a & 0xFF];
     B6310Chan *s = &e->chan[b];
     B6310Row *q = &e->rows[(a & 0xFF00) >> 8];
@@ -604,7 +604,7 @@ s32 func_001B6310(s32 a, s32 b, s32 c, s32 mode) {
         for (i = 0; i < 3; i++) {
             if (s->slots[i].active != 0 && s->x1 == 1) flag = 0;
         }
-        func_001B8600((u8 *)s, (u8 *)&e->chan[1 - b], (u8 *)(u = &s->voices[(a & 0xFF00) >> 8]), c);
+        cam_apply_constraints_001B8600((u8 *)s, (u8 *)&e->chan[1 - b], (u8 *)(u = &s->voices[(a & 0xFF00) >> 8]), c);
         if (flag) {
             f32 *d = s->cur;
             for (i = 0; i < 3; i++) {
@@ -623,8 +623,8 @@ typedef struct { u8 pad[0xC7]; u8 v; u8 pad2[0x130 - 0xC7 - 1]; } E_001B6498;
 typedef struct { E_001B6498 e[6]; u8 pad[0x750 - 6 * 0x130]; } S_001B6498;
 typedef struct { S_001B6498 s[2]; u8 pad2[0x1050 - 0xEA0]; } C_001B6498;
 
-void func_001B6498(s32 a, s32 b, s32 c) {
-    if (func_001B5CB0(a)) {
+void cam_set_move_param_001B6498(s32 a, s32 b, s32 c) {
+    if (cam_request_check_001B5CB0(a)) {
         s32 l = a & 0xFF;
         s32 h = a & 0xFF00;
         E_001B6498 *s;
@@ -634,10 +634,10 @@ void func_001B6498(s32 a, s32 b, s32 c) {
     }
 }
 
-void func_001B6518(s32 id, s32 b, f32 x, f32 y, f32 z) {
+void cam_set_fixed_pos_001B6518(s32 id, s32 b, f32 x, f32 y, f32 z) {
     u8 *e, *q;
     s32 r;
-    if (func_001B5CB0(id) != 0) {
+    if (cam_request_check_001B5CB0(id) != 0) {
     b &= 1;
     e = D_00367640 + (id & 0xFF) * 0x1050 + b * 0x750;
     q = e + (((id & 0xFF00) >> 8) * 0x130 + 0xC0);
@@ -647,18 +647,18 @@ void func_001B6518(s32 id, s32 b, f32 x, f32 y, f32 z) {
     *(f32 *)(q + 0x40) = x;
     *(f32 *)(q + 0x44) = y;
     *(f32 *)(q + 0x48) = z;
-    r = func_001B5D68(id);
+    r = cam_get_active_request_001B5D68(id);
     if (r == id) {
         *(f32 *)(e + 0x68) = z;
         *(f32 *)(e + 0x60) = x;
         *(f32 *)(e + 0x64) = y;
         *(s32 *)(e + 0x6C) = 0;
-        func_001B6310(r, b, 1, 0);
+        cam_commit_channel_001B6310(r, b, 1, 0);
     }
     }
 }
 
-void func_001B6628(s32 a, s32 b, f32 x, f32 y, f32 z, f32 w) {
+void cam_set_actor_relative_pos_001B6628(s32 a, s32 b, f32 x, f32 y, f32 z, f32 w) {
     u8 *s21;
     u8 *s20;
     u8 *q;
@@ -667,7 +667,7 @@ void func_001B6628(s32 a, s32 b, f32 x, f32 y, f32 z, f32 w) {
     u8 *o;
     s32 off;
     
-    if (func_001B5CB0(a) == 0) return;
+    if (cam_request_check_001B5CB0(a) == 0) return;
     b &= 1;
     s21 = D_00367600 + (a & 0xFF) * 0x1050;
     s20 = s21 + (b * 0x750 + 0x40);
@@ -681,13 +681,13 @@ void func_001B6628(s32 a, s32 b, f32 x, f32 y, f32 z, f32 w) {
     *(f32 *)(q + 0x44) = y;
     *(f32 *)(q + 0x48) = z;
     q[7] = 0;
-    r = func_001B5D68(a);
+    r = cam_get_active_request_001B5D68(a);
     if (r != a) return;
-    func_001B6788(s21, s20, q, q2);
-    func_001B6310(r, b, 1, 0);
+    cam_apply_actor_relative_001B6788(s21, s20, q, q2);
+    cam_commit_channel_001B6310(r, b, 1, 0);
 }
 
-void func_001B6788(u8 *a, u8 *b, u8 *c, u8 *d) {
+void cam_apply_actor_relative_001B6788(u8 *a, u8 *b, u8 *c, u8 *d) {
     s32 i;
     s32 count = 0;
     u16 *p = (u16 *)(d + 0xC);
@@ -695,7 +695,7 @@ void func_001B6788(u8 *a, u8 *b, u8 *c, u8 *d) {
 
     for (i = 1; i >= 0; i--) {
         if (*p != 0xFFFF) {
-            sum += ((f32 (*)(u16))func_00148CC0)(*p);
+            sum += ((f32 (*)(u16))atel_actor_get_angle_34_00148CC0)(*p);
             count++;
         }
         p++;
@@ -709,11 +709,11 @@ void func_001B6788(u8 *a, u8 *b, u8 *c, u8 *d) {
     *(f32 *)(b + 0x68) = *(f32 *)(c + 0x48);
 }
 
-void func_001B6850(s32 a, s32 b, s32 c, f32 x, f32 y, s32 d) {
+void cam_set_spline_move_001B6850(s32 a, s32 b, s32 c, f32 x, f32 y, s32 d) {
     u8 *e;
     u8 *g;
     u8 *s;
-    if (func_001B5CB0(a) == 0) return;
+    if (cam_request_check_001B5CB0(a) == 0) return;
     if (c == 0) return;
     b &= 1;
     e = D_00367600 + (a & 0xFF) * 0x1050;
@@ -726,24 +726,24 @@ void func_001B6850(s32 a, s32 b, s32 c, f32 x, f32 y, s32 d) {
     *(f32 *)(s + 0x6C) = y;
     s[7] = 0;
     s[0] = 0;
-    c = func_001B5D68(a);
+    c = cam_get_active_request_001B5D68(a);
     if (c != a) return;
-    func_001B69A0(c, b, e, g, s);
-    func_001B6310(c, b, 0, 0);
+    cam_eval_spline_move_001B69A0(c, b, e, g, s);
+    cam_commit_channel_001B6310(c, b, 0, 0);
 }
 
-void func_001B69A0(s32 a, s32 b, u8 *c, u8 *e, u8 *s) {
+void cam_eval_spline_move_001B69A0(s32 a, s32 b, u8 *c, u8 *e, u8 *s) {
     u128 pos[1];
     u128 tan[1];
     s32 done = 0;
     s32 mode;
     u8 *out;
 
-    if (func_00338BD0(func_0033A1C8(*(f32 *)(s + 0x68)), 0) < 0) {
+    if (dpcmp(fptodp(*(f32 *)(s + 0x68)), 0) < 0) {
         *(f32 *)(s + 0x68) = 0.0f;
         done = 1;
     }
-    if (func_00338BD0(func_0033A1C8(*(f32 *)(s + 0x68)), 0x3FF0000000000000) > 0) {
+    if (dpcmp(fptodp(*(f32 *)(s + 0x68)), 0x3FF0000000000000) > 0) {
         *(f32 *)(s + 0x68) = 1.0f;
         done = 1;
     }
@@ -751,48 +751,48 @@ void func_001B69A0(s32 a, s32 b, u8 *c, u8 *e, u8 *s) {
     if ((mode & 3) == 3) {
         {
             s32 *d = *(s32 **)(s + 8);
-            ((s32 (*)())func_00316898)(pos, d + 4, d[0], *(f32 *)(s + 0x68));
+            ((s32 (*)())math_spline_eval_flag1_00316898)(pos, d + 4, d[0], *(f32 *)(s + 0x68));
         }
         if (mode & 4) {
             s32 *d = *(s32 **)(s + 8);
-            ((s32 (*)())func_003168A0)(tan, d + 4, d[0], *(f32 *)(s + 0x68));
+            ((s32 (*)())math_spline_eval_flag0_003168A0)(tan, d + 4, d[0], *(f32 *)(s + 0x68));
             if (*(f32 *)(s + 0x6C) >= 0.0f) {
-                func_001BBDD0(pos, pos, tan);
+                vec3_add_vu0_001BBDD0(pos, pos, tan);
             } else {
-                func_001BBDE8(pos, pos, tan);
+                vec3_sub_vu0_001BBDE8(pos, pos, tan);
             }
         }
     } else {
         {
             s32 *d = *(s32 **)(s + 8);
-            ((s32 (*)())func_003165D0)(pos, d + 4, d[0], *(f32 *)(s + 0x68));
+            ((s32 (*)())math_bezier_eval_flag1_003165D0)(pos, d + 4, d[0], *(f32 *)(s + 0x68));
         }
         if (mode & 4) {
             s32 *d = *(s32 **)(s + 8);
-            ((s32 (*)())func_003165D8)(tan, d + 4, d[0], *(f32 *)(s + 0x68));
+            ((s32 (*)())math_bezier_eval_flag0_003165D8)(tan, d + 4, d[0], *(f32 *)(s + 0x68));
             if (*(f32 *)(s + 0x6C) >= 0.0f) {
-                func_001BBDD0(pos, pos, tan);
+                vec3_add_vu0_001BBDD0(pos, pos, tan);
             } else {
-                func_001BBDE8(pos, pos, tan);
+                vec3_sub_vu0_001BBDE8(pos, pos, tan);
             }
         }
     }
     out = e + 0x50;
     __asm__ volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(out), "r"(pos) : "$8", "memory");
-    func_001B77E8(a, *(f32 *)((u8 *)pos + 0xC));
+    cam_set_value_f14_001B77E8(a, *(f32 *)((u8 *)pos + 0xC));
     *(f32 *)(e + 0x6C) = 0.0f;
     *(f32 *)(s + 0x68) += *(f32 *)(s + 0x6C);
-    if (done || func_00338BD0(func_0033A1C8(*(f32 *)(s + 0x6C)), 0) == 0) {
-        func_001B6ED8(a, b, out);
+    if (done || dpcmp(fptodp(*(f32 *)(s + 0x6C)), 0) == 0) {
+        cam_set_position_001B6ED8(a, b, out);
     }
 }
 
-void func_001B6CE0(s32, s32, u8 *, u8 *, u8 *);
+void cam_eval_spline_static_001B6CE0(s32, s32, u8 *, u8 *, u8 *);
 
-void func_001B6BC8(s32 a, s32 b, s32 c, s32 d) {
+void cam_set_spline_static_001B6BC8(s32 a, s32 b, s32 c, s32 d) {
     u8 *p;
     u8 *q;
-    if (func_001B5CB0(a) == 0) return;
+    if (cam_request_check_001B5CB0(a) == 0) return;
     if (c == 0) return;
     b &= 1;
     p = D_00367640 + (a & 0xFF) * 0x1050 + b * 0x750;
@@ -802,21 +802,21 @@ void func_001B6BC8(s32 a, s32 b, s32 c, s32 d) {
     q[0x1C] = d;
     q[7] = 0;
     q[0] = 0;
-    c = func_001B5D68(a);
+    c = cam_get_active_request_001B5D68(a);
     if (c != a) return;
-    func_001B6CE0(c, b, p, q, q);
-    func_001B6310(c, b, 0, 0);
+    cam_eval_spline_static_001B6CE0(c, b, p, q, q);
+    cam_commit_channel_001B6310(c, b, 0, 0);
 }
 
 static inline void h1_001B6CE0(u128 *v, s32 *s, f32 x) {
-    ((void (*)(u128 *, s32 *, s32, s64))func_00316898)(v, s + 4, *s, func_0033A1C8(x));
+    ((void (*)(u128 *, s32 *, s32, s64))math_spline_eval_flag1_00316898)(v, s + 4, *s, fptodp(x));
 }
 
 static inline void h2_001B6CE0(u128 *v, s32 *s, f32 x) {
-    ((void (*)(u128 *, s32 *, s32, s64))func_003165D0)(v, s + 4, *s, func_0033A1C8(x));
+    ((void (*)(u128 *, s32 *, s32, s64))math_bezier_eval_flag1_003165D0)(v, s + 4, *s, fptodp(x));
 }
 
-void func_001B6CE0(s32 a, s32 b, u8 *p, u8 *q, u8 *r) {
+void cam_eval_spline_static_001B6CE0(s32 a, s32 b, u8 *p, u8 *q, u8 *r) {
     u128 v[1];
     u8 *out;
     s32 m;
@@ -833,37 +833,37 @@ void func_001B6CE0(s32 a, s32 b, u8 *p, u8 *q, u8 *r) {
     *(s32 *)(p + 0x6C) = 0;
 }
 
-void func_001B6D78(s32 a, s32 b, f32 x, f32 y, f32 z) {
+void cam_add_offset_001B6D78(s32 a, s32 b, f32 x, f32 y, f32 z) {
     u8 *p;
     u8 *q;
     
-    if (func_001B5CB0(a) == 0) return;
+    if (cam_request_check_001B5CB0(a) == 0) return;
     b &= 1;
     p = D_00367640 + (a & 0xFF) * 0x1050 + b * 0x750;
     q = p + (((a & 0xFF00) >> 8) * 0x130 + 0xC0);
     q[7] = 0;
     if (*(s8 *)q == 0) {
-        func_001BC208(p + 0x50, (u8 *)*(s32 *)(p + 0x8C), (s32)(q + 0x40), (s32)(q + 0x44), (s32)(q + 0x48));
+        vec3_to_spherical_001BC208(p + 0x50, (u8 *)*(s32 *)(p + 0x8C), (s32)(q + 0x40), (s32)(q + 0x44), (s32)(q + 0x48));
     }
     q[0] = 1;
     q[2] = 7;
     *(f32 *)(q + 0x40) += x;
     *(f32 *)(q + 0x44) += y;
     *(f32 *)(q + 0x48) += z;
-    if (func_001B5D68(a) != a) return;
+    if (cam_get_active_request_001B5D68(a) != a) return;
     *(f32 *)(p + 0x6C) = 0.0f;
     *(f32 *)(p + 0x60) = *(f32 *)(q + 0x40);
     *(f32 *)(p + 0x64) = *(f32 *)(q + 0x44);
     *(f32 *)(p + 0x68) = *(f32 *)(q + 0x48);
-    func_001B6310(a, b, 1, 0);
+    cam_commit_channel_001B6310(a, b, 1, 0);
 }
 
-void func_001B6ED8(s32 a, s32 b, void *v) {
+void cam_set_position_001B6ED8(s32 a, s32 b, void *v) {
     u8 *p;
     u8 *q;
     s32 r;
 
-    if (func_001B5CB0(a) == 0) return;
+    if (cam_request_check_001B5CB0(a) == 0) return;
     b &= 1;
     p = D_00367640 + (a & 0xFF) * 0x1050 + b * 0x750;
     q = p + (((a & 0xFF00) >> 8) * 0x130 + 0xC0);
@@ -871,20 +871,20 @@ void func_001B6ED8(s32 a, s32 b, void *v) {
     q[7] = 0;
     q[0] = 0;
     __asm__ volatile ("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r" (q + 0x30), "r" (v) : "$8", "memory");
-    r = func_001B5D68(a);
+    r = cam_get_active_request_001B5D68(a);
     if (r != a) return;
     *(s32 *)(p + 0x6C) = 0;
     __asm__ volatile ("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r" (p + 0x50), "r" (v) : "$8", "memory");
-    func_001B6310(r, b, 0, 0);
+    cam_commit_channel_001B6310(r, b, 0, 0);
 }
 
-void func_001B6FC8(s32 a, s32 b, s32 c, s32 d, void *v) {
+void cam_set_follow_actors_001B6FC8(s32 a, s32 b, s32 c, s32 d, void *v) {
     u8 *s21;
     u8 *s20;
     u8 *q;
     s32 r;
     
-    if (func_001B5CB0(a) == 0) return;
+    if (cam_request_check_001B5CB0(a) == 0) return;
     b &= 1;
     s21 = D_00367600 + (a & 0xFF) * 0x1050;
     s20 = s21 + (b * 0x750 + 0x40);
@@ -895,13 +895,13 @@ void func_001B6FC8(s32 a, s32 b, s32 c, s32 d, void *v) {
     q[7] = 0;
     q[0] = 0;
     __asm__ volatile ("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r" (q + 0x30), "r" (v) : "$8", "memory");
-    r = func_001B5D68(a);
+    r = cam_get_active_request_001B5D68(a);
     if (r != a) return;
-    func_001B7100(s21, s20, q);
-    func_001B6310(r, b, 0, 0);
+    cam_eval_follow_actors_001B7100(s21, s20, q);
+    cam_commit_channel_001B6310(r, b, 0, 0);
 }
 
-void func_001B7100(u8 *a, u8 *b, u8 *c) {
+void cam_eval_follow_actors_001B7100(u8 *a, u8 *b, u8 *c) {
     f32 acc[4];
     f32 t[3];
     s32 i;
@@ -916,7 +916,7 @@ void func_001B7100(u8 *a, u8 *b, u8 *c) {
     i--) acc[i] = 0;
     for (i = 0; i < 2; i++) {
         if (ids[i] != 0xFFFF) {
-            func_001508E8(ids[i], &t[0], &t[1], &t[2]);
+            atel_get_actor_position_001508E8(ids[i], &t[0], &t[1], &t[2]);
             n++;
             acc[0] += t[0];
             acc[1] += t[1];
@@ -934,11 +934,11 @@ void func_001B7100(u8 *a, u8 *b, u8 *c) {
     *(s32 *)(b + 0x6C) = 0;
 }
 
-void func_001B7280(s32 a, s32 b, f32 x0, f32 x1, f32 x2, f32 x3, f32 x4, f32 x5) {
+void cam_set_orbit_point_001B7280(s32 a, s32 b, f32 x0, f32 x1, f32 x2, f32 x3, f32 x4, f32 x5) {
     u8 *p;
     u8 *q;
     s32 r;
-    if (func_001B5CB0(a) == 0) return;
+    if (cam_request_check_001B5CB0(a) == 0) return;
     b &= 1;
     p = D_00367640 + (a & 0xFF) * 0x1050 + b * 0x750;
     q = p + (((a & 0xFF00) >> 8) * 0x130 + 0xC0);
@@ -951,15 +951,15 @@ void func_001B7280(s32 a, s32 b, f32 x0, f32 x1, f32 x2, f32 x3, f32 x4, f32 x5)
     *(f32 *)(q + 0x54) = x3;
     *(f32 *)(q + 0x58) = x5;
     q[7] = 0;
-    r = func_001B5D68(a);
+    r = cam_get_active_request_001B5D68(a);
     if (r != a) return;
-    func_001B73E8(p, q);
-    func_001B6310(r, b, 1, 0);
+    cam_eval_orbit_point_001B73E8(p, q);
+    cam_commit_channel_001B6310(r, b, 1, 0);
 }
 
-void func_001B73E8(u8 *p, u8 *q) {
+void cam_eval_orbit_point_001B73E8(u8 *p, u8 *q) {
     f32 t[2];
-    func_001BC208(q + 0x30, (u8 *)*(s32 *)(p + 0x8C), (s32)(p + 0x60), (s32)&t[0], (s32)&t[1]);
+    vec3_to_spherical_001BC208(q + 0x30, (u8 *)*(s32 *)(p + 0x8C), (s32)(p + 0x60), (s32)&t[0], (s32)&t[1]);
     *(f32 *)(p + 0x64) = *(f32 *)(q + 0x44);
     if (*(f32 *)(q + 0x54) != 0.0) {
         *(f32 *)(p + 0x64) += t[1] / *(f32 *)(q + 0x54);
@@ -971,10 +971,10 @@ void func_001B73E8(u8 *p, u8 *q) {
     *(s32 *)(p + 0x6C) = 0;
 }
 
-void func_001B74C0(s32 a, s32 b, s32 flag, f32 x0, f32 x1, f32 x2, f32 x3, f32 x4, f32 x5) {
+void cam_set_orbit_move_001B74C0(s32 a, s32 b, s32 flag, f32 x0, f32 x1, f32 x2, f32 x3, f32 x4, f32 x5) {
     u8 *p;
     u8 *q;
-    if (func_001B5CB0(a) == 0) return;
+    if (cam_request_check_001B5CB0(a) == 0) return;
     b &= 1;
     p = D_00367640 + (a & 0xFF) * 0x1050 + b * 0x750;
     q = p + (((a & 0xFF00) >> 8) * 0x130 + 0xC0);
@@ -987,25 +987,25 @@ void func_001B74C0(s32 a, s32 b, s32 flag, f32 x0, f32 x1, f32 x2, f32 x3, f32 x
     *(f32 *)(q + 0x48) = x4;
     *(f32 *)(q + 0x54) = x3;
     *(f32 *)(q + 0x58) = x5;
-    if (func_001B5D68(a) != a) return;
-    if (flag) func_001B7718(p, q);
-    else func_001B7648(p, q);
-    func_001B6310(a, b, 1, 0);
+    if (cam_get_active_request_001B5D68(a) != a) return;
+    if (flag) cam_eval_orbit_b_001B7718(p, q);
+    else cam_eval_orbit_a_001B7648(p, q);
+    cam_commit_channel_001B6310(a, b, 1, 0);
 }
 
-void func_001B7648(u8 *a, u8 *b) {
+void cam_eval_orbit_a_001B7648(u8 *a, u8 *b) {
     f32 t[4];
-    func_001BC208(b + 0x30, (u8 *)*(s32 *)(a + 0x8C), (s32)(a + 0x60), (s32)(a + 0x64), (s32)t);
+    vec3_to_spherical_001BC208(b + 0x30, (u8 *)*(s32 *)(a + 0x8C), (s32)(a + 0x60), (s32)(a + 0x64), (s32)t);
     if ((double)*(f32 *)(b + 0x54) != 0.0) *(f32 *)(a + 0x64) += t[0] / *(f32 *)(b + 0x54);
     *(f32 *)(a + 0x68) = *(f32 *)(b + 0x48);
     if ((double)*(f32 *)(b + 0x58) != 0.0) *(f32 *)(a + 0x68) += t[0] / *(f32 *)(b + 0x58);
     *(s32 *)(a + 0x6C) = 0;
 }
 
-void func_001B7718(u8 *a, u8 *b) {
+void cam_eval_orbit_b_001B7718(u8 *a, u8 *b) {
     f32 t[4];
     f32 h;
-    func_001BC208(b + 0x30, (u8 *)*(s32 *)(a + 0x8C), (s32)(a + 0x60), (s32)(a + 0x64), (s32)t);
+    vec3_to_spherical_001BC208(b + 0x30, (u8 *)*(s32 *)(a + 0x8C), (s32)(a + 0x60), (s32)(a + 0x64), (s32)t);
     if ((double)*(f32 *)(b + 0x54) != 0.0) *(f32 *)(a + 0x64) += t[0] / *(f32 *)(b + 0x54);
     h = *(f32 *)(b + 0x48);
     if ((double)*(f32 *)(b + 0x58) != 0.0) h += t[0] / *(f32 *)(b + 0x58);
@@ -1013,49 +1013,49 @@ void func_001B7718(u8 *a, u8 *b) {
     *(f32 *)(a + 0x68) = t[0] - h;
 }
 
-void func_001B77E8(s32 a, f32 v) {
+void cam_set_value_f14_001B77E8(s32 a, f32 v) {
     u8 *e;
     S1_001B77E8 *s;
     S2_001B77E8 *f;
-    if (func_001B5CB0(a)) { e = D_00367600 + (a & 0xFF) * 0x1050;
+    if (cam_request_check_001B5CB0(a)) { e = D_00367600 + (a & 0xFF) * 0x1050;
     s = (S1_001B77E8 *)(D_00367600 + 0x790 + (a & 0xFF) * 0x1050);
     f = &((S2_001B77E8 *)(e + 0xF38))[(a & 0xFF00) >> 8];
     s[(a & 0xFF00) >> 8].c7 = 0;
     f->f0 = v;
-    if (func_001B5D68(a) == a) { *(f32 *)(e + 0xF14) = v;
-    func_001B6310(a, 1, 0, 1);
+    if (cam_get_active_request_001B5D68(a) == a) { *(f32 *)(e + 0xF14) = v;
+    cam_commit_channel_001B6310(a, 1, 0, 1);
     } };
 }
 
-void func_001B78A8(s32 a, f32 v) {
+void cam_set_value_f20_001B78A8(s32 a, f32 v) {
     u8 *e;
     S1_001B77E8 *s;
     S2_001B77E8 *f;
-    if (func_001B5CB0(a)) { e = D_00367600 + (a & 0xFF) * 0x1050;
+    if (cam_request_check_001B5CB0(a)) { e = D_00367600 + (a & 0xFF) * 0x1050;
     s = (S1_001B77E8 *)(D_00367600 + 0x790 + (a & 0xFF) * 0x1050);
     f = &((S2_001B77E8 *)(e + 0xF38))[(a & 0xFF00) >> 8];
     s[(a & 0xFF00) >> 8].c7 = 0;
     f->f8 = v;
-    if (func_001B5D68(a) == a) { *(f32 *)(e + 0xF20) = v;
-    func_001B6310(a, 1, 0, 2);
+    if (cam_get_active_request_001B5D68(a) == a) { *(f32 *)(e + 0xF20) = v;
+    cam_commit_channel_001B6310(a, 1, 0, 2);
     } };
 }
 
-void func_001B7968(s32 a, s32 b) {
+void cam_set_flags_f2c_001B7968(s32 a, s32 b) {
     u8 *p;
     u8 *q;
-    if (func_001B5CB0(a)) { p = D_00367600 + (a & 0xFF) * 0x1050;
+    if (cam_request_check_001B5CB0(a)) { p = D_00367600 + (a & 0xFF) * 0x1050;
     *(s32 *)(p + 0xF28) = 1;
     q = p + (((a & 0xFF00) >> 8) * 0x30 + 0xF38);
     if (b < 0) b = *(s32 *)(q + 0x10) | 2;
     *(s32 *)(q + 0x10) = b;
-    if (func_001B5D68(a) == a) *(s32 *)(p + 0xF2C) = b;
+    if (cam_get_active_request_001B5D68(a) == a) *(s32 *)(p + 0xF2C) = b;
     };
 }
 
-void func_001B7A00(s32 a, s32 b, s32 c) {
+void cam_set_channel_param_f30_001B7A00(s32 a, s32 b, s32 c) {
     u8 *e;
-    if (func_001B5CB0(a) == 0) return;
+    if (cam_request_check_001B5CB0(a) == 0) return;
     e = D_00367600 + (a & 0xFF) * 0x1050;
     b &= 1;
     b <<= 2;
@@ -1065,7 +1065,7 @@ void func_001B7A00(s32 a, s32 b, s32 c) {
         p += b;
         *(s32 *)p = c;
     }
-    if (func_001B5D68(a) != a) return;
+    if (cam_get_active_request_001B5D68(a) != a) return;
     {
         u8 *p = e + 0xF30;
         p += b;
@@ -1073,10 +1073,10 @@ void func_001B7A00(s32 a, s32 b, s32 c) {
     }
 }
 
-void func_001B7AB0(s32 a0, s32 a1, s32 a2, s32 a3, f32 f) {
+void cam_set_path_weighted_001B7AB0(s32 a0, s32 a1, s32 a2, s32 a3, f32 f) {
     u8 *base;
     u8 *q;
-    if (func_001B5CB0(a0)) {
+    if (cam_request_check_001B5CB0(a0)) {
         a1 &= 1;
         base = D_00367640 + (a0 & 0xFF) * 0x1050 + a1 * 0x750;
         q = base + (((a0 & 0xFF00) >> 8) * 0x130 + 0xC0);
@@ -1086,10 +1086,10 @@ void func_001B7AB0(s32 a0, s32 a1, s32 a2, s32 a3, f32 f) {
         q[3] = ((u8 *)a3)[4] | a2;
         *(s32 *)(q + 8) = a3;
         *(f32 *)(q + 0x40) = f;
-        a3 = func_001B5D68(a0);
+        a3 = cam_get_active_request_001B5D68(a0);
         if (a3 == a0) {
-            func_001B7BD8(base, q);
-            func_001B6310(a3, a1, 1, 0);
+            cam_eval_path_weighted_001B7BD8(base, q);
+            cam_commit_channel_001B6310(a3, a1, 1, 0);
         }
     }
 }
@@ -1107,7 +1107,7 @@ typedef struct {
     u8 pad[0xC];
 } E_001B7BD8;
 
-void func_001B7BD8(u8 *a, u8 *q) {
+void cam_eval_path_weighted_001B7BD8(u8 *a, u8 *q) {
     s32 *hdr;
     E_001B7BD8 *e;
     s32 n;
@@ -1162,10 +1162,10 @@ void func_001B7BD8(u8 *a, u8 *q) {
     *(f32 *)(a + 0x6C) = s3 / sw;
 }
 
-void func_001B7F10(s32 a0, s32 a1, s32 a2, s32 a3, f32 f, f32 x, f32 z) {
+void cam_set_path_weighted_pos_001B7F10(s32 a0, s32 a1, s32 a2, s32 a3, f32 f, f32 x, f32 z) {
     u8 *base;
     u8 *q;
-    if (func_001B5CB0(a0)) {
+    if (cam_request_check_001B5CB0(a0)) {
         a1 &= 1;
         base = D_00367640 + (a0 & 0xFF) * 0x1050 + a1 * 0x750;
         q = base + (((a0 & 0xFF00) >> 8) * 0x130 + 0xC0);
@@ -1177,26 +1177,26 @@ void func_001B7F10(s32 a0, s32 a1, s32 a2, s32 a3, f32 f, f32 x, f32 z) {
         *(f32 *)(q + 0x30) = x;
         *(f32 *)(q + 0x38) = z;
         *(f32 *)(q + 0x50) = f;
-        a3 = func_001B5D68(a0);
+        a3 = cam_get_active_request_001B5D68(a0);
         if (a3 == a0) {
-            func_001B8070(base, q);
-            func_001B7BD8(base, q);
-            func_001B6310(a3, a1, 1, 0);
+            cam_eval_path_yaw_001B8070(base, q);
+            cam_eval_path_weighted_001B7BD8(base, q);
+            cam_commit_channel_001B6310(a3, a1, 1, 0);
         }
     }
 }
 
-void func_001B8070(u8 *a, u8 *b) {
-    func_001BC208(b + 0x30, *(u8 **)(a + 0x8C), (s32)(b + 0x40), 0, 0);
+void cam_eval_path_yaw_001B8070(u8 *a, u8 *b) {
+    vec3_to_spherical_001BC208(b + 0x30, *(u8 **)(a + 0x8C), (s32)(b + 0x40), 0, 0);
     *(f32 *)(b + 0x40) += *(f32 *)(b + 0x50);
 }
 
-void func_001B80B8(s32 a, s32 b, s32 c, f32 x0, f32 y0, f32 x1, f32 y1, f32 z) {
+void cam_add_clip_line_001B80B8(s32 a, s32 b, s32 c, f32 x0, f32 y0, f32 x1, f32 y1, f32 z) {
     u8 *e;
     u8 *q;
     u8 *s;
     f32 dx, dy;
-    if (func_001B5CB0(a) != 0) {
+    if (cam_request_check_001B5CB0(a) != 0) {
     b &= 1;
     e = D_00367640 + (a & 0xFF) * 0x1050 + b * 0x750;
     s = e + (((a & 0xFF00) >> 8) * 0x130 + 0xC0);
@@ -1218,11 +1218,11 @@ void func_001B80B8(s32 a, s32 b, s32 c, f32 x0, f32 y0, f32 x1, f32 y1, f32 z) {
     }
 }
 
-void func_001B81F8(s32 a, s32 b, s32 c, f32 x0, f32 y0, f32 z) {
+void cam_add_clip_circle_001B81F8(s32 a, s32 b, s32 c, f32 x0, f32 y0, f32 z) {
     u8 *e;
     u8 *q;
     u8 *s;
-    if (func_001B5CB0(a) != 0) {
+    if (cam_request_check_001B5CB0(a) != 0) {
     b &= 1;
     e = D_00367640 + (a & 0xFF) * 0x1050 + b * 0x750;
     s = e + (((a & 0xFF00) >> 8) * 0x130 + 0xC0);
@@ -1269,8 +1269,8 @@ typedef struct {
     u8 padEA0[0x1050 - 0xEA0];
 } V1B82E8Ent;
 
-void func_001B82E8(s32 a, s32 b, s32 c, s32 d, f32 f) {
-    if (func_001B5CB0(a)) {
+void cam_add_clip_mesh_001B82E8(s32 a, s32 b, s32 c, s32 d, f32 f) {
+    if (cam_request_check_001B5CB0(a)) {
         V1B82E8Voice *v = &((V1B82E8Ent *)D_00367640)[a & 0xFF].chan[b &= 1].voices[(a & 0xFF00) >> 8];
         if (v->count < 5) {
             V1B82E8Row *r = &v->rows[v->count];
@@ -1294,8 +1294,8 @@ typedef struct { u8 pad[0x104]; u8 v; u8 pad2[0x130 - 0x104 - 1]; } E_001B83E8;
 typedef struct { E_001B83E8 e[6]; u8 pad[0x750 - 6 * 0x130]; } S_001B83E8;
 typedef struct { S_001B83E8 s[2]; u8 pad2[0x1050 - 0xEA0]; } C_001B83E8;
 
-void func_001B83E8(s32 a, s32 b) {
-    if (func_001B5CB0(a)) {
+void cam_clear_clips_001B83E8(s32 a, s32 b) {
+    if (cam_request_check_001B5CB0(a)) {
         s32 h = a & 0xFF00;
         s32 x;
         b &= 1;
@@ -1309,17 +1309,17 @@ void func_001B83E8(s32 a, s32 b) {
 typedef struct { u8 pad[0xC5]; u8 v; u8 pad2[0x130 - 0xC5 - 1]; } E_001B8460;
 typedef struct { E_001B8460 e[6]; u8 pad[0x750 - 6 * 0x130]; } S_001B8460;
 typedef struct { S_001B8460 s[2]; u8 pad2[0x1050 - 0xEA0]; } C_001B8460;
-void func_001B8460(s32 a, s32 b, s32 c) {
-    if (func_001B5CB0(a)) {
+void cam_set_move_flag_001B8460(s32 a, s32 b, s32 c) {
+    if (cam_request_check_001B5CB0(a)) {
         E_001B8460 *e; b &= 1; e = ((C_001B8460 *)D_00367640)[a & 0xFF].s[b].e; e[(a & 0xFF00) >> 8].v = c & 1;
     }
 }
 
-extern f32 func_00255E50(s32, f32, f32, f32, f32 *, f32 *, f32 *, s32);
+extern f32 spline_refine_nearest_param_00255E50(s32, f32, f32, f32, f32 *, f32 *, f32 *, s32);
 
 typedef struct { s32 type; u8 pad[0x1C]; } Ent_001B84E8;
 typedef struct { s8 mode; u8 pad1[3]; u8 count; u8 pad2[3]; s32 h8; u8 pad3[0x11]; u8 dirty; u8 u1E; u8 pad4[5]; f32 y; u8 pad5[0x68]; Ent_001B84E8 ent[1]; } Ctx_001B84E8;
-s32 func_001B84E8(s32 unused, u8 *a, u8 *c) {
+s32 cam_apply_mesh_clip_001B84E8(s32 unused, u8 *a, u8 *c) {
     f32 h[4];
     s32 i;
     s32 n = 0;
@@ -1327,33 +1327,33 @@ s32 func_001B84E8(s32 unused, u8 *a, u8 *c) {
         s32 t = ((Ctx_001B84E8 *)c)->ent[i].type;
         if (t == 4 || t == 5) {
             s32 one = 1;
-            if (*(s8 *)c == one) func_001BC150(a + 0x50, *(s32 *)(a + 0x8C), *(f32 *)(a + 0x60), *(f32 *)(a + 0x64), *(f32 *)(a + 0x68));
+            if (*(s8 *)c == one) vec3_from_spherical_001BC150(a + 0x50, *(s32 *)(a + 0x8C), *(f32 *)(a + 0x60), *(f32 *)(a + 0x64), *(f32 *)(a + 0x68));
             c[0x1D] = 0;
             n++;
-            func_00256180(*(s32 *)(c + 8), *(f32 *)(a + 0x50), *(f32 *)(a + 0x54), *(f32 *)(a + 0x58), c[0x1E]);
-            *(f32 *)(c + 0x24) = func_00255E50(*(s32 *)(c + 8), *(f32 *)(a + 0x50), *(f32 *)(a + 0x54), *(f32 *)(a + 0x58), &h[0], &h[1], &h[2], t == 4 ? 0 : one);
+            spline_find_nearest_point_00256180(*(s32 *)(c + 8), *(f32 *)(a + 0x50), *(f32 *)(a + 0x54), *(f32 *)(a + 0x58), c[0x1E]);
+            *(f32 *)(c + 0x24) = spline_refine_nearest_param_00255E50(*(s32 *)(c + 8), *(f32 *)(a + 0x50), *(f32 *)(a + 0x54), *(f32 *)(a + 0x58), &h[0], &h[1], &h[2], t == 4 ? 0 : one);
         }
     }
     return n;
 }
 
-s32 func_001B8600(u8 *a, u8 *b, u8 *c, s32 d) {
-    if (d == 1) func_001BC150(a + 0x50, *(s32 *)(a + 0x8C), *(f32 *)(a + 0x60), *(f32 *)(a + 0x64), *(f32 *)(a + 0x68));
+s32 cam_apply_constraints_001B8600(u8 *a, u8 *b, u8 *c, s32 d) {
+    if (d == 1) vec3_from_spherical_001BC150(a + 0x50, *(s32 *)(a + 0x8C), *(f32 *)(a + 0x60), *(f32 *)(a + 0x64), *(f32 *)(a + 0x68));
     *(f32 *)(b + 0x30) = *(f32 *)(a + 0x50);
     *(f32 *)(b + 0x34) = *(f32 *)(a + 0x54);
     *(f32 *)(b + 0x38) = *(f32 *)(a + 0x58);
     if (c[0x1D]) { c[0x1D] = 0;
-    func_00256180(*(s32 *)(c + 8), *(f32 *)(a + 0x50), *(f32 *)(a + 0x54), *(f32 *)(a + 0x58), c[0x1E]);
-    } if (c[4] && !c[5]) { if (func_001B8700(a, c)) d = 0;
-    } if (((s32 (*)(double, s64))func_00338BD0)(*(f32 *)(b + 0x6C), 0)) { d = 0;
+    spline_find_nearest_point_00256180(*(s32 *)(c + 8), *(f32 *)(a + 0x50), *(f32 *)(a + 0x54), *(f32 *)(a + 0x58), c[0x1E]);
+    } if (c[4] && !c[5]) { if (cam_apply_plane_clips_001B8700(a, c)) d = 0;
+    } if (((s32 (*)(double, s64))dpcmp)(*(f32 *)(b + 0x6C), 0)) { d = 0;
     *(f32 *)(a + 0x54) += *(f32 *)(b + 0x6C);
     } return d;
 }
 
-extern s32 func_001BC760(f32, f32, f32, f32);
-extern f32 func_00255E50(s32, f32, f32, f32, f32 *, f32 *, f32 *, s32);
+extern s32 math_cross2d_sign_001BC760(f32, f32, f32, f32);
+extern f32 spline_refine_nearest_param_00255E50(s32, f32, f32, f32, f32 *, f32 *, f32 *, s32);
 
-s32 func_001B8700(u8 *p, u8 *s) {
+s32 cam_apply_plane_clips_001B8700(u8 *p, u8 *s) {
     f32 h[4];
     f32 v[4];
     s32 i;
@@ -1372,7 +1372,7 @@ s32 func_001B8700(u8 *p, u8 *s) {
             dx = *(f32 *)(p + 0x50) - h[0];
             if (*(u32 *)e == 0) {
                 d = sqrtf(dx * dx + dz * dz);
-                y = func_0032BB78(d * *(f32 *)(e + 0xC)) / *(f32 *)(e + 0xC);
+                y = atanf(d * *(f32 *)(e + 0xC)) / *(f32 *)(e + 0xC);
                 if (d != 0.0) {
                     h[0] = y * dx / d + h[0];
                     h[2] = y * dz / d + h[2];
@@ -1381,7 +1381,7 @@ s32 func_001B8700(u8 *p, u8 *s) {
                 h[0] = dx * *(f32 *)(e + 0xC) + h[0];
                 h[2] = dz * *(f32 *)(e + 0xC) + h[2];
             }
-            if (func_001BC760(*(f32 *)(e + 0x10), *(f32 *)(e + 0x14), dx, dz)) {
+            if (math_cross2d_sign_001BC760(*(f32 *)(e + 0x10), *(f32 *)(e + 0x14), dx, dz)) {
                 n++;
                 *(f32 *)(p + 0x50) = h[0];
                 *(f32 *)(p + 0x58) = h[2];
@@ -1393,13 +1393,13 @@ s32 func_001B8700(u8 *p, u8 *s) {
             d = *(f32 *)(e + 0x18) - y;
             if (d > 0.0) {
                 n++;
-                y = func_0032BB78(d * *(f32 *)(e + 0xC)) / *(f32 *)(e + 0xC);
+                y = atanf(d * *(f32 *)(e + 0xC)) / *(f32 *)(e + 0xC);
                 y = *(f32 *)(p + 0x54) = *(f32 *)(e + 0x18) - y;
             }
             d = y - *(f32 *)(e + 0x1C);
             if (d > 0.0) {
                 n++;
-                y = func_0032BB78(d * *(f32 *)(e + 0xC)) / *(f32 *)(e + 0xC);
+                y = atanf(d * *(f32 *)(e + 0xC)) / *(f32 *)(e + 0xC);
                 *(f32 *)(p + 0x54) = *(f32 *)(e + 0x1C) + y;
             }
             break;
@@ -1419,17 +1419,17 @@ s32 func_001B8700(u8 *p, u8 *s) {
             break;
         }
         case 4:
-            *(f32 *)(s + 0x24) = func_00255E50(*(s32 *)(s + 8), *(f32 *)(p + 0x50), *(f32 *)(p + 0x54), *(f32 *)(p + 0x58), &h[0], &h[1], &h[2], 0);
-            func_001BBDE8(v, p + 0x50, h);
-            func_001BC510(v, *(f32 *)(s + 0x20));
-            func_001BBDD0(p + 0x50, h, v);
+            *(f32 *)(s + 0x24) = spline_refine_nearest_param_00255E50(*(s32 *)(s + 8), *(f32 *)(p + 0x50), *(f32 *)(p + 0x54), *(f32 *)(p + 0x58), &h[0], &h[1], &h[2], 0);
+            vec3_sub_vu0_001BBDE8(v, p + 0x50, h);
+            vec4_scale_vu0_001BC510(v, *(f32 *)(s + 0x20));
+            vec3_add_vu0_001BBDD0(p + 0x50, h, v);
             n++;
             break;
         case 5:
-            *(f32 *)(s + 0x24) = func_00255E50(*(s32 *)(s + 8), *(f32 *)(p + 0x50), *(f32 *)(p + 0x54), *(f32 *)(p + 0x58), &h[0], &h[1], &h[2], 1);
-            func_001BBDE8(v, p + 0x50, h);
-            func_001BC510(v, *(f32 *)(s + 0x20));
-            func_001BBDD0(p + 0x50, h, v);
+            *(f32 *)(s + 0x24) = spline_refine_nearest_param_00255E50(*(s32 *)(s + 8), *(f32 *)(p + 0x50), *(f32 *)(p + 0x54), *(f32 *)(p + 0x58), &h[0], &h[1], &h[2], 1);
+            vec3_sub_vu0_001BBDE8(v, p + 0x50, h);
+            vec4_scale_vu0_001BC510(v, *(f32 *)(s + 0x20));
+            vec3_add_vu0_001BBDD0(p + 0x50, h, v);
             n++;
             break;
         }
@@ -1437,7 +1437,7 @@ s32 func_001B8700(u8 *p, u8 *s) {
     return n;
 }
 
-void func_001B8AD0(u8 *a, u8 *b, s8 *c) {
+void cam_start_tween_snapshot_001B8AD0(u8 *a, u8 *b, s8 *c) {
     s32 n = 0;
     s32 i;
     if (c[0] == 1) { if (!(((u8 *)c)[7] & 1)) { *(f32 *)(b + 0x80) = *(f32 *)(b + 0x60);
@@ -1446,11 +1446,11 @@ void func_001B8AD0(u8 *a, u8 *b, s8 *c) {
     n++;
     } if (!(((u8 *)c)[7] & 4)) { *(f32 *)(b + 0x88) = *(f32 *)(b + 0x68);
     n++;
-    } if (n) func_001BC150(b + 0x70, *(s32 *)(b + 0x8C), *(f32 *)(b + 0x60), *(f32 *)(b + 0x64), *(f32 *)(b + 0x68));
+    } if (n) vec3_from_spherical_001BC150(b + 0x70, *(s32 *)(b + 0x8C), *(f32 *)(b + 0x60), *(f32 *)(b + 0x64), *(f32 *)(b + 0x68));
     } else { f32 *p;
     for (i = 0, p = (f32 *)(b + 0x70); i < 3; i++, p++) { if (!((c[7] >> i) & 1)) { *p = p[-8];
     n++;
-    } } if (n) ((void (*)(u8 *, s32, u8 *, u8 *, u8 *))func_001BC208)(b + 0x50, *(s32 *)(b + 0x8C), b + 0x80, b + 0x84, b + 0x88);
+    } } if (n) ((void (*)(u8 *, s32, u8 *, u8 *, u8 *))vec3_to_spherical_001BC208)(b + 0x50, *(s32 *)(b + 0x8C), b + 0x80, b + 0x84, b + 0x88);
     } if (a) { if (!(((u8 *)c)[7] & 8)) *(f32 *)(a + 0xF18) = *(f32 *)(a + 0xF14);
     if (!(((u8 *)c)[7] & 0x10)) *(f32 *)(a + 0xF24) = *(f32 *)(a + 0xF20);
     };
@@ -1477,8 +1477,8 @@ typedef struct {
     S_001B8C10 q[2];
 } E_001B8C10;
 
-void func_001B8C10(s32 a, s32 b, s32 c, s32 d, s32 e) {
-    s32 r = func_001B5D68(a);
+void cam_start_tween_001B8C10(s32 a, s32 b, s32 c, s32 d, s32 e) {
+    s32 r = cam_get_active_request_001B5D68(a);
     u8 *ent;
     u8 *ch;
     u8 *s;
@@ -1507,7 +1507,7 @@ void func_001B8C10(s32 a, s32 b, s32 c, s32 d, s32 e) {
             ((C_001B8C10 *)ch)->q[i].xE = 0;
         }
     }
-    func_001B8AD0(ent, ch, (s8 *)s);
+    cam_start_tween_snapshot_001B8AD0(ent, ch, (s8 *)s);
     s[7] = 0;
 }
 
@@ -1532,8 +1532,8 @@ typedef struct {
     S_001B8D68 q[2];
 } E_001B8D68;
 
-void func_001B8D68(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
-    s32 r = func_001B5D68(a);
+void cam_start_tween_accel_001B8D68(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
+    s32 r = cam_get_active_request_001B5D68(a);
     u8 *ent;
     u8 *ch;
     u8 *s;
@@ -1570,13 +1570,13 @@ void func_001B8D68(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
             ((C_001B8D68 *)ch)->q[i].xA = f;
         }
     }
-    func_001B8AD0(ent, ch, (s8 *)s);
+    cam_start_tween_snapshot_001B8AD0(ent, ch, (s8 *)s);
     s[7] = 0;
 }
 
-void func_001B8F20(s32 a, s32 b, f32 x, f32 y, f32 z, f32 w) {
+void cam_set_move_vec70_001B8F20(s32 a, s32 b, f32 x, f32 y, f32 z, f32 w) {
     u8 *e, *q;
-    if (func_001B5CB0(a) != 0) {
+    if (cam_request_check_001B5CB0(a) != 0) {
         b &= 1;
         e = D_00367640 + (a & 0xFF) * 0x1050 + b * 0x750;
         q = e + (((a & 0xFF00) >> 8) * 0x130 + 0xC0);
@@ -1587,40 +1587,40 @@ void func_001B8F20(s32 a, s32 b, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_001B8FD8(s32 i, f32 x, f32 y, f32 z) {
+void cam_set_channel_vec90_001B8FD8(s32 i, f32 x, f32 y, f32 z) {
     u8 *b = (u8 *)D_0036A6F0 + ((i & 1) * 0x750 + 0x40);
     *(f32 *)(b + 0x90) = x;
     *(f32 *)(b + 0x94) = y;
     *(f32 *)(b + 0x98) = z;
 }
 
-void func_001B9008(s32 a, s32 b, f32 x, f32 y, f32 z) {
-    if (func_001B5D68(a) == a) func_001B8FD8(b, x, y, z);
+void cam_set_channel_vec90_if_active_001B9008(s32 a, s32 b, f32 x, f32 y, f32 z) {
+    if (cam_get_active_request_001B5D68(a) == a) cam_set_channel_vec90_001B8FD8(b, x, y, z);
 }
 
-void func_001B9090(s32 a, s32 b, f32 x, f32 y, f32 z) {
-    s32 r = func_001B5D68(a);
+void cam_set_max_distance_rel_001B9090(s32 a, s32 b, f32 x, f32 y, f32 z) {
+    s32 r = cam_get_active_request_001B5D68(a);
     u8 *p;
     if (r == a) { b &= 1;
     p = D_00367640 + (u8)r * 0x1050 + b * 0x750;
     p[3] = 1;
     *(f32 *)(p + 8) = y;
     *(f32 *)(p + 0xC) = z;
-    func_001BBC30(x, p + 0x40, p + 0x20, *(s32 *)(p + 0x8C));
+    vec3_set_distance_from_001BBC30(x, p + 0x40, p + 0x20, *(s32 *)(p + 0x8C));
     };
 }
 
-void func_001B9150(u8 *a) {
+void cam_apply_follow_lag_001B9150(u8 *a) {
     s32 buf[4];
-    func_001BBC30(*(f32 *)(a + 0xC), (u8 *)buf, a + 0x50, (s32)(a + 0x20));
-    func_001BBDD0(a + 0x40, a + 0x40, buf);
-    if (*(f32 *)(a + 8) < func_001BBCD0(a + 0x40)) { func_001BBC08((s32)(a + 0x40), (u128 *)(a + 0x40));
-    func_001BC510(a + 0x40, *(f32 *)(a + 8));
-    } func_001BBDD0(a + 0x50, a + 0x20, a + 0x40);
+    vec3_set_distance_from_001BBC30(*(f32 *)(a + 0xC), (u8 *)buf, a + 0x50, (s32)(a + 0x20));
+    vec3_add_vu0_001BBDD0(a + 0x40, a + 0x40, buf);
+    if (*(f32 *)(a + 8) < vec3_length_vu0_001BBCD0(a + 0x40)) { vec3_normalize_vu0_001BBC08((s32)(a + 0x40), (u128 *)(a + 0x40));
+    vec4_scale_vu0_001BC510(a + 0x40, *(f32 *)(a + 8));
+    } vec3_add_vu0_001BBDD0(a + 0x50, a + 0x20, a + 0x40);
 }
 
-void func_001B91F8(s32 a, s32 b) {
-    s32 r = func_001B5D68(a);
+void cam_clear_follow_lag_001B91F8(s32 a, s32 b) {
+    s32 r = cam_get_active_request_001B5D68(a);
     if (r == a) {
         u8 *p;
         b &= 1;
@@ -1632,15 +1632,15 @@ void func_001B91F8(s32 a, s32 b) {
     }
 }
 
-void func_001B9268(f32 x, f32 y, f32 z) {
-    u8 *p = D_00367600 + (u8)func_001B5D68(D_00367171) * 0x1050;
+void cam_set_controller_vec30_001B9268(f32 x, f32 y, f32 z) {
+    u8 *p = D_00367600 + (u8)cam_get_active_request_001B5D68(D_00367171) * 0x1050;
     *(f32 *)(p + 0x30) = x;
     *(f32 *)(p + 0x34) = y;
     *(f32 *)(p + 0x38) = z;
 }
 
-void func_001B92D0(s32 a, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5) {
-    s32 r = func_001B5D68(a);
+void cam_set_bounds_override_001B92D0(s32 a, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5) {
+    s32 r = cam_get_active_request_001B5D68(a);
     if (r == a) { u8 *p = D_00367600 + (u8)r * 0x1050;
     p[0xF0A] = 1;
     *(f32 *)(p + 0x20) = f3;
@@ -1652,12 +1652,12 @@ void func_001B92D0(s32 a, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5) {
     };
 }
 
-void func_001B9378(s32 a) {
-    s32 r = func_001B5D68(a);
+void cam_clear_bounds_override_001B9378(s32 a) {
+    s32 r = cam_get_active_request_001B5D68(a);
     if (r == a) D_00367600[(r & 0xFF) * 0x1050 + 0xF0A] = 0;
 }
 
-s32 func_001B93C0(s32 a0, s32 a1) {
+s32 cam_get_busy_flags_001B93C0(s32 a0, s32 a1) {
     u8 a = a0;
     s32 b = a1 & 1;
     u8 *base = D_00367600 + a * 0x1050;
@@ -1665,7 +1665,7 @@ s32 func_001B93C0(s32 a0, s32 a1) {
     u8 *q;
     s32 r = 0;
     s32 i;
-    q = p + (func_001B5C10(a) * 0x130 + 0xC0);
+    q = p + (cam_find_top_request_slot_001B5C10(a) * 0x130 + 0xC0);
     if (b == 1) {
         for (i = 0; i < 2; i++) {
             if (*(s16 *)(base + (s32)(i << 4) + 0x1034) != 0) {
@@ -1689,14 +1689,14 @@ s32 func_001B93C0(s32 a0, s32 a1) {
     return r;
 }
 
-s32 func_001B94E0(s32 a, s32 b) {
+s32 cam_cancel_tweens_001B94E0(s32 a, s32 b) {
     u8 *g;
     u8 *e;
     s16 *q;
     s32 i;
     s32 f;
     u8 *r;
-    if (func_001B5D68(a) == a) {
+    if (cam_get_active_request_001B5D68(a) == a) {
         f = b & 8;
         b &= 1;
         g = D_00367600 + (a & 0xFF) * 0x1050;
@@ -1713,46 +1713,46 @@ s32 func_001B94E0(s32 a, s32 b) {
             *(s16 *)(r + i * 16) = 0;
         }
         if (f == 0) {
-            func_001B6ED8(a, b, e + 0x50);
+            cam_set_position_001B6ED8(a, b, e + 0x50);
             if (b == 1) {
-                func_001B78A8(a, *(f32 *)(g + 0xF20));
-                func_001B77E8(a, *(f32 *)(g + 0xF14));
+                cam_set_value_f20_001B78A8(a, *(f32 *)(g + 0xF20));
+                cam_set_value_f14_001B77E8(a, *(f32 *)(g + 0xF14));
             }
         }
     }
     return 0;
 }
 
-void *func_001B95F8(void) {
+void *cam_get_world_screen_matrix_ptr_001B95F8(void) {
     return &D_00367060;
 }
 
-void func_001B9608(s32 arg0) {
-    func_00320498(arg0, D_00367060);
+void cam_copy_matrix_367060_001B9608(s32 arg0) {
+    sceVu0CopyMatrix(arg0, D_00367060);
 }
 
-void func_001B9618(s32 a, s32 b, f32 *x, f32 *y, f32 *z) {
+void cam_get_channel_vec20_001B9618(s32 a, s32 b, f32 *x, f32 *y, f32 *z) {
     u8 *p = D_00367640 + (a & 0xFF) * 0x1050 + (b & 1) * 0x750;
     if (x) *x = *(f32 *)(p + 0x20);
     if (y) *y = *(f32 *)(p + 0x24);
     if (z) *z = *(f32 *)(p + 0x28);
 }
 
-void func_001B9678(s32 a, s32 b, f32 *x, f32 *y, f32 *z) {
+void cam_get_channel_vec10_001B9678(s32 a, s32 b, f32 *x, f32 *y, f32 *z) {
     u8 *p = D_00367640 + (a & 0xFF) * 0x1050 + (b & 1) * 0x750;
     if (x) *x = *(f32 *)(p + 0x10);
     if (y) *y = *(f32 *)(p + 0x14);
     if (z) *z = *(f32 *)(p + 0x18);
 }
 
-f32 func_001B96D8(void) {
+f32 cam_get_yaw_001B96D8(void) {
     f32 v;
     u8 *p = (u8 *)D_0036A6F0;
-    func_001BC208(p + 0x60, p + 0x7B0, (s32)&v, 0, 0);
+    vec3_to_spherical_001BC208(p + 0x60, p + 0x7B0, (s32)&v, 0, 0);
     return v;
 }
 
-void func_001B9710(s32 i, f32 *o) {
+void cam_get_channel_pos_001B9710(s32 i, f32 *o) {
     u8 *p = (u8 *)D_0036A6F0 + ((i & 1) * 0x750 + 0x40);
     if (o) { o[0] = *(f32 *)(p + 0x20);
     o[1] = *(f32 *)(p + 0x24);
@@ -1760,18 +1760,18 @@ void func_001B9710(s32 i, f32 *o) {
     };
 }
 
-f32 func_001B9750(void) {
+f32 cam_get_f10_001B9750(void) {
     return *(f32 *)(D_0036A6F0 + 0xF10);
 }
 
-f32 func_001B9760(void) {
+f32 cam_get_f1c_001B9760(void) {
     return *(f32 *)(D_0036A6F0 + 0xF1C);
 }
 
-s32 func_001B9770(s32 a) {
+s32 cam_get_current_move_value_001B9770(s32 a) {
     s32 k = a & 1;
     u8 *p = D_00367600 + ((u8 *)D_003675F0)[0xC1] * 0x1050;
-    s32 n = func_001B5C10(((u8 *)D_003675F0)[0xC1]);
+    s32 n = cam_find_top_request_slot_001B5C10(((u8 *)D_003675F0)[0xC1]);
     u8 *q = p + (k * 0x750 + 0x40);
     return *(s32 *)(q + n * 0x130 + 0xC8);
 }
@@ -1780,12 +1780,12 @@ extern s32 D_003670A0;
 extern f32 D_00518640;
 extern u8 D_00518650[];
 
-void func_001B97E0(s32 flag, s32 m1, s32 m2, s32 v1, s32 v2, f32 z) {
+void cam_set_external_matrices_001B97E0(s32 flag, s32 m1, s32 m2, s32 v1, s32 v2, f32 z) {
     D_003670A0 = flag & 1;
     if (flag & 1) {
         u8 *d;
-        func_00320498((s32)D_00367020, (void *)m1);
-        func_00320498((s32)D_00367060, (void *)m2);
+        sceVu0CopyMatrix((s32)D_00367020, (void *)m1);
+        sceVu0CopyMatrix((s32)D_00367060, (void *)m2);
         d = D_00518650;
         __asm__ volatile ("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r" (d), "r" (v1) : "$8", "memory");
         d += 0x10;
@@ -1794,16 +1794,16 @@ void func_001B97E0(s32 flag, s32 m1, s32 m2, s32 v1, s32 v2, f32 z) {
     }
 }
 
-void func_001B9878(s32 a, s32 b) {
-    if (func_001B5D68(a) == a) func_00121D30(b);
+void cam_call_121D30_if_active_001B9878(s32 a, s32 b) {
+    if (cam_get_active_request_001B5D68(a) == a) screen_effect_start_type1_00121D30(b);
 }
 
-void func_001B98C0(s32 arg0, s32 arg1, s32 arg2) {
+void cam_get_view_angles_001B98C0(s32 arg0, s32 arg1, s32 arg2) {
     u8 *p = (u8 *)D_0036A6F0;
-    func_001BC208(p + 0x60, p + 0x7B0, arg0, arg1, arg2);
+    vec3_to_spherical_001BC208(p + 0x60, p + 0x7B0, arg0, arg1, arg2);
 }
 
-void func_001B98E0(f32 *p) {
+void vec4_set_down_plane_001B98E0(f32 *p) {
     if (p) {
         p[1] = -1.0f; p[3] = 1.0f; p[2] = 0.0f; p[0] = 0.0f;
     }
@@ -1811,10 +1811,10 @@ void func_001B98E0(f32 *p) {
 
 extern u8 D_00481968[];
 
-s32 func_001B9910(s32 a, s32 b) {
+s32 cam_reset_001B9910(s32 a, s32 b) {
     s32 r;
-    func_0033ED50(D_00481968, b, func_001B5D68(a), a, func_001B93C0(a, b));
-    r = func_001B5D68(a);
+    printf(D_00481968, b, cam_get_active_request_001B5D68(a), a, cam_get_busy_flags_001B93C0(a, b));
+    r = cam_get_active_request_001B5D68(a);
     if (r == a) {
         u8 *g = D_00367600 + (r & 0xFF) * 0x1050;
         u8 *p = g + (b * 0x750 + 0x40);
@@ -1838,7 +1838,7 @@ extern f32 D_00518670;
 extern u8 D_00518680[];
 extern u8 D_00518690[];
 extern u8 D_005186A0[];
-void func_001B9A30(void) {
+void cam_globals_reset_001B9A30(void) {
     D_0036A700 = 0; D_0036A6F4 = 0; D_0036A6F8 = 1024.0f; D_00518670 = 0;
     __asm__ volatile("sq $0,0x0(%0)" : : "r"(D_00518690) : "memory");__asm__ volatile("sq $0,0x0(%0)" : : "r"(D_00518680) : "memory");__asm__ volatile("sq $0,0x0(%0)" : : "r"(D_005186A0) : "memory");((f32 *)D_005186A0)[1] = -1.0f;
 }
@@ -1848,7 +1848,7 @@ extern u8 D_00518680[];
 extern f32 D_0036A6F8;
 extern f32 D_00518670;
 
-void func_001B9A90(u8 *a, u8 *b, f32 c, f32 d) {
+void cam_override_begin_001B9A90(u8 *a, u8 *b, f32 c, f32 d) {
     D_0036A6F4 = 1;
     if (a) {
         __asm__ volatile("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r"(D_00518690), "r"(a) : "$8", "memory");
@@ -1860,7 +1860,7 @@ void func_001B9A90(u8 *a, u8 *b, f32 c, f32 d) {
     D_00518670 = d;
 }
 
-void func_001B9AD8(void) {
+void cam_override_end_001B9AD8(void) {
     D_0036A6F4 = 0;
 }
 
@@ -1869,14 +1869,14 @@ extern u8 D_00518680[];
 extern u8 D_00518690[];
 extern u8 D_005186A0[];
 extern s32 D_003670A0;
-void func_001BC568(u8 *, u8 *, u8 *, u8 *, f32);
-void func_001BC6D0(u8 *, u8 *, u8 *);
+void mat4_make_lookat_roll_001BC568(u8 *, u8 *, u8 *, u8 *, f32);
+void cam_vu0_combine_vectors_001BC6D0(u8 *, u8 *, u8 *);
 
 typedef struct { u8 pad0[0xA0]; f32 t[2][4]; u8 xC0; u8 xC1; u8 mode[2]; u8 padC4[0xC]; s32 xD0; s32 xD4; s32 xD8; } E_001B9AE8;
 typedef struct { u8 pad[0xF28]; s32 xF28; s32 xF2C; s32 xF30; s32 xF34; } P_001B9AE8;
-void func_001BB110(E_001BB110 *, f32 *, f32);
+void cam_eval_shake_001BB110(E_001BB110 *, f32 *, f32);
 
-s32 func_001B9AE8(s32 a, s32 b) {
+s32 cam_build_view_001B9AE8(s32 a, s32 b) {
     u8 *e;
     s32 i;
     s32 j;
@@ -1893,7 +1893,7 @@ s32 func_001B9AE8(s32 a, s32 b) {
     if (e[0xC0] != 0) {
     n = e[0xC1];
     half = 0.5f;
-    func_001B5C10(n);
+    cam_find_top_request_slot_001B5C10(n);
     D_003675F0 = (s32)e;
     D_0036A6F0 = (s32)(D_00367600 + n * 0x1050);
 
@@ -1919,7 +1919,7 @@ s32 func_001B9AE8(s32 a, s32 b) {
         }
         if (D_0036A700 == 0) {
             for (j = 0; j < 4; j++) {
-                func_001B58C8(0, &((f32 *)(e + ((i << 4) + 0x40)))[j], (s16 *)(e + ((i << 6) + 0xDC) + j * 16), ((E_001B9AE8 *)e)->t[i][j]);
+                cam_interp_value_001B58C8(0, &((f32 *)(e + ((i << 4) + 0x40)))[j], (s16 *)(e + ((i << 6) + 0xDC) + j * 16), ((E_001B9AE8 *)e)->t[i][j]);
             }
         }
         if (((E_001B9AE8 *)e)->mode[i] == 3) {
@@ -1934,7 +1934,7 @@ s32 func_001B9AE8(s32 a, s32 b) {
                 if (e[0x16C + j * 0x24] != 0) {
                     u8 *p = e + 0x16C + j * 0x24;
                     f32 *q = (f32 *)(e + 0x30) + j;
-                    func_001BB110((E_001BB110 *)p, q, q[0x4B]);
+                    cam_eval_shake_001BB110((E_001BB110 *)p, q, q[0x4B]);
                     q[0x4B] += q[0x4D];
                 }
             }
@@ -1957,25 +1957,25 @@ s32 func_001B9AE8(s32 a, s32 b) {
 
     if (D_0036A6F4 != 0) {
         if (D_0036A700 != 0) {
-            func_001BC6D0(D_005186F0, e, e + 0x10);
-            func_001BC568(D_005186B0, D_00518680, D_00518690, D_005186A0, D_00518670);
+            cam_vu0_combine_vectors_001BC6D0(D_005186F0, e, e + 0x10);
+            mat4_make_lookat_roll_001BC568(D_005186B0, D_00518680, D_00518690, D_005186A0, D_00518670);
         } else {
-            func_001BC6D0(D_00367020, e, e + 0x10);
-            func_001BC568(D_00367060, D_00518680, D_00518690, D_005186A0, D_00518670);
+            cam_vu0_combine_vectors_001BC6D0(D_00367020, e, e + 0x10);
+            mat4_make_lookat_roll_001BC568(D_00367060, D_00518680, D_00518690, D_005186A0, D_00518670);
         }
     } else if (D_003670A0 == 0) {
         if (D_0036A700 != 0) {
             u8 *p;
             __asm__ volatile ("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r" (v), "r" (e + 0x10) : "$8", "memory");
             *(f32 *)(v + 0xC) = *(f32 *)((u8 *)D_0036A6F0 + 0xF1C);
-            func_001BC6D0(D_005186F0, e, v);
+            cam_vu0_combine_vectors_001BC6D0(D_005186F0, e, v);
             p = (u8 *)D_0036A6F0;
-            func_001BC568(D_005186B0, p + 0x7E0, p + 0x90, p, *(f32 *)(p + 0xF14));
+            mat4_make_lookat_roll_001BC568(D_005186B0, p + 0x7E0, p + 0x90, p, *(f32 *)(p + 0xF14));
         } else {
             u8 *p;
-            func_001BC6D0(D_00367020, e, e + 0x10);
+            cam_vu0_combine_vectors_001BC6D0(D_00367020, e, e + 0x10);
             p = (u8 *)D_0036A6F0;
-            func_001BC568(D_00367060, p + 0x7A0, p + 0x50, p, *(f32 *)(p + 0xF10));
+            mat4_make_lookat_roll_001BC568(D_00367060, p + 0x7A0, p + 0x50, p, *(f32 *)(p + 0xF10));
         }
     }
 
@@ -1989,9 +1989,9 @@ s32 func_001B9AE8(s32 a, s32 b) {
                 g2->xD0 = p2->xF2C;
                 g2->xD4 = p2->xF30;
                 g2->xD8 = p2->xF34;
-                ((s32 (*)(s32, s32))func_00121F70)(0, g2->xD4); }
-                ((s32 (*)(s32, s32))func_00121F70)(1, ((E_001B9AE8 *)D_003675F0)->xD8);
-                func_00121F30(((E_001B9AE8 *)D_003675F0)->xD0);
+                ((s32 (*)(s32, s32))screen_blur_set_value_00121F70)(0, g2->xD4); }
+                ((s32 (*)(s32, s32))screen_blur_set_value_00121F70)(1, ((E_001B9AE8 *)D_003675F0)->xD8);
+                screen_blur_set_enabled_00121F30(((E_001B9AE8 *)D_003675F0)->xD0);
             }
         }
     }
@@ -2000,35 +2000,35 @@ s32 func_001B9AE8(s32 a, s32 b) {
     return -1;
 }
 
-s32 func_001BA050(s32 arg0) {
+s32 cam_set_global_36A700_001BA050(s32 arg0) {
     s32 old = D_0036A700;
     D_0036A700 = arg0;
     return old;
 }
 
-s32 func_001BA060(void) {
+s32 cam_update_all_001BA060(void) {
     s32 i = 0;
-    func_001B5010();
-    while (!func_001B9AE8(i, 0)) i++;
+    cam_system_update_001B5010();
+    while (!cam_build_view_001B9AE8(i, 0)) i++;
     return i;
 }
 
-void func_001BA0A8(u32 arg0, s32 arg1, s32 arg2) {
+void cam_view_set_enable_and_controller_001BA0A8(u32 arg0, s32 arg1, s32 arg2) {
     if (arg0 < 3) { u8 *p = D_003670B0 + arg0 * 0x1C0;
     p[0xC0] = arg1;
     p[0xC1] = arg2;
     };
 }
 
-void func_001BA0D8(u32 arg0, s32 arg1) {
+void cam_view_set_enable_001BA0D8(u32 arg0, s32 arg1) {
     if (arg0 < 3) D_003670B0[arg0 * 0x1C0 + 0xC0] = arg1;
 }
 
-void func_001BA100(u32 arg0, s32 arg1) {
+void cam_view_set_controller_001BA100(u32 arg0, s32 arg1) {
     if (arg0 < 3) D_003670B0[arg0 * 0x1C0 + 0xC1] = arg1;
 }
 
-void func_001BA128(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
+void cam_view_set_viewport_001BA128(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     if ((u32)a < 3) {
         u8 *p = D_003670B0 + a * 0x1C0;
         u8 *s;
@@ -2044,7 +2044,7 @@ void func_001BA128(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g) {
     }
 }
 
-void func_001BA190(s32 a, s32 b, s32 c, s32 d, s32 e) {
+void cam_view_set_rect2_001BA190(s32 a, s32 b, s32 c, s32 d, s32 e) {
     if ((u32)a < 3) {
         u8 *p = D_003670B0 + a * 0x1C0;
         u8 *s;
@@ -2060,7 +2060,7 @@ void func_001BA190(s32 a, s32 b, s32 c, s32 d, s32 e) {
 }
 __asm__(".balign 8");
 
-s32 func_001BA1F8(s32 *a, s32 *b, s32 *c, s32 *d) {
+s32 cam_view_get_viewport_001BA1F8(s32 *a, s32 *b, s32 *c, s32 *d) {
     if (a) *a = *(f32 *)(D_003675F0 + 0x40);
     if (b) *b = *(f32 *)(D_003675F0 + 0x44);
     if (c) *c = *(f32 *)(D_003675F0 + 0x48);
@@ -2068,7 +2068,7 @@ s32 func_001BA1F8(s32 *a, s32 *b, s32 *c, s32 *d) {
     return *(s32 *)(D_003675F0 + 0xC4);
 }
 
-void func_001BA258(s32 *a, s32 *b, s32 *c, s32 *d) {
+void cam_view_get_rect2_001BA258(s32 *a, s32 *b, s32 *c, s32 *d) {
     if (a) *a = *(f32 *)(D_003675F0 + 0x50);
     if (b) *b = *(f32 *)(D_003675F0 + 0x54);
     if (c) *c = *(f32 *)(D_003675F0 + 0x58);
@@ -2080,7 +2080,7 @@ typedef struct { En_001BA2C0 e[4]; } Sub_001BA2C0;
 typedef struct { u8 pad[0x40]; f32 a[2][4]; u8 pad1[0x20]; f32 b[2][4]; u8 pad2[0x3C]; Sub_001BA2C0 sub[2]; u8 pad3[0x1C0 - 0x15C]; } C_001BA2C0;
 static inline void cl_001BA2C0(En_001BA2C0 *e) { e->a = 0; e->c = 0; e->e = 0; }
 static inline void cl2_001BA2C0(En_001BA2C0 *e, f32 *d, f32 *s) { e->a = 0; *d = *s; e->c = 0; e->e = 0; }
-void func_001BA2C0(s32 a, s32 b) {
+void cam_view_reset_tween_001BA2C0(s32 a, s32 b) {
     if ((u32)a < 3) {
         C_001BA2C0 *p = &((C_001BA2C0 *)D_003670B0)[a];
         s32 i;
@@ -2099,7 +2099,7 @@ typedef struct { s16 v; u8 pad[0xE]; } Ent_001BA338;
 typedef struct { u8 pad[0xC]; Ent_001BA338 e[4]; u8 pad2[0x40 - 0x4C + 0x40]; } Sub_001BA338;
 typedef struct { u8 pad[0xDC]; u8 sub[0x80]; u8 pad2[0x1C0 - 0xDC - 0x80]; } Chr_001BA338;
 
-s32 func_001BA338(s32 a, s32 b) {
+s32 cam_view_count_tweens_001BA338(s32 a, s32 b) {
     s32 n = 0;
     s32 i;
     if ((u32)a < 3) {
@@ -2119,7 +2119,7 @@ s32 func_001BA338(s32 a, s32 b) {
 
 typedef struct { s16 a; u8 pad[0xA]; s16 c; s16 e; } Ent_001BA398;
 
-void func_001BA398(s32 a, s32 b, s32 c, s32 d) {
+void cam_view_tween_to_001BA398(s32 a, s32 b, s32 c, s32 d) {
     if ((u32)a < 3) {
 u8 *p;
 s32 k;
@@ -2150,7 +2150,7 @@ typedef struct {
     s16 xE;
 } E_001BA410;
 
-void func_001BA410(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void cam_view_tween_accel_001BA410(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if ((u32)arg0 < 3) {
         u8 *p = D_003670B0 + arg0 * 0x1C0;
         E_001BA410 *e;
@@ -2171,33 +2171,33 @@ void func_001BA410(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-void func_001BA4A0(f32 arg0, f32 arg1) {
+void cam_view_set_offset_001BA4A0(f32 arg0, f32 arg1) {
     u8 *p = (u8 *)D_003675F0;
     *(f32 *)(p + 0x30) = arg0;
     *(f32 *)(p + 0x34) = arg1;
 }
 
-void func_001BA4B8(s32 a, f32 x, f32 y) {
-    if (func_001B5D68(a) == a) func_001BA4A0(x, y);
+void cam_view_set_offset_if_active_001BA4B8(s32 a, f32 x, f32 y) {
+    if (cam_get_active_request_001B5D68(a) == a) cam_view_set_offset_001BA4A0(x, y);
 }
 
-void *func_001BA518(void) {
+void *cam_get_world_view_matrix_ptr_001BA518(void) {
     return &D_00367020;
 }
 
-void func_001BA528(s32 arg0) {
-    func_00320498(arg0, D_00367020);
+void cam_copy_view_matrix_001BA528(s32 arg0) {
+    sceVu0CopyMatrix(arg0, D_00367020);
 }
 
-void *func_001BA538(void) {
+void *cam_get_matrix_5186B0_001BA538(void) {
     return &D_005186B0;
 }
 
-void *func_001BA548(void) {
+void *cam_get_matrix_5186F0_001BA548(void) {
     return &D_005186F0;
 }
 
-void func_001BA558(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i) {
+void cam_view_set_projection_001BA558(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i) {
     if (arg0 < 3) {
         f32 *p = (f32 *)(D_003670B0 + arg0 * 0x1C0);
         p[6] = (i * h * (-f + g)) / (-h + i);
@@ -2214,18 +2214,18 @@ void func_001BA558(s32 arg0, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f3
     }
 }
 
-f32 func_001BA5F0(s32 arg0) {
+f32 cam_view_get_f1c_001BA5F0(s32 arg0) {
     f32 r = 0.0f;
     if (arg0 < 3) { u8 *p = D_003670B0 + arg0 * 0x1C0;
     r = *(f32 *)(p + 0x1C);
     } return r;
 }
 
-void func_001BA620(u32 a, s32 b, s32 c) {
+void cam_view_set_byte_001BA620(u32 a, s32 b, s32 c) {
     if (a < 3) ((T_003670B0 *)D_003670B0)->a[a * 0x1C0 + b] = c;
 }
 
-void func_001BA650(void) {
+void cam_views_reset_ids_001BA650(void) {
     s32 i;
     s32 m = -1;
     u8 *p = D_003670B0;
@@ -2237,7 +2237,7 @@ void func_001BA650(void) {
     };
 }
 
-void func_001BA690(void) {
+void cam_views_reset_and_121F30_001BA690(void) {
     s32 i;
     s32 m = -1;
     u8 *p = D_003670B0;
@@ -2246,19 +2246,19 @@ void func_001BA690(void) {
     i >= 0;
     i--) { *(s32 *)p = m;
     p -= 0x1C0;
-    } func_00121F30(0);
+    } screen_blur_set_enabled_00121F30(0);
 }
 
-s32 func_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h);
+s32 cam_eval_advanced_move_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h);
 
-void func_001BA6D0(s32 id, s32 b, s32 a, s32 mode, s32 c0, s32 c1, f32 fa, f32 fb, f32 fc, f32 fd) {
+void cam_set_advanced_move_001BA6D0(s32 id, s32 b, s32 a, s32 mode, s32 c0, s32 c1, f32 fa, f32 fb, f32 fc, f32 fd) {
     u8 *e;
     u8 *o;
     u8 *s;
     u8 *h;
     s32 n;
     s32 off;
-    if (func_001B5CB0(id) != 0) {
+    if (cam_request_check_001B5CB0(id) != 0) {
         n = (id & 0xFF00) >> 8;
         b &= 1;
         e = D_00367640 + (id & 0xFF) * 0x1050 + b * 0x750;
@@ -2290,8 +2290,8 @@ void func_001BA6D0(s32 id, s32 b, s32 a, s32 mode, s32 c0, s32 c1, f32 fa, f32 f
         *(s16 *)(s + 0x10) = c0;
         *(s16 *)(s + 0x12) = c1;
         if ((((u32)id >> 16) & 0xF) == 5) {
-            *(s32 *)(s + 0x14) = func_001C95E0(a, c0, 1, 1);
-            *(s32 *)(s + 0x18) = func_001C95E0(a, c1, 1, 1);
+            *(s32 *)(s + 0x14) = btl_get_target_mask_001C95E0(a, c0, 1, 1);
+            *(s32 *)(s + 0x18) = btl_get_target_mask_001C95E0(a, c1, 1, 1);
         } else {
             *(s32 *)(s + 0x14) = c0;
             *(s32 *)(s + 0x18) = c1;
@@ -2307,16 +2307,16 @@ void func_001BA6D0(s32 id, s32 b, s32 a, s32 mode, s32 c0, s32 c1, f32 fa, f32 f
         *(f32 *)(s + 0x38) = *(f32 *)(o + 0x38);
         s[6] = 1;
         *(f32 *)(s + 0x64) = 0.0f;
-        if (func_001B5D68(id) == id) {
-            func_001BA940(id, mode, e, s, o, h);
-            func_001B6310(id, b, 0, 0);
+        if (cam_get_active_request_001B5D68(id) == id) {
+            cam_eval_advanced_move_001BA940(id, mode, e, s, o, h);
+            cam_commit_channel_001B6310(id, b, 0, 0);
         }
     }
 }
 
 typedef struct { f32 x, y, z, w; } V4_001BA940;
 
-s32 func_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h) {
+s32 cam_eval_advanced_move_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h) {
     f32 v[4];
     V4_001BA940 o[2];
     f32 t[4];
@@ -2331,7 +2331,7 @@ s32 func_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h) {
     f32 *pos;
     s16 *ids;
     s32 *masks;
-    if (*(s8 *)h == 1) func_001BC150(e + 0x50, *(s32 *)(e + 0x8C), *(f32 *)(e + 0x60), *(f32 *)(e + 0x64), *(f32 *)(e + 0x68));
+    if (*(s8 *)h == 1) vec3_from_spherical_001BC150(e + 0x50, *(s32 *)(e + 0x8C), *(f32 *)(e + 0x60), *(f32 *)(e + 0x64), *(f32 *)(e + 0x68));
     flag = 0x100;
     if ((((u32)flags >> 16) & 0xF) == 5) flag = 0;
     sum = 0.0f;
@@ -2346,17 +2346,17 @@ s32 func_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h) {
     for (i = 0; i < 2; i++) {
         s32 c = ids[i];
         s32 m = masks[i];
-        if (c != -1 && func_001C94E0(flag | 0xB, m, c, (f32 *)&o[i]) > 0) {
+        if (c != -1 && btl_get_group_point_001C94E0(flag | 0xB, m, c, (f32 *)&o[i]) > 0) {
             V4_001BA940 *p = &o[i];
             v[0] += p->x;
             v[1] += p->y;
             v[2] += p->z;
             n++;
-            func_001C94E0(flag | 0xC, m, c, t);
+            btl_get_group_point_001C94E0(flag | 0xC, m, c, t);
             sum2 += t[0];
-            func_001C94E0(flag | 7, m, c, t);
+            btl_get_group_point_001C94E0(flag | 7, m, c, t);
             w += t[0];
-            func_001C94E0(flag | 0xD, m, c, t);
+            btl_get_group_point_001C94E0(flag | 0xD, m, c, t);
             sum += t[0];
         }
     }
@@ -2370,7 +2370,7 @@ s32 func_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h) {
         if (mode) {
             r = -1;
             if (n > 1 && *(s32 *)(s + 0x14) != *(s32 *)(s + 0x18)) {
-                func_001BC208((u8 *)&o[0], (u8 *)&o[1], (s32)&w, 0, 0);
+                vec3_to_spherical_001BC208((u8 *)&o[0], (u8 *)&o[1], (s32)&w, 0, 0);
                 r = 0;
             }
             if (r < 0 && h[2] == 0xC) {
@@ -2378,7 +2378,7 @@ s32 func_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h) {
             }
             if (flag && r < 0 && *(s8 *)b) {
                 if (*(f32 *)(b + 0x50) != *(f32 *)(e + 0x50) || *(f32 *)(b + 0x58) != *(f32 *)(e + 0x58)) {
-                    func_001BC208(b + 0x50, e + 0x50, (s32)&w, 0, 0);
+                    vec3_to_spherical_001BC208(b + 0x50, e + 0x50, (s32)&w, 0, 0);
                     r = 0;
                 }
             }
@@ -2393,13 +2393,13 @@ s32 func_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h) {
             if (mode == 2 || mode == 4) sum += *(f32 *)(s + 0x60) * 10.0f;
             else sum *= *(f32 *)(s + 0x60);
             if (*(s8 *)s == 0) {
-                func_001BC150((u8 *)v, 0, *(f32 *)(s + 0x40) + w, *(f32 *)(s + 0x44), sum);
+                vec3_from_spherical_001BC150((u8 *)v, 0, *(f32 *)(s + 0x40) + w, *(f32 *)(s + 0x44), sum);
                 for (i = 0; i < 3; i++) pos[i] += v[i];
             } else {
                 *(f32 *)(b + 0x60) = *(f32 *)(s + 0x40) + w;
                 *(f32 *)(b + 0x64) = *(f32 *)(s + 0x44);
                 *(f32 *)(b + 0x68) = sum;
-                func_001BC150(b + 0x50, *(s32 *)(b + 0x8C), *(f32 *)(b + 0x60), *(f32 *)(b + 0x64), *(f32 *)(b + 0x68));
+                vec3_from_spherical_001BC150(b + 0x50, *(s32 *)(b + 0x8C), *(f32 *)(b + 0x60), *(f32 *)(b + 0x64), *(f32 *)(b + 0x68));
             }
         }
         for (i = 0; i < 3; i++) prev[i] = pos[i];
@@ -2429,8 +2429,8 @@ typedef struct {
     u8 pad74C[4];
 } Ch_001BAE40;
 
-void func_001BAE40(s32 id, s32 b, s32 mask, s32 c, s32 d, s32 e, s32 f, f32 v) {
-    s32 r = func_001B5D68(id);
+void cam_start_shake_001BAE40(s32 id, s32 b, s32 mask, s32 c, s32 d, s32 e, s32 f, f32 v) {
+    s32 r = cam_get_active_request_001B5D68(id);
     if (r == id) {
         s32 i;
         Ch_001BAE40 *p;
@@ -2454,7 +2454,7 @@ void func_001BAE40(s32 id, s32 b, s32 mask, s32 c, s32 d, s32 e, s32 f, f32 v) {
     }
 }
 
-void func_001BAF40(s32 a, s32 mask, s32 c, f32 f, s32 d, s32 e, s32 g) {
+void cam_view_start_shake_001BAF40(s32 a, s32 mask, s32 c, f32 f, s32 d, s32 e, s32 g) {
     if ((u32)a < 3) {
         u8 *p = D_003670B0 + a * 0x1C0;
         s32 i;
@@ -2479,7 +2479,7 @@ void func_001BAF40(s32 a, s32 mask, s32 c, f32 f, s32 d, s32 e, s32 g) {
     }
 }
 
-void func_001BAFB0(s32 i, s32 mask, s32 c0, s32 c20, s32 h, f32 fa, s32 n, f32 fb, s32 c21) {
+void cam_view_start_shake_ex_001BAFB0(s32 i, s32 mask, s32 c0, s32 c20, s32 h, f32 fa, s32 n, f32 fb, s32 c21) {
     u8 *p;
     s32 j;
     if ((u32)i >= 3) return;
@@ -2500,7 +2500,7 @@ void func_001BAFB0(s32 i, s32 mask, s32 c0, s32 c20, s32 h, f32 fa, s32 n, f32 f
                 n = -n;
             }
             if (n != 0) {
-                s32 r = 0x100 - func_001BCDA0(9) % n;
+                s32 r = 0x100 - rand_stream_next_001BCDA0(9) % n;
                 fa = fa * r * 0.00390625f;
                 fb = fb * r * 0.00390625f;
             }
@@ -2512,7 +2512,7 @@ void func_001BAFB0(s32 i, s32 mask, s32 c0, s32 c20, s32 h, f32 fa, s32 n, f32 f
 }
 
 
-void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
+void cam_eval_shake_001BB110(E_001BB110 *p, f32 *out, f32 t) {
     s32 r;
     s32 flag;
     s32 i;
@@ -2521,12 +2521,12 @@ void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
     if (p->type == 0) return;
     r = 0;
     if (p->rnd != 0) {
-        r = func_001BCDA0(9) % p->rnd;
+        r = rand_stream_next_001BCDA0(9) % p->rnd;
         r = (p->rnd >> 1) - r;
     }
     switch (p->type) {
     case 1:
-        v = func_0032C1C8(t) * p->amp * (r + 0x20) * 0.03125f;
+        v = sinf(t) * p->amp * (r + 0x20) * 0.03125f;
         if (p->dur != 0) {
             *out = v * p->time / p->dur;
             if (--p->time < 0) {
@@ -2536,7 +2536,7 @@ void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
         }
         break;
     case 2:
-        v = func_0032C1C8(t) * p->amp * (r + 0x20) * 0.03125f;
+        v = sinf(t) * p->amp * (r + 0x20) * 0.03125f;
         if (p->dur != 0) {
             *out = v * (p->dur - p->time) / p->dur;
             if (--p->time < 0) {
@@ -2546,8 +2546,8 @@ void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
         }
         break;
     case 3:
-        v = func_0032C1C8(t);
-        v += func_0032BE50((f32)(t + 0.3));
+        v = sinf(t);
+        v += cosf((f32)(t + 0.3));
         v *= 0.5f;
         v *= p->amp;
         v *= r + 0x20;
@@ -2561,8 +2561,8 @@ void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
         }
         break;
     case 4:
-        v = func_0032C1C8(t);
-        v += func_0032BE50((f32)(t + 0.3));
+        v = sinf(t);
+        v += cosf((f32)(t + 0.3));
         v *= 0.5f;
         v *= p->amp;
         v *= r + 0x20;
@@ -2576,9 +2576,9 @@ void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
         }
         break;
     case 5:
-        flag = func_001BCDA0(9) & 0xF;
-        v = func_0032C1C8(t);
-        v += func_0032BE50((f32)(t + 0.1));
+        flag = rand_stream_next_001BCDA0(9) & 0xF;
+        v = sinf(t);
+        v += cosf((f32)(t + 0.1));
         v *= 0.5f;
         v *= p->amp;
         v *= r + 0x20;
@@ -2594,9 +2594,9 @@ void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
         }
         break;
     case 6:
-        flag = func_001BCDA0(9) & 0xF;
-        v = func_0032C1C8(t);
-        v += func_0032BE50((f32)(t + 0.1));
+        flag = rand_stream_next_001BCDA0(9) & 0xF;
+        v = sinf(t);
+        v += cosf((f32)(t + 0.1));
         v *= 0.5f;
         v *= p->amp;
         v *= r + 0x20;
@@ -2612,7 +2612,7 @@ void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
         }
         break;
     case 7:
-        v = func_0032C1C8(t) * p->amp * (r + 0x20) * 0.03125f;
+        v = sinf(t) * p->amp * (r + 0x20) * 0.03125f;
         if (p->dur != 0) {
             *out = v;
             if (--p->time < 0) {
@@ -2625,8 +2625,8 @@ void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
         break;
     case 8:
         {
-            double a = func_0032C1C8(t);
-            v = (f32)((a + func_0032B330(t + 0.1)) * 0.5 * p->amp * (r + 0x20) * 0.03125);
+            double a = sinf(t);
+            v = (f32)((a + cos(t + 0.1)) * 0.5 * p->amp * (r + 0x20) * 0.03125);
         }
         if (p->dur != 0) {
             *out = v;
@@ -2650,7 +2650,7 @@ void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
             v = p->x10;
             switch (p->mode) {
             case 1:
-                v *= func_0032C1C8(p->time * 3.14159265f / p->dur);
+                v *= sinf(p->time * 3.14159265f / p->dur);
                 break;
             case 2:
                 v = v * p->time / p->dur;
@@ -2671,21 +2671,21 @@ void func_001BB110(E_001BB110 *p, f32 *out, f32 t) {
     }
 }
 
-void func_001BB918(void) {
+void cam_shake_clear_all_001BB918(void) {
     s32 i, j;
-    for (i = 0; i < 3; i++) { for (j = 0; j < 2; j++) func_001BB9D8(i, j);
-    func_001BBA40(i);
+    for (i = 0; i < 3; i++) { for (j = 0; j < 2; j++) cam_shake_clear_channel_001BB9D8(i, j);
+    cam_view_shake_clear_001BBA40(i);
     };
 }
 
-void func_001BB988(s32 a, s32 b) {
-    s32 r = func_001B5D68(a);
-    if (r == a) func_001BB9D8(r & 0xFF, b & 1);
+void cam_shake_clear_channel_if_active_001BB988(s32 a, s32 b) {
+    s32 r = cam_get_active_request_001B5D68(a);
+    if (r == a) cam_shake_clear_channel_001BB9D8(r & 0xFF, b & 1);
 }
 
 typedef struct { u8 b[0x24]; } A_1BB9D8;
 typedef struct { u8 pad0[0x90]; s32 w[3]; u8 pad1[0x6E0 - 0x9C]; A_1BB9D8 q[3]; } E_1BB9D8;
-void func_001BB9D8(s32 a, s32 b) {
+void cam_shake_clear_channel_001BB9D8(s32 a, s32 b) {
  s32 i;
  if ((u32)a < 3) {
  u8 *p = D_00367600 + a * 0x1050;
@@ -2695,7 +2695,7 @@ void func_001BB9D8(s32 a, s32 b) {
 }
 __asm__(".balign 8");
 
-void func_001BBA40(s32 i) {
+void cam_view_shake_clear_001BBA40(s32 i) {
     if ((u32)i < 3) {
         u8 *p = D_003670B0 + i * 0x1C0;
         s32 j;
@@ -2709,7 +2709,7 @@ void func_001BBA40(s32 i) {
 typedef struct { u8 on; u8 pad[0x23]; } E_001BBA90;
 typedef struct { u8 pad[0x6E0]; E_001BBA90 e[3]; u8 rest[4]; } P_001BBA90;
 typedef struct { u8 pad[0x40]; P_001BBA90 p[2]; u8 rest[0x170]; } C_001BBA90;
-s32 func_001BBA90(s32 a, s32 b) {
+s32 cam_shake_is_active_001BBA90(s32 a, s32 b) {
     s32 r = 0;
     s32 i;
     C_001BBA90 *c;
@@ -2727,7 +2727,7 @@ s32 func_001BBA90(s32 a, s32 b) {
 }
 __asm__(".balign 8");
 
-s32 func_001BBB00(s32 a) {
+s32 cam_view_shake_is_active_001BBB00(s32 a) {
     s32 r = 0;
     s32 i;
     if ((u32)a < 3) {
@@ -2742,36 +2742,36 @@ s32 func_001BBB00(s32 a) {
     return r;
 }
 
-void func_002BF050();
+void vec3_rotate_y_002BF050();
 /* .word: vmulax.xyzw ACC, $vf4, $vf8x; vmadday.xyzw ACC, $vf5, $vf8y; vmaddaz.xyzw ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w; vmulax.xyzw ACC, $vf4, $vf9x; vmadday.xyzw ACC, $vf5, $vf9y; vmaddaz.xyzw ACC, $vf6, $vf9z; vmaddw.xyzw $vf13, $vf7, $vf9w; vmulax.xyzw ACC, $vf4, $vf10x; vmadday.xyzw ACC, $vf5, $vf10y; vmaddaz.xyzw ACC, $vf6, $vf10z; vmaddw.xyzw $vf14, $vf7, $vf10w; vmulax.xyzw ACC, $vf4, $vf11x; vmadday.xyzw ACC, $vf5, $vf11y; vmaddaz.xyzw ACC, $vf6, $vf11z; vmaddw.xyzw $vf15, $vf7, $vf11w */
-void func_001BBB60(void *d, void *a, void *b) {
+void mat4_mul_vu0_001BBB60(void *d, void *a, void *b) {
     __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x10(%1)\n\tlqc2 $vf6, 0x20(%1)\n\tlqc2 $vf7, 0x30(%1)\n\tlqc2 $vf8, 0x0(%2)\n\tlqc2 $vf9, 0x10(%2)\n\t.word 0x4BE821BC\n\t.word 0x4BE828BD\n\t.word 0x4BE830BE\n\t.word 0x4BE83B0B\n\tlqc2 $vf10, 0x20(%2)\n\t.word 0x4BE921BC\n\t.word 0x4BE928BD\n\t.word 0x4BE930BE\n\t.word 0x4BE93B4B\n\tsqc2 $vf12, 0x0(%0)\n\tlqc2 $vf11, 0x30(%2)\n\t.word 0x4BEA21BC\n\t.word 0x4BEA28BD\n\t.word 0x4BEA30BE\n\t.word 0x4BEA3B8B\n\tsqc2 $vf13, 0x10(%0)\n\t.word 0x4BEB21BC\n\t.word 0x4BEB28BD\n\t.word 0x4BEB30BE\n\t.word 0x4BEB3BCB\n\tsqc2 $vf14, 0x20(%0)\n\tsqc2 $vf15, 0x30(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
 /* .word: vmulax.xyzw ACC, $vf4, $vf8x; vmadday.xyzw ACC, $vf5, $vf8y; vmaddaz.xyzw ACC, $vf6, $vf8z; vmaddw.xyzw $vf12, $vf7, $vf8w */
-void func_001BBBD8(void *d, void *m, void *v) {
+void vec4_apply_matrix_vu0_001BBBD8(void *d, void *m, void *v) {
     __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x10(%1)\n\tlqc2 $vf6, 0x20(%1)\n\tlqc2 $vf7, 0x30(%1)\n\tlqc2 $vf8, 0x0(%2)\n\t.word 0x4BE821BC\n\t.word 0x4BE828BD\n\t.word 0x4BE830BE\n\t.word 0x4BE83B0B\n\tsqc2 $vf12, 0x0(%0)" : : "r"(d), "r"(m), "r"(v) : "memory");
 }
 
-void func_001BBC08(s32 d, u128 *s) {
+void vec3_normalize_vu0_001BBC08(s32 d, u128 *s) {
     __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\t.word 0x4BC4216A\n\t.word 0x4B052941\n\t.word 0x4B052942\n\t.word 0x4A6503BE\n\tvwaitq\n\t.word 0x4BC0211C\n\tsqc2 $vf4, 0x0(%0)" : : "r"(d), "r"(s) : "memory");
 }
 
-void func_001BBC30(f32 f, u8 *d, u8 *a, s32 b) {
+void vec3_set_distance_from_001BBC30(f32 f, u8 *d, u8 *a, s32 b) {
     __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf6, 0x0(%2)\n\t.word 0x4BC6212C /* vsub.xyz $vf4, $vf4, $vf6 */\n\tqmtc2.ni %0, $vf6\n\t"
         ".word 0x4BC4216A /* vmul.xyz $vf5, $vf4, $vf4 */\n\t.word 0x4B052941 /* vaddy.x $vf5, $vf5, $vf5y */\n\t.word 0x4B052942 /* vaddz.x $vf5, $vf5, $vf5z */\n\t"
         ".word 0x4A6503BE /* vrsqrt Q, $vf0w, $vf5x */\n\tvwaitq\n\t.word 0x4BC0211C /* vmulq.xyz $vf4, $vf4, Q */\n\t.word 0x4BC62118 /* vmulx.xyz $vf4, $vf4, $vf6x */\n\tsqc2 $vf4, 0x0(%3)"
         : : "r"(f), "r"(a), "r"(b), "r"(d) : "memory");
 }
 
-void func_001BBC68(void *d, void *s) {
+void vec3_normalize_xz_001BBC68(void *d, void *s) {
     u128 v;
     __asm__ volatile ("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r" (&v), "r" (s) : "$8", "memory");
     ((s32 *)&v)[1] = 0;
-    ((void (*)(void *, void *))func_001BBC08)(d, &v);
+    ((void (*)(void *, void *))vec3_normalize_vu0_001BBC08)(d, &v);
 }
 
-void func_001BBC90(void *d, void *a, void *b, f32 s, f32 t) {
+void vec3_weighted_average_001BBC90(void *d, void *a, void *b, f32 s, f32 t) {
     __asm__ volatile(
         "lqc2 $vf4, 0x0(%1)\n"
         "lqc2 $vf5, 0x0(%2)\n"
@@ -2788,7 +2788,7 @@ void func_001BBC90(void *d, void *a, void *b, f32 s, f32 t) {
         :  : "r"(d), "r"(a), "r"(b), "r"(s), "r"(t) : "memory");
 }
 
-f32 func_001BBCD0(void *v) {
+f32 vec3_length_vu0_001BBCD0(void *v) {
     f32 r;
     __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\t.word 0x4BC4216A\n\t.word 0x4B052941\n\t.word 0x4B052942\n\t.word 0x4A0503BD\n\tvwaitq\n\t.word 0x4BE00160\n\tqmfc2.ni %0, $vf5" : "=r"(r) : "r"(v));
     {
@@ -2799,7 +2799,7 @@ f32 func_001BBCD0(void *v) {
 }
 
 typedef int q128_001BBD10 __attribute__((mode(TI)));
-f32 func_001BBD10(void *p) {
+f32 vec3_length_xz_001BBD10(void *p) {
     volatile f32 v;
     f32 r;
     __asm__ volatile(
@@ -2816,7 +2816,7 @@ f32 func_001BBD10(void *p) {
     return v;
 }
 
-f32 func_001BBD48(void *a, void *b) {
+f32 vec3_distance_xz_001BBD48(void *a, void *b) {
     volatile f32 t;
     f32 r;
     __asm__ volatile("lqc2 $vf4, 0x0(%0)\n\tlqc2 $vf6, 0x0(%1)\n\t.word 0x4B46212C /* vsub.xz $vf4, $vf4, $vf6 */\n\t.word 0x4B44216A /* vmul.xz $vf5, $vf4, $vf4 */\n\t.word 0x4B052942 /* vaddz.x $vf5, $vf5, $vf5z */\n\t.word 0x4A0503BD /* vsqrt Q, $vf5x */\n\tvwaitq\n\t.word 0x4BE00160 /* vaddq.xyzw $vf5, $vf0, Q */" : : "r"(a), "r"(b) : "memory");
@@ -2826,8 +2826,8 @@ f32 func_001BBD48(void *a, void *b) {
     return t;
 }
 
-void func_002BA2A8();
-f32 func_001BBD88(f32 *a, f32 *b) {
+void ot_add_callback_tag_002BA2A8();
+f32 vec3_distance_001BBD88(f32 *a, f32 *b) {
     f32 r;
     volatile f32 v;
     f32 t;
@@ -2848,7 +2848,7 @@ static inline void Vu0Scale_001BBDD0(f32 *v, u32 k) {
         : : "r"(v), "r"(k) : "memory");
 }
 
-void func_001BBDD0(void *d, void *a, void *b) {
+void vec3_add_vu0_001BBDD0(void *d, void *a, void *b) {
     __asm__ __volatile__(
         "lqc2 $vf4, 0x0(%1)\n"
         "lqc2 $vf5, 0x0(%2)\n"
@@ -2857,18 +2857,18 @@ void func_001BBDD0(void *d, void *a, void *b) {
         : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-void func_00259018(u8 *);
-s32 func_0025A010();
-void func_0025A238(u8 *);
-void func_00258A30(u8 *);
+void ppp_mng_draw_00259018(u8 *);
+s32 ppp_chara_dlg_get_phase_0025A010();
+void ppp_chara_dlg_update_attach_0025A238(u8 *);
+void ppp_add_translation_00258A30(u8 *);
 /* .word: vsub.xyz $vf4, $vf4, $vf5 */
-void func_001BBDE8(void *d, void *a, void *b) {
+void vec3_sub_vu0_001BBDE8(void *d, void *a, void *b) {
     __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x0(%2)\n\t.word 0x4BC5212C\n\tsqc2 $vf4, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
 typedef int q128_001BBE00 __attribute__((mode(TI)));
 
-void func_001BBE00(void *d, void *a, void *b) {
+void mat4_transform_rows_vu0_001BBE00(void *d, void *a, void *b) {
     __asm__ __volatile__(
         "lqc2 $vf4, 0x0(%1)\n"
         "lqc2 $vf5, 0x10(%1)\n"
@@ -2887,11 +2887,11 @@ void func_001BBE00(void *d, void *a, void *b) {
 
 typedef union { f32 f[4]; u128 q; } Vec4U;
 extern u8 D_00556620[];
-extern f32 func_0032BE50(f32);
-extern f32 func_0032C1C8(f32);
-extern void func_002BDE88();
+extern f32 cosf(f32);
+extern f32 sinf(f32);
+extern void mat_mul_rot_keep_trans_a_002BDE88();
 
-f32 func_001BBE58(void *out, void *m, void *v, s32 n) {
+f32 gfx_project_point_to_gs_001BBE58(void *out, void *m, void *v, s32 n) {
     Vec4U t;
     s32 *d = out;
     f32 w, z;
@@ -2915,12 +2915,12 @@ f32 func_001BBE58(void *out, void *m, void *v, s32 n) {
     return 1.0f / w;
 }
 
-void func_001BBF28(u8 *d, u8 *m, f32 a) {
+void mat4_rotate_x_001BBF28(u8 *d, u8 *m, f32 a) {
     f32 v[8] __attribute__((aligned(16)));
     f32 s, c;
-    s = func_0032BE50(a);
+    s = cosf(a);
     v[1] = s;
-    c = func_0032C1C8(a);
+    c = sinf(a);
     v[2] = c;
     v[6] = v[1];
     v[5] = -c;
@@ -2932,13 +2932,13 @@ void func_001BBF28(u8 *d, u8 *m, f32 a) {
         : : "r"(d), "r"(m), "r"(v), "r"(&v[4]) : "memory");
 }
 
-void func_001BBFE0(f32 *d, f32 *m, f32 ang) {
+void mat4_rotate_y_001BBFE0(f32 *d, f32 *m, f32 ang) {
     f32 v[8];
     f32 s;
     f32 c;
 
-    v[0] = s = func_0032BE50(ang);
-    v[2] = c = func_0032C1C8(ang);
+    v[0] = s = cosf(ang);
+    v[2] = c = sinf(ang);
     v[6] = v[0];
     v[4] = -c;
     __asm__ volatile(
@@ -2970,10 +2970,10 @@ void func_001BBFE0(f32 *d, f32 *m, f32 ang) {
 typedef union { f32 f[4]; u128 q; } Vec4U_001BC098;
 extern u8 D_00556620[];
 
-void func_001BC098(u8 *d, u8 *m, f32 a) {
+void mat4_rotate_z_001BC098(u8 *d, u8 *m, f32 a) {
     Vec4U_001BC098 x, y;
-    x.f[0] = func_0032BE50(a);
-    x.f[1] = func_0032C1C8(a);
+    x.f[0] = cosf(a);
+    x.f[1] = sinf(a);
     y.f[0] = -x.f[1];
     y.f[1] = x.f[0];
     __asm__ __volatile__(
@@ -2995,12 +2995,12 @@ void func_001BC098(u8 *d, u8 *m, f32 a) {
 }
 
 extern char D_004813B8[];
-void func_001BC150(u8 *d, s32 b, f32 ax, f32 ay, f32 s) {
+void vec3_from_spherical_001BC150(u8 *d, s32 b, f32 ax, f32 ay, f32 s) {
     f32 v[8] __attribute__((aligned(16)));
-    v[0] = func_0032BE50(ay);
-    v[1] = func_0032C1C8(ay);
-    v[4] = func_0032BE50(ax);
-    v[6] = func_0032C1C8(ax);
+    v[0] = cosf(ay);
+    v[1] = sinf(ay);
+    v[4] = cosf(ax);
+    v[6] = sinf(ax);
     __asm__ volatile("lqc2 $vf4, 0x0(%0)\n\t.word 0x4A64212C /* vsub.zw $vf4, $vf4, $vf4 */\n\tlqc2 $vf5, 0x0(%1)\n\t.word 0x4B442998 /* vmulx.xz $vf6, $vf5, $vf4x */\n\t.word 0x4AA6233C /* vmove.yw $vf6, $vf4 */\n\tqmtc2.ni %2, $vf8\n\tvmulx.xyzw $vf7xyzw, $vf6xyzw, $vf8x" : : "r"(v), "r"(&v[4]), "r"(s) : "memory");
     if (b) __asm__ volatile("lqc2 $vf8, 0x0(%0)\n\t.word 0x4BC839E8 /* vadd.xyz $vf7, $vf7, $vf8 */" : : "r"(b) : "memory");
     __asm__ volatile("sqc2 $vf7, 0x0(%0)" : : "r"(d) : "memory");
@@ -3033,7 +3033,7 @@ static inline void Vu0_001BC208(u8 *a, u8 *b, f32 *v, f32 *w) {
     Vu0Len_001BC208(v, w);
 }
 
-void func_001BC208(u8 *a, u8 *b, f32 *pa, f32 *pb, f32 *pc) {
+void vec3_to_spherical_001BC208(u8 *a, u8 *b, f32 *pa, f32 *pb, f32 *pc) {
     f32 v[4];
     f32 w[4];
     u32 e;
@@ -3052,11 +3052,11 @@ void func_001BC208(u8 *a, u8 *b, f32 *pa, f32 *pb, f32 *pc) {
             if (v[2] >= 0.0) *pa = 1.57079637f;
             else *pa = -1.57079637f;
         } else {
-            if (v[0] > 0.0) *pa = func_0032BB78(t);
-            else *pa = func_0032BB78(t) - 3.14159274f;
+            if (v[0] > 0.0) *pa = atanf(t);
+            else *pa = atanf(t) - 3.14159274f;
         }
         if (*pa < -62.831856f || 62.831856f < *pa) {
-            func_0033ED50(D_00481A00, *pa, v[2], v[0], t2, e);
+            printf(D_00481A00, *pa, v[2], v[0], t2, e);
         }
     }
     if (pb != 0) {
@@ -3067,8 +3067,8 @@ void func_001BC208(u8 *a, u8 *b, f32 *pa, f32 *pb, f32 *pc) {
             if (v[1] >= 0.0) *pb = 1.57079637f;
             else *pb = -1.57079637f;
         } else {
-            if (w[1] > 0.0) *pb = func_0032BB78(t);
-            else *pb = func_0032BB78(t) - 3.14159274f;
+            if (w[1] > 0.0) *pb = atanf(t);
+            else *pb = atanf(t) - 3.14159274f;
         }
     }
     if (pc != 0) {
@@ -3083,7 +3083,7 @@ void func_001BC208(u8 *a, u8 *b, f32 *pa, f32 *pb, f32 *pc) {
 
 typedef int q128_001BC4E8 __attribute__((mode(TI)));
 
-void func_001BC4E8(u8 *d, u8 *b, u8 *c) {
+void vec4_scale_about_pivot_001BC4E8(u8 *d, u8 *b, u8 *c) {
     __asm__ __volatile__(
         "lqc2 $vf1, 0x0(%0)\n"
         ".word 0x4BE0133C\n"
@@ -3101,27 +3101,27 @@ void func_001BC4E8(u8 *d, u8 *b, u8 *c) {
         : : "r"(d) : "memory");
 }
 
-void func_001BC510(void *d, f32 f) {
+void vec4_scale_vu0_001BC510(void *d, f32 f) {
     __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\tqmtc2.ni %0, $vf2\n\t.word 0x4BE20858 /* vmulx.xyzw $vf1, $vf1, $vf2x */\n\tsqc2 $vf1, 0x0(%1)" : : "r"(f), "r"(d) : "memory");
 }
 
 /* .word: vmulx.xyz $vf2, $vf2, $vf3x; vadd.xyz $vf1, $vf1, $vf2 */
-void func_001BC528(void *d, void *a, void *b, f32 s) {
+void vec3_add_scaled_001BC528(void *d, void *a, void *b, f32 s) {
     __asm__ __volatile__(".set noreorder\n\tmfc1 $2, %3\n\tlqc2 $vf1, 0x0(%1)\n\tlqc2 $vf2, 0x0(%2)\n\tqmtc2.ni $2, $vf3\n\t.word 0x4BC31098\n\t.set reorder\n\t.word 0x4BC20868\n\tsqc2 $vf1, 0x0(%0)" : : "r"(d), "r"(a), "r"(b), "f"(s) : "$2", "memory");
 }
 
-void func_001BC548(u128 *d, f32 f) {
+void vec4_divide_vu0_001BC548(u128 *d, f32 f) {
     __asm__ volatile("lqc2 $vf1, 0x0(%1)\n\tqmtc2.ni %0, $vf2\n\t.word 0x4A6203BC /* vdiv Q, $vf0w, $vf2x */\n\tvwaitq\n\t.word 0x4BE0085C /* vmulq.xyzw $vf1, $vf1, Q */\n\tsqc2 $vf1, 0x0(%1)" : : "r"(f), "r"(d) : "memory");
 }
 
-f32 func_0032BE50(f32);
-f32 func_0032C1C8(f32);
-void func_001BC568(u8 *d, u8 *a, u8 *b, u8 *c, f32 t) {
+f32 cosf(f32);
+f32 sinf(f32);
+void mat4_make_lookat_roll_001BC568(u8 *d, u8 *a, u8 *b, u8 *c, f32 t) {
     f32 r0[4];
     f32 r1[4];
     f32 s;
-    r0[0] = func_0032BE50(t);
-    s = func_0032C1C8(t);
+    r0[0] = cosf(t);
+    s = sinf(t);
     r0[1] = s;
     r1[0] = -s;
     r1[1] = r0[0];
@@ -3191,7 +3191,7 @@ void func_001BC568(u8 *d, u8 *a, u8 *b, u8 *c, f32 t) {
 
 typedef int q128_001BC6D0 __attribute__((mode(TI)));
 
-void func_001BC6D0(u8 *d, u8 *b, u8 *c) {
+void cam_vu0_combine_vectors_001BC6D0(u8 *d, u8 *b, u8 *c) {
     __asm__ __volatile__(
         "lqc2 $vf4, 0x0(%1)\n"
         "lqc2 $vf5, 0x0(%2)\n"
@@ -3215,7 +3215,7 @@ void func_001BC6D0(u8 *d, u8 *b, u8 *c) {
         : : "r"(d), "r"(c), "r"(b + 0x20), "r"(b + 0x30), "r"(b + 0x50), "r"(b + 0x40), "r"(b + 0x70) : "memory");
 }
 
-s32 func_001BC760(f32 a, f32 b, f32 c, f32 d) {
+s32 math_cross2d_sign_001BC760(f32 a, f32 b, f32 c, f32 d) {
     f32 v[3][4];
     v[0][0] = a; v[0][1] = 0.0f; v[0][2] = b;
     v[1][0] = c; v[1][1] = 0.0f; v[1][2] = d;
@@ -3224,7 +3224,7 @@ s32 func_001BC760(f32 a, f32 b, f32 c, f32 d) {
     if ((double)v[2][1] < 0.0) return -1; return 0;
 }
 
-void func_001BC7D0(f32 (*src)[4], f32 (*dst)[4]) {
+void mat4_inverse_lu_001BC7D0(f32 (*src)[4], f32 (*dst)[4]) {
     f32 m[4][4] __attribute__((aligned(16)));
     s32 i; s32 j; s32 k; s32 next;
 
@@ -3270,24 +3270,24 @@ void func_001BC7D0(f32 (*src)[4], f32 (*dst)[4]) {
     }
 }
 
-void func_001BCA60(f32 *m) {
+void mat4_dbg_print_001BCA60(f32 *m) {
     s32 i;
     s32 j;
     f32 *p;
     for (i = 0;
     i < 4;
-    i++) { func_0033ED50(D_00481A28, i);
+    i++) { printf(D_00481A28, i);
     p = (f32 *)((u8 *)m + i * 4);
     for (j = 0;
     j < 4;
-    j++, p += 4) func_0033ED50(D_00481A30, *p);
-    func_0033ED50(D_00481A38);
+    j++, p += 4) printf(D_00481A30, *p);
+    printf(D_00481A38);
     };
 }
 
 extern void v_001BBC08(f32 *, f32 *) __asm__("func_001BBC08");
 
-void func_001BCB20(f32 *src, f32 *dst) {
+void vec3_perpendicular_normalized_001BCB20(f32 *src, f32 *dst) {
     dst[0] = -src[2];
     dst[1] = src[1];
     dst[2] = src[0];
@@ -3295,64 +3295,64 @@ void func_001BCB20(f32 *src, f32 *dst) {
     v_001BBC08(dst, dst);
 }
 
-void func_001BCB60(void *a, void *b, void *d) {
+void vec3_cross_normalized_001BCB60(void *a, void *b, void *d) {
     __asm__ volatile("lqc2 $vf4, 0x0(%0)\n\tlqc2 $vf5, 0x0(%1)\n\t.word 0x4BC522FE /* vopmula.xyz ACC, $vf4, $vf5 */\n\t.word 0x4BC429AE /* vopmsub.xyz $vf6, $vf5, $vf4 */\n\t"
         ".word 0x4BC631EA /* vmul.xyz $vf7, $vf6, $vf6 */\n\t.word 0x4B0739C1 /* vaddy.x $vf7, $vf7, $vf7y */\n\t.word 0x4B0739C2 /* vaddz.x $vf7, $vf7, $vf7z */\n\t"
         ".word 0x4A6703BE /* vrsqrt Q, $vf0w, $vf7x */\n\tvwaitq\n\t.word 0x4BC0319C /* vmulq.xyz $vf6, $vf6, Q */\n\tsqc2 $vf6, 0x0(%2)"
         : : "r"(a), "r"(b), "r"(d) : "memory");
 }
 
-void func_001BCB90(f32 *a, f32 *b) {
+void vec3_perpendicular_xz_normalized_001BCB90(f32 *a, f32 *b) {
     b[0] = -a[2];
     b[1] = 0.0f;
     b[2] = a[0];
     b[3] = 1.0f;
-    func_001BBC08((s32)b, (u128 *)b);
+    vec3_normalize_vu0_001BBC08((s32)b, (u128 *)b);
 }
 
-void func_001BCBC8(f32 *arg0, f32 *arg1) {
+void vec3_negate_001BCBC8(f32 *arg0, f32 *arg1) {
     arg1[0] = -arg0[0];
     arg1[1] = -arg0[1];
     arg1[2] = -arg0[2];
 }
 
-s32 func_001BCBF0(void) {
+s32 rand_seed_from_clock_001BCBF0(void) {
     u8 b[8];
     s32 x, y;
-    func_00325450(b);
+    sceCdReadClock(b);
     x = (b[0] ^ b[5]) ^ (b[7] ^ b[2]);
     y = (b[3] ^ b[1]) ^ (b[6] ^ b[4]);
     return (x ^ y) + 1;
 }
 
-void func_001BCC50(s32 a) {
+void rand_init_001BCC50(s32 a) {
     s32 i;
     s32 *p;
-    s32 v = func_001BCBF0() * (a + 1);
+    s32 v = rand_seed_from_clock_001BCBF0() * (a + 1);
     D_0036A708 = v * 0x420C56D7 + 0x2E0A;
     D_0036A70C = v * 0x599E67E6 + 0x301D;
-    func_001BCCD8();
+    rand_next_001BCCD8();
     p = D_00518730;
-    for (i = 0x43; i >= 0; i--) *p++ = func_001BCCD8();
+    for (i = 0x43; i >= 0; i--) *p++ = rand_next_001BCCD8();
 }
 
-s32 func_001BCCD8(void) {
+s32 rand_next_001BCCD8(void) {
     s32 x = D_0036A708 * 0x5D588B65 + 0x3C35;
     D_0036A708 = (x >> 16) + (x << 16);
     return D_0036A708 & 0x7FFFFFFF;
 }
 
-f32 func_001BCD10(void) {
+f32 rand_float_1_2_001BCD10(void) {
     union { u32 i;
     f32 f;
     } x;
-    x.i = (func_001BCCD8() & 0x7FFFFF) | 0x3F800000;
+    x.i = (rand_next_001BCCD8() & 0x7FFFFF) | 0x3F800000;
     return x.f;
 }
 
-long func_00315588(void);
-s32 func_001BCD48(void) {
-    s32 x = D_0036A70C * 0x6C078965 + ((s32 (*)(void))func_00315588)() + 0x4F07;
+long ffx_get_total_vsync_count_00315588(void);
+s32 rand_next_mixed_001BCD48(void) {
+    s32 x = D_0036A70C * 0x6C078965 + ((s32 (*)(void))ffx_get_total_vsync_count_00315588)() + 0x4F07;
     D_0036A70C = (x >> 16) + (x << 16);
     return D_0036A70C & 0x7FFFFFFF;
 }

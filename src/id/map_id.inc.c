@@ -1,9 +1,9 @@
 
-f32 func_0012A350(void) {
+f32 mapid_get_scale_0012A350(void) {
     return D_0049B458;
 }
 
-s32 func_0012A360(void) {
+s32 mapid_get_data_0012A360(void) {
     return D_0049B45C;
 }
 
@@ -32,7 +32,7 @@ typedef struct {
     u8 pad854[0xC];
 } Elem_0012A370;
 
-void func_0012A370(s32 arg) {
+void mapid_set_data_0012A370(s32 arg) {
     Arg_0012A370 *a = (Arg_0012A370 *)arg;
     Elem_0012A370 *p;
 
@@ -55,7 +55,7 @@ void func_0012A370(s32 arg) {
     }
 }
 
-void func_0012A440(s16 *a, s16 *b, s16 *c, s32 out) {
+void mapid_triangle_normal_0012A440(s16 *a, s16 *b, s16 *c, s32 out) {
     f32 u[4], v[4], w[4];
     u[0] = b[0] - a[0];
     u[1] = b[1] - a[1];
@@ -63,11 +63,11 @@ void func_0012A440(s16 *a, s16 *b, s16 *c, s32 out) {
     v[0] = c[0] - a[0];
     v[1] = c[1] - a[1];
     v[2] = c[2] - a[2];
-    func_00320258((s32)w, v, u);
-    func_003202A0(out, (s32)w);
+    sceVu0OuterProduct((s32)w, v, u);
+    sceVu0Normalize(out, (s32)w);
 }
 
-s32 func_0012A510(u8 *a, s32 i) {
+s32 mapid_get_triangle_normal_0012A510(u8 *a, s32 i) {
     s16 *t = (s16 *)D_003596B0;
     s32 pad[4];
     if (!t) return -1;
@@ -75,18 +75,18 @@ s32 func_0012A510(u8 *a, s32 i) {
     {
         s16 *e = (s16 *)((u8 *)t + i * 16);
         s32 x = e[0], y = e[1], z = e[2];
-        ((void (*)(u8 *, u8 *, u8 *, u8 *))func_0012A440)((u8 *)D_0049B454 + x * 8, (u8 *)D_0049B454 + y * 8, (u8 *)D_0049B454 + z * 8, a);
+        ((void (*)(u8 *, u8 *, u8 *, u8 *))mapid_triangle_normal_0012A440)((u8 *)D_0049B454 + x * 8, (u8 *)D_0049B454 + y * 8, (u8 *)D_0049B454 + z * 8, a);
     }
     return 0;
 }
 
-f32 func_0012A580(f32 *p, s32 i) {
+f32 mapid_get_triangle_plane_distance_0012A580(f32 *p, s32 i) {
     f32 v[4];
     f32 n[4];
     s16 *t, *q;
     if (D_003596B0 == 0 || i == -1) return 0.0f;
     t = (s16 *)(D_003596B0 + i * 16);
-    func_0012A440(D_0049B454 + t[0] * 4, D_0049B454 + t[1] * 4, D_0049B454 + t[2] * 4, (s32)n);
+    mapid_triangle_normal_0012A440(D_0049B454 + t[0] * 4, D_0049B454 + t[1] * 4, D_0049B454 + t[2] * 4, (s32)n);
     q = (s16 *)(t[0] * 8 + (s32)D_0049B454);
     v[0] = q[0];
     v[1] = q[1];
@@ -94,7 +94,7 @@ f32 func_0012A580(f32 *p, s32 i) {
     return (v[0] * n[0] + v[1] * n[1] + v[2] * n[2] - (p[0] * n[0] + p[2] * n[2])) / n[1];
 }
 
-s32 func_0012A690(f32 *p, s32 idx) {
+s32 mapid_is_point_in_triangle_0012A690(f32 *p, s32 idx) {
     s16 *v[3];
     s16 *t = (s16 *)(D_003596B0 + idx * 16);
     f32 px, pz;
@@ -111,7 +111,7 @@ s32 func_0012A690(f32 *p, s32 idx) {
 
 extern s32 D_0049B450;
 
-s32 func_0012A808(f32 *p) {
+s32 mapid_find_triangle_at_0012A808(f32 *p) {
     s16 *v[3];
     s16 *t;
     s16 *verts;
@@ -133,7 +133,7 @@ s32 func_0012A808(f32 *p) {
         if (0.0f < (f32)(v[1][2] - v[2][2]) * px + (f32)(v[2][0] - v[1][0]) * pz + (f32)(v[1][0] * v[2][2]) - (f32)(v[2][0] * v[1][2])) continue;
         if (0.0f < (f32)(v[2][2] - v[0][2]) * px + (f32)(v[0][0] - v[2][0]) * pz + (f32)(v[2][0] * v[0][2]) - (f32)(v[0][0] * v[2][2])) continue;
         last = i;
-        h = func_0012A580(p, last);
+        h = mapid_get_triangle_plane_distance_0012A580(p, last);
         if ((f32)h < p[1]) continue;
         if (best == -1 || h < bestH) {
             bestH = h;
@@ -151,32 +151,32 @@ s32 func_0012A808(f32 *p) {
     return best;
 }
 
-f32 func_0012AAB0(f32 x, f32 y, f32 z) {
+f32 mapid_find_triangle_scaled_0012AAB0(f32 x, f32 y, f32 z) {
     f32 v[3];
     v[0] = x * D_0049B458;
     v[1] = y * D_0049B458;
     v[2] = z * D_0049B458;
-    return func_0012A808(v) / D_0049B458;
+    return mapid_find_triangle_at_0012A808(v) / D_0049B458;
 }
 
-s32 func_0012AB10(s32 arg0) {
+s32 mapid_get_triangle_raw_id_0012AB10(s32 arg0) {
     return *(s32 *)(arg0 * 16 + D_003596B0 + 0xC) & 0x7F;
 }
 
-s32 func_0012AB30(s32 i) {
+s32 mapid_get_triangle_id_0012AB30(s32 i) {
     s32 c = *(s32 *)((u8 *)D_003596B0 + i * 16 + 0xC) & 0x7F;
     if ((u32)(c - 0x30) < 0x10) return D_0049B460[c - 0x30];
     return c;
 }
 
-s32 func_0012AB78(u8 *a, s32 b) {
+s32 mapid_is_id_passable_0012AB78(u8 *a, s32 b) {
     s32 r;
     u32 c = *(u32 *)(D_003596B0 + b * 16 + 0xC) & 0x7F;
     again: switch (c) { case 1: return 1;
     case 2: r = 1;
-    if ((s32)a == func_0011D300()) r = 0;
+    if ((s32)a == pad_get_controlled_chr_0011D300()) r = 0;
     return r;
-    case 14: return (s32)a == func_0011D300();
+    case 14: return (s32)a == pad_get_controlled_chr_0011D300();
     case 13: return (s32)(*(s64 *)(a + 0x1B0) >> 2) & 1;
     case 0x30 ... 0x3F: c = D_0049B460[c - 0x30];
     goto again;
@@ -184,7 +184,7 @@ s32 func_0012AB78(u8 *a, s32 b) {
     };
 }
 
-f32 func_0012AC70(s32 a0, s32 a1, s32 a2) {
+f32 mapid_calc_heading_to_point_0012AC70(s32 a0, s32 a1, s32 a2) {
     u128 L[3];
     f32 r;
     s32 z = *(s16 *)(a2 + 0) - *(s16 *)(a1 + 0);
@@ -192,69 +192,69 @@ f32 func_0012AC70(s32 a0, s32 a1, s32 a2) {
     ((f32 *)&L[2])[0] = x;
     ((f32 *)&L[2])[1] = 0;
     ((f32 *)&L[2])[2] = z;
-    func_003202A0((s32)&L[2], (s32)&L[2]);
-    r = func_0032C430(((f32 *)&L[2])[0], ((f32 *)&L[2])[2]) + 1.570796012878418;
+    sceVu0Normalize((s32)&L[2], (s32)&L[2]);
+    r = atan2(((f32 *)&L[2])[0], ((f32 *)&L[2])[2]) + 1.570796012878418;
     { f32 k = *(volatile f32 *)&D_004971BC; if (r > k) { f32 t = *(volatile f32 *)&D_004971C0; do { r -= t; } while (r > k); } }
     { f32 k = *(volatile f32 *)&D_004971C4; if (r < k) { f32 t = *(volatile f32 *)&D_004971C8; do { r += t; } while (r < k); } }
-    func_00117838((u8 *)a0, r);
+    chr_set_target_direction_00117838((u8 *)a0, r);
     return r;
 }
 
-void func_0012AD98(s32 a) {
-    func_0012AC70(a, D_0049B4B4, D_0049B4B8);
-    func_00117160(a, func_0011D748(2));
-    func_0011BD10(a, 1);
+void mapid_chr_face_edge_and_move_0012AD98(s32 a) {
+    mapid_calc_heading_to_point_0012AC70(a, D_0049B4B4, D_0049B4B8);
+    chr_set_speed_00117160(a, chr_get_move_parameter_0011D748(2));
+    chr_set_move_type_0011BD10(a, 1);
 }
 
-s32 func_0012ADE8(u8 *arg0) {
+s32 mapid_is_button_and_not_move_type1_0012ADE8(u8 *arg0) {
     s32 r = 0;
     if (D_0035473C & 0x40) r = *(s8 *)(arg0 + 0x198) != 1;
     return r;
 }
 
-void func_0012AE10(s32 p) {
-    ((void (*)(s32))func_00117838)(p);
-    func_00117160(p, func_0011D748(2));
-    func_0011BD10(p, 1);
+void mapid_chr_start_move_0012AE10(s32 p) {
+    ((void (*)(s32))chr_set_target_direction_00117838)(p);
+    chr_set_speed_00117160(p, chr_get_move_parameter_0011D748(2));
+    chr_set_move_type_0011BD10(p, 1);
 }
 
-void func_0012AE50(s32 a) {
-    func_001176E8(a, func_0012AC70(a, D_0049B4BC, D_0049B4C0));
-    func_0011BD10(a, 4);
+void mapid_chr_start_move_type4_0012AE50(s32 a) {
+    chr_set_direction_001176E8(a, mapid_calc_heading_to_point_0012AC70(a, D_0049B4BC, D_0049B4C0));
+    chr_set_move_type_0011BD10(a, 4);
 }
 
-s32 func_0012AE98(s32 p) {
+s32 mapid_chr_start_jump_0012AE98(s32 p) {
     s32 r;
     S18 buf = D_0047B198;
     s32 i = (s32)(23.0f - D_0049B4C4);
-    func_001176E8(p, func_0012AC70(p, D_0049B4BC, D_0049B4C0));
-    func_0011BD10((u8 *)p, 3);
-    r = func_001079E0(p, func_00107508(p, 0, 0x25), 0, 1, buf.c[i], -1);
+    chr_set_direction_001176E8(p, mapid_calc_heading_to_point_0012AC70(p, D_0049B4BC, D_0049B4C0));
+    chr_set_move_type_0011BD10((u8 *)p, 3);
+    r = chr_motion_play_with_range_001079E0(p, chr_motion_lookup_index_00107508(p, 0, 0x25), 0, 1, buf.c[i], -1);
     *(s16 *)(p + 0x77E) = 1;
     return r;
 }
 
-s32 func_0012AF78(u8 *a, s32 b) {
-    s32 other = func_0012AB30(b) != 0xF;
+s32 mapid_chr_try_start_type2_0012AF78(u8 *a, s32 b) {
+    s32 other = mapid_get_triangle_id_0012AB30(b) != 0xF;
     s32 flag = D_0035473C & 0x40;
     if (other) return 0;
     if (*(s8 *)(a + 0x198) == 1) return 0;
     if (flag && ((s32)(*(s64 *)(a + 0x1B0) >> 14) & 1)) {
-        func_0012AD98((s32)a);
+        mapid_chr_face_edge_and_move_0012AD98((s32)a);
         return 0;
     }
-    func_0011BD10(a, 2);
+    chr_set_move_type_0011BD10(a, 2);
     return 1;
 }
 
 /* 0 diffs */
-void func_0012B000(u8 *a) {
+void mapid_chr_try_start_type1_0012B000(u8 *a) {
     s32 f = D_0035473C & 0x40;
     if ((s32)((*(s64 *)(a + 0x1B0) << 18) >> 32) & 1) {
         if (*(s8 *)(a + 0x198) != 1) {
-            if (f) ((s32 (*)(s32))func_0012AD98)((s32)a);
+            if (f) ((s32 (*)(s32))mapid_chr_face_edge_and_move_0012AD98)((s32)a);
             else {
-                func_0011BD10(a, 1);
+                chr_set_move_type_0011BD10(a, 1);
                 a[0x19A] = 1;
             }
         }
@@ -265,7 +265,7 @@ extern s32 D_0049B4D4;
 extern f32 D_0049B4D0;
 extern f32 D_003544A4;
 
-s32 func_0012B080(u8 *a) {
+s32 mapid_classify_step_height_0012B080(u8 *a) {
     s32 flag;
     D_0049B4D4 = 0;
     flag = D_0035473C & 0x40;
@@ -309,11 +309,11 @@ extern f32 D_0049B4C8;
 extern f32 D_003596D0;
 extern f32 D_003544A4;
 
-void func_0012B1B8(s32 a) {
+void mapid_chr_start_step_action_0012B1B8(s32 a) {
     switch (D_0049B4D4) {
     case 3:
         if (D_0049B4D0 > 22.0f) {
-            func_0012AE50(a);
+            mapid_chr_start_move_type4_0012AE50(a);
             D_003596D0 = D_0049B4C8;
         }
         break;
@@ -330,7 +330,7 @@ void func_0012B1B8(s32 a) {
         goto play;
     case 6:
     play:
-        ((void (*)(s32, f32))func_0012AE98)(a, D_0049B4D0);
+        ((void (*)(s32, f32))mapid_chr_start_jump_0012AE98)(a, D_0049B4D0);
         D_003544A4 = D_0049B4D0;
         break;
     }
@@ -342,10 +342,10 @@ extern f32 D_0049B4CC;
 extern f32 D_0049B4D0;
 extern s32 D_0049B4D4;
 extern u8 D_0049B4D8;
-s32 func_0012A510(u8 *, s32);
-s32 func_0012AF78(u8 *, s32);
-void func_0012B000(u8 *);
-s32 func_0012B080(u8 *a);
+s32 mapid_get_triangle_normal_0012A510(u8 *, s32);
+s32 mapid_chr_try_start_type2_0012AF78(u8 *, s32);
+void mapid_chr_try_start_type1_0012B000(u8 *);
+s32 mapid_classify_step_height_0012B080(u8 *a);
 
 typedef struct { s64 d[2]; } Q_0012B2D0;
 typedef struct {
@@ -362,9 +362,9 @@ typedef struct {
 } A_0012B2D0;
 
 /* c, h0 and h1 are never used: the original only shows the calls and leftover address loads.
- * The early read of D_0049B4CC, k (reused for the scale) and the do/while around func_0012A510
+ * The early read of D_0049B4CC, k (reused for the scale) and the do/while around mapid_get_triangle_normal_0012A510
  * are guesses at the source that give the original schedule and registers. */
-s32 func_0012B2D0(u8 *a, f32 *p, s32 idx) {
+s32 mapid_move_across_triangles_0012B2D0(u8 *a, f32 *p, s32 idx) {
     A_0012B2D0 *q = (A_0012B2D0 *)a;
     s16 *v[3];
     s16 *q0, *q1, *q2;
@@ -437,24 +437,24 @@ clear:
         return 1;
     }
     if (D_0049B4B0 >= 11) return 1;
-    if (func_0012AB78(a, en)) return 1;
-    if (func_0012AF78(a, en)) return 1;
+    if (mapid_is_id_passable_0012AB78(a, en)) return 1;
+    if (mapid_chr_try_start_type2_0012AF78(a, en)) return 1;
     k = D_0049B4CC;
     do {
-    func_0012A510((u8 *)n, en);
+    mapid_get_triangle_normal_0012A510((u8 *)n, en);
     } while (0);
     c = D_0049B458;
     pu = u;
     pd = down;
     pt = d;
-    c = c * func_0032BE50(1.308996677f);
-    h0 = func_0012A580(p, idx) - k;
-    h1 = func_0012A580(p, en) - D_0049B4C8;
+    c = c * cosf(1.308996677f);
+    h0 = mapid_get_triangle_plane_distance_0012A580(p, idx) - k;
+    h1 = mapid_get_triangle_plane_distance_0012A580(p, en) - D_0049B4C8;
     down[0] = 0.0f;
     down[1] = -1.0f;
     down[2] = 0.0f;
     down[3] = 1.0f;
-    h = func_0012A580(p, en) / D_0049B458;
+    h = mapid_get_triangle_plane_distance_0012A580(p, en) / D_0049B458;
     k = D_0049B458;
     *(Q_0012B2D0 *)d = *(Q_0012B2D0 *)p;
     D_0049B4CC = h;
@@ -463,12 +463,12 @@ clear:
     d[0] -= q->x40[0];
     d[1] -= q->x40[1];
     d[2] -= q->x40[2];
-    func_00320258((s32)pu, n, pd);
-    func_00320258((s32)pu, pu, pt);
+    sceVu0OuterProduct((s32)pu, n, pd);
+    sceVu0OuterProduct((s32)pu, pu, pt);
     if ((s32)(q->flags >> 41) & 1) {
-        if (-func_0032BE50(1.396263123f) < n[1]) {
+        if (-cosf(1.396263123f) < n[1]) {
             if (u[1] < 0.0f) {
-                if (D_0049B4D0 < -3.0f) func_0012B000(a);
+                if (D_0049B4D0 < -3.0f) mapid_chr_try_start_type1_0012B000(a);
             } else if (u[1] >= 0.0f) {
                 D_0049B4BC = (s32)ea;
                 D_0049B4C0 = (s32)eb;
@@ -478,9 +478,9 @@ clear:
             if (30.0f < D_0049B4D0) return 1;
             D_0049B4D8 = 0;
             if (D_0049B4D0 < -3.0f) {
-                func_0012B000(a);
+                mapid_chr_try_start_type1_0012B000(a);
             } else {
-                r = ((s32 (*)(u8 *, f32 *, s32))func_0012B080)(a, p, en);
+                r = ((s32 (*)(u8 *, f32 *, s32))mapid_classify_step_height_0012B080)(a, p, en);
                 if (r & 2) {
                     D_0049B4B4 = D_0049B4BC;
                     D_0049B4B8 = D_0049B4C0;
@@ -494,10 +494,10 @@ clear:
         }
     }
     D_0049B4B0++;
-    return func_0012B2D0(a, p, en);
+    return mapid_move_across_triangles_0012B2D0(a, p, en);
 }
 
-void func_0012B9D0(f32 *a, f32 *b) {
+void mapid_slide_along_edge_0012B9D0(f32 *a, f32 *b) {
     u8 unused[32];
     f32 v0[4];
     f32 v1[4];
@@ -517,8 +517,8 @@ void func_0012B9D0(f32 *a, f32 *b) {
     v1[0] = b[0] - a[0];
     v1[2] = b[2] - a[2];
     v1[1] = z;
-    func_003202A0((s32)v2, (s32)v0);
-    func_00320500(m0);
+    sceVu0Normalize((s32)v2, (s32)v0);
+    sceVu0UnitMatrix(m0);
     m0[6] = z;
     m0[9] = z;
     m0[1] = z;
@@ -528,11 +528,11 @@ void func_0012B9D0(f32 *a, f32 *b) {
     m0[8] = v2[2];
     m0[0] = v2[0];
     m0[2] = -v2[2];
-    func_003201E0(v3, m0, v1);
-    func_00320320(m1, m0);
+    sceVu0ApplyMatrix(v3, m0, v1);
+    sceVu0InversMatrix(m1, m0);
     v3[2] = z;
     loop:
-    func_003201E0(v4, m1, v3);
+    sceVu0ApplyMatrix(v4, m1, v3);
     x = v4[0];
     y = v4[2];
     if (-v2[2] * x + v2[0] * y >= 0.0f) {
@@ -543,114 +543,114 @@ void func_0012B9D0(f32 *a, f32 *b) {
     b[2] = a[2] + y;
 }
 
-s32 func_0012BB78(void *arg0) {
+s32 chr_get_map_id_raw_0012BB78(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x854) & 0x7F;
 }
 
-s32 func_0012BB88(u8 *arg0) {
+s32 chr_get_map_id_0012BB88(u8 *arg0) {
     u32 v = *(s32 *)(arg0 + 0x854) & 0x7F;
     if (v - 0x30 < 16) return D_0049B460[v - 0x30];
     return v;
 }
 
-s32 func_0012BBC0(void *arg0) {
+s32 chr_get_map_attr_bit15_0012BBC0(void *arg0) {
     return (*(s32 *)((u8 *)arg0 + 0x854) >> 15) & 3;
 }
 
-s32 func_0012BBD0(void *arg0) {
+s32 chr_get_map_attr_bit11_0012BBD0(void *arg0) {
     return (*(s32 *)((u8 *)arg0 + 0x854) >> 11) & 3;
 }
 
-s32 func_0012BBE0(u8 *arg0) {
+s32 chr_get_map_attr_bit7_0012BBE0(u8 *arg0) {
     s32 v = *(s32 *)(arg0 + 0x854) >> 7;
     return (v & 3) | ((v & 0xC3) >> 4);
 }
 
-s32 func_0012BC00(void) {
+s32 return_zero_0012BC00(void) {
     return 0;
 }
 
-s32 func_0012BC08(u8 *p) {
+s32 chr_get_map_color_r_0012BC08(u8 *p) {
     u32 c = *(u32 *)(p + 0x854);
-    u16 v = func_0012CD10() ? c >> 17 : 0x4210;
+    u16 v = mapid_is_new_version_0012CD10() ? c >> 17 : 0x4210;
     return v & 0x1F;
 }
 __asm__(".balign 8");
 
-s32 func_0012BC40(u8 *p) {
+s32 chr_get_map_color_g_0012BC40(u8 *p) {
     u32 c = *(u32 *)(p + 0x854);
-    s16 v = func_0012CD10() ? c >> 17 : 0x4210;
+    s16 v = mapid_is_new_version_0012CD10() ? c >> 17 : 0x4210;
     return (v >> 5) & 0x1F;
 }
 
-s32 func_0012BC78(u8 *p) {
+s32 chr_get_map_color_b_0012BC78(u8 *p) {
     u32 c = *(u32 *)(p + 0x854);
-    u16 v = func_0012CD10() ? c >> 17 : 0x4210;
+    u16 v = mapid_is_new_version_0012CD10() ? c >> 17 : 0x4210;
     return v >> 10;
 }
 __asm__(".balign 8");
 
-void func_0012BCB0(s32 a, s32 b) {
+void Sg_IdSetEventID(s32 a, s32 b) {
     u32 i = a - 0x30;
     if (!(i < 0x10)) { s32 ra;
     GET_RA(ra);
-    func_0012A130(1, D_0047B1B0, D_0047B1E0, 0x3FF, D_0047B1F0, ra);
+    dbg_assert_printf_0012A130(1, D_0047B1B0, D_0047B1E0, 0x3FF, D_0047B1F0, ra);
     } D_0049B460[i] = b;
 }
 
-s32 func_0012BD28(s32 a) {
+s32 Sg_IdGetEventID(s32 a) {
     u32 i = a - 0x30;
     if (!(i < 0x10)) { s32 ra;
     GET_RA(ra);
-    func_0012A130(1, D_0047B1B0, D_0047B1E0, 0x404, D_0047B220, ra);
+    dbg_assert_printf_0012A130(1, D_0047B1B0, D_0047B1E0, 0x404, D_0047B220, ra);
     } return D_0049B460[i];
 }
 
-void func_0012BD98(void) {
+void mapid_dump_event_ids_0012BD98(void) {
     s32 i;
-    func_0012A1B8(D_0047B250);
-    for (i = 0; i < 0x10; i++) func_0012A1B8(D_0047B260, i + 1, D_0049B460[i]);
-    func_0012A1B8(D_0047B270);
+    dbg_printf_0012A1B8(D_0047B250);
+    for (i = 0; i < 0x10; i++) dbg_printf_0012A1B8(D_0047B260, i + 1, D_0049B460[i]);
+    dbg_printf_0012A1B8(D_0047B270);
 }
 
-void func_0012BE18(void *arg0) {
+void chr_reset_map_id_info_0012BE18(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x854) = 0xFFFE0000;
 }
 
-s32 func_0012BE28(void *arg0) {
+s32 chr_get_map_attr_bit9_0012BE28(void *arg0) {
     return (*(s32 *)((u8 *)arg0 + 0x854) >> 9) & 3;
 }
 
-void func_0012BE38(s32 a) {
+void mapid_set_event_table_index_0012BE38(s32 a) {
     if (!((u32)a < 2)) { s32 ra;
     GET_RA(ra);
-    func_0012A130(1, D_0047B280, D_0047B1E0, 0x421, 0, ra);
+    dbg_assert_printf_0012A130(1, D_0047B280, D_0047B1E0, 0x421, 0, ra);
     } D_0049B4E8 = a;
 }
 
 /* 0 diffs */
 extern u8 D_0047B298[];
 extern u8 D_0049B4E0[];
-void func_0012BE98(s32 n, s32 v) {
+void mapid_set_event_table_value_0012BE98(s32 n, s32 v) {
     if (n >= 4) {
         s32 ra;
         SAVE_RA(ra);
-        func_0012A130(1, D_0047B298, D_0047B1E0, 0x426, 0, ra);
+        dbg_assert_printf_0012A130(1, D_0047B298, D_0047B1E0, 0x426, 0, ra);
     }
     D_0049B4E0[n + *(s8 *)&D_0049B4E8 * 4] = v;
 }
 
 extern u8 D_0049B4E0[];
-s32 func_0012BF18(s32 x) {
+s32 mapid_get_chr_effect_value_0012BF18(s32 x) {
     u8 *a = (u8 *)x;
     if (*(s8 *)(a + 0x1A1) == 2) return !((*(u64 *)(a + 0x1A8) >> 61) & 1) ? 9 : 8;
-    return D_0049B4E0[((s32 (*)(void *))func_0012BE28)(a) + *(s8 *)&D_0049B4E8 * 4];
+    return D_0049B4E0[((s32 (*)(void *))chr_get_map_attr_bit9_0012BE28)(a) + *(s8 *)&D_0049B4E8 * 4];
 }
 
 extern u8 D_0049B4E0[];
 extern void t_0012BE38(s32) __asm__("func_0012BE38");
 
-void func_0012BF80(void) {
+void mapid_reset_event_ids_0012BF80(void) {
     s32 i;
     for (i = 0; i < 20; i++) {
         D_0049B460[i] = 0;
@@ -662,7 +662,7 @@ void func_0012BF80(void) {
     t_0012BE38(0);
 }
 
-/* func_0012BFE0: matching draft */
+/* mapid_update_chr_ground_0012BFE0: matching draft */
 extern s32 D_0049B4D4;
 extern s32 D_0049B4B0;
 extern u8 D_0049B4D8;
@@ -687,11 +687,11 @@ typedef struct E_0012BFE0 {
     s16 x852;
     s32 x854;
 } E_0012BFE0;
-s32 func_0012B2D0(u8 *, f32 *, s32);
-void func_0012B1B8(s32);
-s32 func_0012A510(u8 *, s32);
+s32 mapid_move_across_triangles_0012B2D0(u8 *, f32 *, s32);
+void mapid_chr_start_step_action_0012B1B8(s32);
+s32 mapid_get_triangle_normal_0012A510(u8 *, s32);
 
-void func_0012BFE0(u8 *a) {
+void mapid_update_chr_ground_0012BFE0(u8 *a) {
     E_0012BFE0 *p = (E_0012BFE0 *)a;
     f32 v[4];
     f32 scale;
@@ -714,12 +714,12 @@ void func_0012BFE0(u8 *a) {
     v[0] = p->x40[0] = p->pos[0] * scale;
     v[1] = p->x40[1] = p->pos[1] * scale;
     v[2] = p->x40[2] = p->pos[2] * scale;
-    if (func_0011D510() != 0 && ((s32)(p->flags >> 41) & 1)) {
+    if (pad_get_value_0035474C_0011D510() != 0 && ((s32)(p->flags >> 41) & 1)) {
         found = 1;
         p->x852 = -1;
     }
     n.s = p->x852;
-    if (p->x852 == -1) p->x852 = n.s = func_0012A808(v);
+    if (p->x852 == -1) p->x852 = n.s = mapid_find_triangle_at_0012A808(v);
     prev = n.s;
     v[1] = 0.0f;
     v[0] += p->vel[0] * scale;
@@ -742,15 +742,15 @@ void func_0012BFE0(u8 *a) {
             if (i >= 4) return;
             D_0049B4B0 = 0;
             D_0049B4D8 = 0;
-            if (func_0012B2D0(a, v, p->x852) == 0 || (func_0011D510() != 0 && ((s32)(p->flags >> 41) & 1))) {
+            if (mapid_move_across_triangles_0012B2D0(a, v, p->x852) == 0 || (pad_get_value_0035474C_0011D510() != 0 && ((s32)(p->flags >> 41) & 1))) {
                 goto fail;
             }
-            if (p->x852 != -1) func_0012B9D0(p->x40, v);
+            if (p->x852 != -1) mapid_slide_along_edge_0012B9D0(p->x40, v);
             p->x852 = prev;
             i++;
         }
     fail:
-        ((void (*)(u8 *, f32 *))func_0012B1B8)(a, v);
+        ((void (*)(u8 *, f32 *))mapid_chr_start_step_action_0012B1B8)(a, v);
         *(u16 *)&n = *(u16 *)&p->x852;
     }
     if (n.s != -1 && D_003596B0 != 0) {
@@ -758,14 +758,14 @@ void func_0012BFE0(u8 *a) {
     } else {
         p->x854 = 0xFFFE0000;
     }
-    func_0012A510(a + 0x80, n.s);
-    r2 = func_0012A580(v, p->x852);
+    mapid_get_triangle_normal_0012A510(a + 0x80, n.s);
+    r2 = mapid_get_triangle_plane_distance_0012A580(v, p->x852);
     p->x178 = r2 / scale;
     p->pos[0] = v[0] / scale;
     p->pos[2] = v[2] / scale;
 }
 
-f32 func_0012C2B0(f32 *a, f32 *b) {
+f32 vec_distance_xz_0012C2B0(f32 *a, f32 *b) {
     f32 d[4];
     d[0] = b[0] - a[0];
     d[2] = b[2] - a[2];
@@ -784,7 +784,7 @@ typedef struct E_0012C318 {
     f32 x52C;
 } E_0012C318;
 
-s32 func_0012C318(u8 *pa, u8 *pb, f32 r, f32 d) {
+s32 mapid_resolve_chr_pair_collision_0012C318(u8 *pa, u8 *pb, f32 r, f32 d) {
     f32 unused[4];
     f32 v[4];
     E_0012C318 *a = (E_0012C318 *)pa;
@@ -798,9 +798,9 @@ s32 func_0012C318(u8 *pa, u8 *pb, f32 r, f32 d) {
     if (b->x52C < 0.0f) {
         wa = 0.0f;
         if (a->x52C < wa) {
-            wa = func_0012C2B0(a->old, a->pos);
+            wa = vec_distance_xz_0012C2B0(a->old, a->pos);
             flag = 1;
-            wb = func_0012C2B0(b->old, b->pos);
+            wb = vec_distance_xz_0012C2B0(b->old, b->pos);
             if (wa == wb) return 0;
             u = wa < wb ? wb : wa;
             wa /= u;
@@ -819,7 +819,7 @@ s32 func_0012C318(u8 *pa, u8 *pb, f32 r, f32 d) {
     v[1] = 0.0f;
     v[2] = a->pos[2] - b->pos[2];
     ov = r - d;
-    func_003202A0((s32)v, (s32)v);
+    sceVu0Normalize((s32)v, (s32)v);
     d = wa * ov / (wa + wb);
     if (d < 0.0f) return 0;
     u = ov - d;
@@ -853,7 +853,7 @@ s32 func_0012C318(u8 *pa, u8 *pb, f32 r, f32 d) {
     }
 }
 
-void func_0012C648(s32 n) {
+void mapid_sort_chrs_by_field18_0012C648(s32 n) {
     s32 i;
     s32 j;
     s32 m;
@@ -870,15 +870,15 @@ void func_0012C648(s32 n) {
     };
 }
 
-void func_0012C6F8(s32 arg0, s32 arg1) {
+void mapid_set_debug_value_003596B4_0012C6F8(s32 arg0, s32 arg1) {
     if (arg0 == 0x1113) D_003596B4 = arg1;
-    else func_00336D60(0);
+    else exit(0);
 }
 
 extern s32 D_0049B590;
-void func_0012BFE0(u8 *);
-s32 func_0012C318(u8 *, u8 *, f32, f32);
-s32 func_00159EC0(u8 *, s32);
+void mapid_update_chr_ground_0012BFE0(u8 *);
+s32 mapid_resolve_chr_pair_collision_0012C318(u8 *, u8 *, f32, f32);
+s32 atel_request_event_by_model_00159EC0(u8 *, s32);
 
 typedef struct E_0012C718 {
     u8 pad0[2];
@@ -920,7 +920,7 @@ typedef struct E_0012C718 {
     u8 pad6D8[0x188];
 } E_0012C718;
 
-void func_0012C718(void) {
+void mapid_update_all_chrs_0012C718(void) {
     E_0012C718 *p;
     E_0012C718 *b;
     s32 i;
@@ -950,7 +950,7 @@ void func_0012C718(void) {
                     p->pos[1] += p->vel[1];
                     p->pos[2] += p->vel[2];
                 } else {
-                    func_0012BFE0((u8 *)p);
+                    mapid_update_chr_ground_0012BFE0((u8 *)p);
                     p->pos[1] += p->vel[1];
                 }
                 {
@@ -968,7 +968,7 @@ void func_0012C718(void) {
                 }
             }
         }
-        func_0012C648(D_0049B590);
+        mapid_sort_chrs_by_field18_0012C648(D_0049B590);
         moved = 0;
         for (i = 0; i < D_0049B590; i++) {
             p = (E_0012C718 *)D_0049B4F0[i];
@@ -982,9 +982,9 @@ void func_0012C718(void) {
                 ra = p->x514;
                 rb = b->x514;
                 r = ra + rb;
-                d = func_0012C2B0(p->pos, b->pos);
+                d = vec_distance_xz_0012C2B0(p->pos, b->pos);
                 if (r <= d) continue;
-                moved += func_0012C318((u8 *)p, (u8 *)b, r, d);
+                moved += mapid_resolve_chr_pair_collision_0012C318((u8 *)p, (u8 *)b, r, d);
                 if (p->b41 && p->x160 != 0.0f) b->b46 = 1;
                 if (b->b41 && b->x160 != 0.0f) p->b46 = 1;
             }
@@ -994,25 +994,25 @@ void func_0012C718(void) {
     for (p = (E_0012C718 *)D_003514DC; p != (E_0012C718 *)D_003514DC + D_003514E0; p++) {
         if (p->x2 != 0 && (p->x19B == 0 || p->x19C != 0)) {
             if ((*(u64 *)((u8 *)p + 0x1A8) & 0xC00000000000UL) == 0x400000000000UL) {
-                func_00159EC0((u8 *)p, 2);
+                atel_request_event_by_model_00159EC0((u8 *)p, 2);
             }
             p->b47 = p->b46;
         }
     }
 }
 
-u32 func_0012CCB0(u32 arg0) {
-    if (func_0012CD10() == 0) return 0x4210;
+u32 mapid_color_from_attr_0012CCB0(u32 arg0) {
+    if (mapid_is_new_version_0012CD10() == 0) return 0x4210;
     return arg0 >> 17;
 }
 
-u32 func_0012CCE0(u8 *arg0) {
+u32 chr_get_map_color_0012CCE0(u8 *arg0) {
     u32 v = *(u32 *)(arg0 + 0x854);
-    if (func_0012CD10() == 0) return 0x4210;
+    if (mapid_is_new_version_0012CD10() == 0) return 0x4210;
     return v >> 17;
 }
 
-s32 func_0012CD10(void) {
+s32 mapid_is_new_version_0012CD10(void) {
     return D_0049B598;
 }
 
@@ -1033,16 +1033,16 @@ typedef struct {
     Ent_0012CD20 *x1C;
 } Hdr_0012CD20;
 
-void func_0012CD20(u8 *a) {
+void Sg_IdInit(u8 *a) {
     Hdr_0012CD20 *h = (Hdr_0012CD20 *)a;
     s32 d;
     s32 i;
 
     if (h == 0) {
-        func_0012A370(0);
+        mapid_set_data_0012A370(0);
         return;
     }
-    if (h->x4 < 0x723) ((void (*)(s32, u8 *, u8 *))func_00189D78)(0, D_0047B2A8, D_0047B2B8);
+    if (h->x4 < 0x723) ((void (*)(s32, u8 *, u8 *))assert_dialog_00189D78)(0, D_0047B2A8, D_0047B2B8);
     D_0049B598 = h->x4 > 0x1202;
     d = (s32)h - h->x0;
     if (d != 0) {
@@ -1053,79 +1053,79 @@ void func_0012CD20(u8 *a) {
             h->x1C[i].xC += d;
         }
     }
-    func_0012A370((s32)h);
+    mapid_set_data_0012A370((s32)h);
 }
 
-void func_0012CE00(u8 *a) {
-    func_0012CD20(a);
+void mapid_init_thunk_0012CE00(u8 *a) {
+    Sg_IdInit(a);
 }
 
-s32 func_0012CE08(void) {
+s32 mapid_cycle_debug_draw_mode_0012CE08(void) {
     if (++D_003596D4 >= 4) D_003596D4 = 0;
     return D_003596D4;
 }
 
-void func_0012CE30(void) {
-    func_0012A370(0);
+void mapid_clear_0012CE30(void) {
+    mapid_set_data_0012A370(0);
 }
 
-void func_0012CE38(void) {
+void mapsel_load_settings_0012CE38(void) {
     s32 r;
-    if (D_00473A54 == 0) { func_001009A0(1);
+    if (D_00473A54 == 0) { sys_set_flag_00497991_001009A0(1);
     return;
-    } r = func_00106240(5);
-    if (r) func_0034062C((s32)D_0049B660, r);
-    r = func_00106240(7);
-    if (r) func_0034062C((s32)D_0049B6A0, r);
-    r = func_00106240(6);
-    if (r) func_0034062C((s32)D_0049B5A0, r);
-    r = func_00106240(8);
-    if (r) func_0034062C((s32)D_0049B5E0, r);
-    r = func_00106240(0xC);
-    if (r) func_0034062C((s32)D_0049B6E0, r);
-    r = func_00106240(0xD);
-    if (r) func_0034062C((s32)D_0049B620, r);
-    func_001009A0(1 - func_00106268(9));
+    } r = res_get_entry_address_00106240(5);
+    if (r) strcpy((s32)D_0049B660, r);
+    r = res_get_entry_address_00106240(7);
+    if (r) strcpy((s32)D_0049B6A0, r);
+    r = res_get_entry_address_00106240(6);
+    if (r) strcpy((s32)D_0049B5A0, r);
+    r = res_get_entry_address_00106240(8);
+    if (r) strcpy((s32)D_0049B5E0, r);
+    r = res_get_entry_address_00106240(0xC);
+    if (r) strcpy((s32)D_0049B6E0, r);
+    r = res_get_entry_address_00106240(0xD);
+    if (r) strcpy((s32)D_0049B620, r);
+    sys_set_flag_00497991_001009A0(1 - res_get_entry_00106268(9));
 }
 
-void func_0012CF20(void) {
-    func_001061C8(5, D_0049B660);
-    func_001061C8(7, D_0049B660 + 0x40);
-    func_001061C8(6, D_0049B5A0);
-    func_001061C8(8, D_0049B5A0 + 0x40);
-    func_001061C8(0xC, D_0049B660 + 0x80);
-    func_001061C8(0xD, D_0049B5A0 + 0x80);
+void mapsel_save_settings_0012CF20(void) {
+    res_set_string_entry_001061C8(5, D_0049B660);
+    res_set_string_entry_001061C8(7, D_0049B660 + 0x40);
+    res_set_string_entry_001061C8(6, D_0049B5A0);
+    res_set_string_entry_001061C8(8, D_0049B5A0 + 0x40);
+    res_set_string_entry_001061C8(0xC, D_0049B660 + 0x80);
+    res_set_string_entry_001061C8(0xD, D_0049B5A0 + 0x80);
 }
 
-void func_0012CF98(s32 arg0) {
+void mapsel_set_current_slot_0012CF98(s32 arg0) {
     D_003596D8 = arg0;
-    func_00106148(0xE, arg0);
+    res_set_entry_00106148(0xE, arg0);
 }
 
-s32 func_0012CFB0(void) {
+s32 mapsel_get_current_slot_0012CFB0(void) {
     return D_003596D8;
 }
 
-u8 *func_0012CFC0(s32 arg0) {
+u8 *mapsel_get_slot_name_0012CFC0(s32 arg0) {
     if (arg0 != 0) return D_003596D8 * 64 + D_0049B5A0;
     return D_003596D8 * 64 + D_0049B660;
 }
 
-void func_0012CFF8(s32 a, s32 b) {
-    if (b) func_0034062C((s32)(D_0049B5A0 + D_003596D8 * 64), a);
-    else func_0034062C((s32)(D_0049B660 + D_003596D8 * 64), a);
-    func_0012CF20();
+void mapsel_set_slot_name_0012CFF8(s32 a, s32 b) {
+    if (b) strcpy((s32)(D_0049B5A0 + D_003596D8 * 64), a);
+    else strcpy((s32)(D_0049B660 + D_003596D8 * 64), a);
+    mapsel_save_settings_0012CF20();
 }
 
-void func_0012D060(s32 arg0) {
+void mapsel_set_value_0049B728_0012D060(s32 arg0) {
     D_0049B728 = arg0;
 }
 
-s32 func_0012D070(void) {
+s32 mapsel_get_value_0049B728_0012D070(void) {
     return D_0049B728;
 }
 
-void func_0012D080(void) {
+void stub_0012D080(void) {
 }
 
 extern u8 *D_0049B720;
@@ -1137,60 +1137,60 @@ extern u8 D_0047B328[];
 extern u8 D_0047B350[];
 extern u8 D_0047B368[];
 extern u8 D_0047B380[];
-void func_00182188(u8 *, u8 *);
+void map_load_debug_files_00182188(u8 *, u8 *);
 
-void func_0012D088(void) {
+void mapsel_load_current_map_0012D088(void) {
     u8 a[0x40];
     u8 b[0x40];
     u8 c[0x50];
     s32 r;
-    func_0012D080();
-    func_00181FC0();
+    stub_0012D080();
+    map_unload_and_reset_00181FC0();
     D_00358EB0[0] = 0;
     D_0049B720 = D_0049B660 + D_003596D8 * 0x40;
     D_0049B724 = D_0049B5A0 + D_003596D8 * 0x40;
-    switch (func_0012CFB0()) {
+    switch (mapsel_get_current_slot_0012CFB0()) {
     case 1:
         if (D_0049B728 != 0) {
-            func_0033FF08(D_00358EB0, (s32)D_0047B2D0, D_0049B720, D_0049B724);
-            func_0034062C((s32)a, (s32)D_0049B724);
-            func_0034062C((s32)b, (s32)D_0049B724);
+            sprintf(D_00358EB0, (s32)D_0047B2D0, D_0049B720, D_0049B724);
+            strcpy((s32)a, (s32)D_0049B724);
+            strcpy((s32)b, (s32)D_0049B724);
             a[4] = 0;
             b[6] = 0;
-            func_0033FF08(c, (s32)D_0047B2F8, a, b);
-            func_0012A1B8(D_0047B318, D_00358EB0, c);
+            sprintf(c, (s32)D_0047B2F8, a, b);
+            dbg_printf_0012A1B8(D_0047B318, D_00358EB0, c);
         } else {
-            func_0033FF08(c, (s32)D_0047B2D0, D_0049B720, D_0049B724);
+            sprintf(c, (s32)D_0047B2D0, D_0049B720, D_0049B724);
         }
         break;
     case 0:
-        func_0033FF08(c, (s32)D_0047B2F8, D_0049B720, D_0049B724);
+        sprintf(c, (s32)D_0047B2F8, D_0049B720, D_0049B724);
         break;
     case 2:
-        func_0033FF08(c, (s32)D_0047B328, D_0049B720, D_0049B724);
+        sprintf(c, (s32)D_0047B328, D_0049B720, D_0049B724);
         break;
     }
-    func_0033FF08(a, (s32)D_0047B350, c);
-    func_0033FF08(b, (s32)D_0047B368, c);
-    func_00182188(a, b);
+    sprintf(a, (s32)D_0047B350, c);
+    sprintf(b, (s32)D_0047B368, c);
+    map_load_debug_files_00182188(a, b);
     r = 0;
     if ((s8)D_00358EB0[0] != 0) {
-        func_0033FF08(a, (s32)D_0047B380, D_00358EB0);
-        r = func_00129140((s32)a);
+        sprintf(a, (s32)D_0047B380, D_00358EB0);
+        r = pcfile_read_00129140((s32)a);
     }
     if (r == 0) {
-        func_0033FF08(a, (s32)D_0047B380, c);
-        r = func_00129140((s32)a);
+        sprintf(a, (s32)D_0047B380, c);
+        r = pcfile_read_00129140((s32)a);
     }
-    ((void (*)(s32))func_0012CD20)(r);
-    func_0012CF20();
+    ((void (*)(s32))Sg_IdInit)(r);
+    mapsel_save_settings_0012CF20();
 }
 
-s32 func_0012D2B8(void *out, void *a, void *b) {
+s32 mapid_project_point_clipped_0012D2B8(void *out, void *a, void *b) {
     s32 v[4] __attribute__((aligned(16)));
     u128 q;
 
-    func_00320CD8(v, b, a, 0);
+    sceVu0RotTransPers(v, b, a, 0);
     if (v[2] < 0) {
         return 1;
     }
@@ -1212,13 +1212,13 @@ s32 func_0012D2B8(void *out, void *a, void *b) {
     return 0;
 }
 
-void func_0012D350(void) {
+void mapid_toggle_debug_flag_003596DC_0012D350(void) {
     D_003596DC = (D_003596DC + 1) & 1;
 }
 
 extern s32 D_0049B72C;
 extern u8 *D_0049B730;
-s32 func_0012D2B8(void *out, void *a, void *b);
+s32 mapid_project_point_clipped_0012D2B8(void *out, void *a, void *b);
 
 typedef struct {
     u64 nloop : 15;
@@ -1252,7 +1252,7 @@ typedef struct {
     u8 *tris;
 } Ent_0012D368;
 
-void func_0012D368(s32 verts, Ent_0012D368 *entry, void *m, s32 pkt, s32 arg4) {
+void mapid_draw_triangle_colored_0012D368(s32 verts, Ent_0012D368 *entry, void *m, s32 pkt, s32 arg4) {
     f32 v[3][4];
     s32 col[4];
     u8 *p;
@@ -1290,19 +1290,19 @@ void func_0012D368(s32 verts, Ent_0012D368 *entry, void *m, s32 pkt, s32 arg4) {
         s16 *s = (s16 *)(*(s16 *)(t + 0) * 8 + verts);
         set3_0012D368(v[0], s[0], s[1], s[2]);
         }
-        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x10), v[0], m)) continue;
+        if (mapid_project_point_clipped_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x10), v[0], m)) continue;
         {
         s16 *s = (s16 *)(*(s16 *)(t + 2) * 8 + verts);
         set3_0012D368(v[1], s[0], s[1], s[2]);
         }
-        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x30), v[1], m)) continue;
+        if (mapid_project_point_clipped_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x30), v[1], m)) continue;
         {
         s16 *s = (s16 *)(*(s16 *)(t + 4) * 8 + verts);
         set3_0012D368(v[2], s[0], s[1], s[2]);
         }
-        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x50), v[2], m)) continue;
+        if (mapid_project_point_clipped_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x50), v[2], m)) continue;
         count++;
-        c = func_0012CCB0(*(u32 *)(t + 0xC));
+        c = mapid_color_from_attr_0012CCB0(*(u32 *)(t + 0xC));
         n = D_0049B72C;
         q = (s32 *)(n * 16 + (s32)D_0049B730);
         gray_0012D368(q, (c << 3) & 0xF8);
@@ -1321,7 +1321,7 @@ void func_0012D368(s32 verts, Ent_0012D368 *entry, void *m, s32 pkt, s32 arg4) {
 
 extern s32 D_0049B72C;
 extern u8 *D_0049B730;
-void func_0012D368();
+void mapid_draw_triangle_colored_0012D368();
 
 typedef struct {
     u64 nloop : 15;
@@ -1348,7 +1348,7 @@ static inline void col_0012D6A8(Qw_0012D6A8 *q, u32 c) {
 }
 
 typedef struct { s32 x0; s32 x4; s16 n; s16 xA; u8 *tris; } Ent_0012D6A8;
-void func_0012D6A8(s32 verts, s32 entry, void *m, s32 pkt, s32 arg4) {
+void mapid_draw_triangle_0012D6A8(s32 verts, s32 entry, void *m, s32 pkt, s32 arg4) {
     u8 *p;
     s16 *s;
     u8 *t;
@@ -1370,8 +1370,8 @@ void func_0012D6A8(s32 verts, s32 entry, void *m, s32 pkt, s32 arg4) {
         D_003596DC = 1;
         break;
     case 3:
-        if (func_0012CD10() != 0) {
-            func_0012D368(verts, entry, m, pkt, arg4);
+        if (mapid_is_new_version_0012CD10() != 0) {
+            mapid_draw_triangle_colored_0012D368(verts, entry, m, pkt, arg4);
             return;
         }
         break;
@@ -1400,11 +1400,11 @@ void func_0012D6A8(s32 verts, s32 entry, void *m, s32 pkt, s32 arg4) {
     i = 0;
     if (i < nn) do {
         set3_0012D6A8(v[0], ((s16 *)verts)[*(s16 *)(t + 0) * 4], ((s16 *)verts)[*(s16 *)(t + 0) * 4 + 1], ((s16 *)verts)[*(s16 *)(t + 0) * 4 + 2]);
-        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x10), v[0], m)) continue;
+        if (mapid_project_point_clipped_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x10), v[0], m)) continue;
         set3_0012D6A8(v[1], ((s16 *)verts)[*(s16 *)(t + 2) * 4], ((s16 *)verts)[*(s16 *)(t + 2) * 4 + 1], ((s16 *)verts)[*(s16 *)(t + 2) * 4 + 2]);
-        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x20), v[1], m)) continue;
+        if (mapid_project_point_clipped_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x20), v[1], m)) continue;
         set3_0012D6A8(v[2], ((s16 *)verts)[*(s16 *)(t + 4) * 4], ((s16 *)verts)[*(s16 *)(t + 4) * 4 + 1], ((s16 *)verts)[*(s16 *)(t + 4) * 4 + 2]);
-        if (func_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x30), v[2], m)) continue;
+        if (mapid_project_point_clipped_0012D2B8(D_0049B730 + (D_0049B72C * 16 + 0x30), v[2], m)) continue;
         if (D_003596DC != 0) c = *(s32 *)(t + 0xC) & 0x3F;
         else c = i & 0x3F;
         col_0012D6A8((Qw_0012D6A8 *)(D_0049B730 + D_0049B72C * 16), c);
@@ -1420,7 +1420,7 @@ void func_0012D6A8(s32 verts, s32 entry, void *m, s32 pkt, s32 arg4) {
     }
 }
 
-void func_0012DA38(void) {
+void mapid_debug_draw_0012DA38(void) {
     f32 m[16];
     f32 tmp[16];
     s32 v;
@@ -1429,40 +1429,40 @@ void func_0012DA38(void) {
     void *a;
     void *b;
     f32 s;
-    v = func_00105830();
-    if (func_001235D0() == 2) {
-        func_001280E0();
-        func_001280A0(0xFF, 0xFF, 0);
-        func_00128208(0x20, 0);
-        func_00128208(0x20, 0x1A0);
-        func_00128208(0x1E0, 0);
-        func_00128208(0x1E0, 0x1A0);
+    v = sys_get_stack_top_003543C8_00105830();
+    if (camera_get_wide_flag_001235D0() == 2) {
+        dbgdraw_begin_lines_001280E0();
+        dbgdraw_set_color_001280A0(0xFF, 0xFF, 0);
+        dbgdraw_add_point_2d_centered_00128208(0x20, 0);
+        dbgdraw_add_point_2d_centered_00128208(0x20, 0x1A0);
+        dbgdraw_add_point_2d_centered_00128208(0x1E0, 0);
+        dbgdraw_add_point_2d_centered_00128208(0x1E0, 0x1A0);
     }
-    o = (u8 *)func_0012A360();
+    o = (u8 *)mapid_get_data_0012A360();
     if (o == 0) return;
     if (D_003596D4 == 0) return;
-    a = func_00108C08();
-    b = func_00108C18();
-    func_0033EBE0((s32)tmp, 0, 0x40);
-    func_00320500(tmp);
-    s = 1.0 / func_0012A350();
+    a = gfx_get_matrix_004995D0_00108C08();
+    b = gfx_get_matrix_00499590_00108C18();
+    memset_lib((s32)tmp, 0, 0x40);
+    sceVu0UnitMatrix(tmp);
+    s = 1.0 / mapid_get_scale_0012A350();
     tmp[10] = s;
     tmp[5] = s;
     tmp[0] = s;
-    func_00320210(m, b, a);
-    func_00320210(m, m, tmp);
+    sceVu0MulMatrix(m, b, a);
+    sceVu0MulMatrix(m, m, tmp);
     for (i = 0; i < *(s16 *)(o + 6); i++) {
-        func_0012D6A8(*(s32 *)(o + 0x18), *(s32 *)(o + 0x1C) + i * 16, m, v, D_003514CC);
+        mapid_draw_triangle_0012D6A8(*(s32 *)(o + 0x18), *(s32 *)(o + 0x1C) + i * 16, m, v, D_003514CC);
         FlushCache(0);
-        func_0031E940(D_003514CC, v);
-        func_0031D4C8(0, 0);
+        sceDmaSend(D_003514CC, v);
+        sceGsSyncPath(0, 0);
     }
 }
 
-void func_0012DBE8(void) {
+void stub_0012DBE8(void) {
 }
 
-f32 func_0012DBF0(f32 *o, f32 *a) {
+f32 math_angle_of_point_xz_0012DBF0(f32 *o, f32 *a) {
     f32 dx = a[0] - o[0];
     f32 dz = a[2] - o[2];
     f32 t;
@@ -1489,20 +1489,20 @@ f32 func_0012DBF0(f32 *o, f32 *a) {
         }
     }
     if (dx < dz) {
-        r = 1.570796012878418 - func_0032BB78(dx / dz);
+        r = 1.570796012878418 - atanf(dx / dz);
     } else {
-        r = func_0032BB78(dz / dx);
+        r = atanf(dz / dx);
     }
     return r + q * 1.570796012878418;
 }
 
 typedef union V_0012DD58 { f32 f[4]; s64 d[2]; } V_0012DD58;
-f32 func_0012DBF0();
+f32 math_angle_of_point_xz_0012DBF0();
 
 /* Rotate v in the XZ plane by ang, about o if given. */
 static inline void rot_0012DD58(V_0012DD58 *v, f32 *o, f32 ang) {
-    f32 c = func_0032BE50(ang);
-    f32 s = func_0032C1C8(ang);
+    f32 c = cosf(ang);
+    f32 s = sinf(ang);
     if (o) {
         f32 x = v->f[0];
         f32 z = v->f[2];
@@ -1518,13 +1518,13 @@ static inline void rot_0012DD58(V_0012DD58 *v, f32 *o, f32 ang) {
     }
 }
 
-s32 func_0012DD58(f32 *o, V_0012DD58 *a, V_0012DD58 *b, V_0012DD58 *d, s32 flag) {
+s32 obstacle_segment_intersect_rotated_0012DD58(f32 *o, V_0012DD58 *a, V_0012DD58 *b, V_0012DD58 *d, s32 flag) {
     V_0012DD58 unk0;
     V_0012DD58 tmp;
     V_0012DD58 p;
     V_0012DD58 q;
     V_0012DD58 unk40;
-    f32 ang = func_0012DBF0(o, a->f);
+    f32 ang = math_angle_of_point_xz_0012DBF0(o, a->f);
     f32 ix;
     p = *b;
     q = *d;
@@ -1555,7 +1555,7 @@ s32 func_0012DD58(f32 *o, V_0012DD58 *a, V_0012DD58 *b, V_0012DD58 *d, s32 flag)
 
 typedef struct { f32 x; f32 y; f32 z; f32 w; } __attribute__((aligned(8))) V_0012E0A0;
 
-f32 func_0012DBF0(f32 *, f32 *);
+f32 math_angle_of_point_xz_0012DBF0(f32 *, f32 *);
 
 static inline void r2_0012E0A0(V_0012E0A0 *v, f32 c, f32 s) {
     f32 x = v->x;
@@ -1565,8 +1565,8 @@ static inline void r2_0012E0A0(V_0012E0A0 *v, f32 c, f32 s) {
 }
 
 static inline void rot_0012E0A0(V_0012E0A0 *v, V_0012E0A0 *o, f32 ang) {
-    f32 c = func_0032BE50(ang);
-    f32 s = func_0032C1C8(ang);
+    f32 c = cosf(ang);
+    f32 s = sinf(ang);
     if (o != NULL) {
         f32 x;
         f32 z;
@@ -1585,7 +1585,7 @@ static inline f32 isect_0012E0A0(f32 x0, f32 z0, f32 x1, f32 z1, f32 z) {
     return (z - z0) * ((x1 - x0) / (z1 - z0)) + x0;
 }
 
-s32 func_0012E0A0(V_0012E0A0 *o, V_0012E0A0 *pos, V_0012E0A0 *p0, V_0012E0A0 *p1, V_0012E0A0 *out, s32 flag) {
+s32 obstacle_segment_intersect_point_0012E0A0(V_0012E0A0 *o, V_0012E0A0 *pos, V_0012E0A0 *p0, V_0012E0A0 *p1, V_0012E0A0 *out, s32 flag) {
     V_0012E0A0 q0;
     V_0012E0A0 p;
     V_0012E0A0 a;
@@ -1593,7 +1593,7 @@ s32 func_0012E0A0(V_0012E0A0 *o, V_0012E0A0 *pos, V_0012E0A0 *p0, V_0012E0A0 *p1
     V_0012E0A0 q1;
     f32 ang;
     f32 x;
-    ang = func_0012DBF0((f32 *)o, (f32 *)pos);
+    ang = math_angle_of_point_xz_0012DBF0((f32 *)o, (f32 *)pos);
     a = *p0;
     b = *p1;
     rot_0012E0A0(&a, o, ang);
@@ -1625,9 +1625,9 @@ typedef struct { f32 x; f32 y; f32 z; f32 w; } __attribute__((aligned(8))) V_001
 
 extern s32 D_00359708;
 extern u8 D_0047B3E8[];
-s32 func_0012DD58();
+s32 obstacle_segment_intersect_rotated_0012DD58();
 
-void func_0012E468(void) {
+void obstacle_intersect_self_test_0012E468(void) {
     V_0012E468 a;
     V_0012E468 b;
     V_0012E468 c;
@@ -1644,18 +1644,18 @@ void func_0012E468(void) {
         c.z = 20.0f;
         d.x = 20.0f;
         d.z = 10.0f;
-        r = func_0012DD58(&a, &b, &c, &d, 1);
-        func_0033ED50(D_0047B3E8, r);
+        r = obstacle_segment_intersect_rotated_0012DD58(&a, &b, &c, &d, 1);
+        printf(D_0047B3E8, r);
     }
 }
 
 /* C++ (exceptions): body comes from src/cxx.cpp, see tools/splice_eh.py. */
-s32 func_0012E500(s32 type, f32 x, f32 y, f32 z) {
+s32 obstacle_create_0012E500(s32 type, f32 x, f32 y, f32 z) {
 }
 
 typedef struct N_0012E6E0 { struct N_0012E6E0 *next; } N_0012E6E0;
 typedef struct { N_0012E6E0 *head; N_0012E6E0 *x4; s32 x8; s32 count; } L_0012E6E0;
-void func_0012E6E0(s32 arg) {
+void obstacle_remove_0012E6E0(s32 arg) {
     N_0012E6E0 *x = (N_0012E6E0 *)arg;
     L_0012E6E0 *l = (L_0012E6E0 *)D_00359710;
     N_0012E6E0 *n;
@@ -1674,11 +1674,11 @@ void func_0012E6E0(s32 arg) {
             n = n->next;
         } while (n);
     }
-    func_0033B2E8((s32 *)x);
+    __builtin_delete((s32 *)x);
     l->x4 = l->head;
 }
 
-void func_0012E760(s32 p, f32 x, f32 y, f32 z) {
+void obstacle_set_position_0012E760(s32 p, f32 x, f32 y, f32 z) {
     f32 *v = (f32 *)(p + 0x10);
     v[0] = x;
     v[1] = y;
@@ -1686,7 +1686,7 @@ void func_0012E760(s32 p, f32 x, f32 y, f32 z) {
     v[3] = 1.0f;
 }
 
-void func_0012E780(void *arg0, f32 arg1) {
+void obstacle_set_field_150_0012E780(void *arg0, f32 arg1) {
     *(f32 *)((u8 *)arg0 + 0x150) = arg1;
 }
 
@@ -1695,7 +1695,7 @@ typedef struct {
     s64 b;
 } Q_0012E788;
 
-void func_0012E788(s32 a, f32 x, f32 y, f32 z, s32 b, f32 w) {
+void obstacle_start_move_0012E788(s32 a, f32 x, f32 y, f32 z, s32 b, f32 w) {
     u8 *p = (u8 *)a;
     f32 *v = (f32 *)(p + 0x170);
     *(Q_0012E788 *)(p + 0x160) = *(Q_0012E788 *)(p + 0x10);
@@ -1709,7 +1709,7 @@ void func_0012E788(s32 a, f32 x, f32 y, f32 z, s32 b, f32 w) {
     *(s32 *)(p + 0x184) = 0;
 }
 
-void func_0012E7D0(void *arg0, s32 arg1) {
+void obstacle_set_field_158_0012E7D0(void *arg0, s32 arg1) {
     *(s8 *)((u8 *)arg0 + 0x158) = arg1;
 }
 
@@ -1737,13 +1737,13 @@ static inline void ll_remove(LList *l, LNode *n) {
         } while (q != NULL);
     }
 }
-void func_0012E7D8(void) {
+void obstacle_remove_all_0012E7D8(void) {
     LList *l = (LList *)D_00359710;
     LNode *p;
     l->iter = l->head;
     while ((p = ll_next(l)) != NULL) {
         ll_remove(l, p);
-        func_0033B2E8((s32 *)p);
+        __builtin_delete((s32 *)p);
         l->iter = l->head;
     }
     l->count = 0;
@@ -1782,7 +1782,7 @@ static inline void transpose_0012E888(Mtx_0012E888 *d, Mtx_0012E888 *s) {
     d->r[3] = r.r[3];
 }
 
-void func_0012E888(void *unused, f32 *v, f32 *from, f32 *to) {
+void obstacle_resolve_slide_0012E888(void *unused, f32 *v, f32 *from, f32 *to) {
     Vec_0012E888 dir;
     Vec_0012E888 loc;
     Mtx_0012E888 rot;
@@ -1826,9 +1826,9 @@ void func_0012E888(void *unused, f32 *v, f32 *from, f32 *to) {
 
 extern f32 *D_0049B734;
 extern f32 *D_0049B738;
-s32 func_0012DD58();
-f32 func_0012DBF0(f32 *, f32 *);
-void func_0012E888();
+s32 obstacle_segment_intersect_rotated_0012DD58();
+f32 math_angle_of_point_xz_0012DBF0(f32 *, f32 *);
+void obstacle_resolve_slide_0012E888();
 
 
 typedef struct Box_0012EB58 {
@@ -1867,7 +1867,7 @@ static inline s32 box_edge_hit(Box_0012EB58 *n, f32 *e, f32 *f) {
     for (i = 0; i < 4; i++) {
         k = i + 1;
         if (k == 4) k = 0;
-        if (func_0012DD58(n->corner[i].f, n->corner[k].f, e, f, 1)) {
+        if (obstacle_segment_intersect_rotated_0012DD58(n->corner[i].f, n->corner[k].f, e, f, 1)) {
             D_0049B734 = n->corner[i].f;
             D_0049B738 = n->corner[k].f;
             return 1;
@@ -1877,11 +1877,11 @@ static inline s32 box_edge_hit(Box_0012EB58 *n, f32 *e, f32 *f) {
 }
 
 static inline f32 *v3sub(f32 *d, f32 *x, f32 *y) {
-    return func_0012F9C0(d, x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+    return vec3_set_0012F9C0(d, x[0] - y[0], x[1] - y[1], x[2] - y[2]);
 }
 
 static inline f32 *v3add(f32 *d, f32 *x, f32 *y) {
-    return func_0012F9C0(d, x[0] + y[0], x[1] + y[1], x[2] + y[2]);
+    return vec3_set_0012F9C0(d, x[0] + y[0], x[1] + y[1], x[2] + y[2]);
 }
 
 static inline void v3dec(f32 *d, f32 *x) {
@@ -1907,7 +1907,7 @@ static inline s32 box_edge_hit2(Box_0012EB58 *n, f32 *e, f32 *f) {
     for (i = 0; i < 4; i++) {
         k = i + 1;
         if (k == 4) k = 0;
-        if (func_0012DD58(n->corner[k].f, n->corner[i].f, e, f, 1)) {
+        if (obstacle_segment_intersect_rotated_0012DD58(n->corner[k].f, n->corner[i].f, e, f, 1)) {
             D_0049B734 = n->corner[k].f;
             D_0049B738 = n->corner[i].f;
             return 1;
@@ -1920,7 +1920,7 @@ static inline void box_state(Box_0012EB58 *m, s32 v) {
     m->x159 = v;
 }
 
-s32 func_0012EB58(s32 a0) {
+s32 obstacle_collide_chr_0012EB58(s32 a0) {
     u8 *arg0 = (u8 *)a0;
     U16_00290690 a, b, c, d, e, f, g, h;
     Box_0012EB58 *n;
@@ -1985,8 +1985,8 @@ s32 func_0012EB58(s32 a0) {
         ang = -t;
         for (i = 0; i < 8; i++) {
             f32 *v = n->corner[i].f;
-            f32 cs = func_0032BE50(ang);
-            f32 sn = func_0032C1C8(ang);
+            f32 cs = cosf(ang);
+            f32 sn = sinf(ang);
             f32 x = v[0];
             f32 z = v[2];
             f32 nx = x * cs + z * sn;
@@ -1999,13 +1999,13 @@ s32 func_0012EB58(s32 a0) {
         n->x18C = 100000000.0f;
     }
 
-    func_0011BF70(arg0, (s64 *)&a);
-    func_0011BFA0(arg0, (s64 *)&b);
+    chr_get_position_xz_0011BF70(arg0, (s64 *)&a);
+    chr_get_velocity_xz_0011BFA0(arg0, (s64 *)&b);
     ret = 0;
-    func_0011A180(arg0);
-    func_0010B660(arg0, (s64 *)&c);
-    func_0010B678(arg0, (s64 *)&d);
-    func_0011C0A0(arg0);
+    chr_get_body_field_1C_0011A180(arg0);
+    chr_get_pair_6C0_0010B660(arg0, (s64 *)&c);
+    chr_get_pair_6D0_0010B678(arg0, (s64 *)&d);
+    chr_get_flag_1B0_bit13_0011C0A0(arg0);
 
     ((LList *)D_00359710)->iter = ((LList *)D_00359710)->head;
     while ((m = (Box_0012EB58 *)ll_next((LList *)D_00359710)) != NULL) {
@@ -2026,7 +2026,7 @@ s32 func_0012EB58(s32 a0) {
         else if (m->pos.f[1] + m->ext[1] < d.f[1]) side = 3;
         else side = 2;
         m->x159 = 4;
-        if (func_0011C0A0(arg0)) {
+        if (chr_get_flag_1B0_bit13_0011C0A0(arg0)) {
             if (m->x158 != 0) {
                 while (1) {
                     v3sub(h.f, a.f, m->prev.f);
@@ -2035,12 +2035,12 @@ s32 func_0012EB58(s32 a0) {
                     if (!box_edge_hit2(m, e.f, f.f)) break;
                     box_state(m, 2);
                     v3dec(b.f, m->rel.f);
-                    func_0012E888(a.f, b.f, D_0049B734, D_0049B738);
+                    obstacle_resolve_slide_0012E888(a.f, b.f, D_0049B734, D_0049B738);
                 }
                 inside = 1;
             }
             if (inside) {
-                func_001183E8(arg0, m->pos.f[1]);
+                chr_set_floor_height_001183E8(arg0, m->pos.f[1]);
                 a.f[0] += b.f[0];
                 a.f[1] += b.f[1];
                 a.f[2] += b.f[2];
@@ -2048,13 +2048,13 @@ s32 func_0012EB58(s32 a0) {
                 a.f[2] += m->rel.f[2];
                 if (m->rel.f[1] < 3.0f) a.f[1] = m->pos.f[1];
                 ret = 1;
-            } else if (func_0012ADE8(arg0)) {
+            } else if (mapid_is_button_and_not_move_type1_0012ADE8(arg0)) {
                 f32 w;
                 box_edge_hit2(m, e.f, f.f);
-                w = func_0012DBF0(D_0049B734, D_0049B738) + 1.570796f;
+                w = math_angle_of_point_xz_0012DBF0(D_0049B734, D_0049B738) + 1.570796f;
                 while (w > 3.141592f) w -= 6.283184f;
                 while (w < -3.141592f) w += 6.283184f;
-                ((void (*)(u8 *, f32))func_0012AE10)(arg0, w);
+                ((void (*)(u8 *, f32))mapid_chr_start_move_0012AE10)(arg0, w);
             }
         } else {
             switch (side) {
@@ -2063,7 +2063,7 @@ s32 func_0012EB58(s32 a0) {
                 break;
             case 1:
                 if (inside) {
-                    func_001183E8(arg0, m->pos.f[1]);
+                    chr_set_floor_height_001183E8(arg0, m->pos.f[1]);
                     a.f[0] += b.f[0];
                     a.f[1] += b.f[1];
                     a.f[2] += b.f[2];
@@ -2076,7 +2076,7 @@ s32 func_0012EB58(s32 a0) {
             case 2:
                 if (hit) {
                     v3dec(b.f, m->rel.f);
-                    func_0012E888(a.f, b.f, D_0049B734, D_0049B738);
+                    obstacle_resolve_slide_0012E888(a.f, b.f, D_0049B734, D_0049B738);
                     v3inc(b.f, m->rel.f);
                     m->x159 = side;
                 }
@@ -2085,42 +2085,42 @@ s32 func_0012EB58(s32 a0) {
         }
     }
 
-    func_0011BFB8(arg0, (s64 *)&b);
-    func_0011BF88(arg0, (s64 *)&a);
-    func_0011C080(arg0, ret);
+    chr_set_velocity_xz_0011BFB8(arg0, (s64 *)&b);
+    chr_set_position_xz_vec_0011BF88(arg0, (s64 *)&a);
+    chr_set_flag_1B0_bit13_0011C080(arg0, ret);
     ((LList *)D_00359710)->iter = ((LList *)D_00359710)->head;
     while ((o = (Box_0012EB58 *)ll_next((LList *)D_00359710)) != NULL) {
-        func_001287E8(o->x159);
-        func_00128118();
-        func_00128188(o->world[0].f);
-        func_00128188(o->world[1].f);
-        func_00128188(o->world[2].f);
-        func_00128188(o->world[3].f);
-        func_00128188(o->world[0].f);
-        func_00128188(o->world[4].f);
-        func_00128188(o->world[5].f);
-        func_00128188(o->world[6].f);
-        func_00128188(o->world[7].f);
-        func_00128188(o->world[4].f);
-        func_001280E0();
-        func_00128188(o->world[1].f);
-        func_00128188(o->world[5].f);
-        func_00128188(o->world[2].f);
-        func_00128188(o->world[6].f);
-        func_00128188(o->world[3].f);
-        func_00128188(o->world[7].f);
+        dbgdraw_set_color_bits_001287E8(o->x159);
+        dbgdraw_begin_line_strip_00128118();
+        dbgdraw_add_point_3d_00128188(o->world[0].f);
+        dbgdraw_add_point_3d_00128188(o->world[1].f);
+        dbgdraw_add_point_3d_00128188(o->world[2].f);
+        dbgdraw_add_point_3d_00128188(o->world[3].f);
+        dbgdraw_add_point_3d_00128188(o->world[0].f);
+        dbgdraw_add_point_3d_00128188(o->world[4].f);
+        dbgdraw_add_point_3d_00128188(o->world[5].f);
+        dbgdraw_add_point_3d_00128188(o->world[6].f);
+        dbgdraw_add_point_3d_00128188(o->world[7].f);
+        dbgdraw_add_point_3d_00128188(o->world[4].f);
+        dbgdraw_begin_lines_001280E0();
+        dbgdraw_add_point_3d_00128188(o->world[1].f);
+        dbgdraw_add_point_3d_00128188(o->world[5].f);
+        dbgdraw_add_point_3d_00128188(o->world[2].f);
+        dbgdraw_add_point_3d_00128188(o->world[6].f);
+        dbgdraw_add_point_3d_00128188(o->world[3].f);
+        dbgdraw_add_point_3d_00128188(o->world[7].f);
         o->prev = o->pos;
     }
     return ret;
 }
 
-void func_0012F8D8(void) {
+void obstacle_remove_all_2_0012F8D8(void) {
     LList *l = (LList *)D_00359710;
     LNode *p;
     l->iter = l->head;
     while ((p = ll_next(l)) != NULL) {
         ll_remove(l, p);
-        func_0033B2E8((s32 *)p);
+        __builtin_delete((s32 *)p);
         l->iter = l->head;
     }
     l->count = 0;
@@ -2129,31 +2129,31 @@ void func_0012F8D8(void) {
     l->x8 = 0;
 }
 
-void func_0012F988(void) {
+void obstacle_list_init_0012F988(void) {
     D_00359710[0] = 0;
     D_00359710[3] = 0;
     D_00359710[1] = 0;
     D_00359710[2] = 0;
 }
 
-void func_0012F9A8(void *arg0, f32 arg1) {
+void obstacle_set_field_18C_0012F9A8(void *arg0, f32 arg1) {
     *(f32 *)((u8 *)arg0 + 0x18c) = arg1;
 }
 
-void func_0012F9B0(f32 *arg0, f32 arg1) {
+void vec3_fill_0012F9B0(f32 *arg0, f32 arg1) {
     arg0[2] = arg1;
     arg0[1] = arg1;
     arg0[0] = arg1;
 }
 
-f32 *func_0012F9C0(f32 *arg0, f32 arg1, f32 arg2, f32 arg3) {
+f32 *vec3_set_0012F9C0(f32 *arg0, f32 arg1, f32 arg2, f32 arg3) {
     arg0[0] = arg1;
     arg0[1] = arg2;
     arg0[2] = arg3;
     return arg0;
 }
 
-void func_0012F9D4(void *a, void *b, void *c) {
+void vu0_matrix_chain_multiply_0012F9D4(void *a, void *b, void *c) {
     __asm__ volatile("lqc2 $vf4, 0x0(%0)\n\tlqc2 $vf5, 0x10(%0)\n\tlqc2 $vf6, 0x20(%0)\n\tlqc2 $vf7, 0x30(%0)\n\t"
         "lqc2 $vf17, 0x0(%1)\n\tlqc2 $vf18, 0x10(%1)\n\tlqc2 $vf19, 0x20(%1)\n\t"
         "lqc2 $vf21, 0x0(%2)\n\tlqc2 $vf22, 0x10(%2)\n\tlqc2 $vf23, 0x20(%2)\n\tlqc2 $vf20, 0x30(%2)"
@@ -2166,7 +2166,7 @@ void func_0012F9D4(void *a, void *b, void *c) {
 extern s32 D_0049B760_m __asm__(" D_0049B760") __attribute__((section(".sdata")));
 extern volatile s32 D_0049B764_m __asm__(" D_0049B764") __attribute__((section(".sdata")));
 
-void func_0012FA08(s32 a, s32 b) {
+void vumatrix_set_table_pointers_0012FA08(s32 a, s32 b) {
     D_0049B760_m = a;
     D_0049B764_m = b;
 }

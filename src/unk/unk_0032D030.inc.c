@@ -4,7 +4,7 @@ __asm__(".balign 16");
 
 extern u32 D_004758CC;
 extern u8 D_0048E800[];
-void func_0032D368(s32 a, s32 b, s32 flags, s32 mode, s32 *rect, s32 *sel, s32 *in);
+void mpeg_setup_mc_0032D368(s32 a, s32 b, s32 flags, s32 mode, s32 *rect, s32 *sel, s32 *in);
 
 typedef struct {
     u32 x0;
@@ -25,7 +25,7 @@ typedef struct {
     s32 idx;
 } Ctx_0032D030;
 
-s32 func_0032D030(s32 n, s32 c, s32 flags, s32 mode, s32 *d, s32 *e, s32 *f) {
+s32 mpeg_decode_macroblock_mc_0032D030(s32 n, s32 c, s32 flags, s32 mode, s32 *d, s32 *e, s32 *f) {
     s32 x = n % D_00475A28;
     s32 y = n / D_00475A28;
     s32 f0 = flags & 1;
@@ -40,11 +40,11 @@ s32 func_0032D030(s32 n, s32 c, s32 flags, s32 mode, s32 *d, s32 *e, s32 *f) {
         s32 cnt;
         s32 i;
         if ((u32)(mode - 1) >= 3) {
-            func_00334230(D_0048E800, mode);
+            mpeg_errorf_00334230(D_0048E800, mode);
             D_00475A08 = 1;
             return 0;
         }
-        func_0032D368(px, py, flags, mode, d, e, f);
+        mpeg_setup_mc_0032D368(px, py, flags, mode, d, e, f);
         while ((*(volatile u32 *)0x1000D400 >> 8) & 1);
         q = (u64 *)((D_004758CC & 0x0FFFFFFF) | 0x20000000);
         cnt = ((Ctx_0032D030 *)D_00475EF8)->buf[((Ctx_0032D030 *)D_00475EF8)->idx].x12C;
@@ -81,9 +81,9 @@ s32 func_0032D030(s32 n, s32 c, s32 flags, s32 mode, s32 *d, s32 *e, s32 *f) {
 extern u8 D_0048E828[];
 extern u8 D_0048E848[];
 extern u8 D_0048E868[];
-void func_0032DA18(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void mpeg_setup_mc_ref_0032DA18(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-void func_0032D368(s32 a, s32 b, s32 flags, s32 mode, s32 *rect, s32 *sel, s32 *in) {
+void mpeg_setup_mc_0032D368(s32 a, s32 b, s32 flags, s32 mode, s32 *rect, s32 *sel, s32 *in) {
     s32 o[4];
     u8 *p;
     s32 v = 1;
@@ -94,18 +94,18 @@ void func_0032D368(s32 a, s32 b, s32 flags, s32 mode, s32 *rect, s32 *sel, s32 *
     if ((flags & 8) || D_00475A7C == 2) {
         if (D_00475AAC == 3) {
             if (mode == 2 || !(flags & 8)) {
-                func_0032DA18(D_00475900, 0, 0, 0, 0x10, a, b, rect[0], rect[1], 0, 0);
+                mpeg_setup_mc_ref_0032DA18(D_00475900, 0, 0, 0, 0x10, a, b, rect[0], rect[1], 0, 0);
             } else if (mode == v) {
-                func_0032DA18(D_00475900, sel[0], 0, 0, 8, a, b, rect[0], rect[1] >> 1, v, 0);
-                func_0032DA18(D_00475900, sel[2], 1, 0, 8, a, b, rect[4], rect[5] >> 1, v, 0);
+                mpeg_setup_mc_ref_0032DA18(D_00475900, sel[0], 0, 0, 8, a, b, rect[0], rect[1] >> 1, v, 0);
+                mpeg_setup_mc_ref_0032DA18(D_00475900, sel[2], 1, 0, 8, a, b, rect[4], rect[5] >> 1, v, 0);
             } else if (mode == 3) {
-                func_0032EFC8(o, in, rect[0], rect[1] >> 1);
-                func_0032DA18(D_00475900, 0, 0, 0, 8, a, b, rect[0], rect[1] >> 1, v, 0);
-                func_0032DA18(D_00475900, 1, 0, 0, 8, a, b, o[0], o[1], v, v);
-                func_0032DA18(D_00475900, 1, 1, 0, 8, a, b, rect[0], rect[1] >> 1, v, 0);
-                func_0032DA18(D_00475900, 0, 1, 0, 8, a, b, o[2], o[3], v, v);
+                mpeg_dual_prime_vectors_0032EFC8(o, in, rect[0], rect[1] >> 1);
+                mpeg_setup_mc_ref_0032DA18(D_00475900, 0, 0, 0, 8, a, b, rect[0], rect[1] >> 1, v, 0);
+                mpeg_setup_mc_ref_0032DA18(D_00475900, 1, 0, 0, 8, a, b, o[0], o[1], v, v);
+                mpeg_setup_mc_ref_0032DA18(D_00475900, 1, 1, 0, 8, a, b, rect[0], rect[1] >> 1, v, 0);
+                mpeg_setup_mc_ref_0032DA18(D_00475900, 0, 1, 0, 8, a, b, o[2], o[3], v, v);
             } else {
-                func_00334230(D_0048E828, mode);
+                mpeg_errorf_00334230(D_0048E828, mode);
             }
         } else {
             u8 *tbl[2][2];
@@ -120,24 +120,24 @@ void func_0032D368(s32 a, s32 b, s32 flags, s32 mode, s32 *rect, s32 *sel, s32 *
             i = 0;
             if (D_00475A7C == k && D_00475A1C != 0) i = e != sel[0];
             if (mode == 1 || !(flags & 8)) {
-                func_0032DA18(tbl[i][sel[0]], 0, 0, 0, 0x10, a, b, rect[0], rect[1], 0, 0);
+                mpeg_setup_mc_ref_0032DA18(tbl[i][sel[0]], 0, 0, 0, 0x10, a, b, rect[0], rect[1], 0, 0);
             } else if (mode == 2) {
-                func_0032DA18(tbl[i][sel[0]], 0, 0, 0, 8, a, b, rect[0], rect[1], 0, 0);
+                mpeg_setup_mc_ref_0032DA18(tbl[i][sel[0]], 0, 0, 0, 8, a, b, rect[0], rect[1], 0, 0);
                 i = 0;
                 if (D_00475A7C == mode) {
                     if (D_00475A1C != 0) {
                         if (e != sel[2]) i = 1;
                     }
                 }
-                func_0032DA18(tbl[i][sel[2]], 0, 0, 8, 8, a, b, rect[4], rect[5], 0, 0);
+                mpeg_setup_mc_ref_0032DA18(tbl[i][sel[2]], 0, 0, 8, 8, a, b, rect[4], rect[5], 0, 0);
             } else if (mode == 3) {
                 if (D_00475A1C) i = 1;
                 else i = 0;
-                func_0032EFC8(o, in, rect[0], rect[1]);
-                func_0032DA18(tbl[0][e], 0, 0, 0, 0x10, a, b, rect[0], rect[1], 0, 0);
-                func_0032DA18(tbl[i][!e], 0, 0, 0, 0x10, a, b, o[0], o[1], 0, 1);
+                mpeg_dual_prime_vectors_0032EFC8(o, in, rect[0], rect[1]);
+                mpeg_setup_mc_ref_0032DA18(tbl[0][e], 0, 0, 0, 0x10, a, b, rect[0], rect[1], 0, 0);
+                mpeg_setup_mc_ref_0032DA18(tbl[i][!e], 0, 0, 0, 0x10, a, b, o[0], o[1], 0, 1);
             } else {
-                func_00334230(D_0048E848, mode);
+                mpeg_errorf_00334230(D_0048E848, mode);
             }
         }
         n = 1;
@@ -146,18 +146,18 @@ void func_0032D368(s32 a, s32 b, s32 flags, s32 mode, s32 *rect, s32 *sel, s32 *
         if (D_00475AAC == 3) {
             v = 1;
             if (mode == 2) {
-                func_0032DA18(D_00475904, 0, 0, 0, 0x10, a, b, rect[2], rect[3], 0, n);
+                mpeg_setup_mc_ref_0032DA18(D_00475904, 0, 0, 0, 0x10, a, b, rect[2], rect[3], 0, n);
             } else {
-                func_0032DA18(D_00475904, sel[1], 0, 0, 8, a, b, rect[2], rect[3] >> 1, v, n);
-                func_0032DA18(D_00475904, sel[3], 1, 0, 8, a, b, rect[6], rect[7] >> 1, v, n);
+                mpeg_setup_mc_ref_0032DA18(D_00475904, sel[1], 0, 0, 8, a, b, rect[2], rect[3] >> 1, v, n);
+                mpeg_setup_mc_ref_0032DA18(D_00475904, sel[3], 1, 0, 8, a, b, rect[6], rect[7] >> 1, v, n);
             }
         } else if (mode == 1) {
-            func_0032DA18(sel[1] ? D_0047591C : D_00475910, 0, 0, 0, 0x10, a, b, rect[2], rect[3], 0, n);
+            mpeg_setup_mc_ref_0032DA18(sel[1] ? D_0047591C : D_00475910, 0, 0, 0, 0x10, a, b, rect[2], rect[3], 0, n);
         } else if (mode == 2) {
-            func_0032DA18(sel[1] ? D_0047591C : D_00475910, 0, 0, 0, 8, a, b, rect[2], rect[3], 0, n);
-            func_0032DA18(sel[3] ? D_0047591C : D_00475910, 0, 0, 8, 8, a, b, rect[6], rect[7], 0, n);
+            mpeg_setup_mc_ref_0032DA18(sel[1] ? D_0047591C : D_00475910, 0, 0, 0, 8, a, b, rect[2], rect[3], 0, n);
+            mpeg_setup_mc_ref_0032DA18(sel[3] ? D_0047591C : D_00475910, 0, 0, 8, 8, a, b, rect[6], rect[7], 0, n);
         } else {
-            func_00334230(D_0048E868, mode);
+            mpeg_errorf_00334230(D_0048E868, mode);
         }
     }
 }
@@ -175,7 +175,7 @@ extern s32 D_004758D0;
 extern void *D_00475700[];
 extern void *D_00475720[];
 
-void func_0032DA18(u8 *tex, s32 a1, s32 a2, s32 a3, s32 h, s32 x, s32 y, s32 w, s32 ht, s32 sh, s32 n) {
+void mpeg_setup_mc_ref_0032DA18(u8 *tex, s32 a1, s32 a2, s32 a3, s32 h, s32 x, s32 y, s32 w, s32 ht, s32 sh, s32 n) {
     s32 cnt;
     Prim_0032DA18 *p;
     Prim_0032DA18 *q;
@@ -324,10 +324,10 @@ typedef struct {
 
 extern s32 D_004758D0;
 extern u8 D_0048E888[];
-void func_0032ECD8(s32, s32, s32);
+void mpeg_add_residual_clamp_0032ECD8(s32, s32, s32);
 void func_0032ED38(s32, s32);
 
-void func_0032DE38(s32 n) {
+void mpeg_run_mc_0032DE38(s32 n) {
     s32 i;
     if (((Ring_0032DE38 *)D_00475EF8)->e[n].x138) {
         for (i = 0; i < ((Ring_0032DE38 *)D_00475EF8)->e[n].x12C; i++) {
@@ -336,18 +336,18 @@ void func_0032DE38(s32 n) {
         }
     }
     if (((Ring_0032DE38 *)D_00475EF8)->e[n].x130) {
-        if (((Ring_0032DE38 *)D_00475EF8)->e[n].x13C) func_00334260((s32)D_0048E888);
+        if (((Ring_0032DE38 *)D_00475EF8)->e[n].x13C) mpeg_report_error_00334260((s32)D_0048E888);
     }
     if (((Ring_0032DE38 *)D_00475EF8)->e[n].x130) {
         func_0032ED38(((Ring_0032DE38 *)D_00475EF8)->e[n].x128, ((Ring_0032DE38 *)D_00475EF8)->e[n].x4);
     } else if (((Ring_0032DE38 *)D_00475EF8)->e[n].x13C) {
         func_0032ED38(((Ring_0032DE38 *)D_00475EF8)->e[n].x128, D_004758D0);
     } else {
-        func_0032ECD8(((Ring_0032DE38 *)D_00475EF8)->e[n].x128, D_004758D0, ((Ring_0032DE38 *)D_00475EF8)->e[n].x4);
+        mpeg_add_residual_clamp_0032ECD8(((Ring_0032DE38 *)D_00475EF8)->e[n].x128, D_004758D0, ((Ring_0032DE38 *)D_00475EF8)->e[n].x4);
     }
 }
 
-void func_0032DFC8(u8 *a) {
+void mpeg_mc_put_luma_0032DFC8(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lw $5, 0x14(%0)\n\t"
@@ -384,7 +384,7 @@ void func_0032DFC8(u8 *a) {
         : "$5", "$6", "$7", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
 }
 
-void func_0032E040(u8 *a) {
+void mpeg_mc_put_chroma_0032E040(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lw $5, 0x14(%0)\n\t"
@@ -430,7 +430,7 @@ void func_0032E040(u8 *a) {
         : "$5", "$6", "$7", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "memory");
 }
 
-void func_0032E0D8(u8 *a) {
+void mpeg_mc_put_luma_halfy_0032E0D8(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -484,7 +484,7 @@ void func_0032E0D8(u8 *a) {
         : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory");
 }
 
-void func_0032E190(u8 *a) {
+void mpeg_mc_put_chroma_halfy_0032E190(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -545,7 +545,7 @@ void func_0032E190(u8 *a) {
         : "$5", "$6", "$7", "$8", "$9", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory");
 }
 
-void func_0032E260(u8 *a) {
+void mpeg_mc_put_luma_halfx_0032E260(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -596,7 +596,7 @@ void func_0032E260(u8 *a) {
         : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory");
 }
 
-void func_0032E310(u8 *a) {
+void mpeg_mc_put_chroma_halfx_0032E310(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -651,7 +651,7 @@ void func_0032E310(u8 *a) {
         : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$11", "$12", "$13", "$14", "$24", "$25", "memory");
 }
 
-void func_0032E3C8(u8 *a) {
+void mpeg_mc_put_luma_halfxy_0032E3C8(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -722,7 +722,7 @@ void func_0032E3C8(u8 *a) {
         : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory");
 }
 
-void func_0032E4C0(u8 *a) {
+void mpeg_mc_put_chroma_halfxy_0032E4C0(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -795,7 +795,7 @@ void func_0032E4C0(u8 *a) {
         : "$5", "$6", "$7", "$8", "$9", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory");
 }
 
-void func_0032E5C0(u8 *a) {
+void mpeg_mc_avg_luma_0032E5C0(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lw $5, 0x14(%0)\n\t"
@@ -844,7 +844,7 @@ void func_0032E5C0(u8 *a) {
         : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
 }
 
-void func_0032E668(u8 *a) {
+void mpeg_mc_avg_chroma_0032E668(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lw $5, 0x14(%0)\n\t"
@@ -896,7 +896,7 @@ void func_0032E668(u8 *a) {
         : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$11", "$12", "$13", "$14", "memory");
 }
 
-void func_0032E718(u8 *a) {
+void mpeg_mc_avg_luma_halfy_0032E718(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -962,7 +962,7 @@ void func_0032E718(u8 *a) {
         : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory");
 }
 
-void func_0032E800(u8 *a) {
+void mpeg_mc_avg_chroma_halfy_0032E800(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -1029,7 +1029,7 @@ void func_0032E800(u8 *a) {
         : "$5", "$6", "$7", "$8", "$9", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory");
 }
 
-void func_0032E8E8(u8 *a) {
+void mpeg_mc_avg_luma_halfx_0032E8E8(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -1092,7 +1092,7 @@ void func_0032E8E8(u8 *a) {
         : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory");
 }
 
-void func_0032E9C8(u8 *a) {
+void mpeg_mc_avg_chroma_halfx_0032E9C8(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -1153,7 +1153,7 @@ void func_0032E9C8(u8 *a) {
         : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$11", "$12", "$13", "$14", "$24", "$25", "memory");
 }
 
-void func_0032EA98(u8 *a) {
+void mpeg_mc_avg_luma_halfxy_0032EA98(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -1236,7 +1236,7 @@ void func_0032EA98(u8 *a) {
         : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory");
 }
 
-void func_0032EBC0(u8 *a) {
+void mpeg_mc_avg_chroma_halfxy_0032EBC0(u8 *a) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "pnor $25, $0, $0\n\t"
@@ -1315,7 +1315,7 @@ void func_0032EBC0(u8 *a) {
         : "$5", "$6", "$7", "$8", "$9", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "memory");
 }
 
-void func_0032ECD8(s32 a, s32 b, s32 c) {
+void mpeg_add_residual_clamp_0032ECD8(s32 a, s32 b, s32 c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "addiu $12, $0, 0x18\n\t"
@@ -1382,23 +1382,23 @@ __asm__(
     ".set reorder\n"
 );
 
-void func_0032ED98(s32 arg0) {
+void ipu_set_mpeg1_mode_0032ED98(s32 arg0) {
     *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFF7FFFFF) | (arg0 << 23);
 }
 
 extern u8 D_0048E8A0[];
 
-s32 func_0032EDC0(void) {
+s32 mpeg_wait_ipu_decode_0032EDC0(void) {
     s32 r = 1;
     s64 msg[4];
     s64 cmd[4];
     u64 top;
     u32 bp;
-    func_00330020();
+    ipu_wait_busy_00330020();
     while (*(volatile u32 *)0x1000B020 != 0 && !(*(volatile u32 *)0x10002010 & 0x4000)) {
         if (*(volatile u32 *)0x1000B420 == 0 && !(*(volatile u32 *)0x1000B400 & 0x100)) {
             *(s32 *)msg = 1;
-            func_003339C8(D_004758D4, (s32 *)msg);
+            mpeg_call_callback_003339C8(D_004758D4, (s32 *)msg);
         }
     }
     bp = *(volatile u32 *)0x10002020;
@@ -1410,29 +1410,29 @@ s32 func_0032EDC0(void) {
         D_0047619C = 0x20;
     }
     if (*(volatile u32 *)0x10002010 & 0x4000) {
-        func_00334260((s32)D_0048E8A0);
+        mpeg_report_error_00334260((s32)D_0048E8A0);
         r = 0;
         *(s32 *)cmd = 2;
-        func_003339C8(D_004758D4, (s32 *)cmd);
+        mpeg_call_callback_003339C8(D_004758D4, (s32 *)cmd);
         *(volatile u32 *)0x10002010 = 0x40000000;
         *(s32 *)cmd = 3;
-        func_003339C8(D_004758D4, (s32 *)cmd);
-        func_00351200();
+        mpeg_call_callback_003339C8(D_004758D4, (s32 *)cmd);
+        DIntr();
         *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 | 0x10000;
         *(volatile u32 *)0x1000B000 = 0;
         *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 & ~0x10000;
-        ((s32 (*)(void))func_00351248)();
+        ((s32 (*)(void))EIntr)();
         *(volatile u32 *)0x1000B020 = 0;
     }
     return r;
 }
 
-s32 func_0032EFA8(void) {
-    s32 r = func_00330178(3);
+s32 mpeg_get_dmvector_0032EFA8(void) {
+    s32 r = ipu_vdec_00330178(3);
     return r;
 }
 
-void func_0032EFC8(s32 *o, s32 *in, s32 w, s32 h) {
+void mpeg_dual_prime_vectors_0032EFC8(s32 *o, s32 *in, s32 w, s32 h) {
     s32 t;
     if (D_00475AAC == 3) { if (D_00475AB0 != 0) { o[0] = (w > 0 ? (w + 1) >> 1 : w >> 1) + in[0];
     o[1] = (h > 0 ? (h + 1) >> 1 : h >> 1) + in[1] - 1;
@@ -1453,20 +1453,20 @@ void func_0032EFC8(s32 *o, s32 *in, s32 w, s32 h) {
     };
 }
 
-s32 func_0032F150(void) {
+s32 mpeg_get_mb_address_increment_0032F150(void) {
     s32 total = 0;
     u32 c;
     s32 more;
     s32 k;
-    do { c = func_00330178(0);
+    do { c = ipu_vdec_00330178(0);
     switch (c) { case 0x23: more = 1;
     total += 0x21;
     break;
-    case 0: k = func_00330330(0xB);
-    if (D_004761B0 && k == 0xF) { func_00330468(0xB);
+    case 0: k = mpeg_show_bits_00330330(0xB);
+    if (D_004761B0 && k == 0xF) { mpeg_flush_bits_00330468(0xB);
     more = 1;
     break;
-    } func_00334230(D_0048E8C0, c);
+    } mpeg_errorf_00334230(D_0048E8C0, c);
     D_00475A08 = 1;
     return 1;
     case 0x22: more = 1;
@@ -1478,37 +1478,37 @@ s32 func_0032F150(void) {
     return total;
 }
 
-s32 func_0032F260(s32 a) {
+s32 mpeg_picture_data_0032F260(s32 a) {
     s32 n = D_00475A28 * D_00475A2C;
     s32 r;
     ((SG_0032F260 *)D_00475EF8)->x280 = 0;
     ((SG_0032F260 *)D_00475EF8)->x284 = 0;
     if (D_00475AAC != 3) n >>= 1;
-    for (;;) { r = func_0032F4B0(a, n);
+    for (;;) { r = mpeg_slice_0032F4B0(a, n);
     if (r == 1) continue;
     if (r != 3) break;
-    } func_00330020();
-    if (!func_0032EDC0()) r = 2;
+    } ipu_wait_busy_00330020();
+    if (!mpeg_wait_ipu_decode_0032EDC0()) r = 2;
     while ((*(volatile u32 *)0x1000D400 >> 8) & 1);
-    if (r == 0) func_0032DE38(((SG_0032F260 *)D_00475EF8)->x280 == 0);
-    if ((u32)(r - 1) < 2) func_00334260((s32)D_0048E8F8);
+    if (r == 0) mpeg_run_mc_0032DE38(((SG_0032F260 *)D_00475EF8)->x280 == 0);
+    if ((u32)(r - 1) < 2) mpeg_report_error_00334260((s32)D_0048E8F8);
     return r == 0;
 }
 
-s32 func_0032F388(s32 a, s32 *b, s32 *c, s32 *d) {
+s32 _sliceA0(s32 a, s32 *b, s32 *c, s32 *d) {
     s32 t;
     s32 h;
     s32 w;
     D_00475A08 = 0;
-    func_003306E8();
-    t = func_00330330(0x20);
-    if ((u32)(t - 0x101) >= 0xAF) { func_00334230(D_0048E918, t);
+    mpeg_next_start_code_003306E8();
+    t = mpeg_show_bits_00330330(0x20);
+    if ((u32)(t - 0x101) >= 0xAF) { mpeg_errorf_00334230(D_0048E918, t);
     return 2;
-    } func_00330468(0x20);
-    h = func_00330750();
-    w = func_0032F150();
+    } mpeg_flush_bits_00330468(0x20);
+    h = mpeg_slice_header_extra_00330750();
+    w = mpeg_get_mb_address_increment_0032F150();
     *c = w;
-    if (D_00475A08) { func_00334260((s32)D_0048E940);
+    if (D_00475A08) { mpeg_report_error_00334260((s32)D_0048E940);
     return 1;
     } *b = ((h << 7) + (t & 0xFF) - 1) * D_00475A28 + w - 1;
     *c = 1;
@@ -1524,7 +1524,7 @@ s32 func_0032F388(s32 a, s32 *b, s32 *c, s32 *d) {
     return 0;
 }
 
-s32 func_0032F4B0(s32 a0, s32 a1) {
+s32 mpeg_slice_0032F4B0(s32 a0, s32 a1) {
     s32 d[8];
     s32 e[4];
     s32 f[4];
@@ -1536,49 +1536,49 @@ s32 func_0032F4B0(s32 a0, s32 a1) {
     s32 r;
     b = 0;
     c = 0;
-    r = func_0032F388(a1, &b, &c, d);
+    r = _sliceA0(a1, &b, &c, d);
     if (r) return r;
     D_00475A08 = 0;
     while (1) {
         if (b >= a1) return 0;
         *(s32 *)(D_00475EF8 + ((SG_0032F260 *)D_00475EF8)->x280 * 0x140 + 0x13C) = 0;
-        if (!func_0032EDC0()) return 2;
+        if (!mpeg_wait_ipu_decode_0032EDC0()) return 2;
         if (c == 0) {
-            if (func_00330330(0x17) == 0 || D_00475A08) {
+            if (mpeg_show_bits_00330330(0x17) == 0 || D_00475A08) {
                 D_00475A08 = 0;
                 return 3;
             }
-            c = func_0032F150();
+            c = mpeg_get_mb_address_increment_0032F150();
             if (D_00475A08) {
                 D_00475A08 = 0;
                 return 1;
             }
         }
         if (b >= a1) {
-            func_00334260((s32)D_0048E960);
+            mpeg_report_error_00334260((s32)D_0048E960);
             return 2;
         }
         if (c == 1) {
-            if (!func_0032F780(&x48, &x4C, &x50, d, e, f)) {
+            if (!mpeg_macroblock_modes_0032F780(&x48, &x4C, &x50, d, e, f)) {
                 D_00475A08 = 0;
                 return 1;
             }
-        } else if (!func_0032F6B0(d, &x4C, e, &x48)) {
+        } else if (!mpeg_skipped_macroblock_0032F6B0(d, &x4C, e, &x48)) {
             D_00475A08 = 0;
             return 2;
         }
-        if (!func_0032D030(b, c, x48, x4C, d, e, f)) {
+        if (!mpeg_decode_macroblock_mc_0032D030(b, c, x48, x4C, d, e, f)) {
             D_00475A08 = 0;
             return 2;
         }
-        if (b) func_0032DE38(((SG_0032F260 *)D_00475EF8)->x280 ^ 1);
+        if (b) mpeg_run_mc_0032DE38(((SG_0032F260 *)D_00475EF8)->x280 ^ 1);
         b++;
         c--;
         ((SG_0032F260 *)D_00475EF8)->x280 ^= 1;
     }
 }
 
-s32 func_0032F6B0(s32 *a0, s32 *a1, s32 *a2, s32 *a3) {
+s32 mpeg_skipped_macroblock_0032F6B0(s32 *a0, s32 *a1, s32 *a2, s32 *a3) {
     s32 r = 1;
     u8 *b = D_00475EF8;
     D_00475B3C = r;
@@ -1590,7 +1590,7 @@ s32 func_0032F6B0(s32 *a0, s32 *a1, s32 *a2, s32 *a3) {
     } if (D_00475AAC == 3) *a1 = 2;
     else { *a1 = r;
     a2[0] = a2[1] = (D_00475AAC == 2);
-    } if (D_00475A7C == 1) { func_00334260((s32)D_0048E980);
+    } if (D_00475A7C == 1) { mpeg_report_error_00334260((s32)D_0048E980);
     r = 0;
     } *a3 &= ~1;
     return r;
@@ -1601,23 +1601,23 @@ extern s32 D_00475AB4;
 extern s32 D_00475AB8;
 extern u8 D_0048E9B0[];
 
-s32 func_0032F780(s32 *flags, s32 *mode, s32 *c, s32 *d, s32 *e, s32 *f) {
+s32 mpeg_macroblock_modes_0032F780(s32 *flags, s32 *mode, s32 *c, s32 *d, s32 *e, s32 *f) {
     s32 r;
     s32 t0;
     s32 t1;
     s32 x0;
     s32 x1;
     *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xF8FFFFFF) | (D_00475A7C << 24);
-    r = func_00330178(1);
+    r = ipu_vdec_00330178(1);
     *flags = r;
     if (r == 0) {
-        func_00334260((s32)D_0048E9B0);
+        mpeg_report_error_00334260((s32)D_0048E9B0);
         D_00475A08 = 1;
         return 0;
     }
     if (r & 0xC) {
         if (D_00475AAC == 3 && D_00475AB4 != 0) *mode = 2;
-        else *mode = func_00330580(2);
+        else *mode = mpeg_get_bits_00330580(2);
     } else if (r & 1) {
         if (D_00475AB8 != 0) *mode = D_00475AAC == 3 ? 2 : 1;
     }
@@ -1631,30 +1631,30 @@ s32 func_0032F780(s32 *flags, s32 *mode, s32 *c, s32 *d, s32 *e, s32 *f) {
     x0 = *mode == 3;
     x1 = 0;
     if (!t1) x1 = D_00475AAC == 3;
-    *c = D_00475AAC == 3 && D_00475AB4 == 0 && (*flags & 3) ? func_00330580(1) : 0;
+    *c = D_00475AAC == 3 && D_00475AB4 == 0 && (*flags & 3) ? mpeg_get_bits_00330580(1) : 0;
     if (*flags & 0x10) {
         s32 *p = &D_00475B40;
-        *p = func_00330580(5);
+        *p = mpeg_get_bits_00330580(5);
     }
     if ((*flags & 8) || ((*flags & 1) && D_00475AB8 != 0)) {
-        if (D_004761B0) func_0032FD30((S8_0032FD30 *)d, (s32)f, e, 0, t0, t1, D_00475A98[0] - 1, D_00475A98[1] - 1, x0, x1);
-        else func_0032FEB0((S8_0032FD30 *)d, (s32)f, D_00475A88 - 1, D_00475A88 - 1, 0, 0, D_00475A84);
+        if (D_004761B0) mpeg_motion_vectors_0032FD30((S8_0032FD30 *)d, (s32)f, e, 0, t0, t1, D_00475A98[0] - 1, D_00475A98[1] - 1, x0, x1);
+        else mpeg_motion_vector_0032FEB0((S8_0032FD30 *)d, (s32)f, D_00475A88 - 1, D_00475A88 - 1, 0, 0, D_00475A84);
     }
     if (D_00475A08) return 0;
     if (*flags & 4) {
-        if (D_004761B0) func_0032FD30((S8_0032FD30 *)d, (s32)f, e, 1, t0, t1, D_00475A98[2] - 1, D_00475A98[3] - 1, 0, x1);
-        else func_0032FEB0((S8_0032FD30 *)(d + 2), (s32)f, D_00475A90 - 1, D_00475A90 - 1, 0, 0, D_00475A8C);
+        if (D_004761B0) mpeg_motion_vectors_0032FD30((S8_0032FD30 *)d, (s32)f, e, 1, t0, t1, D_00475A98[2] - 1, D_00475A98[3] - 1, 0, x1);
+        else mpeg_motion_vector_0032FEB0((S8_0032FD30 *)(d + 2), (s32)f, D_00475A90 - 1, D_00475A90 - 1, 0, 0, D_00475A8C);
     }
     if (D_00475A08) return 0;
-    if ((*flags & 1) && D_00475AB8 != 0) func_00330468(1);
+    if ((*flags & 1) && D_00475AB8 != 0) mpeg_flush_bits_00330468(1);
     if (*flags & 3) {
         u8 *b = D_00475EF8;
         u8 *p = b + *(s32 *)(b + 0x280) * 0x140;
         *(volatile u32 *)0x1000B010 = (*(u32 *)(p + 4) & 0xFFFFFFF) | 0x80000000;
         *(volatile u32 *)0x1000B020 = 0x30;
         *(volatile u32 *)0x1000B000 = 0x100;
-        func_00330020();
-        func_0032FFF0(((*flags & 1) << 27) | (D_00475B40 << 16) | 0x20000000 | (D_00475B3C << 26) | (*c << 25));
+        ipu_wait_busy_00330020();
+        ipu_issue_cmd_0032FFF0(((*flags & 1) << 27) | (D_00475B40 << 16) | 0x20000000 | (D_00475B3C << 26) | (*c << 25));
     } else {
         u8 *b = D_00475EF8;
         *(s32 *)(b + *(s32 *)(b + 0x280) * 0x140 + 0x13C) = 1;
@@ -1688,7 +1688,7 @@ s32 func_0032F780(s32 *flags, s32 *mode, s32 *c, s32 *d, s32 *e, s32 *f) {
     return 1;
 }
 
-void func_0032FCA8(s32 *p, s32 r, s32 off, s32 x, s32 g) {
+void mpeg_decode_motion_component_0032FCA8(s32 *p, s32 r, s32 off, s32 x, s32 g) {
     s32 lim;
     s32 v;
     lim = 16 << r;
@@ -1703,49 +1703,49 @@ void func_0032FCA8(s32 *p, s32 r, s32 off, s32 x, s32 g) {
     *p = g?(v << 1):v;
 }
 
-void func_0032FD30(S8_0032FD30 *a0, s32 a1, s32 *a2, s32 a3, s32 t0, s32 t1, s32 t2, s32 t3, s32 x0, s32 x1) {
+void mpeg_motion_vectors_0032FD30(S8_0032FD30 *a0, s32 a1, s32 *a2, s32 a3, s32 t0, s32 t1, s32 t2, s32 t3, s32 x0, s32 x1) {
     s32 r;
-    if (t0 == 1) { if (t1 == 0 && x0 == 0) { r = func_00330580(1);
+    if (t0 == 1) { if (t1 == 0 && x0 == 0) { r = mpeg_get_bits_00330580(1);
     a2[a3] = r;
     a2[a3 + 2] = r;
-    } func_0032FEB0(&a0[a3], a1, t2, t3, x0, x1, 0);
+    } mpeg_motion_vector_0032FEB0(&a0[a3], a1, t2, t3, x0, x1, 0);
     a0[a3 + 2].a = a0[a3].a;
     a0[a3 + 2].b = a0[a3].b;
-    } else { a2[a3] = func_00330580(1);
-    func_0032FEB0(&a0[a3], a1, t2, t3, x0, x1, 0);
-    a2[a3 + 2] = func_00330580(1);
-    func_0032FEB0(&a0[a3 + 2], a1, t2, t3, x0, x1, 0);
+    } else { a2[a3] = mpeg_get_bits_00330580(1);
+    mpeg_motion_vector_0032FEB0(&a0[a3], a1, t2, t3, x0, x1, 0);
+    a2[a3 + 2] = mpeg_get_bits_00330580(1);
+    mpeg_motion_vector_0032FEB0(&a0[a3 + 2], a1, t2, t3, x0, x1, 0);
     };
 }
 
-void func_0032FEB0(S8_0032FD30 *a0, s32 b0, s32 c, s32 d, s32 e, s32 f, s32 g) {
+void mpeg_motion_vector_0032FEB0(S8_0032FD30 *a0, s32 b0, s32 c, s32 d, s32 e, s32 f, s32 g) {
     s32 *a = (s32 *)a0;
     s32 *b = (s32 *)b0;
-    s32 h = func_00330178(2);
+    s32 h = ipu_vdec_00330178(2);
     s32 x;
-    if (c && h) x = func_00330580(c);
+    if (c && h) x = mpeg_get_bits_00330580(c);
     else x = 0;
-    func_0032FCA8(a, c, h, x, g);
-    if (e) b[0] = func_0032EFA8();
-    h = func_00330178(2);
-    if (d && h) x = func_00330580(d);
+    mpeg_decode_motion_component_0032FCA8(a, c, h, x, g);
+    if (e) b[0] = mpeg_get_dmvector_0032EFA8();
+    h = ipu_vdec_00330178(2);
+    if (d && h) x = mpeg_get_bits_00330580(d);
     else x = 0;
     if (f) a[1] >>= 1;
-    func_0032FCA8(a + 1, d, h, x, g);
+    mpeg_decode_motion_component_0032FCA8(a + 1, d, h, x, g);
     if (f) a[1] <<= 1;
-    if (e) b[1] = func_0032EFA8();
+    if (e) b[1] = mpeg_get_dmvector_0032EFA8();
 }
 
-void func_0032FFF0(s32 a) {
+void ipu_issue_cmd_0032FFF0(s32 a) {
     *(volatile u32 *)0x10002000 = a;
     D_00475924 = D_00475740[(u32)a >> 28];
 }
 
-void func_00330020(void) {
+void ipu_wait_busy_00330020(void) {
     s32 i = 0;
     while ((*(volatile u32 *)0x10002010 & 0x80004000) == 0x80000000) {
         if (i++ > 5000) {
-            func_00333A18(D_004758D4);
+            mpeg_call_nodata_callback_00333A18(D_004758D4);
             i = 0;
         }
     }
@@ -1753,13 +1753,13 @@ void func_00330020(void) {
 
 extern s32 D_004758D4;
 
-s64 func_003300C8(void) {
+s64 ipu_read_cmd_data_003300C8(void) {
     s32 i = 0;
     s64 v;
     if ((v = *(volatile s64 *)0x10002000) < 0 && !(*(volatile u32 *)0x10002010 & 0x4000)) {
         do {
             if (i++ > 5000) {
-                func_00333A18(D_004758D4);
+                mpeg_call_nodata_callback_00333A18(D_004758D4);
                 i = 0;
             }
         } while ((v = *(volatile s64 *)0x10002000) < 0 && !(*(volatile u32 *)0x10002010 & 0x4000));
@@ -1774,7 +1774,7 @@ extern s32 D_00476198;
 extern s32 D_0047619C;
 extern s32 D_00475A08;
 
-s32 func_00330178(s32 n) {
+s32 ipu_vdec_00330178(s32 n) {
     s32 i = 0;
     s32 j = 0;
     s32 cmd;
@@ -1783,7 +1783,7 @@ s32 func_00330178(s32 n) {
     u32 ctrl;
     while ((*(volatile u32 *)0x10002010 & 0x80004000) == 0x80000000) {
         if (j++ > 5000) {
-            func_00333A18(D_004758D4);
+            mpeg_call_nodata_callback_00333A18(D_004758D4);
             j = 0;
         }
     }
@@ -1792,7 +1792,7 @@ s32 func_00330178(s32 n) {
     D_00475924 = D_00475740[cmd >> 28];
     while ((v = *(volatile s64 *)0x10002000) < 0) {
         if (i++ > 5000) {
-            func_00333A18(D_004758D4);
+            mpeg_call_nodata_callback_00333A18(D_004758D4);
             i = 0;
         }
     }
@@ -1805,82 +1805,82 @@ s32 func_00330178(s32 n) {
     return (s16)v;
 }
 
-s32 func_00330330(s32 n) {
+s32 mpeg_show_bits_00330330(s32 n) {
     s32 i;
     if (D_00475924 != 0 || D_0047619C < n) {
         i = 0;
         while ((*(volatile u32 *)0x10002010 & 0x80004000) == 0x80000000) {
             if (i++ > 5000) {
-                func_00333A18(D_004758D4);
+                mpeg_call_nodata_callback_00333A18(D_004758D4);
                 i = 0;
             }
         }
         *(volatile u32 *)0x10002000 = 0x40000000;
         D_00475924 = D_00475740[4];
-        D_00476198 = func_003300C8();
+        D_00476198 = ipu_read_cmd_data_003300C8();
         D_0047619C = 0x20;
     }
     return (u32)D_00476198 >> (0x20 - n);
 }
 
-void func_00330468(s32 a) {
+void mpeg_flush_bits_00330468(s32 a) {
     s32 i = 0;
     u32 v;
     while ((*(volatile u32 *)0x10002010 & 0x80004000) == 0x80000000) {
         if (i++ > 5000) {
-            func_00333A18(D_004758D4);
+            mpeg_call_nodata_callback_00333A18(D_004758D4);
             i = 0;
         }
     }
     v = a | 0x40000000;
     *(volatile u32 *)0x10002000 = v;
     D_00475924 = D_00475740[v >> 28];
-    D_00476198 = func_003300C8();
+    D_00476198 = ipu_read_cmd_data_003300C8();
     D_0047619C = 0x20;
 }
 
-s32 func_00330580(s32 n) {
+s32 mpeg_get_bits_00330580(s32 n) {
     s32 i = 0;
     u32 v;
     u32 r;
     while ((*(volatile u32 *)0x10002010 & 0x80004000) == 0x80000000) {
         if (i++ > 5000) {
-            func_00333A18(D_004758D4);
+            mpeg_call_nodata_callback_00333A18(D_004758D4);
             i = 0;
         }
     }
     if (D_00475924 != 0 || D_0047619C < n) {
         *(volatile u32 *)0x10002000 = 0x40000000;
         D_00475924 = D_00475740[4];
-        D_00476198 = func_003300C8();
+        D_00476198 = ipu_read_cmd_data_003300C8();
     }
     D_0047619C = 0x20;
     v = n | 0x40000000;
     r = (u32)D_00476198 >> (0x20 - n);
     *(volatile u32 *)0x10002000 = v;
     D_00475924 = D_00475740[v >> 28];
-    D_00476198 = func_003300C8();
+    D_00476198 = ipu_read_cmd_data_003300C8();
     return r;
 }
 
-void func_003306E8(void) {
+void mpeg_next_start_code_003306E8(void) {
     s32 n;
-    func_00330020();
+    ipu_wait_busy_00330020();
     n = -(*(volatile s32 *)0x10002020 & 7) & 7;
     if (n != 0) {
-        func_00330468(n);
+        mpeg_flush_bits_00330468(n);
     }
-    while (func_00330330(0x18) != 1) {
-        func_00330468(8);
+    while (mpeg_show_bits_00330330(0x18) != 1) {
+        mpeg_flush_bits_00330468(8);
     }
 }
 
-s32 func_00330750(void) {
- D_00475B40 = ((u32 (*)(s32))func_00330580)(5);
- if (func_00330580(1) != 0) {
- D_004761C0 = ((u32 (*)(s32))func_00330580)(1);
- func_00330468(7);
- func_00330C98();
+s32 mpeg_slice_header_extra_00330750(void) {
+ D_00475B40 = ((u32 (*)(s32))mpeg_get_bits_00330580)(5);
+ if (mpeg_get_bits_00330580(1) != 0) {
+ D_004761C0 = ((u32 (*)(s32))mpeg_get_bits_00330580)(1);
+ mpeg_flush_bits_00330468(7);
+ mpeg_skip_extra_information_00330C98();
  } else {
  D_004761C0 = 0;
  }
@@ -1888,18 +1888,18 @@ s32 func_00330750(void) {
 }
 __asm__(".balign 8");
 
-s32 func_003307C0(void) {
+s32 mpeg_next_header_003307C0(void) {
     s64 buf[4];
-    while (1) { func_003306E8();
-    switch ((u32)func_00330580(0x20)) { case 0x1B3: func_003343B0();
+    while (1) { mpeg_next_start_code_003306E8();
+    switch ((u32)mpeg_get_bits_00330580(0x20)) { case 0x1B3: mpeg_sequence_header_003343B0();
     break;
-    case 0x1B8: func_00330DB0();
+    case 0x1B8: mpeg_gop_header_00330DB0();
     break;
-    case 0x100: func_003308E8();
+    case 0x100: mpeg_picture_header_003308E8();
     *(s32 *)buf = 5;
     buf[1] = -1;
     buf[2] = -1;
-    func_003339C8(D_004758D4, (s32 *)buf);
+    mpeg_call_callback_003339C8(D_004758D4, (s32 *)buf);
     D_00476188 = buf[1];
     D_00476190 = buf[2];
     return D_00475A7C;
@@ -1907,47 +1907,47 @@ s32 func_003307C0(void) {
     } };
 }
 
-void func_003308E8(void) {
+void mpeg_picture_header_003308E8(void) {
     s32 *p7C = &D_00475A7C;
     s32 *p, *q;
     p = &D_00475A78;
-    *p = func_00330580(0xA);
-    *p7C = func_00330580(3);
+    *p = mpeg_get_bits_00330580(0xA);
+    *p7C = mpeg_get_bits_00330580(3);
     p = &D_00475A80;
-    *p = func_00330580(0x10);
+    *p = mpeg_get_bits_00330580(0x10);
     if ((u32)(*p7C - 2) < 2) {
         p = &D_00475A84;
         q = &D_00475A88;
-        *p = func_00330580(1);
-        *q = func_00330580(3);
+        *p = mpeg_get_bits_00330580(1);
+        *q = mpeg_get_bits_00330580(3);
     }
     if (*p7C == 3) {
         p = &D_00475A8C;
         q = &D_00475A90;
-        *p = func_00330580(1);
-        *q = func_00330580(3);
+        *p = mpeg_get_bits_00330580(1);
+        *q = mpeg_get_bits_00330580(3);
     }
-    func_00330C98();
-    func_003309B8();
-    func_00330CD0();
+    mpeg_skip_extra_information_00330C98();
+    mpeg_extension_and_user_data_003309B8();
+    mpeg_update_temporal_reference_00330CD0();
 }
 
 extern void (*D_00475778[])(void);
 
-void func_003309B8(void) {
+void mpeg_extension_and_user_data_003309B8(void) {
     u32 c;
-    func_003306E8();
-    while ((c = func_00330330(0x20)) == 0x1B5 || c == 0x1B2) {
+    mpeg_next_start_code_003306E8();
+    while ((c = mpeg_show_bits_00330330(0x20)) == 0x1B5 || c == 0x1B2) {
         if (c == 0x1B5) {
             u32 i;
-            func_00330468(0x20);
-            i = func_00330580(4);
+            mpeg_flush_bits_00330468(0x20);
+            i = mpeg_get_bits_00330580(4);
             i = i > 10 ? 0 : i;
             D_00475778[i]();
-            func_003306E8();
+            mpeg_next_start_code_003306E8();
         } else {
-            func_00330468(0x20);
-            func_003306E8();
+            mpeg_flush_bits_00330468(0x20);
+            mpeg_next_start_code_003306E8();
         }
     }
 }
@@ -1969,25 +1969,25 @@ extern s32 D_004761B4;
 extern s32 D_004761B8;
 
 static inline void func_00330A68_get(s32 *d, s32 n) {
-    *d = func_00330580(n);
+    *d = mpeg_get_bits_00330580(n);
 }
 
 typedef struct { u8 pad[0xD4]; s32 xD4; } S_00330A68;
 
-void func_00330A68(void) {
+void mpeg_picture_coding_extension_00330A68(void) {
     S_00330A68 *p = *(S_00330A68 **)(D_004758D4 + 0x40);
     s32 *a = &D_00475AA8;
     s32 *b = &D_00475AAC;
     s32 r;
     s32 t;
 
-    D_00475A98[0] = func_00330580(4);
-    D_00475A98[1] = func_00330580(4);
-    D_00475A98[2] = func_00330580(4);
-    D_00475A98[3] = func_00330580(4);
-    *a = func_00330580(2);
+    D_00475A98[0] = mpeg_get_bits_00330580(4);
+    D_00475A98[1] = mpeg_get_bits_00330580(4);
+    D_00475A98[2] = mpeg_get_bits_00330580(4);
+    D_00475A98[3] = mpeg_get_bits_00330580(4);
+    *a = mpeg_get_bits_00330580(2);
     *(volatile u32 *)0x10002010 = (*(volatile u32 *)0x10002010 & 0xFFFCFFFF) | (*a << 16);
-    r = func_00330580(2);
+    r = mpeg_get_bits_00330580(2);
     t = p->xD4;
     *b = r;
     if (t == 0) p->xD4 = r;
@@ -2013,11 +2013,11 @@ void func_00330A68(void) {
     }
 }
 
-void func_00330C98(void) {
-    while (func_00330580(1) != 0) func_00330468(8);
+void mpeg_skip_extra_information_00330C98(void) {
+    while (mpeg_get_bits_00330580(1) != 0) mpeg_flush_bits_00330468(8);
 }
 
-void func_00330CD0(void) {
+void mpeg_update_temporal_reference_00330CD0(void) {
     if (D_00475A7C != 3 && D_00475A78 != D_004757A8) { if (D_004757A4 != 0) { D_004757A4 = 0;
     D_00475768 += 0x400;
     } if (D_00475A78 < D_004757A8 && D_00475770 == 0) D_004757A4 = 1;
@@ -2033,10 +2033,10 @@ void func_00330CD0(void) {
 }
 
 static inline void Read_00330DB0(s32 *out, s32 n) {
-    *out = func_00330580(n);
+    *out = mpeg_get_bits_00330580(n);
 }
 
-void func_00330DB0(void) {
+void mpeg_gop_header_00330DB0(void) {
     s32 v = D_0047576C;
     *(s32 *)(*(u8 **)((u8 *)D_004758D4 + 0x40) + 0xE8) = 0;
     D_00475768 = v + 1;
@@ -2044,32 +2044,32 @@ void func_00330DB0(void) {
     Read_00330DB0(&D_00475B1C, 1);
     Read_00330DB0(&D_00475B20, 5);
     Read_00330DB0(&D_00475B24, 6);
-    func_00330580(1);
+    mpeg_get_bits_00330580(1);
     Read_00330DB0(&D_00475B28, 6);
     Read_00330DB0(&D_00475B2C, 6);
     Read_00330DB0(&D_00475B30, 1);
     Read_00330DB0(&D_00475B34, 1);
-    func_003309B8();
+    mpeg_extension_and_user_data_003309B8();
 }
 
-void func_00330E98(void) {
+void mpeg_quant_matrix_extension_00330E98(void) {
     s32 *q = &D_004761A0;
-    if ((*q = func_00330580(1)) != 0) {
-        func_00330020();
-        func_0032FFF0(0x50000000);
-        func_00330020();
+    if ((*q = mpeg_get_bits_00330580(1)) != 0) {
+        ipu_wait_busy_00330020();
+        ipu_issue_cmd_0032FFF0(0x50000000);
+        ipu_wait_busy_00330020();
     }
     q = &D_004761A4;
-    if ((*q = func_00330580(1)) != 0) {
-        func_00330020();
-        func_0032FFF0(0x58000000);
-        func_00330020();
+    if ((*q = mpeg_get_bits_00330580(1)) != 0) {
+        ipu_wait_busy_00330020();
+        ipu_issue_cmd_0032FFF0(0x58000000);
+        ipu_wait_busy_00330020();
     }
-    if (func_00330580(1)) func_00334260((s32)D_0048E9D0);
-    if (func_00330580(1)) func_00334260((s32)D_0048E9F8);
+    if (mpeg_get_bits_00330580(1)) mpeg_report_error_00334260((s32)D_0048E9D0);
+    if (mpeg_get_bits_00330580(1)) mpeg_report_error_00334260((s32)D_0048E9F8);
 }
 
-void func_00330F48(void) {
+void mpeg_picture_display_extension_00330F48(void) {
     s32 n;
     s32 i;
     s32 a = D_00475A48;
@@ -2078,37 +2078,37 @@ void func_00330F48(void) {
     } else if (a != 0 || D_00475AAC != 3) n = 1;
     else { n = 2;
     if (D_00475AC0 != 0) n = D_00475AAC;
-    } for (i = 0; i < n; i++) { D_00475AE8[i] = func_00330580(0x10);
-    func_00330580(1);
-    D_00475AF8[i] = func_00330580(0x10);
-    func_00330580(1);
+    } for (i = 0; i < n; i++) { D_00475AE8[i] = mpeg_get_bits_00330580(0x10);
+    mpeg_get_bits_00330580(1);
+    D_00475AF8[i] = mpeg_get_bits_00330580(0x10);
+    mpeg_get_bits_00330580(1);
     };
 }
 
-void func_00331038(void) {
+void mpeg_copyright_extension_00331038(void) {
     s32 *p18 = &D_00475B18;
     s32 *p08 = &D_00475B08;
     s32 *p04 = &D_00475B04;
     s32 *p0C, *p10, *p14;
-    *p04 = func_00330580(1);
-    *p08 = func_00330580(8);
+    *p04 = mpeg_get_bits_00330580(1);
+    *p08 = mpeg_get_bits_00330580(8);
     p0C = &D_00475B0C;
-    *p0C = func_00330580(1);
+    *p0C = mpeg_get_bits_00330580(1);
     p10 = &D_00475B10;
-    func_00330580(7);
+    mpeg_get_bits_00330580(7);
     p14 = &D_00475B14;
-    func_00330580(1);
-    *p10 = func_00330580(0x14);
-    func_00330580(1);
-    *p14 = func_00330580(0x16);
-    func_00330580(1);
-    *p18 = func_00330580(0x16);
+    mpeg_get_bits_00330580(1);
+    *p10 = mpeg_get_bits_00330580(0x14);
+    mpeg_get_bits_00330580(1);
+    *p14 = mpeg_get_bits_00330580(0x16);
+    mpeg_get_bits_00330580(1);
+    *p18 = mpeg_get_bits_00330580(0x16);
 }
 
-s32 func_003310E8(s32 a) {
+s32 mpeg_decode_picture_003310E8(s32 a) {
     u8 *p;
     s32 r;
-    if (D_00475AAC == 3 && D_00475A1C != 0) { func_00334260((s32)D_0048EA28);
+    if (D_00475AAC == 3 && D_00475A1C != 0) { mpeg_report_error_00334260((s32)D_0048EA28);
     D_00475A1C = 0;
     } switch (D_00475AAC) { case 3: p = D_00475B44;
     break;
@@ -2117,18 +2117,18 @@ s32 func_003310E8(s32 a) {
     case 2: p = D_00475B4C;
     break;
     default: p = D_00475B44;
-    func_00334260((s32)D_0048EA48);
+    mpeg_report_error_00334260((s32)D_0048EA48);
     break;
-    } r = func_0032F260(a);
+    } r = mpeg_picture_data_0032F260(a);
     if (r != 0) *(s32 *)(p + 0x28) = 1;
     return r;
 }
 
-void func_003311C8(s32 a, s32 b) {
+void mpeg_output_picture_003311C8(s32 a, s32 b) {
     u8 *t = *(u8 **)(D_004758D4 + 0x40);
     if (b) {
         if (D_00475AAC == 3) {
-            func_00331AC0(D_00475A7C == 3 ? D_00475908 : D_00475900, a - 1);
+            mpeg_output_frame_00331AC0(D_00475A7C == 3 ? D_00475908 : D_00475900, a - 1);
         } else {
             u8 *x, *y;
             if (D_00475A7C == 3) {
@@ -2138,7 +2138,7 @@ void func_003311C8(s32 a, s32 b) {
                 x = D_0047590C;
                 y = D_00475918;
             }
-            func_00331BD8(x, y, a - 1);
+            mpeg_output_field_pair_00331BD8(x, y, a - 1);
         }
     }
     if (*(s32 *)(t + 0xF8) == 1) *(s32 *)(t + 0xF8) = 2;
@@ -2148,7 +2148,7 @@ extern s32 D_00475AC8;
 typedef struct { u8 pad0[0x18]; s64 x18; s64 x20; s32 x28, x2C, x30, x34, x38, x3C, x40, x44, x48, x4C, x50, x54, x58, x5C, x60; } Q_00331280;
 typedef struct { u8 pad0[0xA0]; s32 xA0; s32 xA4; u8 padA8[0x40]; s32 xE8; } O_00331280;
 
-s32 func_00331280(s32 a) {
+s32 mpeg_update_reference_buffers_00331280(s32 a) {
     O_00331280 *o = *(O_00331280 **)((u8 *)D_004758D4 + 0x40);
     Q_00331280 *q = 0;
     s32 n = D_00475AAC == 3 ? 2 : 4;
@@ -2228,7 +2228,7 @@ s32 func_00331280(s32 a) {
     return r;
 }
 
-s32 func_00331660(u8 *a) {
+s32 mpeg_check_output_size_00331660(u8 *a) {
     char buf[0x100];
     u8 *t = *(u8 **)(D_004758D4 + 0x40);
     s32 lim = *(s32 *)(t + 0xE0);
@@ -2239,13 +2239,13 @@ s32 func_00331660(u8 *a) {
         r = !(*(s32 *)(t + 0xE4) < *(s32 *)(a + 0xC) * *(s32 *)(a + 0x10));
     }
     if (r == 0) {
-        func_0033FF08((u8 *)buf, (s32)D_0048EA68, *(s32 *)(a + 4), *(s32 *)(a + 8));
-        func_00334260((s32)buf);
+        sprintf((u8 *)buf, (s32)D_0048EA68, *(s32 *)(a + 4), *(s32 *)(a + 8));
+        mpeg_report_error_00334260((s32)buf);
     }
     return r;
 }
 
-void func_00331700(u8 *a) {
+void mpeg_transfer_picture_dma_00331700(u8 *a) {
     u8 *d = *(u8 **)((u8 *)D_004758D4 + 0x40);
     u32 src = *(u32 *)a & 0x0FFFFFFF;
     u32 spr = *(u32 *)(d + 0xD8) & 0x0FFFFFFF;
@@ -2289,7 +2289,7 @@ void func_00331700(u8 *a) {
     }
 }
 
-void func_003318F0(void) {
+void mpeg_set_picture_ready_003318F0(void) {
     u8 *p = *(u8 **)((u8 *)D_004758D4 + 0x40);
     if (*(s32 *)(p + 8) != 2) { s32 v = D_00475A04;
     *(s32 *)(p + 8) = 2;
@@ -2297,7 +2297,7 @@ void func_003318F0(void) {
     } D_00476180 = 1;
 }
 
-void func_00331928(u8 *a, s32 b0, s32 c0, s32 d0) {
+void mpeg_compute_timestamps_00331928(u8 *a, s32 b0, s32 c0, s32 d0) {
     s64 *b = (s64 *)b0;
     s64 *c = (s64 *)c0;
     s64 *d = (s64 *)d0;
@@ -2310,11 +2310,11 @@ void func_00331928(u8 *a, s32 b0, s32 c0, s32 d0) {
         } else {
             n = *(s64 *)(s + 0x88);
             odd = n & 1;
-            x = func_00337668(odd, *(s64 *)(s + 0x78) & 1);
+            x = __muldi3(odd, *(s64 *)(s + 0x78) & 1);
             k = *(s32 *)(s + 0x90);
-            m = func_00337668(x, k & 1);
-            *b = base + ((s32)(func_00337668(*(s64 *)(s + 0x78), n) >> 1) + m);
-            if (func_00337668(odd, *(s64 *)(s + 0x78) & 1)) {
+            m = __muldi3(x, k & 1);
+            *b = base + ((s32)(__muldi3(*(s64 *)(s + 0x78), n) >> 1) + m);
+            if (__muldi3(odd, *(s64 *)(s + 0x78) & 1)) {
                 *(s32 *)(s + 0x90) = k + 1;
             }
         }
@@ -2330,10 +2330,10 @@ void func_00331928(u8 *a, s32 b0, s32 c0, s32 d0) {
     *d = (s64)*(s32 *)(a + 0x34) << 8 | (s64)*(s32 *)(a + 0x38) << 7 | (s64)*(s32 *)(a + 0x3C) << 6 | (s64)*(s32 *)(a + 0x40) << 5 | (s64)*(s32 *)(a + 0x30) << 3 | (s64)*(s32 *)(a + 0x2C);
 }
 
-void func_00331AC0(a) u8 *a; {
+void mpeg_output_frame_00331AC0(a) u8 *a; {
     s32 s;
     u8 *o = *(u8 **)(D_004758D4 + 0x40);
-    func_00331928(a, D_004758D4 + 0x10, D_004758D4 + 0x18, D_004758D4 + 0x20);
+    mpeg_compute_timestamps_00331928(a, D_004758D4 + 0x10, D_004758D4 + 0x18, D_004758D4 + 0x20);
     s = D_004758D4;
     *(s32 *)(o + 0x80) = *(s32 *)(s + 0x10);
     *(u64 *)(o + 0x88) = D_004757B0[(s32)(*(s64 *)(s + 0x20) >> 5) & 0xF];
@@ -2345,13 +2345,13 @@ void func_00331AC0(a) u8 *a; {
     *(s32 *)(o + 0xC0) = *(s32 *)(a + 0x50);
     *(s32 *)(o + 0xC4) = *(s32 *)(a + 0x54);
     *(s32 *)(o + 0xC8) = *(s32 *)(a + 0x58);
-    if (func_00331660(a) != 0 && *(s32 *)(a + 0x28) == 1) { if (*(s32 *)(o + 0xB0) != 0) func_00332260(a);
-    else func_00331700(a);
-    func_003318F0();
+    if (mpeg_check_output_size_00331660(a) != 0 && *(s32 *)(a + 0x28) == 1) { if (*(s32 *)(o + 0xB0) != 0) mpeg_send_csc_input_00332260(a);
+    else mpeg_transfer_picture_dma_00331700(a);
+    mpeg_set_picture_ready_003318F0();
     };
 }
 
-void func_00331BD8(u8 *a, u8 *b) {
+void mpeg_output_field_pair_00331BD8(u8 *a, u8 *b) {
     u8 *x;
     u8 *y;
     s32 f = 0;
@@ -2364,10 +2364,10 @@ void func_00331BD8(u8 *a, u8 *b) {
         x = b;
         y = a;
     }
-    func_00331928(x, (s32)(*(u8 **)&D_004758D4 + 0x10), (s32)(*(u8 **)&D_004758D4 + 0x18), (s32)(*(u8 **)&D_004758D4 + 0x20));
+    mpeg_compute_timestamps_00331928(x, (s32)(*(u8 **)&D_004758D4 + 0x10), (s32)(*(u8 **)&D_004758D4 + 0x18), (s32)(*(u8 **)&D_004758D4 + 0x20));
     *(s32 *)(o + 0x80) = ((union { s32 w; u64 d; } *)(*(u8 **)&D_004758D4 + 0x10))->w;
     *(u64 *)(o + 0x88) = 1;
-    func_00331928(y, (s32)(*(u8 **)&D_004758D4 + 0x28), (s32)(*(u8 **)&D_004758D4 + 0x30), (s32)(*(u8 **)&D_004758D4 + 0x38));
+    mpeg_compute_timestamps_00331928(y, (s32)(*(u8 **)&D_004758D4 + 0x28), (s32)(*(u8 **)&D_004758D4 + 0x30), (s32)(*(u8 **)&D_004758D4 + 0x38));
     *(s32 *)(o + 0x80) = ((union { s32 w; u64 d; } *)(*(u8 **)&D_004758D4 + 0x28))->w;
     *(u64 *)(o + 0x88) = 1;
     *(s64 *)(*(u8 **)&D_004758D4 + 0x20) |= f;
@@ -2378,24 +2378,24 @@ void func_00331BD8(u8 *a, u8 *b) {
     *(s32 *)(o + 0xB8) = *(s32 *)(y + 0x48);
     *(s32 *)(o + 0xC0) = *(s32 *)(x + 0x50);
     *(s32 *)(o + 0xC4) = *(s32 *)(y + 0x54);
-    if (func_00331660(a) != 0 && *(s32 *)(a + 0x28) == 1 && *(s32 *)(b + 0x28) == 1) {
+    if (mpeg_check_output_size_00331660(a) != 0 && *(s32 *)(a + 0x28) == 1 && *(s32 *)(b + 0x28) == 1) {
         *(s32 *)(a + 0x10) <<= 1;
-        if (*(s32 *)(o + 0xB0) != 0) func_00332260(a);
-        else func_00331700(a);
+        if (*(s32 *)(o + 0xB0) != 0) mpeg_send_csc_input_00332260(a);
+        else mpeg_transfer_picture_dma_00331700(a);
         *(s32 *)(a + 0x10) >>= 1;
-        func_003318F0();
+        mpeg_set_picture_ready_003318F0();
     }
 }
 
-void func_00331D98(u32 a, s32 b) {
+void mpeg_csc_transfer_00331D98(u32 a, s32 b) {
     s32 buf[8];
     while (*(volatile s32 *)0x10002010 < 0);
     *(volatile u32 *)0x1000B010 = a & 0x0FFFFFFF;
     *(volatile s32 *)0x1000B020 = b << 6;
     *(volatile s32 *)0x1000B000 = 0x100;
-    func_0032FFF0(b | 0x70000000);
+    ipu_issue_cmd_0032FFF0(b | 0x70000000);
     buf[0] = 4;
-    func_003339C8(D_004758D4, buf);
+    mpeg_call_callback_003339C8(D_004758D4, buf);
     while ((*(volatile u32 *)0x1000B000 >> 8) & 1);
     while (*(volatile s32 *)0x10002010 < 0);
 }
@@ -2406,7 +2406,7 @@ extern s32 D_005B67DC;
 extern u32 D_005B67E0;
 extern s32 D_005B67E4;
 
-s32 func_00331E80(void) {
+s32 mpeg_csc_dma_handler_00331E80(void) {
     *(volatile u32 *)0x1000E010 = 8;
     D_004757F8++;
     if (*(volatile u32 *)0x1000B020 != 0 || (*(volatile u32 *)0x1000B000 & 0x100)) {
@@ -2436,10 +2436,10 @@ extern s32 D_005B67E4;
 extern volatile s32 D_004757F8;
 extern s32 D_004757F0;
 extern u8 D_0048EA98[];
-s32 func_00331E80(void);
+s32 mpeg_csc_dma_handler_00331E80(void);
 s32 RemoveDmacHandler(s32, s32);
 
-void func_00331FC8(u32 a, s32 b) {
+void mpeg_csc_chunked_00331FC8(u32 a, s32 b) {
     s32 buf[8];
     s32 h;
     u32 v;
@@ -2449,9 +2449,9 @@ void func_00331FC8(u32 a, s32 b) {
     D_004757F0 = 0;
     D_004757F8 = 0;
     while (*(volatile s32 *)0x10002010 < 0);
-    h = func_00348D70(3, func_00331E80, 0);
+    h = syscall_add_dmac_handler_00348D70(3, mpeg_csc_dma_handler_00331E80, 0);
     *(volatile u32 *)0x1000E010 = 8;
-    func_00349BC0(3);
+    EnableDmac(3);
     *(volatile u32 *)0x1000B010 = a & 0x0FFFFFFF;
     *(volatile u32 *)0x1000B020 = 0xFFC0;
     v = 0x100;
@@ -2459,11 +2459,11 @@ void func_00331FC8(u32 a, s32 b) {
     *(volatile u32 *)0x10002000 = 0x700003FF;
     v = 4;
     buf[0] = v;
-    func_003339C8(D_004758D4, buf);
+    mpeg_call_callback_003339C8(D_004758D4, buf);
     while (D_004757F8 < D_005B67E4);
-    if (*(volatile s32 *)&D_004757F0 != 0) func_00334260((s32)D_0048EA98);
+    if (*(volatile s32 *)&D_004757F0 != 0) mpeg_report_error_00334260((s32)D_0048EA98);
     while (*(volatile s32 *)0x10002010 < 0);
-    func_00349B58(3);
+    DisableDmac(3);
     RemoveDmacHandler(3, h);
 }
 
@@ -2471,7 +2471,7 @@ extern s32 D_005B67E8;
 extern s32 D_005B67EC;
 extern u32 D_005B67F0;
 
-s32 func_00332188(void) {
+s32 mpeg_ipu_to_dma_handler_00332188(void) {
     u32 size;
     u32 max;
     *(volatile u32 *)0x1000E010 = 0x10;
@@ -2496,11 +2496,11 @@ s32 func_00332188(void) {
 
 extern s32 D_005B67EC;
 extern u32 D_005B67F0;
-s32 func_00332188(void);
-void func_00331FC8(u32, s32);
+s32 mpeg_ipu_to_dma_handler_00332188(void);
+void mpeg_csc_chunked_00331FC8(u32, s32);
 s32 RemoveDmacHandler(s32, s32);
 
-void func_00332260(u8 *a) {
+void mpeg_send_csc_input_00332260(u8 *a) {
     s32 buf[8];
     u32 max;
     s32 t = *(s32 *)(D_004758D4 + 0x40);
@@ -2508,10 +2508,10 @@ void func_00332260(u8 *a) {
     u32 addr;
     u32 size;
     buf[0] = 2;
-    func_003339C8(D_004758D4, buf);
+    mpeg_call_callback_003339C8(D_004758D4, buf);
     if (*(volatile u32 *)0x10002010 & 0x4000) *(volatile u32 *)0x10002010 = 0x40000000;
     while (*(volatile s32 *)0x10002010 < 0);
-    func_0032FFF0(0);
+    ipu_issue_cmd_0032FFF0(0);
     addr = *(u32 *)a;
     while (*(volatile s32 *)0x10002010 < 0);
     size = n * 0x18;
@@ -2519,33 +2519,33 @@ void func_00332260(u8 *a) {
     D_005B67F0 = addr & 0x0FFFFFFF;
     max = 0xFFFF;
     if (size > max) {
-        s32 h = func_00348D70(4, func_00332188, 0);
+        s32 h = syscall_add_dmac_handler_00348D70(4, mpeg_ipu_to_dma_handler_00332188, 0);
         *(volatile u32 *)0x1000E010 = 0x10;
-        func_00349BC0(4);
+        EnableDmac(4);
         *(volatile u32 *)0x1000B410 = D_005B67F0;
         *(volatile u32 *)0x1000B420 = max;
         *(volatile u32 *)0x1000B400 = 0x101;
         D_005B67F0 = (D_005B67F0 + 0xFFFF0) & 0x0FFFFFFF;
         D_005B67EC -= max;
-        if (n < 0x400) func_00331D98(*(u32 *)((u8 *)t + 0xD8), n);
-        else func_00331FC8(*(u32 *)((u8 *)t + 0xD8), n);
-        func_00349B58(4);
+        if (n < 0x400) mpeg_csc_transfer_00331D98(*(u32 *)((u8 *)t + 0xD8), n);
+        else mpeg_csc_chunked_00331FC8(*(u32 *)((u8 *)t + 0xD8), n);
+        DisableDmac(4);
         RemoveDmacHandler(4, h);
     } else {
         *(volatile u32 *)0x1000B410 = D_005B67F0;
         *(volatile u32 *)0x1000B420 = size;
         *(volatile u32 *)0x1000B400 = 0x101;
         D_005B67EC = 0;
-        if (n < 0x400) func_00331D98(*(u32 *)((u8 *)t + 0xD8), n);
-        else func_00331FC8(*(u32 *)((u8 *)t + 0xD8), n);
+        if (n < 0x400) mpeg_csc_transfer_00331D98(*(u32 *)((u8 *)t + 0xD8), n);
+        else mpeg_csc_chunked_00331FC8(*(u32 *)((u8 *)t + 0xD8), n);
     }
     buf[0] = 3;
-    func_003339C8(D_004758D4, buf);
+    mpeg_call_callback_003339C8(D_004758D4, buf);
 }
 
 typedef struct { u64 cache; s32 buf; s32 start; s32 pos; u64 bits; s32 ptr; s32 end; s32 len; } Bs_003324B8;
 
-void func_003324B8(void *p, s32 buf, s32 pos, s32 len) {
+void mpeg_bitstream_init_003324B8(void *p, s32 buf, s32 pos, s32 len) {
     Bs_003324B8 *bs = (Bs_003324B8 *)p;
     bs->len = len;
     bs->buf = buf;
@@ -2555,17 +2555,17 @@ void func_003324B8(void *p, s32 buf, s32 pos, s32 len) {
     bs->ptr = pos;
     bs->end = pos + len;
     bs->start = buf;
-    func_00332510((u64 *)bs, 0);
+    mpeg_bitstream_flush_00332510((u64 *)bs, 0);
 }
 __asm__(".balign 8");
 
-s32 func_003324F0(u64 *arg0, s32 arg1) {
+s32 mpeg_bitstream_peek_003324F0(u64 *arg0, s32 arg1) {
     return *arg0 >> (64 - arg1);
 }
 
 typedef struct { u64 buf; s32 pad8; u8 *ptr; u32 bits; s32 pad14; u64 total; u8 *base; u8 *end; } Bs_00332510;
 
-void func_00332510(u64 *a, s32 n) {
+void mpeg_bitstream_flush_00332510(u64 *a, s32 n) {
     /* Unused locals: shift register allocation to match the original. */
     s32 unused0;
     s32 unused1;
@@ -2589,21 +2589,21 @@ void func_00332510(u64 *a, s32 n) {
     bs->total = t + d;
 }
 
-s32 func_003325A8(u64 *a, s32 b) {
-    s32 r = func_003324F0(a, b);
-    func_00332510(a, b);
+s32 mpeg_bitstream_get_003325A8(u64 *a, s32 b) {
+    s32 r = mpeg_bitstream_peek_003324F0(a, b);
+    mpeg_bitstream_flush_00332510(a, b);
     return r;
 }
 
-s32 func_003325F8(u64 *a) {
-    s32 r = func_003324F0(a, 1);
-    func_00332510(a, 1);
+s32 mpeg_bitstream_get_bit_003325F8(u64 *a) {
+    s32 r = mpeg_bitstream_peek_003324F0(a, 1);
+    mpeg_bitstream_flush_00332510(a, 1);
     return r;
 }
 
 typedef struct { u64 cache; u8 *buf; u8 *cur; s32 unk10; u64 pos; u8 *ptr; u8 *end; s32 len; } Bs_00332640;
 
-void func_00332640(u64 *a, s32 n) {
+void mpeg_bitstream_skip_bytes_00332640(u64 *a, s32 n) {
     Bs_00332640 *bs = (Bs_00332640 *)a;
     u64 pos; u8 *p;
     bs->cache = 0;
@@ -2613,17 +2613,17 @@ void func_00332640(u64 *a, s32 n) {
     p = bs->buf + (u32)(pos >> 3);
     bs->cur = p;
     if (p >= bs->end) bs->cur = p - bs->len;
-    func_00332510((u64 *)bs, 0);
+    mpeg_bitstream_flush_00332510((u64 *)bs, 0);
 }
 __asm__(".balign 8");
 
-u32 func_00332698(s32 *arg0, s32 arg1) {
+u32 mpeg_bitstream_ptr_00332698(s32 *arg0, s32 arg1) {
     u32 v = arg0[2] + (arg1 >> 3);
     if (v >= (u32)arg0[9]) v -= arg0[10];
     return v;
 }
 
-u64 func_003326C8(s32 id, s32 val) {
+u64 mpeg_stream_key_003326C8(s32 id, s32 val) {
     u64 r = 0;
     s32 sh = 0;
     if ((u32)id < 10) {
@@ -2644,7 +2644,7 @@ u64 func_003326C8(s32 id, s32 val) {
     return r;
 }
 
-s32 func_00332750(s32 *idx, s32 *out, u64 x) {
+s32 mpeg_parse_stream_key_00332750(s32 *idx, s32 *out, u64 x) {
     Ent_00475808 *e = D_00475808;
     u32 i;
     s32 found = 0;
@@ -2739,7 +2739,7 @@ typedef struct {
     void *data;
 } Ent332950;
 
-void func_003324B8(void *, s32, s32, s32);
+void mpeg_bitstream_init_003324B8(void *, s32, s32, s32);
 
 typedef struct {
     u8 pad[0x44];
@@ -2747,7 +2747,7 @@ typedef struct {
     s32 num;
 } Mp332950;
 
-s32 func_00332950(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+s32 sceMpegDemuxPssRing(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Bs332950 bs;
     Hdr332950 hdr;
     Cbd332950 cbd;
@@ -2762,7 +2762,7 @@ s32 func_00332950(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Bs332950 *p;
 
     tbl = mp->tbl;
-    func_003324B8(&bs, arg1, arg3, arg4);
+    mpeg_bitstream_init_003324B8(&bs, arg1, arg3, arg4);
     p = &bs;
     used = 0;
     i = 0;
@@ -2776,16 +2776,16 @@ s32 func_00332950(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (c.cb != 0) break;
     } while (i < *(s32 *)((u32)mp + 0x48));
     do {
-        if (func_003324F0((u64 *)p, 0x20) == 0x1BA) func_00332D58((u64 *)p, (u32 *)h);
-        while (func_003324F0((u64 *)p, 0x18) == 1 && func_003324F0((u64 *)p, 0x20) != 0x1BA && func_003324F0((u64 *)p, 0x20) != 0x1B9 && p->pos < (arg2 << 3) && ret != 0) {
-            func_00332F18((u64 *)p, &h->code);
+        if (mpeg_bitstream_peek_003324F0((u64 *)p, 0x20) == 0x1BA) mpeg_demux_pack_header_00332D58((u64 *)p, (u32 *)h);
+        while (mpeg_bitstream_peek_003324F0((u64 *)p, 0x18) == 1 && mpeg_bitstream_peek_003324F0((u64 *)p, 0x20) != 0x1BA && mpeg_bitstream_peek_003324F0((u64 *)p, 0x20) != 0x1B9 && p->pos < (arg2 << 3) && ret != 0) {
+            mpeg_demux_pes_packet_00332F18((u64 *)p, &h->code);
             if ((arg2 << 3) < p->pos) continue;
             for (i = 0; i < *(s32 *)((u32)mp + 0x48); i++) {
                 Ent332950 *e = &tbl[i];
                 if (e->id == (h->code & e->mask)) {
                     cbd.type = T332950_PES;
-                    cbd.header = (u8 *)func_00332698((s32 *)p, h->hdrOff);
-                    cbd.data = (u8 *)func_00332698((s32 *)p, h->dataOff);
+                    cbd.header = (u8 *)mpeg_bitstream_ptr_00332698((s32 *)p, h->hdrOff);
+                    cbd.data = (u8 *)mpeg_bitstream_ptr_00332698((s32 *)p, h->dataOff);
                     cbd.pts = h->pts;
                     cbd.len = h->len;
                     cbd.dts = h->dts;
@@ -2795,8 +2795,8 @@ s32 func_00332950(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             }
             if (i == *(s32 *)((u32)mp + 0x48) && c.cb != 0) {
                 cbd.type = T332950_PES;
-                cbd.header = (u8 *)func_00332698((s32 *)p, h->hdrOff);
-                cbd.data = (u8 *)func_00332698((s32 *)p, h->dataOff);
+                cbd.header = (u8 *)mpeg_bitstream_ptr_00332698((s32 *)p, h->hdrOff);
+                cbd.data = (u8 *)mpeg_bitstream_ptr_00332698((s32 *)p, h->dataOff);
                 cbd.pts = h->pts;
                 cbd.len = h->len;
                 cbd.dts = h->dts;
@@ -2805,25 +2805,25 @@ s32 func_00332950(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             if (ret != 0) used = p->pos >> 3;
         }
         if ((arg2 << 3) < p->pos) break;
-    } while (func_003324F0((u64 *)p, 0x20) == 0x1BA);
+    } while (mpeg_bitstream_peek_003324F0((u64 *)p, 0x20) == 0x1BA);
     return used;
 }
 
-s32 func_00332C40(s32 arg0, s32 arg1, s32 arg2) {
-    s32 r = func_00332950(arg0, arg1, arg2, 0, -1);
+s32 sceMpegDemuxPss(s32 arg0, s32 arg1, s32 arg2) {
+    s32 r = sceMpegDemuxPssRing(arg0, arg1, arg2, 0, -1);
     return r;
 }
 
 typedef struct { u64 key; u64 mask; s32 x10; s32 x14; } Ent_00332C60;
 typedef struct { u8 pad0[0x44]; Ent_00332C60 *ents; s32 n; } Tbl_00332C60;
 
-u64 func_003326C8(s32, s32);
+u64 mpeg_stream_key_003326C8(s32, s32);
 
-s32 func_00332C60(u8 *a, s32 id, s32 x, s32 b, s32 c) {
+s32 sceMpegAddStrCallback(u8 *a, s32 id, s32 x, s32 b, s32 c) {
     Tbl_00332C60 *t = *(Tbl_00332C60 **)(a + 0x40);
     Ent_00332C60 *e = t->ents;
     s32 r = 0;
-    u64 key = func_003326C8(id, x);
+    u64 key = mpeg_stream_key_003326C8(id, x);
     s32 i;
     s32 n = t->n;
     for (i = 0; i < n; i++) {
@@ -2842,53 +2842,53 @@ s32 func_00332C60(u8 *a, s32 id, s32 x, s32 b, s32 c) {
     return r;
 }
 
-s32 func_00332D58(u64 *bs, u32 *out) {
+s32 mpeg_demux_pack_header_00332D58(u64 *bs, u32 *out) {
     u32 i = 0;
     u32 a;
     u32 b;
     u32 c;
     u32 n;
-    func_003325A8(bs, 0x22);
-    a = func_003325A8(bs, 3);
-    func_003325F8(bs);
-    b = func_003325A8(bs, 15);
-    func_003325F8(bs);
-    c = func_003325A8(bs, 15);
-    func_003325F8(bs);
-    out[0] = func_003325A8(bs, 9);
-    func_003325A8(bs, 0x1E);
-    n = func_003325A8(bs, 3);
+    mpeg_bitstream_get_003325A8(bs, 0x22);
+    a = mpeg_bitstream_get_003325A8(bs, 3);
+    mpeg_bitstream_get_bit_003325F8(bs);
+    b = mpeg_bitstream_get_003325A8(bs, 15);
+    mpeg_bitstream_get_bit_003325F8(bs);
+    c = mpeg_bitstream_get_003325A8(bs, 15);
+    mpeg_bitstream_get_bit_003325F8(bs);
+    out[0] = mpeg_bitstream_get_003325A8(bs, 9);
+    mpeg_bitstream_get_003325A8(bs, 0x1E);
+    n = mpeg_bitstream_get_003325A8(bs, 3);
     out[1] = (a << 30) | (b << 15) | c;
     out[2] = (a >> 2) & 1;
-    for (i = 0; i < n; i++) func_003325A8(bs, 8);
-    if (func_003324F0(bs, 0x20) == 0x1BB) { out[3] = 1;
-    ((s32 (*)(u64 *, u32 *))func_00332EA8)(bs, out);
+    for (i = 0; i < n; i++) mpeg_bitstream_get_003325A8(bs, 8);
+    if (mpeg_bitstream_peek_003324F0(bs, 0x20) == 0x1BB) { out[3] = 1;
+    ((s32 (*)(u64 *, u32 *))mpeg_demux_system_header_00332EA8)(bs, out);
     } else out[3] = 0;
     return 1;
 }
 
-s32 func_00332EA8(u64 *p) {
-    func_003325A8(p, 0x38);
-    func_003325A8(p, 0x28);
-    while (func_003324F0(p, 1) == 1) func_003325A8(p, 0x18);
+s32 mpeg_demux_system_header_00332EA8(u64 *p) {
+    mpeg_bitstream_get_003325A8(p, 0x38);
+    mpeg_bitstream_get_003325A8(p, 0x28);
+    while (mpeg_bitstream_peek_003324F0(p, 1) == 1) mpeg_bitstream_get_003325A8(p, 0x18);
     return 1;
 }
 
 extern u8 D_004758A8[];
 extern u8 D_0048EAB0[];
-void func_00332640(u64 *, s32);
+void mpeg_bitstream_skip_bytes_00332640(u64 *, s32);
 
 static inline u64 readTs(u64 *p) {
     u32 a;
     u32 b;
     u32 c;
     u32 lo;
-    a = func_003325A8(p, 3);
-    func_003325F8(p);
-    b = func_003325A8(p, 15);
-    func_003325F8(p);
-    c = func_003325A8(p, 15);
-    func_003325F8(p);
+    a = mpeg_bitstream_get_003325A8(p, 3);
+    mpeg_bitstream_get_bit_003325F8(p);
+    b = mpeg_bitstream_get_003325A8(p, 15);
+    mpeg_bitstream_get_bit_003325F8(p);
+    c = mpeg_bitstream_get_003325A8(p, 15);
+    mpeg_bitstream_get_bit_003325F8(p);
     lo = (a << 30) | (b << 15) | c;
     return ((u64)((a >> 2) & 1) << 32) | lo;
 }
@@ -2897,7 +2897,7 @@ static inline s32 consumed(u64 *p, s64 start) {
     return (p[3] - start) >> 3;
 }
 
-s32 func_00332F18(u64 *p, u64 *out) {
+s32 mpeg_demux_pes_packet_00332F18(u64 *p, u64 *out) {
     u32 flags;
     s32 escr;
     u32 trick;
@@ -2914,95 +2914,95 @@ s32 func_00332F18(u64 *p, u64 *out) {
     u32 i;
     u32 count;
     ((s32 *)out)[10] = p[3];
-    func_003325A8(p, 0x18);
-    out[0] = (u64)func_003325A8(p, 8) << 32;
-    ((s32 *)out)[2] = func_003325A8(p, 0x10);
+    mpeg_bitstream_get_003325A8(p, 0x18);
+    out[0] = (u64)mpeg_bitstream_get_003325A8(p, 8) << 32;
+    ((s32 *)out)[2] = mpeg_bitstream_get_003325A8(p, 0x10);
     out[3] = -1;
     out[2] = -1;
     if (out[0] != 0xBC00000000ULL && out[0] != 0xBE00000000ULL && out[0] != 0xBF00000000ULL && out[0] != 0xF000000000ULL && out[0] != 0xF100000000ULL && out[0] != 0xFF00000000ULL && out[0] != 0xF200000000ULL && out[0] != 0xF800000000ULL) {
-        func_003325A8(p, 2);
-        ((s32 *)out)[3] = func_003325A8(p, 2);
-        func_003325A8(p, 4);
-        flags = func_003325A8(p, 2);
-        escr = func_003325A8(p, 1);
-        trick = func_003325A8(p, 4);
-        ext = func_003325A8(p, 1);
-        hlen = func_003325A8(p, 8);
+        mpeg_bitstream_get_003325A8(p, 2);
+        ((s32 *)out)[3] = mpeg_bitstream_get_003325A8(p, 2);
+        mpeg_bitstream_get_003325A8(p, 4);
+        flags = mpeg_bitstream_get_003325A8(p, 2);
+        escr = mpeg_bitstream_get_003325A8(p, 1);
+        trick = mpeg_bitstream_get_003325A8(p, 4);
+        ext = mpeg_bitstream_get_003325A8(p, 1);
+        hlen = mpeg_bitstream_get_003325A8(p, 8);
         start = p[3];
         if (flags & 2) {
-            func_003325A8(p, 4);
+            mpeg_bitstream_get_003325A8(p, 4);
             out[2] = readTs(p);
         }
         if (flags == 3) {
-            func_003325A8(p, 4);
+            mpeg_bitstream_get_003325A8(p, 4);
             out[3] = readTs(p);
         }
-        if (escr == 1) func_003325A8(p, 0x30);
-        if (trick != 0) func_003325A8(p, D_004758A8[trick]);
+        if (escr == 1) mpeg_bitstream_get_003325A8(p, 0x30);
+        if (trick != 0) mpeg_bitstream_get_003325A8(p, D_004758A8[trick]);
         if (ext == 1) {
-            priv = func_003325A8(p, 1);
-            pack = func_003325A8(p, 1);
-            seq = func_003325A8(p, 1);
-            pstd = func_003325A8(p, 1);
-            func_003325A8(p, 3);
-            ext2 = func_003325A8(p, 1);
+            priv = mpeg_bitstream_get_003325A8(p, 1);
+            pack = mpeg_bitstream_get_003325A8(p, 1);
+            seq = mpeg_bitstream_get_003325A8(p, 1);
+            pstd = mpeg_bitstream_get_003325A8(p, 1);
+            mpeg_bitstream_get_003325A8(p, 3);
+            ext2 = mpeg_bitstream_get_003325A8(p, 1);
             if (priv == 1) {
-                func_003325A8(p, 0x30);
-                func_003325A8(p, 0x30);
-                func_003325A8(p, 0x20);
+                mpeg_bitstream_get_003325A8(p, 0x30);
+                mpeg_bitstream_get_003325A8(p, 0x30);
+                mpeg_bitstream_get_003325A8(p, 0x20);
             }
             if (pack == 1) {
-                func_00334260((s32)D_0048EAB0);
+                mpeg_report_error_00334260((s32)D_0048EAB0);
                 return 0;
             }
-            if (seq == 1) func_003325A8(p, 0x10);
-            if (pstd == 1) func_003325A8(p, 0x10);
+            if (seq == 1) mpeg_bitstream_get_003325A8(p, 0x10);
+            if (pstd == 1) mpeg_bitstream_get_003325A8(p, 0x10);
             if (ext2 == 1) {
-                func_003325F8(p);
-                count = func_003325A8(p, 7);
-                for (i = 0; i < count; i++) func_003325A8(p, 8);
+                mpeg_bitstream_get_bit_003325F8(p);
+                count = mpeg_bitstream_get_003325A8(p, 7);
+                for (i = 0; i < count; i++) mpeg_bitstream_get_003325A8(p, 8);
             }
         }
         skip = hlen - consumed(p, start);
-        if (skip != 0) func_00332640(p, skip);
+        if (skip != 0) mpeg_bitstream_skip_bytes_00332640(p, skip);
         n = ((s32 *)out)[2] - hlen;
         skip = n - 3;
         ((s32 *)out)[9] = skip;
         ((s32 *)out)[8] = p[3];
         if (out[0] == 0xBD00000000ULL) {
-            out[0] |= (u32)func_003325A8(p, 0x20);
+            out[0] |= (u32)mpeg_bitstream_get_003325A8(p, 0x20);
             skip = n - 7;
         }
-        if (skip != 0) func_00332640(p, skip);
+        if (skip != 0) mpeg_bitstream_skip_bytes_00332640(p, skip);
     } else if (out[0] == 0xBC00000000ULL || out[0] == 0xBF00000000ULL || out[0] == 0xF000000000ULL || out[0] == 0xF100000000ULL || out[0] == 0xFF00000000ULL || out[0] == 0xF200000000ULL || out[0] == 0xF800000000ULL) {
         n = ((s32 *)out)[2];
         if (out[0] == 0xBF00000000ULL) {
             n -= 4;
-            out[0] |= (u32)func_003325A8(p, 0x20);
+            out[0] |= (u32)mpeg_bitstream_get_003325A8(p, 0x20);
         }
-        if (n != 0) func_00332640(p, n);
+        if (n != 0) mpeg_bitstream_skip_bytes_00332640(p, n);
     } else if (out[0] == 0xBE00000000ULL) {
-        if (((s32 *)out)[2] != 0) func_00332640(p, ((s32 *)out)[2]);
+        if (((s32 *)out)[2] != 0) mpeg_bitstream_skip_bytes_00332640(p, ((s32 *)out)[2]);
     }
     return 1;
 }
 
-void func_00325E00(void);
+void sceIpuInit(void);
 
-void func_003334A0(void) {
-    func_00351200();
+void mpeg_stop_ipu_dma_003334A0(void) {
+    DIntr();
     *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 | 0x10000;
     *(volatile u32 *)0x1000B000 &= ~0x100;
     *(volatile u32 *)0x1000B400 &= ~0x100;
     *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 & ~0x10000;
-    ((s32 (*)(void))func_00351248)();
+    ((s32 (*)(void))EIntr)();
     *(volatile u32 *)0x1000B020 = 0;
     *(volatile u32 *)0x1000B420 = 0;
-    func_00325E00();
+    sceIpuInit();
 }
 
 extern u8 D_0048EAE0[];
-void func_00334108(void);
+void mpeg_init_mc_buffers_00334108(void);
 extern s32 D_00475B50[];
 extern s32 D_00475BB8[];
 extern s32 D_00475C20[];
@@ -3013,7 +3013,7 @@ extern s32 D_00475DC0[];
 extern s32 D_00475E28[];
 extern s32 D_00475E90[];
 
-s32 func_00333540(u8 *mp, u32 mem, s32 size) {
+s32 sceMpegCreate(u8 *mp, u32 mem, s32 size) {
     u8 *s = (u8 *)((mem + 3) / 4 * 4);
     u8 *h;
     s32 r;
@@ -3021,7 +3021,7 @@ s32 func_00333540(u8 *mp, u32 mem, s32 size) {
     if ((u32)size >= 0x118) {
     h = s + 0x108;
     *(u8 **)(mp + 0x40) = s;
-    func_00333AE8((s32 *)h, (s32)(s + 0x118), size - 0x118);
+    mpeg_heap_init_00333AE8((s32 *)h, (s32)(s + 0x118), size - 0x118);
     *(s32 *)(mp + 0x0) = 0;
     *(s32 *)(mp + 0x4) = 0;
     *(s32 *)(mp + 0x8) = 0;
@@ -3052,9 +3052,9 @@ s32 func_00333540(u8 *mp, u32 mem, s32 size) {
     *(s32 *)(s + 0x34) = 0;
     *(s32 *)(s + 0x3C) = 0;
     *(s64 *)(s + 0xF0) = -1;
-    *(void **)(s + 0x1C) = func_00334C40;
-    *(void **)(s + 0x24) = func_00334C50;
-    r = func_00333B20((u32 *)h, 0x600, 8);
+    *(void **)(s + 0x1C) = mpeg_stop_dma_callback_00334C40;
+    *(void **)(s + 0x24) = mpeg_restart_dma_callback_00334C50;
+    r = mpeg_heap_alloc_00333B20((u32 *)h, 0x600, 8);
     *(s32 *)(s + 0x48) = 0;
     *(s32 *)(s + 0xFC) = 0;
     *(s32 *)(s + 0x100) = 0;
@@ -3071,9 +3071,9 @@ s32 func_00333540(u8 *mp, u32 mem, s32 size) {
     *(s32 *)(s + 0x94) = -1;
     *(s32 *)(s + 0x98) = -1;
     *(s32 *)(s + 0x9C) = -1;
-    func_00334108();
-    func_003338F8(mp);
-    ((s32 (*)(u8 *))func_00333938)(mp);
+    mpeg_init_mc_buffers_00334108();
+    sceMpegReset(mp);
+    ((s32 (*)(u8 *))mpeg_invalidate_picture_buffers_00333938)(mp);
     D_00475900 = (u8 *)D_00475B50;
     D_00475904 = (u8 *)D_00475BB8;
     D_00475908 = (u8 *)D_00475C20;
@@ -3083,25 +3083,25 @@ s32 func_00333540(u8 *mp, u32 mem, s32 size) {
     D_00475918 = (u8 *)D_00475DC0;
     D_0047591C = (u8 *)D_00475E28;
     D_00475920 = (u8 *)D_00475E90;
-    func_00333B00(h);
+    mpeg_heap_release_00333B00(h);
     } else {
-        func_00334260((s32)D_0048EAE0);
+        mpeg_report_error_00334260((s32)D_0048EAE0);
         return 0;
     }
 }
 
-s32 func_00333780(void) {
+s32 mpeg_return_one_00333780(void) {
     return 1;
 }
 
-void func_00333788(s32 arg0, s32 arg1, s32 arg2) {
+void mpeg_set_ipu_chain_buffer_00333788(s32 arg0, s32 arg1, s32 arg2) {
     s32 v = (arg2 + 0x13) / 16 * 16;
     D_004758D8 = arg1;
     D_00475A00 = v;
-    func_003342B8(arg1, v);
+    mpeg_build_ipu_dma_chain_003342B8(arg1, v);
 }
 
-s32 func_003337C0(u8 *p, u32 b, s32 c) {
+s32 mpeg_get_picture_mode_b0_003337C0(u8 *p, u32 b, s32 c) {
     s32 r;
     u8 *q = *(u8 **)(p + 0x40);
     *(s32 *)(q + 0xB0) = 1;
@@ -3109,11 +3109,11 @@ s32 func_003337C0(u8 *p, u32 b, s32 c) {
     *(s32 *)(q + 0xE4) = c;
     *(s32 *)(q + 0xE0) = 0;
     *(s32 *)(q + 0xDC) = 0;
-    r = func_00333BA0(p);
+    r = mpeg_decode_loop_00333BA0(p);
     return r;
 }
 
-s32 func_00333808(u8 *p, u32 b, s32 c) {
+s32 mpeg_get_picture_00333808(u8 *p, u32 b, s32 c) {
     s32 r;
     u8 *q = *(u8 **)(p + 0x40);
     *(s32 *)(q + 0xE4) = c;
@@ -3121,11 +3121,11 @@ s32 func_00333808(u8 *p, u32 b, s32 c) {
     *(s32 *)(q + 0xB0) = 0;
     *(s32 *)(q + 0xE0) = 0;
     *(s32 *)(q + 0xDC) = 0;
-    r = func_00333BA0(p);
+    r = mpeg_decode_loop_00333BA0(p);
     return r;
 }
 
-s32 func_00333850(u8 *p, u32 a1, s32 a2, s32 a3) {
+s32 mpeg_get_picture_strided_00333850(u8 *p, u32 a1, s32 a2, s32 a3) {
     u8 *q = *(u8 **)(p + 0x40);
     s32 r;
     *(s32 *)(q + 0xE0) = a3 * 16;
@@ -3133,35 +3133,35 @@ s32 func_00333850(u8 *p, u32 a1, s32 a2, s32 a3) {
     *(s32 *)(q + 0xE4) = a2 * a3;
     *(s32 *)(q + 0xDC) = a2 * 16;
     *(s32 *)(q + 0xB0) = 0;
-    r = func_00333BA0(p);
+    r = mpeg_decode_loop_00333BA0(p);
     return r;
 }
 
-void func_003338A0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void sceMpegSetDecodeMode(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *p = *(u8 **)(arg0 + 0x40);
     *(s32 *)(p + 0x94) = arg1;
     *(s32 *)(p + 0x98) = arg2;
     *(s32 *)(p + 0x9C) = arg3;
 }
 
-void func_003338B8(u8 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+void sceMpegGetDecodeMode(u8 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     u8 *p = *(u8 **)(arg0 + 0x40);
     *arg1 = *(s32 *)(p + 0x94);
     *arg2 = *(s32 *)(p + 0x98);
     *arg3 = *(s32 *)(p + 0x9C);
 }
 
-s32 func_003338D8(void *arg0) {
+s32 sceMpegIsEnd(void *arg0) {
     return *(s32 *)(*(u8 **)((u8 *)arg0 + 0x40) + 0x0);
 }
 
-s32 func_003338E8(void *arg0) {
+s32 sceMpegIsRefBuffEmpty(void *arg0) {
     return *(s32 *)(*(u8 **)((u8 *)arg0 + 0x40) + 4) == 0;
 }
 
-void func_00334158(void);
+void mpeg_reset_ipu_dma_00334158(void);
 
-void func_003338F8(u8 *a) {
+void sceMpegReset(u8 *a) {
     u8 *m = *(u8 **)(a + 0x40);
     *(s32 *)(m + 0) = 0;
     *(s32 *)(m + 4) = 0;
@@ -3169,12 +3169,12 @@ void func_003338F8(u8 *a) {
     *(s32 *)(a + 8) = 0;
     *(s32 *)(m + 0x80) = -1;
     *(s32 *)(m + 0xAC) = 0;
-    func_00334158();
+    mpeg_reset_ipu_dma_00334158();
     D_00475A04 = 0;
-    func_00334070();
+    mpeg_reset_mpeg1_mode_00334070();
 }
 
-s32 func_00333938(void) {
+s32 mpeg_invalidate_picture_buffers_00333938(void) {
     if (D_00475900) *(s32 *)(D_00475900 + 0x28) = 0;
     if (D_0047590C) *(s32 *)(D_0047590C + 0x28) = 0;
     if (D_00475918) *(s32 *)(D_00475918 + 0x28) = 0;
@@ -3186,7 +3186,7 @@ s32 func_00333938(void) {
 
 typedef struct { void *fn; s32 data; } Cb_003339A0;
 typedef struct { u8 pad[0xC]; Cb_003339A0 cb[1]; } Mp_003339A0;
-void *func_003339A0(u8 *a, s32 i, void *fn, s32 data) {
+void *sceMpegAddCallback(u8 *a, s32 i, void *fn, s32 data) {
  Mp_003339A0 *m = *(Mp_003339A0 **)(a + 0x40); void *old = m->cb[i].fn; m->cb[i].fn = fn; m->cb[i].data = data; return old;
 }
 __asm__(".balign 8");
@@ -3194,7 +3194,7 @@ __asm__(".balign 8");
 typedef struct { s32 (*fn)(u8 *, s32 *, s32); s32 data; } Cb_003339C8;
 typedef struct { u8 pad[0xC]; Cb_003339C8 cb[1]; } Mp_003339C8;
 
-s32 func_003339C8(s32 obj, s32 *b) {
+s32 mpeg_call_callback_003339C8(s32 obj, s32 *b) {
     u8 *a = (u8 *)obj;
     s32 r = 0;
     Mp_003339C8 *m;
@@ -3204,121 +3204,121 @@ s32 func_003339C8(s32 obj, s32 *b) {
     return r;
 }
 
-s32 func_00333A18(s32 arg0) {
+s32 mpeg_call_nodata_callback_00333A18(s32 arg0) {
     s32 buf[8];
     s32 r;
     buf[0] = 1;
-    r = func_003339C8(arg0, buf);
+    r = mpeg_call_callback_003339C8(arg0, buf);
     return r;
 }
 
-void func_00333A40(u8 *arg0, s64 arg1) {
+void mpeg_set_default_pts_gap_00333A40(u8 *arg0, s64 arg1) {
     u8 *p = *(u8 **)(arg0 + 0x40);
     *(s32 *)(p + 0x70) = 1;
     *(s64 *)(p + 0x78) = arg1;
 }
 
-void func_00333A58(void *arg0) {
+void mpeg_reset_default_pts_gap_00333A58(void *arg0) {
     u8 *p = *(u8 **)((u8 *)arg0 + 0x40);
     *(s32 *)(p + 0x70) = 0;
     *(s64 *)(p + 0x78) = 0;
 }
 
-void func_00333A68(s32 arg0) {
+void mpeg_set_output_address_00333A68(s32 arg0) {
     *(s32 *)(*(u8 **)(D_004758D4 + 0x40) + 0xD8) = arg0;
 }
 
-s32 func_00333A80(void *arg0) {
+s32 mpeg_get_field_cc_00333A80(void *arg0) {
     return *(s32 *)(*(u8 **)((u8 *)arg0 + 0x40) + 0xCC);
 }
 
-s32 func_00333A90(void *arg0) {
+s32 mpeg_get_field_d0_00333A90(void *arg0) {
     return *(s32 *)(*(u8 **)((u8 *)arg0 + 0x40) + 0xD0);
 }
 
-void *func_00333AA0(void *arg0) {
+void *mpeg_get_info_ptr_b4_00333AA0(void *arg0) {
     return *(u8 **)((u8 *)arg0 + 0x40) + 0xB4;
 }
 
-void *func_00333AB0(void *arg0) {
+void *mpeg_get_info_ptr_b4_00333AB0(void *arg0) {
     return *(u8 **)((u8 *)arg0 + 0x40) + 0xB4;
 }
 
-s32 func_00333AC0(void *arg0, s32 arg1) {
+s32 mpeg_swap_field_e8_00333AC0(void *arg0, s32 arg1) {
     u8 *p = *(u8 **)((u8 *)arg0 + 0x40);
     s32 old = *(s32 *)(p + 0xE8);
     *(s32 *)(p + 0xE8) = arg1;
     return old;
 }
 
-void func_00333AD0(u8 *arg0, s64 arg1) {
+void mpeg_set_field_f0_00333AD0(u8 *arg0, s64 arg1) {
     u8 *p = *(u8 **)(arg0 + 0x40);
     *(s64 *)(p + 0xF0) = arg1;
     *(s32 *)(p + 0xF8) = 1;
 }
 
-void func_00333AE8(s32 *arg0, s32 arg1, s32 arg2) {
+void mpeg_heap_init_00333AE8(s32 *arg0, s32 arg1, s32 arg2) {
     arg0[0] = arg1;
     arg0[1] = arg2;
     arg0[2] = arg1;
     arg0[3] = arg1;
 }
 
-void func_00333B00(void *arg0) {
+void mpeg_heap_release_00333B00(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0xC) = *(s32 *)((u8 *)arg0 + 0x8);
 }
 
-void func_00333B10(void *arg0) {
+void mpeg_heap_rewind_to_mark_00333B10(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x8) = *(s32 *)((u8 *)arg0 + 0xC);
 }
 
-u32 func_00333B20(u32 *a, s32 b, u32 al) {
+u32 mpeg_heap_alloc_00333B20(u32 *a, s32 b, u32 al) {
     u32 x = (a[2] + al - 1) / al * al;
     if (x + b <= a[0] + a[1]) { a[2] = x + b;
     return x;
-    } func_00334260((s32)D_0048EB08);
+    } mpeg_report_error_00334260((s32)D_0048EB08);
     return 0;
 }
 
-s32 func_00333B88(s32 *arg0) {
+s32 mpeg_heap_remaining_00333B88(s32 *arg0) {
     return arg0[0] + arg0[1] - arg0[2];
 }
 
-s32 func_00333BA0(u8 *mp) {
+s32 mpeg_decode_loop_00333BA0(u8 *mp) {
     u8 *s = *(u8 **)(mp + 0x40);
     s32 r = 1;
     s32 ret = 0;
     *(s32 *)s = 0;
     if (*(s32 *)(s + 0xD8) & 0x3F) {
-        func_00334230(D_0048EB28, *(s32 *)(s + 0xD8));
+        mpeg_errorf_00334230(D_0048EB28, *(s32 *)(s + 0xD8));
         return -1;
     }
     D_00476180 = 0;
     while (D_00476180 == 0) {
         if (ret != -1) {
             do {
-                r = func_003307C0();
+                r = mpeg_next_header_003307C0();
             } while (r != 0 && D_00475AAC != *(s32 *)(s + 0xD4) && D_004761B0 != 0);
         }
         switch (r) {
         case 0:
-            ((s32 (*)(u8 *))func_00334000)(mp);
+            ((s32 (*)(u8 *))mpeg_output_last_picture_00334000)(mp);
             *(s32 *)s = 1;
             break;
         case 1:
             *(s32 *)(s + 0xA8) = 0;
             *(s32 *)(s + 0xA4) = 0;
             *(s32 *)(s + 0xA0) = 0;
-            ret = func_00333E50(mp, 0, *(s32 *)(s + 0x94));
+            ret = mpeg_handle_picture_00333E50(mp, 0, *(s32 *)(s + 0x94));
             *(s32 *)(s + 0xA0) += 1;
             break;
         case 2:
-            ret = func_00333E50(mp, *(s32 *)(s + 0xA4), *(s32 *)(s + 0x98));
+            ret = mpeg_handle_picture_00333E50(mp, *(s32 *)(s + 0xA4), *(s32 *)(s + 0x98));
             *(s32 *)(s + 0xA4) += 1;
             break;
         case 3:
         case 4:
-            ret = func_00333E50(mp, *(s32 *)(s + 0xA8), *(s32 *)(s + 0x9C));
+            ret = mpeg_handle_picture_00333E50(mp, *(s32 *)(s + 0xA8), *(s32 *)(s + 0x9C));
             *(s32 *)(s + 0xA8) += 1;
             break;
         }
@@ -3326,7 +3326,7 @@ s32 func_00333BA0(u8 *mp) {
     return 1;
 }
 
-s32 func_00333D28(u8 *a, s32 b, s32 c) {
+s32 mpeg_handle_frame_picture_00333D28(u8 *a, s32 b, s32 c) {
     u8 *t = *(u8 **)(a + 0x40);
     s32 flag = 0;
     s32 r;
@@ -3339,16 +3339,16 @@ s32 func_00333D28(u8 *a, s32 b, s32 c) {
             *(s32 *)(a + 8) = 0;
             *(s32 *)(t + 8) = 1;
         }
-        y = func_00331280(0);
+        y = mpeg_update_reference_buffers_00331280(0);
         x = 0;
-        if (y) x = ((s32 (*)(s32, s32))func_003310E8)(D_00475A04, *(s32 *)(t + 4)) != 0;
+        if (y) x = ((s32 (*)(s32, s32))mpeg_decode_picture_003310E8)(D_00475A04, *(s32 *)(t + 4)) != 0;
         r = x;
     } else {
-        r = func_00331280(0);
-        func_00333A18((s32)a);
+        r = mpeg_update_reference_buffers_00331280(0);
+        mpeg_call_nodata_callback_00333A18((s32)a);
         flag = 1;
     }
-    func_003311C8(D_00475A04, *(s32 *)(t + 4));
+    mpeg_output_picture_003311C8(D_00475A04, *(s32 *)(t + 4));
     if (D_00475AAC != 3 && !flag) D_00475A1C = !D_00475A1C;
     v = D_00475A04;
     w = D_00475A1C;
@@ -3361,20 +3361,20 @@ s32 func_00333D28(u8 *a, s32 b, s32 c) {
     return r;
 }
 
-s32 func_00333D28();
+s32 mpeg_handle_frame_picture_00333D28();
 
-s32 func_00333E50(u8 *a, s32 b, s32 c) {
+s32 mpeg_handle_picture_00333E50(u8 *a, s32 b, s32 c) {
     s32 r;
     if (D_00475AAC != 3) {
-        r = func_00333E90(a, b, c);
+        r = mpeg_handle_field_picture_00333E90(a, b, c);
     } else {
-        r = ((s32 (*)(u8 *, s32, s32))func_00333D28)(a, b, c);
+        r = ((s32 (*)(u8 *, s32, s32))mpeg_handle_frame_picture_00333D28)(a, b, c);
     }
     return r;
 }
 __asm__(".balign 8");
 
-s32 func_00333E90(u8 *a, s32 b, s32 c) {
+s32 mpeg_handle_field_picture_00333E90(u8 *a, s32 b, s32 c) {
     u8 *t = *(u8 **)(a + 0x40);
     s32 flag = 0;
     s32 r;
@@ -3385,10 +3385,10 @@ s32 func_00333E90(u8 *a, s32 b, s32 c) {
         *(s32 *)(a + 8) = 0;
         *(s32 *)(t + 8) = 1;
     }
-    if (func_00331280(0) && flag) ((s32 (*)(s32, s32))func_003310E8)(D_00475A04, *(s32 *)(t + 4));
+    if (mpeg_update_reference_buffers_00331280(0) && flag) ((s32 (*)(s32, s32))mpeg_decode_picture_003310E8)(D_00475A04, *(s32 *)(t + 4));
     D_00475A1C = 1;
-    if (func_003307C0() == 0) {
-        func_00334000(a);
+    if (mpeg_next_header_003307C0() == 0) {
+        mpeg_output_last_picture_00334000(a);
         *(s32 *)t = 1;
         return 0;
     }
@@ -3397,26 +3397,26 @@ s32 func_00333E90(u8 *a, s32 b, s32 c) {
     if (D_00475AAC != e) return -1;
     r = 0;
     k = 0;
-    if (func_00331280(1)) k = 1;
+    if (mpeg_update_reference_buffers_00331280(1)) k = 1;
     if (k && flag) {
-        if (((s32 (*)(s32, s32))func_003310E8)(D_00475A04, *(s32 *)(t + 4))) r = 1;
+        if (((s32 (*)(s32, s32))mpeg_decode_picture_003310E8)(D_00475A04, *(s32 *)(t + 4))) r = 1;
     }
-    func_003311C8(D_00475A04, *(s32 *)(t + 4));
+    mpeg_output_picture_003311C8(D_00475A04, *(s32 *)(t + 4));
     v = D_00475A04;
     w = *(s32 *)(t + 0xAC);
     D_00475A1C = 0;
     *(s32 *)(a + 8) = v - w;
     D_00475A04 = v + 1;
     *(s32 *)(t + 4) += 1;
-    if (!flag) func_00333A18((s32)a);
+    if (!flag) mpeg_call_nodata_callback_00333A18((s32)a);
     return r;
 }
 
-s32 func_00334000(u8 *a) {
+s32 mpeg_output_last_picture_00334000(u8 *a) {
     u8 *m = *(u8 **)(a + 0x40);
     s32 r = 0;
     if (*(s32 *)(m + 4) != 0 && *(s32 *)(m + 8) != 0) {
-        func_00334080(D_00475A04);
+        mpeg_output_held_picture_00334080(D_00475A04);
         *(s32 *)(a + 8) = D_00475A04 - *(s32 *)(m + 0xAC);
         *(s32 *)(m + 4) = 0;
         r = 1;
@@ -3424,17 +3424,17 @@ s32 func_00334000(u8 *a) {
     return r;
 }
 
-void func_00334070(void) {
+void mpeg_reset_mpeg1_mode_00334070(void) {
     D_004761B0 = 0;
-    func_0032ED98(1);
+    ipu_set_mpeg1_mode_0032ED98(1);
 }
 
-void func_00334080(s32 a) {
-    if (D_00475A1C) { func_00334260((s32)D_0048EB88);
+void mpeg_output_held_picture_00334080(s32 a) {
+    if (D_00475A1C) { mpeg_report_error_00334260((s32)D_0048EB88);
     D_00475A1C = 0;
-    } else if (D_00475AAC == 3) { func_00331AC0(D_00475904, a - 1);
+    } else if (D_00475AAC == 3) { mpeg_output_frame_00331AC0(D_00475904, a - 1);
     D_00475A1C = 0;
-    } else { ((void (*)())func_00331BD8)(D_00475910, D_0047591C, a - 1);
+    } else { ((void (*)())mpeg_output_field_pair_00331BD8)(D_00475910, D_0047591C, a - 1);
     D_00475A1C = 0;
     };
 }
@@ -3444,9 +3444,9 @@ typedef struct { E_00334108 e[2]; s32 cur; } S_00334108;
 extern S_00334108 A_00475EF8 __asm__("D_00475EF8");
 extern s32 D_004758C8;
 
-void func_00334108(void) {
+void mpeg_init_mc_buffers_00334108(void) {
     u8 *p, *a, *b, *c;
-    func_0032ED98(1);
+    ipu_set_mpeg1_mode_0032ED98(1);
     p = (u8 *)D_004758C8;
     c = p + 0x3300;
     a = p + 0x1800;
@@ -3458,48 +3458,48 @@ void func_00334108(void) {
     A_00475EF8.e[0].buf = p;
 }
 
-s32 func_00325D30(s32, s32);
+s32 sceIpuSync(s32, s32);
 
-void func_00334158(void) {
+void mpeg_reset_ipu_dma_00334158(void) {
     D_00475B3C = 0;
     D_00475924 = 1;
-    func_00351200();
+    DIntr();
     *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 | 0x10000;
     *(volatile u32 *)0x1000B000 = 0;
     *(volatile u32 *)0x1000B400 = 0;
     *(volatile u32 *)0x1000D400 = 0;
     *(volatile u32 *)0x1000F590 = *(volatile u32 *)0x1000F520 & 0xFFFEFFFF;
-    ((s32 (*)(void))func_00351248)();
+    ((s32 (*)(void))EIntr)();
     *(volatile u32 *)0x1000B020 = 0;
     *(volatile u32 *)0x1000B420 = 0;
     *(volatile u32 *)0x1000D420 = 0;
     *(volatile u32 *)0x10002010 = 0x40000000;
-    func_00325D30(0, 0);
+    sceIpuSync(0, 0);
 }
 
-void func_00334220(s32 arg0) {
-    func_0033ED50(D_0048EBA8, arg0);
+void mpeg_print_error_00334220(s32 arg0) {
+    printf(D_0048EBA8, arg0);
 }
 
-void func_00334230(u8 *fmt, s32 arg) {
+void mpeg_errorf_00334230(u8 *fmt, s32 arg) {
     u8 buf[0x100];
-    func_0033FF08(buf, (s32)fmt, arg);
-    func_00334260((s32)buf);
+    sprintf(buf, (s32)fmt, arg);
+    mpeg_report_error_00334260((s32)buf);
 }
 __asm__(".balign 8");
 
-void func_00334260(s32 a) {
+void mpeg_report_error_00334260(s32 a) {
     s32 b[4];
     u8 *t = (u8 *)D_004758D4;
     if (t && *(u8 **)(t + 0x40) && *(s32 *)(*(u8 **)(t + 0x40) + 0xC)) { b[1] = a;
     b[0] = 0;
-    func_003339C8((s32)t, b);
-    } else func_00334220(a);
+    mpeg_call_callback_003339C8((s32)t, b);
+    } else mpeg_print_error_00334220(a);
 }
 
 extern u8 D_005B6A00[];
 
-void func_003342B8(s32 addr, s32 size) {
+void mpeg_build_ipu_dma_chain_003342B8(s32 addr, s32 size) {
     u64 *tag = (u64 *)(((u32)D_005B6A00 & 0x0FFFFFFF) | 0x20000000);
     while (size > 0) {
         s32 n = (0xFFF40 < size) ? 0xFFF40 : size;
@@ -3516,7 +3516,7 @@ void func_003342B8(s32 addr, s32 size) {
     *(volatile u32 *)0x1000B400 = 0x105;
 }
 
-s32 func_00334390(s32 *arg0, s32 arg1, s32 arg2) {
+s32 mpeg_set_image_size_00334390(s32 *arg0, s32 arg1, s32 arg2) {
     arg0[1] = arg1;
     arg0[3] = arg1 >> 4;
     arg0[2] = arg2;
@@ -3530,41 +3530,41 @@ extern s32 D_00475A40;
 extern u8 D_00475980[];
 extern u8 D_004759C0[];
 extern u8 D_0048EBB8[];
-void func_00334938(u32, u8 *);
-void func_00334508();
+void mpeg_load_default_quant_matrix_00334938(u32, u8 *);
+void mpeg_alloc_sequence_buffers_00334508();
 
-void func_003343B0(void) {
+void mpeg_sequence_header_003343B0(void) {
     u32 v;
     s32 *q;
     *(s32 *)(*(u8 **)(D_004758D4 + 0x40) + 0xD4) = 0;
-    v = func_00330580(0x20);
+    v = mpeg_get_bits_00330580(0x20);
     D_00475A34 = v & 0xF;
     D_00475A30 = (v >> 4) & 0xF;
     D_00475A24 = (v >> 8) & 0xFFF;
     D_00475A20 = v >> 20;
-    if (D_00475A24 >= 0xAF1) func_00334260((s32)D_0048EBB8);
-    v = func_00330580(0x1E);
+    if (D_00475A24 >= 0xAF1) mpeg_report_error_00334260((s32)D_0048EBB8);
+    v = mpeg_get_bits_00330580(0x1E);
     D_00475A40 = v & 1;
     D_00475A3C = (v >> 1) & 0x3FF;
     D_00475A38 = v >> 12;
     q = &D_004761A0;
-    if ((*q = func_00330580(1)) != 0) {
-        func_00330020();
-        func_0032FFF0(0x50000000);
-        func_00330020();
+    if ((*q = mpeg_get_bits_00330580(1)) != 0) {
+        ipu_wait_busy_00330020();
+        ipu_issue_cmd_0032FFF0(0x50000000);
+        ipu_wait_busy_00330020();
     } else {
-        func_00334938(0x50000000, D_00475980);
+        mpeg_load_default_quant_matrix_00334938(0x50000000, D_00475980);
     }
     q = &D_004761A4;
-    if ((*q = func_00330580(1)) != 0) {
-        func_00330020();
-        func_0032FFF0(0x58000000);
-        func_00330020();
+    if ((*q = mpeg_get_bits_00330580(1)) != 0) {
+        ipu_wait_busy_00330020();
+        ipu_issue_cmd_0032FFF0(0x58000000);
+        ipu_wait_busy_00330020();
     } else {
-        func_00334938(0x58000000, D_004759C0);
+        mpeg_load_default_quant_matrix_00334938(0x58000000, D_004759C0);
     }
-    func_003309B8();
-    func_00334508(D_004758D4);
+    mpeg_extension_and_user_data_003309B8();
+    mpeg_alloc_sequence_buffers_00334508(D_004758D4);
 }
 
 typedef struct {
@@ -3587,9 +3587,9 @@ extern s32 D_00475D58[];
 extern s32 D_00475DC0[];
 extern s32 D_00475E28[];
 extern s32 D_00475E90[];
-void func_00334850(s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32, s32);
+void mpeg_set_picture_addresses_00334850(s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32 *, s32, s32, s32);
 
-void func_00334508(S_00334508 *a) {
+void mpeg_alloc_sequence_buffers_00334508(S_00334508 *a) {
     u8 *p = a->p;
     u8 *mem;
     u32 size;
@@ -3616,26 +3616,26 @@ void func_00334508(S_00334508 *a) {
     n = D_00475A10 * 0x180;
     m = D_00475A0C * n;
     size = m >> 8;
-    func_00333B10(mem);
-    *(s32 *)(p + 0xFC) = func_00333B20((u32 *)mem, size, 0x40);
-    *(s32 *)(p + 0x100) = func_00333B20((u32 *)mem, size, 0x40);
-    *(s32 *)(p + 0x104) = func_00333B20((u32 *)mem, size, 0x40);
-    func_00334850(
+    mpeg_heap_rewind_to_mark_00333B10(mem);
+    *(s32 *)(p + 0xFC) = mpeg_heap_alloc_00333B20((u32 *)mem, size, 0x40);
+    *(s32 *)(p + 0x100) = mpeg_heap_alloc_00333B20((u32 *)mem, size, 0x40);
+    *(s32 *)(p + 0x104) = mpeg_heap_alloc_00333B20((u32 *)mem, size, 0x40);
+    mpeg_set_picture_addresses_00334850(
         D_00475B50, D_00475BB8, D_00475C20, D_00475C88, D_00475CF0, D_00475D58, D_00475DC0, D_00475E28, D_00475E90,
         *(s32 *)(p + 0xFC), *(s32 *)(p + 0x100), *(s32 *)(p + 0x104));
-    func_00334390(D_00475B50, D_00475A0C, D_00475A10);
-    func_00334390(D_00475BB8, D_00475A0C, D_00475A10);
-    func_00334390(D_00475C20, D_00475A0C, D_00475A10);
-    func_00334390(D_00475C88, D_00475A0C, D_00475A10 / 2);
-    func_00334390(D_00475CF0, D_00475A0C, D_00475A10 / 2);
-    func_00334390(D_00475D58, D_00475A0C, D_00475A10 / 2);
-    func_00334390(D_00475DC0, D_00475A0C, D_00475A10 / 2);
-    func_00334390(D_00475E28, D_00475A0C, D_00475A10 / 2);
-    func_00334390(D_00475E90, D_00475A0C, D_00475A10 / 2);
+    mpeg_set_image_size_00334390(D_00475B50, D_00475A0C, D_00475A10);
+    mpeg_set_image_size_00334390(D_00475BB8, D_00475A0C, D_00475A10);
+    mpeg_set_image_size_00334390(D_00475C20, D_00475A0C, D_00475A10);
+    mpeg_set_image_size_00334390(D_00475C88, D_00475A0C, D_00475A10 / 2);
+    mpeg_set_image_size_00334390(D_00475CF0, D_00475A0C, D_00475A10 / 2);
+    mpeg_set_image_size_00334390(D_00475D58, D_00475A0C, D_00475A10 / 2);
+    mpeg_set_image_size_00334390(D_00475DC0, D_00475A0C, D_00475A10 / 2);
+    mpeg_set_image_size_00334390(D_00475E28, D_00475A0C, D_00475A10 / 2);
+    mpeg_set_image_size_00334390(D_00475E90, D_00475A0C, D_00475A10 / 2);
 }
 
 static inline s32 uc_334850(s32 x) { return (x & 0x0FFFFFFF) | 0x20000000; }
-void func_00334850(s32 *o0, s32 *o1, s32 *o2, s32 *o3, s32 *o4, s32 *o5, s32 *o6, s32 *o7, s32 *o8, s32 a, s32 b, s32 c) {
+void mpeg_set_picture_addresses_00334850(s32 *o0, s32 *o1, s32 *o2, s32 *o3, s32 *o4, s32 *o5, s32 *o6, s32 *o7, s32 *o8, s32 a, s32 b, s32 c) {
     s32 w = D_00475A0C * D_00475A10;
     *o0 = uc_334850(a);
     *o1 = uc_334850(b);
@@ -3650,23 +3650,23 @@ void func_00334850(s32 *o0, s32 *o1, s32 *o2, s32 *o3, s32 *o4, s32 *o5, s32 *o6
 
 extern s32 D_004758D4;
 
-void func_00334938(u32 a, u8 *b) {
+void mpeg_load_default_quant_matrix_00334938(u32 a, u8 *b) {
     s32 cmd[8];
     cmd[0] = 2;
-    func_003339C8(D_004758D4, cmd);
-    func_00330020();
+    mpeg_call_callback_003339C8(D_004758D4, cmd);
+    ipu_wait_busy_00330020();
     *(volatile u32 *)0x10002000 = 0;
-    func_00330020();
+    ipu_wait_busy_00330020();
     *(volatile u32 *)0x1000B410 = (u32)b & 0x0FFFFFFF;
     *(volatile u32 *)0x1000B420 = 4;
     *(volatile u32 *)0x1000B400 = 0x101;
-    func_0032FFF0(a);
-    func_00330020();
+    ipu_issue_cmd_0032FFF0(a);
+    ipu_wait_busy_00330020();
     cmd[0] = 3;
-    func_003339C8(D_004758D4, cmd);
+    mpeg_call_callback_003339C8(D_004758D4, cmd);
 }
 
-void func_003349F8(void) {
+void mpeg_sequence_extension_003349F8(void) {
     u32 v;
     u32 a;
     u32 b;
@@ -3674,73 +3674,73 @@ void func_003349F8(void) {
     u32 d;
     s32 x;
     D_004761B0 = 1;
-    func_0032ED98(0);
-    v = func_00330580(0x1C);
+    ipu_set_mpeg1_mode_0032ED98(0);
+    v = mpeg_get_bits_00330580(0x1C);
     a = (v >> 1) & 0xFFF;
     c = (v >> 13) & 3;
     b = (v >> 15) & 3;
     x = (v >> 17) & 3;
     D_00475A4C = x;
-    if (x != 1) func_00334260((s32)D_0048EBD0);
+    if (x != 1) mpeg_report_error_00334260((s32)D_0048EBD0);
     D_00475A48 = (v >> 19) & 1;
     D_00475A44 = v >> 20;
-    v = func_00330580(0x10);
+    v = mpeg_get_bits_00330580(0x10);
     D_00475A58 = v & 0x1F;
     D_00475A54 = (v >> 5) & 3;
     D_00475A50 = (v >> 7) & 1;
     d = v >> 8;
-    if (D_00475A44 != 0x48 && D_00475A44 != 0x58) func_00334260((s32)D_0048EBF8);
+    if (D_00475A44 != 0x48 && D_00475A44 != 0x58) mpeg_report_error_00334260((s32)D_0048EBF8);
     D_00475A20 = (b << 12) | (D_00475A20 & 0xFFF);
     D_00475A24 = (c << 12) | (D_00475A24 & 0xFFF);
     D_00475A38 += a << 18;
     D_00475A3C += d << 10;
 }
 
-s32 func_00330580(s32 n);
+s32 mpeg_get_bits_00330580(s32 n);
 
-void func_00334B60(void) {
+void mpeg_sequence_display_extension_00334B60(void) {
     s32 *p, *q;
     p = &D_00475A5C;
     q = &D_00475A60;
-    *p = func_00330580(3);
-    *q = func_00330580(1);
+    *p = mpeg_get_bits_00330580(3);
+    *q = mpeg_get_bits_00330580(1);
     if (*q != 0) {
         p = &D_00475A64;
         q = &D_00475A68;
-        *p = func_00330580(8);
-        *q = func_00330580(8);
+        *p = mpeg_get_bits_00330580(8);
+        *q = mpeg_get_bits_00330580(8);
         p = &D_00475A6C;
-        *p = func_00330580(8);
+        *p = mpeg_get_bits_00330580(8);
     }
     p = &D_00475A70;
     q = &D_00475A74;
-    *p = func_00330580(0xE);
-    func_00330580(1);
-    *q = func_00330580(0xE);
+    *p = mpeg_get_bits_00330580(0xE);
+    mpeg_get_bits_00330580(1);
+    *q = mpeg_get_bits_00330580(0xE);
 }
 
-void func_00334C00(void) {
-    func_00334260(D_0048EC18);
+void _sequenceScalableExtension(void) {
+    mpeg_report_error_00334260(D_0048EC18);
 }
 
-void func_00334C10(void) {
-    func_00334260(D_0048EC48);
+void mpeg_unknown_extension_00334C10(void) {
+    mpeg_report_error_00334260(D_0048EC48);
 }
 
-void func_00334C20(void) {
-    func_00334260(D_0048EC60);
+void _pictureSpatialScalableExtension(void) {
+    mpeg_report_error_00334260(D_0048EC60);
 }
 
-void func_00334C30(void) {
-    func_00334260(D_0048EC98);
+void _pictureTemporalScalableExtension(void) {
+    mpeg_report_error_00334260(D_0048EC98);
 }
 
-void func_00334C40(void *arg0) {
-    func_00325AF8(*(u8 **)((u8 *)arg0 + 0x40) + 0x4C);
+void mpeg_stop_dma_callback_00334C40(void *arg0) {
+    sceIpuStopDMA(*(u8 **)((u8 *)arg0 + 0x40) + 0x4C);
 }
 
-void func_00334C50(void *a) {
-    func_00325BE0(*(u8 **)((u8 *)a + 0x40) + 0x4C);
+void mpeg_restart_dma_callback_00334C50(void *a) {
+    sceIpuRestartDMA(*(u8 **)((u8 *)a + 0x40) + 0x4C);
 }
 /* alignment padding present in the original after this function */
 __asm__("nop\n\tnop\n\tnop");
@@ -3750,22 +3750,22 @@ __asm__("nop\n\tnop\n\tnop");
 extern u8 D_004761D0[];
 extern u8 D_005B7210[];
 
-void func_00334C68(void) {
-    ((void (*)(u8 *, u8 *))func_0033ADF8)(D_004761D0, D_005B7210);
+void register_frame_info_table_ctor_00334C68(void) {
+    ((void (*)(u8 *, u8 *))__register_frame_info_table)(D_004761D0, D_005B7210);
 }
 
 /* matches with cc1 -O1 -fno-omit-frame-pointer: list in config/fp_functions.txt (s2_apply.patch) */
 
 extern u8 D_004761D0[];
 
-void func_00334CA0(void) {
-    ((void (*)(u8 *))func_0033AE50)(D_004761D0);
+void deregister_frame_info_dtor_00334CA0(void) {
+    ((void (*)(u8 *))__deregister_frame_info)(D_004761D0);
 }
 
 typedef struct { u64 data; s64 addr; } GsReg_00334CD0;
 typedef struct { GsReg_00334CD0 texflush; GsReg_00334CD0 tex1; GsReg_00334CD0 tex0; GsReg_00334CD0 clamp; } TexEnv_00334CD0;
 
-s32 func_00334CD0(TexEnv_00334CD0 *env, s16 flush, s16 tbp, s16 tbw, s16 psm, s16 tw, s16 th, s16 tfx, s16 cbp, s16 cpsm, s16 cld, s16 filter) {
+s32 gs_set_tex_env_00334CD0(TexEnv_00334CD0 *env, s16 flush, s16 tbp, s16 tbw, s16 psm, s16 tw, s16 th, s16 tfx, s16 cbp, s16 cpsm, s16 cld, s16 filter) {
     if (flush) {
         env->texflush.addr = 0x3F;
     } else {
@@ -3782,7 +3782,7 @@ s32 func_00334CD0(TexEnv_00334CD0 *env, s16 flush, s16 tbp, s16 tbw, s16 psm, s1
     return 4;
 }
 
-double func_00334DE0(double x, double *iptr) {
+double modf(double x, double *iptr) {
     s32 i0, i1, j0;
     u32 i;
     EXTRACT_WORDS(i0, i1, x);
@@ -3825,24 +3825,24 @@ double func_00334DE0(double x, double *iptr) {
     }
 }
 
-double func_00334FB8(double x) {
+double asin(double x) {
     double z;
     MathExc exc;
-    z = func_003350A8(x);
-    if (D_0048E6C8 == -1 || func_0032B668(x)) return z;
-    if (func_0032B438(x) > 1.0) { exc.type = 1;
+    z = __ieee754_asin(x);
+    if (D_0048E6C8 == -1 || isnan(x)) return z;
+    if (fabs(x) > 1.0) { exc.type = 1;
     exc.name = D_0048ECD8;
     exc.err = 0;
     exc.arg1 = exc.arg2 = x;
     exc.retval = 0.0;
-    if (D_0048E6C8 == 2) *(s32 *)func_0033C9D0() = 33;
-    else if (!func_0032B6A0((u8 *)&exc)) { *(s32 *)func_0033C9D0() = 33;
-    } if (exc.err != 0) *(s32 *)func_0033C9D0() = exc.err;
+    if (D_0048E6C8 == 2) *(s32 *)__errno() = 33;
+    else if (!matherr((u8 *)&exc)) { *(s32 *)__errno() = 33;
+    } if (exc.err != 0) *(s32 *)__errno() = exc.err;
     return exc.retval;
     } else return z;
 }
 
-double func_003350A8(double x) {
+double __ieee754_asin(double x) {
     const double one = 1.0, huge = 1.000e+300, pio2_hi = 1.57079632679489655800e+00, pio2_lo = 6.12323399573676603587e-17, pio4_hi = 7.85398163397448278999e-01, pS0 = 1.66666666666666657415e-01, pS1 = -3.25565818622400915405e-01, pS2 = 2.01212532134862925881e-01, pS3 = -4.00555345006794114027e-02, pS4 = 7.91534994289814532176e-04, pS5 = 3.47933107596021167570e-05, qS1 = -2.40339491173441421878e+00, qS2 = 2.02094576023350569471e+00, qS3 = -6.88283971605453293030e-01, qS4 = 7.70381505559019352791e-02;
     double t, w, p, q, c, r, s;
     s32 hx, ix;
@@ -3870,11 +3870,11 @@ double func_003350A8(double x) {
         w = p / q;
         return x + x * w;
     }
-    w = one - func_0032B438(x);
+    w = one - fabs(x);
     t = w * 0.5;
     p = t * (pS0 + t * (pS1 + t * (pS2 + t * (pS3 + t * (pS4 + t * pS5)))));
     q = one + t * (qS1 + t * (qS2 + t * (qS3 + t * qS4)));
-    s = func_00327F78(t);
+    s = __ieee754_sqrt(t);
     if (ix >= 0x3FEF3333) {
         w = p / q;
         t = pio2_hi - (2.0 * (s + s * w) - pio2_lo);

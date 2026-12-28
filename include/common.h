@@ -23,16 +23,16 @@ typedef struct { s32 w[5]; } S20;
 typedef struct { s64 d[8]; } S64x8;
 /* 0x68-byte record passed by value (EABI: by hidden reference, copied by the callee). */
 typedef struct { u8 x[0x68]; } S68;
-/* libm sqrtf (func_0032CF10, aliased in linker_script_extra.ld): keeps GCC's inline sqrt.s. */
+/* libm sqrtf (sqrtf_lib, aliased in linker_script_extra.ld): keeps GCC's inline sqrt.s. */
 f32 sqrtf(f32);
-/* libm sqrt (func_0032CA98, aliased in linker_script_extra.ld): GCC's builtin sqrt, called on doubles. */
+/* libm sqrt (sqrt_lib, aliased in linker_script_extra.ld): GCC's builtin sqrt, called on doubles. */
 double sqrt(double);
 
 /* 0x20-byte entries of the table at D_00453BB0 (layout partly known) */
 typedef struct { s32 w0; s32 w4; u8 pad8[6]; u16 hE; u8 pad10[0x10]; } S20_453BB0;
 /* 0x20-byte entries of the table at D_00455A00 (layout partly known) */
 typedef struct { s32 w0; u8 *w4; u8 pad8[0x16]; u8 b1E; u8 pad1F; } S20_455A00;
-/* signed 1-bit flag in bit 0 of a word (func_00260610) */
+/* signed 1-bit flag in bit 0 of a word (ppp_op_draw_anim_all_00260610) */
 struct BF { s32 b : 1; };
 /* layouts used by individual decompiled functions (fields partly known) */
 typedef struct P_00229130 { s16 x0; u8 x2; u8 x3; s32 x4[2]; s32 xC[2]; s32 x14[2]; s32 x1C[2]; s32 x24[2]; s32 x2C; s32 x30[2]; s32 x38[2]; s32 x40[2]; s32 x48[2]; s32 x50[2]; s32 x58; s16 x5C; s16 x5E; s16 x60[32]; s32 xA0[31]; } P_00229130;
@@ -191,6 +191,7 @@ typedef struct { u8 a; u8 b; u8 pad[0x1A]; } E1C_004B13D0;
 #define GET_RA(v) __asm__ volatile ("daddu $15, $29, $0\n\tsw $31, 0($15)" : "=m"(v) : : "$15")
 /* Stores $ra at the address of v (the original assert/trace macros). */
 #define SAVE_RA(v) __asm__ volatile ("daddu $15, %0, $0\n\tsw $31, 0($15)" : : "r"(&(v)) : "$15", "memory")
+#include "names.h"
 #include "include_asm.h"
 
 /* newlib FILE (0x58 bytes); data is the struct _reent * */
@@ -227,7 +228,7 @@ typedef union { f32 value; u32 word; } ieee_float_shape_type;
 /* SCE libsif command packet header and DMA descriptor (sceSifCmdHdr / sceSifDmaData) */
 typedef struct { u32 psize:8; u32 dsize:24; s32 dest; s32 cid; s32 opt; } SifHdr;
 typedef struct { s32 src; s32 dest; s32 size; s32 attr; } SifDma;
-/* 16-byte entries of D_0053F420 (func_002303E0 and neighbours) */
+/* 16-byte entries of D_0053F420 (countdown_draw_gauge_002303E0 and neighbours) */
 typedef struct { s16 unk0; s16 unk2; s32 unk4; s32 unk8; s32 unkC; } D_0053F420_t;
 typedef struct { s32 type; u8 *name; double arg1; double arg2; double retval; s32 err; } MathExc;
 typedef struct M_002470C8 { u8 pad0[0x1C]; s32 (*x1C)(void *, s16 *, s32); u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36[4]; u16 x3A; u8 pad3C[6]; u8 x42; u8 pad43[2]; u8 x45; u8 x46; u8 pad47; s8 x48; u8 pad49; s16 x4A; s16 x4C; u8 pad4E[8]; s16 x56; u8 pad58[4]; s32 x5C[10]; s32 x84; u8 pad88[0x10]; s32 x98; } M_002470C8;
@@ -241,17 +242,17 @@ typedef struct M_00251E20 { u8 pad0[0x28]; s32 x28; u8 pad2C[0x16]; u8 x42; u8 p
 typedef struct M_00242218 { u8 pad0[0x1C]; s32 (*x1C)(void *, s32, s32); u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36; u8 x37; u8 pad38[2]; u16 x3A; u8 pad3C[6]; u8 x42; u8 pad43[2]; u8 x45; u8 pad46[2]; s8 x48; u8 pad49; s16 x4A; s16 x4C; } M_00242218;
 typedef struct M_0024EEE8 { u8 pad0[0x1C]; void *x1C; u8 pad20[8]; s32 x28; s16 x2C[2]; u16 x30; s16 x32; s16 x34; u8 pad36[0xC]; u8 x42; u8 x43; u8 pad44; u8 x45; u8 pad46[2]; s8 x48; u8 pad49[3]; s16 x4C; u8 pad4E[0xE]; s32 x5C[15]; s32 x98; } M_0024EEE8;
 
-/* Script actor (func_001363D8/func_00136448): bit 16 of +0x34 marks a changed field */
+/* Script actor (atel_op_set_pos_40_int_001363D8/atel_op_set_pos_44_int_00136448): bit 16 of +0x34 marks a changed field */
 typedef struct { u8 pad0[0x34]; u32 lo34 : 16; u32 f16 : 1; u32 hi34 : 15; u8 pad38[8]; f32 x40; f32 x44; } T_001363D8;
 
-/* Script value stack: count, 20 values, 20 type bytes (1 = int, else float); func_0014A470 pops */
+/* Script value stack: count, 20 values, 20 type bytes (1 = int, else float); atel_pop_int_0014A470 pops */
 typedef struct { s32 sp; union { s32 i; f32 f; } v[20]; u8 type[20]; } ScrStk;
 
-/* Linked node list (D_005AA468; func_002E68D0): bit 0 of flags marks a processed node */
+/* Linked node list (D_005AA468; kobreak_tilt_shards_002E68D0): bit 0 of flags marks a processed node */
 typedef struct T_2E68D0 { u8 pad0[8]; struct T_2E68D0 *next; u16 flags; u8 padE[2]; f32 x10; f32 x14; u8 pad18[8]; f32 x20; f32 x24; } T_2E68D0;
-/* 18-byte table copied by value into a local (func_0012AE98) */
+/* 18-byte table copied by value into a local (mapid_chr_start_jump_0012AE98) */
 typedef struct { s8 c[18]; } S18;
-/* Singly linked list with a cursor (D_00359710; func_0012E7D8, func_0012F8D8) */
+/* Singly linked list with a cursor (D_00359710; obstacle_remove_all_0012E7D8, obstacle_remove_all_2_0012F8D8) */
 typedef struct LNode { struct LNode *next; } LNode;
 typedef struct { LNode *head; LNode *iter; s32 x8; s32 count; } LList;
 
@@ -328,37 +329,37 @@ static inline f32 vu0_rand(void) {
     "sqc2 $vf12, 0x20(%0)\n" \
     : : "r"(m), "r"(v) : "memory")
 
-/* Unaligned 32-bit field read with lwl/lwr (func_0033A900) */
+/* Unaligned 32-bit field read with lwl/lwr (extract_cie_info) */
 typedef struct { s32 v; } __attribute__((packed)) UA32;
 
-/* 64-bit flag word at +0x1A8 of the object func_0010CE58 updates (only bits 49/52/57 known) */
+/* 64-bit flag word at +0x1A8 of the object chr_update_move_velocity_0010CE58 updates (only bits 49/52/57 known) */
 typedef struct { u64 lo:49; u64 b49:1; u64 m:2; u64 b52:1; u64 n:4; u64 b57:1; u64 hi:6; } BF1A8;
 
-/* 64-byte block copied with ld/sd pairs (a 4x4 float matrix; func_00183F10) */
+/* 64-byte block copied with ld/sd pairs (a 4x4 float matrix; map_obj_add_transform_00183F10) */
 typedef struct { u64 d[8]; } Q64;
 
-/* newlib mprec Bigint (func_00347118 = multadd) */
+/* newlib mprec Bigint (_multadd = multadd) */
 typedef struct Bigint { struct Bigint *next; s32 k, maxwds, sign, wds; u32 x[1]; } Bigint;
-/* 16-byte block copied with two ld/sd pairs (two xyzw position vectors; func_00116F48) */
+/* 16-byte block copied with two ld/sd pairs (two xyzw position vectors; chr_set_position_00116F48) */
 typedef struct { u64 d[2]; } Q16;
-/* Degrees to radians, wrapped into [-pi, pi]; inlined into script commands (func_00165968, func_00166318) */
+/* Degrees to radians, wrapped into [-pi, pi]; inlined into script commands (chr_op_model_set_angle_10AB98_00165968, chr_op_model_set_angles_10DC18_00166318) */
 static inline f32 DegToRadWrap(f32 d) {
     f32 r = d * 3.14159202575683594f / 180.0f;
     while (r > 3.14159202575683594f) r -= 6.28318405151367188f;
     while (r < -3.14159202575683594f) r += 6.28318405151367188f;
     return r;
 }
-/* Integer clamp, inlined into the script-value writers (func_0014A758, func_0014A880) */
+/* Integer clamp, inlined into the script-value writers (atel_var_store_int_0014A758, atel_var_store_float_0014A880) */
 static inline s32 clamp_s32(s32 v, s32 lo, s32 hi) { if (v < lo) v = lo; if (v > hi) v = hi; return v; }
-/* IOP/SIF DMA request slot table entry (D_005B4BD0; func_00320F20) */
+/* IOP/SIF DMA request slot table entry (D_005B4BD0; libpad_send_act_direct_dma_00320F20) */
 typedef struct { s32 x0; s32 *buf; s32 dst; s32 id; s32 x10; u8 pad[8]; } E_005B4BD0;
-/* func_00183C88 */
+/* map_obj_set_transform_00183C88 */
 typedef struct { u8 pad[0x10]; S64x8 m; S16_001599A8 v50; S16_001599A8 v60; u8 pad70[0x16]; u16 x86; u8 pad88[0x38]; } E_00183C88;
-/* func_00207710 */
+/* draw_gradient_quad_h_corners_00207710 */
 typedef union { u64 d; s32 w[2]; } U8_00207710;
-/* func_0020E3E0 */
+/* draw_setup_icon_texture_state_0020E3E0 */
 typedef union { u64 d; s32 w[2]; } U8_0020E3E0;
-/* func_002752A8 */
+/* ppp_trail_draw_list_002752A8 */
 typedef struct {
     s32 x0;
     u8 **x4;
@@ -370,23 +371,23 @@ typedef struct {
     s64 x20;
     s32 x28;
 } S_002752A8;
-/* func_00321820 */
+/* scePadInfoAct */
 typedef struct { u8 pad[0x30]; u8 e[9][4]; u8 pad2[0x40]; } P_00321550b;
-/* func_00321940 */
+/* scePadInfoComb */
 typedef struct { u8 pad[0x40]; u8 e[9][4]; u8 pad2[0x40]; } P_00321550;
-/* func_002208E8 */
+/* btlwin_reset_menu_memory_002208E8 */
 typedef struct {
     u8 pad[6];
     u16 v[4];
     u8 rest[6];
 } Unk0053C5F8;
-/* func_002EC9C8 */
+/* kydraw_flat_quad_002EC9C8 */
 typedef struct { s16 x, y; } Pt_002EC9C8;
-/* func_0033A6D8 */
+/* frame_init */
 typedef struct { s32 *array; s32 count; } FdeVec_0033A6D8;
-/* func_0033A6D8 */
+/* frame_init */
 typedef struct { FdeVec_0033A6D8 linear; FdeVec_0033A6D8 erratic; } FdeAccu_0033A6D8;
-/* func_0033A6D8 */
+/* frame_init */
 typedef struct { u32 pc_begin; u32 pc_end; s32 *fde_begin; s32 **fde_array; s32 count; } FdeObj_0033A6D8;
 /* libgcc2 (gcc 2.95) EH region table types */
 typedef struct exception_table {
@@ -403,9 +404,9 @@ typedef struct exception_descriptor {
 } exception_descriptor;
 typedef void *(*__eh_matcher)(void *, void *, void *);
 typedef struct __eh_info { __eh_matcher match_function; s16 language; s16 version; } __eh_info;
-/* func_0030A820: rectangle passed by value */
+/* kz_cam_rect_overlap_ratio_0030A820: rectangle passed by value */
 typedef struct { s16 x; s16 y; s16 w; s16 h; } R_0030A820;
-/* func_0023B390: stack request block */
+/* gfx_draw_scroll_layer_0023B390: stack request block */
 typedef struct {
     s32 f0;
     s32 f4;
@@ -424,7 +425,7 @@ typedef struct {
     s32 f44;
     u8 pad[0x28];
 } S_0023B390;
-/* func_00201508 */
+/* btl_move_turn_toward_00201508 */
 typedef struct {
     u8 pad0[0x3A];
     u16 fl;
@@ -435,9 +436,9 @@ typedef struct {
     f32 l84[2];
     f32 m8C[2];
 } T201508;
-/* func_0016E338: block copy */
+/* movie_audio_queue_pcm_0016E338: block copy */
 typedef struct { u8 b[0x6400]; } B6400_0016E338;
-/* func_002EE888: inlined body of func_002EEFC8 (two scratchpad GIF packets) */
+/* kydraw_slanted_quad_002EE888: inlined body of kydraw_put_prim_reg_002EEFC8 (two scratchpad GIF packets) */
 static inline void spr_tag_002EEFC8(u64 a) {
     ((U16_00290690 *)((Spr_002F62D8 *)0x70000000)->x8)->d[0] = 0x1400000000000001;
     ((U16_00290690 *)((Spr_002F62D8 *)0x70000000)->x8)->d[1] = 0;
@@ -446,13 +447,13 @@ static inline void spr_tag_002EEFC8(u64 a) {
     ((U16_00290690 *)((Spr_002F62D8 *)0x70000000)->x8)->d[1] = 0;
     ((Spr_002F62D8 *)0x70000000)->x8 += 0x10;
 }
-/* func_001A6E00: 13-byte rodata blocks copied to the stack */
+/* rcbg_guide_mark_visited_001A6E00: 13-byte rodata blocks copied to the stack */
 struct T_001A6E00 { s8 b[13]; };
-/* func_001AFCC8 */
+/* scrfx_draw_fullscreen_quad_001AFCC8 */
 typedef union { u64 d[2]; u32 w[4]; } Q_001AFCC8;
-/* func_00203188 */
+/* btl_move_predict_position_00203188 */
 typedef struct { u8 b[0xC0]; } BUF_00203188;
-/* func_001CBA68 */
+/* btl_set_chr_ability_001CBA68 */
 typedef struct {
     u8 pad0[0x14];
     u16 a14[0x94];
@@ -460,51 +461,51 @@ typedef struct {
     u16 a140[0x10];
     u16 a160[8];
 } Unk620;
-/* func_0023AF60 */
+/* menu_draw_panel_3d_0023AF60 */
 typedef struct { s16 x; s16 y; } P_0023AF60;
-/* func_00228128 */
+/* btlwin_get_submenu_info_00228128 */
 typedef struct { u8 b[0x88]; } S88_00228128;
-/* func_00314340 */
+/* ffx_pad_process_sample_00314340 */
 typedef struct E20_00314340 { u8 b0; u8 b1; u16 h2; u16 h4; u16 h6; u16 h8; u16 hA; u8 c[16]; u16 h1C; u16 h1E; } E20_00314340;
-/* func_00172E20 */
+/* mscd_decompress_chunk_00172E20 */
 typedef struct { u8 x[0x1800]; } S1800;
-/* func_001FF9B0 */
+/* btl_sum_equipment_stat_bonuses_001FF9B0 */
 typedef struct { s32 w[20]; } Blk50_001FF9B0;
-/* func_002911B0 */
+/* ffx_frame_begin_002911B0 */
 typedef struct { u64 d[16]; } Blk80_002911B0;
-/* func_0033AEE8 */
+/* __frame_state_for */
 typedef struct { u32 cfa; u32 eh_ptr; s64 cfa_offset; s64 args_size; s64 reg_or_offset[80]; u16 cfa_reg; u16 retaddr_column; s8 saved[80]; } FrameState;
-/* func_0033AEE8 */
+/* __frame_state_for */
 typedef struct { FrameState s; void *saved_state; } FrameStateInternal;
-/* func_0033B628 */
+/* class_type_dcast_0033B628 */
 typedef u8 *(*DcastFn)(u8 *, u8 *, s32, u8 *, u8 *, u8 *);
-/* func_0031D7E0 */
+/* sceGsSetDefLoadImage */
 typedef struct {
     u64 NLOOP : 15; u64 EOP : 1; u64 pad16 : 16; u64 id : 14; u64 PRE : 1; u64 PRIM : 11; u64 FLG : 2; u64 NREG : 4;
     u64 REGS0 : 4; u64 REGS1 : 4; u64 REGS2 : 4; u64 REGS3 : 4; u64 REGS4 : 4; u64 REGS5 : 4; u64 REGS6 : 4; u64 REGS7 : 4;
     u64 REGS8 : 4; u64 REGS9 : 4; u64 REGS10 : 4; u64 REGS11 : 4; u64 REGS12 : 4; u64 REGS13 : 4; u64 REGS14 : 4; u64 REGS15 : 4;
 } GifTag_0031D7E0;
-/* func_0034FB48 */
+/* sceSymlink */
 typedef struct { s32 sema; s32 *res; s32 n; s8 a[0x400]; s8 b[0x400]; } T_0034FB48;
-/* func_00173D40 */
+/* mscd_queue_read_sector_00173D40 */
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; s32 x10; s32 x14; s32 x18; s32 x1C; s32 x20; s32 x24; s32 x28; s32 x2C; u8 x30; s8 x31; u8 x32; u8 x33; u8 x34; u8 pad35[3]; } E_005B7EC0;
-/* func_001F1828 */
+/* btl_command_queue_remove_all_001F1828 */
 typedef struct { s32 w[0x33]; } Blk_CC_001F1828;
-/* func_00332750 */
+/* mpeg_parse_stream_key_00332750 */
 typedef struct { u64 val; u64 mask; } Ent_00475808;
-/* func_00306040 */
+/* dng_draw_rotated_quad_00306040 */
 typedef struct { f32 x, y, z, w; } V4f_00306040;
-/* func_00306040 */
+/* dng_draw_rotated_quad_00306040 */
 typedef struct { s32 x, y, z, w; } V4i_00306040;
-/* func_00342F10 (newlib _vfprintf_r) */
+/* _vfprintf_r (newlib _vfprintf_r) */
 typedef struct { void *iov_base; s32 iov_len; } NewlibIov;
 typedef struct { NewlibIov *uio_iov; s32 uio_iovcnt; s32 uio_resid; } NewlibUio;
-/* func_0028A698 */
+/* ppp_particle_emit_0028A698 */
 typedef struct { s16 x, y, z; } S6_0028A698;
-/* func_00287368 */
+/* ppp_spray_emit_one_00287368 */
 typedef struct { s16 x, y, z; } Key6_00287368;
 typedef struct { s16 id; s16 n; u16 *idx; } KeyEnt_00287368;
-/* func_003008F0 */
+/* dng_dig_corridor_003008F0 */
 typedef struct {
     s16 x;
     s16 y;
@@ -536,7 +537,7 @@ typedef struct {
     s16 dir[4];
     u8 rest[0x100];
 } RoomExits_003008F0;
-/* func_0014E370 */
+/* atel_vm_execute_0014E370 */
 typedef struct {
     u32 b0 : 1;
     u32 b1 : 1;
@@ -549,11 +550,11 @@ typedef struct {
     u32 b23 : 8;
     u32 b31 : 1;
 } ScrFlags_0014E370;
-/* func_00211C10 */
+/* draw_build_window_packet_00211C10 */
 typedef union { u64 d[2]; s32 w[4]; } GifTag_00211C10;
-/* func_001741B8 */
+/* mscd_init_001741B8 */
 typedef struct W_001741B8 { u8 pad0[0x28]; s32 x28; s32 x2C; } W_001741B8;
-/* func_001ADE70 */
+/* rcdt_rsd_load_material_file_001ADE70 */
 typedef struct {
     s32 flags;
     u8 pad04[0x20];
@@ -567,14 +568,14 @@ typedef struct {
     s32 cnt;
     RsdPoly_001ADE70 *polys;
 } RsdObj_001ADE70;
-/* func_0029ADC0 */
+/* ffx_debug_camera_and_controls_0029ADC0 */
 typedef struct DbgCam_0029ADC0 {
     s8 x0; s8 x1; u8 pad2[4]; s16 x6; s16 x8; s16 xA; s8 xC; u8 padD; s8 xE; u8 padF;
     s8 x10; u8 pad11[4]; s8 x15; u8 pad16[2]; s32 x18; u8 pad1C[0x18]; s32 x34; u8 pad38[6];
     s8 x3E; s8 x3F; s32 x40; u8 pad44; s8 x45; u8 pad46[4]; s8 x4A; s8 x4B; s8 x4C; s8 x4D; s8 x4E;
 } DbgCam_0029ADC0;
 typedef struct CamObj_0029ADC0 { u8 pad0[0x10]; s16 *tbl[4]; u8 *x20; } CamObj_0029ADC0;
-/* func_0028C638 */
+/* ppp_particle2_randomize_params_0028C638 */
 typedef struct { u64 x0 : 8; u64 x8 : 1; u64 x9 : 1; u64 rest : 54; } Bf_0028C638;
 typedef struct { u8 type; u8 rnd; u16 amp; s16 time; s16 dur; f32 x8; s32 xC; f32 x10; f32 x14; f32 x18; s32 x1C; u8 count; u8 mode; } E_001BB110;
 #endif /* COMMON_H */

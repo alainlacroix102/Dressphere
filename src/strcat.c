@@ -3,9 +3,9 @@
    would change every later function in main.c. tools/splice_eh.py copies the body over the stub. */
 #include "common.h"
 
-s32 func_0034062C(s32, s32);
+s32 strcpy(s32, s32);
 
-u8 *func_0034022C(u8 *a0, u8 *s2) {
+u8 *strcat(u8 *a0, u8 *s2) {
     /* newlib strcat. The library was built by another ee-gcc than the game code (none of the versions in tools/compilers
        reproduces it); the register pins and empty asm below only reproduce its register choice and instruction order. The MMI steps
        have no C form. */
@@ -99,7 +99,7 @@ u8 *func_0034022C(u8 *a0, u8 *s2) {
     z:
     c = *(s8 *)s1;
     if (c != 0) goto w;
-    func_0034062C((s32)s1, (s32)s2);
+    strcpy((s32)s1, (s32)s2);
     f = (s32)s;
     __asm__ volatile("" : "=r"(save16));
     __asm__ volatile("" : "=r"(save31));

@@ -1,140 +1,140 @@
 
 extern void func_207E750(s32, s32);
-void func_002BC738(s32 a, s32 b) {
+void dbg_call_207E750_002BC738(s32 a, s32 b) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] || d[0x14]) func_207E750(a, b);
 }
 
 extern void func_207E768(s32);
-void func_002BC768(s32 a) {
+void dbg_call_207E768_002BC768(s32 a) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] || d[0x14]) func_207E768(a);
 }
 
 extern void func_2083438(s32);
-void func_002BC798(s32 a) {
+void dbg2_call_2083438_002BC798(s32 a) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] && d[0x47]) func_2083438(a);
 }
 
 extern void func_20835E0(s32);
-void func_002BC7C8(s32 a) {
+void dbg2_call_20835E0_002BC7C8(s32 a) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] && d[0x47]) func_20835E0(a);
 }
 
-void func_002BC7F8(void) {
+void dbg_call_2083738_002BC7F8(void) {
     u8 *p = D_005892A0;
     if (*(s8 *)(p + 0x10) != 0 && *(s8 *)(p + 0x47) != 0) func_2083738();
 }
 
 extern void func_2083800(s32);
-void func_002BC828(s32 a) {
+void dbg2_call_2083800_002BC828(s32 a) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] && d[0x47]) func_2083800(a);
 }
 
-s32 func_002BC858(s32 a, s32 b) {
+s32 dbg2_call_20845B8_002BC858(s32 a, s32 b) {
     s8 *p = (s8 *)D_005892A0;
     if (p[0x10] && p[0x47]) { s32 r = func_20845B8(a, b);
     return r;
     };
 }
 
-void func_002BC898(s32 a, f32 f) {
+void dbg_call_2085058_002BC898(s32 a, f32 f) {
     u8 *p = D_005892A0;
-    if (*(s8 *)(p + 0x10) != 0 && *(s8 *)(p + 0x47) != 0) func_2085058(a, func_0033A1C8(f));
+    if (*(s8 *)(p + 0x10) != 0 && *(s8 *)(p + 0x47) != 0) func_2085058(a, fptodp(f));
 }
 
-s32 func_002BC8F8(s32 a) {
+s32 dbg2_call_2085078_002BC8F8(s32 a) {
     s8 *p = (s8 *)D_005892A0;
     if (p[0x10] && p[0x47]) { s32 r = func_2085078(a);
     return r;
     };
 }
 
-s32 func_002BC938(s32 a) {
+s32 dbg2_call_2085118_002BC938(s32 a) {
     s8 *p = (s8 *)D_005892A0;
     if (p[0x10] && p[0x47]) { s32 r = func_2085118(a);
     return r;
     };
 }
 
-void func_002BC978(s32 a, s32 b) {
+void dbg2_call_2085138_002BC978(s32 a, s32 b) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] && d[0x47]) func_2085138(a, b);
 }
 
-void func_002BC9A8(s32 a, s32 b) {
+void dbg2_call_2085190_002BC9A8(s32 a, s32 b) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] && d[0x47]) func_2085190(a, b);
 }
 
-s32 func_002BC9D8(s32 a) {
+s32 dbg2_call_20851B0_002BC9D8(s32 a) {
     s8 *p = (s8 *)D_005892A0;
     if (p[0x10] && p[0x47]) { s32 r = func_20851B0(a);
     return r;
     };
 }
 
-void func_002BCA18(s32 a, s32 b) {
+void dbg2_call_20851D0_002BCA18(s32 a, s32 b) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] && d[0x47]) func_20851D0(a, b);
 }
 
-void func_002BCA48(s32 a, s32 b) {
+void dbg2_call_20851F8_002BCA48(s32 a, s32 b) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] && d[0x47]) func_20851F8(a, b);
 }
 
-void func_002BCA78(s32 a, s32 b) {
+void dbg2_call_2085218_002BCA78(s32 a, s32 b) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] && d[0x47]) func_2085218(a, b);
 }
 
-void func_002BCAA8(s32 a, s32 b) {
+void dbg2_call_2085240_002BCAA8(s32 a, s32 b) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] && d[0x47]) func_2085240(a, b);
 }
 
-void func_002BCAD8(s32 a, s32 b) {
+void dbg2_call_2085268_002BCAD8(s32 a, s32 b) {
     s8 *d = (s8 *)D_005892A0;
     if (d[0x10] && d[0x47]) func_2085268(a, b);
 }
 
-void func_002BCB08(void) {
+void dbg_call_20852A8_002BCB08(void) {
     u8 *p = D_005892A0;
     if (*(s8 *)(p + 0x10) != 0 && *(s8 *)(p + 0x47) != 0) func_20852A8();
 }
 
-void func_002BCB38(void) {
+void dbg_call_20853B8_002BCB38(void) {
     u8 *p = D_005892A0;
     if (*(s8 *)(p + 0x10) != 0 && *(s8 *)(p + 0x47) != 0) func_20853B8();
 }
 
-s32 func_002BCB68(s32 a) {
+s32 dbg2_call_20852D8_002BCB68(s32 a) {
     s8 *p = (s8 *)D_005892A0;
     if (p[0x10] && p[0x47]) { s32 r = func_20852D8(a);
     return r;
     };
 }
 
-s32 func_002BCBA8(void) {
+s32 dbg2_call_2085790_002BCBA8(void) {
     s8 *p = (s8 *)D_005892A0;
     if (p[0x10] && p[0x47]) { s32 r = func_2085790();
     return r;
     };
 }
 
-void func_002BCBE8(void) {
+void dbg_call_207F6F0_002BCBE8(void) {
     if (D_005892B0) func_207F6F0();
 }
 
-void func_002BCC08(void) {
+void dbg_call_207F720_002BCC08(void) {
     if (D_005892B0) func_207F720();
 }
 
-void func_002BCC28(void) {
+void dbg_call_2086110_002BCC28(void) {
     if (D_005892B0) func_2086110();
 }
 
@@ -142,7 +142,7 @@ typedef union { u8 b0; struct { u8 pad0[8]; s32 w8; s32 wC; } s; } E_002BCC48;
 typedef struct { s32 pad0; s32 o4; s32 o8; s32 oC; s32 o10; s32 o14; s32 o18; s32 o1C; s32 o20; s32 o24; u8 pad28[0x18]; u16 h40; u16 n42; u16 n44; u16 n46; u16 n48; u16 n4A; u16 n4C; u16 n4E; u16 n50; u16 n52; u8 pad54[0xA]; u16 h5E; } H_002BCC48;
 extern u8 D_00488908[];
 
-void func_002BCC48(void *a0, void *a1) {
+void op_oef2_set(void *a0, void *a1) {
     H_002BCC48 *d = a0;
     H_002BCC48 *h = a1;
     s32 *p;
@@ -152,8 +152,8 @@ void func_002BCC48(void *a0, void *a1) {
     s32 ext;
     s32 i;
     if ((s32)h & 0xF) {
-        func_0034B160(D_00488908);
-        func_00336D60(1);
+        scePrintf(D_00488908);
+        exit(1);
     }
     if (h->h40 != 0) return;
     h->h40 = 1;
@@ -236,13 +236,13 @@ void func_002BCC48(void *a0, void *a1) {
     }
 }
 
-void func_002BCFD8(void *arg0) {
-    func_002BCC48(arg0, (u8 *)arg0 + *(s32 *)((u8 *)arg0 + 0x3C));
+void oef_set_from_header_002BCFD8(void *arg0) {
+    op_oef2_set(arg0, (u8 *)arg0 + *(s32 *)((u8 *)arg0 + 0x3C));
 }
 
-void func_002BCFE8(void *arg0) {
+void oef_set_from_header_plus10_002BCFE8(void *arg0) {
     u8 *p = (u8 *)arg0 + 0x10;
-    func_002BCC48(p, p + *(s32 *)(p + 0x3C));
+    op_oef2_set(p, p + *(s32 *)(p + 0x3C));
 }
 
 /* Section-entry lookup; must stay an inline with its own return value to match. */
@@ -276,7 +276,7 @@ static inline u8 *get_002BCFF8(s32 a, s32 b, s32 i) {
     }
 }
 
-s32 *func_002BCFF8(s32 a, s32 b, s32 c) {
+s32 *oef_get_data_002BCFF8(s32 a, s32 b, s32 c) {
     s32 i = c & 0xFF;
 
     return (s32 *)get_002BCFF8(a, b, i);
@@ -305,7 +305,7 @@ typedef struct {
     u16 countB;
 } Hdr2BD0B0;
 
-s32 func_002BD0B0(Hdr2BD0B0 *h, s32 type) {
+s32 oef_find_first_data_002BD0B0(Hdr2BD0B0 *h, s32 type) {
     s32 i;
 
     switch (type) {
@@ -333,21 +333,21 @@ s32 func_002BD0B0(Hdr2BD0B0 *h, s32 type) {
     return 0;
 }
 
-s32 func_002BD150(s32 a, s32 b, s32 c) {
-    s32 *p = func_002BCFF8(a, 1, b);
+s32 oef_get_sub_data_002BD150(s32 a, s32 b, s32 c) {
+    s32 *p = oef_get_data_002BCFF8(a, 1, b);
     return (s32)p + p[c] + c * 4;
 }
 
-s32 func_002BD190(u8 *a, s32 b, s32 c) {
+s32 oef_get_data_size_002BD190(u8 *a, s32 b, s32 c) {
     s32 v, r;
     if (*(u16 *)(a + 0x5E) < 2) return 0;
-    v = (s32)func_002BCFF8((s32)a, b, c);
-    r = (s32)func_002BCFF8((s32)a, b, c + 1) - v;
+    v = (s32)oef_get_data_002BCFF8((s32)a, b, c);
+    r = (s32)oef_get_data_002BCFF8((s32)a, b, c + 1) - v;
     if (r < 0) r = 0;
     return r;
 }
 
-s32 func_002BD218(u8 *a, s32 i, s32 j, s32 v) {
+s32 oef_set_data_ptr_002BD218(u8 *a, s32 i, s32 j, s32 v) {
     s32 n;
     s32 ii;
     s32 t;
@@ -377,7 +377,7 @@ s32 func_002BD218(u8 *a, s32 i, s32 j, s32 v) {
     return 0;
 }
 
-void func_002BD288(u8 *p, s32 a0, s32 b0, s32 c0, s32 d0) {
+void oef_replace_texture_base_002BD288(u8 *p, s32 a0, s32 b0, s32 c0, s32 d0) {
     u16 a = a0;
     u16 b = b0;
     u16 c = c0;
@@ -387,16 +387,16 @@ void func_002BD288(u8 *p, s32 a0, s32 b0, s32 c0, s32 d0) {
     u8 *q;
     u8 *r;
     u8 *s;
-    if (p) { for (i = 0; i < *(u16 *)(p + 0x50); i++) { q = (u8 *)func_002BCFF8((s32)p, 8, i);
+    if (p) { for (i = 0; i < *(u16 *)(p + 0x50); i++) { q = (u8 *)oef_get_data_002BCFF8((s32)p, 8, i);
     if (!q) continue;
-    for (j = 0; j < *(u16 *)(q + 8); j++) { s = func_002C0A48(q, j);
-    if (s) func_002C04D8(s, a, b, c, d);
-    } for (j = 0; j < *(u16 *)(q + 0xA); j++) { s = func_002DF350(q, j);
-    if (s) func_002DF1C0(s, a, b, c, d);
-    } } for (i = 0; i < *(u16 *)(p + 0x48); i++) { r = (u8 *)func_002BCFF8((s32)p, 4, i);
+    for (j = 0; j < *(u16 *)(q + 8); j++) { s = md_get_sub_entry_002C0A48(q, j);
+    if (s) md_replace_tex_base_002C04D8(s, a, b, c, d);
+    } for (j = 0; j < *(u16 *)(q + 0xA); j++) { s = oef_get_table_entry_002DF350(q, j);
+    if (s) oef_remap_tbp_cbp_002DF1C0(s, a, b, c, d);
+    } } for (i = 0; i < *(u16 *)(p + 0x48); i++) { r = (u8 *)oef_get_data_002BCFF8((s32)p, 4, i);
     if (!r) continue;
-    if (*(s8 *)r == 0x46) func_002DF1C0(r, a, b, c, d);
-    else func_002C04D8(r, a, b, c, d);
+    if (*(s8 *)r == 0x46) oef_remap_tbp_cbp_002DF1C0(r, a, b, c, d);
+    else md_replace_tex_base_002C04D8(r, a, b, c, d);
     } };
 }
 
@@ -416,7 +416,7 @@ typedef struct { u8 pad0[0x14]; s32 x14; u8 pad18[8]; } Func2BD458A;
 typedef struct { s32 x0; s32 x4; s32 x8; s32 xC; } Func2BD458B;
 typedef struct { u8 x0; u8 pad1[7]; union { s32 s; u16 h; } x8; union { s32 s; u16 h; } xC; } Func2BD458C;
 
-void func_002BD458(s32 old, Func2BD458Base *base) {
+void oef_relocate_002BD458(s32 old, Func2BD458Base *base) {
     Func2BD458Cnt *h = (Func2BD458Cnt *)((u8 *)base + base->off3C);
     s32 diff = (s32)base - old;
     s32 *p;
@@ -512,7 +512,7 @@ void func_002BD458(s32 old, Func2BD458Base *base) {
     }
 }
 
-void func_002BD6D8(u8 *a, u8 *b, f32 x0) {
+void mat_rotate_x_002BD6D8(u8 *a, u8 *b, f32 x0) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $11, %%hi(D_00405C20)\n\t"
@@ -582,7 +582,7 @@ void func_002BD6D8(u8 *a, u8 *b, f32 x0) {
         : "$2", "$3", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$f13", "$f14", "memory");
 }
 
-void func_002BD7C0(u8 *a, u8 *b, f32 x0) {
+void mat_rotate_y_002BD7C0(u8 *a, u8 *b, f32 x0) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $11, %%hi(D_00405C20)\n\t"
@@ -655,7 +655,7 @@ void func_002BD7C0(u8 *a, u8 *b, f32 x0) {
         : "$2", "$3", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$f13", "$f14", "memory");
 }
 
-void func_002BD8B8(u8 *a, u8 *b, f32 x0) {
+void mat_rotate_z_002BD8B8(u8 *a, u8 *b, f32 x0) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $11, %%hi(D_00405C20)\n\t"
@@ -724,7 +724,7 @@ void func_002BD8B8(u8 *a, u8 *b, f32 x0) {
         : "$2", "$3", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$f13", "$f14", "memory");
 }
 
-void func_002BD9A0(u8 *d, u8 *a, u8 *b) {
+void mat_rotate_zyx_002BD9A0(u8 *d, u8 *a, u8 *b) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "qmtc2.ni $31, $vf7\n\t"
@@ -753,11 +753,11 @@ void func_002BD9A0(u8 *d, u8 *a, u8 *b) {
         : "$f12", "memory");
 }
 
-void func_002BD9F8(void *d, void *m, void *v) {
+void mat_translate_002BD9F8(void *d, void *m, void *v) {
     __asm__ volatile("lqc2 $vf31, 0x0(%2)\n\tlqc2 $vf30, 0x30(%1)\n\tlq $7, 0x0(%1)\n\tlq $8, 0x10(%1)\n\tlq $9, 0x20(%1)\n\t.word 0x4BDFF7A8 /* vadd.xyz $vf30, $vf30, $vf31 */\n\tsq $7, 0x0(%0)\n\tsq $8, 0x10(%0)\n\tsq $9, 0x20(%0)\n\tsqc2 $vf30, 0x30(%0)" : : "r"(d), "r"(m), "r"(v) : "$7", "$8", "$9", "memory");
 }
 
-void func_002BDA28(u8 *d, u8 *a, u8 *b, u8 *t) {
+void mat_rot_trans_zyx_002BDA28(u8 *d, u8 *a, u8 *b, u8 *t) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "qmtc2.ni $31, $vf3\n\t"
@@ -797,7 +797,7 @@ void func_002BDA28(u8 *d, u8 *a, u8 *b, u8 *t) {
         : "$f12", "memory");
 }
 
-void func_002BDAB0(u8 *d, u8 *a, u8 *b, u8 *t) {
+void mat_rot_trans_zxy_002BDAB0(u8 *d, u8 *a, u8 *b, u8 *t) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "qmtc2.ni $31, $vf3\n\t"
@@ -837,7 +837,7 @@ void func_002BDAB0(u8 *d, u8 *a, u8 *b, u8 *t) {
         : "$f12", "memory");
 }
 
-void func_002BDB38(u8 *d, u8 *a, u8 *b, u8 *t) {
+void mat_rot_trans_yzx_002BDB38(u8 *d, u8 *a, u8 *b, u8 *t) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "qmtc2.ni $31, $vf3\n\t"
@@ -877,7 +877,7 @@ void func_002BDB38(u8 *d, u8 *a, u8 *b, u8 *t) {
         : "$f12", "memory");
 }
 
-void func_002BDBC0(u8 *d, u8 *a, u8 *b, u8 *t) {
+void mat_rot_trans_yxz_002BDBC0(u8 *d, u8 *a, u8 *b, u8 *t) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "qmtc2.ni $31, $vf3\n\t"
@@ -917,7 +917,7 @@ void func_002BDBC0(u8 *d, u8 *a, u8 *b, u8 *t) {
         : "$f12", "memory");
 }
 
-void func_002BDC48(u8 *d, u8 *a, u8 *b, u8 *t) {
+void mat_rot_trans_xzy_002BDC48(u8 *d, u8 *a, u8 *b, u8 *t) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "qmtc2.ni $31, $vf3\n\t"
@@ -957,7 +957,7 @@ void func_002BDC48(u8 *d, u8 *a, u8 *b, u8 *t) {
         : "$f12", "memory");
 }
 
-void func_002BDCD0(u8 *d, u8 *a, u8 *b, u8 *t) {
+void mat_rot_trans_xyz_002BDCD0(u8 *d, u8 *a, u8 *b, u8 *t) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "qmtc2.ni $31, $vf3\n\t"
@@ -997,27 +997,27 @@ void func_002BDCD0(u8 *d, u8 *a, u8 *b, u8 *t) {
         : "$f12", "memory");
 }
 
-extern void func_002BDAB0(u8 *, u8 *, u8 *, u8 *);
-extern void func_002BDB38(u8 *, u8 *, u8 *, u8 *);
-extern void func_002BDBC0(u8 *, u8 *, u8 *, u8 *);
-extern void func_002BDC48(u8 *, u8 *, u8 *, u8 *);
-extern void func_002BDCD0(u8 *, u8 *, u8 *, u8 *);
-void func_002BDD58(u8 *a, u8 *b, u8 *c, u8 *d, s32 i) {
+extern void mat_rot_trans_zxy_002BDAB0(u8 *, u8 *, u8 *, u8 *);
+extern void mat_rot_trans_yzx_002BDB38(u8 *, u8 *, u8 *, u8 *);
+extern void mat_rot_trans_yxz_002BDBC0(u8 *, u8 *, u8 *, u8 *);
+extern void mat_rot_trans_xzy_002BDC48(u8 *, u8 *, u8 *, u8 *);
+extern void mat_rot_trans_xyz_002BDCD0(u8 *, u8 *, u8 *, u8 *);
+void mat_rot_trans_by_order_002BDD58(u8 *a, u8 *b, u8 *c, u8 *d, s32 i) {
     switch (i) {
-    case 0: func_002BDA28(a, b, c, d); break;
-    case 1: func_002BDAB0(a, b, c, d); break;
-    case 2: func_002BDB38(a, b, c, d); break;
-    case 3: func_002BDBC0(a, b, c, d); break;
-    case 4: func_002BDC48(a, b, c, d); break;
-    case 5: func_002BDCD0(a, b, c, d); break;
+    case 0: mat_rot_trans_zyx_002BDA28(a, b, c, d); break;
+    case 1: mat_rot_trans_zxy_002BDAB0(a, b, c, d); break;
+    case 2: mat_rot_trans_yzx_002BDB38(a, b, c, d); break;
+    case 3: mat_rot_trans_yxz_002BDBC0(a, b, c, d); break;
+    case 4: mat_rot_trans_xzy_002BDC48(a, b, c, d); break;
+    case 5: mat_rot_trans_xyz_002BDCD0(a, b, c, d); break;
     }
 }
 
-void func_002BDDB8(void *d, void *a, void *b) {
+void mat_mul_002BDDB8(void *d, void *a, void *b) {
     VU0_MUL_MATRIX(d, a, b);
 }
 
-void func_002BDE30(u8 *d, u8 *a, u8 *b) {
+void mat_mul_rot_keep_trans_b_002BDE30(u8 *d, u8 *a, u8 *b) {
     __asm__ volatile("lqc2 $vf28, 0x0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\tlqc2 $vf24, 0x0(%2)\n\tlqc2 $vf25, 0x10(%2)\n\tlqc2 $vf26, 0x20(%2)\n\tlqc2 $vf27, 0x30(%2)\n\t"
         ".word 0x4BF8E1BC\n\t.word 0x4BF8E8BD\n\t.word 0x4BF8F60A\n\t.word 0x4BF9E1BC\n\t.word 0x4BF9E8BD\n\t.word 0x4BF9F64A\n\t.word 0x4BFAE1BC\n\t.word 0x4BFAE8BD\n\t.word 0x4BFAF68A\n\t"
         "sqc2 $vf24, 0x0(%0)\n\tsqc2 $vf25, 0x10(%0)\n\tsqc2 $vf26, 0x20(%0)\n\tsqc2 $vf27, 0x30(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
@@ -1025,7 +1025,7 @@ void func_002BDE30(u8 *d, u8 *a, u8 *b) {
 
 typedef int q128 __attribute__((mode(TI)));
 
-void func_002BDE88(void *d, void *a, void *b) {
+void mat_mul_rot_keep_trans_a_002BDE88(void *d, void *a, void *b) {
     __asm__ __volatile__(
         "lqc2 $vf28, 0x0(%1)\n"
         "lqc2 $vf29, 0x10(%1)\n"
@@ -1044,7 +1044,7 @@ void func_002BDE88(void *d, void *a, void *b) {
         : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-void func_002BDEE0(void *m) {
+void mat_identity_002BDEE0(void *m) {
     s32 one = 0x3F800000;
     __asm__ volatile ("sq $0, 0x0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)" : : "r" (m) : "memory");
     ((s32 *)m)[5] = one;
@@ -1055,7 +1055,7 @@ void func_002BDEE0(void *m) {
 
 typedef struct { u128 q[4]; } M2BD;
 
-void func_002BDF08(u8 *m, f32 s) {
+void mat_scale_uniform_002BDF08(u8 *m, f32 s) {
     s32 one = 0x3F800000;
     __asm__ volatile("sq $0, 0x0(%1)\n\tsq $0, 0x10(%1)\n\tsq $0, 0x20(%1)\n\tsq $0, 0x30(%1)" : "=m"(*(M2BD *)m) : "r"(m));
     ((f32 *)m)[5] = s;
@@ -1066,14 +1066,14 @@ void func_002BDF08(u8 *m, f32 s) {
     __asm__("" : : "r"(one));
 }
 
-void func_002BDF30(u8 *m, u8 *v) {
+void mat_scale_vec_002BDF30(u8 *m, u8 *v) {
     s32 one = 0x3F800000;
     /* hand-written quadword clear of the matrix with the diagonal loaded from v */
     __asm__ volatile("lw $8, 0x0(%1)\n\tlw $9, 0x4(%1)\n\tlw $10, 0x8(%1)\n\tsq $0, 0x0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)\n\tsw $8, 0x0(%0)\n\tsw $9, 0x14(%0)\n\tsw $10, 0x28(%0)" : : "r"(m), "r"(v) : "$8", "$9", "$10", "memory");
     ((s32 *)m)[15] = one;
 }
 
-void func_002BDF68(s32 d, s32 s) {
+void mat_copy_002BDF68(s32 d, s32 s) {
     u128 a, b, c, e;
     b = ((u128 *)s)[1];
     c = ((u128 *)s)[2];
@@ -1085,11 +1085,11 @@ void func_002BDF68(s32 d, s32 s) {
     ((u128 *)d)[0] = a;
 }
 
-void func_002BDF90(void *d, void *m, void *v) {
+void mat_apply_rot_vec_002BDF90(void *d, void *m, void *v) {
     __asm__ volatile("lqc2 $vf27, 0x0(%2)\n\tlqc2 $vf28, 0x0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\t.word 0x4BFBE1BC\n\t.word 0x4BFBE8BD\n\t.word 0x4BFBF68A\n\tsqc2 $vf26, 0x0(%0)" : : "r"(d), "r"(m), "r"(v) : "memory");
 }
 
-void func_002BDFB8(s32 d, void *m, s32 v) {
+void mat_apply_vec_002BDFB8(s32 d, void *m, s32 v) {
     __asm__ volatile("lqc2 $vf27, 0x0(%2)\n\tlqc2 $vf28, 0x0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\tlqc2 $vf31, 0x30(%1)\n\t"
         ".word 0x4BFBE1BC /* vmulax.xyzw ACC, $vf28, $vf27x */\n\t.word 0x4BFBE8BD /* vmadday.xyzw ACC, $vf29, $vf27y */\n\t.word 0x4BFBF0BE /* vmaddaz.xyzw ACC, $vf30, $vf27z */\n\t.word 0x4BE0FE8B /* vmaddw.xyzw $vf26, $vf31, $vf0w */\n\tsqc2 $vf26, 0x0(%0)"
         : : "r"(d), "r"(m), "r"(v) : "memory");
@@ -1097,7 +1097,7 @@ void func_002BDFB8(s32 d, void *m, s32 v) {
 
 typedef int q128_002BDFE8 __attribute__((mode(TI)));
 
-void func_002BDFE8(void *d, void *m, void *v) {
+void mat_project_to_gs_002BDFE8(void *d, void *m, void *v) {
     __asm__ __volatile__(
         "lqc2 $vf27, 0x0(%2)\n"
         "lqc2 $vf28, 0x0(%1)\n"
@@ -1112,17 +1112,17 @@ void func_002BDFE8(void *d, void *m, void *v) {
         : : "r"(d), "r"(m), "r"(v) : "memory");
 }
 
-void func_002BE028(void *d, void *m, void *v) {
+void mat_project_to_gs_xyzw_002BE028(void *d, void *m, void *v) {
     __asm__ volatile("lqc2 $vf27, 0x0(%2)\n\tlqc2 $vf28, 0x0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\tlqc2 $vf31, 0x30(%1)\n\t.word 0x4BFBE1BC\n\t.word 0x4BFBE8BD\n\t.word 0x4BFBF0BE\n\t.word 0x4BE0FE8B\n\t.word 0x4BFA03BC\n\tvwaitq\n\t.word 0x4BC0D69C\n\t.word 0x4A20069C\n\t.word 0x4BDAD17D\n\tsqc2 $vf26, 0x0(%0)" : : "r"(d), "r"(m), "r"(v) : "memory");
 }
 
-void func_002BF050();
+void vec3_rotate_y_002BF050();
 /* .word: vmulax.xyzw ACC, $vf28, $vf27x; vmadday.xyzw ACC, $vf29, $vf27y; vmaddaz.xyzw ACC, $vf30, $vf27z; vmaddw.xyzw $vf26, $vf31, $vf0w; vdiv Q, $vf0w, $vf26w; vmulq.xyz $vf26, $vf26, Q; vmulq.w $vf26, $vf0, Q */
-void func_002BE068(void *d, void *m, void *v) {
+void mat_project_float_002BE068(void *d, void *m, void *v) {
     __asm__ __volatile__("lqc2 $vf27, 0x0(%2)\n\tlqc2 $vf28, 0x0(%1)\n\tlqc2 $vf29, 0x10(%1)\n\tlqc2 $vf30, 0x20(%1)\n\tlqc2 $vf31, 0x30(%1)\n\t.word 0x4BFBE1BC\n\t.word 0x4BFBE8BD\n\t.word 0x4BFBF0BE\n\t.word 0x4BE0FE8B\n\t.word 0x4BFA03BC\n\tvwaitq\n\t.word 0x4BC0D69C\n\t.word 0x4A20069C\n\tsqc2 $vf26, 0x0(%0)" : : "r"(d), "r"(m), "r"(v) : "memory");
 }
 
-void func_002BE0A8(s32 d, s32 s) {
+void mat_normalize_3x3_002BE0A8(s32 d, s32 s) {
     __asm__ volatile(
         "lqc2 $vf31, 0x0(%1)\n\t"
         ".word 0x4BDFFF2A # vmul.xyz $vf28, $vf31, $vf31\n\t"
@@ -1160,8 +1160,8 @@ void func_002BE0A8(s32 d, s32 s) {
         : : "r"(d), "r"(s) : "memory");
 }
 
-extern void func_002BDBC0(u8 *, u8 *, u8 *, u8 *);
-void func_002BE130(void *d, void *s) {
+extern void mat_rot_trans_yxz_002BDBC0(u8 *, u8 *, u8 *, u8 *);
+void mat_normalize_4x4_002BE130(void *d, void *s) {
     __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\t"
         ".word 0x4BDFFF2A /* vmul.xyz $vf28, $vf31, $vf31 */\n\t.word 0x4B1CE701 /* vaddy.x $vf28, $vf28, $vf28y */\n\t.word 0x4B1CE702 /* vaddz.x $vf28, $vf28, $vf28z */\n\t.word 0x4A1C03BD /* vsqrt Q, $vf28x */\n\tvwaitq\n\t.word 0x4B000720 /* vaddq.x $vf28, $vf0, Q */\n\t.word 0x4A7C03BC /* vdiv Q, $vf0w, $vf28x */\n\tvwaitq\n\t.word 0x4BC0FFDC /* vmulq.xyz $vf31, $vf31, Q */\n\t"
         "sqc2 $vf31, 0x0(%0)\n\tlqc2 $vf31, 0x10(%1)\n\t"
@@ -1183,7 +1183,7 @@ static inline void Vu0Scale_002BE1C0(f32 *v, u32 k) {
         : : "r"(v), "r"(k) : "memory");
 }
 
-void func_002BE1C0(u8 *d, f32 t, u8 *s) {
+void vec3_scale_002BE1C0(u8 *d, f32 t, u8 *s) {
     u64 v;
     s32 x;
     __asm__ __volatile__(
@@ -1211,7 +1211,7 @@ static inline void Vu0Scale_002BE1E8(f32 *v, u32 k) {
         : : "r"(v), "r"(k) : "memory");
 }
 
-void func_002BE1E8(void *d, void *s, f32 t) {
+void vec4_scale_002BE1E8(void *d, void *s, f32 t) {
     __asm__ __volatile__(
         "lqc2 $vf30, 0x0(%1)\n"
         ".set noreorder\n"
@@ -1223,10 +1223,10 @@ void func_002BE1E8(void *d, void *s, f32 t) {
         : : "r"(d), "r"(s), "f"(t) : "$3", "memory");
 }
 
-void func_002BE200(f32 *y2, f32 *x, f32 *y, s32 n) {
+void spl_calc_second_derivs_002BE200(f32 *y2, f32 *x, f32 *y, s32 n) {
     s32 m = (n + 3) & 0xFC;
     s32 size = m * 8;
-    f32 *h = (f32 *)func_002BB5F8(size);
+    f32 *h = (f32 *)op_spr_alloc(size);
     f32 *d = h + m;
     s32 i;
     f32 t;
@@ -1256,12 +1256,12 @@ void func_002BE200(f32 *y2, f32 *x, f32 *y, s32 n) {
             y2[i] = (y2[i] - h[i] * y2[i + 1]) / d[i];
         }
     }
-    func_002BB730(size);
+    op_spr_free(size);
 }
 
-void func_002BE200(f32 *, f32 *, f32 *, s32);
+void spl_calc_second_derivs_002BE200(f32 *, f32 *, f32 *, s32);
 
-void func_002BE460(u8 *a, u8 *b, s32 n) {
+void spl_setup_3d_002BE460(u8 *a, u8 *b, s32 n) {
     s32 size;
     f32 *c1;
     f32 *c2;
@@ -1276,7 +1276,7 @@ void func_002BE460(u8 *a, u8 *b, s32 n) {
     size = ((n + 3) & 0xFC) << 2;
     c2 = c1 + n;
     c3 = c2 + n;
-    tmp = (f32 *)func_002BB5F8(size);
+    tmp = (f32 *)op_spr_alloc(size);
     t[0] = 0.0f;
     src = (f32 *)b;
     for (i = 1; i < n; i++) {
@@ -1302,7 +1302,7 @@ void func_002BE460(u8 *a, u8 *b, s32 n) {
         *dst++ = *src;
         src += 4;
     }
-    func_002BE200(c1, t, tmp, n);
+    spl_calc_second_derivs_002BE200(c1, t, tmp, n);
     src = (f32 *)b;
     src++;
     dst = tmp;
@@ -1310,7 +1310,7 @@ void func_002BE460(u8 *a, u8 *b, s32 n) {
         *dst++ = *src;
         src += 4;
     }
-    func_002BE200(c2, t, tmp, n);
+    spl_calc_second_derivs_002BE200(c2, t, tmp, n);
     src = (f32 *)b;
     src++;
     src++;
@@ -1319,11 +1319,11 @@ void func_002BE460(u8 *a, u8 *b, s32 n) {
         *dst++ = *src;
         src += 4;
     }
-    func_002BE200(c3, t, tmp, n);
-    func_002BB730(size);
+    spl_calc_second_derivs_002BE200(c3, t, tmp, n);
+    op_spr_free(size);
 }
 
-f32 func_002BE718(f32 *y, f32 *x, f32 *z, s32 n, f32 t) {
+f32 spl_eval_002BE718(f32 *y, f32 *x, f32 *z, s32 n, f32 t) {
     s32 lo;
     s32 mid;
     f32 h;
@@ -1354,7 +1354,7 @@ f32 func_002BE718(f32 *y, f32 *x, f32 *z, s32 n, f32 t) {
     return y[lo];
 }
 
-f32 func_002BE718();
+f32 spl_eval_002BE718();
 
 static inline u8 *push_002BE840(s32 size) {
     s32 idx = D_00405174;
@@ -1371,7 +1371,7 @@ static inline void pop_002BE840(void) {
     D_00405174 = idx;
 }
 
-void func_002BE840(u8 *a, f32 t, s32 b, s32 c, s32 n) {
+void spl_eval_3d_002BE840(u8 *a, f32 t, s32 b, s32 c, s32 n) {
     f32 *c0;
     f32 *c1;
     f32 *c2;
@@ -1394,7 +1394,7 @@ void func_002BE840(u8 *a, f32 t, s32 b, s32 c, s32 n) {
         *dst++ = *src;
         src += 4;
     }
-    ((f32 *)a)[0] = ((f32 (*)(f32, f32 *, f32 *, f32 *, s32))func_002BE718)(t, tmp, c0, c1, n);
+    ((f32 *)a)[0] = ((f32 (*)(f32, f32 *, f32 *, f32 *, s32))spl_eval_002BE718)(t, tmp, c0, c1, n);
     src = (f32 *)b;
     src++;
     dst = tmp;
@@ -1402,7 +1402,7 @@ void func_002BE840(u8 *a, f32 t, s32 b, s32 c, s32 n) {
         *dst++ = *src;
         src += 4;
     }
-    ((f32 *)a)[1] = ((f32 (*)(f32, f32 *, f32 *, f32 *, s32))func_002BE718)(t, tmp, c0, c2, n);
+    ((f32 *)a)[1] = ((f32 (*)(f32, f32 *, f32 *, f32 *, s32))spl_eval_002BE718)(t, tmp, c0, c2, n);
     src = (f32 *)b;
     src++;
     src++;
@@ -1411,20 +1411,20 @@ void func_002BE840(u8 *a, f32 t, s32 b, s32 c, s32 n) {
         *dst++ = *src;
         src += 4;
     }
-    ((f32 *)a)[2] = ((f32 (*)(f32, f32 *, f32 *, f32 *, s32))func_002BE718)(t, tmp, c0, c3, n);
+    ((f32 *)a)[2] = ((f32 (*)(f32, f32 *, f32 *, f32 *, s32))spl_eval_002BE718)(t, tmp, c0, c3, n);
     pop_002BE840();
 }
 
-f32 func_002BE9E8(u8 *a, s32 b, s32 c) {
+f32 array_get_f32_stride16_002BE9E8(u8 *a, s32 b, s32 c) {
     a += b * 16;
     return *(f32 *)(c * 4 + a);
 }
 
-f32 func_002BEA00(f32 *arg0, s32 arg1, s32 arg2) {
+f32 array_get_f32_002BEA00(f32 *arg0, s32 arg1, s32 arg2) {
     return arg0[arg2];
 }
 
-f32 func_002BEA10(f32 x, s32 *quadrant) {
+f32 math_tanf_002BEA10(f32 x, s32 *quadrant) {
     s32 n;
     s32 i;
     f32 z;
@@ -1441,15 +1441,15 @@ f32 func_002BEA10(f32 x, s32 *quadrant) {
     return x / (1.0f - t);
 }
 
-f32 func_002BEAE0(f32 x) {
+f32 math_sinf_002BEAE0(f32 x) {
     return D_00405C20[(s32)(x * 2048.0f / 3.141592025756836f) & 0xFFF];
 }
 
-f32 func_002BEB28(f32 x) {
+f32 math_cosf_002BEB28(f32 x) {
     return D_00405C20[((s32)(x * 2048.0f / 3.141592025756836f) + 0x400) & 0xFFF];
 }
 
-f32 func_002BEB78(f32 y, f32 x) {
+f32 math_atan2f_002BEB78(f32 y, f32 x) {
     f32 t = y / x;
     f32 acc;
     f32 r;
@@ -1486,9 +1486,9 @@ typedef int q128_002BECE8 __attribute__((mode(TI)));
 typedef union { f32 f[4]; s32 i[4]; q128_002BECE8 q; } Vu0Buf_002BECE8;
 typedef union { Q16 s; q128_002BECE8 q; } Q16q_002BECE8;
 extern s32 D_005568B4;
-extern void func_002BEE60();
+extern void mat_from_direction_002BEE60();
 
-void func_002BECE8(u8 *a, void *p0, void *p1, void *p2) {
+void mat_from_triangle_002BECE8(u8 *a, void *p0, void *p1, void *p2) {
     u128 v[2];
     u128 *n = &v[1];
     __asm__ __volatile__("lqc2 $vf28, 0x0(%0)\n\tlqc2 $vf29, 0x0(%1)\n\tlqc2 $vf30, 0x0(%2)" : : "r"(p0), "r"(p1), "r"(p2));
@@ -1499,11 +1499,11 @@ void func_002BECE8(u8 *a, void *p0, void *p1, void *p2) {
         ".word 0x4BD9C2FE\n.word 0x4BD8CEAE\n.word 0x4A3A033C\n"
         "sqc2 $vf26, 0x0(%1)"
         : : "r"(&v[0]), "r"(n) : "memory");
-    ((void (*)(u8 *, void *, void *))func_002BEE60)(a, &v[0], n);
+    ((void (*)(u8 *, void *, void *))mat_from_direction_002BEE60)(a, &v[0], n);
 }
 
 static inline void CopyQ_002BED50(u128 *d, u128 *s) { __asm__ volatile("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r"(d), "r"(s) : "$2", "memory"); }
-void func_002BED50(u128 *p, u128 *n, void *a, void *b, void *c) {
+void vec_triangle_normal_centroid_002BED50(u128 *p, u128 *n, void *a, void *b, void *c) {
     u128 v[2];
     u128 *q = &v[1];
     
@@ -1519,7 +1519,7 @@ static inline f32 Vu0Sqrt_002BEDC0(f32 s) {
     __asm__ __volatile__("qmtc2.ni %1, $vf31\n\t.word 0x4A1F03BD /* vsqrt Q, $vf31x */\n\tvwaitq\n\t.word 0x4B0007E0 /* vaddq.x $vf31, $vf0, Q */\n\tqmfc2.ni %0, $vf31" : "=r"(r) : "r"(s));
     return r;
 }
-f32 func_002BEDC0(u8 *out, f32 x1, f32 y1, f32 x2, f32 y2) {
+f32 math_distance_angle_2d_002BEDC0(u8 *out, f32 x1, f32 y1, f32 x2, f32 y2) {
     register f32 dy __asm__("$f2") = y1 - y2;
     f32 dx = x1 - x2;
     f32 r;
@@ -1532,7 +1532,7 @@ f32 func_002BEDC0(u8 *out, f32 x1, f32 y1, f32 x2, f32 y2) {
         __asm__("" : "+f"(q));
         *(f32 *)out = q;
     }
-    r = func_002BEB78(dy, dx);
+    r = math_atan2f_002BEB78(dy, dx);
     return (f32)((s32)(-(r * 2048.0f / 3.14159203f) + -1024.0f) & 0xFFF);
 }
 
@@ -1543,7 +1543,7 @@ extern f32 D_00405310[];
 extern f32 D_00405320[];
 
 /* Builds a matrix from the direction dir. The fallback axis depends on whether dir has any x or z part. */
-void func_002BEE60(s32 out, s32 pos, f32 *dir) {
+void mat_from_direction_002BEE60(s32 out, s32 pos, f32 *dir) {
     f32 m[4][4];
     f32 tmp[4];
     register s32 n __asm__("$7");
@@ -1562,24 +1562,24 @@ void func_002BEE60(s32 out, s32 pos, f32 *dir) {
         ".set reorder"
         : "=&r"(n) : "r"(t)); } while (0);
     if (n) {
-        func_00320258((s32)tmp, D_00405310, dir);
+        sceVu0OuterProduct((s32)tmp, D_00405310, dir);
     } else {
-        func_00320258((s32)tmp, D_00405320, dir);
+        sceVu0OuterProduct((s32)tmp, D_00405320, dir);
     }
-    func_00320500(m);
-    func_003202A0((s32)m[0], (s32)tmp);
-    func_003202A0((s32)m[2], (s32)dir);
-    func_00320258((s32)m[1], m[2], m[0]);
-    func_00320458(out, (s32)m, pos);
+    sceVu0UnitMatrix(m);
+    sceVu0Normalize((s32)m[0], (s32)tmp);
+    sceVu0Normalize((s32)m[2], (s32)dir);
+    sceVu0OuterProduct((s32)m[1], m[2], m[0]);
+    sceVu0TransMatrix(out, (s32)m, pos);
 }
 
-void func_002BEF40(u8 *d, u8 *a, u8 *b) {
+void mat_look_at_points_002BEF40(u8 *d, u8 *a, u8 *b) {
     f32 v[4];
     __asm__ volatile("lui $2, 0x3F80\n\tlqc2 $vf31, 0x0(%0)\n\tlqc2 $vf30, 0x0(%1)\n\t.word 0x4BFFF7EC /* vsub.xyzw $vf31, $vf30, $vf31 */\n\tsqc2 $vf31, 0x0(%2)\n\tsw $2, 0xC(%2)" : : "r"(a), "r"(b), "r"(v) : "$2", "memory");
-    func_002BEE60(d, a, v);
+    mat_from_direction_002BEE60(d, a, v);
 }
 
-s32 func_002BEF78(f32 x, f32 y, f32 z) {
+s32 angle_in_range_002BEF78(f32 x, f32 y, f32 z) {
     s32 a = x;
     s32 lo = y;
     s32 hi = z;
@@ -1596,7 +1596,7 @@ s32 func_002BEF78(f32 x, f32 y, f32 z) {
 
 typedef int q128_002BEFE8 __attribute__((mode(TI)));
 
-void func_002BEFE8(u8 *d, u8 *a, u8 *b, f32 t) {
+void vec_lerp_002BEFE8(u8 *d, u8 *a, u8 *b, f32 t) {
     s32 bits;
     __asm__ __volatile__(
         ".set noreorder\n"
@@ -1611,7 +1611,7 @@ void func_002BEFE8(u8 *d, u8 *a, u8 *b, f32 t) {
         : "=&r"(bits) : "r"(d), "r"(a), "r"(b), "f"(t) : "memory");
 }
 
-f32 func_002BF010(u8 *a, u8 *b) {
+f32 vec3_distance_002BF010(u8 *a, u8 *b) {
     s32 r;
     f32 f;
 
@@ -1631,35 +1631,35 @@ f32 func_002BF010(u8 *a, u8 *b) {
     return f;
 }
 
-void func_002BD7C0();
+void mat_rotate_y_002BD7C0();
 
 static inline void Unit_002BF050(f32 *m) {
     __asm__ volatile("lui $2, 0x3F80\n\tsq $0, 0x0(%0)\n\tsq $0, 0x10(%0)\n\tsq $0, 0x20(%0)\n\tsq $0, 0x30(%0)\n\tsw $2, 0x0(%0)\n\tsw $2, 0x14(%0)\n\tsw $2, 0x28(%0)\n\tsw $2, 0x3C(%0)" : : "r"(m) : "$2", "memory");
 }
 
-void func_002BF050(s32 a, s32 b) {
+void vec3_rotate_y_002BF050(s32 a, s32 b) {
     f32 m[16] __attribute__((aligned(16)));
 
     Unit_002BF050(m);
-    ((void (*)(f32 *, f32 *))func_002BD7C0)(m, m);
-    func_002BDFB8(a, m, b);
+    ((void (*)(f32 *, f32 *))mat_rotate_y_002BD7C0)(m, m);
+    mat_apply_vec_002BDFB8(a, m, b);
 }
 
-void func_002BF0C0(u8 *a, u8 *b, u8 *c) {
+void vec3_rotate_y_about_002BF0C0(u8 *a, u8 *b, u8 *c) {
     u128 buf[3];
     u128 *s = &buf[1];
     __asm__ volatile ("sqc2 $vf30, 0x0(%0)" : : "r" (s) : "memory");
     __asm__ volatile ("sqc2 $vf31, 0x10(%0)" : : "r" (s) : "memory");
     __asm__ volatile ("lqc2 $vf30, 0x0(%0)\n\tlqc2 $vf31, 0x0(%1)\n\t.word 0x4B5FF7EC" : : "r" (b), "r" (c) : "memory");
     __asm__ volatile ("sqc2 $vf31, %0" : "=m" (buf[0]));
-    func_002BF050(buf, buf);
+    vec3_rotate_y_002BF050(buf, buf);
     __asm__ volatile ("lqc2 $vf30, 0x0(%0)\n\tlqc2 $vf31, %1\n\t.word 0x4B5FF7A8" : : "r" (b), "m" (buf[0]), "r" (c) : "memory");
     __asm__ volatile ("sqc2 $vf30, 0x0(%0)" : : "r" (a) : "memory");
     __asm__ volatile ("lqc2 $vf31, 0x10(%0)" : : "r" (s) : "memory");
     __asm__ volatile ("lqc2 $vf30, 0x0(%0)" : : "r" (s) : "memory");
 }
 
-void func_002BF140(u8 *o, u8 *i, f32 r, f32 dy, f32 ang) {
+void vec3_point_on_circle_xz_002BF140(u8 *o, u8 *i, f32 r, f32 dy, f32 ang) {
     f32 *out = (f32 *)o;
     f32 *in = (f32 *)i;
     s32 a = (s32)ang;
@@ -1673,13 +1673,13 @@ void func_002BF140(u8 *o, u8 *i, f32 r, f32 dy, f32 ang) {
     out[1] = in[1] + dy;
 }
 
-s32 func_002BF570(f32 *, f32 *, f32, f32, f32, f32, f32, f32, f32);
+s32 geom_intersect_line_circle_002BF570(f32 *, f32 *, f32, f32, f32, f32, f32, f32, f32);
 
 static inline void zero_002BF1A8(u128 *p) {
     __asm__ volatile("sq $0, 0(%0)" : : "r"(p) : "memory");
 }
 
-s32 func_002BF1A8(f32 *out0, f32 *out1, f32 x0, f32 y0, f32 r, f32 x1, f32 y1, f32 x2, f32 y2) {
+s32 geom_intersect_segment_arc_002BF1A8(f32 *out0, f32 *out1, f32 x0, f32 y0, f32 r, f32 x1, f32 y1, f32 x2, f32 y2) {
     u128 v[3];
     f32 ha[8];
     f32 hb[4];
@@ -1687,7 +1687,7 @@ s32 func_002BF1A8(f32 *out0, f32 *out1, f32 x0, f32 y0, f32 r, f32 x1, f32 y1, f
     f32 a0, a1, a2;
     s32 n;
     u128 *p;
-    n = func_002BF570(ha, hb, x0, y0, r, x1, y1, x2, y2);
+    n = geom_intersect_line_circle_002BF570(ha, hb, x0, y0, r, x1, y1, x2, y2);
     p = &v[1];
     zero_002BF1A8(p);
     zero_002BF1A8(&v[2]);
@@ -1700,9 +1700,9 @@ s32 func_002BF1A8(f32 *out0, f32 *out1, f32 x0, f32 y0, f32 r, f32 x1, f32 y1, f
         __asm__ volatile("lq $2, 0(%1)\n\tsq $2, 0(%0)" : : "r"(out0), "r"(p) : "$2", "memory");
         return 1;
     }
-    a0 = ((f32 (*)(f32, f32, f32, f32, f32 *))func_002BEDC0)(x1, y1, x2, y2, &d[0]);
-    a1 = ((f32 (*)(f32, f32, f32, f32, f32 *))func_002BEDC0)(x1, y1, ((f32 *)&v[1])[0], ((f32 *)&v[1])[2], &d[1]);
-    a2 = ((f32 (*)(f32, f32, f32, f32, f32 *))func_002BEDC0)(x1, y1, ((f32 *)&v[2])[0], ((f32 *)&v[2])[2], &d[2]);
+    a0 = ((f32 (*)(f32, f32, f32, f32, f32 *))math_distance_angle_2d_002BEDC0)(x1, y1, x2, y2, &d[0]);
+    a1 = ((f32 (*)(f32, f32, f32, f32, f32 *))math_distance_angle_2d_002BEDC0)(x1, y1, ((f32 *)&v[1])[0], ((f32 *)&v[1])[2], &d[1]);
+    a2 = ((f32 (*)(f32, f32, f32, f32, f32 *))math_distance_angle_2d_002BEDC0)(x1, y1, ((f32 *)&v[2])[0], ((f32 *)&v[2])[2], &d[2]);
     if (d[2] < d[1]) {
         u128 tv;
         f32 ta, td;
@@ -1718,14 +1718,14 @@ s32 func_002BF1A8(f32 *out0, f32 *out1, f32 x0, f32 y0, f32 r, f32 x1, f32 y1, f
     }
     if (d[0] < d[1]) return 0;
     if (d[0] < d[2]) {
-        if (func_002BEF78(a1, a0 - 128.0f, a0 + 128.0f)) {
+        if (angle_in_range_002BEF78(a1, a0 - 128.0f, a0 + 128.0f)) {
             out0[0] = ((f32 *)&v[1])[0];
             out0[2] = ((f32 *)&v[1])[2];
             return 1;
         }
     } else {
-        if (func_002BEF78(a1, a0 - 128.0f, a0 + 128.0f)) {
-            if (func_002BEF78(a2, a0 - 128.0f, a0 + 128.0f)) {
+        if (angle_in_range_002BEF78(a1, a0 - 128.0f, a0 + 128.0f)) {
+            if (angle_in_range_002BEF78(a2, a0 - 128.0f, a0 + 128.0f)) {
                 out0[0] = ((f32 *)&v[1])[0];
                 out0[2] = ((f32 *)&v[1])[2];
                 out1[0] = ((f32 *)&v[2])[0];
@@ -1736,7 +1736,7 @@ s32 func_002BF1A8(f32 *out0, f32 *out1, f32 x0, f32 y0, f32 r, f32 x1, f32 y1, f
             out0[2] = ((f32 *)&v[1])[2];
             return 1;
         }
-        if (func_002BEF78(a2, a0 - 128.0f, a0 + 128.0f)) {
+        if (angle_in_range_002BEF78(a2, a0 - 128.0f, a0 + 128.0f)) {
             out0[0] = ((f32 *)&v[2])[0];
             out0[2] = ((f32 *)&v[2])[2];
             return 1;
@@ -1745,7 +1745,7 @@ s32 func_002BF1A8(f32 *out0, f32 *out1, f32 x0, f32 y0, f32 r, f32 x1, f32 y1, f
     return 0;
 }
 
-f32 func_002BF3E0(f32 x0, f32 y0, f32 x1, f32 y1) {
+f32 math_angle_of_segment_002BF3E0(f32 x0, f32 y0, f32 x1, f32 y1) {
     f32 dx = x1 - x0;
     f32 dy = y1 - y0;
     f32 t, r;
@@ -1770,27 +1770,27 @@ f32 func_002BF3E0(f32 x0, f32 y0, f32 x1, f32 y1) {
         dy = -dy;
     }
     if (dx < dy) {
-        r = 1.570796012878418f - func_002BEB78(dx, dy);
+        r = 1.570796012878418f - math_atan2f_002BEB78(dx, dy);
     } else {
-        r = func_002BEB78(dy, dx);
+        r = math_atan2f_002BEB78(dy, dx);
     }
     return r + q * 1.570796012878418f;
 }
 
-void func_002BF4B8(f32 *outX, f32 *outY, f32 cx, f32 cy, f32 angle, f32 x, f32 y) {
+void vec2_rotate_about_002BF4B8(f32 *outX, f32 *outY, f32 cx, f32 cy, f32 angle, f32 x, f32 y) {
     f32 s;
     f32 c;
 
     angle = -angle;
-    s = func_002BEB28(angle);
-    c = func_002BEAE0(angle);
+    s = math_cosf_002BEB28(angle);
+    c = math_sinf_002BEAE0(angle);
     x -= cx;
     y -= cy;
     *outX = x * s + y * c + cx;
     *outY = -x * c + y * s + cy;
 }
 
-void func_002BF4B8(f32 *, f32 *, f32, f32, f32, f32, f32);
+void vec2_rotate_about_002BF4B8(f32 *, f32 *, f32, f32, f32, f32, f32);
 static inline f32 sqrt_002BF570(f32 x) {
     f32 r; /* the original lists its output register as an input, so r is live from the function start */
     __asm__ volatile("mfc1 $2, %1\n\tqmtc2.ni $2, $vf31\n\t.word 0x4A1F03BD /* vsqrt Q, $vf31x */\n\tvwaitq\n\t.word 0x4B0007E0 /* vaddq.x $vf31, $vf0, Q */\n\tqmfc2.ni $2, $vf31\n\tmtc1 $2,%0" : : "f"(r), "f"(x) : "$2");
@@ -1800,17 +1800,17 @@ static inline f32 abs_002BF570(f32 x) {
     if (x < 0.0f) x = -x;
     return x;
 }
-s32 func_002BF570(f32 *ha, f32 *hb, f32 x0, f32 y0, f32 r, f32 x1, f32 y1, f32 x2, f32 y2) {
+s32 geom_intersect_line_circle_002BF570(f32 *ha, f32 *hb, f32 x0, f32 y0, f32 r, f32 x1, f32 y1, f32 x2, f32 y2) {
     f32 v[2];
     f32 ang, s;
     f32 z = 0.0f;
-    ang = func_002BF3E0(x1, y1, x2, y2);
-    ((void (*)(f32, f32, f32, f32, f32, f32 *, f32 *))func_002BF4B8)(z, z, -ang, x0 - x1, y0 - y1, &v[0], &v[1]);
+    ang = math_angle_of_segment_002BF3E0(x1, y1, x2, y2);
+    ((void (*)(f32, f32, f32, f32, f32, f32 *, f32 *))vec2_rotate_about_002BF4B8)(z, z, -ang, x0 - x1, y0 - y1, &v[0], &v[1]);
     if (r < abs_002BF570(v[1])) return 0;
     s = sqrt_002BF570(r * r - v[1] * v[1]);
-    ((void (*)(f32, f32, f32, f32, f32, f32 *, f32 *))func_002BF4B8)(x0, y0, ang, x0 + s, y0 - v[1], ha, hb);
+    ((void (*)(f32, f32, f32, f32, f32, f32 *, f32 *))vec2_rotate_about_002BF4B8)(x0, y0, ang, x0 + s, y0 - v[1], ha, hb);
     if (s == z) return 1;
-    ((void (*)(f32, f32, f32, f32, f32, f32 *, f32 *))func_002BF4B8)(x0, y0, ang, x0 - s, y0 - v[1], ha + 1, hb + 1);
+    ((void (*)(f32, f32, f32, f32, f32, f32 *, f32 *))vec2_rotate_about_002BF4B8)(x0, y0, ang, x0 - s, y0 - v[1], ha + 1, hb + 1);
     return 2;
 }
 
@@ -1823,7 +1823,7 @@ static inline f32 abs_002BF6D8(f32 x) {
     if (x < 0.0f) x = -x;
     return x;
 }
-s32 func_002BF6D8(f32 *a, f32 *b, f32 *c, f32 *out1, f32 *out2, f32 radius) {
+s32 geom_intersect_line_sphere_002BF6D8(f32 *a, f32 *b, f32 *c, f32 *out1, f32 *out2, f32 radius) {
     f32 d[3];
     f32 ex, ey, ez;
     f32 k, l, disc, t1, t2;
@@ -1837,7 +1837,7 @@ s32 func_002BF6D8(f32 *a, f32 *b, f32 *c, f32 *out1, f32 *out2, f32 radius) {
     if (d[0] == 0.0f && d[1] == 0.0f && d[2] == 0.0f) {
         return 0;
     }
-    ((void (*)(f32 *, f32 *))func_003202A0)(d, d);
+    ((void (*)(f32 *, f32 *))sceVu0Normalize)(d, d);
     k = d[0] * ex + d[1] * ey + d[2] * ez;
     l = ex * ex + ey * ey + ez * ez - radius * radius;
     disc = k * k - l;
@@ -1880,7 +1880,7 @@ static inline double fabs_2BF948(double x) {
     return x;
 }
 
-s32 func_002BF948(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l, f32 *t) {
+s32 math_solve_linear3_002BF948(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i, f32 j, f32 k, f32 l, f32 *t) {
     f32 det;
 
     det = -a * f * k - c * e * j + b * e * k + a * g * j + c * f * i - b * g * i;
@@ -1899,7 +1899,7 @@ typedef struct {
     f32 w;
 } Vec4_2BFAF8;
 
-s32 func_002BFAF8(Vec4_2BFAF8 *p, Vec4_2BFAF8 *a, Vec4_2BFAF8 *b, Vec4_2BFAF8 *c) {
+s32 geom_point_in_triangle_002BFAF8(Vec4_2BFAF8 *p, Vec4_2BFAF8 *a, Vec4_2BFAF8 *b, Vec4_2BFAF8 *c) {
     Vec4_2BFAF8 n;
     Vec4_2BFAF8 sum;
     Vec4_2BFAF8 e[3];
@@ -1935,7 +1935,7 @@ typedef struct { f32 x, y, z, w; } Vec_002BFE68;
 
 typedef union { struct { f32 x, y, z, w; } f; s64 d[2]; } Box_002BFCA8;
 
-s32 func_002BFCA8(Vec_002BFE68 *p, Vec_002BFE68 *a, Vec_002BFE68 *b, Vec_002BFE68 *c) {
+s32 geom_point_in_triangle_bounds_002BFCA8(Vec_002BFE68 *p, Vec_002BFE68 *a, Vec_002BFE68 *b, Vec_002BFE68 *c) {
     Box_002BFCA8 min;
     Box_002BFCA8 max;
     s64 *A = (s64 *)a;
@@ -1989,10 +1989,10 @@ s32 func_002BFCA8(Vec_002BFE68 *p, Vec_002BFE68 *a, Vec_002BFE68 *b, Vec_002BFE6
 }
 
 
-s32 func_002BF948(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *);
-s32 func_002BFCA8(Vec_002BFE68 *, Vec_002BFE68 *, Vec_002BFE68 *, Vec_002BFE68 *);
+s32 math_solve_linear3_002BF948(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32 *);
+s32 geom_point_in_triangle_bounds_002BFCA8(Vec_002BFE68 *, Vec_002BFE68 *, Vec_002BFE68 *, Vec_002BFE68 *);
 
-s32 func_002BFE68(Vec_002BFE68 *out, Vec_002BFE68 *tri, Vec_002BFE68 *seg) {
+s32 geom_intersect_segment_triangle_002BFE68(Vec_002BFE68 *out, Vec_002BFE68 *tri, Vec_002BFE68 *seg) {
     Vec_002BFE68 e1;
     Vec_002BFE68 e2;
     Vec_002BFE68 v0;
@@ -2019,7 +2019,7 @@ s32 func_002BFE68(Vec_002BFE68 *out, Vec_002BFE68 *tri, Vec_002BFE68 *seg) {
         d.x = seg[(i + 1) % n].x - p.x;
         d.y = seg[(i + 1) % n].y - p.y;
         d.z = seg[(i + 1) % n].z - p.z;
-        if (func_002BF948(d.x, -e2.x, -e1.x, p.x - v0.x, d.y, -e2.y, -e1.y, p.y - v0.y, d.z, -e2.z, -e1.z, p.z - v0.z, t)) {
+        if (math_solve_linear3_002BF948(d.x, -e2.x, -e1.x, p.x - v0.x, d.y, -e2.y, -e1.y, p.y - v0.y, d.z, -e2.z, -e1.z, p.z - v0.z, t)) {
             if (0.0f <= t[0] && t[0] <= 1.0f) {
                 hit.x = d.x * t[0] + p.x;
                 hit.y = d.y * t[0] + p.y;
@@ -2029,7 +2029,7 @@ s32 func_002BFE68(Vec_002BFE68 *out, Vec_002BFE68 *tri, Vec_002BFE68 *seg) {
                     out->y = hit.y;
                     out->z = hit.z;
                 }
-                if (func_002BFCA8(&hit, &tri[0], &tri[1], &tri[2])) {
+                if (geom_point_in_triangle_bounds_002BFCA8(&hit, &tri[0], &tri[1], &tri[2])) {
                     return 1;
                 }
             }
@@ -2038,15 +2038,15 @@ s32 func_002BFE68(Vec_002BFE68 *out, Vec_002BFE68 *tri, Vec_002BFE68 *seg) {
     return 0;
 }
 
-void func_002C0098(void) {
-    func_002DA488(0, 0, 0.0f, 0.0f);
-    func_002DB0A8(0, 0, 0, 0, 0, 0, 0);
+void reset_002DA488_002DB0A8_002C0098(void) {
+    omd_shatter_update_002DA488(0, 0, 0.0f, 0.0f);
+    omd_shatter_draw_002DB0A8(0, 0, 0, 0, 0, 0, 0);
 }
 
 extern s32 D_00405330[];
 typedef struct { u8 unk0; s8 kind; s16 count; s32 unk4[3]; } Rec_002C00E0;
 
-s32 func_002C00E0(u8 *a) {
+s32 md_calc_size_002C00E0(u8 *a) {
     u8 *p = a + 0x20;
 
     while (1) {
@@ -2074,12 +2074,12 @@ s32 func_002C00E0(u8 *a) {
 
 extern u8 D_00488970[];
 
-s32 func_002C00E0();
-s32 func_002C0198(u128 *src, u128 *dst) {
-    s32 n = ((s32 (*)(void *))func_002C00E0)(src);
+s32 md_calc_size_002C00E0();
+s32 op_md_copy(u128 *src, u128 *dst) {
+    s32 n = ((s32 (*)(void *))md_calc_size_002C00E0)(src);
     if (n == 0) {
-        func_0034B160(D_00488970);
-        func_00336D60(1);
+        scePrintf(D_00488970);
+        exit(1);
     }
     n /= (s32)sizeof(u128);
     {
@@ -2107,7 +2107,7 @@ static inline s32 add_trap(s32 a, s32 b) {
 /* Register variables and empty asms are steering only: they emit no instructions. du/u0 and dv/v0 share a register so
    the 64-bit fields are used as s32 without the truncation cc1 normally adds; the empty asms keep the original order
    of the first and last instructions. */
-u64 func_002C0220(u8 *a, u64 uv, u16 lo, u16 hi) {
+u64 md_rebase_tex_addrs_002C0220(u8 *a, u64 uv, u16 lo, u16 hi) {
     register u64 w __asm__("$16");
     register u64 du __asm__("$24");
     register u64 dv __asm__("$25");
@@ -2219,14 +2219,14 @@ end2:
     }
 }
 
-s32 func_002C03F8(s32 arg0, s32 arg1) {
-    s32 r = ((s32 (*)(s32, s32, s32, s32))func_002C0220)(arg0, arg1, 0, 0x4000);
+s32 md_rebase_tex_all_002C03F8(s32 arg0, s32 arg1) {
+    s32 r = ((s32 (*)(s32, s32, s32, s32))md_rebase_tex_addrs_002C0220)(arg0, arg1, 0, 0x4000);
     return r;
 }
 
 /* register pins and empty asms are steering only: they reproduce the original allocation and
    schedule (x, y kept in $5/$6, temporaries in $2/$3, key built in $7 then moved to $5) */
-s32 func_002C0418(s32 a, s32 b, s32 c) {
+s32 md_rebase_tex_xy_002C0418(s32 a, s32 b, s32 c) {
     register u64 x asm("$5");
     register u64 y asm("$6");
     register u64 p asm("$2");
@@ -2243,12 +2243,12 @@ s32 func_002C0418(s32 a, s32 b, s32 c) {
     q <<= 37;
     v = p | q;
     __asm__("" :: "r"(x), "r"(y));
-    return ((s32 (*)())func_002C03F8)(a, v);
+    return ((s32 (*)())md_rebase_tex_all_002C03F8)(a, v);
 }
 
 extern void func_002C0220_w(s32, u64, s32, s32) __asm__("func_002C0220");
 
-void func_002C0450(s32 a, s32 b, s32 c, s32 d, s32 e) {
+void md_rebase_tex_range_002C0450(s32 a, s32 b, s32 c, s32 d, s32 e) {
     /* register pins and empty asms: steering only, to reproduce the original register use and order */
     register s32 x asm("$7");
     register s32 y asm("$8");
@@ -2278,7 +2278,7 @@ typedef struct { u8 unk0; s8 kind; s16 count; s32 unk4; s32 w8; s32 wC; } Rec_00
    Steering only, no instructions: `lo` is the low word of v read through the same register ($5); the first empty
    asm reuses the shifted 64-bit register as a 32-bit value; the second keeps `kind` out of $3 and its mask after
    the two stores. */
-void func_002C0480(u8 *a, u64 v) {
+void md_set_tex_all_002C0480(u8 *a, u64 v) {
     register u64 full __asm__("$5") = v;
     register s32 lo __asm__("$5");
     Rec_002C0480 *p = (Rec_002C0480 *)(a + 0x20);
@@ -2302,7 +2302,7 @@ void func_002C0480(u8 *a, u64 v) {
 extern s32 D_00405330[];
 typedef struct { u8 unk0; s8 kind; s16 count; s32 unk4; s32 w8; s32 wC; } Rec_002C04D8;
 
-void func_002C04D8(u8 *a, s32 b, s32 c, s32 d, s32 e) {
+void md_replace_tex_base_002C04D8(u8 *a, s32 b, s32 c, s32 d, s32 e) {
     u16 from = b;
     u16 to = d;
     Rec_002C04D8 *p = (Rec_002C04D8 *)(a + 0x20);
@@ -2332,11 +2332,11 @@ void func_002C04D8(u8 *a, s32 b, s32 c, s32 d, s32 e) {
     }
 }
 
-s32 func_002C0598(void) {
+s32 return_zero_002C0598(void) {
     return 0;
 }
 
-u8 *func_002C05A0(u8 *a, u8 *out, s32 flag, s32 tbl, s32 align) {
+u8 *md_build_index_lists_002C05A0(u8 *a, u8 *out, s32 flag, s32 tbl, s32 align) {
     s32 i;
     u8 *p;
     u8 *q;
@@ -2348,7 +2348,7 @@ u8 *func_002C05A0(u8 *a, u8 *out, s32 flag, s32 tbl, s32 align) {
     p = a + 0x20;
     while (*(s8 *)(p + 1) != -1) {
         q = p + 0x20;
-        for (i = 0; i < *(s16 *)(p + 2); i++, q += 0x1C) func_002C0790((u16 *)q, (u8 *)tbl);
+        for (i = 0; i < *(s16 *)(p + 2); i++, q += 0x1C) md_add_unique_indices_002C0790((u16 *)q, (u8 *)tbl);
         p = q;
     }
     d = out;
@@ -2375,7 +2375,7 @@ u8 *func_002C05A0(u8 *a, u8 *out, s32 flag, s32 tbl, s32 align) {
     return d;
 }
 
-void func_002C0790(u16 *a, u8 *b) {
+void md_add_unique_indices_002C0790(u16 *a, u8 *b) {
     s16 *e;
     s16 *p;
     s32 n;
@@ -2400,14 +2400,14 @@ void func_002C0790(u16 *a, u8 *b) {
     e[0] = n + 1;
 }
 
-void func_002C0870(s32 arg0) {
+void md_set_build_state_002C0870(s32 arg0) {
     D_00588810 = 1;
     D_00588812 = 0;
     D_00588814 = 0;
     D_00588818 = arg0;
 }
 
-void func_002C0898(u8 *a0, u8 *a1, s32 a2, s32 a3) {
+void md_merge_models_002C0898(u8 *a0, u8 *a1, s32 a2, s32 a3) {
     s32 i;
     s32 x;
     s32 y;
@@ -2417,7 +2417,7 @@ void func_002C0898(u8 *a0, u8 *a1, s32 a2, s32 a3) {
     u8 *c;
     u8 *v;
     s32 j;
-    func_002C0870((s32)a1);
+    md_set_build_state_002C0870((s32)a1);
     {
         s32 d = (s32)a1 - *(s32 *)(a0 + 0xC);
         *(u8 *)(a0 + 7) |= 1;
@@ -2431,7 +2431,7 @@ void func_002C0898(u8 *a0, u8 *a1, s32 a2, s32 a3) {
         hdr = *(u8 **)e;
         D_00588812 = x;
         D_00588814 = y;
-        p = func_002C05A0(hdr, p, 1, a3, 0);
+        p = md_build_index_lists_002C05A0(hdr, p, 1, a3, 0);
         *(s16 *)(e + 0xC) = x;
         *(s16 *)(e + 0xE) = y;
         c = hdr + 0x20;
@@ -2453,7 +2453,7 @@ void func_002C0898(u8 *a0, u8 *a1, s32 a2, s32 a3) {
     }
 }
 
-u8 *func_002C0A48(u8 *p, s32 i) {
+u8 *md_get_sub_entry_002C0A48(u8 *p, s32 i) {
     u32 o = *(u32 *)(p + 0x14);
     u32 v;
     if (o > 0xFFFFF) {
@@ -2468,7 +2468,7 @@ u8 *func_002C0A48(u8 *p, s32 i) {
     return (u8 *)(v + (u32)p);
 }
 
-void func_002C0A98(void) {
+void stub_002C0A98(void) {
 }
 
 extern u8 D_005771A0[];
@@ -2518,7 +2518,7 @@ typedef struct {
     s32 x39C;
 } Pkt_002C0AA0;
 
-u8 *func_002C0AA0(u8 *a0, u8 *a1, u8 *a2) {
+u8 *md_setup_draw_work_002C0AA0(u8 *a0, u8 *a1, u8 *a2) {
     Tex_002C0AA0 *tex = (Tex_002C0AA0 *)a0;
     Pkt_002C0AA0 *p = (Pkt_002C0AA0 *)a2;
     St_002C0AA0 *st = &p->st;
@@ -2584,9 +2584,9 @@ u8 *func_002C0AA0(u8 *a0, u8 *a1, u8 *a2) {
     return (u8 *)st;
 }
 
-s32 func_002C62A0();
+s32 md_draw_flag4_002C62A0();
 typedef struct { s32 w0; s32 w4; u16 h8; s32 wC; u64 d10; u32 w18; s32 w1C; s32 w20; u8 pad24[0x10]; s32 w34; u64 d38; s32 w40; s32 w44; u8 pad48[0x28]; } S_2C0C58;
-void func_002C0C58(s32 a, s32 b, s32 c) {
+void md_draw_simple_002C0C58(s32 a, s32 b, s32 c) {
     S_2C0C58 s;
     s.w20 = b;
     s.w4 = c;
@@ -2600,12 +2600,12 @@ void func_002C0C58(s32 a, s32 b, s32 c) {
     s.w34 = 0;
     s.d38 = 0;
     s.w40 = 0;
-    func_002C62A0(a, &s);
+    md_draw_flag4_002C62A0(a, &s);
 }
 
-s32 func_002C62A0();
+s32 md_draw_flag4_002C62A0();
 typedef struct { s32 w0; s32 w4; u8 b8; u8 b9; s32 wC; u64 d10; u32 w18; s32 w1C; s32 w20; u8 pad24[0x10]; s32 w34; u64 d38; s32 w40; s32 w44; u8 pad48[0x28]; } S_2C0CB8;
-void func_002C0CB8(s32 a, s32 b, s32 c, s32 d, s32 e) {
+void md_draw_simple_2bytes_002C0CB8(s32 a, s32 b, s32 c, s32 d, s32 e) {
     S_2C0CB8 s;
     s.w20 = b;
     s.w4 = c;
@@ -2620,21 +2620,21 @@ void func_002C0CB8(s32 a, s32 b, s32 c, s32 d, s32 e) {
     s.w34 = 0;
     s.d38 = 0;
     s.w40 = 0;
-    func_002C62A0(a, &s);
+    md_draw_flag4_002C62A0(a, &s);
 }
 
 extern u32 D_00405570;
-s32 func_002CB558();
-s32 func_002C9C00();
-s32 func_002C46A8();
-s32 func_002C16E0();
-s32 func_002D18B0();
-s32 func_002CFA58();
+s32 md_draw_flag2000_002CB558();
+s32 md_draw_flag4_300_002C9C00();
+s32 md_draw_flag80_300_002C46A8();
+s32 md_draw_flag80_002C16E0();
+s32 op_md0_onef();
+s32 md_draw_one8_002CFA58();
 
 /* Packet fields are stored through this struct so that the qword copies order against them as in the original. */
 typedef struct { s32 f0; s32 f4; u8 pad8[0x1C]; s32 x24; s32 x28; s32 x2C; s32 x30; } Pk_002C0D18;
 
-s32 func_002C0D18(s32 a, void *b) {
+s32 md_draw_002C0D18(s32 a, void *b) {
     u8 *o = (u8 *)a;
     u32 *w = b;
     u32 f;
@@ -2716,7 +2716,7 @@ s32 func_002C0D18(s32 a, void *b) {
             "qmfc2.ni %0, $vf27\n\t"
             "pextuw %0, $0, %0"
             : "=r"(v) : : "$2", "$3");
-        func_002BA2A8(q, v / 0x3000, 0, 0, 0);
+        ot_add_callback_tag_002BA2A8(q, v / 0x3000, 0, 0, 0);
         ((Pk_002C0D18 *)pk)->f4 = D_00405170;
         *(u8 **)(q + 0x1C) = o;
         ((Pk_002C0D18 *)pk)->f0 = (((Pk_002C0D18 *)pk)->f0 | 4) & ~0x81;
@@ -2757,17 +2757,17 @@ s32 func_002C0D18(s32 a, void *b) {
         return (s32)p;
     }
 other:
-    if (w[0] & 0x2000) return ((s32 (*)(s32, void *))func_002CB558)(a, b);
+    if (w[0] & 0x2000) return ((s32 (*)(s32, void *))md_draw_flag2000_002CB558)(a, b);
     if (w[0] & 4) {
-        if (w[0] & 0x300) return ((s32 (*)(s32, void *))func_002C9C00)(a, b);
-        return ((s32 (*)(s32, void *))func_002C62A0)(a, b);
+        if (w[0] & 0x300) return ((s32 (*)(s32, void *))md_draw_flag4_300_002C9C00)(a, b);
+        return ((s32 (*)(s32, void *))md_draw_flag4_002C62A0)(a, b);
     }
     if (w[0] & 0x80) {
-        if (w[0] & 0x300) return ((s32 (*)(s32, void *))func_002C46A8)(a, b);
-        return ((s32 (*)(s32, void *))func_002C16E0)(a, b);
+        if (w[0] & 0x300) return ((s32 (*)(s32, void *))md_draw_flag80_300_002C46A8)(a, b);
+        return ((s32 (*)(s32, void *))md_draw_flag80_002C16E0)(a, b);
     }
-    if (w[0] & 0x300) return ((s32 (*)(s32, void *))func_002D18B0)(a, b);
-    return ((s32 (*)(s32, void *))func_002CFA58)(a, b);
+    if (w[0] & 0x300) return ((s32 (*)(s32, void *))op_md0_onef)(a, b);
+    return ((s32 (*)(s32, void *))md_draw_one8_002CFA58)(a, b);
 }
 
 typedef struct {
@@ -2777,10 +2777,10 @@ typedef struct {
     u8 unused[0x80];
 } Work2C1058;
 
-extern s32 func_002D93D0();
-extern s32 func_002C14C0();
+extern s32 omd_draw_model_002D93D0();
+extern s32 omd_draw_parts_lit_002C14C0();
 
-s32 func_002C1058(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 omd_draw_parts_002C1058(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     Work2C1058 w;
     u8 *q;
     s32 n;
@@ -2793,32 +2793,32 @@ s32 func_002C1058(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     *(u8 **)(arg1 + 0x2C) = w.m2;
     if (arg3 == 0) arg3 = (s32)D_004051C0;
     if (arg4 == 0) arg4 = (s32)D_00405200;
-    func_002BDDB8(w.m0, (void *)arg4, (void *)arg3);
+    mat_mul_002BDDB8(w.m0, (void *)arg4, (void *)arg3);
     q = (u8 *)arg0 + 0x10;
     old34 = *(s32 *)(arg1 + 0x34);
     for (n = *(u16 *)(arg0 + 4); n > 0; n--) {
-        func_002BDDB8(w.m2, (void *)arg2, *(void **)(q + 4));
-        func_002BDDB8(w.m1, w.m0, w.m2);
-        ((void (*)(s32, u8 *, s32))func_002D93D0)(*(s32 *)q, arg1, *(s32 *)arg0);
+        mat_mul_002BDDB8(w.m2, (void *)arg2, *(void **)(q + 4));
+        mat_mul_002BDDB8(w.m1, w.m0, w.m2);
+        ((void (*)(s32, u8 *, s32))omd_draw_model_002D93D0)(*(s32 *)q, arg1, *(s32 *)arg0);
         q += 0x10;
     }
     *(s32 *)(arg1 + 0x20) = old20;
     *(s32 *)(arg1 + 0x2C) = old2C;
-    ((void (*)(s32, u8 *, s32, s32, s32, s32))func_002C14C0)(arg0, arg1, arg2, arg3, arg4, 0);
+    ((void (*)(s32, u8 *, s32, s32, s32, s32))omd_draw_parts_lit_002C14C0)(arg0, arg1, arg2, arg3, arg4, 0);
     return old34;
 }
 
-s32 func_002C1198(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 omd_draw_002C1198(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 r;
     *(s16 *)(arg1 + 0x42) = 0;
-    r = func_002C1058(arg0, arg1, arg2, arg3, arg4, arg5);
+    r = omd_draw_parts_002C1058(arg0, arg1, arg2, arg3, arg4, arg5);
     return r;
 }
 
-s32 func_002C11B8(s32 a, u8 *b, s32 c, s32 d, s32 e, s32 f) {
+s32 omd_draw_with_value_002C11B8(s32 a, u8 *b, s32 c, s32 d, s32 e, s32 f) {
     s32 r;
     *(s16 *)(b + 0x42) = f;
-    r = ((s32 (*)())func_002C1058)();
+    r = ((s32 (*)())omd_draw_parts_002C1058)();
     return r;
 }
 
@@ -2838,7 +2838,7 @@ typedef struct {
     s32 x34;
 } Obj2C11D8;
 
-s32 func_002C11D8(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g, s32 f) {
+s32 omd_draw_parts_002D3750_002C11D8(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g, s32 f) {
     Work2C11D8 w;
     u8 *q;
     s32 n;
@@ -2850,13 +2850,13 @@ s32 func_002C11D8(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32
     ((Obj2C11D8 *)p)->x2C = w.m2;
     if (b == 0) b = D_004051C0;
     if (a == 0) a = D_00405200;
-    func_002BDDB8(w.m0, a, b);
+    mat_mul_002BDDB8(w.m0, a, b);
     q = obj + 0x10;
     for (n = *(u16 *)(obj + 4); n > 0; n--) {
-        func_002BDDB8(w.m2, c, *(void **)(q + 4));
-        func_002BDDB8(w.m1, w.m0, w.m2);
-        func_002BDDB8(w.m2, e, *(void **)(q + 4));
-        ((void (*)(s32, u8 *, s32, f32, s32))func_002D3750)(*(s32 *)q, p, d, g, f);
+        mat_mul_002BDDB8(w.m2, c, *(void **)(q + 4));
+        mat_mul_002BDDB8(w.m1, w.m0, w.m2);
+        mat_mul_002BDDB8(w.m2, e, *(void **)(q + 4));
+        ((void (*)(s32, u8 *, s32, f32, s32))md_draw_002D3758_wrapper_002D3750)(*(s32 *)q, p, d, g, f);
         q += 0x10;
     }
     ((Obj2C11D8 *)p)->x20 = old20;
@@ -2867,17 +2867,17 @@ s32 func_002C11D8(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32
 /* Alias with a void return: this compiler only tail-calls ("j") from void to void. */
 extern void func_002C11D8_tail(u8 *, u8 *, void *, void *, void *, s32, void *, f32, s32) __asm__("func_002C11D8");
 
-void func_002C1318(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g) {
+void omd_draw_parts_002D3750_default_002C1318(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g) {
     func_002C11D8_tail(obj, p, c, b, a, d, e, g, 0x4000);
 }
 
-void func_002C1320(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g, s32 f) {
+void omd_draw_parts_002D3750_wrapper_002C1320(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g, s32 f) {
     func_002C11D8_tail(obj, p, c, b, a, d, e, g, f);
 }
 
 typedef struct { u8 *p; u8 pad[0xC]; } E_002C1328;
 
-s32 func_002C1328(u8 *a) {
+s32 omd_count_type10_items_002C1328(u8 *a) {
     s32 i;
     s32 sum = 0;
     E_002C1328 *e = (E_002C1328 *)(a + 0x10);
@@ -2893,7 +2893,7 @@ s32 func_002C1328(u8 *a) {
     return sum;
 }
 
-void func_002C13B0(u8 *obj, void *a, f32 *min, f32 *max) {
+void omd_calc_bounds_002C13B0(u8 *obj, void *a, f32 *min, f32 *max) {
     u8 m[0x40];
     u8 *q;
     s32 n;
@@ -2912,7 +2912,7 @@ u8 *g = *(u8 **)q;
  void *mm = *(void **)(q + 4);
  c = *(s16 *)(g + 0x12);
  v = *(u8 **)(g + 8) + (s32)g;
- func_002BDDB8(m, a, mm);
+ mat_mul_002BDDB8(m, a, mm);
         __asm__ volatile(
             "lqc2 $vf28, 0x0(%2)\n\t"
             "lqc2 $vf29, 0x10(%2)\n\t"
@@ -2940,8 +2940,8 @@ u8 *g = *(u8 **)q;
     __asm__ volatile("sqc2 $vf16, 0x0(%0)\n\tsqc2 $vf17, 0x0(%1)" : : "r"(min), "r"(max) : "memory");
 }
 
-extern void func_001243C0(f32 *, f32, f32);
-extern s32 func_002DBEC0();
+extern void math_direction_from_angles_001243C0(f32 *, f32, f32);
+extern s32 omd_draw_model_path3_002DBEC0();
 
 typedef struct {
     u8 m0[0x40];
@@ -2953,7 +2953,7 @@ typedef struct {
     u8 m4[0x40];
 } Work2C14C0;
 
-s32 func_002C14C0(u8 *obj, u8 *p, void *c, void *b, void *a, s32 f) {
+s32 omd_draw_parts_lit_002C14C0(u8 *obj, u8 *p, void *c, void *b, void *a, s32 f) {
     Work2C14C0 w;
     u8 *q;
     s32 n;
@@ -2963,23 +2963,23 @@ s32 func_002C14C0(u8 *obj, u8 *p, void *c, void *b, void *a, s32 f) {
     void *old2C;
     s32 old34;
 
-    if (f == 0 && func_002C1658(obj) == 0) return *(s32 *)(p + 0x34);
+    if (f == 0 && omd_is_type3_with_flag_002C1658(obj) == 0) return *(s32 *)(p + 0x34);
     old20 = *(void **)(p + 0x20);
     *(void **)(p + 0x2C) = w.m2;
     *(void **)(p + 0x20) = w.m1;
     if (b == 0) b = D_004051C0;
     if (a == 0) a = D_00405200;
-    func_002BDDB8(w.m0, a, b);
+    mat_mul_002BDDB8(w.m0, a, b);
     q = obj + 0x10;
     old34 = *(s32 *)(p + 0x34);
-    func_001123C0(&x, &y);
-    func_001243C0(w.v, (f32)x, (f32)y);
-    ((void (*)(u8 *, f32 *, f32, f32, f32, s32))func_00320AF0)(w.m3, w.v, 0.0f, -10.0f, 0.0f, 0);
+    chr_draw_get_pair_004997F0_001123C0(&x, &y);
+    math_direction_from_angles_001243C0(w.v, (f32)x, (f32)y);
+    ((void (*)(u8 *, f32 *, f32, f32, f32, s32))sceVu0DropShadowMatrix)(w.m3, w.v, 0.0f, -10.0f, 0.0f, 0);
     for (n = *(u16 *)(obj + 4); n > 0; n--) {
-        func_002BDDB8(w.m2, c, *(void **)(q + 4));
-        func_002BDDB8(w.m4, w.m3, w.m2);
-        func_002BDDB8(w.m1, w.m0, w.m4);
-        ((void (*)(s32, u8 *))func_002DBEC0)(*(s32 *)q, p);
+        mat_mul_002BDDB8(w.m2, c, *(void **)(q + 4));
+        mat_mul_002BDDB8(w.m4, w.m3, w.m2);
+        mat_mul_002BDDB8(w.m1, w.m0, w.m4);
+        ((void (*)(s32, u8 *))omd_draw_model_path3_002DBEC0)(*(s32 *)q, p);
         q += 0x10;
     }
     *(void **)(p + 0x20) = old20;
@@ -2987,17 +2987,17 @@ s32 func_002C14C0(u8 *obj, u8 *p, void *c, void *b, void *a, s32 f) {
     return old34;
 }
 
-s32 func_002C1658(u8 *p) {
-    s32 v = func_00119DB8(*(s32 *)p, 0);
+s32 omd_is_type3_with_flag_002C1658(u8 *p) {
+    s32 v = chr_exchange_byte_19E_00119DB8(*(s32 *)p, 0);
     s32 r = 0;
     s32 e;
-    func_00119DB8(*(s32 *)p, v);
+    chr_exchange_byte_19E_00119DB8(*(s32 *)p, v);
     e = v == 3;
     if (p[7] & 2) r = e;
     return r;
 }
 
-u8 func_002C16B8(u8 *p, s32 f) {
+u8 omd_set_flag2_002C16B8(u8 *p, s32 f) {
     u8 v = p[7];
     u8 r = v & 2;
     p[7] = f ? (v | 2) : (v & 0xFD);
@@ -3011,13 +3011,13 @@ extern u8 D_00404B80[];
 extern s32 D_00577270[];
 extern u8 D_005771A0[];
 extern u32 D_00577FB0[];
-void func_002E17E8();
-void func_002E22E0();
+void mat4_normalize_transpose_mul_002E17E8();
+void omd_light_vertices_4point_s16_002E22E0();
 
-/* Draw routine (sibling of func_002C46A8): VU0/MMI vertex and primitive loops are hand-written
+/* Draw routine (sibling of md_draw_flag80_300_002C46A8): VU0/MMI vertex and primitive loops are hand-written
  * blocks, the rest is C. The register pins, empty asm statements and split temporaries only
  * reproduce the original register allocation and scheduling (steering). */
-s32 func_002C16E0(u8 *a, u8 *b) {
+s32 md_draw_flag80_002C16E0(u8 *a, u8 *b) {
     /* register pins: steering, the original allocation */
     register u8 *w asm("$21");
     register u8 *q asm("$19");
@@ -3044,7 +3044,7 @@ s32 func_002C16E0(u8 *a, u8 *b) {
     u8 mtx[0x80];
     volatile s32 save[4];
 
-    if (((s32 (*)(u8 *, s32, s32))func_002C0598)(a, *(s32 *)(b + 0x34), 1)) return *(s32 *)(b + 0x34);
+    if (((s32 (*)(u8 *, s32, s32))return_zero_002C0598)(a, *(s32 *)(b + 0x34), 1)) return *(s32 *)(b + 0x34);
     __asm__ volatile(""); /* steering */
     idx = D_00405174;
     tbl0 = (s32 *)D_00588540;
@@ -3315,7 +3315,7 @@ s32 func_002C16E0(u8 *a, u8 *b) {
             register u8 *v asm("$2");
             dst = *(u8 **)(w + 0x390);
             b2 = mtx;
-            func_002E17E8(b2, *(s32 *)(nb + 0x28), *(s32 *)(nb + 0x2C));
+            mat4_normalize_transpose_mul_002E17E8(b2, *(s32 *)(nb + 0x28), *(s32 *)(nb + 0x2C));
             __asm__ volatile("lqc2 $vf20, 0x0(%0)\n\tlqc2 $vf21, 0x10(%0)\n\tlqc2 $vf22, 0x20(%0)\n\tlqc2 $vf23, 0x30(%0)" : : "r"(b2));
             __asm__ volatile("lqc2 $vf24, 0x0(%0)\n\tlqc2 $vf25, 0x10(%0)\n\tlqc2 $vf26, 0x20(%0)\n\tlqc2 $vf27, 0x30(%0)" : : "r"(*(s32 *)(nb + 0x24)));
             n = *(s16 *)(a + 0x14);
@@ -3355,7 +3355,7 @@ s32 func_002C16E0(u8 *a, u8 *b) {
             }
         }
     } else {
-        func_002E22E0(a, nb, w);
+        omd_light_vertices_4point_s16_002E22E0(a, nb, w);
     }
     src2 = *(s32 *)(w + 0x390);
     src = *(s32 *)(w + 0x394);
@@ -6213,8 +6213,8 @@ end:
     return *(s32 *)(w + 0x334);
 }
 
-void func_002C4698(void) {
-    func_002D7EC8(0, 0);
+void call_002D7EC8_zero_002C4698(void) {
+    omd_draw_flat_colour_002D7EC8(0, 0);
 }
 
 typedef unsigned int Q_002C46A8 __attribute__((mode(TI)));
@@ -6225,10 +6225,10 @@ extern s32 D_00577270[];
 extern u8 D_005771A0[];
 extern u32 D_00577FB0[];
 
-/* Draw routine (sibling of func_002D18B0): VU0/MMI vertex and primitive loops are hand-written
+/* Draw routine (sibling of op_md0_onef): VU0/MMI vertex and primitive loops are hand-written
  * blocks, the rest is C. The register pins, the empty asm and the split temporaries only
  * reproduce the original register allocation and scheduling (steering). */
-s32 func_002C46A8(u8 *a, u8 *b) {
+s32 md_draw_flag80_300_002C46A8(u8 *a, u8 *b) {
     /* register pins (here and in the case blocks): steering, the original allocation */
     register u8 *w asm("$20");
     register u8 *q asm("$19");
@@ -6255,7 +6255,7 @@ s32 func_002C46A8(u8 *a, u8 *b) {
     register s32 sh asm("$2"); /* pinned */
     volatile s32 save[4]; /* the original stores the packet pointer on the stack in case 6 */
 
-    if (((s32 (*)(u8 *, s32, s32))func_002C0598)(a, *(s32 *)(b + 0x34), 1)) return *(s32 *)(b + 0x34);
+    if (((s32 (*)(u8 *, s32, s32))return_zero_002C0598)(a, *(s32 *)(b + 0x34), 1)) return *(s32 *)(b + 0x34);
     __asm__ volatile(""); /* steering */
     idx = D_00405174;
     tbl = (s32 *)D_00588540;
@@ -8059,15 +8059,15 @@ extern u8 D_004055A0[];
 extern u8 D_00404B80[];
 extern s32 D_00577270[];
 extern u8 D_00405640[];
-u8 *func_002C0AA0(u8 *, u8 *, u8 *);
-void func_002E25F8();
-void func_002B8B50(void);
+u8 *md_setup_draw_work_002C0AA0(u8 *, u8 *, u8 *);
+void omd_light_vertices_4point_002E25F8();
+void gs_send_reg_packet_002B8B50(void);
 
-/* Draw routine (sibling of func_002C9C00): the VU0/MMI loops are hand-written blocks, the rest is C.
+/* Draw routine (sibling of md_draw_flag4_300_002C9C00): the VU0/MMI loops are hand-written blocks, the rest is C.
  * The register pins, the empty asm statements and the nested do/while only reproduce the original
  * register allocation and scheduling (steering). The early `m = D_004055A0` in each path is dead,
  * but it makes the compiler load the address's high half before the paths join, as the original does. */
-s32 func_002C62A0(u8 *a0, u8 *b0) {
+s32 md_draw_flag4_002C62A0(u8 *a0, u8 *b0) {
     struct { u8 pad0[0x20]; u8 m[0x40]; u8 pad1[0x40]; } L;
     register u8 *a asm("$18") = a0;
     register u8 *nb asm("$22") = b0;
@@ -8104,7 +8104,7 @@ s32 func_002C62A0(u8 *a0, u8 *b0) {
         tbl0[idx] = (s32)(w + 0x1800);
     }
     q = w;
-    nb = func_002C0AA0(a, nb, w);
+    nb = md_setup_draw_work_002C0AA0(a, nb, w);
     __asm__ volatile("sq $0, 0x1E0(%0)" : : "r"(q) : "memory");
     {
         register s32 v6 asm("$6") = *(s32 *)(nb + 0x18);
@@ -8364,7 +8364,7 @@ __asm__ volatile(
                 register u8 *o asm("$17");
                 register u8 *src asm("$5");
                 o = (u8 *)*(s32 *)(w + 0x390);
-                func_002E17E8(mp, *(u8 **)(nb + 0x28), *(u8 **)(nb + 0x2C));
+                mat4_normalize_transpose_mul_002E17E8(mp, *(u8 **)(nb + 0x28), *(u8 **)(nb + 0x2C));
 __asm__ volatile(
             ".set noreorder\n\t"
             ".set noat\n\t"
@@ -8478,7 +8478,7 @@ __asm__ volatile(
                     }
                 }
             } else {
-                func_002E1BC0(a, (s32)nb, w);
+                omd_fill_vertex_colour_one_002E1BC0(a, (s32)nb, w);
             }
         }
     } else {
@@ -8682,10 +8682,10 @@ __asm__ volatile(
                 m = D_004055A0;
                 goto join;
             } else {
-                func_002E25F8(a, nb, w);
+                omd_light_vertices_4point_002E25F8(a, nb, w);
             }
         } else {
-            func_002E22E0(a, nb, w);
+            omd_light_vertices_4point_s16_002E22E0(a, nb, w);
         }
     }
     tx = *(s32 *)(w + 0x390);
@@ -12185,7 +12185,7 @@ done:
         d5[4] += *(s32 *)(w + 0x1E0);
         d5[3] += *(s32 *)(w + 0x1E4);
     }
-    if (*(s32 *)nb & 8) func_002B8B50();
+    if (*(s32 *)nb & 8) gs_send_reg_packet_002B8B50();
 end_wait:
     if (*(volatile u32 *)0x1000A000 & 0x100) goto end_wait;
     /* steering: the empty loops only raise the weight of D_00405174's %hi, so it keeps $30 */

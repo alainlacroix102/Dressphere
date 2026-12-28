@@ -1,5 +1,5 @@
 
-void func_0010ED48(void) {
+void chr_debug_check_battle_chr_count_0010ED48(void) {
     u8 *p;
     s32 n = 0;
     s32 fr = 0;
@@ -14,15 +14,15 @@ void func_0010ED48(void) {
     x = fr - 0x15;
     fr = x + n;
     fr -= 7;
-    } func_0012A1B8(D_004798F0, D_003514E0, n, fr);
-    if (fr < 0) { ((void (*)(u8 *))func_0012A200)(D_00479918);
-    func_0033FF08((s32)D_00358EB0, D_00479950, D_003514E0, n, fr);
-    func_00189D78(1, D_00479988, D_00358EB0);
+    } dbg_printf_0012A1B8(D_004798F0, D_003514E0, n, fr);
+    if (fr < 0) { ((void (*)(u8 *))dbg_printf_japanese_0012A200)(D_00479918);
+    sprintf((s32)D_00358EB0, D_00479950, D_003514E0, n, fr);
+    assert_dialog_00189D78(1, D_00479988, D_00358EB0);
     };
 }
 
 typedef struct { s16 i; s16 j; f32 rest; f32 max; } Spring_0010EE88;
-void func_0010EE88(Spring_0010EE88 *e, s32 n, u8 *pts) {
+void phys_solve_max_distance_vu0_0010EE88(Spring_0010EE88 *e, s32 n, u8 *pts) {
     s32 i;
     u8 *sp;
     i = n - 1;
@@ -65,7 +65,7 @@ static inline void vadd_0010EFB0(u8 *d, u8 *a, u8 *b) {
     __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%2)\n\t.word 0x4BC521A8\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-void func_0010EFB0(C_0010EFB0 *c, s32 n, u8 *v) {
+void phys_solve_max_distance_0010EFB0(C_0010EFB0 *c, s32 n, u8 *v) {
     u8 *tmp = (u8 *)0x70000000;
 
     s32 i;
@@ -90,7 +90,7 @@ void func_0010EFB0(C_0010EFB0 *c, s32 n, u8 *v) {
 }
 
 typedef struct { s16 i; s16 j; f32 rest; f32 max; } Spring_0010F100;
-void func_0010F100(Spring_0010F100 *e, s32 n, u8 *pts) {
+void phys_solve_min_distance_vu0_0010F100(Spring_0010F100 *e, s32 n, u8 *pts) {
     s32 i;
     u8 *sp;
     i = n - 1;
@@ -133,7 +133,7 @@ static inline void vadd_0010F228(u8 *d, u8 *a, u8 *b) {
     __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%2)\n\t.word 0x4BC521A8\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-void func_0010F228(C_0010F228 *c, s32 n, u8 *v) {
+void phys_solve_min_distance_0010F228(C_0010F228 *c, s32 n, u8 *v) {
     u8 *tmp = (u8 *)0x70000000;
 
     s32 i;
@@ -158,7 +158,7 @@ void func_0010F228(C_0010F228 *c, s32 n, u8 *v) {
 }
 
 typedef struct { s16 i; s16 j; f32 rest; f32 max; } Spring_0010F378;
-void func_0010F378(Spring_0010F378 *e, s32 n, u8 *pts) {
+void phys_solve_fixed_distance_vu0_0010F378(Spring_0010F378 *e, s32 n, u8 *pts) {
     s32 i;
     u8 *sp;
     i = n - 1;
@@ -199,7 +199,7 @@ static inline void vadd_0010F490(u8 *d, u8 *a, u8 *b) {
     __asm__ volatile("lqc2 $vf4, 0(%1)\n\tlqc2 $vf5, 0(%2)\n\t.word 0x4BC521A8\n\tsqc2 $vf6, 0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-void func_0010F490(C_0010F490 *c, s32 n, u8 *v) {
+void phys_solve_fixed_distance_0010F490(C_0010F490 *c, s32 n, u8 *v) {
     u8 *tmp = (u8 *)0x70000000;
 
     s32 i;
@@ -223,7 +223,7 @@ void func_0010F490(C_0010F490 *c, s32 n, u8 *v) {
     }
 }
 
-s32 func_0010F5C8(s32 arg0) {
+s32 chr_reset_physics_parts_0010F5C8(s32 arg0) {
     s32 r;
     u8 *a = (u8 *)arg0;
     s32 i;
@@ -260,68 +260,68 @@ s32 func_0010F5C8(s32 arg0) {
         }
     }
     *(u64 *)(a + 0x1A8) |= (u64)1 << 55;
-    r = func_0010C120((s32)a);
+    r = chr_detach_children_of_0010C120((s32)a);
     return r;
 }
 
-void func_0010F748(s32 arg0) {
-    func_0010A2F0(arg0);
-    func_0010F5C8(arg0);
+void chr_reset_physics_0010F748(s32 arg0) {
+    chr_set_flag_1A8_bit36_0010A2F0(arg0);
+    chr_reset_physics_parts_0010F5C8(arg0);
 }
 
-void func_0010F770(f32 arg0) {
+void phys_set_global_004996D0_0010F770(f32 arg0) {
     D_004996D0 = arg0;
 }
 
-void func_0010F780(f32 arg0, f32 arg1, f32 arg2) {
+void phys_set_wind_values_0010F780(f32 arg0, f32 arg1, f32 arg2) {
     D_004996C8 = arg1;
     D_004996CC = arg2;
     D_004996C4 = arg0;
 }
 
-void func_0010F7A0(f32 *arg0, f32 *arg1, f32 *arg2) {
+void phys_get_wind_values_0010F7A0(f32 *arg0, f32 *arg1, f32 *arg2) {
     if (arg1 != 0) *arg1 = D_004996C8;
     if (arg2 != 0) *arg2 = D_004996CC;
     if (arg0 != 0) *arg0 = D_004996C4;
 }
 
-void func_0010F7D8(void) {
+void phys_reset_wind_values_0010F7D8(void) {
     D_004996C8 = 0;
     D_004996CC = 0;
     D_004996C4 = D_0049705C;
 }
 
-void func_0010F7F8(u8 *arg0, s32 arg1) {
+void chr_set_flag_1B0_bit1_0010F7F8(u8 *arg0, s32 arg1) {
     ((struct { u64 a : 1;
     u64 b : 1;
     } *)(arg0 + 0x1B0))->b = arg1;
 }
 
-s32 func_0010F818(void *arg0) {
+s32 chr_get_flag_1B0_bit1_0010F818(void *arg0) {
     return ((struct { s64 a : 1;
     s64 b : 32;
     } *)((u8 *)arg0 + 0x1B0))->b & 1;
 }
 
-void func_0010F830(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
+void chr_set_override_vector_834_0010F830(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
     *(f32 *)(arg0 + 0x834) = arg2;
     *(f32 *)(arg0 + 0x838) = arg3;
     *(f32 *)(arg0 + 0x83C) = arg1;
-    func_0010F7F8(arg0, 1);
+    chr_set_flag_1B0_bit1_0010F7F8(arg0, 1);
 }
 
-void func_0010F848(u8 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+void chr_get_override_vector_834_0010F848(u8 *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     if (arg2 != 0) *arg2 = *(f32 *)(arg0 + 0x834);
     if (arg3 != 0) *arg3 = *(f32 *)(arg0 + 0x838);
     if (arg1 != 0) *arg1 = *(f32 *)(arg0 + 0x83C);
 }
 
 /* .word: vmulax.xyzw ACC, $vf4, $vf7x; vmadday.xyzw ACC, $vf5, $vf7y; vmaddz.xyzw $vf8, $vf6, $vf7z */
-void func_0010F880(void *d, void *m, void *v) {
+void vec_apply_matrix3_vu0_0010F880(void *d, void *m, void *v) {
     __asm__ __volatile__("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf5, 0x10(%1)\n\tlqc2 $vf6, 0x20(%1)\n\tlqc2 $vf7, 0x0(%2)\n\t.word 0x4BE721BC\n\t.word 0x4BE728BD\n\t.word 0x4BE7320A\n\tsqc2 $vf8, 0x0(%0)" : : "r"(d), "r"(m), "r"(v) : "memory");
 }
 
-void func_0010F8A8(u8 *p) {
+void chr_init_physics_settle_count_0010F8A8(u8 *p) {
     u16 v = *(u16 *)p;
     *(s16 *)(p + 0x840) = 1;
     *(s32 *)(p + 0x84C) = 0;
@@ -330,58 +330,58 @@ void func_0010F8A8(u8 *p) {
     } *(s16 *)(p + 0x842) = 1;
 }
 
-void func_0010F900(void) {
+void stub_0010F900(void) {
 }
 
-void func_0010F908(s32 arg0) {
+void phys_set_global_004996D4_0010F908(s32 arg0) {
     D_004996D4 = arg0;
 }
 
-s32 func_0010F918(void) {
+s32 phys_get_global_004996D4_0010F918(void) {
     return D_004996D4;
 }
 
-void func_0010F928(f32 arg0) {
+void phys_set_global_004996D8_0010F928(f32 arg0) {
     D_004996D8 = arg0;
 }
 
-void func_0010F938(f32 arg0) {
+void phys_set_global_004996DC_0010F938(f32 arg0) {
     D_004996DC = arg0;
 }
 
-void func_0010F948(f32 arg0) {
+void phys_set_global_004996E0_0010F948(f32 arg0) {
     D_004996E0 = arg0;
 }
 
-void func_0010F958(f32 arg0) {
+void phys_set_global_004996E4_0010F958(f32 arg0) {
     D_004996E4 = arg0;
 }
 
-void func_0010F968(f32 arg0) {
+void phys_set_global_004996E8_0010F968(f32 arg0) {
     D_004996E8 = arg0;
 }
 
-void func_0010F978(u8 *a, s32 b) {
+void chr_set_flag_850_bit0_0010F978(u8 *a, s32 b) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
-    func_0012A130(1, D_004799B0, D_004799B8, 0x1E1, D_004799D0, ra);
-    } func_00105660(a);
+    dbg_assert_printf_0012A130(1, D_004799B0, D_004799B8, 0x1E1, D_004799D0, ra);
+    } chr_history_record_00105660(a);
     if (*(u16 *)(*(u8 **)(a + 0x1DC) + 6) == 0) { s32 ra;
     SAVE_RA(ra);
-    func_0012A130(1, D_004799F0, D_004799B8, 0x1E1, 0, ra);
+    dbg_assert_printf_0012A130(1, D_004799F0, D_004799B8, 0x1E1, 0, ra);
     } *(u64 *)(a + 0x850) = (*(u64 *)(a + 0x850) & ~1) | (b & 1);
 }
 
 typedef union { f32 f[4]; u64 d[2]; } V_0010FA48;
-void func_001243C0(f32 *, f32, f32);
-void func_0010EE88();
-void func_0010EFB0();
-void func_0010F100();
-void func_0010F228();
-void func_0010F378();
-void func_0010F490();
-void func_0010F880(void *, void *, void *);
+void math_direction_from_angles_001243C0(f32 *, f32, f32);
+void phys_solve_max_distance_vu0_0010EE88();
+void phys_solve_max_distance_0010EFB0();
+void phys_solve_min_distance_vu0_0010F100();
+void phys_solve_min_distance_0010F228();
+void phys_solve_fixed_distance_vu0_0010F378();
+void phys_solve_fixed_distance_0010F490();
+void vec_apply_matrix3_vu0_0010F880(void *, void *, void *);
 typedef struct { f32 m[4][4]; } M_0010FA48;
 typedef struct { s64 p : 3; s64 v : 32; } Fb3_0010FA48;
 typedef struct { s64 p : 2; s64 v : 32; } Fb2_0010FA48;
@@ -482,7 +482,7 @@ static inline f32 fdot_0010FA48(f32 *a, f32 *b) {
     return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
-void func_0010FA48(u8 *a) {
+void chr_physics_update_0010FA48(u8 *a) {
     M_0010FA48 inv;
     M_0010FA48 world;
     M_0010FA48 tm;
@@ -532,13 +532,13 @@ void func_0010FA48(u8 *a) {
 
     if (D_004996D4 != 0) {
         gust = D_004996E0 * scale;
-        func_001243C0(dir.f, D_004996E4, D_004996E8);
+        math_direction_from_angles_001243C0(dir.f, D_004996E4, D_004996E8);
     } else if (bit1_0010FA48(a + 0x1B0)) {
         gust = *(f32 *)(a + 0x83C) * scale;
-        func_001243C0(dir.f, *(f32 *)(a + 0x834), *(f32 *)(a + 0x838));
+        math_direction_from_angles_001243C0(dir.f, *(f32 *)(a + 0x834), *(f32 *)(a + 0x838));
     } else {
         gust = D_004996C4 * scale;
-        func_001243C0(dir.f, D_004996C8, D_004996CC);
+        math_direction_from_angles_001243C0(dir.f, D_004996C8, D_004996CC);
     }
 
     lim = 1.7f;
@@ -547,7 +547,7 @@ void func_0010FA48(u8 *a) {
         wlen = sqrtf(vlen2_0010FA48(w));
     }
     max = 0.0f;
-    if (func_001BEAA0()) {
+    if (btl_is_active_or_flag_001BEAA0()) {
         wlen = max;
         lim = 17.0f;
         *(u64 *)(a + 0x850) &= ~(u64)4;
@@ -573,10 +573,10 @@ void func_0010FA48(u8 *a) {
         move.f[1] = 0.0f;
         move.f[2] = 0.0f;
         move.f[3] = 1.0f;
-        func_003202D8(&root, a + 0x240);
+        sceVu0TransposeMatrix(&root, a + 0x240);
         mv = move.f;
-        func_0010F880(&gn, &root, a + 0x80);
-        func_003201E0(&gp, a + 0x200, mv);
+        vec_apply_matrix3_vu0_0010F880(&gn, &root, a + 0x80);
+        sceVu0ApplyMatrix(&gp, a + 0x200, mv);
     }
 
     do {
@@ -584,7 +584,7 @@ void func_0010FA48(u8 *a) {
             e = (Elem_0010FA48 *)(*(u8 **)(a + 0x1D8) + i * 0x30);
             obj = e->obj;
             if (obj->n != 0) {
-                func_00320210(&world, a + 0x200, *(u8 **)(a + 0x330) + obj->x0 * 0x140 + 0x90);
+                sceVu0MulMatrix(&world, a + 0x200, *(u8 **)(a + 0x330) + obj->x0 * 0x140 + 0x90);
                 still = *(s16 *)(a + 0x840) == 0;
                 if ((u32)(*(u64 *)(a + 0x1A8) >> 55) & 1) {
                     gofs.f[0] = gofs.f[1] = gofs.f[2] = 0.0f;
@@ -613,27 +613,27 @@ void func_0010FA48(u8 *a) {
                 e->pos[0] = world.m[3][0];
                 e->pos[1] = world.m[3][1];
                 e->pos[2] = world.m[3][2];
-                func_00320320(&inv, &world);
+                sceVu0InversMatrix(&inv, &world);
                 for (m = 0; m < *(u16 *)(*(u8 **)(a + 0x1DC) + 0x2C); m++) {
                     c = (Col_0010FA48 *)(*(u8 **)(*(u8 **)(a + 0x1DC) + 0x30) + m * 0x40);
                     q = (f32 *)(*(u8 **)(a + 0x334) + m * 0x60);
-                    func_00320210(&tm, a + 0x200, *(u8 **)(a + 0x330) + c->bone * 0x140 + 0x90);
+                    sceVu0MulMatrix(&tm, a + 0x200, *(u8 **)(a + 0x330) + c->bone * 0x140 + 0x90);
                     if (c->type == 1 || c->type == 2) {
-                        func_0010F880(q + 4, *(u8 **)(a + 0x330) + c->bone * 0x140 + 0x90, c->dir);
+                        vec_apply_matrix3_vu0_0010F880(q + 4, *(u8 **)(a + 0x330) + c->bone * 0x140 + 0x90, c->dir);
                     }
-                    func_003201E0((void *)0x70000000, &tm, c->ofs);
-                    func_003201E0(q, &inv, (void *)0x70000000);
+                    sceVu0ApplyMatrix((void *)0x70000000, &tm, c->ofs);
+                    sceVu0ApplyMatrix(q, &inv, (void *)0x70000000);
                     q[0] *= step2;
                     q[1] *= step2;
                     q[2] *= step2;
                 }
                 if (flag) {
-                    func_003201E0(&move, &inv, &gp);
+                    sceVu0ApplyMatrix(&move, &inv, &gp);
                     move.f[0] *= step2;
                     move.f[1] *= step2;
                     move.f[2] *= step2;
                 }
-                func_00320320(&root, *(u8 **)(a + 0x330) + obj->x0 * 0x140 + 0x90);
+                sceVu0InversMatrix(&root, *(u8 **)(a + 0x330) + obj->x0 * 0x140 + 0x90);
                 buf = e->work;
                 for (j = 0; j < obj->n; j++) {
                     Grp_0010FA48 *g = (Grp_0010FA48 *)(obj->grp + j * 0x24);
@@ -645,7 +645,7 @@ void func_0010FA48(u8 *a) {
                     len = 0.0f;
                     if (still) len = g->damp;
                     {
-                        d = (f32)(func_0033F888() % 1000) * gust;
+                        d = (f32)(rand() % 1000) * gust;
                         wind = dir;
                         wind.f[0] = wind.f[0] * d + gofs.f[0];
                         wind.f[1] = wind.f[1] * d + gofs.f[1];
@@ -654,10 +654,10 @@ void func_0010FA48(u8 *a) {
                     if (reset) wind.f[1] = scale * 100.0f * 1000.0f;
                     else wind.f[1] += g->grav * scale;
                     wind.f[1] += g->grav * scale;
-                    func_0010F880(&wind, &inv, &wind);
+                    vec_apply_matrix3_vu0_0010F880(&wind, &inv, &wind);
                     for (k = 0; k < g->nbone; k++) {
-                        func_00320210(&tm, &root, *(u8 **)(a + 0x330) + *(s16 *)(g->bone + k * 0x20 + 0x10) * 0x140 + 0x90);
-                        func_003201E0(&buf[g->count + k], &tm, g->bone + k * 0x20);
+                        sceVu0MulMatrix(&tm, &root, *(u8 **)(a + 0x330) + *(s16 *)(g->bone + k * 0x20 + 0x10) * 0x140 + 0x90);
+                        sceVu0ApplyMatrix(&buf[g->count + k], &tm, g->bone + k * 0x20);
                     }
                     total = g->count + g->nbone;
                     idx = g->idx;
@@ -686,22 +686,22 @@ void func_0010FA48(u8 *a) {
                         cons++;
                         switch (type) {
                         case 1:
-                            ((void (*)(void *, s32, void *))func_0010EE88)(cons, n, buf);
+                            ((void (*)(void *, s32, void *))phys_solve_max_distance_vu0_0010EE88)(cons, n, buf);
                             break;
                         case 2:
-                            ((void (*)(void *, s32, void *))func_0010EFB0)(cons, n, buf);
+                            ((void (*)(void *, s32, void *))phys_solve_max_distance_0010EFB0)(cons, n, buf);
                             break;
                         case 3:
-                            ((void (*)(void *, s32, void *))func_0010F100)(cons, n, buf);
+                            ((void (*)(void *, s32, void *))phys_solve_min_distance_vu0_0010F100)(cons, n, buf);
                             break;
                         case 4:
-                            ((void (*)(void *, s32, void *))func_0010F228)(cons, n, buf);
+                            ((void (*)(void *, s32, void *))phys_solve_min_distance_0010F228)(cons, n, buf);
                             break;
                         case 5:
-                            ((void (*)(void *, s32, void *))func_0010F378)(cons, n, buf);
+                            ((void (*)(void *, s32, void *))phys_solve_fixed_distance_vu0_0010F378)(cons, n, buf);
                             break;
                         case 6:
-                            ((void (*)(void *, s32, void *))func_0010F490)(cons, n, buf);
+                            ((void (*)(void *, s32, void *))phys_solve_fixed_distance_0010F490)(cons, n, buf);
                             break;
                         }
                         cons += n;
@@ -843,7 +843,7 @@ static inline void Vu0Scale_00110BD8(f32 *v, u32 k) {
         : : "r"(v), "r"(k) : "memory");
 }
 
-void func_00110BD8(void *d, void *a, void *b) {
+void vec_add_vu0_00110BD8(void *d, void *a, void *b) {
     __asm__ __volatile__(
         "lqc2 $vf4, 0x0(%1)\n"
         "lqc2 $vf5, 0x0(%2)\n"

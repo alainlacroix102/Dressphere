@@ -2,7 +2,7 @@
 extern f32 D_0037D370;
 extern f32 D_0037D374;
 
-f32 func_00255E50(s32 a, f32 x, f32 y, f32 z, f32 *px, f32 *py, f32 *pz, s32 flag) {
+f32 spline_refine_nearest_param_00255E50(s32 a, f32 x, f32 y, f32 z, f32 *px, f32 *py, f32 *pz, s32 flag) {
     f32 v0[4];
     f32 v1[4];
     f32 v2[4];
@@ -32,27 +32,27 @@ f32 func_00255E50(s32 a, f32 x, f32 y, f32 z, f32 *px, f32 *py, f32 *pz, s32 fla
     for (i = 0; i < 40; i++) {
         step = k / (f32)(i * i + 1);
         if (flag == 0) {
-            func_003165D0((s32)tbl[0], data, n, D_0037D370 - step);
+            math_bezier_eval_flag1_003165D0((s32)tbl[0], data, n, D_0037D370 - step);
         } else {
-            func_00316898((s32)tbl[0], data, n, D_0037D370 - step);
+            math_spline_eval_flag1_00316898((s32)tbl[0], data, n, D_0037D370 - step);
         }
         dx = v1[0] - x;
         dy = v1[1] - y;
         dz = v1[2] - z;
         d0 = dx * dx + dy * dy + dz * dz;
         if (flag == 0) {
-            func_003165D0((s32)tbl[1], data, n, D_0037D370 + step);
+            math_bezier_eval_flag1_003165D0((s32)tbl[1], data, n, D_0037D370 + step);
         } else {
-            func_00316898((s32)tbl[1], data, n, D_0037D370 + step);
+            math_spline_eval_flag1_00316898((s32)tbl[1], data, n, D_0037D370 + step);
         }
         dx = v2[0] - x;
         dy = v2[1] - y;
         dz = v2[2] - z;
         d1 = dx * dx + dy * dy + dz * dz;
         if (flag == 0) {
-            func_003165D0((s32)v0, data, n, D_0037D370);
+            math_bezier_eval_flag1_003165D0((s32)v0, data, n, D_0037D370);
         } else {
-            func_00316898((s32)v0, data, n, D_0037D370);
+            math_spline_eval_flag1_00316898((s32)v0, data, n, D_0037D370);
         }
         dx = v0[0] - x;
         dy = v0[1] - y;
@@ -104,9 +104,9 @@ f32 func_00255E50(s32 a, f32 x, f32 y, f32 z, f32 *px, f32 *py, f32 *pz, s32 fla
 extern f32 D_0037D370;
 extern f32 D_0037D374;
 extern char D_004856E0[];
-extern f32 func_00255E50(s32, f32, f32, f32, f32 *, f32 *, f32 *, s32);
+extern f32 spline_refine_nearest_param_00255E50(s32, f32, f32, f32, f32 *, f32 *, f32 *, s32);
 
-void func_00256180(s32 node, f32 x, f32 y, f32 z, s32 flag) {
+void spline_find_nearest_point_00256180(s32 node, f32 x, f32 y, f32 z, s32 flag) {
     f32 cur[3];
     f32 prev[3];
     f32 dx, dy, dz;
@@ -123,11 +123,11 @@ void func_00256180(s32 node, f32 x, f32 y, f32 z, s32 flag) {
     step = 1.0f / (f32)(n * 10);
     best = 999999.0f;
     D_0037D370 = t;
-    if (!flag) func_003165D0((s32)prev, pts, n, t);
-    else func_00316898((s32)prev, pts, n, t);
+    if (!flag) math_bezier_eval_flag1_003165D0((s32)prev, pts, n, t);
+    else math_spline_eval_flag1_00316898((s32)prev, pts, n, t);
     do {
-        if (!flag) func_003165D0((s32)cur, pts, n, t);
-        else func_00316898((s32)cur, pts, n, t);
+        if (!flag) math_bezier_eval_flag1_003165D0((s32)cur, pts, n, t);
+        else math_spline_eval_flag1_00316898((s32)cur, pts, n, t);
         dx = cur[0] - prev[0];
         dy = cur[1] - prev[1];
         dz = cur[2] - prev[2];
@@ -144,8 +144,8 @@ void func_00256180(s32 node, f32 x, f32 y, f32 z, s32 flag) {
         prev[1] = cur[1];
         prev[2] = cur[2];
     } while (!(1.0f < t));
-    func_00255E50(node, x, y, z, &dx, &dy, &dz, flag);
-    func_0033ED50(D_004856E0, func_0033A1C8(D_0037D374));
+    spline_refine_nearest_param_00255E50(node, x, y, z, &dx, &dy, &dz, flag);
+    printf(D_004856E0, fptodp(D_0037D374));
 }
 
 typedef struct {
@@ -165,14 +165,14 @@ typedef struct {
 } G_00256410;
 
 extern f32 D_003670CC;
-void func_001BC568(u8 *, u8 *, u8 *, u8 *, f32);
+void mat4_make_lookat_roll_001BC568(u8 *, u8 *, u8 *, u8 *, f32);
 
-void func_00256410(G_00256410 *g) {
+void camera_update_256410_00256410(G_00256410 *g) {
     s32 i;
 
     D_003670CC = g->x50510;
-    func_001BC568((u8 *)g->x503E0, (u8 *)g->x504E0, (u8 *)g->x504F0, (u8 *)g->x50500, 0.0f);
-    ((void (*)(s32, f32 *, f32 *, f32 *, f32 *, f32))func_001B97E0)(1, g->x50420, g->x503E0, g->x504F0, g->x504E0, g->x50510);
+    mat4_make_lookat_roll_001BC568((u8 *)g->x503E0, (u8 *)g->x504E0, (u8 *)g->x504F0, (u8 *)g->x50500, 0.0f);
+    ((void (*)(s32, f32 *, f32 *, f32 *, f32 *, f32))cam_set_external_matrices_001B97E0)(1, g->x50420, g->x503E0, g->x504F0, g->x504E0, g->x50510);
     switch (g->x50773) {
     case 1:
         if (g->x50528 >= 0x406) {
@@ -180,8 +180,8 @@ void func_00256410(G_00256410 *g) {
         }
         break;
     case 2:
-        func_00183990(0x800);
-        func_00183368((u8 *)g->x504A0, (s32)g->x50460);
+        map_set_flags_00183990(0x800);
+        map_set_camera_matrices_00183368((u8 *)g->x504A0, (s32)g->x50460);
         break;
     }
     for (i = 0; i < 16; i++) {
@@ -201,7 +201,7 @@ typedef struct {
     s8 x5076C;
 } G_00256560;
 
-void func_00256560(f32 *p, s32 w, s32 h, G_00256560 *g) {
+void camera_setup_projection_00256560(f32 *p, s32 w, s32 h, G_00256560 *g) {
     f32 *d = (f32 *)D_003670B0;
     f32 width = w;
     f32 aspect = (f32)h * 4.0f / (width * 3.0f);
@@ -209,14 +209,14 @@ void func_00256560(f32 *p, s32 w, s32 h, G_00256560 *g) {
     f32 t;
     f32 s;
     fov = fov * 3.1415f / 180.0f;
-    t = func_0032C2B8(fov * 0.5f);
+    t = tanf(fov * 0.5f);
     if (g->x5076C == 0) {
         g->x50510 = 1024.0f;
     } else {
         g->x50510 = width * 0.5f / t;
     }
     s = width / ((g->x50510 + g->x50510) * t);
-    ((void (*)(u8 *, f32, f32, f32, f32, f32, f32, f32, f32, f32))func_003209E8)(g->x50420, g->x50510, s, s * aspect, d[8], d[9], d[0], d[1], d[2], d[3]);
+    ((void (*)(u8 *, f32, f32, f32, f32, f32, f32, f32, f32, f32))sceVu0ViewScreenMatrix)(g->x50420, g->x50510, s, s * aspect, d[8], d[9], d[0], d[1], d[2], d[3]);
     g->x504E0[0] = p[0];
     g->x504E0[1] = -p[1];
     g->x504E0[2] = -p[2];
@@ -231,23 +231,23 @@ void func_00256560(f32 *p, s32 w, s32 h, G_00256560 *g) {
     g->x50500[3] = 1.0f;
 }
 
-s32 func_00256740(u8 *p, s32 d, s32 *o) {
+s32 data_copy_length_prefixed_00256740(u8 *p, s32 d, s32 *o) {
     s32 n = p[1] + ((p[4] << 24) + ((p[3] << 16) + (p[2] << 8)));
-    func_0033EA2C(d, p + 5, n);
+    memcpy_lib(d, p + 5, n);
     *o = n;
     return n;
 }
 
-s32 func_002567B0(s32 a, u8 *b) {
+s32 data_decode_dispatch_002567B0(s32 a, u8 *b) {
     s32 r[4];
     ((void (*)(u8 *, s32, s32 *))D_0037D378[*b])(b, a, r);
     return r[0];
 }
 
-s32 func_002567F8(u8 *p) {
+s32 data_get_decoded_size_002567F8(u8 *p) {
     if (p[0] != 1) {
-        func_0033ED50(D_004856F8);
-        func_0016B320(D_00485710, D_00485718, 0x40);
+        printf(D_004856F8);
+        movie_halt_error_0016B320(D_00485710, D_00485718, 0x40);
     }
     return p[1] + (p[2] << 8) + (p[3] << 16) + (p[4] << 24);
 }

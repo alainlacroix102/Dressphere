@@ -18,9 +18,9 @@ typedef struct F1B3D98Obj {
     F1B3D98Node **nodes;
 } F1B3D98Obj;
 
-void func_001B3E10(F1B3D98Obj *p);
+void rcfx_particle_clear_velocity_001B3E10(F1B3D98Obj *p);
 
-void func_001B3D98(s32 a) {
+void rcfx_particle_reset_forces_001B3D98(s32 a) {
     F1B3D98Obj *p = (F1B3D98Obj *)a;
     s32 i;
     for (i = 0; i < p->count; i++) {
@@ -29,10 +29,10 @@ void func_001B3D98(s32 a) {
             n->cb(n, p);
         }
     }
-    func_001B3E10(p);
+    rcfx_particle_clear_velocity_001B3E10(p);
 }
 
-void func_001B3E10(F1B3D98Obj *p) {
+void rcfx_particle_clear_velocity_001B3E10(F1B3D98Obj *p) {
     s32 i;
     for (i = 0; i < p->num; i++) {
         p->vecs[i].x = p->vecs[i].y = p->vecs[i].z = p->vecs[i].w = 0.0f;
@@ -63,7 +63,7 @@ static inline void vadd_001B3E58(void *d, void *a, void *b) {
 }
 
 /* One integration step: clear forces, run the force callbacks, then update velocity and position. */
-void func_001B3E58(void *arg) {
+void rcfx_particle_step_001B3E58(void *arg) {
     O_001B3E58 *s = arg;
     V_001B3E58 v;
     s32 i;
@@ -94,31 +94,31 @@ void func_001B3E58(void *arg) {
     s->dt = dt;
 }
 
-void func_001B3FE0(f32 *p, f32 t) {
+void rcfx_particle_advance_to_001B3FE0(f32 *p, f32 t) {
     p[2] = t;
-    if (p[0] < t) { do { func_001B3E58(p);
+    if (p[0] < t) { do { rcfx_particle_step_001B3E58(p);
     p[0] += p[1];
     } while (p[0] < t);
     };
 }
 
-s32 func_001B4048(void) {
-    s32 r = func_0019F180(0x30, (s32)D_004818A8, 0x13);
-    func_001B40B0(r);
+s32 rcfx_spring_create_001B4048(void) {
+    s32 r = rc_malloc_0019F180(0x30, (s32)D_004818A8, 0x13);
+    rcfx_spring_init_001B40B0(r);
     return r;
 }
 
-void func_001B4090(s32 p) {
-    func_001B4120((u8 *)p);
-    func_0019F1F8(p);
+void rcfx_spring_delete_001B4090(s32 p) {
+    rcfx_spring_free_data_001B4120((u8 *)p);
+    rc_free_0019F1F8(p);
 }
 
 void D_001B41E0(void);
 void D_001B41E8(u8 *, u8 *);
-void func_001B40B0(s32 a) {
+void rcfx_spring_init_001B40B0(s32 a) {
     s32 *p = (s32 *)a;
     p[0] = 0x30005;
-    p[1] = (s32)func_001B4048 + 0x40;
+    p[1] = (s32)rcfx_spring_create_001B4048 + 0x40;
     p[4] = (s32)D_001B41E0;
     p[5] = (s32)D_001B41E8;
     p[2] = 0;
@@ -131,10 +131,10 @@ void func_001B40B0(s32 a) {
     *(f32 *)&p[11] = 0.4f;
 }
 
-void func_001B4120(u8 *p) {
-    if (*(s32 *)(p + 0x20)) { func_0019F1F8(*(s32 *)(p + 0x20));
+void rcfx_spring_free_data_001B4120(u8 *p) {
+    if (*(s32 *)(p + 0x20)) { rc_free_0019F1F8(*(s32 *)(p + 0x20));
     *(s32 *)(p + 0x20) = 0;
-    } if (*(s32 *)(p + 0x24)) { func_0019F1F8(*(s32 *)(p + 0x24));
+    } if (*(s32 *)(p + 0x24)) { rc_free_0019F1F8(*(s32 *)(p + 0x24));
     *(s32 *)(p + 0x24) = 0;
     };
 }
@@ -158,10 +158,10 @@ static inline void vscale_1B41E8(f32 *d, f32 *s, f32 k) {
     __asm__ volatile("lqc2 $vf31, 0x0(%1)\n\tqmtc2.ni %2, $vf30\n\t.word 0x4BDEFFD8 /* vmulx.xyz $vf31, $vf31, $vf30x */\n\tsqc2 $vf31, 0x0(%0)" : : "r"(d), "r"(s), "r"(k) : "memory");
 }
 
-void func_001B4170(u8 *a, s32 n) {
+void rcfx_spring_resize_001B4170(u8 *a, s32 n) {
     *(s32 *)(a + 0x1C) = n;
-    *(s32 *)(a + 0x20) = func_0019F200(*(s32 *)(a + 0x20), n << 3, D_004818A8, 0x37);
-    *(s32 *)(a + 0x24) = func_0019F200(*(s32 *)(a + 0x24), n << 2, D_004818A8, 0x38);
+    *(s32 *)(a + 0x20) = rc_realloc_0019F200(*(s32 *)(a + 0x20), n << 3, D_004818A8, 0x37);
+    *(s32 *)(a + 0x24) = rc_realloc_0019F200(*(s32 *)(a + 0x24), n << 2, D_004818A8, 0x38);
 }
 
 void D_001B41E0(void) {
@@ -197,7 +197,7 @@ void D_001B41E8(u8 *a, u8 *b) {
         f32 min;
 
         vsub_1B41E8(v, pos + j, pos + m);
-        len = func_0019E6D0(v);
+        len = vec3_length_0019E6D0(v);
         min = (*(f32 **)(a + 0x24))[i] / 1000.0f;
         if (len < min) {
             len = min;
