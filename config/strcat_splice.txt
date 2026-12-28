@@ -1,0 +1,2 @@
+# Built from src/strcat.c with the normal cc1 flags and spliced over the stub in main.c.
+func_0034022C

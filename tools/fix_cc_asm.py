@@ -787,9 +787,10 @@ PAD_BEFORE_BRANCH = {"func_0021B148": [(r"addu\t\$8,\$8,\$4$", r"beq\t\$3,\$2,",
                      "func_00340D20": [(r"sltu\t\$2,\$2,\$18$", r"bne\t\$2,\$0,", 4),
                                        (r"dli\t\$2,0x7fefffffffffffff\b", r"beq\t\$22,\$2,", 3)]}
 
-# Same for newlib memmove, strlen, strcpy and strncpy.
+# Same for newlib memmove, strlen, strcat, strcpy and strncpy.
 PAD_BEFORE_BRANCH["func_0033EADC"] = [(r"", r"bne\t\$6,\$4,", 1)]
 PAD_BEFORE_BRANCH["func_00340740"] = [(r"#nop$|lb\t\$2,0\(\$4\)$", r"bnel\t\$2,\$0,", 4)]
+PAD_BEFORE_BRANCH["func_0034022C"] = [(r"#nop$|\$L\d+:$|lb\t\$2,0\(\$4\)$", r"bnel\t\$2,\$0,", 4)]
 PAD_BEFORE_BRANCH["func_0034062C"] = [(r"sll\t\$2,\$2,24$|#NO_APP$", r"bne\t\$2,\$0,", 1)]
 PAD_BEFORE_BRANCH["func_00340B10"] = [(r"addu\t\$4,\$4,1$", r"bne\t\$2,\$0,", 2)]
 

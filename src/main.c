@@ -262077,7 +262077,9 @@ s32 func_00340178(s8 *s1, s8 *s2) {
     return ({ s32 __x = (*(u8 *)s1); (D_0048F6A1[__x] & 1) ? __x + 0x20 : __x; }) - ({ s32 __x = (*(u8 *)s2); (D_0048F6A1[__x] & 1) ? __x + 0x20 : __x; });
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_0034022C);
+/* newlib strcat: the body comes from src/strcat.c, see tools/splice_eh.py. */
+void func_0034022C(u8 *dst, u8 *src) {
+}
 
 s32 func_00340358(s32 a, s32 ch) {
     /* newlib strchr. The library was built by another ee-gcc than the game code (none of the versions in tools/compilers

@@ -21,7 +21,8 @@ CPPFLAGS := -undef -nostdinc -P -Iinclude -Isrc -D__GNUC__=2 -D__mips__ -D_LANGU
 CC1FLAGS := -quiet -O2 -G0
 ASFLAGS  := -EL -march=r5900 -mabi=eabi -G0 -no-pad-sections -Iinclude
 
-C_SRCS   := $(shell find src -name '*.c' 2>/dev/null)
+# src/strcat.c is spliced into main.s, not linked as its own object
+C_SRCS   := $(filter-out src/strcat.c,$(shell find src -name '*.c' 2>/dev/null))
 ASM_SRCS := $(shell find asm/data -name '*.s' 2>/dev/null)
 OBJS     := $(C_SRCS:%.c=$(BUILD)/%.o) $(ASM_SRCS:%.s=$(BUILD)/%.o)
 
@@ -34,7 +35,7 @@ check: $(ROM)
 	  { echo "MISMATCH: $(ROM) differs from $(BASEROM)"; exit 1; }
 
 NONMATCH := $(shell find asm/nonmatchings -name '*.s' 2>/dev/null)
-$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc tools/fix_cc_asm.py config/align_jumps.txt tools/splice_eh.py config/eh_functions.txt src/cxx.cpp config/cxx_splice.txt config/fp_functions.txt config/o1_functions.txt
+$(BUILD)/src/main.o: $(NONMATCH) $(wildcard include/*.h) include/labels.inc tools/fix_cc_asm.py config/align_jumps.txt tools/splice_eh.py config/eh_functions.txt src/cxx.cpp config/cxx_splice.txt config/fp_functions.txt config/o1_functions.txt src/strcat.c config/strcat_splice.txt
 
 $(BUILD)/%.o: %.c
 	@mkdir -p $(dir $@)
@@ -48,6 +49,9 @@ $(BUILD)/%.o: %.c
 	python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.eh.s config/eh_functions.txt
 	$(if $(filter src/main,$*),$(CC1PLUS) $(CC1FLAGS) -fexceptions src/cxx.cpp -o $(BUILD)/$*.cxx.s)
 	$(if $(filter src/main,$*),python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.cxx.s config/cxx_splice.txt 8000000)
+	$(if $(filter src/main,$*),$(CPP) $(CPPFLAGS) src/strcat.c -o $(BUILD)/$*.strcat.i)
+	$(if $(filter src/main,$*),$(CC1) $(CC1FLAGS) $(BUILD)/$*.strcat.i -o $(BUILD)/$*.strcat.s)
+	$(if $(filter src/main,$*),python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.strcat.s config/strcat_splice.txt 5000000)
 	python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.fp.s config/fp_functions.txt 7000000
 	python3 tools/splice_eh.py $(BUILD)/$*.s $(BUILD)/$*.o1.s config/o1_functions.txt 6000000
 	python3 tools/fix_cc_asm.py $(BUILD)/$*.s
