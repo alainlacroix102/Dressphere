@@ -42,9 +42,9 @@ make check   # rebuilds SLUS_206.72 and confirms it is byte-identical to the ori
 
 ## Workflow
 
-- `src/main.c` holds every function. Undecompiled functions are
-  `INCLUDE_ASM("asm/nonmatchings/main", name);` lines; replacing one with C is a
-  decompiled function.
+- `src/main.c` holds every function except strcat (`src/strcat.c`) and the C++ functions
+  (`src/cxx.cpp`). Every function is decompiled, so no
+  `INCLUDE_ASM("asm/nonmatchings/main", name);` lines are left.
 - Symbol names live in `config/symbol_addrs.txt` and `config/syms/*.txt`.
   **Only add a name once it is verified** — record how it was verified in the
   file's header comment (e.g. exact instruction pattern, SDK string reference).
@@ -109,4 +109,14 @@ tell versions apart.
 - Build notes: VU0 macro instructions and `.L` jump labels are rewritten by
   `tools/fix_vu_asm.py`, and section alignment by `tools/patch_ld.py`; both run
   automatically in `make split`.
+- All functions of the main executable match, but matching is not the same as recovering the
+  original source. VU0/MMI code is mostly inline asm; `func_002BEE60`, `func_002C0220` and
+  `func_003404E8` (strcmp) contain small blocks of ordinary asm; and some functions use register
+  pins or empty asm statements only to reproduce the original's register choice and instruction
+  order. These are commented. Most struct layouts, field names and types are inferred.
+- The C library's string and memory routines were built with another ee-gcc, probably a 2.95.x
+  relative. None of the versions tested reproduces them, so they rely most on such steering.
+- The build reads the original's disassembly (`asm/nonmatchings`, written by `make split` for every
+  function) and image: `tools/fix_cc_asm.py` uses them, with per-function lists, to reproduce
+  the padding and literal pools of the original assembler, which we do not have.
 - Game data overlays and IOP modules (`*.IRX`) are not yet covered.

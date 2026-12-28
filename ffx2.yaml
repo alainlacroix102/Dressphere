@@ -12,6 +12,10 @@ options:
   ld_gp_expression: cod_LIT4_START + 0x7FF0
 
   asm_path: asm
+  # Write the .s file of every function, decompiled or not, into asm/nonmatchings:
+  # tools/fix_cc_asm.py reads them to reproduce the original assembler's behaviour.
+  disassemble_all: True
+  matchings_path: nonmatchings
   src_path: src
   build_path: build
   asset_path: assets
