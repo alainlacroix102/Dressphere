@@ -4,14 +4,14 @@ s32 kz_lm_db_get_record_0030FEC8(s32 arg0, s32 arg1, void *arg2) {
     return r;
 }
 
-s32 kz_lm_command_get_field_1a_0030FEF8(s32 a) {
+s32 kz_lm_command_get_range_type_0030FEF8(s32 a) {
     u8 b[16];
     u8 *p = (u8 *)kz_lm_db_get_record_0030FEC8(3, a, b);
     if (!p) __assert(D_0048B050, 0x82, D_0048B060);
     return p[0x1A];
 }
 
-s32 kz_lm_command_get_field_19_0030FF50(s32 a) {
+s32 kz_lm_command_get_target_shape_0030FF50(s32 a) {
     u8 b[16];
     u8 *p = (u8 *)kz_lm_db_get_record_0030FEC8(3, a, b);
     if (!p) __assert(D_0048B050, 0x91, D_0048B060);

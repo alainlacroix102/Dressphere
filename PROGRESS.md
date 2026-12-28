@@ -7,8 +7,8 @@ _Last updated 2026-12-28_
 |---|---:|---:|---:|
 | Functions decompiled | 12,574 | 12,574 | **100.00%** |
 | Code bytes decompiled | 2,399,380 | 2,399,380 | **100.00%** |
-| Functions with verified names | 851 | 12,574 | 6.77% |
-| Functions with inferred names | 11,698 | 12,574 | 93.03% |
+| Functions with verified names | 857 | 12,574 | 6.82% |
+| Functions with inferred names | 11,692 | 12,574 | 92.99% |
 
 Regenerate with `make progress` (or `tools/progress.py`).
 
@@ -26,4 +26,4 @@ Regenerate with `make progress` (or `tools/progress.py`).
 | 2026-12-23 | 11,170 | 88.83% | 77.94% | 125 |
 | 2026-12-24 | 12,197 | 97.00% | 85.09% | 125 |
 | 2026-12-27 | 12,357 | 98.27% | 91.59% | 125 |
-| 2026-12-28 | 12,574 | 100.00% | 100.00% | 851 |
+| 2026-12-28 | 12,574 | 100.00% | 100.00% | 857 |

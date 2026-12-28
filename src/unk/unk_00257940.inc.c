@@ -4,17 +4,17 @@ s32 file_return_minus_one_b_00257940(void) {
 }
 
 extern s32 D_005B7E28_257948[] __asm__("D_005B7E28");
-extern void file_hdd_load_task_002570D0(void);
+extern void file_process_load_queue_002570D0(void);
 void file_register_vtable_00257948(void) {
     D_005B7E28_257948[0x14 / 4] = (s32)file_get_size_by_index_00256D30;
     D_005B7E28_257948[0x58 / 4] = (s32)file_get_name_rel_00256CD0;
     D_005B7E28_257948[0x54 / 4] = (s32)file_load_alloc_00256EB8;
-    D_005B7E28_257948[0x68 / 4] = (s32)file_hdd_load_task_002570D0;
-    D_005B7E28_257948[0x60 / 4] = (s32)file_free_fid_00257738;
-    D_005B7E28_257948[0x78 / 4] = (s32)file_call_173D40_00257918;
+    D_005B7E28_257948[0x68 / 4] = (s32)file_process_load_queue_002570D0;
+    D_005B7E28_257948[0x60 / 4] = (s32)file_reload_fid_00257738;
+    D_005B7E28_257948[0x78 / 4] = (s32)file_queue_read_sector_00257918;
     D_005B7E28_257948[0x88 / 4] = (s32)file_return_minus_one_a_00257938;
     D_005B7E28_257948[0x8C / 4] = (s32)file_return_minus_one_b_00257940;
-    D_005B7E28_257948[0x4 / 4] = (s32)file_call_1726A8_00256E18;
+    D_005B7E28_257948[0x4 / 4] = (s32)file_get_cur_dir_file_lsn_00256E18;
 }
 
 /* hand-written routine */
@@ -578,8 +578,8 @@ void list_run_callbacks_per_frame_00258050(u8 *arg0) {
     s32 i;
     s32 frame;
 
-    cam_copy_view_matrix_001BA528((s32)D_00556760);
-    cam_copy_matrix_367060_001B9608((s32)D_00556660);
+    cam_copy_view_screen_matrix_001BA528((s32)D_00556760);
+    cam_copy_world_view_matrix_001B9608((s32)D_00556660);
     frame = list->frame;
     node = list->head;
     for (i = 0; i < list->count; i++) {
@@ -1614,7 +1614,7 @@ u8 *ppp_get_entry_data_00259DE8(s32 a, s32 i, s32 c) {
     return getk_00259DE8(p, i, c);
 }
 
-void ppp_set_entry_flag1_00259E50(u8 *p, s32 i) {
+void ppp_mng_disable_entry_draw_00259E50(u8 *p, s32 i) {
     u8 *q = *(u8 **)(*(u8 **)(p + 0x3C) + (i << 4));
     *(s32 *)(q + 0xC) |= 1;
 }
@@ -1693,7 +1693,7 @@ void ppp_chara_dlg_set_message_00259F10(u8 *a, Obj259F10 *o, s32 i, s32 j, s32 k
     ppp_chara_dlg_update_scale_0025A0B8(o);
 }
 
-void ppp_chara_dlg_refresh_thunk_a_0025A008(void *arg0, s32 arg1) {
+void ppp_chara_dlg_set_flags_0025A008(void *arg0, s32 arg1) {
     *(s16 *)((u8 *)arg0 + 0x76) = arg1;
     ppp_chara_dlg_update_scale_0025A0B8(arg0);
 }
@@ -1727,7 +1727,7 @@ s32 ppp_chara_dlg_get_phase_0025A010(F25A010Obj *o) {
     return (o->unk70->unk8 + o->unk70->unkA < n) ? 2 : 1;
 }
 
-void ppp_chara_dlg_refresh_thunk_b_0025A0A0(void *arg0, s32 arg1) {
+void ppp_chara_dlg_set_target_chr_0025A0A0(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0xEC) = arg1;
     ppp_chara_dlg_update_scale_0025A0B8(arg0);
 }
@@ -1736,7 +1736,7 @@ void stub_0025A0A8(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0xe8) = arg1;
 }
 
-void ppp_chara_dlg_refresh_thunk_c_0025A0B0(void *arg0, s32 arg1) {
+void ppp_chara_dlg_set_chr_0025A0B0(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0x7C) = arg1;
     ppp_chara_dlg_update_scale_0025A0B8(arg0);
 }
@@ -2060,30 +2060,30 @@ void ppp_fp_set_packet_buffer_0025AB20(s32 a) {
 typedef struct { s32 unk0, s1, e1, unkC, unk10, s2, e2; } S_0025AB60;
 extern S_0025AB60 A_00562B40 __asm__("D_00562B40");
 
-s32 ppp_fp_get_packet_bytes_used_0025AB60(void) {
+s32 ppp_fp_get_heap_total_size_0025AB60(void) {
     s32 r = 0;
     if (A_00562B40.e1 != 0 && A_00562B40.s1 != 0) r = A_00562B40.e1 - A_00562B40.s1 + 0x10;
     if (A_00562B40.e2 != 0 && A_00562B40.s2 != 0) r += A_00562B40.e2 - A_00562B40.s2 + 0x10;
     return r;
 }
 
-s32 ppp_get_D37FFB8_0025ABB0(void) {
+s32 ppp_fp_get_heap_used_0025ABB0(void) {
     return D_0037FFB8;
 }
 
-s32 ppp_get_D37FFBC_0025ABC0(void) {
+s32 ppp_fp_get_heap_used_peak_0025ABC0(void) {
     return D_0037FFBC;
 }
 
-s32 ppp_get_D37FFAC_0025ABD0(void) {
+s32 ppp_fp_get_packet_buffer_size_0025ABD0(void) {
     return D_0037FFAC;
 }
 
-s32 ppp_get_D37FFB0_0025ABE0(void) {
+s32 ppp_fp_get_packet_bytes_used_0025ABE0(void) {
     return D_0037FFB0;
 }
 
-s32 ppp_get_D37FFB4_0025ABF0(void) {
+s32 ppp_fp_get_packet_bytes_peak_0025ABF0(void) {
     return D_0037FFB4;
 }
 
@@ -2242,7 +2242,7 @@ void ppp_fp_build_object_matrix_0025AFA8();
 void ppp_mng_init_00258AF0(u8 *, s32, s32 *, s32);
 void ppp_point_light_resize_0025C8C8(void);
 void ppp_compute_billboard_axes_0025AC00(void);
-s32 ppp_fp_get_packet_bytes_used_0025AB60(void);
+s32 ppp_fp_get_heap_total_size_0025AB60(void);
 
 static inline void report_0025B2B8(void) {
     s32 used;
@@ -2258,7 +2258,7 @@ static inline void report_0025B2B8(void) {
     if (D_0037FFB4 < used) D_0037FFB4 = used;
     D_005568C8 = 0;
     { u8 *b = D_00562B40; end = *(s32 *)(b + 0xC) + *(s32 *)(b + 0x1C); }
-    lim = ppp_fp_get_packet_bytes_used_0025AB60();
+    lim = ppp_fp_get_heap_total_size_0025AB60();
     D_0037FFB8 = end;
     if (D_0037FFBC < end) D_0037FFBC = end;
     if (on) {
@@ -2280,12 +2280,12 @@ void ppp_fp_loop_0025B2B8(void) {
         D_00556910[1] = 1.0f;
         D_00556910[0] = 1.0f;
         mat_identity_002BDEE0(D_005568D0);
-        cam_copy_view_matrix_001BA528((s32)D_00556760);
-        ((s32 (*)(s32))cam_copy_matrix_367060_001B9608)((s32)D_00556660);
+        cam_copy_view_screen_matrix_001BA528((s32)D_00556760);
+        ((s32 (*)(s32))cam_copy_world_view_matrix_001B9608)((s32)D_00556660);
         if (D_00566790) ppp_compute_billboard_axes_0025AC00();
         D_005568C8 = D_0037FFC0;
         D_00556614 = (s32)D_00562B40;
-        ppp_reset_D37FF94_0025C8B0();
+        ppp_point_light_reset_count_0025C8B0();
         for (i = 0; i < *(u16 *)(D_00562B80 + 4); i++) {
             p = D_00556B40 + i * 0x100;
             e = (s32 *)((u8 *)D_00562B90 + i * 0x50);
@@ -2736,14 +2736,14 @@ void ppp_fp_get_object_by_index_0025C7F0(s32 n, u8 **a, u8 **b) {
     }
 }
 
-void ppp_fp_flush_1142C0_queue_0025C860(void) {
+void ppp_point_light_set_chr_mask_0025C860(void) {
     s32 v;
     if (D_0037FF98 > 0) { chr_iter_reset_00104638();
     while ((v = chr_iter_next_00104648())) chr_set_light_override_mask_001142C0((void *)v, D_0037FF9C);
     };
 }
 
-void ppp_reset_D37FF94_0025C8B0(void) {
+void ppp_point_light_reset_count_0025C8B0(void) {
     D_0037FF94 = 0;
     D_0037FF9C = 0;
 }
@@ -2768,10 +2768,10 @@ void ppp_point_light_resize_0025C8C8(void) {
             buf = (E_0025C8C8 *)mem_alloc_named_00126F68(n * 0x24, 0, (s32)D_00485F28, 0);
             for (; i < n; i++) {
                 light_point_get_position_00113F20(i, &buf[i].x, &buf[i].y, &buf[i].z);
-                buf[i].size = light_point_get_field_20_001140B8(i);
+                buf[i].size = light_point_get_radius_001140B8(i);
                 light_point_get_color_00113F80(i, &buf[i].r, &buf[i].g, &buf[i].b);
-                buf[i].slot = light_point_get_field_29_001141A8(i);
-                buf[i].power = ((s32 (*)(s32))light_point_get_field_24_00114130)(i);
+                buf[i].slot = light_point_get_slot_001141A8(i);
+                buf[i].power = ((s32 (*)(s32))light_point_get_falloff_power_00114130)(i);
             }
             light_point_free_thunk_00113DA8();
         }
@@ -2779,14 +2779,14 @@ void ppp_point_light_resize_0025C8C8(void) {
         D_0037FF98 = D_0037FF94;
         for (i = 0; i < n; i++) {
             ((void (*)(s32, f32, f32, f32, f32, s32, s32, s32, s32))light_point_setup_001141E0)(i, buf[i].x, buf[i].y, buf[i].z, buf[i].size, buf[i].r, buf[i].g, buf[i].b, buf[i].slot);
-            ((void (*)(s32, s64))light_point_set_field_24_001140F8)(i, fptodp(buf[i].power));
+            ((void (*)(s32, s64))light_point_set_falloff_power_001140F8)(i, fptodp(buf[i].power));
         }
         for (; i < D_0037FF94; i++) light_point_set_enabled_00114010(i, 0);
         if (buf) mem_free_00127188((s32)buf, 0);
     } else {
         for (i = D_0037FF94; i < D_0037FF98; i++) light_point_set_enabled_00114010(i, 0);
     }
-    ppp_fp_flush_1142C0_queue_0025C860();
+    ppp_point_light_set_chr_mask_0025C860();
 }
 
 void ppp_point_light_release_0025CAE0(void) {
@@ -3055,14 +3055,14 @@ void ppp_set_field_a0_and_hook_0025D1D8(u8 *a, u8 *b, u8 *c) {
 static inline void Vu0Add(void *d, void *a, void *b) {
     __asm__ volatile("lqc2 $vf10, 0x0(%1)\n\tlqc2 $vf11, 0x0(%2)\n\t.word 0x4BEB52A8\n\tsqc2 $vf10, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
-void ppp_op_add_vec4f_a_0025D238(u8 *a, u8 *b, u8 *c) {
+void ppp_op_add_key_vec4f_0025D238(u8 *a, u8 *b, u8 *c) {
     if (D_005568B4 == 0 && *(s32 *)b == *(s32 *)(a + 0xC)) {
         u8 *d = a + (**(s32 **)(c + 0xC) + 0xA0);
         Vu0Add(d, d, b + 0x10);
     }
 }
 
-void ppp_op_clear_vec4f_a_0025D280(u8 *a, u8 *c) {
+void ppp_op_clear_vec4f_slot0_0025D280(u8 *a, u8 *c) {
     a += **(s32 **)(c + 0xC) + 0xA0;
     __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(a) : "memory");
 }
@@ -3071,7 +3071,7 @@ static inline void Vu0Add0025D298(void *d, void *a, void *b) {
     __asm__ volatile("lqc2 $vf10, 0x0(%1)\n\tlqc2 $vf11, 0x0(%2)\n\t.word 0x4BEB52A8 /* vadd.xyzw $vf10, $vf10, $vf11 */\n\tsqc2 $vf10, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-void ppp_op_accum_vec4f_a_0025D298(u8 *a, u8 *b, u8 *c) {
+void ppp_op_accum_vec4f_0025D298(u8 *a, u8 *b, u8 *c) {
     s32 *p = *(s32 **)(c + 0xC);
     s32 y = p[0];
     s32 x = p[1];
@@ -3083,7 +3083,7 @@ void ppp_op_accum_vec4f_a_0025D298(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-void ppp_op_clear_vec4f_b_0025D300(u8 *a, u8 *b) {
+void ppp_op_clear_vec4f_slot1_0025D300(u8 *a, u8 *b) {
     u8 *p = a + (*(s32 *)(*(u8 **)(b + 0xC) + 4) + 0xA0);
     __asm__ __volatile__("sqc2 $vf0, 0x0(%0)" : : "r"(p) : "memory");
 }
@@ -3092,7 +3092,7 @@ static inline void Vu0Add_0025D318(void *d, void *a, void *b) {
     __asm__ volatile("lqc2 $vf10, 0x0(%1)\n\tlqc2 $vf11, 0x0(%2)\n\t.word 0x4BEB52A8 /* vadd.xyzw $vf10, $vf10, $vf11 */\n\tsqc2 $vf10, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-void ppp_op_accum_vec4f_b_0025D318(u8 *a, u8 *b, u8 *c) {
+void ppp_op_accum_vec4f_0025D318(u8 *a, u8 *b, u8 *c) {
     s32 *p = *(s32 **)(c + 0xC);
     s32 y = p[0];
     s32 x = p[1];
@@ -3104,7 +3104,7 @@ void ppp_op_accum_vec4f_b_0025D318(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-void ppp_op_clear_vec4f_c_0025D380(u8 *a, u8 *b) {
+void ppp_op_clear_vec4f_slot1_0025D380(u8 *a, u8 *b) {
     u8 *p = a + (*(s32 *)(*(u8 **)(b + 0xC) + 4) + 0xA0);
     __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(p) : "memory");
 }
@@ -3125,7 +3125,7 @@ void ppp_op_add_vec4i_0025D398(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-void ppp_op_clear_vec4i_a_0025D3E0(u8 *a, u8 *b) {
+void ppp_op_clear_vec4i_slot0_0025D3E0(u8 *a, u8 *b) {
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(a + (**(s32 **)(b + 0xC) + 0xA0)) : "memory");
 }
 
@@ -3135,7 +3135,7 @@ static inline void addw_25D3F8(void *d, void *s, void *t) {
     __asm__ volatile("lq $2, 0x0(%1)\n\tlq $3, 0x0(%2)\n\tpaddw $2, $2, $3\n\tsq $2, 0x0(%0)" : : "r"(d), "r"(s), "r"(t) : "$2", "$3", "memory");
 }
 
-void ppp_op_accum_vec4i_a_0025D3F8(u8 *a, s32 *b, u8 *c) {
+void ppp_op_accum_vec4i_0025D3F8(u8 *a, s32 *b, u8 *c) {
     s32 *t = *(s32 **)(c + 0xC);
     s32 v = D_005568B4;
     s32 x = t[0] + 0xA0;
@@ -3151,7 +3151,7 @@ void ppp_op_accum_vec4i_a_0025D3F8(u8 *a, s32 *b, u8 *c) {
     }
 }
 
-void ppp_op_clear_vec4i_b_0025D460(u8 *a, u8 *c) {
+void ppp_op_clear_vec4i_slot1_0025D460(u8 *a, u8 *c) {
     a += ((s32 *)*(s32 *)(c + 0xC))[1] + 0xA0;
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(a) : "memory");
 }
@@ -3169,7 +3169,7 @@ static inline void paddw3_0025D478(void *r, void *a, void *b) {
 typedef struct { s32 x, y; } V2_0025D478;
 static inline u8 *At_0025D478(u8 *a, s32 o) { return a + (o + 0xA0); }
 
-void ppp_op_accum_vec4i_b_0025D478(u8 *a, s32 *b, u8 *c) {
+void ppp_op_accum_vec4i_0025D478(u8 *a, s32 *b, u8 *c) {
     V2_0025D478 *off = *(V2_0025D478 **)(c + 0xC);
     u8 *d;
     u8 *e;
@@ -3183,19 +3183,19 @@ void ppp_op_accum_vec4i_b_0025D478(u8 *a, s32 *b, u8 *c) {
     }
 }
 
-void ppp_op_clear_vec4i_c_0025D4E0(u8 *a, u8 *c) {
+void ppp_op_clear_vec4i_slot1_0025D4E0(u8 *a, u8 *c) {
     a += ((s32 *)*(s32 *)(c + 0xC))[1] + 0xA0;
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(a) : "memory");
 }
 
-void ppp_op_add_vec4f_b_0025D4F8(u8 *a, u8 *b, u8 *c) {
+void ppp_op_add_key_vec4f_0025D4F8(u8 *a, u8 *b, u8 *c) {
     if (D_005568B4 == 0 && *(s32 *)b == *(s32 *)(a + 0xC)) {
         u8 *p = a + (**(s32 **)(c + 0xC) + 0xA0);
         __asm__ volatile("lqc2 $vf10, 0x0(%0)\n\tlqc2 $vf11, 0x0(%1)\n\t.word 0x4BEB52A8 /* vadd.xyzw $vf10, $vf10, $vf11 */\n\tsqc2 $vf10, 0x0(%0)" : : "r"(p), "r"(b + 0x10) : "memory");
     }
 }
 
-void ppp_op_clear_vec4f_d_0025D540(u8 *a, u8 *c) {
+void ppp_op_clear_vec4f_slot0_0025D540(u8 *a, u8 *c) {
     __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(a + (**(s32 **)(c + 0xC) + 0xA0)) : "memory");
 }
 
@@ -3203,7 +3203,7 @@ static inline void Vu0Add_0025D558(void *d, void *a, void *b) {
     __asm__ volatile("lqc2 $vf10, 0x0(%1)\n\tlqc2 $vf11, 0x0(%2)\n\t.word 0x4BEB52A8 /* vadd.xyzw $vf10, $vf10, $vf11 */\n\tsqc2 $vf10, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
 
-void ppp_op_accum_vec4f_c_0025D558(u8 *a, u8 *b, u8 *c) {
+void ppp_op_accum_vec4f_0025D558(u8 *a, u8 *b, u8 *c) {
     s32 *p = *(s32 **)(c + 0xC);
     s32 y = p[0];
     s32 x = p[1];
@@ -3223,7 +3223,7 @@ void ppp_op_clear_vec4f_e_0025D5C0(u8 *a, u8 *c) {
 static inline void Vu0Add_0025D5D8(void *d, void *a, void *b) {
     __asm__ volatile("lqc2 $vf10, 0x0(%1)\n\tlqc2 $vf11, 0x0(%2)\n\t.word 0x4BEB52A8\n\tsqc2 $vf10, 0x0(%0)" : : "r"(d), "r"(a), "r"(b) : "memory");
 }
-void ppp_op_accum_vec4f_d_0025D5D8(u8 *a, u8 *b, u8 *c) {
+void ppp_op_accum_vec4f_0025D5D8(u8 *a, u8 *b, u8 *c) {
     s32 *p = *(s32 **)(c + 0xC);
     s32 y = p[0];
     s32 x = p[1];
@@ -3258,7 +3258,7 @@ void ppp_op_add_vec4s_0025D658(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-void ppp_op_clear_vec4s_a_0025D6A0(u8 *a, u8 *c) {
+void ppp_op_clear_vec4s_slot0_0025D6A0(u8 *a, u8 *c) {
     a += ((s32 *)*(s32 *)(c + 0xC))[0] + 0xA0;
     /* sd $0 in asm: exists only to reproduce the original. */
     __asm__ volatile("sd $0, 0x0(%0)" : : "r"(a) : "memory");
@@ -3270,7 +3270,7 @@ return a + ((*(s32 **)(c + 0xC))[n] + 0xA0);
 static inline void paddh_0025D6B8(s32 *d, u8 *s) {
 __asm__ __volatile__( "ld $2, 0x0(%0)\n\t" "ld $3, 0x0(%1)\n\t" "paddh $2, $2, $3\n\t" "sd $2, 0x0(%0)" : : "r"(d), "r"(s) : "$2", "$3", "memory");
 }
-void ppp_op_accum_vec4s_a_0025D6B8(u8 *a, u8 *b, s8 *c) {
+void ppp_op_accum_vec4s_0025D6B8(u8 *a, u8 *b, s8 *c) {
 s32 f;
 u8 *d;
 u32 *e;
@@ -3286,7 +3286,7 @@ paddh_0025D6B8(e, d);
 }
 }
 
-void ppp_op_clear_vec4s_b_0025D720(u8 *a, u8 *c) {
+void ppp_op_clear_vec4s_slot1_0025D720(u8 *a, u8 *c) {
     a += ((s32 *)*(s32 *)(c + 0xC))[1] + 0xA0;
     /* sd $0 in asm: exists only to reproduce the original. */
     __asm__ volatile("sd $0, 0x0(%0)" : : "r"(a) : "memory");
@@ -3297,7 +3297,7 @@ static inline void paddh_0025D738(u8 *d, u8 *s) {
 }
 
 /* register pins and empty asms only steer allocation and load order */
-void ppp_op_accum_vec4s_b_0025D738(u8 *a, u8 *b, u8 *c) {
+void ppp_op_accum_vec4s_0025D738(u8 *a, u8 *b, u8 *c) {
     s32 *p = *(s32 **)(c + 0xC);
     register s32 x asm("$3"), y asm("$2");
     register u8 *d asm("$6"), *e asm("$7");
@@ -3317,7 +3317,7 @@ void ppp_op_accum_vec4s_b_0025D738(u8 *a, u8 *b, u8 *c) {
     }
 }
 
-void ppp_op_clear_vec4s_c_0025D7A0(u8 *a, u8 *c) {
+void ppp_op_clear_vec4s_slot1_0025D7A0(u8 *a, u8 *c) {
     s32 off = *(s32 *)(*(u8 **)(c + 0xC) + 4);
     off += 0xA0;
     a += off;
@@ -3348,7 +3348,7 @@ void ppp_op_pos_from_mesh_vertex_0025D7B8(u8 *a, u8 *b, u8 *c) {
     ((f32 *)e)[2] = z;
 }
 
-void ppp_op_clear_emit_counter_a_0025D8B8(u8 *arg0, u8 *arg1) {
+void ppp_op_clear_emit_counter_0025D8B8(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
     *(s16 *)(p + 0x0) = 0;
     *(s16 *)(p + 0x2) = 0;
@@ -3387,7 +3387,7 @@ static inline f32 rand_25D9D0(void) {
     __asm__ volatile("lui $2, 0x3F80\n\tqmtc2.ni $2, $vf2\n\tlui $2, 0x3FF1\n\tori $2, $2, 0x9120\n\tqmtc2.ni $2, $vf4\n\t.word 0x4BE1043C /* vrnext.xyzw $vf1, R */\n\t.word 0x4A2408C4 /* vsubx.w $vf3, $vf1, $vf4x */\n\t.word 0x4B02086C /* vsub.x $vf1, $vf1, $vf2 */\n\tqmfc2.ni %0, $vf1\n\t.word 0x4A601C3E /* vrinit R, $vf3w */" : "=r"(rnd) : : "$2", "$3" /* $3 is unused; only to reproduce the original register allocation */);
     return rnd;
 }
-void ppp_op_emit_from_vertices_a_0025D9D0(u8 *obj, u8 *e, u8 *ctx) {
+void ppp_op_emit_from_vertices_transformed_0025D9D0(u8 *obj, u8 *e, u8 *ctx) {
     R_25D9D0 r;
     u8 *d = obj + (**(s32 **)(ctx + 0xC) + 0xA0);
     u8 *p;
@@ -3428,7 +3428,7 @@ void stub_0025DBF8(void) {
 void stub_0025DC00(void) {
 }
 
-void ppp_op_clear_emit_counter_b_0025DC08(u8 *arg0, u8 *arg1) {
+void ppp_op_clear_emit_counter_0025DC08(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
     *(s16 *)(p + 0x0) = 0;
     *(s16 *)(p + 0x2) = 0;
@@ -3461,7 +3461,7 @@ static inline f32 rand_25DCE0(void) {
     __asm__ volatile("lui $2, 0x3F80\n\tqmtc2.ni $2, $vf2\n\tlui $2, 0x3FF1\n\tori $2, $2, 0x9120\n\tqmtc2.ni $2, $vf4\n\t.word 0x4BE1043C /* vrnext.xyzw $vf1, R */\n\t.word 0x4A2408C4 /* vsubx.w $vf3, $vf1, $vf4x */\n\t.word 0x4B02086C /* vsub.x $vf1, $vf1, $vf2 */\n\tqmfc2.ni %0, $vf1\n\t.word 0x4A601C3E /* vrinit R, $vf3w */" : "=r"(rnd) : : "$2", "$3" /* $3 is unused; only to reproduce the original register allocation */);
     return rnd;
 }
-void ppp_op_emit_from_vertices_b_0025DCE0(u8 *obj, u8 *e, u8 *ctx) {
+void ppp_op_emit_from_vertices_at_point_0025DCE0(u8 *obj, u8 *e, u8 *ctx) {
     R_25DCE0 r;
     u8 *d = obj + (**(s32 **)(ctx + 0xC) + 0xA0);
     u8 *p;
@@ -3496,7 +3496,7 @@ void ppp_op_emit_from_vertices_b_0025DCE0(u8 *obj, u8 *e, u8 *ctx) {
     }
 }
 
-void ppp_op_clear_emit_counter_c_0025DF08(u8 *arg0, u8 *arg1) {
+void ppp_op_clear_emit_counter_0025DF08(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
     *(s16 *)(p + 0x0) = 0;
     *(s16 *)(p + 0x2) = 0;
@@ -3526,7 +3526,7 @@ static inline f32 rand_25DFE8(void) {
     __asm__ volatile("lui $2, 0x3F80\n\tqmtc2.ni $2, $vf2\n\tlui $2, 0x3FF1\n\tori $2, $2, 0x9120\n\tqmtc2.ni $2, $vf4\n\t.word 0x4BE1043C /* vrnext.xyzw $vf1, R */\n\t.word 0x4A2408C4 /* vsubx.w $vf3, $vf1, $vf4x */\n\t.word 0x4B02086C /* vsub.x $vf1, $vf1, $vf2 */\n\tqmfc2.ni %0, $vf1\n\t.word 0x4A601C3E /* vrinit R, $vf3w */" : "=r"(rnd) : : "$2", "$3" /* $3 is unused; only to reproduce the original register allocation */);
     return rnd;
 }
-void ppp_op_emit_from_vertices_c_0025DFE8(u8 *obj, u8 *e, u8 *ctx) {
+void ppp_op_emit_from_vertices_interp_0025DFE8(u8 *obj, u8 *e, u8 *ctx) {
     R_25DFE8 r;
     u8 *d = obj + (**(s32 **)(ctx + 0xC) + 0xA0);
     u8 *p;
@@ -3561,7 +3561,7 @@ void ppp_op_emit_from_vertices_c_0025DFE8(u8 *obj, u8 *e, u8 *ctx) {
     }
 }
 
-void ppp_op_clear_emit_counter_d_0025E210(u8 *arg0, u8 *arg1) {
+void ppp_op_clear_emit_counter_0025E210(u8 *arg0, u8 *arg1) {
     u8 *p = arg0 + (*(s32 *)(*(u8 **)(arg1 + 0xC) + 0x0) + 0xA0);
     *(s16 *)(p + 0x0) = 0;
     *(s16 *)(p + 0x2) = 0;
@@ -3709,7 +3709,7 @@ void ppp_op_scroll_uv_or_morph_0025E450(u8 *a, u8 *b, u8 *c) {
     *(u8 **)(a + 0x90) = buf;
 }
 
-void ppp_op_clear_vec3f_a_0025E620(u8 *arg0, u8 *arg1) {
+void ppp_op_clear_vec3f_0025E620(u8 *arg0, u8 *arg1) {
     f32 z = 0.0f;
     f32 *p = (f32 *)(arg0 + (**(s32 **)(arg1 + 0xC) + 0xA0));
     p[2] = z;
@@ -3982,7 +3982,7 @@ void ppp_op_matrix_rot_scale_trans_0025F3C0(u8 *obj, s32 unused, u8 *c) {
 static inline void Vu0ScaleRows(void *d, void *s) {
     __asm__ volatile("lqc2 $vf9, 0x0(%1)\n\tlqc2 $vf10, 0x0(%0)\n\tlqc2 $vf11, 0x10(%0)\n\tlqc2 $vf12, 0x20(%0)\n\t.word 0x4BC95298\n\t.word 0x4BC95AD9\n\t.word 0x4BC9631A\n\tsqc2 $vf10, 0x0(%0)\n\tsqc2 $vf11, 0x10(%0)\n\tsqc2 $vf12, 0x20(%0)" : : "r"(d), "r"(s) : "memory");
 }
-void ppp_op_matrix_rot_zyx_scale_b_0025F510(u8 *a, u8 *b, u8 *c) {
+void ppp_op_matrix_rot_zyx_scale_trans_0025F510(u8 *a, u8 *b, u8 *c) {
     s32 *idx = *(s32 **)(c + 0xC);
     s32 y = idx[0] + 0xA0;
     s32 z = idx[1] + 0xA0;
@@ -4059,7 +4059,7 @@ void ppp_op_matrix_scale_y_clamped_0025F808(u8 *a, f32 *b) {
     sceVu0MulMatrix(a + 0x10, m, a + 0x10);
 }
 
-void ppp_op_matrix_scale_y_clamped_b_0025F878(u8 *a, f32 *b) {
+void ppp_op_matrix_scale_y_clamped_0025F878(u8 *a, f32 *b) {
     f32 m[16];
     f32 v;
     sceVu0UnitMatrix(m);
@@ -4099,7 +4099,7 @@ void ppp_op_world_matrix_scaled_0025F978(u8 *a) {
     }
 }
 
-void ppp_op_screen_matrix_a_0025FA58(u8 *a) {
+void ppp_op_screen_matrix_0025FA58(u8 *a) {
     u8 *g = D_00556610;
     u8 buf[16];
     sceVu0ScaleVector(a + 0x50, a + 0x10, *(f32 *)(g + 0x60));
@@ -4109,7 +4109,7 @@ void ppp_op_screen_matrix_a_0025FA58(u8 *a) {
     sceVu0MulMatrix(a + 0x50, D_00556760, a + 0x50);
 }
 
-void ppp_op_screen_matrix_b_0025FAF0(u8 *a) {
+void ppp_op_screen_matrix_0025FAF0(u8 *a) {
     u8 *g = D_00556610;
     u8 buf[16];
     sceVu0ScaleVector(a + 0x50, a + 0x10, *(f32 *)(g + 0x60));
@@ -4119,7 +4119,7 @@ void ppp_op_screen_matrix_b_0025FAF0(u8 *a) {
     sceVu0MulMatrix(a + 0x50, D_00556760, a + 0x50);
 }
 
-void ppp_op_screen_matrix_c_0025FB88(u8 *a) {
+void ppp_op_screen_matrix_scaled_pos_0025FB88(u8 *a) {
     u8 unused[16];
     u8 *m;
     u8 *s = D_00556610;
@@ -4135,7 +4135,7 @@ void ppp_op_screen_matrix_c_0025FB88(u8 *a) {
     sceVu0MulMatrix(p, D_00556760, p);
 }
 
-void ppp_op_billboard_axes_a_0025FC50(void) {
+void ppp_op_billboard_axes_0025FC50(void) {
     u128 v[3];
     u128 *p;
     u128 *m;
@@ -4161,7 +4161,7 @@ void ppp_op_billboard_axes_a_0025FC50(void) {
     sceVu0MulMatrix(D_005567E0, D_00556760, m);
 }
 
-void ppp_op_billboard_matrix_a_0025FD50(u8 *a) {
+void ppp_op_billboard_matrix_0025FD50(u8 *a) {
     u8 unused[16];
     u8 *s = D_00556610;
     u8 *p = a + 0x50;
@@ -4176,7 +4176,7 @@ void ppp_op_billboard_matrix_a_0025FD50(u8 *a) {
     sceVu0ApplyMatrix(a + 0x80, D_005567A0, a + 0x40);
 }
 
-void ppp_op_billboard_axes_b_0025FDF0(void) {
+void ppp_op_billboard_axes_0025FDF0(void) {
     u128 v[3];
     u128 *p;
     u128 *m;
@@ -4202,7 +4202,7 @@ void ppp_op_billboard_axes_b_0025FDF0(void) {
     sceVu0MulMatrix(D_005567E0, D_00556760, m);
 }
 
-void ppp_op_billboard_matrix_b_0025FEF0(u8 *a) {
+void ppp_op_billboard_matrix_0025FEF0(u8 *a) {
     u8 *s = D_00556610;
     u8 *p = a + 0x50;
     sceVu0ScaleVector(p, a + 0x10, *(f32 *)(s + 0x60));
@@ -4213,7 +4213,7 @@ void ppp_op_billboard_matrix_b_0025FEF0(u8 *a) {
     sceVu0ApplyMatrix(a + 0x80, D_005567A0, a + 0x40);
 }
 
-/* MATCH ppp_op_draw_shape_a_0025FF88 */
+/* MATCH ppp_op_draw_shape_0025FF88 */
 typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; u64 f10; u8 col[4]; s32 f1C; u8 *f20; u8 *f24; u8 *f28; u8 *f2C; f32 *f30; s32 f34; s32 f38; s32 f3C; s32 f40; u8 *f44; u8 pad48[0x28]; } Spr_280E58;
 /* MMI: (x * y) >> 19 per channel, packed back to 4 bytes */
 typedef struct { u8 pad[0x1C]; u8 *tex; } SprEnt_0025FF88;
@@ -4224,7 +4224,7 @@ static inline void ColorMul_0025FF88(void *d, void *x, void *y) {
 extern u8 D_00556860[];
 extern u8 D_00556820[];
 s32 md_draw_zbuf();
-void ppp_op_draw_shape_a_0025FF88(u8 *o, u8 *item, u8 *c) {
+void ppp_op_draw_shape_0025FF88(u8 *o, u8 *item, u8 *c) {
     Spr_280E58 pk;
     u8 *tex;
     if (*(s32 *)(item + 4) != 0xFFFF) {
@@ -4264,7 +4264,7 @@ static inline void ColorMul_002600E0(void *d, void *x, void *y) {
 }
 extern u8 D_00556860[];
 extern u8 D_00556820[];
-void ppp_op_draw_shape_b_002600E0(u8 *o, u8 *item, u8 *c) {
+void ppp_op_draw_shape_flag80_002600E0(u8 *o, u8 *item, u8 *c) {
     Spr_28F628_002600E0 s;
     u8 *tex;
     u8 *p;
@@ -4445,7 +4445,7 @@ void ppp_op_copy_position_from_ptr_002606B8(u8 *a, s32 *b, u8 *c) {
     }
 }
 
-void ppp_op_clear_byte_a1_a_00260750(s32 arg0, void *arg1) {
+void ppp_op_clear_byte_a1_00260750(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 4);
     *(p + arg0 + 0xA1) = 0;
 }
@@ -4476,7 +4476,7 @@ void ppp_op_emit_at_position_timed_00260768(u8 *a, u8 *b, u8 *c) {
     } p19[1]--;
 }
 
-void ppp_op_clear_byte_a1_b_00260850(s32 arg0, void *arg1) {
+void ppp_op_clear_byte_a1_00260850(s32 arg0, void *arg1) {
     u8 *p = *(u8 **)(*(u8 **)((u8 *)arg1 + 0xC) + 0x4) + arg0;
     *(u8 *)(p + 0xA1) = 0;
 }

@@ -1291,13 +1291,13 @@ s32 yi_mem_alloc_align64_0018EB60(s32 p) {
     return mem_alloc_named_00126F68(p, 7, (s32)D_00480180, -1);
 }
 
-s32 yi_mem_call_00127018_0018EB98(s32 p) {
+s32 yi_mem_alloc_dev_only_0018EB98(s32 p) {
     return mem_alloc_if_dev_00127018(p, 7, (s32)D_00480180, -1);
 }
 
 s32 yi_mem_alloc_high_0018EBC8(s32 a) {
     s32 r;
-    mem_set_value_00358D08_00125470(1);
+    mem_set_alloc_fail_allowed_00125470(1);
     r = mem_alloc_named_00126F68(a, 7, (s32)D_00480180, -1);
     return r;
 }
@@ -1306,7 +1306,7 @@ void yi_mem_free_0018EC08(s32 a) {
     mem_free_00127188(a, 7);
 }
 
-s32 yi_mem_call_00127310_0018EC10(s32 a, s32 b) {
+s32 yi_mem_realloc_string_0018EC10(s32 a, s32 b) {
     return mem_realloc_string_00127310(a, b);
 }
 

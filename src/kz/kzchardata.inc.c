@@ -90,7 +90,7 @@ extern u8 D_0048B740[];
 extern u8 D_0048B768[];
 extern u8 D_0048B778[];
 
-s32 kz_chr_create_accessory_effect_00310AE0(s32 *a, s32 b, u32 n, s32 *ids) {
+s32 kz_chr_use_item_00310AE0(s32 *a, s32 b, u32 n, s32 *ids) {
     u8 buf[0x10];
     u32 *e;
     u8 *p;
@@ -333,7 +333,7 @@ void kz_chr_combine_dresses_00311338(s32 *a, s32 b, s32 c) {
     kz_item_destroy_00312658(c);
 }
 
-// MATCH. Needs "kz_chr_calc_battle_reward_003115A0" added to CVT_IN_B_SLOT in tools/fix_cc_asm.py (test: OUTDIR/try_dec23.py, which uses OUTDIR/fix_dec23.py).
+// MATCH. Needs "kz_chr_add_exp_and_level_up_003115A0" added to CVT_IN_B_SLOT in tools/fix_cc_asm.py (test: OUTDIR/try_dec23.py, which uses OUTDIR/fix_dec23.py).
 
 extern u16 D_0046F518[][9];
 extern u8 D_0048B918[];
@@ -342,7 +342,7 @@ extern u8 D_0048B988[];
 void kz_chr_calc_level_difference_00311B28();
 void kz_chr_pick_growth_stat_00311BC8();
 
-s32 kz_chr_calc_battle_reward_003115A0(u8 *a, u8 *b, s32 c, s32 d, s32 *e, u16 **f) {
+s32 kz_chr_add_exp_and_level_up_003115A0(u8 *a, u8 *b, s32 c, s32 d, s32 *e, u16 **f) {
     u16 tmp[9];
     s32 x;
     f32 t = 0.0f;

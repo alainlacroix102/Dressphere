@@ -70,7 +70,7 @@ void fx_draw_sprite_002B2D90(u8 *a, u8 *c) {
     w->x24 = pkt + 0x10;
     w->x48 = env[10];
     w->x50 = env[8];
-    ppp_quad_setup_gs_state_00275FC0(w);
+    ppp_quad_load_vu0_state_00275FC0(w);
     if (ppp_quad_build_billboard_00276210(w, 1)) {
         u8 *e = w->x24;
         *(u8 **)(c + 0x54) = e;
@@ -199,7 +199,7 @@ void fx_draw_particles_002B3020(u8 *s, u8 *ctx) {
             /* the block writes no $3-$7: listed only to reproduce the original register choice (obj index in $8) */
             __asm__ __volatile__("sqc2 $vf16, 0xC0(%0)" : : "r"(s) : "$3", "$4", "$5", "$6", "$7", "memory");
             obj = D_00459A00[e[0x18]];
-            t = chr_get_body_field_30_0011AAD8((u8 *)obj);
+            t = chr_get_body_scale_0011AAD8((u8 *)obj);
             ((void (*)(u8 *, u8 *))ef_chr_get_base_matrix_002AAA08)(s + 0x100, (u8 *)obj);
             ef_chr_get_joint_matrix_002AA938(s + 0x140, obj, (s32)p->f40);
             mat_mul_002BDDB8(s + 0x100, s + 0x100, s + 0x140);
@@ -384,7 +384,7 @@ u8 *fx_cmd_set_image_002B3728(s32 a, u8 *b, u8 *c, u8 *d) {
     return c;
 }
 
-s32 fx_cmd_set_flag80_002B3798(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
+s32 fx_cmd_set_anim_loop_002B3798(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     if (!(*(s16 *)(arg0 + 0x21A) & 0xF000)) arg3[8] |= 0x80;
     return arg2 + 2;
 }
@@ -792,7 +792,7 @@ u8 *fx_cmd_load_float_002B3DD0(s32 arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
     return arg2 + 4;
 }
 
-u8 *fx_cmd_mul_float_by_001193B8_002B3E00(u8 *a, s32 x, u8 *c, u8 *d) {
+u8 *fx_cmd_scale_field_by_chr_scale_y_002B3E00(u8 *a, s32 x, u8 *c, u8 *d) {
     u8 k = c[2];
     u8 *o = *(u8 **)(a + 0x220);
     f32 v = chr_get_scale_y_001193B8(D_00459A00[o[0x18]], o);
@@ -906,7 +906,7 @@ typedef struct {
 } S_func_002B4168;
 
 s16 *fx_cmd_adjust_counter_002B4168(u8 *a, u8 *b, s16 *c, u8 *d) {
-    s32 i = ef_find_slot4_D_0058844C_00294E38((*(u8 **)(b + 0x20) + (*(u16 *)(d + 0x4C) << 8))[0x18]);
+    s32 i = ef_weapon_find_slot_by_chr_00294E38((*(u8 **)(b + 0x20) + (*(u16 *)(d + 0x4C) << 8))[0x18]);
     s32 n;
     if (!(*(u16 *)(a + 0x21A) & 0x1000)) {
         n = ((S_func_002B4168 *)&D_00588440)->x6C[i] + 1;
@@ -919,7 +919,7 @@ s16 *fx_cmd_adjust_counter_002B4168(u8 *a, u8 *b, s16 *c, u8 *d) {
     return c + 1;
 }
 
-u8 *fx_cmd_mul_float_by_002951B0_002B4208(u8 *a, u8 *b, u8 *c, u8 *d) {
+u8 *fx_cmd_scale_field_by_chr_size_b_002B4208(u8 *a, u8 *b, u8 *c, u8 *d) {
     s32 k = c[2];
     f32 x = ef_chr_get_size_b_scaled_002951B0(*(*(u8 **)(b + 0x20) + (*(u16 *)(d + 0x4C) << 8) + 0x18), *(s8 *)(a + 0x21E));
     *(f32 *)(d + k) *= x;
@@ -1140,7 +1140,7 @@ void fx_dbg_draw_lines_bounds_002B4A58(u8 *a0, u8 *a1) {
     u8 *d = *(u8 **)(a1 + 0x54);
     s32 t = *(f32 *)(o + 0x40);
     s32 r;
-    vec3_scale_002BE1C0(c, 10.0f / chr_get_body_field_30_0011AAD8((u8 *)id), o + 0x30);
+    vec3_scale_002BE1C0(c, 10.0f / chr_get_body_scale_0011AAD8((u8 *)id), o + 0x30);
     ((void (*)(u8 *, s32))ef_chr_get_base_matrix_002AAA08)(a0, id);
     ef_chr_get_joint_matrix_002AA938(b, id, t);
     mat_mul_002BDDB8(a0, a0, b);
@@ -1479,7 +1479,7 @@ static inline void Vu0Sub_002B5950(f32 *d, f32 *a) {
 }
 typedef struct { u8 p[0x60]; s32 x60[1]; } F_002B5950;
 void omd_draw_envmap_002D6CF8();
-void fx_draw_model_002D6CF8_002B5950(u8 *a, u8 *b) {
+void fx_draw_model_envmap_002B5950(u8 *a, u8 *b) {
     u8 *o;
     s16 *info;
     u8 *m;
@@ -1557,7 +1557,7 @@ void fx_draw_model_facing_node_002B5AC0(u8 *a, u8 *b) {
     omd_draw_plane_shadow_002D7520(r, e);
 }
 
-void fx_draw_model_002D7EC8_002B5C20(u8 *p, u8 *q) {
+void fx_draw_model_flat_colour_002B5C20(u8 *p, u8 *q) {
     u8 *o = *(u8 **)(p + 0x220);
     u8 *m = p + 0x80;
     u8 *n = p + 0xC0;
@@ -1582,7 +1582,7 @@ void fx_draw_model_002D7EC8_002B5C20(u8 *p, u8 *q) {
     {
         f32 g = h[1];
         if (g != 0.0f) {
-            omd_draw_flat_colour_textured_002D8C20(r, s, g);
+            omd_draw_flat_colour_extruded_002D8C20(r, s, g);
         }
     }
 }
@@ -1971,8 +1971,8 @@ s32 fx_init_draw_param_model_002B65F0(u8 *p0, u8 *a0, u8 *w0, u8 *m0, s32 n) {
     } else {
         h = D_00459A00[((u8 *)m)[0x18]];
     }
-    chr_upload_textures_a_00113A08((u8 *)h, -1);
-    chr_upload_textures_b_00113AD8((u8 *)h, -1);
+    chr_upload_textures_00113A08((u8 *)h, -1);
+    chr_upload_cluts_00113AD8((u8 *)h, -1);
     return (s32)q;
 }
 
@@ -2731,7 +2731,7 @@ void frame_task_timed_002B8050(void) {
         g->x54 = D_00404BC4;
         D_00404BC8 = D_00404BC0 + 0xE0000;
     }
-    ef_debug_draw_status_00293070(0, 0);
+    ef_task_list_run_00293070(0, 0);
     if (g->x58 == 0) {
         D_00404BC4 = g->x54;
     }
@@ -2766,9 +2766,9 @@ void frame_task_timed_002B8130(void) {
         g->x54 = D_00404BC4;
         D_00404BC8 = D_00404BC0 + 0xE0000;
     }
-    cam_copy_matrix_367060_001B9608((s32)D_004051C0);
-    cam_copy_view_matrix_001BA528((s32)D_00405200);
-    ef_debug_draw_status_00293070(0, 1);
+    cam_copy_world_view_matrix_001B9608((s32)D_004051C0);
+    cam_copy_view_screen_matrix_001BA528((s32)D_00405200);
+    ef_task_list_run_00293070(0, 1);
     ef_system_draw_002B1BC0(0);
     g = (G_002B8130 *)D_004559C0;
     if (g->x58 == 0) {
@@ -2787,7 +2787,7 @@ void frame_task_002B8248(void) {
         g->w54 = D_00404BC4;
         D_00404BC8 = D_00404BC0 + 0xE0000;
     }
-    ef_debug_draw_status_00293070(0, 2);
+    ef_task_list_run_00293070(0, 2);
     if (!g->w58) {
         D_00404BC4 = g->w54;
     }
@@ -2853,7 +2853,7 @@ add:
     *(u8 **)(p + 0xBC) = o;
     ((void (*)(u8 *, s32, s32, s32))ppp_mng_init_00258AF0)(o, 0x1000, ((s32 *)*(s32 *)(*(s32 *)(p + 0xD0) + 0x10))[*(u8 *)(p + 0xD4)], 1);
     ((void (*)(u8 *, u8 *, s32, s32, s32))ppp_chara_dlg_set_message_00259F10)(D_005770A0, o, *(u8 *)(p + 0xD4), *(s8 *)(p + 0xD5), D_00459A00[*(u8 *)(p + 0x18)]);
-    ppp_chara_dlg_refresh_thunk_b_0025A0A0(o, *(s32 *)(p + 0xD8));
+    ppp_chara_dlg_set_target_chr_0025A0A0(o, *(s32 *)(p + 0xD8));
 }
 
 s32 pmng_step_object_002B8510(u8 *a0) {
@@ -2967,7 +2967,7 @@ extern u8 D_005771A0[];
 extern s32 D_00577270[];
 void ot_clear_main_002BA0E8(void);
 
-void gs_init_env_packets_002B8848(u8 *a0, s32 a1) {
+void gs_build_env_packets_002B8848(u8 *a0, s32 a1) {
     u64 *s = (u64 *)(a0 + 0x60);
     u64 *p;
     u64 z;
@@ -3033,7 +3033,7 @@ void gs_init_env_packets_002B8848(u8 *a0, s32 a1) {
 }
 
 void gs_init_env_wrapper_002B8A98(u8 *a0, s32 a1) {
-    gs_init_env_packets_002B8848(a0, a1);
+    gs_build_env_packets_002B8848(a0, a1);
 }
 
 void gs_send_env_packet_002B8AA0(void) {
@@ -3598,7 +3598,7 @@ void op_load_system_textures_002E1018(void);
 void op_reload_slot_textures_002E1118(void);
 void list_run_callbacks_per_frame_00258050(u8 *);
 void ot_clear_sub_002BA150(void);
-void ef_draw_fade_overlay_from_resource_002A8058(s32);
+void ef_draw_time_counter_002A8058(s32);
 
 void op_frame_draw_002B9D50(void) {
     s32 start;
@@ -3647,7 +3647,7 @@ void op_frame_draw_002B9D50(void) {
         n = btl_get_pending_timer_00206370();
         {
             s32 one = 1;
-            ef_draw_fade_overlay_from_resource_002A8058(one < n ? n : 0);
+            ef_draw_time_counter_002A8058(one < n ? n : 0);
         }
     }
     *(u16 *)&D_0045A310 = *(volatile u32 *)0x10000000 - start;
@@ -4316,7 +4316,7 @@ void dma_gif_callback_handler_002BAFC8(void) {
     __asm__ volatile("sync\n\tei");
 }
 
-s32 get_buffer_addr_00404BC0_002BB048(void) {
+s32 gs_get_work_buffer_at_90000_002BB048(void) {
     s32 x = D_00404BC0;
     x += 0xF0000;
     return x - 0x60000;

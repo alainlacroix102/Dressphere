@@ -2038,7 +2038,7 @@ s32 geom_intersect_segment_triangle_002BFE68(Vec_002BFE68 *out, Vec_002BFE68 *tr
     return 0;
 }
 
-void reset_002DA488_002DB0A8_002C0098(void) {
+void omd_shatter_run_with_null_002C0098(void) {
     omd_shatter_update_002DA488(0, 0, 0.0f, 0.0f);
     omd_shatter_draw_002DB0A8(0, 0, 0, 0, 0, 0, 0);
 }
@@ -2838,7 +2838,7 @@ typedef struct {
     s32 x34;
 } Obj2C11D8;
 
-s32 omd_draw_parts_002D3750_002C11D8(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g, s32 f) {
+s32 omd_draw_parts_screen_uv_002C11D8(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g, s32 f) {
     Work2C11D8 w;
     u8 *q;
     s32 n;
@@ -2856,7 +2856,7 @@ s32 omd_draw_parts_002D3750_002C11D8(u8 *obj, u8 *p, void *c, void *b, void *a, 
         mat_mul_002BDDB8(w.m2, c, *(void **)(q + 4));
         mat_mul_002BDDB8(w.m1, w.m0, w.m2);
         mat_mul_002BDDB8(w.m2, e, *(void **)(q + 4));
-        ((void (*)(s32, u8 *, s32, f32, s32))md_draw_002D3758_wrapper_002D3750)(*(s32 *)q, p, d, g, f);
+        ((void (*)(s32, u8 *, s32, f32, s32))md_draw_normal_uv_thunk_002D3750)(*(s32 *)q, p, d, g, f);
         q += 0x10;
     }
     ((Obj2C11D8 *)p)->x20 = old20;
@@ -2867,11 +2867,11 @@ s32 omd_draw_parts_002D3750_002C11D8(u8 *obj, u8 *p, void *c, void *b, void *a, 
 /* Alias with a void return: this compiler only tail-calls ("j") from void to void. */
 extern void func_002C11D8_tail(u8 *, u8 *, void *, void *, void *, s32, void *, f32, s32) __asm__("func_002C11D8");
 
-void omd_draw_parts_002D3750_default_002C1318(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g) {
+void omd_draw_parts_screen_uv_default_002C1318(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g) {
     func_002C11D8_tail(obj, p, c, b, a, d, e, g, 0x4000);
 }
 
-void omd_draw_parts_002D3750_wrapper_002C1320(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g, s32 f) {
+void omd_draw_parts_screen_uv_with_param_002C1320(u8 *obj, u8 *p, void *c, void *b, void *a, s32 d, void *e, f32 g, s32 f) {
     func_002C11D8_tail(obj, p, c, b, a, d, e, g, f);
 }
 
@@ -2972,7 +2972,7 @@ s32 omd_draw_parts_lit_002C14C0(u8 *obj, u8 *p, void *c, void *b, void *a, s32 f
     mat_mul_002BDDB8(w.m0, a, b);
     q = obj + 0x10;
     old34 = *(s32 *)(p + 0x34);
-    chr_draw_get_pair_004997F0_001123C0(&x, &y);
+    chr_draw_get_shadow_light_angles_001123C0(&x, &y);
     math_direction_from_angles_001243C0(w.v, (f32)x, (f32)y);
     ((void (*)(u8 *, f32 *, f32, f32, f32, s32))sceVu0DropShadowMatrix)(w.m3, w.v, 0.0f, -10.0f, 0.0f, 0);
     for (n = *(u16 *)(obj + 4); n > 0; n--) {
@@ -2997,7 +2997,7 @@ s32 omd_is_type3_with_flag_002C1658(u8 *p) {
     return r;
 }
 
-u8 omd_set_flag2_002C16B8(u8 *p, s32 f) {
+u8 md_set_header_flag_bit1_002C16B8(u8 *p, s32 f) {
     u8 v = p[7];
     u8 r = v & 2;
     p[7] = f ? (v | 2) : (v & 0xFD);
@@ -6213,7 +6213,7 @@ end:
     return *(s32 *)(w + 0x334);
 }
 
-void call_002D7EC8_zero_002C4698(void) {
+void omd_draw_flat_colour_with_null_002C4698(void) {
     omd_draw_flat_colour_002D7EC8(0, 0);
 }
 

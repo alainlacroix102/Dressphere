@@ -41,14 +41,14 @@ void vec_copy_quadword_00110C48(u128 *d, u128 *s) {
 }
 __asm__(".balign 8");
 
-s32 chr_draw_set_enabled_flag_00499708_00110C58(s32 a) {
+s32 chr_draw_set_textures_enabled_00110C58(s32 a) {
     s32 old = D_00499708;
     D_00499708 = a & 1;
     if (a != old) { if (D_00473A54) func_2042A88();
     } return old;
 }
 
-s32 chr_draw_get_enabled_flag_00499708_00110CA8(void) {
+s32 chr_draw_get_textures_enabled_00110CA8(void) {
     return D_00499708;
 }
 
@@ -73,7 +73,7 @@ void chr_draw_init_circle_table_00110CE8(void) {
     }
 }
 
-void chr_set_field_188_00110D90(u8 * a, f32 fb) {
+void chr_set_shadow_disc_y_00110D90(u8 * a, f32 fb) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -205,19 +205,19 @@ s32 chr_draw_drop_shadow_001110F0(u8 *a, u8 *b, s32 c) {
     return (s32)chr_draw_shadow_disc_packet_00110E50(o, (u8 *)c, dptofp(((s64 (*)(s64, s64))dpmul)(((s64 (*)(s64, double))dpmul)(fptodp(*(f32 *)(a + 0x510)), 1.3), fptodp(t))), *(f32 *)(a + 0x35C) * t, *(f32 *)(a + 0x188));
 }
 
-void chr_draw_set_flag_004997BC_00111220(s32 arg0) {
+void chr_draw_set_debug_draw_00111220(s32 arg0) {
     D_004997BC = arg0 & 1;
 }
 
-s32 chr_draw_get_flag_004997BC_00111230(void) {
+s32 chr_draw_get_debug_draw_00111230(void) {
     return D_004997BC;
 }
 
-void chr_draw_set_flag_004997BD_00111240(s32 arg0) {
+void chr_draw_set_debug_light_cross_00111240(s32 arg0) {
     D_004997BD = arg0 & 1;
 }
 
-s32 chr_draw_get_flag_004997BD_00111250(void) {
+s32 chr_draw_get_debug_light_cross_00111250(void) {
     return D_004997BD;
 }
 
@@ -399,7 +399,7 @@ s32 chr_draw_part_packet_no_anim_00111960(u8 *p, s32 i) {
     D_00354518 = 0;
     q = *(u8 **)(p + 0x1D8) + i * 0x30;
     tex_packet_begin_00120660(0);
-    chr_draw_build_morph_packet_00114FC8(q);
+    chr_draw_build_part_triangle_packet_00114FC8(q);
     r = tex_packet_get_size_count_00120750();
     return r;
 }
@@ -413,7 +413,7 @@ void chr_draw_part_packet_001119B0(s32 a0, s32 i, u8 *c) {
     D_00354518 = D_00499708 ? a->x70C : 0;
     chr_draw_patch_texture_registers_00111650((s32)a);
     tex_packet_begin_00120660((s32)c);
-    chr_draw_build_morph_packet_00114FC8((u8 *)e);
+    chr_draw_build_part_triangle_packet_00114FC8((u8 *)e);
 }
 
 s32 chr_model_get_field_6_if_new_version_00111A30(s32 p) {
@@ -426,7 +426,7 @@ s32 chr_model_get_node_count_00111A58(void *arg0) {
     return *(u16 *)(*(u8 **)((u8 *)arg0 + 0x1DC) + 0xA);
 }
 
-void *chr_draw_get_address_00354520_00111A68(void) {
+void *chr_draw_get_normal_light_matrix_00111A68(void) {
     return &D_00354520;
 }
 
@@ -442,21 +442,21 @@ s32 chr_part_get_header_10_00111AA0(void *arg0) {
     return *(s32 *)(*(u8 **)arg0 + 0x10);
 }
 
-s32 chr_part_get_header_6_00111AB0(void *arg0) {
+s32 chr_part_get_mesh_count_00111AB0(void *arg0) {
     return *(u16 *)(*(u8 **)arg0 + 0x6);
 }
 
-s32 chr_part_get_field_8_00111AC0(void *arg0) {
+s32 chr_part_get_vertex_buffer_00111AC0(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x8);
 }
 
-s32 chr_part_get_field_4_00111AC8(void *arg0) {
+s32 chr_part_get_normal_buffer_00111AC8(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x4);
 }
 
 s32 *chr_draw_add_call_tag_00111AD0(s32 arg0, s32 *p) {
     p[0] = 0x30000008;
-    p[1] = (s32)chr_draw_get_address_004998A0_00115590();
+    p[1] = (s32)chr_draw_get_state_setup_packet_00115590();
     *(s64 *)(p + 2) = 0;
     return p + 4;
 }
@@ -473,11 +473,11 @@ void chr_set_flag_1B0_bit8_00111B10(u8 * a, s32 b) {
     } *(u64 *)((u8 *)a + 0x1B0) = (*(u64 *)((u8 *)a + 0x1B0) & ~((u64)1 << 8)) | ((u64)(b & 1) << 8);
 }
 
-void chr_draw_set_value_004997E8_00111BE8(s32 arg0) {
+void chr_draw_set_texture_anim_enabled_00111BE8(s32 arg0) {
     D_004997E8 = arg0;
 }
 
-s32 chr_draw_get_value_004997E8_00111BF8(void) {
+s32 chr_draw_get_texture_anim_enabled_00111BF8(void) {
     return D_004997E8;
 }
 
@@ -598,7 +598,7 @@ u8 *chr_draw_texture_upload_packets_00111C90(u8 *a, u8 *q) {
     return q;
 }
 
-s32 chr_draw_get_flag_004997E9_00112028(void) {
+s32 chr_draw_get_animated_texture_used_00112028(void) {
     return D_004997E9;
 }
 
@@ -616,7 +616,7 @@ u32 *chr_draw_queue_animated_textures_00112038(u8 *a, u32 *p) {
     v = *(s32 *)(a + 0x70C);
     D_00354518 = v;
     if (v != 0) {
-        chr_set_texture_base_a_00113818(a, 1, 0x3400);
+        chr_set_texture_vram_base_00113818(a, 1, 0x3400);
         D_004997E9 = 1;
         s = *(u8 **)(a + 0x718);
         for (i = 0; i < *(s16 *)(a + 0x71C); i++, s += 0x70) {
@@ -710,75 +710,75 @@ void chr_set_flag_1A8_bit51_00112250(u8 *p, s32 f) {
     *(u64 *)(p + 0x1A8) = (*(u64 *)(p + 0x1A8) & ~((u64)1 << 51)) | ((u64)(f & 1) << 51);
 }
 
-void chr_draw_set_value_00354514_00112288(s32 arg0) {
+void chr_draw_set_secondary_color_scale_enabled_00112288(s32 arg0) {
     D_00354514 = arg0;
 }
 
-s32 chr_draw_get_value_00354514_00112298(void) {
+s32 chr_draw_get_secondary_color_scale_enabled_00112298(void) {
     return D_00354514;
 }
 
 void stub_001122A8(void) {
 }
 
-void chr_draw_set_value_00354515_001122B0(s32 arg0) {
+void chr_draw_set_env_param_update_disabled_001122B0(s32 arg0) {
     D_00354515 = arg0;
 }
 
-s32 chr_draw_get_value_00354515_001122C0(void) {
+s32 chr_draw_get_env_param_update_disabled_001122C0(void) {
     return D_00354515;
 }
 
-void chr_draw_set_value_00354516_001122D0(s32 arg0) {
+void chr_draw_set_env_forced_001122D0(s32 arg0) {
     D_00354516 = arg0;
 }
 
-s32 chr_draw_get_value_00354516_001122E0(void) {
+s32 chr_draw_get_env_forced_001122E0(void) {
     return D_00354516;
 }
 
-void chr_draw_set_value_00354517_001122F0(s32 arg0) {
+void chr_draw_set_env_disabled_001122F0(s32 arg0) {
     D_00354517 = arg0;
 }
 
-s32 chr_draw_get_value_00354517_00112300(void) {
+s32 chr_draw_get_env_disabled_00112300(void) {
     return D_00354517;
 }
 
-s32 chr_draw_get_value_004997EA_00112310(void) {
+s32 chr_draw_get_shadow_type_override_00112310(void) {
     return D_004997EA;
 }
 
-s32 chr_draw_get_value_004997EB_00112320(void) {
+s32 chr_draw_get_shadow_scanmask_00112320(void) {
     return D_004997EB;
 }
 
-void chr_draw_set_value_004997EA_00112330(s32 a) {
+void chr_draw_set_shadow_type_override_00112330(s32 a) {
     D_004997EA = a;
 }
 
-void chr_draw_set_value_004997EB_00112340(s32 a) {
+void chr_draw_set_shadow_scanmask_00112340(s32 a) {
     D_004997EB = a;
 }
 
-void chr_draw_set_color_004997EC_00112350(s32 arg0, s32 arg1, s32 arg2) {
+void chr_draw_set_shadow_color_00112350(s32 arg0, s32 arg1, s32 arg2) {
     D_004997EC = arg0;
     D_004997ED = arg1;
     D_004997EE = arg2;
 }
 
-void chr_draw_get_color_004997EC_00112370(s32 *arg0, s32 *arg1, s32 *arg2) {
+void chr_draw_get_shadow_color_00112370(s32 *arg0, s32 *arg1, s32 *arg2) {
     if (arg0 != 0) *arg0 = *(u8 *)&D_004997EC;
     if (arg1 != 0) *arg1 = *(u8 *)&D_004997ED;
     if (arg2 != 0) *arg2 = *(u8 *)&D_004997EE;
 }
 
-void chr_draw_set_pair_004997F0_001123A8(s32 arg0, s32 arg1) {
+void chr_draw_set_shadow_light_angles_001123A8(s32 arg0, s32 arg1) {
     D_004997F0 = arg0;
     D_004997F4 = arg1;
 }
 
-void chr_draw_get_pair_004997F0_001123C0(s32 *arg0, s32 *arg1) {
+void chr_draw_get_shadow_light_angles_001123C0(s32 *arg0, s32 *arg1) {
     if (arg0 != 0) *arg0 = D_004997F0;
     if (arg1 != 0) *arg1 = D_004997F4;
 }
@@ -794,7 +794,7 @@ s32 chr_get_shadow_angle_00112458(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x704);
 }
 
-void chr_calc_shadow_vector_00112460(u8 *p, f32 *a, f32 *b, f32 *c) {
+void chr_calc_color_scale_00112460(u8 *p, f32 *a, f32 *b, f32 *c) {
     f32 s;
     if (a == 0) { s32 ra;
     GET_RA(ra);
@@ -862,38 +862,38 @@ void chr_draw_model_001126C8(u8 *p) {
         n = *(s8 *)(p + 0x19E);
     }
     chr_draw_patch_texture_registers_00111650((s32)p);
-    chr_draw_set_param_00499858_00115430(*(s32 *)(p + 4));
+    chr_draw_set_current_chr_name_00115430(*(s32 *)(p + 4));
     chr_draw_set_param_00499840_00115440((s32)(*(u64 *)(p + 0x1A8) >> 51) & 1);
-    ((s32 (*)(s32))chr_draw_set_param_00499844_00115450)(chr_draw_get_enabled_flag_00499708_00110CA8());
+    ((s32 (*)(s32))chr_draw_set_texture_enabled_00115450)(chr_draw_get_textures_enabled_00110CA8());
     if ((u32)(n - 2) < 2) {
-        ((s32 (*)(s32))chr_draw_set_param_00499841_00115460)(util_get_byte_00358D8F_00129300());
-        ((s32 (*)(s32))chr_draw_set_param_00499843_001154A0)(*(u8 *)(*(u8 **)(p + 0x1E0) + 0x65));
-        ((s32 (*)(s32, s32, s32))chr_draw_set_color_00499846_00115480)(*(u8 *)&D_004997EC, *(u8 *)&D_004997ED, *(u8 *)&D_004997EE);
-        ((s32 (*)(s32))chr_draw_set_param_00499849_00115470)(D_004997EB);
+        ((s32 (*)(s32))chr_draw_set_projected_shadow_enabled_00115460)(capture_get_line_blend_flag_00129300());
+        ((s32 (*)(s32))chr_draw_set_textured_shadow_001154A0)(*(u8 *)(*(u8 **)(p + 0x1E0) + 0x65));
+        ((s32 (*)(s32, s32, s32))chr_draw_set_shadow_packet_color_00115480)(*(u8 *)&D_004997EC, *(u8 *)&D_004997ED, *(u8 *)&D_004997EE);
+        ((s32 (*)(s32))chr_draw_set_shadow_packet_scanmask_00115470)(D_004997EB);
     } else {
-        ((s32 (*)(s32))chr_draw_set_param_00499841_00115460)(0);
+        ((s32 (*)(s32))chr_draw_set_projected_shadow_enabled_00115460)(0);
     }
-    ((s32 (*)(s32))chr_draw_set_param_00499845_001154B0)(D_00354516);
-    chr_draw_set_param_00499842_001154C0(D_00354517 == 0);
+    ((s32 (*)(s32))chr_draw_set_env_force_all_parts_001154B0)(D_00354516);
+    chr_draw_set_env_enabled_001154C0(D_00354517 == 0);
     if (D_00354515 == 0) {
         f = *(f32 *)(p + 0x380);
         if (f == 0.0f) {
-            chr_draw_set_param_00499845_001154B0(0);
-            chr_draw_set_param_00499842_001154C0(0);
+            chr_draw_set_env_force_all_parts_001154B0(0);
+            chr_draw_set_env_enabled_001154C0(0);
         } else {
-            chr_draw_set_param_0049984C_001154D0(*(f32 *)(*(u8 **)(p + 0x1E0) + 0x58));
-            chr_draw_set_param_00499850_001154E0(*(f32 *)(*(u8 **)(p + 0x1E0) + 0x5C));
+            chr_draw_set_env_param_a_001154D0(*(f32 *)(*(u8 **)(p + 0x1E0) + 0x58));
+            chr_draw_set_env_param_b_001154E0(*(f32 *)(*(u8 **)(p + 0x1E0) + 0x5C));
             q = *(u8 **)(p + 0x1E0);
-            chr_draw_set_color_00499854_001154F0((s32)(q[0x60] * f), (s32)(q[0x61] * f), (s32)(q[0x62] * f), q[0x63]);
+            chr_draw_set_env_color_001154F0((s32)(q[0x60] * f), (s32)(q[0x61] * f), (s32)(q[0x62] * f), q[0x63]);
         }
     }
     light_apply_chr_lights_00108FF8(p);
-    w = light_get_normal_matrix_a_00108C38();
-    chr_calc_shadow_vector_00112460(p, &x, &y, &z);
+    w = light_get_normal_matrix_00108C38();
+    chr_calc_color_scale_00112460(p, &x, &y, &z);
     chr_draw_set_color_scale_00115570(x, y, z);
-    chr_draw_set_matrix_table_0049987C_00115540(*(s32 *)(*(u8 **)(p + 0x1DC) + 0x18));
+    chr_draw_set_color_table_00115540(*(s32 *)(*(u8 **)(p + 0x1DC) + 0x18));
     camera_build_perspective_matrix_00123648(m6, (s32)(*(u64 *)(p + 0x1B0) >> 3) & 1);
-    sceVu0MulMatrix(m5, m6, gfx_get_matrix_004995D0_00108C08());
+    sceVu0MulMatrix(m5, m6, gfx_get_world_view_matrix_00108C08());
     if ((u32)(n - 2) < 2) {
         if (n == 2) {
             f32 z = 0.0f;
@@ -911,7 +911,7 @@ void chr_draw_model_001126C8(u8 *p) {
     for (i = 0; i < *(u16 *)(*(u8 **)(p + 0x1DC) + 6); i++) {
         u8 *e = *(u8 **)(p + 0x1D8) + i * 0x30;
         if (*(s8 *)(e + 0x18) == 0 && *(f32 *)(e + 0x14) != 0.0f) {
-            chr_draw_set_scaled_value_0049988C_00115550(*(f32 *)(e + 0x14) * f);
+            chr_draw_set_part_alpha_00115550(*(f32 *)(e + 0x14) * f);
             sceVu0MulMatrix(m0, p + 0x240, *(u8 **)(p + 0x330) + **(u16 **)e * 0x140 + 0x90);
             sceVu0MulMatrix(D_00354520, w, m0);
             sceVu0MulMatrix(D_003545D0, p + 0x200, *(u8 **)(p + 0x330) + **(u16 **)e * 0x140 + 0x90);
@@ -946,8 +946,8 @@ void chr_draw_init_00112B90(void) {
     dbg_printf_0012A1B8(D_00479B90, v);
     EnableDmac(1);
     EnableIntc(7);
-    chr_draw_set_enabled_flag_00499708_00110C58(1);
-    chr_set_flag_004996B0_0010A200(0);
+    chr_draw_set_textures_enabled_00110C58(1);
+    chr_set_force_normal_update_0010A200(0);
     chr_draw_init_circle_table_00110CE8();
 }
 
@@ -955,7 +955,7 @@ s32 chr_compare_depth_00112BE8(u8 **arg0, u8 **arg1) {
     return *(s32 *)(*arg0 + 0x700) - *(s32 *)(*arg1 + 0x700);
 }
 
-void chr_draw_set_value_004997F8_00112C00(s32 arg0) {
+void chr_draw_set_pass_filter_00112C00(s32 arg0) {
     D_004997F8 = arg0;
 }
 
@@ -1083,9 +1083,9 @@ void chr_draw_all_00112F18(void) {
 
     u8 *d = D_00499710;
     u8 **tbl;
-    s = gfx_get_matrix_00499590_00108C18();
+    s = gfx_get_view_screen_matrix_00108C18();
     start = 0;
-    sceVu0MulMatrix(d, s, gfx_get_matrix_004995D0_00108C08());
+    sceVu0MulMatrix(d, s, gfx_get_world_view_matrix_00108C08());
     D_004997E9 = 0;
     count = 0;
     for (p = D_003514DC; p != D_003514DC + D_003514E0 * 0x860; p += 0x860) {
@@ -1104,7 +1104,7 @@ void chr_draw_all_00112F18(void) {
             if (*(s8 *)(p + 2) && !*(s8 *)(p + 0x19B) && !((s32)(*(u64 *)(p + 0x1A8) >> 44) & 1)
                 && *(f32 *)(p + 0x35C) != 0.0f && !((s32)(((F_00112F18 *)(p + 0x1B0))->d >> 5) & 1)) {
                 *(u64 *)(p + 0x1A8) |= 0x100000000000;
-                chr_update_if_needed_flags_0010A8C8(p, 0);
+                chr_skin_vertices_and_normals_0010A8C8(p, 0);
                 chr_physics_update_0010FA48(p);
                 chr_apply_point_lights_001142E8(p);
                 if (!(((F_00112F18 *)(p + 0x1B0))->w & 1)) {
@@ -1113,7 +1113,7 @@ void chr_draw_all_00112F18(void) {
                 }
             }
         }
-        ((s32 (*)(s32, s32))chr_set_entry_00499690_0010A060)(3, *(volatile s32 *)0x10000000 - start);
+        ((s32 (*)(s32, s32))chr_set_timing_0010A060)(3, *(volatile s32 *)0x10000000 - start);
         for (p = D_003514DC; p != D_003514DC + D_003514E0 * 0x860; p += 0x860) {
             if (*(s8 *)(p + 2) && !*(s8 *)(p + 0x19B)) {
                 chr_draw_debug_locator_00112B00(p);
@@ -1157,10 +1157,10 @@ D_004997C8 = D_004997C0 = 0x3C00;
                 chr_draw_set_param_00499874_001163C0(0);
                 ((void (*)(u8 *, s32))chr_draw_model_001126C8)(p, z);
             }
-            if (!chr_draw_get_bit14_of_1839D8_00115518()) chr_draw_shadows_00112C18(1);
+            if (!chr_draw_is_shadow_disabled_by_map_00115518()) chr_draw_shadows_00112C18(1);
         }
     }
-    chr_set_entry_00499690_0010A060(4, *(volatile s32 *)0x10000000 - start);
+    chr_set_timing_0010A060(4, *(volatile s32 *)0x10000000 - start);
 }
 
 extern u8 D_00479BB8[];
@@ -1268,36 +1268,36 @@ s32 tex_upload_list_001135F0(u8 *a, s32 n) {
     ((s32 (*)(s32, s32, s32))sceDmaSync)(D_003514CC, 0, 0);
 }
 
-u16 chr_get_texture_offset_a_00113758(u8 *arg0, s32 arg1) {
+u16 chr_get_texture_vram_address_00113758(u8 *arg0, s32 arg1) {
     u8 *b = *(u8 **)(arg0 + 0x718);
     if (*(s16 *)(arg0 + 0x71C) < arg1) return 0;
     return *(u16 *)(arg1 * 0x70 + b + 0x6A);
 }
 
-u16 chr_get_texture_offset_b_00113788(u8 *arg0, s32 arg1) {
+u16 chr_get_clut_vram_address_00113788(u8 *arg0, s32 arg1) {
     u8 *b = *(u8 **)(arg0 + 0x710);
     if (*(s16 *)(arg0 + 0x714) < arg1) return 0;
     return *(u16 *)(arg1 * 0x70 + b + 0x6A);
 }
 
-s32 chr_get_texture_data_a_001137B8(u8 *arg0, s32 arg1) {
+s32 chr_get_texture_data_001137B8(u8 *arg0, s32 arg1) {
     u8 *b = *(u8 **)(arg0 + 0x718);
     if (*(s16 *)(arg0 + 0x71C) < arg1) return 0;
     return *(s32 *)(arg1 * 0x70 + b + 0x60);
 }
 
-s32 chr_get_texture_data_b_001137E8(u8 *arg0, s32 arg1) {
+s32 chr_get_clut_data_001137E8(u8 *arg0, s32 arg1) {
     u8 *b = *(u8 **)(arg0 + 0x710);
     if (*(s16 *)(arg0 + 0x714) < arg1) return 0;
     return *(s32 *)(arg1 * 0x70 + b + 0x60);
 }
 
-s32 chr_set_texture_base_a_00113818(u8 *arg0, s32 arg1, s32 arg2) {
+s32 chr_set_texture_vram_base_00113818(u8 *arg0, s32 arg1, s32 arg2) {
     s32 r = tex_set_base_00113510(*(s32 *)(arg0 + 0x718), *(s16 *)(arg0 + 0x71C), arg2, arg1);
     return r;
 }
 
-s32 chr_set_texture_base_b_00113840(u8 *arg0, s32 arg1, s32 arg2) {
+s32 chr_set_clut_vram_base_00113840(u8 *arg0, s32 arg1, s32 arg2) {
     s32 r = tex_set_base_00113510(*(s32 *)(arg0 + 0x710), *(s16 *)(arg0 + 0x714), arg2, arg1);
     return r;
 }
@@ -1322,7 +1322,7 @@ void chr_draw_prepare_texture_list_00113868(u8 *a) {
         dbg_assert_printf_0012A130(1, D_00479A68, D_00479A30, 0x54B, 0, ra);
     }
     if (*(s32 *)(a + 0x728) != 0 && D_004997E8 != 0) {
-        p = (u64 *)tex_anim_build_packet_0016DD30(*(s32 *)(a + 0x72C), buf, chr_get_texture_data_a_001137B8(a, 0));
+        p = (u64 *)tex_anim_build_packet_0016DD30(*(s32 *)(a + 0x72C), buf, chr_get_texture_data_001137B8(a, 0));
         if ((u8 *)p != buf) {
             if ((s32)p >= (s32)(buf + 0xA00)) {
                 s32 ra;
@@ -1341,7 +1341,7 @@ void chr_draw_prepare_texture_list_00113868(u8 *a) {
     }
 }
 
-void chr_upload_textures_a_00113A08(u8 *a, s32 b) {
+void chr_upload_textures_00113A08(u8 *a, s32 b) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1354,7 +1354,7 @@ void chr_upload_textures_a_00113A08(u8 *a, s32 b) {
     ((void (*)(u8 *))chr_draw_prepare_texture_list_00113868)(a);
 }
 
-void chr_upload_textures_b_00113AD8(u8 *a, s32 b) {
+void chr_upload_cluts_00113AD8(u8 *a, s32 b) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1491,29 +1491,29 @@ s32 light_point_get_enabled_00114048(s32 arg0) {
     return *(s8 *)(arg0 * 0x30 + *(s32 *)D_004997FC + 0x28);
 }
 
-void light_point_set_field_20_00114080(s32 arg0, f32 arg1) {
+void light_point_set_radius_00114080(s32 arg0, f32 arg1) {
     if (arg0 <= D_00499800) *(f32 *)(arg0 * 0x30 + *(s32 *)D_004997FC + 0x20) = arg1;
 }
 
-f32 light_point_get_field_20_001140B8(s32 i) {
+f32 light_point_get_radius_001140B8(s32 i) {
     if (D_00499800 < i) return 0.0f;
     return *(f32 *)(*(u8 **)D_004997FC + i * 0x30 + 0x20);
 }
 
-void light_point_set_field_24_001140F8(s32 arg0, f32 arg1) {
+void light_point_set_falloff_power_001140F8(s32 arg0, f32 arg1) {
     if (arg0 <= D_00499800) *(f32 *)(arg0 * 0x30 + *(s32 *)D_004997FC + 0x24) = arg1;
 }
 
-f32 light_point_get_field_24_00114130(s32 i) {
+f32 light_point_get_falloff_power_00114130(s32 i) {
     if (D_00499800 < i) return 0.0f;
     return *(f32 *)(*(u8 **)D_004997FC + i * 0x30 + 0x24);
 }
 
-void light_point_set_field_29_00114170(s32 arg0, s32 arg1) {
+void light_point_set_slot_00114170(s32 arg0, s32 arg1) {
     if (arg0 <= D_00499800) *(u8 *)(arg0 * 0x30 + *(s32 *)D_004997FC + 0x29) = arg1;
 }
 
-s32 light_point_get_field_29_001141A8(s32 arg0) {
+s32 light_point_get_slot_001141A8(s32 arg0) {
     if (D_00499800 < arg0) return 0;
     return *(s8 *)(arg0 * 0x30 + *(s32 *)D_004997FC + 0x29);
 }
@@ -1521,9 +1521,9 @@ s32 light_point_get_field_29_001141A8(s32 arg0) {
 void light_point_setup_001141E0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, f32 x, f32 y, f32 z, f32 w) {
     if (a0 <= D_00499800) { light_point_set_position_00113E50(a0, 7, x, y, z);
     light_point_set_color_00113EA0(a0, a1, a2, a3);
-    light_point_set_field_20_00114080(a0, w);
-    light_point_set_field_29_00114170(a0, a4);
-    light_point_set_field_24_001140F8(a0, 2.0f);
+    light_point_set_radius_00114080(a0, w);
+    light_point_set_slot_00114170(a0, a4);
+    light_point_set_falloff_power_001140F8(a0, 2.0f);
     light_point_set_enabled_00114010(a0, 1);
     };
 }
@@ -1827,7 +1827,7 @@ static inline void decodeVtx(u16 *d, u16 *p) {
     d[3] = p[3];
 }
 
-void chr_draw_build_morph_packet_00114FC8(u8 *q) {
+void chr_draw_build_part_triangle_packet_00114FC8(u8 *q) {
     u8 cur[3];
     u16 v3[3][4];
     u8 *h = *(u8 **)q;
@@ -1849,20 +1849,20 @@ void chr_draw_build_morph_packet_00114FC8(u8 *q) {
         if (cur[1] != s[1]) {
             cur[1] = s[1];
             last = -1;
-            tex_set_packet_param_0049A38C_001200B0(s[1]);
+            tex_packet_set_color_index_001200B0(s[1]);
         }
         if (cur[2] != s[2]) {
             cur[2] = s[2];
             last = -1;
-            tex_set_packet_param_0049A388_001200A0(s[2]);
+            tex_packet_set_texture_index_001200A0(s[2]);
         }
         if (cur[0] != s[0]) {
             cur[0] = s[0];
-            tex_set_packet_param_0049A394_001200D0(s[0]);
+            tex_packet_set_mesh_flags_001200D0(s[0]);
             blend = (s[0] >> 2) & 1;
         }
         if (last != blend) {
-            tex_set_packet_param_0049A390_001200C0(blend);
+            tex_packet_set_blend_001200C0(blend);
             do { last = blend; } while (0);
         }
         j = 0;
@@ -1899,7 +1899,7 @@ void chr_draw_build_morph_packet_00114FC8(u8 *q) {
     tex_packet_add_terminator_001200E0();
 }
 
-void chr_draw_set_param_00499858_00115430(s32 arg0) {
+void chr_draw_set_current_chr_name_00115430(s32 arg0) {
     D_00499858 = arg0;
 }
 
@@ -1907,60 +1907,60 @@ void chr_draw_set_param_00499840_00115440(s32 arg0) {
     D_00499840 = arg0;
 }
 
-void chr_draw_set_param_00499844_00115450(s32 arg0) {
+void chr_draw_set_texture_enabled_00115450(s32 arg0) {
     D_00499844 = arg0;
 }
 
-void chr_draw_set_param_00499841_00115460(s32 arg0) {
+void chr_draw_set_projected_shadow_enabled_00115460(s32 arg0) {
     D_00499841 = arg0;
 }
 
-void chr_draw_set_param_00499849_00115470(s32 arg0) {
+void chr_draw_set_shadow_packet_scanmask_00115470(s32 arg0) {
     D_00499849 = arg0;
 }
 
-void chr_draw_set_color_00499846_00115480(s32 arg0, s32 arg1, s32 arg2) {
+void chr_draw_set_shadow_packet_color_00115480(s32 arg0, s32 arg1, s32 arg2) {
     D_00499846 = arg0;
     D_00499847 = arg1;
     D_00499848 = arg2;
 }
 
-void chr_draw_set_param_00499843_001154A0(s32 arg0) {
+void chr_draw_set_textured_shadow_001154A0(s32 arg0) {
     D_00499843 = arg0;
 }
 
-void chr_draw_set_param_00499845_001154B0(s32 arg0) {
+void chr_draw_set_env_force_all_parts_001154B0(s32 arg0) {
     D_00499845 = arg0;
 }
 
-void chr_draw_set_param_00499842_001154C0(s32 arg0) {
+void chr_draw_set_env_enabled_001154C0(s32 arg0) {
     D_00499842 = arg0;
 }
 
-void chr_draw_set_param_0049984C_001154D0(f32 arg0) {
+void chr_draw_set_env_param_a_001154D0(f32 arg0) {
     D_0049984C = arg0;
 }
 
-void chr_draw_set_param_00499850_001154E0(f32 arg0) {
+void chr_draw_set_env_param_b_001154E0(f32 arg0) {
     D_00499850 = arg0;
 }
 
-void chr_draw_set_color_00499854_001154F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void chr_draw_set_env_color_001154F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_00499854 = arg0;
     D_00499855 = arg1;
     D_00499856 = arg2;
     D_00499857 = arg3;
 }
 
-s32 chr_draw_get_bit14_of_1839D8_00115518(void) {
+s32 chr_draw_is_shadow_disabled_by_map_00115518(void) {
     return (map_get_flags_001839D8() >> 14) & 1;
 }
 
-void chr_draw_set_matrix_table_0049987C_00115540(s32 arg0) {
+void chr_draw_set_color_table_00115540(s32 arg0) {
     D_0049987C = arg0;
 }
 
-void chr_draw_set_scaled_value_0049988C_00115550(f32 x) {
+void chr_draw_set_part_alpha_00115550(f32 x) {
     D_0049988C = x * 128.0f;
 }
 
@@ -1970,11 +1970,11 @@ void chr_draw_set_color_scale_00115570(f32 arg0, f32 arg1, f32 arg2) {
     D_00499888 = arg2;
 }
 
-void *chr_draw_get_address_004998A0_00115590(void) {
+void *chr_draw_get_state_setup_packet_00115590(void) {
     return &D_004998A0;
 }
 
-void chr_draw_toggle_flag_00354584_001155A0(void) {
+void chr_draw_toggle_texture_filter_001155A0(void) {
     D_00354584 = (D_00354584 + 1) & 1;
 }
 
@@ -1989,7 +1989,7 @@ static inline void unpack_001155B8(Qw_001155B8 *p, u32 code) {
     p->w[3] = code;
 }
 
-Qw_001155B8 *chr_draw_build_setup_packet_a_001155B8(Qw_001155B8 *p) {
+Qw_001155B8 *chr_draw_build_vu_setup_packet_001155B8(Qw_001155B8 *p) {
     Tag_001155B8 tag[2];
     f32 x, y, z;
     u8 *r;
@@ -2087,7 +2087,7 @@ Qw_001155B8 *chr_draw_build_setup_packet_a_001155B8(Qw_001155B8 *p) {
 
 typedef union { u64 d[2]; u32 w[4]; u128 q; } Qw_00115978;
 
-Qw_00115978 *chr_draw_build_setup_packet_b_00115978(Qw_00115978 *p) {
+Qw_00115978 *chr_draw_build_gs_state_packet_00115978(Qw_00115978 *p) {
     p->q = 0;
     p->w[3] = 0x51000007;
     p++;
@@ -2123,9 +2123,9 @@ extern u8 D_00490580[];
 typedef s32 u_long128_115A40 __attribute__((mode(TI)));
 
 void chr_draw_build_setup_packets_00115A40(u8 *p) {
-    ((void (*)(u8 *))chr_draw_build_setup_packet_b_00115978)(D_004998A0);
+    ((void (*)(u8 *))chr_draw_build_gs_state_packet_00115978)(D_004998A0);
     *(u_long128_115A40 *)p = *(u_long128_115A40 *)D_00490580;
-    ((void (*)(u8 *))chr_draw_build_setup_packet_a_001155B8)(p + 0x10);
+    ((void (*)(u8 *))chr_draw_build_vu_setup_packet_001155B8)(p + 0x10);
 }
 
 u8 *pkt_add_end_tags_00115A88(u8 *p) {
@@ -2306,7 +2306,7 @@ static inline void setcol_00115E48(Rgba_00115E48 *c, s32 r, s32 g, s32 b, s32 a)
     c->a = a;
 }
 
-void chr_draw_add_env_gs_packet_00115E48(u8 *arg0) {
+void chr_draw_add_shadow_gs_packet_00115E48(u8 *arg0) {
     GifTag_0031D7E0 tag0 __attribute__((aligned(16)));
     GifTag_0031D7E0 tag1 __attribute__((aligned(16)));
     GifTag_0031D7E0 tag[2] __attribute__((aligned(16)));
@@ -2448,9 +2448,9 @@ extern u8 D_00354650[];
 extern u8 D_00354610[];
 typedef struct T_001163D0 { s8 vu; s8 kind; s8 fx; } T_001163D0;
 extern const T_001163D0 D_00479F08[];
-void chr_draw_add_env_gs_packet_00115E48();
-u8 *vu0_skin_transform_a_0012FA58(u8 *, u8 *);
-u8 *vu0_skin_transform_b_0012FB5C(u8 *, u8 *, s32);
+void chr_draw_add_shadow_gs_packet_00115E48();
+u8 *vu0_skin_gather_vertices_grouped_0012FA58(u8 *, u8 *);
+u8 *vu0_skin_gather_vertices_triples_0012FB5C(u8 *, u8 *, s32);
 
 static inline Qw_001163D0 *mscal_001163D0(Qw_001163D0 *p, u32 a, u32 b, u32 c, u32 addr) {
     p->w[0] = a;
@@ -2524,7 +2524,7 @@ u8 *chr_draw_build_model_packets_001163D0(u8 *a) {
     p[20].q = ((Qw_001163D0 *)D_00354520)[0].q;
     p[21].q = ((Qw_001163D0 *)D_00354520)[1].q;
     p[22].q = ((Qw_001163D0 *)D_00354520)[2].q;
-    if (D_00499841) ((void (*)(u8 *))chr_draw_add_env_gs_packet_00115E48)((u8 *)p);
+    if (D_00499841) ((void (*)(u8 *))chr_draw_add_shadow_gs_packet_00115E48)((u8 *)p);
     if (D_00499842) chr_draw_calc_env_matrix_001161F8((u8 *)p);
     p += 0x23;
     p->w[0] = 0x14000002;
@@ -2601,7 +2601,7 @@ u8 *chr_draw_build_model_packets_001163D0(u8 *a) {
                 p++;
                 data += data[0] << 4;
                 while (*(volatile u32 *)0x1000D400 & 0x100) waits++;
-                p = (Qw_001163D0 *)vu0_skin_transform_a_0012FA58((u8 *)p, (u8 *)t);
+                p = (Qw_001163D0 *)vu0_skin_gather_vertices_grouped_0012FA58((u8 *)p, (u8 *)t);
                 p = (Qw_001163D0 *)pkt_flush_scratch_buffer_00114798((s32)p);
                 first = kind;
             }
@@ -2616,7 +2616,7 @@ u8 *chr_draw_build_model_packets_001163D0(u8 *a) {
             first = kind;
             *(GT_001163D0 *)p = D_00499860;
             ((GT_001163D0 *)p)->t.nloop = e->n;
-            p = (Qw_001163D0 *)vu0_skin_transform_b_0012FB5C((u8 *)(p + 1), src, e->n);
+            p = (Qw_001163D0 *)vu0_skin_gather_vertices_triples_0012FB5C((u8 *)(p + 1), src, e->n);
             p->d[0] = 0x17000000;
             p->d[1] = 0;
             p = (Qw_001163D0 *)pkt_flush_scratch_buffer_00114798((s32)(p + 1));

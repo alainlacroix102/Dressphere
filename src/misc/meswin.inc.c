@@ -202,7 +202,7 @@ void meswin_reset_all_00217580(void) {
     dbg_reset_print_buffer_002205B8();
 }
 
-void meswin_call_235ED8_002175D0(void) {
+void meswin_rebuild_member_order_002175D0(void) {
     menu_build_member_order_00235ED8();
 }
 
@@ -728,8 +728,8 @@ s32 meswin_get_actor_screen_pos_00218750(s32 a0, s32 *a1, s32 *a2) {
     h = atel_chr_get_model_00148818(atel_get_actor_00148118(a0));
     if (chr_check_handle_00104E20(h) == -1) return 0;
     chr_get_locator_position_0010B548(h, 1, (s32)buf);
-    cam_copy_view_matrix_001BA528((s32)m50);
-    cam_copy_matrix_367060_001B9608((s32)m90);
+    cam_copy_view_screen_matrix_001BA528((s32)m50);
+    cam_copy_world_view_matrix_001B9608((s32)m90);
     sceVu0UnitMatrix(m10);
     sceVu0MulMatrix(mD0, m90, m10);
     sceVu0MulMatrix(m110, m50, mD0);
@@ -904,7 +904,7 @@ s32 sys_get_language_group_00218E50(void) {
     return D_0053B858;
 }
 
-s32 sys_get_region_flag_5c_00218E60(void) {
+s32 sys_get_zero_language_flag_00218E60(void) {
     return D_0053B85C;
 }
 
@@ -912,7 +912,7 @@ s32 sys_get_video_mode_flag_00218E70(void) {
     return D_0053B860;
 }
 
-s32 sys_get_language_flag_64_00218E80(void) {
+s32 sys_is_language_2_to_6_00218E80(void) {
     return D_0053B864;
 }
 
@@ -1012,11 +1012,11 @@ void sys_request_mode_37baa4_002190B8(s32 a) {
     D_0037BAB4 = 0;
 }
 
-s32 sys_get_value_37baac_00219120(void) {
+s32 sys_get_mode_request_done_00219120(void) {
     return D_0037BAAC;
 }
 
-s32 sys_get_value_37baac_b_00219130(void) {
+s32 sys_get_mode_request_done_b_00219130(void) {
     return D_0037BAAC;
 }
 
@@ -1025,7 +1025,7 @@ s32 sys_get_value_37bab0_00219140(void) {
 }
 
 s32 sys_get_sector_count_code_00219150(void) {
-    s32 v = sys_get_region_flag_5c_00218E60();
+    s32 v = sys_get_zero_language_flag_00218E60();
     if (v == 1 && config_get_bit15_001CF6E8() == v) return 4;
     return 0x12;
 }
@@ -1251,7 +1251,7 @@ void meswin_upload_font_textures_00219988(void) {
     u8 *e = D_00520260 + meswin_get_font_bank_index_00217630() * 16;
     gs_upload_image_at_origin_00219730(*(s32 *)e, 0x3C00, 0x14, 0, 0, *(s16 *)(e + 0xC), *(s16 *)(e + 0xE));
     if (btl_is_active_001BE388()) { if (btl_get_fe4_if_loaded_001BEF48()) gs_upload_image_at_origin_00219730(*(s32 *)(D_00520260 + 0x20), 0x3D00, 0x14, 0, 0, *(s16 *)(D_00520260 + 0x2C), *(s16 *)(D_00520260 + 0x2E));
-    } else { if (cam_get_value_4B3124_0015C0A0()) gs_upload_image_at_origin_00219730(*(s32 *)(D_00520260 + 0x10), 0x3D00, 0x14, 0, 0, *(s16 *)(D_00520260 + 0x1C), *(s16 *)(D_00520260 + 0x1E));
+    } else { if (atel_get_event_resource_ptr_0015C0A0()) gs_upload_image_at_origin_00219730(*(s32 *)(D_00520260 + 0x10), 0x3D00, 0x14, 0, 0, *(s16 *)(D_00520260 + 0x1C), *(s16 *)(D_00520260 + 0x1E));
     } gs_upload_image_at_origin_00219730(D_005202B4, 0x3D40, 0x13, 0, 0, 0x100, 0xC0);
     gs_upload_image_at_origin_00219730(D_005202CC, 0x3E00, 0x13, 0, 0, 0x100, 0x100);
     gs_upload_image_at_origin_00219730(D_005202D0, 0x3F00, 0x13, 0, 0, 0x100, 0x100);
@@ -1291,13 +1291,13 @@ void meswin_upload_screen_textures_00219D60(void) {
     s32 *b;
     gs_upload_image_at_origin_00219730(D_005202D4, 0x3700, 0x14, 0, 0, 0x100, 0x100);
     gs_upload_image_at_origin_00219730(D_005202D8, 0x3800, 0x14, 0, 0, 0x180, 0x180);
-    if (sys_test_flags_D540CE4_0023A030(1) != 0) { for (i = 0;
+    if (loading_test_loaded_flags_0023A030(1) != 0) { for (i = 0;
     i < 9;
     i++) { a = oef_get_data_002BCFF8(0x1B34000, 2, i);
     b = oef_get_data_002BCFF8(0x1B34000, 3, i);
     op_oef2_texture_load(a, 1);
     op_oef2_clut_load(b, 1);
-    } } if (sys_test_flags_D540CE4_0023A030(8) != 0) { for (i = 0;
+    } } if (loading_test_loaded_flags_0023A030(8) != 0) { for (i = 0;
     i < 2;
     i++) { a = oef_get_data_002BCFF8(0x1BC4000, 2, i);
     b = oef_get_data_002BCFF8(0x1BC4000, 3, i);
@@ -1486,7 +1486,7 @@ void movie_term_window_system_0021A668(void) {
     D_0037BB3C = 0;
 }
 
-void movie_clear_flag_37bb44_0021A698(void) {
+void meswin_clear_atb_debug_print_flag_0021A698(void) {
     D_0037BB44 = 0;
 }
 
@@ -1540,7 +1540,7 @@ s32 meswin_format_number_0021A6B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     case 4:
         min = timer_get_12c_00159648() / 60;
         sec = timer_get_12c_00159648() % 60;
-        frac = timer_get_seconds_00159668();
+        frac = timer_get_centiseconds_00159668();
         goto time;
     case 8: {
         u8 *e = D_0053B750[val];
@@ -1607,12 +1607,12 @@ s32 meswin_format_number_mode2_0021AAB8(s32 arg0, s32 arg1) {
     return r;
 }
 
-s32 meswin_format_time_type4_0021AAE0(s32 arg0, s32 arg1) {
+s32 meswin_format_work_timer_0021AAE0(s32 arg0, s32 arg1) {
     s32 r = meswin_format_number_0021A6B0(0, arg1, arg0, 0, 0x10004);
     return r;
 }
 
-s32 meswin_format_time_type8_0021AB10(s32 arg0, s32 arg1, s32 arg2) {
+s32 meswin_format_param_time_0021AB10(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = meswin_format_number_0021A6B0(arg0, arg2, arg1, 0, 0x10008);
     return r;
 }
@@ -1894,7 +1894,7 @@ s32 meswin_measure_string_flags_0021B410(s32 a, s32 b, s32 c, s32 d, s32 e) {
     return r;
 }
 
-s32 meswin_measure_string_b_0021B450(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 meswin_measure_string_in_window_0021B450(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 r = meswin_measure_text_0021B500(arg0, arg1, arg2, arg3, 0, 0, 0);
     return r;
 }
@@ -2098,7 +2098,7 @@ void meswin_load_message_tables_0021BC98(void) {
             ((s32 *)D_00520248[0])[i] = 0;
         }
     }
-    if (sys_get_region_flag_5c_00218E60() == 1) {
+    if (sys_get_zero_language_flag_00218E60() == 1) {
         D_00520250 = (s32 *)meswin_load_file_alloc_00219F90(4, 2);
         D_00520248[1] = (u8 *)D_00520250;
         for (i = 0; i < 16; i++) {
@@ -2113,13 +2113,13 @@ void meswin_load_message_tables_0021BC98(void) {
 
 s32 meswin_get_string_by_1ce6b8_0021BD90(s32 arg0) {
     s32 b[4];
-    u16 *p = (u16 *)btl_get_data_c11c_001CE6B8(arg0, b);
+    u16 *p = (u16 *)btl_get_item_data_001CE6B8(arg0, b);
     return b[0] + *p;
 }
 
 s32 meswin_get_string_by_1ce858_0021BDB8(s32 arg0) {
     s32 b[4];
-    u16 *p = (u16 *)btl_get_data_c13c_001CE858(arg0, b);
+    u16 *p = (u16 *)btl_get_accessory_data_001CE858(arg0, b);
     return b[0] + *p;
 }
 
@@ -2136,7 +2136,7 @@ s32 meswin_get_string_by_1ce7d8_0021BE00(s32 arg0) {
 
 s32 meswin_get_string_by_1ce830_0021BE30(s32 arg0) {
     s32 b[4];
-    u16 *p = (u16 *)btl_get_data_c138_001CE830(arg0, b);
+    u16 *p = (u16 *)btl_get_plate_data_001CE830(arg0, b);
     return b[0] + *p;
 }
 
@@ -2153,7 +2153,7 @@ s32 meswin_get_string_by_command_0021BE78(s32 arg0) {
 
 s32 meswin_get_string_by_1ce6e0_0021BEA0(s32 arg0) {
     s32 b[4];
-    u16 *p = (u16 *)btl_get_data_c120_001CE6E0(arg0, b);
+    u16 *p = (u16 *)btl_get_auto_ability_data_001CE6E0(arg0, b);
     return b[0] + *p;
 }
 
@@ -2180,9 +2180,9 @@ s32 meswin_resolve_substitution_0021BEC8(s32 a, u8 *p0) {
         if (c.b >= 0x50) {
             if ((u8)(c.b + 0x20) < 0x10) {
                 if (c.b < 0xE4) {
-                    ((s32 (*)(s32, u8 *))meswin_format_time_type4_0021AAE0)(c.b - 0xE0, D_005201A0);
+                    ((s32 (*)(s32, u8 *))meswin_format_work_timer_0021AAE0)(c.b - 0xE0, D_005201A0);
                 } else {
-                    ((s32 (*)(s32, s32, u8 *))meswin_format_time_type8_0021AB10)(a, p0[1] - 0xE4, D_005201A0);
+                    ((s32 (*)(s32, s32, u8 *))meswin_format_param_time_0021AB10)(a, p0[1] - 0xE4, D_005201A0);
                 }
                 r = (s32)D_005201A0;
             } else {
@@ -2241,12 +2241,12 @@ s32 meswin_resolve_substitution_0021BEC8(s32 a, u8 *p0) {
         r = btl_get_player_base_record_001D0160(v);
         break;
     case 0x16: {
-        u16 *q = (u16 *)btl_get_data_c11c_001CE6B8(v, b);
+        u16 *q = (u16 *)btl_get_item_data_001CE6B8(v, b);
         r = b[0] + *q;
         break;
     }
     case 0x17: {
-        u16 *q = (u16 *)btl_get_data_c13c_001CE858(v, b);
+        u16 *q = (u16 *)btl_get_accessory_data_001CE858(v, b);
         r = b[0] + *q;
         break;
     }
@@ -2689,7 +2689,7 @@ void meswin_set_message_0021D330(s32 a, s32 x, s32 y) {
     s32 r;
     u8 *p;
 
-    r = sys_get_region_flag_5c_00218E60();
+    r = sys_get_zero_language_flag_00218E60();
     if (r == 1) {
         if (config_get_bit15_001CF6E8() == r) {
             if (D_0037BB34 == 1) y = x;
@@ -2700,7 +2700,7 @@ void meswin_set_message_0021D330(s32 a, s32 x, s32 y) {
     *(s32 *)(p + 0xD0) = y;
     *(s32 *)(p + 0xBC) = x;
     *(s32 *)(p + 0xD4) = y;
-    r = sys_get_region_flag_5c_00218E60();
+    r = sys_get_zero_language_flag_00218E60();
     if (r == 1 && config_get_bit15_001CF6E8() == r) {
         u8 *q = D_0053A630[a];
         s32 u = *(s32 *)(q + 0xD0);
@@ -2979,7 +2979,7 @@ s32 meswin_draw_text_0021D848(u8 *arg0, s32 *px, s32 *py) {
                 if (save_get_bit_3747a0_001E1D78(n) == 1) {
                     o->xE8 = ((u8 *(*)(s32, u8 *))meswin_get_substitution_0021C6B0)(o->x1, o->xE8);
                     o->x39 = 0x50;
-                } else if (save_get_bit_374720_001E1F80(n) == 1) {
+                } else if (save_is_monster_encountered_001E1F80(n) == 1) {
                     o->xE8 = ((u8 *(*)(s32, u8 *))meswin_get_substitution_0021C6B0)(o->x1, o->xE8);
                     o->x39 = 0;
                 } else {
@@ -3218,7 +3218,7 @@ u8 *meswin_next_char_0021E4C8(u8 *p) {
 
 s32 meswin_advance_typewriter_0021E540(u8 *a) {
     if (*(s32 *)(a + 0x11C) == 0) {
-        *(s32 *)(a + 0x118) += *(s32 *)(a + 0x114) * get_value_4AFD88_001456A8(config_get_bit15_001CF6E8());
+        *(s32 *)(a + 0x118) += *(s32 *)(a + 0x114) * meswin_get_text_speed_001456A8(config_get_bit15_001CF6E8());
         if (sys_get_video_mode_flag_00218E70() == 0) {
             if (*(s32 *)(a + 0x118) >= 30) {
                 *(s32 *)(a + 0x108) += *(s32 *)(a + 0x118) / 30;
@@ -3280,9 +3280,9 @@ void meswin_update_pad_0021E670(void) {
         if (pad_get_override_enabled_00231408() == 1) {
             pad_latch_override_00231540();
             g->cur = pad_get_override_buttons_00231418();
-            g->cur |= ffx_pad_get_sample_u16_4_00313D08(0, 0, 0) & 0x800;
+            g->cur |= ffx_pad_get_held_buttons_00313D08(0, 0, 0) & 0x800;
         } else {
-            g->cur = ffx_pad_get_sample_u16_4_00313D08(0, 0, 0);
+            g->cur = ffx_pad_get_held_buttons_00313D08(0, 0, 0);
             if (!(g->cur & 0xF000)) {
                 a = ffx_pad_get_sample_byte_00313DD8(0, 0, 2, 0);
                 b = ffx_pad_get_sample_byte_00313DD8(0, 0, 3, 0);
@@ -3599,7 +3599,7 @@ s32 meswin_get_number_value_0021F420(s32 arg0) {
     return *(s32 *)(D_0053A630[arg0] + 0x14C);
 }
 
-s32 meswin_get_global_520240_0021F440(void) {
+s32 meswin_get_common_string_table_0021F440(void) {
     return D_00520240;
 }
 
@@ -3881,7 +3881,7 @@ void meswin_get_id_info_0021FDA0(s32 a, s32 *out) {
         break;
     case 2:
     {
-        u8 *p = (u8 *)btl_get_data_c11c_001CE6B8(a, b);
+        u8 *p = (u8 *)btl_get_item_data_001CE6B8(a, b);
         out[0] = b[0] + ((H_0021FDA0 *)p)->h;
         out[1] = b[0] + ((H_0021FDA0 *)(p + 4))->h;
         out[2] = p[0x77];
@@ -3911,11 +3911,11 @@ void meswin_get_id_info_0021FDA0(s32 a, s32 *out) {
     }
     case 6:
     {
-        u8 *p = (u8 *)btl_get_data_c138_001CE830(a, b);
+        u8 *p = (u8 *)btl_get_plate_data_001CE830(a, b);
         out[0] = b[0] + ((H_0021FDA0 *)p)->h;
         out[1] = b[0] + ((H_0021FDA0 *)(p + 4))->h;
         out[2] = p[0x1A];
-        out[3] = save_get_flag_6000_001D1BA8(a);
+        out[3] = save_get_plate_owned_001D1BA8(a);
         out[4] = 0;
         break;
     }
@@ -3931,7 +3931,7 @@ void meswin_get_id_info_0021FDA0(s32 a, s32 *out) {
     }
     case 8:
     {
-        u8 *p = (u8 *)btl_get_data_c120_001CE6E0(a, b);
+        u8 *p = (u8 *)btl_get_auto_ability_data_001CE6E0(a, b);
         out[0] = b[0] + ((H_0021FDA0 *)p)->h;
         out[1] = b[0] + ((H_0021FDA0 *)(p + 4))->h;
         out[2] = p[0xAA];
@@ -3941,7 +3941,7 @@ void meswin_get_id_info_0021FDA0(s32 a, s32 *out) {
     }
     case 9:
     {
-        u8 *p = (u8 *)btl_get_data_c13c_001CE858(a, b);
+        u8 *p = (u8 *)btl_get_accessory_data_001CE858(a, b);
         out[0] = b[0] + ((H_0021FDA0 *)p)->h;
         out[1] = b[0] + ((H_0021FDA0 *)(p + 4))->h;
         out[2] = p[0xB];
@@ -3977,7 +3977,7 @@ s32 meswin_get_id_icon_00220068(s32 arg0) {
     return buf[2];
 }
 
-s32 meswin_get_id_field3_00220088(s32 arg0) {
+s32 meswin_get_id_quantity_00220088(s32 arg0) {
     s32 buf[8];
     meswin_get_id_info_0021FDA0(arg0, buf);
     return buf[3];

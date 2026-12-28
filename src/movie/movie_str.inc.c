@@ -242,13 +242,13 @@ void dma_set_cnt_tag_0016D890(s32 *arg0, s32 arg1) {
 
 typedef struct { s32 v[12]; } E_0016D8B0;
 extern E_0016D8B0 D_t_0016D8B0[] __asm__("D_005B7228");
-s32 movie_get_entry_field4_0016D8B0(s32 a) {
+s32 tex_anim_get_slot_object_0016D8B0(s32 a) {
     return D_t_0016D8B0[a].v[1];
 }
 __asm__(".balign 8");
 
 extern u8 D_0047DD38[];
-void movie_malloc_move_0016D8D0(s32 a, s32 b) {
+void tex_anim_move_slot_object_0016D8D0(s32 a, s32 b) {
     printf(D_0047DD38, b);
     D_t_0016D8B0[a].v[1] += b;
 }
@@ -373,11 +373,11 @@ s32 tex_anim_get_slot_type_0016DCD0(s32 arg0) {
     return *(s8 *)(p + arg0 * 0x30 + 0xD);
 }
 
-void tex_anim_load_slot_0016DCF0(s32 i) {
+void tex_anim_update_slot_by_version_0016DCF0(s32 i) {
     u8 *p = D_005B7228 + i * 0x30;
-    switch (*(s8 *)(p + 0xD)) { case 0: tex_anim_old_load_images_001711C0(i);
+    switch (*(s8 *)(p + 0xD)) { case 0: tex_anim_old_update_slot_001711C0(i);
     break;
-    case 1: tex_anim_load_images_00170338(i);
+    case 1: tex_anim_update_slot_00170338(i);
     break;
     };
 }
@@ -471,13 +471,13 @@ void movie_font_draw_string_0016DFD8(s32 a, s32 b, u8 *c, s32 d, s32 e) {
 
 extern u8 D_0047DDC0[];
 extern void a_0016DE70(s32, s32, u8 *) __asm__("func_0016DE70");
-void movie_show_sync_wait_0016E070(void) {
+void movie_debug_noop_0016E070(void) {
     if (return_zero_0021A6A8()) a_0016DE70(0x20, 0x4C, D_0047DDC0);
 }
 
 extern s32 func_208BFF8();
 
-s32 movie_call_208bff8_if_dvd_0016E0A8(s32 a) {
+s32 movie_call_208bff8_if_debug_build_0016E0A8(s32 a) {
     if (((s32 (*)(void))tk_sys_get_debug_build_flag_0031C610)() == 1) {
         return func_208BFF8(a);
     }
@@ -1233,7 +1233,7 @@ void movie_str_read_file_0016FBA8(void *dst, s32 size) {
     FlushCache(0);
 }
 
-void movie_str_clear_flag8_0016FC40(void) {
+void movie_str_clear_start_wait_flag_0016FC40(void) {
     u8 *p = D_0035F498;
     *(u32 *)(p + 0x20) &= 0xFFFFFFF7;
 }

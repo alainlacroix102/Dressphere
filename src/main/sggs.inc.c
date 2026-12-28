@@ -25,7 +25,7 @@ void dbgdraw_begin_line_strip_00128118(void) {
     };
 }
 
-void dbgdraw_begin_type4_00128150(void) {
+void dbgdraw_begin_triangle_strip_00128150(void) {
     s16 *p = (s16 *)D_0049B254;
     if (D_00473A54 != 0) { p[0] = 1;
     p[1] = 4;
@@ -195,7 +195,7 @@ void dbgdraw_flush_00128878(void) {
 
     if (D_00473A54) {
         sceVu0UnitMatrix(m);
-        sceVu0MulMatrix(m, gfx_get_matrix_00499590_00108C18(), gfx_get_matrix_004995D0_00108C08());
+        sceVu0MulMatrix(m, gfx_get_view_screen_matrix_00108C18(), gfx_get_world_view_matrix_00108C08());
         p = (u8 *)D_0049B254;
         *p = 0;
         gfx_pkt_set_buffer_00127348(sys_get_stack_top_003543C8_00105830());

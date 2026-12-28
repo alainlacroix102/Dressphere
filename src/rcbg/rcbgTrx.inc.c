@@ -86,7 +86,7 @@ void rcbg_update_camera_001A9258(u8 *p) {
     if (*(f32 *)(p + 0xB0) != 0.0f) {
         r = pad_get_controlled_chr_0011D300();
         if (r != 0) {
-            chr_exchange_field_180_00119F38((u8 *)r, 1000.0f);
+            chr_exchange_draw_distance_00119F38((u8 *)r, 1000.0f);
         }
         t = rcbg_make_viewscreen_matrix_001A1890(m1, 1, *(f32 *)(p + 0xB0), z, *(f32 *)(p + 0xC0), *(f32 *)(p + 0xC4) + (f32)*(s32 *)(p + 0x64));
         u = t * 1.1666666f;

@@ -91,7 +91,7 @@ void draw_init_window_styles_00211828(void) {
     gs_pack_tex0_0020D008((s32)(r + 0x50), 0x3F00, 4, 0x13, 7, 7, 1, 0, 0x2ED0, 0, 0, 0, 1);
 }
 
-s32 draw_build_window_packet_00211C10(s32 p, s32 x, s32 y, s32 z, s32 w, s32 h, s32 mode) {
+s32 draw_build_window_fill_layers_00211C10(s32 p, s32 x, s32 y, s32 z, s32 w, s32 h, s32 mode) {
     s32 r[4];
     s32 g[4];
     s32 b[4];
@@ -304,7 +304,7 @@ s32 draw_build_window_packet_00211C10(s32 p, s32 x, s32 y, s32 z, s32 w, s32 h, 
 }
 
 s32 draw_window_packet_002126C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 r = draw_build_window_packet_00211C10(arg0, arg1, arg2, 1, arg3, arg4, arg5);
+    s32 r = draw_build_window_fill_layers_00211C10(arg0, arg1, arg2, 1, arg3, arg4, arg5);
     return r;
 }
 
@@ -401,7 +401,7 @@ void draw_if_in_range_00212D50(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     if (e < d) kydraw_scrollbar_002EF430(a, b, c, d, e, f, 1, meswin_get_frame_counter_00217570(), 0, 1);
 }
 
-s32 draw_build_frame_border_5_00213500(s32, s32, s32, s32, s32, s32, s32);
+s32 draw_build_frame_border_pieces_00213500(s32, s32, s32, s32, s32, s32, s32);
 
 s32 draw_build_frame_box_00212DF0(s32 p, s32 x, s32 y, s32 w, s32 h, s32 a) {
     s32 p1;
@@ -437,7 +437,7 @@ s32 draw_build_frame_box_00212DF0(s32 p, s32 x, s32 y, s32 w, s32 h, s32 a) {
     q[0] = 0x1100400000008001;
     q[1] = 0xE;
     p6 = gs_pack_test_0020CFB8((s32)(q + 2), 1, 4, 1, 0, 0, 0, 1, 1);
-    q = (u64 *)draw_build_frame_border_5_00213500(p6, x, y, 1, w, h, 0x80);
+    q = (u64 *)draw_build_frame_border_pieces_00213500(p6, x, y, 1, w, h, 0x80);
     q[0] = 0xA126400000008001;
     q[1] = 0x41414141EE;
     p8 = gs_pack_alpha_0020CF20((s32)(q + 2), 0, 1, 0, 1, 0x80);
@@ -454,7 +454,7 @@ s32 draw_build_frame_box_00212DF0(s32 p, s32 x, s32 y, s32 w, s32 h, s32 a) {
     q[0] = 0x1100400000008001;
     q[1] = 0xE;
     p18 = gs_pack_test_0020CFB8((s32)(q + 2), 1, 7, 0, 0, 0, 0, 1, 1);
-    p19 = draw_build_frame_border_5_00213500(p18, x, y, 3, w, h, a);
+    p19 = draw_build_frame_border_pieces_00213500(p18, x, y, 3, w, h, a);
     return p19;
 }
 
@@ -462,7 +462,7 @@ void draw_frame_box_00213128(s32 a, s32 b, s32 c, s32 d, s32 e) {
     D_0051BE74 = draw_build_frame_box_00212DF0(D_0051BE74, a, b, c, d, e);
 }
 
-s32 draw_build_title_border_5_00213958(s32, s32, s32, s32, s32, s32, s32);
+s32 draw_build_title_border_caption_00213958(s32, s32, s32, s32, s32, s32, s32);
 
 s32 draw_build_title_bar_00213178(s32 p, s32 x, s32 y, s32 w, s32 a, s32 b) {
     s32 alpha;
@@ -481,7 +481,7 @@ s32 draw_build_title_bar_00213178(s32 p, s32 x, s32 y, s32 w, s32 a, s32 b) {
     t[0] = 0x1100400000008001;
     t[1] = 0xE;
     q = gs_pack_test_0020CFB8((s32)(t + 2), 1, 4, 1, 0, 0, 0, 1, 1);
-    q = draw_build_title_border_5_00213958(q, x, y, 1, w, 0x80, b);
+    q = draw_build_title_border_caption_00213958(q, x, y, 1, w, 0x80, b);
     t = (u64 *)q;
     t[0] = 0xA126400000008001;
     t[1] = 0x41414141EE;
@@ -500,7 +500,7 @@ s32 draw_build_title_bar_00213178(s32 p, s32 x, s32 y, s32 w, s32 a, s32 b) {
     t[0] = 0x1100400000008001;
     t[1] = 0xE;
     q = gs_pack_test_0020CFB8((s32)(t + 2), 1, 7, 0, 0, 0, 0, 1, 1);
-    q = draw_build_title_border_5_00213958(q, x, y, 3, w, a, b);
+    q = draw_build_title_border_caption_00213958(q, x, y, 3, w, a, b);
     return q;
 }
 
@@ -508,7 +508,7 @@ void draw_title_bar_002134B0(s32 a, s32 b, s32 c, s32 d, s32 e) {
     D_0051BE74 = draw_build_title_bar_00213178(D_0051BE74, a, b, c, d, e);
 }
 
-s32 draw_build_frame_border_5_00213500(s32 p, s32 x, s32 y, s32 z, s32 w, s32 h, s32 a) {
+s32 draw_build_frame_border_pieces_00213500(s32 p, s32 x, s32 y, s32 z, s32 w, s32 h, s32 a) {
     s32 i;
     s32 u0;
     s32 u1;
@@ -646,7 +646,7 @@ s32 draw_build_frame_border_5_00213500(s32 p, s32 x, s32 y, s32 z, s32 w, s32 h,
 typedef struct { s32 v[3]; } Tbl_00213958;
 extern Tbl_00213958 D_00483A48;
 
-s32 draw_build_title_border_5_00213958(s32 p, s32 x, s32 y, s32 z, s32 w, s32 a, s32 n) {
+s32 draw_build_title_border_caption_00213958(s32 p, s32 x, s32 y, s32 z, s32 w, s32 a, s32 n) {
     Tbl_00213958 tbl = D_00483A48;
     s32 i;
     s32 u0 = 0x28;
@@ -806,7 +806,7 @@ s32 draw_get_anim_length_alt_00214100(s32 arg0) {
     return r;
 }
 
-void draw_call_2DC4F0_packet_00214128(s32 a, u8 *p) {
+void draw_append_oef_model_00214128(s32 a, u8 *p) {
     *(s32 *)(p + 0x14) = D_0051BE74;
     D_0051BE74 = ((s32 (*)(s32, u8 *))oef_draw_model_002DC4F0)(a, p);
 }
@@ -1267,7 +1267,7 @@ s32 draw_build_inverted_sprite_00215F40(u64 *p, s32 b, s32 c, s32 d, s32 e, s32 
     return q;
 }
 
-void draw_sprite_215F40_002160F0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j) {
+void draw_append_inverted_sprite_002160F0(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j) {
     D_0051BE74 = draw_build_inverted_sprite_00215F40(D_0051BE74, a, b, c, d, e, f, g, h, i, j);
 }
 

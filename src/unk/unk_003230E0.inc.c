@@ -749,7 +749,7 @@ s32 sceCdDiskReady(s32 a) {
     return r;
 }
 
-s32 cdvd_scmd22_00324CD0(s32 a) {
+s32 sceCdMmode_00324CD0(s32 a) {
     s32 r;
     s32 *p = &D_00475240;
     u8 *q;
@@ -904,7 +904,7 @@ s32 sceCdBreak(void) {
     return r;
 }
 
-s32 cdvd_scmd21_00325398(s32 *out) {
+s32 sceCdPowerOff_00325398(s32 *out) {
     u8 *b;
     s32 r;
     if (cdvd_check_scmd_00324688(0x21) == 0) return 0;

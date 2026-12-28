@@ -596,7 +596,7 @@ s32 btl_setup_command_display_flags_001F2310(s32 a0, s32 a1, s32 a2, s32 a3) {
     p[0xC2C] = 0;
     t = (*(u32 *)(q + 0x14) >> 25) & 1;
     p[0xC2B] = t;
-    if (t) btl_call_31a858_001E0C18(0x65, 0x1E);
+    if (t) btl_set_current_music_volume_001E0C18(0x65, 0x1E);
     p[0xC2D] = hi == 5;
     btl_unit_consume_request_c2d_00203D90(a);
     return r;
@@ -611,7 +611,7 @@ s32 btl_on_command_state_change_001F23E8(s32 a, s32 b, s32 c) {
     p[0xC28] = 0;
     p[0xC29] = 0;
     } if (p[0xC2B]) { p[0xC2B] = 0;
-    btl_call_31a858_001E0C18(0x7F, 0x1E);
+    btl_set_current_music_volume_001E0C18(0x7F, 0x1E);
     } if (c && *(s32 *)(p + 0xC34)) { for (i = 0;
     i < 0x1F;
     i++) btl_release_unit_link_00203C10(a, i);
@@ -791,7 +791,7 @@ s32 btl_cancel_or_advance_command_001F2A48(s32 a0, s32 id) {
 typedef struct { u16 a; u16 b; u16 c; u16 d; } E_0037B940;
 typedef struct { s32 x0; u16 x4; u16 x6; u16 x8; u16 xA; u16 xC[4]; u16 x14[2]; s32 x18; u8 x1C; } T_001F2C98;
 extern E_0037B940 D_0037B940[];
-s32 btl_build_job_change_menu_001D8ED8(s32, u8 *, s32 *, s32 *, s32 *);
+s32 btl_select_job_change_effect_001D8ED8(s32, u8 *, s32 *, s32 *, s32 *);
 s32 btl_copy_status_table_to_unit_001FFC50(s32, u8 *, u8 *);
 
 s32 btl_start_command_001F2C98(s32 a0, s32 a1, u8 *p) {
@@ -1046,7 +1046,7 @@ s32 btl_start_command_001F2C98(s32 a0, s32 a1, u8 *p) {
             s4 = 2;
             *(u16 *)(s5 + 0x624) = old;
             *(u16 *)(s5 + 0x626) = id;
-            r = btl_build_job_change_menu_001D8ED8(a0, p, &hi, &v4, &v8);
+            r = btl_select_job_change_effect_001D8ED8(a0, p, &hi, &v4, &v8);
             t->x6 = v8;
             t->xA = v8;
             *(u16 *)(q + 8) = r;
@@ -1118,7 +1118,7 @@ s32 btl_start_command_001F2C98(s32 a0, s32 a1, u8 *p) {
 s32 btl_prepare_command_costs_001F3588(s32 a0, s32 b, u8 *p) {
     u8 id = a0;
     s32 ret = 0;
-    if (!btl_chr_is_state_152f_001C7948(id)) {
+    if (!btl_chr_is_defeated_001C7948(id)) {
         u8 *q;
         s32 m;
         s32 k;
@@ -1880,7 +1880,7 @@ s32 btl_count_effect_slots_busy_001F4F68(u8 *a, s32 b) {
 
 s32 btl_request_job_change_effect_001F4FB0(s32 a0, s32 b, s32 c, s32 d) {
     u8 a = a0;
-    s32 r = ((s32 (*)(s32))btl_get_job_table_entry_a_001D91C0)(a);
+    s32 r = ((s32 (*)(s32))btl_get_job_change_table_entry_001D91C0)(a);
     btl_set_action_effect_id_001F5028(a, r);
     btl_load_effect_overlay_001F45B0(D_0036AFD0, 1, r, c, d);
     return r;
@@ -1955,7 +1955,7 @@ s32 btl_action_queue_run_entry_001F51D8(u8 *a, u8 *p) {
         if (st != 0xD) break;
     case 13:
         if (!b) {
-            if (tk_snd_get_status_005b494c_00317A80()) break;
+            if (tk_snd_get_shout_voice_status_00317A80()) break;
             if (!btl_is_chr_down_or_idle_001F5160(n, 2)) break;
         }
         btl_apply_target_override_001F5868(n, q, *(s16 *)(p + 0x14));
@@ -1964,7 +1964,7 @@ s32 btl_action_queue_run_entry_001F51D8(u8 *a, u8 *p) {
         st = btl_action_entry_set_state_001F5618(p, 0xE);
     case 14:
         if (!b && !btl_action_targets_ready_001F4D78(n, c, q, p, 1)) break;
-        if (btl_get_location_code_001D7568()) break;
+        if (btl_get_voice_load_busy_001D7568()) break;
         st = btl_action_entry_set_state_001F5618(p, 4);
     case 4: {
         s32 f = ((s32 (*)(u8 *))btl_get_command_motion_mask_001F3780)(q) & 0x100;
@@ -2003,7 +2003,7 @@ s32 btl_action_queue_run_entry_001F51D8(u8 *a, u8 *p) {
         st = btl_action_entry_set_state_001F5618(p, 0xD);
         break;
     case 7:
-        if (btl_chr_get_model_001C6300(0xC)) btl_request_chr_action_37_001D7278(0xC);
+        if (btl_chr_get_model_001C6300(0xC)) btl_chr_destroy_flags_37_001D7278(0xC);
         if (btl_chr_get_model_001C6300(0xD)) {
             btl_chr_destroy_resources_001C5918(0xD);
             btl_chr_set_show1_001C6C10(n, 1);
@@ -2059,7 +2059,7 @@ s32 btl_action_entry_next_state_by_type_001F5728(s32 a0, u8 *p) {
 }
 
 s32 btl_start_action_1fa940_001F5788(s32 a) {
-    s32 r = btl_prepare_command_targets_001FA940(a);
+    s32 r = btl_redirect_command_targets_001FA940(a);
     if (r) { u8 *g;
     s32 v = btl_get_chr_mask_1528_001CA450(a);
     g = D_0036A8D0;
@@ -2225,7 +2225,7 @@ void btl_remove_chr_from_field_001F5DE8(s32 a0, s32 b) {
 s32 btl_check_group_change_done_001F5E68(void) {
     u8 *d = D_0036A8D0;
     s32 m = *(s8 *)(d + 0xF86);
-    if (m == 2 && !btl_get_location_code_001D7568() && !btl_find_party_flag_b4e_001C1158()) { d[0xF86] = 0;
+    if (m == 2 && !btl_get_voice_load_busy_001D7568() && !btl_find_party_flag_b4e_001C1158()) { d[0xF86] = 0;
     m = 0;
     d[0x1B6C] = 0;
     } return m;
@@ -3499,7 +3499,7 @@ s32 btl_check_target_hittable_001F8C98(s32 a, s32 b, s32 c, u8 *d, s32 *e, s32 f
     s32 r = 3;
     u8 *p = ((u8 *(*)(s32))btl_get_chr_001C5200)(c);
     if (e) r = *e;
-    if (btl_chr_is_state_152f_001C7948(c) || !*(s8 *)(p + 0x152C)) { if (!d[0x2A]) r = 4;
+    if (btl_chr_is_defeated_001C7948(c) || !*(s8 *)(p + 0x152C)) { if (!d[0x2A]) r = 4;
     f = 0;
     } if (e) *e = r;
     return f;
@@ -3586,7 +3586,7 @@ s32 btl_apply_hit_result_001F8F20(s32 a0, u8 *a1, s32 a2, u8 *a3, s32 *a4, s32 a
     info = (u8 *)btl_get_data_by_id_001CE088(a6, 0);
     if (a6 != 0xFF && btl_is_target_excluded_001FBA50(a6, info, *(s8 *)(a3 + 0x152C), *(s8 *)(a3 + 0x152F), t)) {
         flag = 0;
-        h = btl_chr_is_state_152f_001C7948(a2) == 0;
+        h = btl_chr_is_defeated_001C7948(a2) == 0;
         n = 0;
         v = 0x12;
     }
@@ -3851,7 +3851,7 @@ s32 btl_set_chr_defeated_001F9958(s32 a0, s32 a1, s32 a2) {
             s32 id;
             D_0036C458 = 1;
             id = *(u16 *)(p + 0xE);
-            bitarray_write_u16_limited_001E1AA8(id, 0x20, save_get_ptr_374760_001E1B20(), 1);
+            bitarray_write_u16_limited_001E1AA8(id, 0x20, save_get_monster_defeated_bits_001E1B20(), 1);
             save_increment_player_counter_001D1910(a0, 0);
             if (st != 2) btl_add_capture_progress_001E1C80(a1, 1);
         }
@@ -4177,7 +4177,7 @@ typedef struct {
     u8 hi : 1;
 } Func1FA940Info;
 
-s32 btl_prepare_command_targets_001FA940(s32 arg0, u8 *q) {
+s32 btl_redirect_command_targets_001FA940(s32 arg0, u8 *q) {
     Func1FA940Node *p = (Func1FA940Node *)q;
     u8 a = arg0;
     s32 f;

@@ -139,31 +139,31 @@ void Sg_PcWrite(s32 a, s32 b, s32 c) {
     };
 }
 
-void util_set_byte_00358D8E_001292A0(s32 arg0) {
+void capture_set_full_height_flag_001292A0(s32 arg0) {
     D_00358D8E = arg0;
 }
 
-void util_set_byte_0049B424_001292B0(s32 arg0) {
+void capture_set_pad_trigger_enabled_001292B0(s32 arg0) {
     D_0049B424 = arg0;
 }
 
-s32 util_get_byte_0049B424_001292C0(void) {
+s32 capture_get_pad_trigger_enabled_001292C0(void) {
     return D_0049B424;
 }
 
-void util_set_byte_0049B425_001292D0(s32 arg0) {
+void capture_set_pad_start_pending_off_flag_001292D0(s32 arg0) {
     D_0049B425 = arg0;
 }
 
-s32 util_get_byte_0049B425_001292E0(void) {
+s32 capture_get_pad_start_pending_off_flag_001292E0(void) {
     return D_0049B425;
 }
 
-void util_set_byte_00358D8F_001292F0(s32 arg0) {
+void capture_set_line_blend_flag_001292F0(s32 arg0) {
     D_00358D8F = arg0;
 }
 
-s32 util_get_byte_00358D8F_00129300(void) {
+s32 capture_get_line_blend_flag_00129300(void) {
     return D_00358D8F;
 }
 
@@ -282,7 +282,7 @@ extern s8 D_00358D58[];
 extern u8 D_0047AFA8[];
 void func_2039EC8(u8 *, u8 *);
 
-void capture_save_screen_alloc_001296B0(u8 *name) {
+void capture_save_zbuffer_001296B0(u8 *name) {
     u8 path[0x100];
     s32 fd;
     u8 *img0;
@@ -418,17 +418,17 @@ void capture_stop_00129B00(void) {
 s32 capture_update_00129B10(void) {
     u8 buf[0x200];
     if (D_00358D90 == 0) return 0;
-    if (sys_get_value_00351480_00100150()) {
+    if (sys_get_program_arg1_00100150()) {
         if (D_00358DA4) {
-            sprintf(buf, (s32)D_0047AFC0, sys_get_value_00351480_00100150());
+            sprintf(buf, (s32)D_0047AFC0, sys_get_program_arg1_00100150());
             dbg_printf_0012A1B8(D_0047AFE8, buf);
             func_2039EC8(buf, buf);
-            sprintf(buf, (s32)D_0047AFF0, sys_get_value_00351480_00100150());
+            sprintf(buf, (s32)D_0047AFF0, sys_get_program_arg1_00100150());
             dbg_printf_0012A1B8(D_0047AFE8, buf);
             func_2039EC8(buf, buf);
             D_00358DA4 = 0;
         }
-        sprintf(buf, (s32)D_0047B018, sys_get_value_00351480_00100150(), D_00358D98, D_0049B430[0], D_0049B430[1], D_0049B430[2], D_0049B430[3], D_0049B430[4], D_00358DA0);
+        sprintf(buf, (s32)D_0047B018, sys_get_program_arg1_00100150(), D_00358D98, D_0049B430[0], D_0049B430[1], D_0049B430[2], D_0049B430[3], D_0049B430[4], D_00358DA0);
     } else {
         sprintf(buf, (s32)D_0047B050, D_00358D98, D_0049B430[0], D_0049B430[1], D_0049B430[2], D_0049B430[3], D_0049B430[4], D_00358DA0);
     }

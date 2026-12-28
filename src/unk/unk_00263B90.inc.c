@@ -1715,7 +1715,7 @@ void ppp_store_param_calc_002682A8(u8 *a, s32 b, u8 *c) {
 static inline void Vu0StoreW(void *d) {
     __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(d) : "memory");
 }
-void ppp_model_move_setup_002682E8(u8 *p, u8 *d) {
+void ppp_model_at_camera_uvscroll_setup_002682E8(u8 *p, u8 *d) {
     u8 *tbl;
     u8 *o;
     f32 z;
@@ -1777,11 +1777,11 @@ static inline f32 Vu0Len_00268420(u8 *v, f32 *t) {
     __asm__("lqc2 $vf10, 0x0(%0)\n\t.word 0x4BCA52AA\n\t.word 0x4BC9533C\n\t.word 0x4A894A40\n\t.word 0x4A494A41\n\t.word 0x4B0903BD\n\tvwaitq\n\t.word 0x4B0002A0\n\tsqc2 $vf10, 0x0(%1)" : : "r"(v), "r"(t) : "$2"); /* "$2" clobber only reproduces the original registers */
     return t[0];
 }
-extern void ppp_model_move_setup_002682E8();
+extern void ppp_model_at_camera_uvscroll_setup_002682E8();
 extern u8 D_00556860[];
 extern u8 D_00556820[];
 
-void ppp_model_move_draw_00268420(u8 *o, u8 *item, u8 *c) {
+void ppp_model_at_camera_uvscroll_draw_00268420(u8 *o, u8 *item, u8 *c) {
     Spr_00268420 pk;
     f32 a[4];
     f32 b[4];
@@ -1798,7 +1798,7 @@ void ppp_model_move_draw_00268420(u8 *o, u8 *item, u8 *c) {
     if (*(s32 *)(item + 4) == 0xFFFF) return;
     tex = ((SprTab_00268420 *)D_00556614)->e[*(s32 *)(item + 4)].tex;
     if (tex == 0) return;
-    if (*(s32 *)(q + 0x88) == 0) ((void (*)(u8 *, u8 *))ppp_model_move_setup_002682E8)(item, q);
+    if (*(s32 *)(q + 0x88) == 0) ((void (*)(u8 *, u8 *))ppp_model_at_camera_uvscroll_setup_002682E8)(item, q);
     if (D_005568B4 == 0) {
         if (q[0x8F] == 0) {
             if (*(s32 *)item == *(s32 *)(o + 0xC)) {
@@ -2530,7 +2530,7 @@ void ppp_light_point_calc_0026B100(u8 *a, u8 *b, u8 *c) {
         if (zz == t) {
             t = 2.0f;
         }
-        ((void (*)(s32, s32))light_point_set_field_24_001140F8)(D_0037FF94, ((s32 (*)(f32))fptodp)(t));
+        ((void (*)(s32, s32))light_point_set_falloff_power_001140F8)(D_0037FF94, ((s32 (*)(f32))fptodp)(t));
     }
     {
         s32 k = b[8];
@@ -2582,7 +2582,7 @@ void ppp_light_mesh_calc_0026B230(u8 *base, Obj_0026B230 *o, u8 *arg2) {
             f32 z = v->z + pz;
             if (D_0037FF94 < D_0037FF98) {
                 ((void (*)(s32, s32, s32, s32, f32, f32, f32, f32, s32))light_point_setup_001141E0)(D_0037FF94, cr, cg, cb, x, y, z, o->w, o->b8);
-                ((void (*)(s32, s32))light_point_set_field_24_001140F8)(D_0037FF94, ((s32 (*)(f32))fptodp)(size));
+                ((void (*)(s32, s32))light_point_set_falloff_power_001140F8)(D_0037FF94, ((s32 (*)(f32))fptodp)(size));
             }
             D_0037FF94++;
         }
@@ -2635,7 +2635,7 @@ void ppp_light_mesh_scaled_calc_0026B460(u8 *base, Obj_0026B460 *o, u8 *arg2) {
             f32 z = v->z * sc[2] + pz;
             if (D_0037FF94 < D_0037FF98) {
                 ((void (*)(s32, s32, s32, s32, f32, f32, f32, f32, s32))light_point_setup_001141E0)(D_0037FF94, cr, cg, cb, x, y, z, o->w, o->b8);
-                ((void (*)(s32, s32))light_point_set_field_24_001140F8)(D_0037FF94, ((s32 (*)(f32))fptodp)(size));
+                ((void (*)(s32, s32))light_point_set_falloff_power_001140F8)(D_0037FF94, ((s32 (*)(f32))fptodp)(size));
             }
             D_0037FF94++;
         }
@@ -2688,7 +2688,7 @@ void ppp_light_vertex_list_calc_0026B6B0(u8 *base, Obj_0026B6B0 *o, u8 *arg2) {
             f32 z = v->z + pz;
             if (D_0037FF94 < D_0037FF98) {
                 ((void (*)(s32, s32, s32, s32, f32, f32, f32, f32, s32))light_point_setup_001141E0)(D_0037FF94, cr, cg, cb, x, y, z, o->w, o->b8);
-                ((void (*)(s32, s32))light_point_set_field_24_001140F8)(D_0037FF94, ((s32 (*)(f32))fptodp)(size));
+                ((void (*)(s32, s32))light_point_set_falloff_power_001140F8)(D_0037FF94, ((s32 (*)(f32))fptodp)(size));
             }
             D_0037FF94++;
         }
@@ -2743,7 +2743,7 @@ void ppp_light_vertex_list_scaled_calc_0026B908(u8 *base, Obj_0026B908 *o, u8 *a
             f32 z = v->z * sc[2] + pz;
             if (D_0037FF94 < D_0037FF98) {
                 ((void (*)(s32, s32, s32, s32, f32, f32, f32, f32, s32))light_point_setup_001141E0)(D_0037FF94, cr, cg, cb, x, y, z, o->w, o->b8);
-                ((void (*)())light_point_set_field_24_001140F8)(D_0037FF94, size);
+                ((void (*)())light_point_set_falloff_power_001140F8)(D_0037FF94, size);
             }
             D_0037FF94++;
         }
@@ -3051,7 +3051,7 @@ typedef struct {
     u8 b1F;
 } Dst_0026C528;
 
-void ppp_model_move_anim_setup_0026C528(Src_0026C528 *s, Dst_0026C528 *d) {
+void ppp_model_anim_setup_0026C528(Src_0026C528 *s, Dst_0026C528 *d) {
     u8 *p;
     s32 h;
     f32 z;
@@ -3099,7 +3099,7 @@ typedef struct { s32 f0; s32 f4; u16 x8; u8 xA; u8 padB; s32 fC; s32 x10; s32 x1
 extern u8 D_00556860[];
 extern u8 D_00556820[];
 extern u8 D_00556660[];
-void ppp_model_move_anim_setup_0026C528();
+void ppp_model_anim_setup_0026C528();
 
 static inline void ColorMul_26C698(void *d, void *x, void *y) {
     __asm__ volatile("ld $8, 0x0(%1)\n\tld $9, 0x0(%2)\n\tpextlh $8, $0, $8\n\tpextlh $9, $0, $9\n\tpmulth $8, $8, $9\n\tpsrlw $8, $8, 19\n\tppach $8, $0, $8\n\tppacb $8, $0, $8\n\tsw $8, 0x0(%0)" : : "r"(d), "r"(x), "r"(y) : "$8", "$9", "memory");
@@ -3122,7 +3122,7 @@ void ppp_model_anim_draw_0026C698(u8 *a, u8 *b, u8 *c) {
         e = *(u8 **)(*(u8 **)((u8 *)D_00556614 + 0x20) + id * 32 + 0x1C);
         if (e != 0) {
             if (*(s32 *)p == 0) {
-                ppp_model_move_anim_setup_0026C528(b, p);
+                ppp_model_anim_setup_0026C528(b, p);
             }
             if (D_005568B4 == 0) {
                 if (p[0x1C] != 0) {

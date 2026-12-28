@@ -1,17 +1,17 @@
 
-void tex_set_packet_param_0049A388_001200A0(s32 arg0) {
+void tex_packet_set_texture_index_001200A0(s32 arg0) {
     D_0049A388 = arg0;
 }
 
-void tex_set_packet_param_0049A38C_001200B0(s32 arg0) {
+void tex_packet_set_color_index_001200B0(s32 arg0) {
     D_0049A38C = arg0;
 }
 
-void tex_set_packet_param_0049A390_001200C0(s32 arg0) {
+void tex_packet_set_blend_001200C0(s32 arg0) {
     D_0049A390 = arg0;
 }
 
-void tex_set_packet_param_0049A394_001200D0(s32 arg0) {
+void tex_packet_set_mesh_flags_001200D0(s32 arg0) {
     D_0049A394 = arg0;
 }
 
@@ -131,8 +131,8 @@ extern s16 D_0049A38A;
 extern s16 D_0049A38E;
 extern s16 D_0049A392;
 extern s16 D_0049A396;
-extern s32 vumatrix_get_value_0049B760_0012FA20(void);
-extern s32 vumatrix_get_value_0049B764_0012FA30(void);
+extern s32 vumatrix_get_table_ptr_a_0012FA20(void);
+extern s32 vumatrix_get_table_ptr_b_0012FA30(void);
 
 void tex_packet_begin_00120660(s32 arg0) {
     D_0049A374 = arg0;
@@ -147,8 +147,8 @@ void tex_packet_begin_00120660(s32 arg0) {
         p->unk4 = end - (u8 *)p;
         p->unk0 = 0;
         D_0049A36C = p;
-        D_0049A36C->unk8 = vumatrix_get_value_0049B760_0012FA20() - (s32)D_0049A36C;
-        D_0049A36C->unkC = vumatrix_get_value_0049B764_0012FA30() - (s32)D_0049A36C;
+        D_0049A36C->unk8 = vumatrix_get_table_ptr_a_0012FA20() - (s32)D_0049A36C;
+        D_0049A36C->unkC = vumatrix_get_table_ptr_b_0012FA30() - (s32)D_0049A36C;
         D_0049A36C->unk10 = D_0049A37C;
         D_0049A36C->unk12 = D_0049A380 + 1;
         D_0049A36C->unk14 = D_0049A384 + 1;
@@ -278,7 +278,7 @@ void tex_build_upload_packet_00120958(u8 *p, s32 dbw, s32 dpsm, s32 dsax, s32 ds
     *(u64 *)(p + 0x58) = 0x53;
 }
 
-void tex_init_clut_upload_from_header_00120B50(u16 *a, u8 *b) {
+void tex_init_image_upload_from_header_00120B50(u16 *a, u8 *b) {
     *(u16 *)(b + 0x64) = a[4] >> 6;
     *(s32 *)(b + 0x60) = *(s32 *)(a + 6);
     *(u16 *)(b + 0x66) = a[1];
@@ -371,7 +371,7 @@ void tex_init_tex0_from_header_00120BE8(Src120BE8 *s, Dst120BE8 *d) {
     d->tex.cld = 1;
 }
 
-s32 tex_get_value_0049A3A4_00120DD8(void) {
+s32 tex_get_work_clut_list_00120DD8(void) {
     return D_0049A3A4;
 }
 
@@ -379,7 +379,7 @@ s32 tex_get_value_0049A3AC_00120DE8(void) {
     return D_0049A3AC;
 }
 
-s32 tex_get_value_0049A3A0_00120DF8(void) {
+s32 tex_get_work_texture_list_00120DF8(void) {
     return D_0049A3A0;
 }
 
@@ -446,7 +446,7 @@ void chr_tex_setup_work_00120E28(u8 *a) {
     *(u16 *)(a + 0x716) = sum;
     sum = 0;
     for (i = 0; i < h->xC; i++) {
-        tex_init_clut_upload_from_header_00120B50((u16 *)(h->x1C + i * 16), (u8 *)(D_0049A3A0 + i * 0x70));
+        tex_init_image_upload_from_header_00120B50((u16 *)(h->x1C + i * 16), (u8 *)(D_0049A3A0 + i * 0x70));
         sum += *(u16 *)(D_0049A3A0 + i * 0x70 + 0x66);
     }
     *(u16 *)(a + 0x71E) = sum;
@@ -457,7 +457,7 @@ void chr_tex_setup_work_00120E28(u8 *a) {
     if (h->x10 >= 0x1126) *(s32 *)(a + 0x728) = h->x20;
 }
 
-s32 chr_tex_get_count_c_00121008(u8 *a) {
+s32 chr_tex_get_texture_count_00121008(u8 *a) {
     u8 *p;
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
@@ -472,7 +472,7 @@ s32 chr_tex_get_count_c_00121008(u8 *a) {
     return *(u16 *)(p + 0xC);
 }
 
-s32 chr_tex_get_count_8_001210C8(u8 *a) {
+s32 chr_tex_get_clut_count_001210C8(u8 *a) {
     u8 *p;
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
@@ -577,7 +577,7 @@ void tex_init_common_textures_00121490(void) {
 
     ((void (*)(u8 *))tex_relocate_texture_header_00120760)(p);
     ((void (*)(s32, u8 *))tex_init_clut_upload_sized_00120B90)(*(s32 *)(p + 0x18), D_0049A430);
-    ((void (*)(s32, u8 *))tex_init_clut_upload_from_header_00120B50)(*(s32 *)(p + 0x1C), D_0049A3C0);
+    ((void (*)(s32, u8 *))tex_init_image_upload_from_header_00120B50)(*(s32 *)(p + 0x1C), D_0049A3C0);
     ((void (*)(s32, u8 *))tex_init_tex0_from_header_00120BE8)(*(s32 *)(p + 0x14), D_0049A4A0);
     *(u16 *)(D_0049A3C0 + 0x6A) = 0x2EA0;
     *(u16 *)(D_0049A430 + 0x6A) = 0x2EF8;

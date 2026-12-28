@@ -1908,7 +1908,7 @@ static inline s32 pkt_roomB(u8 *out, u8 *q, u32 *cap) {
     return r;
 }
 
-s32 map_obj_clip_project_shadow_a_00192B68(u8 *a0, u8 *node, u8 *outA, u8 *outB, u32 *capA, u32 *capB, s32 mtx, f32 *pa, f32 *pb, s32 flag) {
+s32 map_obj_split_polys_by_box_00192B68(u8 *a0, u8 *node, u8 *outA, u8 *outB, u32 *capA, u32 *capB, s32 mtx, f32 *pa, f32 *pb, s32 flag) {
     PktHdr h;
     PktBlk b;
     PktTri tr;
@@ -2296,7 +2296,7 @@ static inline s32 vtx_full(PktVtx *v, PktVtx *base) {
     return r;
 }
 
-s32 map_obj_clip_project_shadow_b_00194620(u8 *a0, u8 *node, u8 *out, u32 *cap, s32 mtx, f32 *pa, f32 *pb, s32 flag) {
+s32 map_obj_collect_polys_in_box_00194620(u8 *a0, u8 *node, u8 *out, u32 *cap, s32 mtx, f32 *pa, f32 *pb, s32 flag) {
     PktHdr h;
     PktBlk b;
     PktTri tr;
@@ -2570,8 +2570,8 @@ s32 map_obj_clip_project_shadow_b_00194620(u8 *a0, u8 *node, u8 *out, u32 *cap, 
     return 0;
 }
 
-s32 map_obj_clip_project_shadow_a_00192B68(u8 *, u8 *, u8 *, u8 *, u32 *, u32 *, s32, f32 *, f32 *, s32);
-s32 map_obj_clip_project_shadow_b_00194620(u8 *, u8 *, u8 *, u32 *, s32, f32 *, f32 *, s32);
+s32 map_obj_split_polys_by_box_00192B68(u8 *, u8 *, u8 *, u8 *, u32 *, u32 *, s32, f32 *, f32 *, s32);
+s32 map_obj_collect_polys_in_box_00194620(u8 *, u8 *, u8 *, u32 *, s32, f32 *, f32 *, s32);
 
 static inline void init_1959E8(u8 *p) {
     if (p) {
@@ -2586,7 +2586,7 @@ static inline void init_1959E8(u8 *p) {
     }
 }
 
-s32 map_build_clipped_polys_001959E8(void *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
+s32 map_collect_polys_in_box_001959E8(void *self, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     f32 va[4];
     f32 vb[4];
     f32 vc[4];
@@ -2669,11 +2669,11 @@ s32 map_build_clipped_polys_001959E8(void *self, s32 a1, s32 a2, s32 a3, s32 a4,
     }
     if (!a3) {
         sp70 = (u32)a2 >> 2;
-        map_obj_clip_project_shadow_b_00194620(self, head, (u8 *)a1, &sp70, a5, va, vb, a8);
+        map_obj_collect_polys_in_box_00194620(self, head, (u8 *)a1, &sp70, a5, va, vb, a8);
     } else {
         sp70 = (u32)a2 >> 2;
         sp74 = (u32)a4 >> 2;
-        map_obj_clip_project_shadow_a_00192B68(self, head, (u8 *)a1, (u8 *)a3, &sp70, &sp74, a5, va, vb, a8);
+        map_obj_split_polys_by_box_00192B68(self, head, (u8 *)a1, (u8 *)a3, &sp70, &sp74, a5, va, vb, a8);
     }
     return count;
 }
@@ -2708,7 +2708,7 @@ static inline void set_00195F38(Q_00195F38 *q, u64 v, s32 reg) {
 }
 
 typedef struct { u64 x0 : 11; u64 p0 : 5; u64 x1 : 11; u64 p1 : 5; u64 y0 : 11; u64 p2 : 5; u64 y1 : 11; u64 p3 : 5; } Sci_00195F38;
-void map_draw_offscreen_copy_00195F38(u64 frame, u64 scissor, s32 w, s32 h) {
+void map_clear_render_target_00195F38(u64 frame, u64 scissor, s32 w, s32 h) {
     Q_00195F38 buf[32];
     Q_00195F38 *head = buf;
     Q_00195F38 *tag = head;
@@ -2854,7 +2854,7 @@ static inline s32 log2_001965A8(s32 v) {
     return r;
 }
 
-void map_render_mesh_to_texture_001965A8(u8 *data, f32 *min, f32 *max, s32 height, u64 frame, u64 scissor) {
+void map_poly_packet_set_planar_uv_001965A8(u8 *data, f32 *min, f32 *max, s32 height, u64 frame, u64 scissor) {
     ST_001965A8 st[3];
     f32 size[4];
     u64 clamp;
@@ -2955,10 +2955,10 @@ void map_render_mesh_to_texture_001965A8(u8 *data, f32 *min, f32 *max, s32 heigh
 typedef struct { u64 x0 : 11; u64 p0 : 5; u64 x1 : 11; u64 p1 : 5; u64 y0 : 11; u64 p2 : 5; u64 y1 : 11; u64 p3 : 5; } Sci_00196DB0;
 
 s32 map_data_compute_bounds_001964C0(u8 *data, f32 *min, f32 *max);
-void map_draw_offscreen_copy_00195F38();
+void map_clear_render_target_00195F38();
 void md_draw_simple_2bytes_002C0CB8();
 void md_draw_simple_002C0C58();
-void map_render_mesh_to_texture_001965A8();
+void map_poly_packet_set_planar_uv_001965A8();
 void gs_set_field_frame_001963F0(void);
 
 static inline s32 is_00196DB0(s32 v) {
@@ -3028,7 +3028,7 @@ s32 map_render_mesh_to_texture_fit_00196DB0(u8 *ctx, u8 *data, f32 *bmin, f32 *b
     sceGsSyncPath(0, 0);
     gs_send_env_packet_002B8AA0();
     sceGsSyncPath(0, 0);
-    ((void (*)(u64, u64, s32, s32))map_draw_offscreen_copy_00195F38)(frame, scissor, w, h);
+    ((void (*)(u64, u64, s32, s32))map_clear_render_target_00195F38)(frame, scissor, w, h);
     map_send_clear_packet_001890B8(ctx);
     map_send_draw_list_00189108(ctx);
     if (is_00196DB0(*(s32 *)(ctx + 0x27EC8) + 0x400)) {
@@ -3038,7 +3038,7 @@ s32 map_render_mesh_to_texture_fit_00196DB0(u8 *ctx, u8 *data, f32 *bmin, f32 *b
     }
     sceGsSyncPath(0, 0);
     gs_set_field_frame_001963F0();
-    ((void (*)(u8 *, f32 *, f32 *, s32, f32, u64, u64))map_render_mesh_to_texture_001965A8)(data, min, max, height, scale, frame, scissor);
+    ((void (*)(u8 *, f32 *, f32 *, s32, f32, u64, u64))map_poly_packet_set_planar_uv_001965A8)(data, min, max, height, scale, frame, scissor);
     return 0;
 }
 
@@ -3451,7 +3451,7 @@ void map_anim_tracks_init_001985A0(u8 *a0) {
     s32 *pd;
     s32 *pe;
     u8 *p = a0 + 8;
-    s32 v = sys_get_byte_00497A14_00100C48();
+    s32 v = sys_get_frame_time_mode_00100C48();
     D_00518598 = v;
     *(s32 *)(a0 + 4) = 0;
     for (i = 0;
@@ -3611,7 +3611,7 @@ s32 map_anim_play_00198AF8(u8 *a, s32 b, s32 c, s32 d) {
     G198AF8 *g;
     G198AF8 *g0;
     if (D_00518598 == 0) v = get_double_003514a8_00185538();
-    else v = get_value_003514ac_00185528();
+    else v = map_get_frame_count_00185528();
     g0 = (G198AF8 *)(a + 0x28000);
     f = 0;
     if (g0->tbl[c] == 0) f = g0->tbl2[c] != 0;
@@ -3701,7 +3701,7 @@ void map_anim_group_play_00198CB8(u8 *a, s32 b, s32 c, s32 d) {
     Src198CB8 *p;
 
     if (D_00518598 == 0) v = get_double_003514a8_00185538();
-    else v = get_value_003514ac_00185528();
+    else v = map_get_frame_count_00185528();
     for (i = 0; i < 64; i++) {
         e = (Row198CB8 *)(a + 0x28000 + i * 0x28);
         if (!(e->flags & 1)) {
@@ -3737,7 +3737,7 @@ s32 map_anim_play_once_00198DC0(void *a0, s32 b, s32 c, s32 d) {
         if ((e->flags & 1) && e->x6 == b) return 0;
     }
     if (D_00518598 == 0) v = get_double_003514a8_00185538();
-    else v = get_value_003514ac_00185528();
+    else v = map_get_frame_count_00185528();
     __asm__("" : "=r"(hold)); /* steering only: start of the range where $4 is kept free */
     for (i = 0; i < 64; i++) {
         e = (Row198CB8 *)(a + 0x28000 + i * 0x28);
@@ -3842,7 +3842,7 @@ void map_anim_track_update_00199020(u8 *a, u8 *track, u32 t) {
     void *q; /* the pool, then the next node: one variable, as the shared register shows */
     Node199020 *cur;
     Node199020 *next;
-    if (sys_get_flag_00497993_00100AA0() || (*(u32 *)(a + 0x27EA0) & 0x4000000)) {
+    if (sys_get_anim_paused_00100AA0() || (*(u32 *)(a + 0x27EA0) & 0x4000000)) {
         e->unk14 += t - e->unk18;
         e->unk18 = t;
         return;
@@ -3920,7 +3920,7 @@ void map_anim_frame_update_001991F8(u8 *a, E_00199370 *e, u32 t) {
     u8 *p;
     u32 s;
     u32 n;
-    if (sys_get_flag_00497993_00100AA0() != 0 || (*(s32 *)(a + 0x27EA0) & 0x4000000)) {
+    if (sys_get_anim_paused_00100AA0() != 0 || (*(s32 *)(a + 0x27EA0) & 0x4000000)) {
         e->x14 += t - e->x18;
         e->x18 = t;
         return;
@@ -3989,7 +3989,7 @@ void map_update_00199370(void *arg) {
     y = D_00518598;
     *(s32 *)(a + 0x46EAC) = *(s32 *)(a + 0x46EA8);
     if (y == 0) now = get_double_003514a8_00185538();
-    else now = get_value_003514ac_00185528();
+    else now = map_get_frame_count_00185528();
     {
         /* steering: register pin, only to reproduce the original's register choice in this empty loop */
         register u32 nn asm("$3");
@@ -4014,7 +4014,7 @@ void map_update_00199370(void *arg) {
         case 4:
             chr_get_node_world_matrix_00109E98(*(u8 **)(e + 0xC), *(s32 *)(e + 0x10), &m0);
             sceVu0UnitMatrix(&m1);
-            s = 1.0f / chr_get_body_field_30_0011AAD8(*(u8 **)(e + 0xC)) * 100.0f;
+            s = 1.0f / chr_get_body_scale_0011AAD8(*(u8 **)(e + 0xC)) * 100.0f;
             ((f32 *)&m1)[10] = s;
             ((f32 *)&m1)[5] = s;
             ((f32 *)&m1)[0] = s;

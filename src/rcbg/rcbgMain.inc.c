@@ -1,8 +1,8 @@
 
 void rcbg_pre_destroy_001A82E0(void);
-void rcbg_pre_call_cur_1A89E0_001A84A8(void);
-void rcbg_pre_call_cur_1A8AA8_001A84D0(void);
-void rcbg_pre_call_cur_1A8A78_001A84F8(void);
+void rcbg_pre_update_current_scene_001A84A8(void);
+void rcbg_pre_draw_current_scene_objects_001A84D0(void);
+void rcbg_pre_draw_current_scene_post_001A84F8(void);
 void rcbg_dbg_draw_001A08A0(void);
 void rcbg_poll_pending_001A3DC8(void);
 
@@ -36,16 +36,16 @@ void rcbg_destroy_001A3BD0(void) {
 void rcbg_update_001A3CC8(void) {
     if (tk_sys_get_debug_enable_flag_0031C620() && tk_sys_get_debug_build_flag_0031C610()) rcbg_poll_pending_001A3DC8();
     if (((s32 *)D_00366490)[2] == 0) rcbg_update_load_001A3E18();
-    if (D_00366490 && *(s32 *)D_00366490) rcbg_pre_call_cur_1A89E0_001A84A8();
+    if (D_00366490 && *(s32 *)D_00366490) rcbg_pre_update_current_scene_001A84A8();
     if (tk_sys_get_debug_enable_flag_0031C620() && tk_sys_get_debug_build_flag_0031C610()) rcbg_dbg_draw_001A08A0();
 }
 
-void rcbg_draw_a_001A3D68(void) {
-    if (D_00366490 && *(s32 *)D_00366490) rcbg_pre_call_cur_1A8AA8_001A84D0();
+void rcbg_draw_current_objects_001A3D68(void) {
+    if (D_00366490 && *(s32 *)D_00366490) rcbg_pre_draw_current_scene_objects_001A84D0();
 }
 
-void rcbg_draw_b_001A3D98(void) {
-    if (D_00366490 && *(s32 *)D_00366490) rcbg_pre_call_cur_1A8A78_001A84F8();
+void rcbg_draw_current_post_001A3D98(void) {
+    if (D_00366490 && *(s32 *)D_00366490) rcbg_pre_draw_current_scene_post_001A84F8();
 }
 
 extern s32 t_001BEAF8(void) __asm__("func_001BEAF8");
@@ -73,7 +73,7 @@ s32 rcbg_get_map_no_001A3EA8(void) {
     s32 r;
     if (btl_get_scene_id_001BEAF8()) { printf(D_00481280);
     return 0;
-    } r = atel_get_130EB0_00147780();
+    } r = atel_get_map_no_00147780();
     return r;
 }
 
@@ -197,7 +197,7 @@ static inline s32 get_cur_001A41B8(void) {
     return (s32)e;
 }
 
-void rcbg_cur_call_1A8978_001A41B8(s32 v) {
+void rcbg_remove_current_objects_by_id_001A41B8(s32 v) {
     if (get_mgr_001A41B8()) {
         if (get_cur_001A41B8()) {
             rcbg_obj_remove_all_by_id_001A8978((u8 *)get_cur_001A41B8(), v);

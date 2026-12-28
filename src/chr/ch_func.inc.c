@@ -1,5 +1,5 @@
 
-f32 chr_get_field_530_00116B60(u8 * a) {
+f32 chr_get_vertical_velocity_00116B60(u8 * a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -11,7 +11,7 @@ f32 chr_get_field_530_00116B60(u8 * a) {
     } return *(f32 *)((u8 *)a + 0x530);
 }
 
-f32 chr_add_field_530_00116C10(u8 * a, f32 b) {
+f32 chr_add_vertical_velocity_00116C10(u8 * a, f32 b) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -23,7 +23,7 @@ f32 chr_add_field_530_00116C10(u8 * a, f32 b) {
     } return *(f32 *)((u8 *)a + 0x530) += b;
 }
 
-void chr_reset_field_852_00116CD8(u8 *a) {
+void chr_invalidate_map_triangle_00116CD8(u8 *a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -728,7 +728,7 @@ s32 chr_get_byte_19D_001196D0(u8 * a) {
     } return *(s8 *)((u8 *)a + 0x19D);
 }
 
-void chr_set_field_77C_00119780(u8 * a, s32 b) {
+void chr_set_motion_speed_00119780(u8 * a, s32 b) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -740,7 +740,7 @@ void chr_set_field_77C_00119780(u8 * a, s32 b) {
     } *(u16 *)((u8 *)a + 0x77C) = b;
 }
 
-s32 chr_get_field_77C_00119840(u8 * a) {
+s32 chr_get_motion_speed_00119840(u8 * a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -752,7 +752,7 @@ s32 chr_get_field_77C_00119840(u8 * a) {
     } return *(s16 *)((u8 *)a + 0x77C);
 }
 
-void chr_set_field_110_001198F0(u8 * a, s32 b) {
+void chr_set_root_matrix_override_001198F0(u8 * a, s32 b) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -764,7 +764,7 @@ void chr_set_field_110_001198F0(u8 * a, s32 b) {
     } *(s32 *)((u8 *)a + 0x110) = b;
 }
 
-void chr_set_field_114_001199B0(u8 * a, f32 fb) {
+void chr_set_normal_matrix_scale_001199B0(u8 * a, f32 fb) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -776,7 +776,7 @@ void chr_set_field_114_001199B0(u8 * a, f32 fb) {
     } *(f32 *)((u8 *)a + 0x114) = fb;
 }
 
-s32 chr_get_field_110_00119A70(s32 a) {
+s32 chr_get_root_matrix_override_00119A70(s32 a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -818,7 +818,7 @@ s32 chr_set_slot_value_or_default_00119BE0(u8 *a, s32 b, s32 c) {
     }
 }
 
-f32 chr_set_field_17C_00119CD8(u8 *a, f32 x) {
+f32 chr_set_run_speed_threshold_00119CD8(u8 *a, f32 x) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -864,7 +864,7 @@ f32 chr_exchange_field_52C_00119E78(u8 *a, f32 b) {
     return r;
 }
 
-f32 chr_exchange_field_180_00119F38(u8 *a, f32 x) {
+f32 chr_exchange_draw_distance_00119F38(u8 *a, f32 x) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -903,7 +903,7 @@ void chr_set_byte_19B_0011A0C0(u8 * a, s32 b) {
     } *(u8 *)((u8 *)a + 0x19B) = b;
 }
 
-f32 chr_get_body_field_1C_0011A180(u8 * a) {
+f32 chr_get_body_shadow_radius_0011A180(u8 * a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -915,7 +915,7 @@ f32 chr_get_body_field_1C_0011A180(u8 * a) {
     } return *(f32 *)(*(u8 **)((u8 *)a + 0x1E0) + 0x1C);
 }
 
-f32 chr_exchange_field_510_0011A238(u8 *a, f32 x) {
+f32 chr_exchange_shadow_radius_0011A238(u8 *a, f32 x) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -981,7 +981,7 @@ void chr_set_field_520_0011A550(u8 *a, f32 x) {
     else *(f32 *)(a + 0x520) = x;
 }
 
-f32 chr_get_field_51C_0011A628(s32 a) {
+f32 chr_get_height_0011A628(s32 a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -993,7 +993,7 @@ f32 chr_get_field_51C_0011A628(s32 a) {
     } return *(f32 *)((u8 *)a + 0x51C);
 }
 
-void chr_set_field_51C_0011A6D8(u8 *a, f32 x) {
+void chr_set_height_0011A6D8(u8 *a, f32 x) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1006,7 +1006,7 @@ void chr_set_field_51C_0011A6D8(u8 *a, f32 x) {
     else *(f32 *)(a + 0x51C) = x;
 }
 
-f32 chr_get_body_field_20_0011A7B0(u8 * a) {
+f32 chr_get_body_radius_0011A7B0(u8 * a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1018,15 +1018,15 @@ f32 chr_get_body_field_20_0011A7B0(u8 * a) {
     } return *(f32 *)(*(u8 **)((u8 *)a + 0x1E0) + 0x20);
 }
 
-void chr_all_set_field_510_0011A868(f32 a) {
+void chr_all_set_shadow_radius_0011A868(f32 a) {
     u8 *p;
     for (p = D_003514DC;
     p != D_003514DC + D_003514E0 * 0x860;
-    p += 0x860) { if (*(s8 *)(p + 2)) chr_exchange_field_510_0011A238(p, a);
+    p += 0x860) { if (*(s8 *)(p + 2)) chr_exchange_shadow_radius_0011A238(p, a);
     };
 }
 
-void chr_set_field_766_0011A900(u8 *a, s32 v) {
+void chr_set_motion_blend_frames_0011A900(u8 *a, s32 v) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1040,7 +1040,7 @@ void chr_set_field_766_0011A900(u8 *a, s32 v) {
     if (!v) *(u64 *)(a + 0x850) |= 4;
 }
 
-void chr_set_field_768_0011A9F8(u8 *a, s32 v) {
+void chr_set_next_motion_blend_frames_0011A9F8(u8 *a, s32 v) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1054,7 +1054,7 @@ void chr_set_field_768_0011A9F8(u8 *a, s32 v) {
     else *(s16 *)(a + 0x768) = 1;
 }
 
-f32 chr_get_body_field_30_0011AAD8(u8 * a) {
+f32 chr_get_body_scale_0011AAD8(u8 * a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1099,7 +1099,7 @@ s32 chr_is_draw_suppressed_0011AC50(u8 *a) {
     return r;
 }
 
-void chr_set_field_1A4_0011AD40(u8 * a, s32 b) {
+void chr_set_btl_chr_id_0011AD40(u8 * a, s32 b) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1111,7 +1111,7 @@ void chr_set_field_1A4_0011AD40(u8 * a, s32 b) {
     } *(s32 *)((u8 *)a + 0x1A4) = b;
 }
 
-s32 chr_get_field_852_0011AE00(u8 * a) {
+s32 chr_get_map_triangle_0011AE00(u8 * a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1135,7 +1135,7 @@ s32 chr_get_body_field_124_0011AEB0(u8 * a) {
     } return *(s32 *)(*(u8 **)((u8 *)a + 0x1E0) + 0x124);
 }
 
-s32 chr_get_field_72C_0011AF68(u8 * a) {
+s32 chr_get_tex_anim_slot_0011AF68(u8 * a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1198,7 +1198,7 @@ void chr_set_flag_1A8_bit62_0011B240(u8 * a, s32 b) {
 extern u8 D_00479FA8[];
 extern u8 D_0047A018[];
 
-s32 chr_set_part_field_18_0011B328(s32 a0, s32 i, s32 v) {
+s32 chr_model_set_hide_0011B328(s32 a0, s32 i, s32 v) {
     u8 *a = (u8 *)a0;
     s32 old;
     SAVE_RA(D_00358EAC);
@@ -1222,7 +1222,7 @@ s32 chr_set_part_field_18_0011B328(s32 a0, s32 i, s32 v) {
     return old;
 }
 
-s32 chr_get_part_field_18_0011B490(s32 a0, s32 b) {
+s32 chr_model_get_hide_0011B490(s32 a0, s32 b) {
     u8 *a = (u8 *)a0;
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
@@ -1238,7 +1238,7 @@ s32 chr_get_part_field_18_0011B490(s32 a0, s32 b) {
     } return *(s8 *)(*(u8 **)(a + 0x1D8) + b * 0x30 + 0x18);
 }
 
-s32 chr_get_part_field_4_0011B5A8(u8 *a, s32 i) {
+s32 chr_model_get_norm_ptr_0011B5A8(u8 *a, s32 i) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1256,7 +1256,7 @@ s32 chr_get_part_field_4_0011B5A8(u8 *a, s32 i) {
     } return *(s32 *)(*(u8 **)(a + 0x1D8) + i * 0x30 + 4);
 }
 
-s32 chr_get_part_field_8_0011B6F8(u8 *a, s32 i) {
+s32 chr_model_get_vtex_ptr_0011B6F8(u8 *a, s32 i) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1274,7 +1274,7 @@ s32 chr_get_part_field_8_0011B6F8(u8 *a, s32 i) {
     } return *(s32 *)(*(u8 **)(a + 0x1D8) + i * 0x30 + 8);
 }
 
-void chr_set_part_field_14_0011B848(u8 *a, s32 idx, f32 f) {
+void chr_model_set_alpha_0011B848(u8 *a, s32 idx, f32 f) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1367,7 +1367,7 @@ s32 chr_get_move_type_0011BDD0(u8 * a) {
     } return *(s8 *)((u8 *)a + 0x198);
 }
 
-void chr_set_move_type_1_0011BE80(u8 * a) {
+void chr_start_jump_0011BE80(u8 * a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1379,12 +1379,12 @@ void chr_set_move_type_1_0011BE80(u8 * a) {
     } ((void (*)(s32, s32))chr_set_move_type_0011BD10)((s32)a, 0x1);
 }
 
-void chr_set_default_values_003544AC_0011BF38(f32 arg0, f32 arg1) {
-    chr_set_default_value_003544B0_0010C400(arg0);
-    chr_set_default_value_003544AC_0010C3D0(arg1);
+void chr_set_default_jump_and_gravity_0011BF38(f32 arg0, f32 arg1) {
+    chr_set_default_jump_speed_0010C400(arg0);
+    chr_set_default_gravity_0010C3D0(arg1);
 }
 
-s32 chr_is_move_type_1_0011BF60(void *arg0) {
+s32 chr_is_jumping_0011BF60(void *arg0) {
     return *(s8 *)((u8 *)arg0 + 0x198) == 1;
 }
 

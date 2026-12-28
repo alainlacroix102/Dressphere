@@ -46,7 +46,7 @@ void rcfx_damp_apply_001B4C98(u8 *a, u8 *s) {
     }
 }
 
-void unk_set_367010_367014_001B4CF8(s32 arg0, s32 arg1) {
+void cam_set_screen_size_001B4CF8(s32 arg0, s32 arg1) {
     D_00367010 = arg0;
     D_00367014 = arg1;
 }

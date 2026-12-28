@@ -32,27 +32,27 @@ f32 spline_refine_nearest_param_00255E50(s32 a, f32 x, f32 y, f32 z, f32 *px, f3
     for (i = 0; i < 40; i++) {
         step = k / (f32)(i * i + 1);
         if (flag == 0) {
-            math_bezier_eval_flag1_003165D0((s32)tbl[0], data, n, D_0037D370 - step);
+            math_quadratic_spline_position_003165D0((s32)tbl[0], data, n, D_0037D370 - step);
         } else {
-            math_spline_eval_flag1_00316898((s32)tbl[0], data, n, D_0037D370 - step);
+            math_cubic_spline_position_00316898((s32)tbl[0], data, n, D_0037D370 - step);
         }
         dx = v1[0] - x;
         dy = v1[1] - y;
         dz = v1[2] - z;
         d0 = dx * dx + dy * dy + dz * dz;
         if (flag == 0) {
-            math_bezier_eval_flag1_003165D0((s32)tbl[1], data, n, D_0037D370 + step);
+            math_quadratic_spline_position_003165D0((s32)tbl[1], data, n, D_0037D370 + step);
         } else {
-            math_spline_eval_flag1_00316898((s32)tbl[1], data, n, D_0037D370 + step);
+            math_cubic_spline_position_00316898((s32)tbl[1], data, n, D_0037D370 + step);
         }
         dx = v2[0] - x;
         dy = v2[1] - y;
         dz = v2[2] - z;
         d1 = dx * dx + dy * dy + dz * dz;
         if (flag == 0) {
-            math_bezier_eval_flag1_003165D0((s32)v0, data, n, D_0037D370);
+            math_quadratic_spline_position_003165D0((s32)v0, data, n, D_0037D370);
         } else {
-            math_spline_eval_flag1_00316898((s32)v0, data, n, D_0037D370);
+            math_cubic_spline_position_00316898((s32)v0, data, n, D_0037D370);
         }
         dx = v0[0] - x;
         dy = v0[1] - y;
@@ -123,11 +123,11 @@ void spline_find_nearest_point_00256180(s32 node, f32 x, f32 y, f32 z, s32 flag)
     step = 1.0f / (f32)(n * 10);
     best = 999999.0f;
     D_0037D370 = t;
-    if (!flag) math_bezier_eval_flag1_003165D0((s32)prev, pts, n, t);
-    else math_spline_eval_flag1_00316898((s32)prev, pts, n, t);
+    if (!flag) math_quadratic_spline_position_003165D0((s32)prev, pts, n, t);
+    else math_cubic_spline_position_00316898((s32)prev, pts, n, t);
     do {
-        if (!flag) math_bezier_eval_flag1_003165D0((s32)cur, pts, n, t);
-        else math_spline_eval_flag1_00316898((s32)cur, pts, n, t);
+        if (!flag) math_quadratic_spline_position_003165D0((s32)cur, pts, n, t);
+        else math_cubic_spline_position_00316898((s32)cur, pts, n, t);
         dx = cur[0] - prev[0];
         dy = cur[1] - prev[1];
         dz = cur[2] - prev[2];
@@ -167,7 +167,7 @@ typedef struct {
 extern f32 D_003670CC;
 void mat4_make_lookat_roll_001BC568(u8 *, u8 *, u8 *, u8 *, f32);
 
-void camera_update_256410_00256410(G_00256410 *g) {
+void cam_apply_lookat_to_map_00256410(G_00256410 *g) {
     s32 i;
 
     D_003670CC = g->x50510;

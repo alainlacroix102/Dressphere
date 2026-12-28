@@ -342,7 +342,7 @@ typedef struct { u64 d[8]; } Q64;
 typedef struct Bigint { struct Bigint *next; s32 k, maxwds, sign, wds; u32 x[1]; } Bigint;
 /* 16-byte block copied with two ld/sd pairs (two xyzw position vectors; chr_set_position_00116F48) */
 typedef struct { u64 d[2]; } Q16;
-/* Degrees to radians, wrapped into [-pi, pi]; inlined into script commands (chr_op_model_set_angle_10AB98_00165968, chr_op_model_set_angles_10DC18_00166318) */
+/* Degrees to radians, wrapped into [-pi, pi]; inlined into script commands (chr_op_set_angles_16C_00165968, chr_op_look_at_angles_00166318) */
 static inline f32 DegToRadWrap(f32 d) {
     f32 r = d * 3.14159202575683594f / 180.0f;
     while (r > 3.14159202575683594f) r -= 6.28318405151367188f;
@@ -550,7 +550,7 @@ typedef struct {
     u32 b23 : 8;
     u32 b31 : 1;
 } ScrFlags_0014E370;
-/* draw_build_window_packet_00211C10 */
+/* draw_build_window_fill_layers_00211C10 */
 typedef union { u64 d[2]; s32 w[4]; } GifTag_00211C10;
 /* mscd_init_001741B8 */
 typedef struct W_001741B8 { u8 pad0[0x28]; s32 x28; s32 x2C; } W_001741B8;

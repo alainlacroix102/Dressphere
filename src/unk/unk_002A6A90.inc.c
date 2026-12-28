@@ -285,7 +285,7 @@ u8 *ef_op_model_commands_002A7278(u8 *a0, u8 *p) {
         ((void (*)(s32))exit)(1);
     case 0x6000:
         __asm__ volatile ("lh $2, 0x0(%1)\n\tlh $3, 0x4(%1)\n\tpextlh %0, $3, $2\n\tlh $2, 0x2(%1)\n\tlh $3, 0x6(%1)\n\tpextlh $2, $3, $2\n\tpextlh %0, $2, %0" : "+r" (v) : "r" (p + *(s16 *)(p + 6)) : "$2", "$3", "memory");
-        ((void (*)(s32, s32, s32, u64))ef_apply_002C0480_to_range_002A74A8)(w, *(s16 *)(p + 2), *(s16 *)(p + 4), v);
+        ((void (*)(s32, s32, s32, u64))ef_model_set_tex_range_002A74A8)(w, *(s16 *)(p + 2), *(s16 *)(p + 4), v);
         p += 8;
         break;
     case 0x7000:
@@ -296,7 +296,7 @@ u8 *ef_op_model_commands_002A7278(u8 *a0, u8 *p) {
     return p;
 }
 
-void ef_apply_002C0480_to_range_002A74A8(s32 a, s32 b, s32 c, s32 d) {
+void ef_model_set_tex_range_002A74A8(s32 a, s32 b, s32 c, s32 d) {
     s32 i;
     s32 *p;
     for (i = b;
@@ -417,7 +417,7 @@ s32 ef_model_count_triangles_002A78F8(s32 a) {
     sum = 0;
     for (i = 0; i < n; i++) {
         g = (u8 *)chr_get_part_00111A88((void *)a, i);
-        m = chr_part_get_header_6_00111AB0(g);
+        m = chr_part_get_mesh_count_00111AB0(g);
         e = (u8 *)chr_part_get_header_10_00111AA0(g);
         for (j = 0; j < m; j++, e += 0xC) {
             if (e[0] & 1) {
@@ -460,7 +460,7 @@ s32 ef_model_get_triangle_002A7A80(s32 a, s32 idx, s32 *o1, s32 *o2, s32 *o3) {
     n = chr_model_get_field_6_if_new_version_00111A30(a);
     for (; i < n; i++) {
         g = (u8 *)chr_get_part_00111A88((void *)a, i);
-        m = chr_part_get_header_6_00111AB0(g);
+        m = chr_part_get_mesh_count_00111AB0(g);
         e = (u8 *)chr_part_get_header_10_00111AA0(g);
         for (j = 0; j < m; j++, e += 0xC) {
             if (e[0] & 1) {
@@ -514,7 +514,7 @@ s32 ef_model_get_triangle_002A7A80(s32 a, s32 idx, s32 *o1, s32 *o2, s32 *o3) {
 }
 
 void ef_model_copy_triangle_vertices_002A7E00(void *a, s32 b, s32 i, s32 j, s32 k, u8 *out) {
-    u128 *t = (u128 *)chr_part_get_field_8_00111AC0((void *)chr_get_part_00111A88(a, b));
+    u128 *t = (u128 *)chr_part_get_vertex_buffer_00111AC0((void *)chr_get_part_00111A88(a, b));
     __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x0(%0)" : : "r" (out), "r" (t + i) : "$2", "memory");
     __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x10(%0)" : : "r" (out), "r" (t + j) : "$2", "memory");
     __asm__ volatile ("lq $2, 0x0(%1)\n\tsq $2, 0x20(%0)" : : "r" (out), "r" (t + k) : "$2", "memory");
@@ -582,7 +582,7 @@ extern s16 D_003842B0[];
 extern s16 D_003842C0[];
 extern s16 D_003842D8[];
 
-void ef_draw_fade_overlay_from_resource_002A8058(s32 a) {
+void ef_draw_time_counter_002A8058(s32 a) {
     s8 d[16];
     s32 h;
     s32 x;
@@ -719,8 +719,8 @@ u8 *ef_op_model_draw_commands_002A83E0(u8 *a, u8 *p) {
     }
     case 1: {
         f32 x, y;
-        ef_vp_command_002953A0(a, (s32)p);
-        x = btl_chr_get_height_11A628_001C7810(o->b18);
+        ef_debug_print_vp_code_002953A0(a, (s32)p);
+        x = btl_chr_get_scaled_height_001C7810(o->b18);
         y = btl_chr_get_radius_001C77C8(o->b18);
         if (x < y) x = y;
         p += 2;
@@ -738,7 +738,7 @@ u8 *ef_op_model_draw_commands_002A83E0(u8 *a, u8 *p) {
     case 3:
         o->hD6 = *(u16 *)(p + 2);
         p += 4;
-        ppp_chara_dlg_refresh_thunk_a_0025A008(w, o->hD6);
+        ppp_chara_dlg_set_flags_0025A008(w, o->hD6);
         break;
     case 4: {
         u8 *r = ef_task_find_by_id_00294A40(a + 0x300, (u8 *)o, *(s16 *)(p + 2));
@@ -747,7 +747,7 @@ u8 *ef_op_model_draw_commands_002A83E0(u8 *a, u8 *p) {
         break;
     }
     case 5:
-        ppp_set_entry_flag1_00259E50(w, *(s16 *)(p + 2));
+        ppp_mng_disable_entry_draw_00259E50(w, *(s16 *)(p + 2));
         p += 4;
         break;
     case 7:
@@ -760,16 +760,16 @@ u8 *ef_op_model_draw_commands_002A83E0(u8 *a, u8 *p) {
         break;
     case 8:
         p += 2;
-        ppp_chara_dlg_refresh_thunk_c_0025A0B0(w, D_00459A00[o->b18]);
+        ppp_chara_dlg_set_chr_0025A0B0(w, D_00459A00[o->b18]);
         break;
     case 9:
         p += 2;
-        ppp_chara_dlg_refresh_thunk_b_0025A0A0(w, D_00459A00[o->b18]);
+        ppp_chara_dlg_set_target_chr_0025A0A0(w, D_00459A00[o->b18]);
         break;
     case 10: {
         s32 r = ef_chr_lookup_handle_00298A30(*(s16 *)(p + 2));
         p += 4;
-        ppp_chara_dlg_refresh_thunk_b_0025A0A0(w, r);
+        ppp_chara_dlg_set_target_chr_0025A0A0(w, r);
         break;
     }
     case 11:
@@ -963,7 +963,7 @@ u8 *ef_op_chr_motion_commands_002A8C58(u8 *a, u8 *b) {
     case 5: {
         s32 q = D_00459A00[o[0x18]];
         b += 2;
-        chr_set_field_768_0011A9F8((u8 *)q, 0);
+        chr_set_next_motion_blend_frames_0011A9F8((u8 *)q, 0);
         chr_reset_physics_parts_0010F5C8(q);
         break;
     }
@@ -989,7 +989,7 @@ u8 *ef_op_chr_motion_commands_002A8C58(u8 *a, u8 *b) {
         }
         break;
     case 10: {
-        s32 r = ef_lookup_table_from_001CE3E0_00294F08(e) * 2;
+        s32 r = ef_get_chr_dress_index_620_00294F08(e) * 2;
         motion_set(o[0x18], *(u16 *)(b + *(s16 *)(b + 2) + r), 0, e);
         b += 4;
         break;
@@ -998,50 +998,50 @@ u8 *ef_op_chr_motion_commands_002A8C58(u8 *a, u8 *b) {
     return b;
 }
 
-u8 *ef_op_chr_commands_b_002A8E48(u8 *a, u8 *p) {
+u8 *ef_op_chr_state_motion_commands_002A8E48(u8 *a, u8 *p) {
     u8 *s = *(u8 **)(a + 0x220);
     s32 id = s[0x18];
     s32 v;
     u8 *t = (u8 *)D_00459A00[id];
     switch ((*(s16 *)(a + 0x21A) & 0xF000) >> 12) {
     case 0:
-        chr_set_field_77C_00119780(t, *(u16 *)(p + 2));
+        chr_set_motion_speed_00119780(t, *(u16 *)(p + 2));
         p += 4;
         break;
     case 1:
-        ((s32 (*)(u8 *, u8 *))ef_vp_command_002953A0)(a, p);
+        ((s32 (*)(u8 *, u8 *))ef_debug_print_vp_code_002953A0)(a, p);
         if (*(s8 *)(a + 0x211) == 0) {
             btl_change_chr_state_motion_001D6F50(s[0x18], 1);
         }
         p += 2;
         break;
     case 2:
-        ((s32 (*)(u8 *, u8 *))ef_vp_command_002953A0)(a, p);
+        ((s32 (*)(u8 *, u8 *))ef_debug_print_vp_code_002953A0)(a, p);
         btl_change_chr_state_motion_001D6F50(s[0x18], D_00384818[*(u16 *)(p + 2)]);
         p += 4;
         break;
     case 5:
-        ((s32 (*)(u8 *, u8 *))ef_vp_command_002953A0)(a, p);
+        ((s32 (*)(u8 *, u8 *))ef_debug_print_vp_code_002953A0)(a, p);
         btl_change_chr_state_motion_001D6F50(s[0x18], D_00384838[*(u16 *)(p + 2)]);
         p += 4;
         break;
     case 3:
         v = *(u16 *)(p + 2) & 0x800;
-    btl_chr_set_alpha_11AB90_001C7208(id, v != 0);
+    btl_chr_set_model_byte_19c_001C7208(id, v != 0);
         p += 2;
         break;
     case 4:
         v = *(u16 *)(p + 2) & 0x800;
-    btl_all_chr_set_11AB90_001C72F0(v != 0);
+    btl_all_chr_set_model_byte_19c_001C72F0(v != 0);
         p += 2;
         break;
     }
     return p;
 }
 
-s32 ef_lookup_table_from_001CE408_00294EB8(s32);
-s32 ef_lookup_table_from_00306C78_00294F58(void);
-s32 ef_get_00306C78_mode_00294FA8(void);
+s32 ef_get_chr_dress_index_622_00294EB8(s32);
+s32 ef_get_dng_dress_index_00294F58(void);
+s32 ef_get_dng_weapon_mode_00294FA8(void);
 void ef_chr_get_joint_position_002AA9C0(u8 *, s32, s32);
 
 typedef struct {
@@ -1090,12 +1090,12 @@ u8 *ef_op_chr_motion_sequence_002A8F98(u8 *a, u8 *pc) {
     s32 x;
 
     if (*(s8 *)(a + 0x21E)) {
-        j = ef_lookup_table_from_001CE408_00294EB8(w[0x18]);
+        j = ef_get_chr_dress_index_622_00294EB8(w[0x18]);
         k = w[0x18];
         if (k >= 4) k = 0;
     } else {
-        j = ef_lookup_table_from_00306C78_00294F58();
-        k = ef_get_00306C78_mode_00294FA8();
+        j = ef_get_dng_dress_index_00294F58();
+        k = ef_get_dng_weapon_mode_00294FA8();
     }
     n = k * 0x12 + j;
     p = &D_00384308[n];
@@ -1160,11 +1160,11 @@ u8 *ef_op_chr_motion_sequence_002A8F98(u8 *a, u8 *pc) {
 
 void mat_rotate_zyx_002BD9A0(u8 *, u8 *, u8 *);
 
-u8 *ef_op_chr_motion_draw_002A9220(u8 *a, u8 *pc) {
+u8 *ef_op_chr_place_model_002A9220(u8 *a, u8 *pc) {
     u8 *s = *(u8 **)(a + 0x220);
     s32 t = D_00459A00[s[0x18]];
     s32 r;
-    chr_get_body_field_30_0011AAD8((u8 *)t);
+    chr_get_body_scale_0011AAD8((u8 *)t);
     if (*(u16 *)(a + 0x21A) & 0x800) {
         r = ef_task_get_parent_matrix_002A7010(a, s);
     }
@@ -1221,7 +1221,7 @@ u8 *ef_op_chr_motion_draw_002A9220(u8 *a, u8 *pc) {
             *(f32 *)(a + 0xB8) = z;
             *(f32 *)(a + 0xB0) = z;
         }
-        ((s32 (*)(s32))ef_check_001C6810_or_001BD7C0_002952B8)(s[0x18]);
+        ((s32 (*)(s32))ef_chr_check_btl_byte_10c_002952B8)(s[0x18]);
         ((void (*)(u8 *, u8 *, u8 *))mat_apply_vec_002BDFB8)(a + 0x40, a, b);
         ((void (*)(u8 *, u8 *, u8 *))mat_apply_vec_002BDFB8)(a + 0x50, a + 0x100, b);
         *(f32 *)(a + 0x30) = *(f32 *)(a + 0x30) - (*(f32 *)(a + 0x40) - *(f32 *)(a + 0x30)) * 0.5f;
@@ -1253,12 +1253,12 @@ extern u8 D_003842F0[];
 
 /* Cases 0, 1, 2 and 7 end with the same "s += 4; break;"; the gotos between them give the original's
    merging of the call tails. */
-u8 *ef_op_chr_bone_commands_002A9618(u8 *a, u8 *s) {
+u8 *ef_op_chr_bone_position_002A9618(u8 *a, u8 *s) {
     u8 *o = *(u8 **)(a + 0x220);
     s32 flag = *(u16 *)(a + 0x21A) & 1;
     u16 k = *(u16 *)(s + 2);
     s32 h = D_00459A00[o[0x18]];
-    f32 f = chr_get_body_field_30_0011AAD8((u8 *)h);
+    f32 f = chr_get_body_scale_0011AAD8((u8 *)h);
     u8 *p;
     f32 *q;
     f32 v;
@@ -1454,10 +1454,10 @@ u8 *ef_op_chr_bone_commands_002A9618(u8 *a, u8 *s) {
             return s + 6;
         }
     case 9: {
-            ef_vp_command_002953A0(a, (s32)s);
+            ef_debug_print_vp_code_002953A0(a, (s32)s);
             h = btl_chr_get_weapon_model_001C6338(o[0x18], 0);
             x = btl_chr_get_weapon_model_001C6338(o[0x18], 1);
-            if (ef_lookup_table_from_001CE408_00294EB8(o[0x18]) == 10) {
+            if (ef_get_chr_dress_index_622_00294EB8(o[0x18]) == 10) {
                 if (h != 0 && x != 0 && (rand_int_rands_002BBB00(0x100) & 1)) {
                     h = x;
                 }
@@ -1484,7 +1484,7 @@ u8 *ef_op_chr_bone_commands_002A9618(u8 *a, u8 *s) {
         vec3_scale_002BE1C0(p, 16.0f, a);
         break;
     default:
-        ef_vp_command_002953A0(a, (s32)s);
+        ef_debug_print_vp_code_002953A0(a, (s32)s);
         p = o + 0x40;
         btl_chr_get_position_001C7CA8(o[0x18], (s32)a);
         vec3_scale_002BE1C0(p, 16.0f, a);
@@ -1524,9 +1524,9 @@ s16 *ef_op_chr_model_copy_commands_002A9E38(u8 *a0, s16 *pc) {
         u8 *e;
         ef_chr_set_model_byte14_002AB0A8(w, h, *(u8 **)(a0 + 0x3A8));
         n = pc[2];
-        chr_set_texture_base_a_00113818((u8 *)h, -1, 0x3C00);
-        chr_set_texture_base_b_00113840((u8 *)h, -1, 0x2EE0);
-        r = ef_model_copy_size_a_002AAD68(h, n, 1);
+        chr_set_texture_vram_base_00113818((u8 *)h, -1, 0x3C00);
+        chr_set_clut_vram_base_00113840((u8 *)h, -1, 0x2EE0);
+        r = ef_model_copy_size_skip_flagged_parts_002AAD68(h, n, 1);
         if (!r) return pc + 3;
         obj = ((s32 (*)(s32, s32))op_malloc)(*(s32 *)(a0 + 0x3A8), r);
         v = pc[1];
@@ -1571,20 +1571,20 @@ s16 *ef_op_chr_model_copy_commands_002A9E38(u8 *a0, s16 *pc) {
         break;
     }
     case 0x4000:
-        chr_set_texture_base_a_00113818((u8 *)h, -1, -1);
+        chr_set_texture_vram_base_00113818((u8 *)h, -1, -1);
         pc += 1;
-        chr_set_texture_base_b_00113840((u8 *)h, -1, -1);
+        chr_set_clut_vram_base_00113840((u8 *)h, -1, -1);
         chr_tex_dispose_stone_00121768(h);
         break;
     case 0x7000:
-        chr_set_texture_base_a_00113818((u8 *)h, -1, -1);
+        chr_set_texture_vram_base_00113818((u8 *)h, -1, -1);
         pc += 1;
-        chr_set_texture_base_b_00113840((u8 *)h, -1, -1);
+        chr_set_clut_vram_base_00113840((u8 *)h, -1, -1);
         break;
     case 0x5000:
-        chr_upload_textures_a_00113A08((u8 *)h, -1);
+        chr_upload_textures_00113A08((u8 *)h, -1);
         pc += 1;
-        chr_upload_textures_b_00113AD8((u8 *)h, -1);
+        chr_upload_cluts_00113AD8((u8 *)h, -1);
         break;
     case 0x6000: {
         u8 *p2C0;
@@ -1656,11 +1656,11 @@ u8 *ef_op_chr_bone_matrix_commands_002AA4B8(u8 *a, u8 *b) {
 
     switch (*(s16 *)(a + 0x21A) & 0xF000) {
     case 0:
-        ((s32 (*)(u8 *, u8 *))ef_vp_command_002953A0)(a, b);
+        ((s32 (*)(u8 *, u8 *))ef_debug_print_vp_code_002953A0)(a, b);
         n = *(s16 *)(b + 2);
         break;
     case 0x1000:
-        ((s32 (*)(u8 *, u8 *))ef_vp_command_002953A0)(a, b);
+        ((s32 (*)(u8 *, u8 *))ef_debug_print_vp_code_002953A0)(a, b);
         n = *(f32 *)(b[2] + p);
         break;
     default:
@@ -1707,7 +1707,7 @@ void ef_model_copy_cue_remove_002AB360(s32);
 void ef_chr_get_joint_position_002AA9C0(u8 *, s32, s32);
 void ef_chr_get_scaled_position_002AAB00(u8 *, s32, f32, u8 *, u8 *, s32);
 void opus_mdc_break_make(s32, s32, s16 *, u8 *, u8 *, f32);
-void ef_model_break_draw_002ABA20(s32, u8 *, u8 *, u8 *, s32);
+void ef_model_break_update_draw_002ABA20(s32, u8 *, u8 *, u8 *, s32);
 
 s16 *ef_op_chr_break_commands_002AA660(u8 *a0, s16 *pc) {
     u8 *m = *(u8 **)(a0 + 0x220);
@@ -1720,7 +1720,7 @@ s16 *ef_op_chr_break_commands_002AA660(u8 *a0, s16 *pc) {
     switch (*(s16 *)(a0 + 0x21A) & 0xF000) {
     case 0: {
         u8 *p;
-        ef_vp_command_002953A0(a0, (s32)pc);
+        ef_debug_print_vp_code_002953A0(a0, (s32)pc);
         bit = 1;
         for (i = 0; i < 3; i++) {
             if (!(*(s8 *)(a300 + 0x3B) & bit)) goto found;
@@ -1732,9 +1732,9 @@ s16 *ef_op_chr_break_commands_002AA660(u8 *a0, s16 *pc) {
     found:
         n = (i << 20) + 0x1B00000;
         *(s8 *)(a300 + 0x3B) |= bit;
-        chr_set_texture_base_a_00113818((u8 *)h, -1, 0x3C00);
+        chr_set_texture_vram_base_00113818((u8 *)h, -1, 0x3C00);
         p = a0 + 0x40;
-        chr_set_texture_base_b_00113840((u8 *)h, -1, 0x2EE0);
+        chr_set_clut_vram_base_00113840((u8 *)h, -1, 0x2EE0);
         ef_model_copy_make_10_002AB050(0x1E00000, h, 0, *(s32 *)(a300 + 0x28));
         ef_model_copy_cue_remove_002AB360(h);
         q = (s16 *)((u8 *)pc + pc[1]);
@@ -1747,18 +1747,18 @@ s16 *ef_op_chr_break_commands_002AA660(u8 *a0, s16 *pc) {
     }
     case 0x1000: {
         n = *(s32 *)(m + 0xA8);
-        chr_upload_textures_a_00113A08((u8 *)h, -1);
+        chr_upload_textures_00113A08((u8 *)h, -1);
         pc += 1;
-        chr_upload_textures_b_00113AD8((u8 *)h, -1);
-        ef_model_break_draw_002ABA20(n, m, a0 + 0x280, a0 + 0x2C0, *(s16 *)(a0 + 0x212));
+        chr_upload_cluts_00113AD8((u8 *)h, -1);
+        ef_model_break_update_draw_002ABA20(n, m, a0 + 0x280, a0 + 0x2C0, *(s16 *)(a0 + 0x212));
         btl_set_flag_36c44a_001D6538(1);
         m[0xB2] |= 1;
         break;
     }
     case 0x2000: {
-        ef_vp_command_002953A0(a0, (s32)pc);
-        chr_set_texture_base_a_00113818((u8 *)h, -1, -1);
-        chr_set_texture_base_b_00113840((u8 *)h, -1, -1);
+        ef_debug_print_vp_code_002953A0(a0, (s32)pc);
+        chr_set_texture_vram_base_00113818((u8 *)h, -1, -1);
+        chr_set_clut_vram_base_00113840((u8 *)h, -1, -1);
         i = *(s32 *)(m + 0xA8);
         i = (i - 0x1B00000) / 0x100000;
         bit = 1;
@@ -1795,19 +1795,19 @@ void ef_chr_get_joint_position_002AA9C0(u8 *a, s32 b, s32 c) {
 __asm__(".balign 8");
 
 void ef_chr_get_base_matrix_002AAA08(s32 a0, s32 a1, s32 a2) {
-    s32 v = chr_get_field_110_00119A70(a1);
+    s32 v = chr_get_root_matrix_override_00119A70(a1);
     if (v) mat_copy_002BDF68(a0, v);
     else chr_get_matrix_200_00109F18((u8 *)a1, a0);
 }
 
 void ef_chr_detach_hide_002AAA68(s32 a) {
-    if (a) { ((void (*)(void))chr_set_field_110_001198F0)();
+    if (a) { ((void (*)(void))chr_set_root_matrix_override_001198F0)();
     chr_set_flag_1A8_bit43_00118910(a, 0);
     };
 }
 
 void ef_chr_attach_show_002AAAB0(s32 a) {
-    if (a) { ((void (*)(s32, s32))chr_set_field_110_001198F0)(a, 0);
+    if (a) { ((void (*)(s32, s32))chr_set_root_matrix_override_001198F0)(a, 0);
     if (!btl_has_chr_memory_001BEAD8()) chr_set_flag_1A8_bit43_00118910(a, 1);
     };
 }
@@ -1825,7 +1825,7 @@ void ef_chr_get_scaled_position_002AAB00(u8 *a0, s32 a1, f32 a5, u8 *a2, u8 *a3,
         v[1] = ((f32 (*)(u8 *))chr_get_scale_y_001193B8)(s);
         v[2] = chr_get_scale_z_00119468(s);
     }
-    vec3_scale_002BE1C0((u8 *)v, chr_get_body_field_30_0011AAD8(s) * a5 * 0.001f * 0.00390625f, (u8 *)v);
+    vec3_scale_002BE1C0((u8 *)v, chr_get_body_scale_0011AAD8(s) * a5 * 0.001f * 0.00390625f, (u8 *)v);
     mat_scale_vec_002BDF30(a0, (u8 *)v);
     if (a2 != 0) {
         if (a3 != 0) {
@@ -1852,7 +1852,7 @@ s32 ef_model_copy_calc_size_002AAC30(s32 a, s32 mode, s32 flag, s32 chk, s32 unu
             u32 size;
             u32 extra;
 
-            if (chr_get_part_field_18_0011B490(a, i) != 0 && flag != 0) {
+            if (chr_model_get_hide_0011B490(a, i) != 0 && flag != 0) {
                 continue;
             }
             size = (chr_draw_part_packet_no_anim_00111960((u8 *)a, i) + 0xF) & 0xFFFFFF0;
@@ -1871,12 +1871,12 @@ s32 ef_model_copy_calc_size_002AAC30(s32 a, s32 mode, s32 flag, s32 chk, s32 unu
     return ((s32 (*)(s32, s32))return_zero_002B1B60)(mode, flag);
 }
 
-s32 ef_model_copy_size_a_002AAD68(s32 arg0, s32 arg1, s32 arg2) {
+s32 ef_model_copy_size_skip_flagged_parts_002AAD68(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = ef_model_copy_calc_size_002AAC30(arg0, arg1, arg2, 1, 0);
     return r;
 }
 
-s32 ef_model_copy_size_b_002AAD88(s32 arg0, s32 arg1, s32 arg2) {
+s32 ef_model_copy_size_skip_flagged_parts_unused_002AAD88(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = ef_model_copy_calc_size_002AAC30(arg0, arg1, arg2, 1, 1);
     return r;
 }
@@ -1901,7 +1901,7 @@ void ef_model_copy_make_002AADA8(s32 a0, s32 src, s32 mode, s32 flag, s32 chk, s
     dst[7] = 2;
     p = dst + (n * 16 + 0x10);
     dst[6] = mode;
-    if (n > 0) do { if (chr_get_part_field_18_0011B490(src, i) != 0) { if (flag) continue;
+    if (n > 0) do { if (chr_model_get_hide_0011B490(src, i) != 0) { if (flag) continue;
     } else { *(u16 *)(e + 8) |= 1;
     } *(u8 **)e = p;
     *(s32 *)(e + 4) = chr_get_part_data_00111780(src, i, 0);
@@ -1982,8 +1982,8 @@ void ef_chr_set_model_byte14_002AB0A8(s32 tbl, s32 id, u8 *dst) {
                 old = e->b15;
                 e->b15 = 0xFF;
             }
-            chr_set_texture_base_a_00113818((u8 *)id, -1, -1);
-            chr_set_texture_base_b_00113840((u8 *)id, -1, -1);
+            chr_set_texture_vram_base_00113818((u8 *)id, -1, -1);
+            chr_set_clut_vram_base_00113840((u8 *)id, -1, -1);
             if (old != 0xFF) {
                 r = oef_get_data_002BCFF8(tbl, 4, old);
                 if (r != 0) {
@@ -2052,8 +2052,8 @@ void ef_model_copy_cue_update_002AB228(void) {
                 hdr = e->hdr;
                 for (j = 0, s = hdr->sub; j < hdr->count; j++, s++) {
                     data = s->data;
-                    *(s32 *)(data + 8) = chr_get_part_field_8_0011B6F8(model, s->idx) - data;
-                    *(s32 *)(data + 0xC) = chr_get_part_field_4_0011B5A8(model, s->idx) - data;
+                    *(s32 *)(data + 8) = chr_model_get_vtex_ptr_0011B6F8(model, s->idx) - data;
+                    *(s32 *)(data + 0xC) = chr_model_get_norm_ptr_0011B5A8(model, s->idx) - data;
                     s->unk4 = chr_get_part_data_00111780((s32)model, s->idx, 0);
                 }
             }
@@ -2119,7 +2119,7 @@ err:
 }
 
 s32 ef_motion_is_done_002AB4D8(s32 a, s32 b) {
-    if (b && a < 0x20) return btl_check_chr_damage_done_a_001D6DE0(a, b) == 0;
+    if (b && a < 0x20) return btl_check_chr_motion_done_001D6DE0(a, b) == 0;
     return chr_get_byte_762_0011EEB8((void *)D_00459A00[a]);
 }
 
@@ -2354,7 +2354,7 @@ typedef struct {
 } Part2ABA20;
 
 /* The sprite set-up and the per-item block are hand-written VU0/MMI code in the original. */
-void ef_model_break_draw_002ABA20(s32 n, u8 *m, u8 *b, u8 *c, s32 flag) {
+void ef_model_break_update_draw_002ABA20(s32 n, u8 *m, u8 *b, u8 *c, s32 flag) {
     u8 *p;
     u8 *q;
     u8 *e;
@@ -2671,7 +2671,7 @@ void ef_chr_get_base_matrix_normalized_002AC0C0(s32 a0, s32 a1, s32 a2) {
 
 extern s32 D_00384858[];
 void mat_rotate_y_002BD7C0(u8 *, u8 *, f32);
-s32 ef_chr_get_hit_position_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
+s32 ef_chr_find_target_node_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
     f32 v0[4] __attribute__((aligned(16)));
     f32 v1[4] __attribute__((aligned(16)));
     f32 v2[4] __attribute__((aligned(16)));
@@ -2715,7 +2715,7 @@ s32 ef_chr_get_hit_position_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
         chr_get_matrix_200_00109F18(o, m1);
         __asm__ volatile("lqc2 $vf30, 0x0(%0)\n\tlqc2 $vf31, 0x0(%1)\n\t.word 0x4BDFF7AC /* vsub.xyz $vf30, $vf30, $vf31 */\n\t.word 0x4A3E033C /* vmove.w $vf30, $vf0 */\n\tsqc2 $vf30, 0x0(%0)" : : "r"(&m1[12]), "r"(p) : "$2", "memory");
         mat_mul_002BDDB8(m2, m0, m1);
-        chr_set_field_110_001198F0(o, m2);
+        chr_set_root_matrix_override_001198F0(o, m2);
         r = m3; chr_get_node_local_matrix_00109EC8((u8 *)o, 0, (s32)r); mat_mul_002BDDB8(r, m2, r); __asm__ volatile("lq $2, 0x30(%1)\n\tsq $2, 0x0(%0)" : : "r"(v2), "r"(r) : "$2", "memory");
         n = chr_model_get_node_count_00111A58(o) - 1;
         for (i = 0; i < n; i += 2) {
@@ -2742,7 +2742,7 @@ s32 ef_chr_get_hit_position_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
             }
         }
         if (id <= -1) id = 0x8010;
-        chr_set_field_110_001198F0(o, 0);
+        chr_set_root_matrix_override_001198F0(o, 0);
     }
     if (out) ef_chr_get_joint_position_002AA9C0(out, o, id);
     if (dist) {
@@ -2756,7 +2756,7 @@ s32 ef_chr_get_hit_position_002AC110(s32 o, f32 f, u8 *p, u8 *out, s32 dist) {
 }
 
 void ef_chr_get_joint_position_002AA9C0(u8 *, s32, s32);
-s32 ef_chr_get_hit_position_002AC110(s32, f32, u8 *, u8 *, s32);
+s32 ef_chr_find_target_node_002AC110(s32, f32, u8 *, u8 *, s32);
 
 s32 ef_chr_get_target_position_002AC4F0(s32 a, s32 b, u8 *out) {
     u8 v[0x10];
@@ -2766,7 +2766,7 @@ s32 ef_chr_get_target_position_002AC4F0(s32 a, s32 b, u8 *out) {
     if (btl_is_active_001BE388() != 0 && a != 0 && a != b) {
         ef_chr_get_joint_position_002AA9C0(v, a, 0x8010);
         ef_chr_get_angle_002A1C88(a, w);
-        r = ef_chr_get_hit_position_002AC110(b, ef_angle_rad_to_units_002A1A98(w[0]), v, out, 0);
+        r = ef_chr_find_target_node_002AC110(b, ef_angle_rad_to_units_002A1A98(w[0]), v, out, 0);
     } else {
         r = 0x8010;
         if (out != 0) {
@@ -2830,7 +2830,7 @@ u8 *ef_op_ribbon_commands_002AC5B0(u8 *a, u8 *s) {
         n = (s32)*(f32 *)(p + 0x40);
         p[0xBB] = s[2];
         *(u16 *)(p + 0xD0) = n;
-        scale = chr_get_body_field_30_0011AAD8(((U_002AC5B0 *)D_00459A00)[p[0x18]].p);
+        scale = chr_get_body_scale_0011AAD8(((U_002AC5B0 *)D_00459A00)[p[0x18]].p);
         *(u16 *)(p + 0xD2) = *(u16 *)(s + 4);
         scale = 10.0f / scale;
         *(f32 *)(p + 0xE0) = *(s16 *)(s + 6);
@@ -3386,7 +3386,7 @@ u8 *ef_op_sound_commands_002AD830(u8 *a, u8 *b) {
     }
     case 11: {
         s32 *r = oef_get_data_002BCFF8(obj, 6, id);
-        snd_voice_call_00319738_00293010((u8 *)r, *(s16 *)(b + 4));
+        snd_voice_send_cmd_2E_00293010((u8 *)r, *(s16 *)(b + 4));
         b += 6;
         break;
     }
@@ -3404,7 +3404,7 @@ u8 *ef_op_sound_commands_002AD830(u8 *a, u8 *b) {
     return b;
 }
 
-u8 *ef_op_call_0015BB48_002ADB00(u8 *a, u8 *p) {
+u8 *ef_op_play_rumble_002ADB00(u8 *a, u8 *p) {
     u8 *v = *(u8 **)(a + 0x220);
     s32 x;
     if (!(*(s16 *)(a + 0x21A) & 0xF000)) {
@@ -3435,7 +3435,7 @@ u8 *ef_op_event_voice_commands_002ADB78(u8 *a, u8 *b) {
     } return b;
 }
 
-u8 *ef_op_register_task_typeB_002ADC70(u8 *o, u8 *p) {
+u8 *ef_op_register_task_type11_002ADC70(u8 *o, u8 *p) {
     s32 len = *(s16 *)(p + 4);
     s32 t = *(s16 *)(o + 0x21A) & 0xF000;
     u8 *d = *(u8 **)(o + 0x220);
@@ -3457,7 +3457,7 @@ u8 *ef_op_register_task_typeB_002ADC70(u8 *o, u8 *p) {
 extern u16 D_00588630;
 extern u8 D_0058861E;
 s32 btl_start_chr_slot4_effect_001D7C18(s32);
-void ef_weapon_effect_start_d_00297368(s32, s32);
+void ef_weapon_effect_start_type0d_for_chr_00297368(s32, s32);
 
 typedef struct { s32 x0; u8 pad4[0xC]; s32 h[4]; u8 pad20[0x4C]; s8 n[4]; } Tbl_002ADCE0;
 typedef struct { u8 pad0[0xC]; u16 flags; u8 padE[0x12]; } Ent_002ADCE0;
@@ -3522,7 +3522,7 @@ u8 *ef_op_misc_game_commands_002ADCE0(u8 *a, u8 *b) {
         break;
     case 13: {
         Tbl_002ADCE0 *t;
-        i = ef_find_slot4_D_0058844C_00294E38(o[0x18]);
+        i = ef_weapon_find_slot_by_chr_00294E38(o[0x18]);
         t = (Tbl_002ADCE0 *)&D_00588440;
         h = t->h[i];
         if (h != 0) {
@@ -3565,10 +3565,10 @@ u8 *ef_op_misc_game_commands_002ADCE0(u8 *a, u8 *b) {
     case 21:
         i = btl_start_chr_slot4_effect_001D7C18(o[0x18]);
         b += 4;
-        ef_weapon_effect_start_c_002971F0(o[0x18], i);
+        ef_weapon_effect_start_type0c_002971F0(o[0x18], i);
         break;
     case 22:
-        ef_weapon_effect_start_d_00297368(o[0x18], *(s32 *)e);
+        ef_weapon_effect_start_type0d_for_chr_00297368(o[0x18], *(s32 *)e);
         b += 4;
         break;
     case 23:
@@ -3629,16 +3629,16 @@ extern s32 (*D_00384870[])(s32);
 extern s32 (*D_00384888[])(s32);
 extern s32 (*D_003848A0[])(s32);
 u8 *op_malloc(s32, s32);
-void ef_grid_mesh_init_002AE938(u8 *);
-void ef_grid_mesh_animate_002AEA48(u8 *, u8 *, s32);
+void ef_particle_grid_init_002AE938(u8 *);
+void ef_particle_grid_update_draw_002AEA48(u8 *, u8 *, s32);
 void ef_distortion_draw_task_002AED58();
 s32 ef_shatter_calc_size_002AF6A0(u8 *, s32, s32);
 void ef_shatter_init_002AF730(u8 *, u8 *, s32, u8 *, u8 *);
 s32 ef_shatter_update_002AFB70(s32, u8 *, u8 *, u8 *, u8 *, u8 *);
-void ef_shatter_draw_a_002AFF08();
-void ef_shatter_draw_b_002B0150();
+void ef_shatter_draw_pieces_002AFF08();
+void ef_shatter_draw_pieces_screen_uv_002B0150();
 void ef_screen_particles_init_002B03D0(s32, u8 *);
-void ef_screen_particles_update_002B0650(u8 *, u8 *, s32, u8 *, s32);
+void ef_screen_particles_update_draw_002B0650(u8 *, u8 *, s32, u8 *, s32);
 u8 *ef_alloc_1024_002AE760(u8 *);
 void ef_free_block_002AE850(u8 *);
 void op_free(s32, s32);
@@ -3659,11 +3659,11 @@ u8 *ef_op_special_screen_commands_002AE1E0(u8 *a, u8 *b) {
         *(s16 *)(p + 6) = 0xC;
         *(s32 **)(p + 8) = oef_get_data_002BCFF8((s32)m, 4, *(s16 *)(b + 4));
         b += 6;
-        ef_grid_mesh_init_002AE938(p);
+        ef_particle_grid_init_002AE938(p);
         break;
     }
     case 1:
-        ef_grid_mesh_animate_002AEA48(a, o, *(s32 *)(o + 0xBC));
+        ef_particle_grid_update_draw_002AEA48(a, o, *(s32 *)(o + 0xBC));
         b += 4;
         break;
     case 2: {
@@ -3716,8 +3716,8 @@ u8 *ef_op_special_screen_commands_002AE1E0(u8 *a, u8 *b) {
         u8 *p = *(u8 **)(o + 0xBC);
         s32 r = ef_task_get_parent_matrix_002A7010(a, o);
         mat_copy_002BDF68((s32)(p + 0x60), r);
-        if (op == 10) task_add_group96_002BA658((s32)ef_shatter_draw_a_002AFF08, (s32)p, (s32)b, 1);
-        else task_add_group96_002BA658((s32)ef_shatter_draw_b_002B0150, (s32)p, (s32)b, 1);
+        if (op == 10) task_add_group96_002BA658((s32)ef_shatter_draw_pieces_002AFF08, (s32)p, (s32)b, 1);
+        else task_add_group96_002BA658((s32)ef_shatter_draw_pieces_screen_uv_002B0150, (s32)p, (s32)b, 1);
         b += 0xA;
         break;
     }
@@ -3732,7 +3732,7 @@ u8 *ef_op_special_screen_commands_002AE1E0(u8 *a, u8 *b) {
         __asm__ volatile("sq $0, 0x0(%0)" : : "r"(a) : "memory");
         ((U_002AE1E0 *)(a + 0))->f = 2048.0f;
         ((U_002AE1E0 *)(a + 4))->f = 2048.0f;
-        ef_screen_particles_update_002B0650(a, o, 0x1D00000, o + 0x90, ((U_002AE1E0 *)(a + 0x328))->i);
+        ef_screen_particles_update_draw_002B0650(a, o, 0x1D00000, o + 0x90, ((U_002AE1E0 *)(a + 0x328))->i);
         b += 2;
         break;
     case 14: {
@@ -3831,7 +3831,7 @@ typedef struct {
     Vtx_002AE938 v[1];
 } Grid_002AE938;
 
-void ef_grid_mesh_init_002AE938(u8 *a) {
+void ef_particle_grid_init_002AE938(u8 *a) {
     Grid_002AE938 *g = (Grid_002AE938 *)a;
     Vtx_002AE938 *v = g->v;
     s32 i, j, k;
@@ -3872,7 +3872,7 @@ typedef union { f32 f[16]; s64 d[8]; } U_002AEA48;
 
 typedef struct { s32 x0; s32 x4; u16 x8; u8 padA[2]; s32 xC; union { s64 d; s32 w[2]; } x10; union { s32 w; f32 f; u8 b[4]; } x18; s32 x1C; s32 x20; u8 pad24[0xC]; s32 x30; s32 x34; union { u64 d; s32 w[2]; } x38; s32 x40; s32 x44; } PK_002AEA48;
 typedef union { s64 d; u64 u; s32 i; f32 f; u8 b[8]; u16 h; void *p; } AA_002AEA48;
-void ef_grid_mesh_animate_002AEA48(u8 *a, u8 *o, s32 data) {
+void ef_particle_grid_update_draw_002AEA48(u8 *a, u8 *o, s32 data) {
     u8 *s;
     u8 *c;
     u8 *t;
@@ -4441,7 +4441,7 @@ s32 ef_shatter_update_002AFB70(s32 a0, u8 *a, u8 *s, u8 *o, u8 *q, u8 *b) {
 
 typedef struct { s32 x0; s32 x4; s32 x8 : 16; s32 xC; union { u64 d; s32 w[2]; } x10; s32 x18; s32 x1C; f32 *x20; f32 *x24; f32 *x28; f32 *x2C; s32 x30; s32 x34; s32 x38; s32 x3C; s32 x40; s32 x44; u8 pad48[0x28]; } S_002AFF08;
 
-void ef_shatter_draw_a_002AFF08(u8 *a, u8 *b) {
+void ef_shatter_draw_pieces_002AFF08(u8 *a, u8 *b) {
     f32 vec[4];
     f32 m0[16];
     f32 m1[16];
@@ -4506,7 +4506,7 @@ void ef_shatter_draw_a_002AFF08(u8 *a, u8 *b) {
 
 typedef struct { s32 x0; s32 x4; s32 x8 : 16; s32 xC; s32 x10; s32 x14; s32 x18; s32 x1C; f32 *x20; f32 *x24; f32 *x28; f32 *x2C; s32 x30; s32 x34; s32 x38; s32 x3C; s32 x40; s32 x44; u8 pad48[0x28]; } S_002B0150;
 
-void ef_shatter_draw_b_002B0150(u8 *a, u8 *b) {
+void ef_shatter_draw_pieces_screen_uv_002B0150(u8 *a, u8 *b) {
     f32 vec[4];
     f32 m0[16];
     f32 m1[16];
@@ -4563,7 +4563,7 @@ void ef_shatter_draw_b_002B0150(u8 *a, u8 *b) {
             mat_mul_002BDDB8(p4, p4, p3);
             ps->x38 = *(s32 *)(e + 8);
             ps->x3C = *(s32 *)(e + 0xC);
-            ((void (*)(s32, S_002B0150 *, s32 *, f32))md_draw_002D3758_default_002D3748)(*(s32 *)(e + 4), ps, r, *(f32 *)(o + 0x4C) * 16.0f);
+            ((void (*)(s32, S_002B0150 *, s32 *, f32))md_draw_normal_uv_scale4000_002D3748)(*(s32 *)(e + 4), ps, r, *(f32 *)(o + 0x4C) * 16.0f);
         }
     }
 }
@@ -4642,7 +4642,7 @@ void ef_screen_particles_init_002B03D0(s32 work, u8 *pos) {
 typedef struct { f32 x0; f32 y0; u8 pad8[8]; f32 x10; f32 y14; u8 pad18[0x17]; u8 a2F; f32 x30; f32 y34; f32 x38; f32 y3C; u8 pad40[8]; f32 t48; f32 d4C; f32 t50; f32 d54; } P_002B0650;
 typedef struct { f32 s; f32 t; f32 q; f32 pad; s32 r; s32 g; s32 b; s32 a; s32 x; s32 y; s32 z; s32 f; } V_002B0650;
 
-void ef_screen_particles_update_002B0650(u8 *a, u8 *o, s32 src, u8 *off, s32 pkt) {
+void ef_screen_particles_update_draw_002B0650(u8 *a, u8 *o, s32 src, u8 *off, s32 pkt) {
     u8 *k = (u8 *)pkt;
     P_002B0650 *p;
     V_002B0650 *v;
@@ -5051,7 +5051,7 @@ u8 *u_file_tc(s32 a0, u8 *p) {
     if (i >= 0 && (obj = *(s32 *)(D_00453BB0 + i * 32)) != 0) { n1 = *(s16 *)(p + 6);
     n2 = *(s16 *)(p + 8);
     scePrintf(D_004884D8, id);
-    cnt = chr_tex_get_count_c_00121008(obj);
+    cnt = chr_tex_get_texture_count_00121008(obj);
     if (cnt != n1) scePrintf(D_00488518, cnt);
     else scePrintf(D_00488540, cnt);
     for (i = 0;
@@ -5062,7 +5062,7 @@ u8 *u_file_tc(s32 a0, u8 *p) {
     fd = sceOpen((s32)path, 0x602);
     if (fd >= 0) { sceWrite(fd, data, w * h);
     sceClose(fd);
-    } } cnt = chr_tex_get_count_8_001210C8(obj);
+    } } cnt = chr_tex_get_clut_count_001210C8(obj);
     if (cnt != n2) scePrintf(D_004885C0, cnt);
     else scePrintf(D_004885E8, cnt);
     for (i = 0;
@@ -5077,18 +5077,18 @@ u8 *u_file_tc(s32 a0, u8 *p) {
     } return p;
 }
 
-void ef_store_001D7178_002B1588(void) {
+void ef_setup_temp_chr_slot_002B1588(void) {
     D_003849C8 = ((s32 (*)(void))btl_setup_temp_chr_slot_12_001D7178)();
 }
 
-s32 ef_is_001D7568_zero_a_002B15B0(void) {
-    return btl_get_location_code_001D7568() == 0;
+s32 ef_is_voice_load_idle_a_002B15B0(void) {
+    return btl_get_voice_load_busy_001D7568() == 0;
 }
 
-void ef_call_001D7278_global_002B15D0(void) {
+void ef_destroy_temp_chr_002B15D0(void) {
     s32 old = D_004559BC;
     D_004559BC = 0;
-    ((u8 (*)())btl_request_chr_action_37_001D7278)(D_003849C8);
+    ((u8 (*)())btl_chr_destroy_flags_37_001D7278)(D_003849C8);
     D_004559BC = old;
 }
 
@@ -5106,8 +5106,8 @@ s32 ef_change_chr_to_en_002B1618(s32 a) {
     return D_003849CC;
 }
 
-s32 ef_is_001D7568_zero_b_002B1698(void) {
-    return btl_get_location_code_001D7568() == 0;
+s32 ef_is_voice_load_idle_b_002B1698(void) {
+    return btl_get_voice_load_busy_001D7568() == 0;
 }
 
 void ef_replace_chr_13_002B16B8(void) {
@@ -5125,30 +5125,30 @@ void ef_replace_chr_13_002B16B8(void) {
     D_004559BC = save;
 }
 
-void ef_call_001D7278_for_current_002B1758(void) {
+void ef_destroy_current_chr_002B1758(void) {
     s32 s = D_004559BC;
     s32 v = get_low_byte_001D6460(D_0058863C);
     D_004559BC = 0;
-    ((void (*)(s32))btl_request_chr_action_37_001D7278)(v);
+    ((void (*)(s32))btl_chr_destroy_flags_37_001D7278)(v);
     D_004559BC = s;
 }
 
-void ef_wrap_001F4FB0_mode1_002B17A8(s32 arg0) {
+void ef_request_job_change_effect_1_002B17A8(s32 arg0) {
     btl_request_job_change_effect_001F4FB0(arg0, 1, 0x1D80000, 0x80000);
 }
 
-void ef_wrap_001F4FB0_mode2_002B17B8(s32 arg0) {
+void ef_request_job_change_effect_2_002B17B8(s32 arg0) {
     btl_request_job_change_effect_001F4FB0(arg0, 2, 0x1D00000, 0x100000);
 }
 
 s32 ef_is_load_idle_002B17C8(void) {
     s32 r = 1;
     if (btl_get_byte_36b017_001F5078() == r) return 0;
-    if (btl_get_location_code_001D7568()) r = 0;
+    if (btl_get_voice_load_busy_001D7568()) r = 0;
     return r;
 }
 
-void ef_wrap_001F5088_then_ovl_free_002B1808(s32 arg0) {
+void ef_advance_action_state_free_overlay_002B1808(s32 arg0) {
     btl_advance_action_state_6_to_f_001F5088(arg0);
     op_ovl_effect_free();
 }
@@ -5229,21 +5229,21 @@ void ef_ovl_start_sound_002B19D8(void) {
     }
     if (r == 2) {
         if (D_00566C98) {
-            tk_snd_call_2546c8_00319738(D_00566C98, 0x1E, 0);
+            tk_snd_fade_se_volume_00319738(D_00566C98, 0x1E, 0);
             D_00566C9C = 1;
         }
     }
 }
 
 void ef_ovl_fade_sound_002B1AA8(void) {
-    tk_snd_call_2546c8_00319738(D_00566C98, 0x1E, 0);
+    tk_snd_fade_se_volume_00319738(D_00566C98, 0x1E, 0);
 }
 
-void ef_ovl_start_sound_b_002B1AC0(s32 a0) {
+void ef_ovl_start_job_sound_002B1AC0(s32 a0) {
     s32 v;
     if (D_00566C98) tk_snd_stop_se_003199A8(D_00566C98);
     v = 0x8000002F;
-    if (ef_get_ovl_param_002B1910(btl_get_job_table_entry_a_001D91C0(a0, 2)) & 1) v = 0x80000040;
+    if (ef_get_ovl_param_002B1910(btl_get_job_change_table_entry_001D91C0(a0, 2)) & 1) v = 0x80000040;
     ((s32 (*)(s32, s32, s32))tk_snd_play_se_vol_pan_00319558)(v, 0x40, 0x7F);
     D_00566C98 = v;
     D_00566C9C = 0;
@@ -5266,7 +5266,7 @@ s32 return_zero_002B1B60(void) {
 void stub_002B1B68(u8 *a, s32 b, s32 c) {
 }
 
-u8 *ef_op_chr_call_002FE940_002B1B70(u8 *a0, u8 *p) {
+u8 *ef_op_apply_next_damage_002B1B70(u8 *a0, u8 *p) {
     u8 *q = *(u8 **)(a0 + 0x220);
     if (!*(s16 *)(p + 2)) { p += 4;
     dng_apply_next_damage_002FE940(D_00459A00[q[0x18]]);
@@ -5437,7 +5437,7 @@ typedef union { volatile s32 w; f32 f; } Un002B21B8;
 typedef union { s32 w; s16 h; u8 b; f32 f; u8 *p; } Uw002B21B8;
 typedef struct { f32 x, y, z, w; } Pt002B21B8;
 
-void ef_trail_draw_a_002B21B8(u8 *w, u8 *o) {
+void ef_trail_draw_002B21B8(u8 *w, u8 *o) {
     u8 *e = *(u8 **)(w + 0x220);
     u8 *q;
     u8 *d;
@@ -5682,7 +5682,7 @@ static inline void Vu0Pull002B2688(Pt002B2688 *p, u8 *g, f32 len, f32 t, f32 y) 
         : : "r"(p), "r"(g), "f"(len), "f"(t), "f"(y) : "$2", "$f12");
 }
 
-void ef_trail_draw_b_002B2688(u8 *w, u8 *o) {
+void ef_chain_trail_draw_002B2688(u8 *w, u8 *o) {
     u8 *e = *(u8 **)(w + 0x220);
     u8 *q;
     u8 *d;

@@ -155,15 +155,15 @@ static inline u8 *cur001A84A8(void) {
     return e;
 }
 
-void rcbg_pre_call_cur_1A89E0_001A84A8(void) {
+void rcbg_pre_update_current_scene_001A84A8(void) {
     rcbg_scene_update_001A89E0(cur001A84A8());
 }
 
-void rcbg_pre_call_cur_1A8AA8_001A84D0(void) {
+void rcbg_pre_draw_current_scene_objects_001A84D0(void) {
     rcbg_scene_draw_objects_001A8AA8(cur001A84A8());
 }
 
-void rcbg_pre_call_cur_1A8A78_001A84F8(void) {
+void rcbg_pre_draw_current_scene_post_001A84F8(void) {
     rcbg_scene_draw_post_001A8A78(cur001A84A8());
 }
 

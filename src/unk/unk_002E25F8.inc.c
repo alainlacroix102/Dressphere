@@ -187,7 +187,7 @@ void omd_light_vertices_4point_002E25F8(u8 *a, u8 *b, u8 *c) {
         : "$2", "$3", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "memory");
 }
 
-void omd_project_screen_uv_002E28C0(u8 *a, u8 *b, s32 c, u8 *d, s32 e, s32 f, s32 g) {
+void omd_calc_normal_uv_offset_002E28C0(u8 *a, u8 *b, s32 c, u8 *d, s32 e, s32 f, s32 g) {
     u8 *m;
 
     /* unreferenced operand: only there to reproduce the original's prologue scheduling */
@@ -1250,21 +1250,21 @@ void mat4_make_orbit_look_at_002E4928(u8 *m, u8 *b, s32 c, f32 z) {
     sceVu0TransMatrix((s32)m, (s32)m, (s32)v);
 }
 
-void mat4_premul_rot_00320648_002E49E8(s32 a, f32 x) {
+void mat4_premul_rot_x_002E49E8(s32 a, f32 x) {
     u8 m[0x40];
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixX((s32)m, (s32)m, x);
     sceVu0MulMatrix((void *)a, (void *)a, m);
 }
 
-void mat4_premul_rot_003206F0_002E4A40(s32 a, f32 x) {
+void mat4_premul_rot_y_002E4A40(s32 a, f32 x) {
     u8 m[0x40];
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixY((s32)m, (s32)m, x);
     sceVu0MulMatrix((void *)a, (void *)a, m);
 }
 
-void mat4_premul_rot_003205A0_002E4A98(s32 a, f32 x) {
+void mat4_premul_rot_z_002E4A98(s32 a, f32 x) {
     u8 m[0x40];
     sceVu0UnitMatrix(m);
     sceVu0RotMatrixZ((s32)m, (s32)m, x);
@@ -1272,9 +1272,9 @@ void mat4_premul_rot_003205A0_002E4A98(s32 a, f32 x) {
 }
 
 void mat4_premul_rot_vec_002E4AF0(s32 a, f32 *v) {
-    mat4_premul_rot_003206F0_002E4A40(a, v[1]);
-    mat4_premul_rot_00320648_002E49E8(a, v[0]);
-    mat4_premul_rot_003205A0_002E4A98(a, v[2]);
+    mat4_premul_rot_y_002E4A40(a, v[1]);
+    mat4_premul_rot_x_002E49E8(a, v[0]);
+    mat4_premul_rot_z_002E4A98(a, v[2]);
 }
 
 void angle_wrap_002E4B38(f32 *p) {
@@ -1496,15 +1496,15 @@ void stub_002E52F0(void) {
 void kobreak_watch_002E52F8(void) {
     D_0046B3A4--;
     D_0046B3A0++;
-    if (btl_is_cmd_state_flag_001BE3F8() && D_0046B3A0 >= 0x3D) { sys_set_flag_00497989_001008C8(1);
-    sys_set_flag_0049798A_001008F0(1);
-    sys_set_flag_0049798C_00100940(1);
+    if (btl_is_cmd_state_flag_001BE3F8() && D_0046B3A0 >= 0x3D) { sys_set_map_enabled_001008C8(1);
+    sys_set_chr_draw_enabled_001008F0(1);
+    sys_set_meswin_dng_draw_enabled_00100940(1);
     D_0046B3A8 -= 4;
     if (D_0046B3A8 < 0) D_0046B3A8 = 0;
     } if (D_0046B3A4 >= 0) return;
     if (D_0046B3A8) return;
     sys_set_flag_0049798B_00100918(1);
-    screen_effect_start_type1_00121D30(0);
+    screen_effect_set_frame_blend_00121D30(0);
     btl_set_flag_36c44a_001D6538(0);
     stub_002E57C8();
     ef_stop_common_keyed_0029C438();
@@ -1698,9 +1698,9 @@ void kobreak_update_draw_002E57D0(void) {
         kobreak_restore_frame_002E8028(D_005AA478);
         kobreak_clear_screen_002E8288();
         kobreak_draw_screen_copy_002E6B58();
-        sys_set_flag_00497989_001008C8(0);
-        sys_set_flag_0049798A_001008F0(0);
-        sys_set_flag_0049798C_00100940(0);
+        sys_set_map_enabled_001008C8(0);
+        sys_set_chr_draw_enabled_001008F0(0);
+        sys_set_meswin_dng_draw_enabled_00100940(0);
         sys_set_flag_0049798B_00100918(0);
         func_002E83F8();
         D_0046B3E0++;
@@ -1717,7 +1717,7 @@ void kobreak_update_draw_002E57D0(void) {
         D_0046B3E4 += step;
         ((void (*)(u8 *, u8 *, f32 *))sceVu0AddVector)(D_0046B3C0, D_0046B3C0, D_0046B3D0);
         if (D_0046B3E4 >= 0x15) {
-            ((s32 (*)(s32))screen_effect_start_type1_00121D30)(0x40);
+            ((s32 (*)(s32))screen_effect_set_frame_blend_00121D30)(0x40);
             D_0046B3E4 = 0;
             D_0046B3E0++;
         }

@@ -115,7 +115,7 @@ typedef union { u8 *p; s16 h[2]; } Ptr_1711C0;
 typedef struct { Ptr_1711C0 data; s32 frame; s16 x8; s16 xA; s16 xC; s16 xE; s16 x10; s16 x12; s16 x14; s16 x16; s16 x18; s16 x1A; s16 x1C; s16 x1E; s16 x20; s16 x22; f32 x24; f32 x28; Fl_1711C0 x2C; Fl_1711C0 x30; } Slot_1711C0;
 typedef struct { u8 pad0[0x400]; s32 count; s32 x404; u8 slots[0x1A0]; s8 map[0x10]; u8 *dst[4]; s16 w[4]; } Obj_1711C0;
 
-void tex_anim_old_load_images_001711C0(s32 a) {
+void tex_anim_old_update_slot_001711C0(s32 a) {
     u8 *e = D_005B7228 + a * 0x30;
     u8 *d;
     u8 *obj;
@@ -284,7 +284,7 @@ u8 *tex_anim_old_build_upload_packet_00171790(s32 a, u8 *p) {
             slot = &obj->slots[i];
             if (slot->x1E != 0) continue;
             if (slot->x1C == 3) continue;
-            t = chr_get_texture_offset_a_00113758(obj->x4, slot->x20);
+            t = chr_get_texture_vram_address_00113758(obj->x4, slot->x20);
             p = (u8 *)((s32 (*)(u32 *, u32 *, s32, s32, s32, s32, s32, s32))gs_build_texture_upload_packet_0016D6B8)((u32 *)p, slot->data, slot->x8, slot->xA, slot->xC, slot->xE, slot->x10, t);
         }
     }

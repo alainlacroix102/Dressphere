@@ -121,7 +121,7 @@ extern u8 *D_02000088;
 void D_001A14B8(void);
 
 void D_001A0970(void);
-void rcbg_cur_call_1A8978_001A41B8();
+void rcbg_remove_current_objects_by_id_001A41B8();
 s32 func_2032AA0();
 void rcbg_guide_set_map_001A5188();
 void stub_rcbg_dbg_001A17A0();
@@ -140,7 +140,7 @@ void rcbg_dbg_load_fp_particle_001A06A0(void) {
     char path[0x100];
     s32 *p;
     dbg_printf_0019EBA0(D_00481058);
-    sprintf((u8 *)path, (s32)D_00481078, atel_get_130EB0_00147780());
+    sprintf((u8 *)path, (s32)D_00481078, atel_get_map_no_00147780());
     if (((RcbgWork *)D_00366490)->x10) {
         rcdt_chunk_delete_001ACA60((s32)((RcbgWork *)D_00366490)->x10);
         ((RcbgWork *)D_00366490)->x10 = 0;
@@ -148,8 +148,8 @@ void rcbg_dbg_load_fp_particle_001A06A0(void) {
     p = (s32 *)rcdt_chunk_create_001ACA20();
     if (rcdt_chunk_load_file_001ACAF8((s32)p, (s32)path)) {
         dbg_printf_0019EBA0(D_004810A8, path);
-        ((void (*)(s32))rcbg_cur_call_1A8978_001A41B8)(0x20006);
-        ((void (*)(s32))rcbg_cur_call_1A8978_001A41B8)(0x20005);
+        ((void (*)(s32))rcbg_remove_current_objects_by_id_001A41B8)(0x20006);
+        ((void (*)(s32))rcbg_remove_current_objects_by_id_001A41B8)(0x20005);
         ((void (*)(s32))rcbg_parse_bin_001A4220)(*p);
         ((RcbgWork *)D_00366490)->x10 = p;
     } else if (p) {
@@ -164,7 +164,7 @@ void rcbg_dbg_load_gmobjdata_001A0788(void) {
     s32 *p;
     RcbgWork *w;
     s32 *v;
-    if (((s32 (*)(s32, s8 *))func_2032AA0)(atel_get_130EB0_00147780(), name)) {
+    if (((s32 (*)(s32, s8 *))func_2032AA0)(atel_get_map_no_00147780(), name)) {
         sprintf((u8 *)path, (s32)D_004810C8, name[0], name[1], name[2], name[3], name);
         if (((RcbgWork *)D_00366490)->x14) dbg_printf_0019EBA0(D_00481108, D_00481130, D_00481158, 0x93);
         dbg_printf_0019EBA0(D_00481168);
@@ -251,7 +251,7 @@ void rcbg_dbg_draw_wind_cone_001A0AA8(u8 *a, s32 b) {
     s32 k;
     chr_get_matrix_200_00109F18((u8 *)b, (s32)m);
     rcbg_matrix_scale100_001A1C00(m);
-    r = chr_get_body_field_20_0011A7B0((u8 *)b) * 10.0f;
+    r = chr_get_body_radius_0011A7B0((u8 *)b) * 10.0f;
     memset_lib((s32)pts, 0, 0x210);
     for (i = 0; i < 4; i++) {
         f32 *p = pts[i];
@@ -280,7 +280,7 @@ void rcbg_matrix_scale100_001A1C00();
 void sceVu0DivVectorXYZ(void *, void *, f32);
 void rc_dmapacket_add_line_0019F708(u8 *a, f32 *b, f32 x0, f32 y0, f32 x1, f32 y1);
 void rc_dmapacket_add_rect_0019F468();
-void rcbg_dbg_call_1A1060_001A1058();
+void rcbg_dbg_draw_axis_arrows_unit_001A1058();
 static inline void Vu0StoreW_001A0CB8(void *d) {
     __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(d) : "memory");
 }
@@ -325,7 +325,7 @@ void rcbg_dbg_draw_bones_001A0CB8(u8 *a, u8 *b) {
     if (*(s32 *)(w + 0x8C0) != 0) {
         chr_get_node_world_matrix_00109E98(b, *(s32 *)(w + 0x8C8), m1);
         ((void (*)(void *))rcbg_matrix_scale100_001A1C00)(m1);
-        ((void (*)(u8 *, void *))rcbg_dbg_call_1A1060_001A1058)(a, m1);
+        ((void (*)(u8 *, void *))rcbg_dbg_draw_axis_arrows_unit_001A1058)(a, m1);
     }
 }
 
@@ -350,7 +350,7 @@ void rcbg_dbg_draw_points_001A0F08(void *a, void *b) {
     }
     ((void (*)(void *, s32, s32, u8 *))chr_get_locator_matrix_0010B618)(b, *(s32 *)(g + 0x8D4), 0, m1);
     ((void (*)(u8 *))rcbg_matrix_scale100_001A1C00)(m1);
-    ((void (*)(void *, u8 *))rcbg_dbg_call_1A1060_001A1058)(a, m1);
+    ((void (*)(void *, u8 *))rcbg_dbg_draw_axis_arrows_unit_001A1058)(a, m1);
 }
 
 extern u8 *D_02000088;
@@ -363,7 +363,7 @@ static inline void Vu0Scale_001A1058(f32 *d, f32 *s, f32 k) {
 }
 void rc_dmapacket_add_circle_0019F5C0();
 void rcbg_dbg_draw_axis_arrows_001A1060(u8 *a, void *m, s32 c);
-void rcbg_dbg_call_1A1060_001A1058(u8 *a, void *m) {
+void rcbg_dbg_draw_axis_arrows_unit_001A1058(u8 *a, void *m) {
     rcbg_dbg_draw_axis_arrows_001A1060(a, m, 1);
 }
 void rcbg_dbg_draw_axis_arrows_001A1060(u8 *a, void *m, s32 c) {

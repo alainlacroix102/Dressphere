@@ -244,7 +244,7 @@ s32 msg_step_voiced_entry_00206110(s32 a0, u8 *p) {
         if (msg_is_mode_blocking_002060D0()) {
             if (btl_is_ui_busy_001E21C0(1) == 0) s = 2;
         }
-        if (btl_chr_is_state_152f_001C7948(id)) {
+        if (btl_chr_is_defeated_001C7948(id)) {
             if (p[0x14] == 0) s = 5;
         }
         if (s != 2) break;
@@ -262,7 +262,7 @@ s32 msg_step_voiced_entry_00206110(s32 a0, u8 *p) {
         s = 5;
         p[0x13] = btl_show_message_by_index_001E18A8(*(s32 *)(p + 8), *(s32 *)(p + 0xC));
         btl_set_unit_model_talk_flag_002062D0(id, 1);
-        tk_snd_fade_all_254918_00319340();
+        tk_snd_voice_start_default_00319340();
     case 5:
         if (btl_is_prompt_open_cond_001E2408(0)) break;
         if (btl_try_close_window_001E1970(((s8 *)p)[0x13])) break;
@@ -275,7 +275,7 @@ s32 msg_step_voiced_entry_00206110(s32 a0, u8 *p) {
 }
 
 s32 msg_abort_voiced_entry_00206270(s32 a, u8 *b) {
-    switch (b[0x12]) { case 0: case 1: break; case 2: case 3: case 4: case 5: ((void (*)(void))tk_snd_voice_stop_254880_00319490)(); btl_close_window_if_open_001E19F8(((s8 *)b)[0x13]); break; }
+    switch (b[0x12]) { case 0: case 1: break; case 2: case 3: case 4: case 5: ((void (*)(void))tk_snd_voice_stop_00319490)(); btl_close_window_if_open_001E19F8(((s8 *)b)[0x13]); break; }
     return b[0x12] = 5;
 }
 
@@ -284,7 +284,7 @@ s32 btl_set_unit_model_talk_flag_002062D0(s32 a0, s32 b) {
     s32 r = 0;
     if (btl_is_chr_id_001C5188(a)) { s32 h = btl_chr_get_model_001C6300(a);
     if (h) { r = 1;
-    chr_set_byte_500_0010D2E0((void *)h, b);
+    chr_set_talk_flag_0010D2E0((void *)h, b);
     } } return r;
 }
 
@@ -991,7 +991,7 @@ s32 draw_build_glyph_italic_outline_00208930(u8 *p, s16 *h, s32 x, s32 y, s32 z,
     return (s32)p;
 }
 
-s32 draw_build_glyph_clamped_00208C48(u8 *p, s16 *h, s32 x, s32 y, s32 z, s32 k, s32 a6, s32 a7, s32 a8, s32 a9) {
+s32 draw_build_glyph_linear_00208C48(u8 *p, s16 *h, s32 x, s32 y, s32 z, s32 k, s32 a6, s32 a7, s32 a8, s32 a9) {
     s32 t;
     s32 r;
     k &= 0xF;
@@ -1030,7 +1030,7 @@ typedef struct {
 
 extern Off00208E30 D_00483840_00208E30 __asm__("D_00483840");
 
-s32 draw_build_glyph_outline_noclamp_00208E30(u8 *p, s16 *h, s32 x, s32 y, s32 z, s32 k, s32 a6, s32 a7, Arg00208E30 a8, Arg00208E30 a9) {
+s32 draw_build_glyph_outline_copy_00208E30(u8 *p, s16 *h, s32 x, s32 y, s32 z, s32 k, s32 a6, s32 a7, Arg00208E30 a8, Arg00208E30 a9) {
     Off00208E30 off = D_00483840_00208E30;
     s32 r;
     s32 i;
@@ -2839,7 +2839,7 @@ s32 draw_build_message_window_frame_0020F228(s32 p, s32 x, s32 y, s32 v, s32 w, 
     t = (s32)gs_pack_rgba_0020D1E0((s32 *)t, r, g, b, a);
     t = (s32)gs_pack_xyz_screen_0020D290((u32 *)t, x, y, 0xA);
     t = (s32)gs_pack_xyz_screen_0020D290((u32 *)t, x + v + 1, y8, 0xA);
-    t = draw_build_window_packet_00211C10(t, x, y, 0xB, v + 1, 8, n);
+    t = draw_build_window_fill_layers_00211C10(t, x, y, 0xB, v + 1, 8, n);
     ((u64 *)t)[0] = 0x3100400000000001;
     ((u64 *)t)[1] = 0xEEE;
     t = gs_pack_tex0_0020D008(t + 0x10, 0x3D40, 4, 0x13, 8, 8, 1, 0, 0x2EA8, 0, 0, 0, 1);

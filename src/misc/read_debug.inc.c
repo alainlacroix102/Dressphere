@@ -111,7 +111,7 @@ s32 file_get_size_by_index_00256D30(s32 a) {
     } } } return r;
 }
 
-s32 file_call_1726A8_00256E18(s32 arg0) {
+s32 file_get_cur_dir_file_lsn_00256E18(s32 arg0) {
     s32 r = mscd_get_file_lsn_001726A8(D_005B7E48 + arg0);
     return r;
 }
@@ -143,7 +143,7 @@ s32 file_load_alloc_00256EB8(s32 a0, s32 *a1) {
     return buf;
 }
 
-s32 file_load_alloc_b_00256F98(s32 a, s32 *b) {
+s32 file_load_alloc_by_debug_flag_00256F98(s32 a, s32 *b) {
     s32 fd = sceOpen(a, 1);
     s32 n;
     s32 buf;
@@ -160,7 +160,7 @@ s32 file_load_alloc_b_00256F98(s32 a, s32 *b) {
     return buf;
 }
 
-/* file_hdd_load_task_002570D0: MATCH (try_c 1/1, all 76 relocations checked). */
+/* file_process_load_queue_002570D0: MATCH (try_c 1/1, all 76 relocations checked). */
 
 extern u8 D_00556510[];
 extern u8 D_004857B0[];
@@ -169,7 +169,7 @@ extern u8 *D_00497498;
 s32 sceIoctl(s32, s32, void *);
 s32 mscd_cd_read_blocking_00172A88(s32, s32, s32, u8 *, s32);
 
-void file_hdd_load_task_002570D0(void) {
+void file_process_load_queue_002570D0(void) {
     u8 mode[16];
     s32 st;
     s32 i;
@@ -247,7 +247,7 @@ void file_hdd_load_task_002570D0(void) {
                     memcpy_lib(e->x4 + n - len, tmp, len);
                 }
                 if (*(s8 *)&e->x33 != 0) {
-                    if (((s8 *)tk_get_address_004AB7C0_001306A0())[0x10] != 0) {
+                    if (((s8 *)tk_get_config_block_001306A0())[0x10] != 0) {
                         while (*(volatile u8 *)&D_0035F50C) task_sleep_00175C50(1);
                         {
                             s32 one = 1;
@@ -294,7 +294,7 @@ void file_hdd_load_task_002570D0(void) {
     }
 }
 
-void file_free_mdg_sa_fid_00257628(u8 *a0, s32 a1) {
+void file_reload_mdg_sa_fid_00257628(u8 *a0, s32 a1) {
     u8 buf[0x80];
     u8 *d;
     ((s32 (*)(s32, void *, ...))sprintf)((s32)buf, D_004857D8, a0);
@@ -309,13 +309,13 @@ void file_free_mdg_sa_fid_00257628(u8 *a0, s32 a1) {
     ((s32 (*)(s32, void *, ...))sprintf)((s32)buf, D_004857F0, a0);
     printf(D_004857E0, buf);
     if (*(s32 *)(d + 0x30)) mem_free_00127188(*(s32 *)(d + 0x30), 6);
-    *(s32 *)(d + 0x30) = file_load_alloc_b_00256F98((s32)buf, 0);
+    *(s32 *)(d + 0x30) = file_load_alloc_by_debug_flag_00256F98((s32)buf, 0);
 }
 
-void file_free_fid_00257738(s32 a) {
+void file_reload_fid_00257738(s32 a) {
     u8 *b = D_005B7E28;
     if (*(s32 *)(b + 0x30)) mem_free_00127188(*(s32 *)(b + 0x30), 6);
-    *(s32 *)(b + 0x30) = file_load_alloc_b_00256F98(a, 0);
+    *(s32 *)(b + 0x30) = file_load_alloc_by_debug_flag_00256F98(a, 0);
 }
 
 void file_load_cdrom_index_00257790(void) {
@@ -329,7 +329,7 @@ void file_load_cdrom_index_00257790(void) {
     D_0037D3E8[0x18] = buf[1];
     ((struct S_00257790 *)D_005B7E28)->a = ((s32 (*)(u8 *, s32))file_load_alloc_00256EB8)(D_0037D388, 0);
     ((struct S_00257790 *)D_005B7E28)->b = ((s32 (*)(u8 *, s32))file_load_alloc_00256EB8)(D_0037D3B8, 0);
-    ((struct S_00257790 *)D_005B7E28)->c = ((s32 (*)(u8 *, s32))file_load_alloc_b_00256F98)(D_0037D3E8, 0);
+    ((struct S_00257790 *)D_005B7E28)->c = ((s32 (*)(u8 *, s32))file_load_alloc_by_debug_flag_00256F98)(D_0037D3E8, 0);
     } else { D_0037D418[0x1B] = buf[0];
     D_0037D418[0x1C] = buf[1];
     D_0037D440[0x1B] = buf[0];
@@ -356,7 +356,7 @@ void file_load_modulesize_002578D8(void) {
     file_load_alloc_00256EB8((s32)D_0037D498, 0);
 }
 
-s32 file_call_173D40_00257918(void) {
+s32 file_queue_read_sector_00257918(void) {
     s32 r = mscd_queue_read_sector_00173D40();
     return r;
 }

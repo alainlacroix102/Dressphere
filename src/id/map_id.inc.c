@@ -169,7 +169,7 @@ s32 mapid_get_triangle_id_0012AB30(s32 i) {
     return c;
 }
 
-s32 mapid_is_id_passable_0012AB78(u8 *a, s32 b) {
+s32 mapid_is_triangle_blocked_for_chr_0012AB78(u8 *a, s32 b) {
     s32 r;
     u32 c = *(u32 *)(D_003596B0 + b * 16 + 0xC) & 0x7F;
     again: switch (c) { case 1: return 1;
@@ -437,7 +437,7 @@ clear:
         return 1;
     }
     if (D_0049B4B0 >= 11) return 1;
-    if (mapid_is_id_passable_0012AB78(a, en)) return 1;
+    if (mapid_is_triangle_blocked_for_chr_0012AB78(a, en)) return 1;
     if (mapid_chr_try_start_type2_0012AF78(a, en)) return 1;
     k = D_0049B4CC;
     do {
@@ -853,7 +853,7 @@ s32 mapid_resolve_chr_pair_collision_0012C318(u8 *pa, u8 *pb, f32 r, f32 d) {
     }
 }
 
-void mapid_sort_chrs_by_field18_0012C648(s32 n) {
+void mapid_sort_chrs_by_z_0012C648(s32 n) {
     s32 i;
     s32 j;
     s32 m;
@@ -968,7 +968,7 @@ void mapid_update_all_chrs_0012C718(void) {
                 }
             }
         }
-        mapid_sort_chrs_by_field18_0012C648(D_0049B590);
+        mapid_sort_chrs_by_z_0012C648(D_0049B590);
         moved = 0;
         for (i = 0; i < D_0049B590; i++) {
             p = (E_0012C718 *)D_0049B4F0[i];
@@ -1071,7 +1071,7 @@ void mapid_clear_0012CE30(void) {
 
 void mapsel_load_settings_0012CE38(void) {
     s32 r;
-    if (D_00473A54 == 0) { sys_set_flag_00497991_001009A0(1);
+    if (D_00473A54 == 0) { sys_set_map_draw_setting_001009A0(1);
     return;
     } r = res_get_entry_address_00106240(5);
     if (r) strcpy((s32)D_0049B660, r);
@@ -1085,7 +1085,7 @@ void mapsel_load_settings_0012CE38(void) {
     if (r) strcpy((s32)D_0049B6E0, r);
     r = res_get_entry_address_00106240(0xD);
     if (r) strcpy((s32)D_0049B620, r);
-    sys_set_flag_00497991_001009A0(1 - res_get_entry_00106268(9));
+    sys_set_map_draw_setting_001009A0(1 - res_get_entry_00106268(9));
 }
 
 void mapsel_save_settings_0012CF20(void) {
@@ -1252,7 +1252,7 @@ typedef struct {
     u8 *tris;
 } Ent_0012D368;
 
-void mapid_draw_triangle_colored_0012D368(s32 verts, Ent_0012D368 *entry, void *m, s32 pkt, s32 arg4) {
+void mapid_draw_triangle_group_attr_color_0012D368(s32 verts, Ent_0012D368 *entry, void *m, s32 pkt, s32 arg4) {
     f32 v[3][4];
     s32 col[4];
     u8 *p;
@@ -1321,7 +1321,7 @@ void mapid_draw_triangle_colored_0012D368(s32 verts, Ent_0012D368 *entry, void *
 
 extern s32 D_0049B72C;
 extern u8 *D_0049B730;
-void mapid_draw_triangle_colored_0012D368();
+void mapid_draw_triangle_group_attr_color_0012D368();
 
 typedef struct {
     u64 nloop : 15;
@@ -1348,7 +1348,7 @@ static inline void col_0012D6A8(Qw_0012D6A8 *q, u32 c) {
 }
 
 typedef struct { s32 x0; s32 x4; s16 n; s16 xA; u8 *tris; } Ent_0012D6A8;
-void mapid_draw_triangle_0012D6A8(s32 verts, s32 entry, void *m, s32 pkt, s32 arg4) {
+void mapid_draw_triangle_group_0012D6A8(s32 verts, s32 entry, void *m, s32 pkt, s32 arg4) {
     u8 *p;
     s16 *s;
     u8 *t;
@@ -1371,7 +1371,7 @@ void mapid_draw_triangle_0012D6A8(s32 verts, s32 entry, void *m, s32 pkt, s32 ar
         break;
     case 3:
         if (mapid_is_new_version_0012CD10() != 0) {
-            mapid_draw_triangle_colored_0012D368(verts, entry, m, pkt, arg4);
+            mapid_draw_triangle_group_attr_color_0012D368(verts, entry, m, pkt, arg4);
             return;
         }
         break;
@@ -1441,8 +1441,8 @@ void mapid_debug_draw_0012DA38(void) {
     o = (u8 *)mapid_get_data_0012A360();
     if (o == 0) return;
     if (D_003596D4 == 0) return;
-    a = gfx_get_matrix_004995D0_00108C08();
-    b = gfx_get_matrix_00499590_00108C18();
+    a = gfx_get_world_view_matrix_00108C08();
+    b = gfx_get_view_screen_matrix_00108C18();
     memset_lib((s32)tmp, 0, 0x40);
     sceVu0UnitMatrix(tmp);
     s = 1.0 / mapid_get_scale_0012A350();
@@ -1452,7 +1452,7 @@ void mapid_debug_draw_0012DA38(void) {
     sceVu0MulMatrix(m, b, a);
     sceVu0MulMatrix(m, m, tmp);
     for (i = 0; i < *(s16 *)(o + 6); i++) {
-        mapid_draw_triangle_0012D6A8(*(s32 *)(o + 0x18), *(s32 *)(o + 0x1C) + i * 16, m, v, D_003514CC);
+        mapid_draw_triangle_group_0012D6A8(*(s32 *)(o + 0x18), *(s32 *)(o + 0x1C) + i * 16, m, v, D_003514CC);
         FlushCache(0);
         sceDmaSend(D_003514CC, v);
         sceGsSyncPath(0, 0);
@@ -1686,7 +1686,7 @@ void obstacle_set_position_0012E760(s32 p, f32 x, f32 y, f32 z) {
     v[3] = 1.0f;
 }
 
-void obstacle_set_field_150_0012E780(void *arg0, f32 arg1) {
+void obstacle_set_yaw_degrees_0012E780(void *arg0, f32 arg1) {
     *(f32 *)((u8 *)arg0 + 0x150) = arg1;
 }
 
@@ -1709,7 +1709,7 @@ void obstacle_start_move_0012E788(s32 a, f32 x, f32 y, f32 z, s32 b, f32 w) {
     *(s32 *)(p + 0x184) = 0;
 }
 
-void obstacle_set_field_158_0012E7D0(void *arg0, s32 arg1) {
+void obstacle_set_edge_block_flag_0012E7D0(void *arg0, s32 arg1) {
     *(s8 *)((u8 *)arg0 + 0x158) = arg1;
 }
 
@@ -2002,7 +2002,7 @@ s32 obstacle_collide_chr_0012EB58(s32 a0) {
     chr_get_position_xz_0011BF70(arg0, (s64 *)&a);
     chr_get_velocity_xz_0011BFA0(arg0, (s64 *)&b);
     ret = 0;
-    chr_get_body_field_1C_0011A180(arg0);
+    chr_get_body_shadow_radius_0011A180(arg0);
     chr_get_pair_6C0_0010B660(arg0, (s64 *)&c);
     chr_get_pair_6D0_0010B678(arg0, (s64 *)&d);
     chr_get_flag_1B0_bit13_0011C0A0(arg0);
@@ -2136,7 +2136,7 @@ void obstacle_list_init_0012F988(void) {
     D_00359710[2] = 0;
 }
 
-void obstacle_set_field_18C_0012F9A8(void *arg0, f32 arg1) {
+void obstacle_set_top_limit_0012F9A8(void *arg0, f32 arg1) {
     *(f32 *)((u8 *)arg0 + 0x18c) = arg1;
 }
 

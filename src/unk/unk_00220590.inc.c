@@ -307,157 +307,157 @@ s32 btlwin_get_message_00221240(s32 arg0) {
     return r;
 }
 
-s32 sys_get_config_flag_bit0_00221260(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag0_or_resist_00221260(s32 arg0, s32 arg1) {
     if (arg1 == 0) return btl_get_chr_status_flags_001DF280(arg0) & 1;
     return *btl_get_chr_field_ptr_1bc_001DF2C0(arg0);
 }
 
-s32 sys_get_config_flag_bit1_00221298(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag1_or_resist_00221298(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 1) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[1];
 }
 
-s32 sys_get_config_flag_bit2_002212D0(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag2_or_resist_002212D0(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 2) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[2];
 }
 
-s32 sys_get_config_flag_bit3_00221308(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag3_or_resist_00221308(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 3) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[3];
 }
 
-s32 sys_get_config_flag_bit4_00221340(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag4_or_resist_00221340(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 4) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[4];
 }
 
-s32 sys_get_config_flag_bit5_00221378(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag5_or_resist_00221378(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 5) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[5];
 }
 
-s32 sys_get_config_flag_bit6_002213B0(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag6_or_resist_002213B0(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 6) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[6];
 }
 
-s32 sys_get_config_flag_bit7_002213E8(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag7_or_resist_002213E8(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 7) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[7];
 }
 
-s32 sys_get_config_flag_bit8_00221420(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag8_or_resist_00221420(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 8) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[8];
 }
 
-s32 sys_get_config_flag_bit10_00221458(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag10_or_resist_00221458(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 10) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[10];
 }
 
-s32 sys_get_config_flag_bit16_00221490(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag16_or_resist_00221490(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 16) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[16];
 }
 
-s32 sys_get_config_flag_bit17_002214C8(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag17_or_resist_002214C8(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 17) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[17];
 }
 
-s32 sys_get_config_flag_bit18_00221500(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_flag18_or_resist_00221500(s32 arg0, s32 arg1) {
     if (arg1 == 0) return ((u32)btl_get_chr_status_flags_001DF280(arg0) >> 18) & 1;
     return btl_get_chr_field_ptr_1bc_001DF2C0(arg0)[18];
 }
 
-s32 sys_get_config_byte0_00221538(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level0_or_resist_00221538(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x0);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x0];
 }
 
-s32 sys_get_config_byte1_00221570(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level1_or_resist_00221570(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x1);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x1];
 }
 
-s32 sys_get_config_byte2_002215A8(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level2_or_resist_002215A8(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x2);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x2];
 }
 
-s32 sys_get_config_byte3_002215E0(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level3_or_resist_002215E0(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x3);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x3];
 }
 
-s32 sys_get_config_byte4_00221618(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level4_or_resist_00221618(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x4);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x4];
 }
 
-s32 sys_get_config_byte5_00221650(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level5_or_resist_00221650(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x5);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x5];
 }
 
-s32 sys_get_config_byte6_00221688(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level6_or_resist_00221688(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x6);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x6];
 }
 
-s32 sys_get_config_byte7_002216C0(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level7_or_resist_002216C0(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x7);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x7];
 }
 
-s32 sys_get_config_byte8_002216F8(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level8_or_resist_002216F8(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x8);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x8];
 }
 
-s32 sys_get_config_byte9_00221730(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level9_or_resist_00221730(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x9);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x9];
 }
 
-s32 sys_get_config_byte10_00221768(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level10_or_resist_00221768(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0xA);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0xA];
 }
 
-s32 sys_get_config_byte11_002217A0(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level11_or_resist_002217A0(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0xB);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0xB];
 }
 
-s32 sys_get_config_byte12_002217D8(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level12_or_resist_002217D8(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0xC);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0xC];
 }
 
-s32 sys_get_config_byte13_00221810(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level13_or_resist_00221810(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0xD);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0xD];
 }
 
-s32 sys_get_config_byte14_00221848(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level14_or_resist_00221848(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0xE);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0xE];
 }
 
-s32 sys_get_config_byte15_00221880(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level15_or_resist_00221880(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0xF);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0xF];
 }
 
-s32 sys_get_config_byte16_002218B8(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level16_or_resist_002218B8(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x10);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x10];
 }
 
-s32 sys_get_config_byte17_002218F0(s32 arg0, s32 arg1) {
+s32 btlwin_get_status_level17_or_resist_002218F0(s32 arg0, s32 arg1) {
     if (arg1 == 0) return *(s8 *)(btl_get_chr_status_bytes_1f0_001DF2A0(arg0) + 0x11);
     return btl_get_chr_field_ptr_1d4_001DF2E0(arg0)[0x11];
 }
@@ -467,17 +467,17 @@ s32 btlwin_get_status_value_00221928(s32 arg0, s32 arg1) {
     return r;
 }
 
-s32 btlwin_is_status_value_ff_00221958(s32 arg0, s32 arg1) {
+s32 btlwin_is_chr_immune_to_status_00221958(s32 arg0, s32 arg1) {
     return ((s32 (*)(s32, s32))D_0037C520[arg1])(arg0, 1) == 0xFF;
 }
 
 s32 btlwin_get_status_name_00221990(s32 arg0) {
-    s32 r = menu_get_text_string_a_001DF038(1, D_0037C4E0[arg0], 0);
+    s32 r = menu_get_text_first_string_001DF038(1, D_0037C4E0[arg0], 0);
     return r;
 }
 
 s32 btlwin_get_status_description_002219C8(s32 arg0) {
-    s32 r = menu_get_text_string_a_001DF038(1, D_0037C4E0[arg0] + 0xB, 0);
+    s32 r = menu_get_text_first_string_001DF038(1, D_0037C4E0[arg0] + 0xB, 0);
     return r;
 }
 
@@ -698,7 +698,7 @@ s32 btlwin_get_queue_count_00222328(void) {
     return D_0053D10C;
 }
 
-void btlwin_set_flag_53d110_00222338(void) {
+void btlwin_request_next_actor_menu_00222338(void) {
     D_0053D110 = 1;
 }
 
@@ -724,22 +724,22 @@ void btlwin_print_atb_debug_00222358(void) {
     } } dbg_printf_002207C0((s32)D_004840D0);
 }
 
-s32 btlwin_call_1cd9d8_00222448(s32 arg0) {
+s32 btlwin_get_chr_hp_00222448(s32 arg0) {
     s32 r = btl_get_chr_hp_001CD9D8(arg0);
     return r;
 }
 
-s32 btlwin_call_1cd9f8_00222468(s32 arg0) {
+s32 btlwin_get_chr_mp_00222468(s32 arg0) {
     s32 r = btl_get_chr_mp_001CD9F8(arg0);
     return r;
 }
 
-s32 btlwin_call_1cda58_00222488(s32 arg0) {
+s32 btlwin_get_chr_max_hp_00222488(s32 arg0) {
     s32 r = btl_get_chr_max_hp_001CDA58(arg0);
     return r;
 }
 
-s32 btlwin_call_1cda78_002224A8(s32 arg0) {
+s32 btlwin_get_chr_max_mp_002224A8(s32 arg0) {
     s32 r = btl_get_chr_max_mp_001CDA78(arg0);
     return r;
 }
@@ -831,8 +831,8 @@ void btlwin_draw_3d_target_cursor_00222720(s32 a) {
     s32 i;
 
     ((void (*)(s32, s32 *))btl_get_model_point_flip_001C9EE0)(a, D_0053D2B0);
-    cam_copy_view_matrix_001BA528((s32)D_0053D410);
-    cam_copy_matrix_367060_001B9608((s32)D_0053D450);
+    cam_copy_view_screen_matrix_001BA528((s32)D_0053D410);
+    cam_copy_world_view_matrix_001B9608((s32)D_0053D450);
     sceVu0UnitMatrix(D_0053D2D0);
     sceVu0RotMatrix((s32)D_0053D310, (s32)D_0053D2D0, D_0053D2C0);
     sceVu0TransMatrix((s32)D_0053D310, (s32)D_0053D310, (s32)D_0053D2B0);
@@ -1110,7 +1110,7 @@ s32 btlwin_get_value_53d1a8_00223450(void) {
     return D_0053D1A8;
 }
 
-void btlwin_set_value_37c354_00223460(s32 arg0) {
+void btlwin_set_plate_open_block_00223460(s32 arg0) {
     D_0037C354 = arg0;
 }
 
@@ -1120,7 +1120,7 @@ void btlwin_set_menu_selection_00223470(s32 arg0, s32 arg1) {
     *(s32 *)(p + 0x28) = arg1;
 }
 
-void btlwin_set_menu_field_2c_00223498(s32 arg0) {
+void btlwin_set_menu_quantity_00223498(s32 arg0) {
     *(s32 *)(D_0053D180[D_0053D1A4] + 0x2C) = arg0;
 }
 
@@ -1231,7 +1231,7 @@ again:
                 return;
             }
             if ((((P_00223610 *)D_0037BAF0)->x16 & 0x10) && D_0053D10C >= 2 && btl_get_chr_byte_54_001DF300(D_0037C8F2) == 1) {
-                btlwin_set_flag_53d110_00222338();
+                btlwin_request_next_actor_menu_00222338();
                 return;
             }
             if ((((P_00223610 *)D_0037BAF0)->x14 & 4) && D_0037C8F2 < 0xF) {
@@ -1481,7 +1481,7 @@ again:
         case 3:
             a[0x20] = 2;
             if ((((P_00223610 *)D_0037BAF0)->x16 & 0x10) && D_0053D10C >= 2 && btl_get_chr_byte_54_001DF300(D_0037C8F2) == 1) {
-                btlwin_set_flag_53d110_00222338();
+                btlwin_request_next_actor_menu_00222338();
                 return;
             }
             if (((P_00223610 *)D_0037BAF0)->x14 & 0x8000) {
@@ -1653,10 +1653,10 @@ static inline s32 max224A30(s32 x, s32 y) {
 
 s32 btlwin_lookup_combined_item_result_00224A30(s32 x, s32 y) {
     u8 buf[0x10];
-    u8 *p = (u8 *)btl_get_data_c11c_001CE6B8(x, buf);
+    u8 *p = (u8 *)btl_get_item_data_001CE6B8(x, buf);
     s32 a = p[0x82];
     u16 b = p[0x83];
-    u8 *q = (u8 *)btl_get_data_c11c_001CE6B8(y, buf);
+    u8 *q = (u8 *)btl_get_item_data_001CE6B8(y, buf);
     s32 c = q[0x82];
     s32 d = q[0x83];
     s32 k = a * 18;
@@ -2263,7 +2263,7 @@ s32 btlwin_build_target_info_00226220(s32 a, s32 b) {
     for (i = 0; i < 0x1F; i++) {
         if ((D_0053CFE0 >> i) & 1) {
             if (((s32 (*)(s32))btl_chr_get_byte_153e_001C6920)(i) == 1) ((S_0053D118 *)D_0053D118)->f14 |= 1 << i;
-            if (btl_chr_is_state_152f_001C7948(i) == 0) ((S_0053D118 *)D_0053D118)->f18 |= 1 << i;
+            if (btl_chr_is_defeated_001C7948(i) == 0) ((S_0053D118 *)D_0053D118)->f18 |= 1 << i;
             if (btl_chr_get_byte_364_001C67E8(i) == 0) ((S_0053D118 *)D_0053D118)->f1c |= 1 << i;
         }
     }
@@ -2302,7 +2302,7 @@ s32 btlwin_build_target_info_00226220(s32 a, s32 b) {
     case 0:
         if (e->b6) {
             for (i = 0; i < ((S_0053D118 *)D_0053D118)->cnt[((S_0053D118 *)D_0053D118)->f2d]; i++) {
-                r = btl_chr_is_state_152f_001C7948(((S_0053D118 *)D_0053D118)->chars[((S_0053D118 *)D_0053D118)->f2d][i]);
+                r = btl_chr_is_defeated_001C7948(((S_0053D118 *)D_0053D118)->chars[((S_0053D118 *)D_0053D118)->f2d][i]);
                 if (r == 1) {
                     ((S_0053D118 *)D_0053D118)->cur[((S_0053D118 *)D_0053D118)->f2d] = i;
                     ((S_0053D118 *)D_0053D118)->f28 = r << ((S_0053D118 *)D_0053D118)->chars[((S_0053D118 *)D_0053D118)->f2d][i];
@@ -2368,7 +2368,7 @@ s32 btlwin_refresh_target_info_002267B8(void) {
     for (i = 0; i < 31; i++) {
         if ((D_0053CFE0 >> i) & 1) {
             if (((s32 (*)(s32))btl_chr_get_byte_153e_001C6920)(i) == 1) ((G_002267B8 *)D_0053D118)->x14 |= 1 << i;
-            if (btl_chr_is_state_152f_001C7948(i) == 0) ((G_002267B8 *)D_0053D118)->x18 |= 1 << i;
+            if (btl_chr_is_defeated_001C7948(i) == 0) ((G_002267B8 *)D_0053D118)->x18 |= 1 << i;
             if (btl_chr_get_byte_364_001C67E8(i) == 0) ((G_002267B8 *)D_0053D118)->x1C |= 1 << i;
         }
     }
@@ -3638,7 +3638,7 @@ void btlwin_draw_status_rows_00229B78(void) {
                 }
                 draw_string_styled_0020AAA0(btlwin_get_unit_name_002224C8(e->x0), 0x12C - w, i * 0x18 + 0x14F, *(u8 *)&e->x2);
                 if (!countdown_get_entry_state_00230A68(e->x0)) {
-                    btlwin_draw_hpmp_bar_0022A580(i, 0x14E, i * 0x18 + 0x15D);
+                    btlwin_draw_time_gauge_0022A580(i, 0x14E, i * 0x18 + 0x15D);
                     ((s32 (*)(s32, s32, s32, s32))draw_common_label_00215038)(0x136, i * 0x18 + 0x153, 7, 0);
                     draw_digits_width_rgba_00210198(D_0053E6E8[i].x14[0], 6, 0x156, i * 0x18 + 0x153, D_0053E6E8[i].x2C);
                     ((s32 (*)(s32, s32, s32, s32))draw_common_label_00215038)(0x1A1, i * 0x18 + 0x153, 8, 0);
@@ -3664,7 +3664,7 @@ void btlwin_draw_status_rows_00229B78(void) {
                     btlwin_draw_anim_slot_at_0022C350(0, 0x136, i * 0x18 + 0x153);
                 }
                 draw_string_styled_0020AAA0(btlwin_get_unit_name_002224C8(e->x0), 0x12C - w, i * 0x18 + 0x14F, *(u8 *)&e->x2);
-                btlwin_draw_hpmp_bar_0022A580(i, 0x14E, i * 0x18 + 0x15D);
+                btlwin_draw_time_gauge_0022A580(i, 0x14E, i * 0x18 + 0x15D);
                 ((s32 (*)(s32, s32, s32, s32))draw_common_label_00215038)(0x136, i * 0x18 + 0x153, 7, 0);
                 sprintf((u8 *)buf, (s32)D_00484518, D_0053E6E8[i].x14[0], D_0053E6E8[i].x14[1]);
                 draw_digit_chars_rgba_00210330((s32)buf, 0x156, i * 0x18 + 0x153, D_0053E6E8[i].x2C);
@@ -3683,7 +3683,7 @@ void btlwin_draw_status_rows_00229B78(void) {
                     btlwin_draw_anim_slot_at_0022C350(0, 0x136, i * 0x18 + 0x153);
                 }
                 draw_string_styled_0020AAA0(btlwin_get_unit_name_002224C8(e->x0), 0x12C - w, i * 0x18 + 0x14F, *(u8 *)&e->x2);
-                btlwin_draw_hpmp_bar_0022A580(i, 0x14E, i * 0x18 + 0x15D);
+                btlwin_draw_time_gauge_0022A580(i, 0x14E, i * 0x18 + 0x15D);
                 ((s32 (*)(s32, s32, s32, s32))draw_common_label_00215038)(0x136, i * 0x18 + 0x153, 8, 0);
                 sprintf((u8 *)buf, (s32)D_00484518, D_0053E6E8[i].x40[0], D_0053E6E8[i].x40[1]);
                 draw_digit_chars_rgba_00210330((s32)buf, 0x156, i * 0x18 + 0x153, D_0053E6E8[i].x58);
@@ -3779,7 +3779,7 @@ s32 btlwin_get_status_mode_0022A570(void) {
     return D_0053E6E1;
 }
 
-void btlwin_draw_hpmp_bar_0022A580(s32 idx, s32 x, s32 y) {
+void btlwin_draw_time_gauge_0022A580(s32 idx, s32 x, s32 y) {
     s32 max[2];
     s32 hp;
     s32 mp;
@@ -4056,7 +4056,7 @@ void btlwin_draw_notices_0022AF30(void) {
             s32 bw;
             s32 bh;
 
-            meswin_measure_string_b_0021B450(id, ((E_0022AF30 *)D_0053EA68)[i].text, (s32)&w, (s32)&h);
+            meswin_measure_string_in_window_0021B450(id, ((E_0022AF30 *)D_0053EA68)[i].text, (s32)&w, (s32)&h);
             bw = w;
             bh = h;
             if (bw < 0x3C) bw = 0x3C;

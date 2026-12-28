@@ -74,7 +74,7 @@ void SndKickFoot(u8 *a, s32 b) {
         tk_snd_play_event_sound_00318768(4, *(s8 *)(a + 0x19F), chr_get_map_attr_bit15_0012BBC0(a), (o = *(u64 *)(a + 0x858) >> 2, o &= 1, ((BF858_00109640 *)(a + 0x858))->b = o + 1, o));
         break;
     case 4:
-        if (chr_get_global_003544A8_0010BD50()) {
+        if (chr_get_frame_event_log_enabled_0010BD50()) {
             dbg_printf_0012A1B8(D_00479630, *(s32 *)(a + 4), D_003514A8, ((*(u64 *)(a + 0x1A8) >> 61) & 1) ? 0x32 : 0x31, *(s8 *)(a + 0x19F), chr_get_map_attr_bit15_0012BBC0(a), (u32)(*(u64 *)(a + 0x858) >> 3) & 3);
         }
         if ((s32)(*(u64 *)(a + 0x1A8) >> 61) & 1) tk_snd_play_event_sound_00318768(3, *(s8 *)(a + 0x19F), chr_get_map_attr_bit15_0012BBC0(a), (o = *(u64 *)(a + 0x858) >> 3, o &= 3, ((BF858_00109640 *)(a + 0x858))->c = o + 1, o));
@@ -95,7 +95,7 @@ void SndKickFoot(u8 *a, s32 b) {
         n++;
     case 12:
         n += 2;
-        if (chr_get_global_003544A8_0010BD50()) {
+        if (chr_get_frame_event_log_enabled_0010BD50()) {
             dbg_printf_0012A1B8(D_00479668, *(s32 *)(a + 4), D_003514A8, *(s8 *)(a + 0x19F), n);
         }
         tk_snd_play_event_sound_00318768(0xFF, *(s8 *)(a + 0x19F), 0, n);
@@ -136,7 +136,7 @@ void chr_attach_to_parent_with_offset_00109DF0(u8 *p, u8 *q, s32 c, f32 x, f32 y
     *(f32 *)(p + 0x1CC) = 1.0f;
 }
 
-void chr_set_field_1D0_00109E58(void *arg0, f32 arg1) {
+void chr_set_attach_scale_00109E58(void *arg0, f32 arg1) {
     *(f32 *)((u8 *)arg0 + 0x1d0) = arg1;
 }
 
@@ -191,11 +191,11 @@ void chr_get_node_world_position_00109FC8(s32 a0, s32 i, s32 k, f32 *out) {
     };
 }
 
-s32 chr_get_entry_00499690_0010A048(s32 arg0) {
+s32 chr_get_timing_0010A048(s32 arg0) {
     return D_00499690[arg0];
 }
 
-void chr_set_entry_00499690_0010A060(s32 arg0, s32 arg1) {
+void chr_set_timing_0010A060(s32 arg0, s32 arg1) {
     D_00499690[arg0] = arg1;
 }
 
@@ -229,11 +229,11 @@ void math_step_interpolation_0010A1A8(f32 *p) {
     } if (n) ((s32 *)p)[2] = n - 1;
 }
 
-void chr_set_flag_004996B0_0010A200(s32 arg0) {
+void chr_set_force_normal_update_0010A200(s32 arg0) {
     D_004996B0 = arg0 & 1;
 }
 
-s32 chr_get_flag_004996B0_0010A210(void) {
+s32 chr_get_force_normal_update_0010A210(void) {
     return D_004996B0;
 }
 
@@ -316,7 +316,7 @@ void chr_all_set_flag_bit35_0010A6D0(void) {
     };
 }
 
-void chr_set_flag_004996B4_0010A758(void) {
+void chr_reset_normal_update_budget_0010A758(void) {
     D_004996B4 = 1;
 }
 
@@ -349,14 +349,14 @@ void chr_update_within_time_budget_0010A778(void) {
     if (n != 0) D_004996B8 = 0;
 }
 
-void vu0_calc_node_matrices_b_00130054(s32, s32, void *);
-void vu0_calc_node_matrices_a_0012FE68(s32, s32, void *);
-void vu0_calc_node_matrices_d_001303F0(s32, s32, void *);
-void vu0_calc_node_matrices_c_001301E8(s32, s32, void *);
-void vu0_calc_vector_lengths_00130578(s32, s32);
+void vu0_skin_positions_weighted16_00130054(s32, s32, void *);
+void vu0_skin_positions_packed_0012FE68(s32, s32, void *);
+void vu0_skin_normals_weighted16_001303F0(s32, s32, void *);
+void vu0_skin_normals_packed_001301E8(s32, s32, void *);
+void vu0_normalize_vectors_00130578(s32, s32);
 typedef struct { u64 x0:32; u32 b32:1; u32 x1:2; u32 b35:1; u32 b36:1; u32 x2:8; u32 b45:1; u32 x3:18; } F_10A8C8;
 
-void chr_update_if_needed_flags_0010A8C8(u8 *a, s32 flag) {
+void chr_skin_vertices_and_normals_0010A8C8(u8 *a, s32 flag) {
     f32 m0[16];
     f32 m1[16];
     s32 r = 0;
@@ -382,17 +382,17 @@ void chr_update_if_needed_flags_0010A8C8(u8 *a, s32 flag) {
         }
         sceVu0MulMatrix(m0, m1, *(u8 **)(a + 0x330) + *(u16 *)e * 0x140 + 0x90);
         if (*(s16 *)(e + 6)) {
-            vu0_calc_node_matrices_b_00130054(*(s32 *)(e + 8), *(s32 *)(*(u16 *)(e + 2) * 0x30 + *(u8 **)(a + 0x1D8) + 8), m0);
+            vu0_skin_positions_weighted16_00130054(*(s32 *)(e + 8), *(s32 *)(*(u16 *)(e + 2) * 0x30 + *(u8 **)(a + 0x1D8) + 8), m0);
         } else {
-            vu0_calc_node_matrices_a_0012FE68(*(s32 *)(e + 8), *(s32 *)(*(u16 *)(e + 2) * 0x30 + *(u8 **)(a + 0x1D8) + 8), m0);
+            vu0_skin_positions_packed_0012FE68(*(s32 *)(e + 8), *(s32 *)(*(u16 *)(e + 2) * 0x30 + *(u8 **)(a + 0x1D8) + 8), m0);
         }
         if (r) {
             e = *(u8 **)(*(u8 **)(a + 0x1DC) + 0x24) + i * 0xC;
             if (*(s32 *)(e + 8)) {
                 if (*(s16 *)(e + 6)) {
-                    vu0_calc_node_matrices_d_001303F0(*(s32 *)(e + 8), *(s32 *)(*(u16 *)(e + 2) * 0x30 + *(u8 **)(a + 0x1D8) + 4), m0);
+                    vu0_skin_normals_weighted16_001303F0(*(s32 *)(e + 8), *(s32 *)(*(u16 *)(e + 2) * 0x30 + *(u8 **)(a + 0x1D8) + 4), m0);
                 } else {
-                    vu0_calc_node_matrices_c_001301E8(*(s32 *)(e + 8), *(s32 *)(*(u16 *)(e + 2) * 0x30 + *(u8 **)(a + 0x1D8) + 4), m0);
+                    vu0_skin_normals_packed_001301E8(*(s32 *)(e + 8), *(s32 *)(*(u16 *)(e + 2) * 0x30 + *(u8 **)(a + 0x1D8) + 4), m0);
                 }
             }
         }
@@ -400,7 +400,7 @@ void chr_update_if_needed_flags_0010A8C8(u8 *a, s32 flag) {
     if (r) {
         for (i = 0; i < *(u16 *)(*(u8 **)(a + 0x1DC) + 6); i++) {
             u8 *q = *(u8 **)(a + 0x1D8) + i * 0x30;
-            vu0_calc_vector_lengths_00130578(*(s32 *)(q + 4), *(u16 *)(*(u8 **)q + 0x16));
+            vu0_normalize_vectors_00130578(*(s32 *)(q + 4), *(u16 *)(*(u8 **)q + 0x16));
         }
     }
 }
@@ -801,7 +801,7 @@ void chr_set_flag_1A8_bit50_0010BB98(u8 *p, s32 f) {
     *(u64 *)(p + 0x1A8) = (*(u64 *)(p + 0x1A8) & ~((u64)1 << 50)) | ((u64)(f & 1) << 50);
 }
 
-void chr_compensate_node_scale_0010BBD0(u8 *p) {
+void chr_update_map_color_brightness_0010BBD0(u8 *p) {
     f32 v[4];
     f32 k;
     u8 *q;
@@ -828,11 +828,11 @@ void chr_set_fields_828_82C_0010BD30(void *arg0, s32 arg1, s32 arg2) {
     *(s32 *)((u8 *)arg0 + 0x82C) = arg2;
 }
 
-void chr_set_global_003544A8_0010BD40(s32 arg0) {
+void chr_set_frame_event_log_enabled_0010BD40(s32 arg0) {
     D_003544A8 = arg0;
 }
 
-s32 chr_get_global_003544A8_0010BD50(void) {
+s32 chr_get_frame_event_log_enabled_0010BD50(void) {
     return D_003544A8;
 }
 
@@ -928,7 +928,7 @@ s32 chr_detach_children_of_0010C120(s32 a0) {
     };
 }
 
-void chr_all_call_10F748_0010C1E0(void) {
+void chr_all_reset_physics_0010C1E0(void) {
     u8 *p;
     for (p = D_003514DC;
     p != D_003514DC + D_003514E0 * 0x860;
@@ -975,36 +975,36 @@ f32 return_zero_float_0010C3B8(void) {
 void stub_0010C3C8(void) {
 }
 
-void chr_set_default_value_003544AC_0010C3D0(f32 f) {
+void chr_set_default_gravity_0010C3D0(f32 f) {
     if (f < 0.0f) D_003544AC = 0.5f;
     else D_003544AC = f;
 }
 
-void chr_set_default_value_003544B0_0010C400(f32 x) {
+void chr_set_default_jump_speed_0010C400(f32 x) {
     if (x < 0.0f) D_003544B0 = D_00496F00;
     else D_003544B0 = x;
 }
 
-f32 chr_get_default_value_003544B0_0010C428(void) {
+f32 chr_get_default_jump_speed_0010C428(void) {
     return D_003544B0;
 }
 
-f32 chr_get_default_value_003544AC_0010C438(void) {
+f32 chr_get_default_gravity_0010C438(void) {
     return D_003544AC;
 }
 
-void chr_set_field_18C_0010C448(void *arg0, f32 arg1) {
+void chr_set_jump_speed_0010C448(void *arg0, f32 arg1) {
     *(f32 *)((u8 *)arg0 + 0x18c) = arg1;
 }
 
-void chr_set_field_190_0010C450(void *arg0, f32 arg1) {
+void chr_set_gravity_0010C450(void *arg0, f32 arg1) {
     *(f32 *)((u8 *)arg0 + 0x190) = arg1;
 }
 
 f32 chr_get_field_18C_or_default_0010C458(u8 *p) {
     f32 r;
     f32 v = *(f32 *)(p + 0x18C);
-    if (v < 0.0f) r = chr_get_default_value_003544B0_0010C428();
+    if (v < 0.0f) r = chr_get_default_jump_speed_0010C428();
     else r = v;
     return r;
 }
@@ -1021,7 +1021,7 @@ void stub_0010C4C0(void) {
 void stub_0010C4C8(void) {
 }
 
-void chr_set_value_004996BC_0010C4D0(f32 arg0) {
+void chr_set_jump_move_speed_scale_0010C4D0(f32 arg0) {
     D_004996BC = arg0;
 }
 
@@ -1097,8 +1097,8 @@ s32 chr_update_motion_control_0010C4E0(u8 *p) {
                 }
                 s += 3;
                 ((void (*)(u8 *, s32, s32))chr_motion_set_by_group_00107718)(p, 0, s);
-                chr_set_field_766_0011A900(p, 2);
-                chr_set_field_768_0011A9F8(p, 2);
+                chr_set_motion_blend_frames_0011A900(p, 2);
+                chr_set_next_motion_blend_frames_0011A9F8(p, 2);
                 ((BF1B0 *)(p + 0x1B0))->b12 = 1;
             } else if (xd > 20.0f) {
                 if (!((s32)(*(u64 *)(p + 0x1B0) >> 12) & 1)) {
@@ -1155,7 +1155,7 @@ s32 chr_update_motion_control_0010C4E0(u8 *p) {
             *(s8 *)(p + 0x19A) += 1;
         } else if (st == 1) {
             if (*(s8 *)(p + 0x762) == 0) {
-                chr_add_field_530_00116C10(p, -chr_get_field_18C_or_default_0010C458(p));
+                chr_add_vertical_velocity_00116C10(p, -chr_get_field_18C_or_default_0010C458(p));
                 SndKickFoot(p, 0x14);
                 SndKickFoot(p, 0x1A);
                 ((void (*)(u8 *, s32, s32))chr_motion_set_by_group_00107718)(p, 0, 0x2A);
@@ -1176,7 +1176,7 @@ s32 chr_update_motion_control_0010C4E0(u8 *p) {
         *(f32 *)(p + 0x164) = math_approach_angle_0010A078(x, y, 0.10471973568201065f);
         st = *(s8 *)(p + 0x19A);
         if (st == 0) {
-            chr_add_field_530_00116C10(p, -chr_get_field_18C_or_default_0010C458(p));
+            chr_add_vertical_velocity_00116C10(p, -chr_get_field_18C_or_default_0010C458(p));
             ((void (*)(u8 *, s32, s32))chr_motion_set_by_group_00107718)(p, 0, 0x20);
             SndKickFoot(p, 0x14);
             SndKickFoot(p, 0x1A);
@@ -1210,7 +1210,7 @@ void chr_update_move_velocity_0010CE58(u8 *p) {
     ((BF1A8 *)(p + 0x1A8))->b49 = *(f32 *)(p + 0x17C) < a;
     if (a != 0.0f) {
     r = *(f32 *)(p + 0x174);
-    if (sys_get_byte_00497A14_00100C48() == 2 && ((u32)(*(u64 *)(p + 0x1A8) >> 52) & 1)) {
+    if (sys_get_frame_time_mode_00100C48() == 2 && ((u32)(*(u64 *)(p + 0x1A8) >> 52) & 1)) {
         s = *(f32 *)(p + 0x160) * D_00496F88 * D_003514B8;
     } else {
         s = *(f32 *)(p + 0x160) * D_00496F8C;
@@ -1236,7 +1236,7 @@ void chr_all_update_movement_0010CF68(void) {
     u8 *n;
     s32 t;
     s32 i;
-    if (sys_get_flag_00497993_00100AA0()) return;
+    if (sys_get_anim_paused_00100AA0()) return;
     for (p = D_003514DC; p != D_003514DC + D_003514E0 * 0x860; p += 0x860) {
         if (*(s8 *)(p + 2)) {
             if (!(*(u8 *)(p + 0x19B) &= 0x13) || *(s8 *)(p + 0x19C)) {
@@ -1305,30 +1305,30 @@ void chr_all_update_movement_0010CF68(void) {
 void stub_0010D2D8(void) {
 }
 
-void chr_set_byte_500_0010D2E0(void *arg0, s32 arg1) {
+void chr_set_talk_flag_0010D2E0(void *arg0, s32 arg1) {
     *(s8 *)((u8 *)arg0 + 0x500) = arg1;
 }
 
-s32 chr_get_byte_500_0010D2E8(void *arg0) {
+s32 chr_get_talk_flag_0010D2E8(void *arg0) {
     return *(s8 *)((u8 *)arg0 + 0x500);
 }
 
-void chr_set_value_003544BC_0010D2F0(s32 arg0) {
+void chr_set_mouth_open_threshold_0010D2F0(s32 arg0) {
     if (arg0 < 0) arg0 = 0;
     if (arg0 >= 0xC9) arg0 = 0xC8;
     D_003544BC = arg0;
 }
 
-s32 chr_get_value_003544BC_0010D318(void) {
+s32 chr_get_mouth_open_threshold_0010D318(void) {
     return D_003544BC;
 }
 
-void chr_set_look_mode_bytes_0010D328(s32 arg0, s32 arg1) {
+void chr_set_mouth_mode_0010D328(s32 arg0, s32 arg1) {
     D_003544B9 = arg0;
     D_003544BA = arg1;
 }
 
-s32 chr_get_look_mode_0010D340(void) {
+s32 chr_get_mouth_mode_0010D340(void) {
     return D_003544B9;
 }
 
@@ -1345,7 +1345,7 @@ static inline f32 wrapAngle(f32 a) {
     return a;
 }
 
-void chr_update_auto_look_random_0010D360(u8 *p) {
+void chr_update_mouth_talk_0010D360(u8 *p) {
     u8 *q = p + 0x500;
     s32 r;
     u8 *s;
@@ -1467,7 +1467,7 @@ void chr_look_set_enabled_0010D968(u8 *arg0, s32 arg1) {
     } *(s32 *)(p + 4) = 0;
 }
 
-void chr_look_at_target_type2_0010D990(u8 * a, s32 b) {
+void chr_look_at_chr_0010D990(u8 * a, s32 b) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1498,7 +1498,7 @@ void chr_look_at_position_0010DA68(u8 *a, u64 *b) {
     ((void (*)(u8 *, s32))chr_look_set_enabled_0010D968)(a, 1);
 }
 
-void chr_look_at_type1_0010DB50(u8 * a) {
+void chr_look_at_camera_0010DB50(u8 * a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1747,7 +1747,7 @@ void chr_look_update_0010E030(u8 *p) {
     chr_set_node_quaternion_matrix_0010BA48(p, h, m, *(f32 *)(c + 0x8));
 }
 
-void *chr_find_by_field_72C_0010E968(s32 id) {
+void *chr_find_by_tex_anim_slot_0010E968(s32 id) {
     u8 *p = D_003514DC;
     for (; p != D_003514DC + D_003514E0 * 0x860; p += 0x860) {
         if (*(s8 *)(p + 2) && *(s32 *)(p + 0x72C) == id) {
@@ -1758,7 +1758,7 @@ void *chr_find_by_field_72C_0010E968(s32 id) {
 }
 
 extern f32 D_003544A4;
-void chr_update_auto_look_random_0010D360(u8 *p);
+void chr_update_mouth_talk_0010D360(u8 *p);
 void chr_look_update_0010E030(u8 *p);
 void chr_calc_matrices_0010AD68(u8 *p);
 void chr_update_locator_positions_0010B690(u8 *p);
@@ -1783,29 +1783,29 @@ void chr_all_update_calc_0010E9C0(void) {
                 *(u64 *)(p + 0x1B0) &= ~1;
             }
             if (*(s8 *)(p + 0x19B) != 0 && *(s8 *)(p + 0x19C) == 0) continue;
-            if (sys_get_flag_00497993_00100AA0() != 0) continue;
-            chr_update_auto_look_random_0010D360(p);
+            if (sys_get_anim_paused_00100AA0() != 0) continue;
+            chr_update_mouth_talk_0010D360(p);
             chr_look_update_0010E030(p);
             if (*(u64 *)(p + 0x1A8) & 0x0300000000000000) {
                 chr_calc_matrices_0010AD68(p);
                 chr_update_locator_positions_0010B690(p);
             }
-            chr_compensate_node_scale_0010BBD0(p);
+            chr_update_map_color_brightness_0010BBD0(p);
             if ((s32)(*(u64 *)(p + 0x1A8) >> 56) & 1) {
                 chr_process_frame_events_0010BD60(p);
                 *(u64 *)(p + 0x1A8) &= ~((u64)1 << 44);
             } else {
                 *(u64 *)(p + 0x1A8) |= (u64)1 << 44;
             }
-            if (*(s32 *)(p + 0x728) != 0 && chr_draw_get_value_004997E8_00111BF8() != 0) {
-                tex_anim_load_slot_0016DCF0(*(s32 *)(p + 0x72C));
+            if (*(s32 *)(p + 0x728) != 0 && chr_draw_get_texture_anim_enabled_00111BF8() != 0) {
+                tex_anim_update_slot_by_version_0016DCF0(*(s32 *)(p + 0x72C));
             }
             ((F_0010E9C0 *)(p + 0x1A8))->b = pad_get_controlled_chr_0011D300() == (s32)p;
         }
     }
     cam_set_controller_vec30_001B9268(0.0f, D_003544A4, 0.0f);
     D_003544A4 *= 0.9f;
-    chr_set_flag_004996B4_0010A758();
+    chr_reset_normal_update_budget_0010A758();
     D_00499690[2] = *(volatile s32 *)0x10000000 - start;
 }
 

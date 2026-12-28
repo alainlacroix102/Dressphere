@@ -69,7 +69,7 @@ extern u8 D_0048ACD0[];
 
 s32 kz_lm_get_attack_count_0030F4B8(u8 *a, s32 b);
 void kz_lm_calc_damage_list_0030F878();
-void kz_lm_apply_status_recovery_0030FB08(u8 *a, u8 *b);
+void kz_lm_apply_status_effects_0030FB08(u8 *a, u8 *b);
 
 s32 kz_lm_calc_action_result_0030E430(void *arg) {
     Req_0030E430 *req = arg;
@@ -123,7 +123,7 @@ s32 kz_lm_calc_action_result_0030E430(void *arg) {
                     D_0046F108.self.dmg[j].val += heal[j];
                     D_0046F108.ent[i].dmg[j].val = dmg[j];
                     printf(D_0048ACD0, j, dmg[j]);
-                    if (j == 0) kz_lm_apply_status_recovery_0030FB08(user, tgt);
+                    if (j == 0) kz_lm_apply_status_effects_0030FB08(user, tgt);
                 }
             }
             D_0046F108.ent[i].n = n;
@@ -558,7 +558,7 @@ typedef struct {
     u32 b18 : 1;
 } B_0030FB08;
 
-void kz_lm_apply_status_recovery_0030FB08(u8 *a, u8 *b) {
+void kz_lm_apply_status_effects_0030FB08(u8 *a, u8 *b) {
     if (((A_0030FB08 *)(a + 0x60))->b0 & (((B_0030FB08 *)(b + 0x68))->b0 ^ 1)) {
         if ((s32)((rand_float_1_2_001BCD10() - 1.0f) * 100.0f) < 0x33) {
             *(u32 *)(b + 0x5C) |= 4;

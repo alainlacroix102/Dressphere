@@ -31,7 +31,7 @@ retry:
         if (c >= *(u32 *)(q + 4)) return -1;
         t = *(s32 **)q;
         if (t == 0) return -1;
-        if (((s32)(*(u64 *)(a + 0x1B0) >> 9) & 1) && b == 1 && c == 0x10) chr_forward_to_16DC88_00121C00(a, 4, 1);
+        if (((s32)(*(u64 *)(a + 0x1B0) >> 9) & 1) && b == 1 && c == 0x10) chr_tex_anim_set_slot_00121C00(a, 4, 1);
         if (t[c] != 0) return t[c];
         if (b != 0) {
             b = 0;
@@ -442,7 +442,7 @@ s32 chr_seq_is_length_zero_001084F0(u8 *p) {
     return (*(s8 *)(p + 0x76A) ? ~((s32 (*)(u8 *))chr_seq_get_total_length_00107FC8)(p) : *(s16 *)(p + 0x750)) == 0;
 }
 
-s32 chr_get_field_758_00108520(void *arg0) {
+s32 chr_get_motion_id_00108520(void *arg0) {
     return *(s32 *)((u8 *)arg0 + 0x758);
 }
 
@@ -607,35 +607,35 @@ s32 chr_motion_compact_memory_step_00108AD8(void) {
     return 0;
 }
 
-void gfx_set_matrix_00499590_00108B68(S64x8 *p) {
+void gfx_set_view_screen_matrix_00108B68(S64x8 *p) {
     D_00499590 = *p;
 }
 
-void gfx_set_matrix_004995D0_00108BB8(S64x8 *p) {
+void gfx_set_world_view_matrix_00108BB8(S64x8 *p) {
     D_004995D0 = *p;
 }
 
-void *gfx_get_matrix_004995D0_00108C08(void) {
+void *gfx_get_world_view_matrix_00108C08(void) {
     return &D_004995D0;
 }
 
-void *gfx_get_matrix_00499590_00108C18(void) {
+void *gfx_get_view_screen_matrix_00108C18(void) {
     return &D_00499590;
 }
 
-void *light_get_color_matrix_a_00108C28(void) {
+void *light_get_color_matrix_00108C28(void) {
     return &D_003544C0;
 }
 
-void *light_get_normal_matrix_a_00108C38(void) {
+void *light_get_normal_matrix_00108C38(void) {
     return &D_00499650;
 }
 
-void *light_get_color_matrix_b_00108C48(void) {
+void *light_get_color_matrix_00108C48(void) {
     return &D_003544C0;
 }
 
-void *light_get_normal_matrix_b_00108C58(void) {
+void *light_get_normal_matrix_00108C58(void) {
     return &D_00499650;
 }
 

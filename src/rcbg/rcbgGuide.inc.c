@@ -3,7 +3,7 @@ f32 rcbg_model_get_scale_001A4C20(u8 *p) {
     return *(f32 *)(p + 0xC0) / 10.0f;
 }
 
-void rcbg_model_call_2C0480_001A4C40(u8 *p, s32 n) {
+void rcbg_model_set_tex_all_001A4C40(u8 *p, s32 n) {
     md_set_tex_all_002C0480(*(s32 **)(p + 0x14), n);
 }
 
@@ -305,7 +305,7 @@ void rcbg_guide_build_model_001A54F8(u8 *a) {
 void rcbg_guide_apply_map_override_001A5590(u8 *a) {
     Tbl_001A5590 t = D_00481420;
     s32 idx = -1;
-    s32 r = atel_get_130EB0_00147780();
+    s32 r = atel_get_map_no_00147780();
     s32 i;
     u8 *p;
     for (i = 0; t.v[i] != 0; i++) {
@@ -724,7 +724,7 @@ void rcbg_guide_draw_ex_001A5BD8(s32 a, s32 flag) {
                             s32 type = atel_actor_get_type_001503F0(out.x0);
                             if (type == 2 || type == 5) {
                                 atel_get_actor_position_vec_00157100(out.x0, &v280[0], &v280[1], &v280[2]);
-                                atel_get_actor_position_vec_b_001571A0(out.x0, &v290[0], &v290[1], &v290[2]);
+                                atel_get_actor_position_by_type_001571A0(out.x0, &v290[0], &v290[1], &v290[2]);
                                 v290[3] = 1.0f;
                                 v280[3] = 1.0f;
                                 sceVu0ApplyMatrix(v280, m60, v280);
@@ -988,7 +988,7 @@ void rcbg_guide_set_visible_001A7168(s32 a, s32 b) {
     else D_003664E0 &= 0xFFFFFFFE;
 }
 
-void rcbg_guide_set_flag100_001A71A0(s32 a, s32 b) {
+void rcbg_guide_set_model_visible_001A71A0(s32 a, s32 b) {
     if (b) D_003664E0 |= 0x100;
     else D_003664E0 &= 0xFFFFFEFF;
 }

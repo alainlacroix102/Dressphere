@@ -56,15 +56,15 @@ void sys_toggle_flag_00354730_0011D410(void) {
     };
 }
 
-s32 sys_get_flag_0049A318_0011D450(void) {
+s32 sys_get_main_program_mode_0011D450(void) {
     return D_0049A318;
 }
 
-void sys_set_flag_0049A318_0011D460(s32 arg0) {
+void sys_set_main_program_mode_0011D460(s32 arg0) {
     D_0049A318 = arg0 & 1;
 }
 
-void sys_set_step_value_0049A31A_0011D470(s32 arg0) {
+void sys_set_fast_forward_step_count_0011D470(s32 arg0) {
     D_0049A31A = arg0;
 }
 
@@ -78,12 +78,12 @@ void sys_set_frame_step_setting_0011D490(s32 arg0) {
     D_00354734 = arg0;
 }
 
-s32 sys_get_flag_0049A31B_0011D4B8(void) {
+s32 sys_get_single_step_request_0011D4B8(void) {
     return D_0049A31B;
 }
 
 s32 sys_get_frame_step_count_0011D4C8(void) {
-    s32 x = sys_get_flag_0049A31B_0011D4B8();
+    s32 x = sys_get_single_step_request_0011D4B8();
     return (*(s8 *)&D_0049A319 ? D_0049A31A : D_00354734) | x;
 }
 
@@ -94,7 +94,7 @@ s32 pad_get_value_0035474C_0011D510(void) {
 void pad_read_update_0011D520(void) {
     s32 cur;
     s32 old;
-    D_0035473C = ffx_pad_get_sample_u16_4_00313D08(0, 0, 0);
+    D_0035473C = ffx_pad_get_held_buttons_00313D08(0, 0, 0);
     D_00354744 = ffx_pad_get_sample_byte_00313DD8(0, 0, 0, 0);
     D_00354745 = ffx_pad_get_sample_byte_00313DD8(0, 0, 1, 0);
     D_00354746 = ffx_pad_get_sample_byte_00313DD8(0, 0, 2, 0);
@@ -107,7 +107,7 @@ void pad_read_update_0011D520(void) {
     D_0049A31B = 0;
     D_0035474C = 0;
     if (!D_00473A54) return;
-    if (sys_get_flag_0049A318_0011D450()) return;
+    if (sys_get_main_program_mode_0011D450()) return;
     if (D_0035473C & 1) D_0049A319 = 1;
     else D_0049A319 = 0;
     if (D_0035473C & 8) { if (!(D_0035473C & 4)) goto fin;
@@ -391,7 +391,7 @@ static inline s32 AngleLerp_0011E158(s16 *pa, s16 *pb, s32 frac) {
     }
 }
 
-void chr_anim_apply_morph_data_0011E158(u8 *obj, s32 data, s32 f1, s32 f2) {
+void chr_anim_apply_sampled_frame_0011E158(u8 *obj, s32 data, s32 f1, s32 f2) {
     u8 unused[0x80];
     s16 *anim = (s16 *)data;
     u8 *model;
@@ -799,7 +799,7 @@ void chr_set_byte_752_0011EE00(void *arg0, s32 arg1) {
     *(s16 *)((u8 *)arg0 + 0x752) = arg1;
 }
 
-s32 chr_get_motion_field_750_0011EE08(u8 * a) {
+s32 chr_get_motion_loop_count_0011EE08(u8 * a) {
     SAVE_RA(D_00358EAC);
     if (a == 0) { s32 ra;
     SAVE_RA(ra);
@@ -1077,12 +1077,12 @@ void chr_anim_apply_node_keys_0011F2A0(u8 *a) {
     }
 }
 
-s32 chr_anim_get_byte_00497A14_0011F650(void) {
-    return sys_get_byte_00497A14_00100C48();
+s32 chr_anim_get_frame_time_mode_0011F650(void) {
+    return sys_get_frame_time_mode_00100C48();
 }
 
-void chr_anim_set_byte_00497A14_0011F670(s32 arg0) {
-    sys_exchange_byte_00497A14_00100C38(arg0);
+void chr_anim_set_frame_time_mode_0011F670(s32 arg0) {
+    sys_exchange_frame_time_mode_00100C38(arg0);
 }
 
 typedef struct {
@@ -1113,7 +1113,7 @@ s32 chr_anim_get_half_rate_flag_0011F6D8(void) {
 s32 chr_anim_advance_time_0011EEC0(u8 *p);
 void chr_anim_decode_to_frame_0011EFC0(u8 *p);
 s32 chr_seq_frame_001081E8(u8 *p);
-void chr_anim_apply_morph_data_0011E158(u8 *p, s32 data, s32 time, s32 next);
+void chr_anim_apply_sampled_frame_0011E158(u8 *p, s32 data, s32 time, s32 next);
 void chr_anim_interpolate_channels_0011EA00(u8 *a, s32 n);
 void chr_anim_apply_node_keys_0011F2A0(u8 *a);
 
@@ -1154,7 +1154,7 @@ void chr_anim_update_0011F6E8(u8 *p, u64 a) {
             next = ((*(s32 *)(p + 0x76C)) >> 8) + 1;
             while (next >= (*(Anim_0011F6E8 **)(p + 0x830))->frames) next -= (*(Anim_0011F6E8 **)(p + 0x830))->frames;
             while (next < 0) next += (*(Anim_0011F6E8 **)(p + 0x830))->frames;
-            chr_anim_apply_morph_data_0011E158(p, (*(Anim_0011F6E8 **)(p + 0x830))->data, *(s32 *)(p + 0x76C), next);
+            chr_anim_apply_sampled_frame_0011E158(p, (*(Anim_0011F6E8 **)(p + 0x830))->data, *(s32 *)(p + 0x76C), next);
         }
     } else if (*(s32 *)(p + 0x740)) {
         {
@@ -1162,7 +1162,7 @@ void chr_anim_update_0011F6E8(u8 *p, u64 a) {
             v2 = (*(s16 *)(p + 0x780) * *(s16 *)(p + 0x77C)) >> 8;
             v2 = v2 * *(s32 *)(p + 0x80C) / fps;
         }
-        if (((u32)(f >> 52) & 1) && sys_get_byte_00497A14_00100C48()) v2 = (u32)(v2 * D_003514B4) >> 8;
+        if (((u32)(f >> 52) & 1) && sys_get_frame_time_mode_00100C48()) v2 = (u32)(v2 * D_003514B4) >> 8;
         *(s16 *)(p + 0x782) = v2;
         chr_seq_frame_001081E8(p);
         if (D_00354750) v2 /= 2;

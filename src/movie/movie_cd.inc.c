@@ -1,7 +1,7 @@
 
 s32 scr_native_check_001bba90_0016A690(s32 a) {
     s32 r = 5;
-    if (cam_shake_is_active_001BBA90(atel_chr_get_effect_handle_00167740(a, 0, 0), 0)) r = 0;
+    if (cam_shake_is_active_001BBA90(atel_chr_get_cam_handle_00167740(a, 0, 0), 0)) r = 0;
     return r;
 }
 
@@ -32,13 +32,13 @@ s32 movie_scr_get_vec_slot_0016A730(s32 a, s32 i) {
     return (s32)q;
 }
 
-s32 scr_native_call_001b6850_args_0016A7A0(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 cam_op_set_spline_move_0016A7A0(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 r;
     s32 x;
     f32 f1;
     f32 f2;
     s32 t;
-    r = atel_chr_get_effect_handle_00167740(a0, 0, 0);
+    r = atel_chr_get_cam_handle_00167740(a0, 0, 0);
     x = atel_pop_int_0014A470(a0, a2);
     f1 = atel_pop_float_0014A538(a0, a2);
     f2 = atel_pop_float_0014A538(a0, a2);
@@ -47,36 +47,36 @@ s32 scr_native_call_001b6850_args_0016A7A0(s32 a0, s32 a1, s32 a2, s32 a3) {
     return r;
 }
 
-s32 scr_native_call_001b6850_mode1_0016A878(s32 arg0, s32 arg1, s32 arg2) {
-    s32 r = scr_native_call_001b6850_args_0016A7A0(arg0, arg1, arg2, 1);
+s32 cam_op_set_spline_move_chan1_0016A878(s32 arg0, s32 arg1, s32 arg2) {
+    s32 r = cam_op_set_spline_move_0016A7A0(arg0, arg1, arg2, 1);
     return r;
 }
 
-s32 scr_native_call_001b6850_mode0_0016A898(s32 arg0, s32 arg1, s32 arg2) {
-    s32 r = scr_native_call_001b6850_args_0016A7A0(arg0, arg1, arg2, 0);
+s32 cam_op_set_spline_move_chan0_0016A898(s32 arg0, s32 arg1, s32 arg2) {
+    s32 r = cam_op_set_spline_move_0016A7A0(arg0, arg1, arg2, 0);
     return r;
 }
 
-s32 scr_native_reset_slot_obj_on_0016A8B8(s32 arg0) {
-    s32 r = atel_chr_get_effect_handle_00167740(arg0, 0, 0);
+s32 cam_op_point_list_clear_1_0016A8B8(s32 arg0) {
+    s32 r = atel_chr_get_cam_handle_00167740(arg0, 0, 0);
     movie_vec_slot_clear_0016A9D0(r, 1);
     return r;
 }
 
-s32 scr_native_push_slot_obj_1_0016A8F8(s32 arg0) {
-    s32 r = atel_chr_get_effect_handle_00167740(arg0, 0, 0);
+s32 cam_op_point_list_append_1_0016A8F8(s32 arg0) {
+    s32 r = atel_chr_get_cam_handle_00167740(arg0, 0, 0);
     movie_vec_slot_append_0016AA20(r, 1);
     return r;
 }
 
-s32 scr_native_reset_slot_obj_0_0016A938(s32 arg0) {
-    s32 r = atel_chr_get_effect_handle_00167740(arg0, 0, 0);
+s32 cam_op_point_list_clear_0_0016A938(s32 arg0) {
+    s32 r = atel_chr_get_cam_handle_00167740(arg0, 0, 0);
     movie_vec_slot_clear_0016A9D0(r, 0);
     return r;
 }
 
-s32 scr_native_push_slot_obj_0_0016A978(s32 arg0) {
-    s32 r = atel_chr_get_effect_handle_00167740(arg0, 0, 0);
+s32 cam_op_point_list_append_0_0016A978(s32 arg0) {
+    s32 r = atel_chr_get_cam_handle_00167740(arg0, 0, 0);
     movie_vec_slot_append_0016AA20(r, 0);
     return r;
 }
@@ -122,29 +122,29 @@ void movie_vec_slot_append_0016AA20(s32 a, s32 b) {
     }
 }
 
-s32 scr_native_call_001b82e8_int_0016AB00(s32 a, s32 b, s32 c) {
+s32 cam_op_add_clip_mesh_int_0016AB00(s32 a, s32 b, s32 c) {
     s32 x = atel_pop_int_0014A470(a, c);
     s32 r = movie_scr_get_vec_slot_0016A730(a, atel_pop_int_0014A470(a, c));
-    if (r) cam_add_clip_mesh_001B82E8(atel_chr_get_effect_handle_00167740(a, 0, 0), 0, r, x, 0.0f);
+    if (r) cam_add_clip_mesh_001B82E8(atel_chr_get_cam_handle_00167740(a, 0, 0), 0, r, x, 0.0f);
     return 0;
 }
 
-s32 scr_native_call_001b82e8_float_0016AB90(s32 a, s32 b, s32 c) {
+s32 cam_op_add_clip_mesh_float_0016AB90(s32 a, s32 b, s32 c) {
     s32 x = atel_pop_int_0014A470(a, c);
     f32 fl = atel_pop_float_0014A538(a, c);
     s32 p = movie_scr_get_vec_slot_0016A730(a, atel_pop_int_0014A470(a, c));
-    if (p) ((void (*)(s32, s32, s32, f32, s32))cam_add_clip_mesh_001B82E8)(atel_chr_get_effect_handle_00167740(a, 0, 0), 0, p, fl, x);
+    if (p) ((void (*)(s32, s32, s32, f32, s32))cam_add_clip_mesh_001B82E8)(atel_chr_get_cam_handle_00167740(a, 0, 0), 0, p, fl, x);
     return 0;
 }
 
-s32 scr_native_call_001b6bc8_0016AC38(s32 a, s32 b, s32 c) {
+s32 cam_op_set_spline_static_0016AC38(s32 a, s32 b, s32 c) {
     s32 x = atel_pop_int_0014A470(a, c);
     s32 r = movie_scr_get_vec_slot_0016A730(a, atel_pop_int_0014A470(a, c));
-    if (r) cam_set_spline_static_001B6BC8(atel_chr_get_effect_handle_00167740(a, 0, 0), 1, r, x);
+    if (r) cam_set_spline_static_001B6BC8(atel_chr_get_cam_handle_00167740(a, 0, 0), 1, r, x);
     return 0;
 }
 
-s32 scr_native_call_0030c840_0016ACC0(s32 a, s32 b, s32 c) {
+s32 scr_native_kz_cam_link_task_0016ACC0(s32 a, s32 b, s32 c) {
     s16 v[4];
     v[0] = 1;
     v[3] = atel_pop_int_0014A470(a, c);
@@ -271,13 +271,13 @@ s32 scr_native_auto_camera_on_0016B2A0(void) {
     return 0;
 }
 
-s32 scr_native_call_00308e20_3_0016B2D0(void) {
-    s32 r = kz_cam_set_mode_00308E20(3);
+s32 scr_native_kz_cam_set_mode_3_0016B2D0(void) {
+    s32 r = kz_cam_next_00308E20(3);
     return r;
 }
 
-s32 scr_native_call_00308e20_1_0016B2F0(void) {
-    s32 r = kz_cam_set_mode_00308E20(1);
+s32 scr_native_kz_cam_set_mode_1_0016B2F0(void) {
+    s32 r = kz_cam_next_00308E20(1);
     return r;
 }
 
@@ -328,7 +328,7 @@ void movie_set_flag_0035f202_0016B440(void) {
     D_0035F202 = 1;
 }
 
-void movie_set_state_4_0016B450(void) {
+void movie_request_test_pss_playback_0016B450(void) {
     D_0035F20C = 4;
 }
 
@@ -344,11 +344,11 @@ void movie_vtable_init_call_0016B460(void) {
 void filesystem_mode_init_0016B4C0(s32 a) {
     task_group_table_clear_0017A028();
     sceCdInitEeCB(0x1E, D_004B3660, 0x2000);
-    movie_cd_call_00323b10_0016CB10((s32)movie_cd_set_stream_cb_0016CAE8);
+    movie_cd_set_cd_callback_0016CB10((s32)movie_cd_event_callback_0016CAE8);
     printf(D_0047DAB8);
     if (tk_sys_get_debug_build_flag_0031C610() == 1) { if (!a) mscd_init_001741B8(0);
     else mscd_init_001741B8(1);
-    if (tk_sys_get_debug_enable_flag_0031C620()) btl_setup_data_paths_001BD0D0();
+    if (tk_sys_get_debug_enable_flag_0031C620()) btl_load_host_file_tables_001BD0D0();
     printf(D_0047DAD8, a);
     } else { mscd_init_001741B8(1);
     printf(D_0047DAF8);
@@ -393,7 +393,7 @@ void movie_set_flag_0035f210_0016B628(s32 arg0) {
 void movie_tick_0016B648(void) {
     s32 m;
     D_0035F202 = 0;
-    mscd_call_021a6a8_if_flag_00172868();
+    mscd_disc_error_empty_hook_00172868();
     movie_tex_anim_tick_0016DE40();
     m = D_0035F20C;
     if (m == 0) return;
@@ -414,11 +414,11 @@ void movie_free_cb_0016B6D8(s32 arg0) {
 void stub_0016B6E0(void) {
 }
 
-void movie_cb_call_0021a368_0016B6E8(void) {
+void movie_cb_stub_0016B6E8(void) {
     stub_0021A368();
 }
 
-void movie_cb_call_0021a3c0_0016B6F0(void) {
+void movie_cb_update_and_draw_windows_0016B6F0(void) {
     movie_update_windows_0021A3C0();
     movie_draw_frame_0021A410();
 }
@@ -449,7 +449,7 @@ void movie_state_update_0016B718(void) {
             ((void (*)(void))*(void **)D_0035F880)();
             ((void (*)(u8 *, s32))*(void **)(p + 4))(D_0047DB48, D_004B5660);
             D_0035F1E0 = 2;
-            ((void (*)(void *, void *, void *))*(void **)(p + 0x20))(movie_cb_call_0021a368_0016B6E8, movie_cb_call_0021a3c0_0016B6F0, stub_0016B710);
+            ((void (*)(void *, void *, void *))*(void **)(p + 0x20))(movie_cb_stub_0016B6E8, movie_cb_update_and_draw_windows_0016B6F0, stub_0016B710);
             ((void (*)(void *))*(void **)(p + 0x24))(stub_0016B6E0);
         } else if (st == 2) {
             u8 *q = D_0035F880;
@@ -758,7 +758,7 @@ s32 scr_native_movie_open_0016C198(s32 a, s32 *b) {
     *(void **)(p + 0x18) = movie_free_cb_0016B6D8;
     ((void (*)(s32))*(void **)(p + 0x1C))(0x1F);
     ((void (*)(void))*(void **)D_0035F880)();
-    ((void (*)(void *, void *, void *))*(void **)(p + 0x20))(movie_cb_call_0021a368_0016B6E8, movie_cb_call_0021a3c0_0016B6F0, stub_0016B710);
+    ((void (*)(void *, void *, void *))*(void **)(p + 0x20))(movie_cb_stub_0016B6E8, movie_cb_update_and_draw_windows_0016B6F0, stub_0016B710);
     ((void (*)(void *))*(void **)(p + 0x24))(stub_0016B6E0);
     v = (&D_004B5660)[i];
     if (*(s32 *)(g + 0x18) == 0 && !D_00473A58) {
@@ -842,7 +842,7 @@ s32 movie_cd_check_tray_0016C5C0(u8 *e) {
                 printf(D_0047DBD8);
                 return 0;
             }
-            mscd_set_flag_0035f4fc_00172730(1);
+            mscd_set_disc_error_state_00172730(1);
             stub_0016FE90();
             stub_0016FE98();
         }
@@ -864,7 +864,7 @@ s32 movie_cd_wait_tray_0016C690(s32 a) {
                 printf(D_0047DBD8);
                 return 0;
             }
-            mscd_set_flag_0035f4fc_00172730(1);
+            mscd_set_disc_error_state_00172730(1);
             if (a == 0) {
                 ffx_wait_vsync_00315440(0);
             } else {
@@ -921,7 +921,7 @@ void movie_cd_read_sectors_0016C760(s32 a, s32 b, u8 *c, u8 *d, u8 *e) {
         ((void (*)(s32, u8 *, s32, s32, s32))hdd_file_read_001771E8)(a, c, b << 11, *(s8 *)(e + 0x50764), *(s32 *)(e + 0x50544));
         return;
     }
-    mscd_set_flag_0035f4fc_00172730(0);
+    mscd_set_disc_error_state_00172730(0);
     while (1) {
         for (i = 0; i < 0x3C; i++) {
             if (sceCdDiskReady(1) == 2) {
@@ -934,7 +934,7 @@ void movie_cd_read_sectors_0016C760(s32 a, s32 b, u8 *c, u8 *d, u8 *e) {
                     if (sceCdRead(a, b, (s32)c, d) == 1) return;
                 }
                 printf(D_0047DC50);
-                mscd_set_flag_0035f4fc_00172730(2);
+                mscd_set_disc_error_state_00172730(2);
             }
             ((void (*)(u8 *))movie_cd_check_tray_0016C5C0)(e);
             stub_0016FE90();
@@ -959,12 +959,12 @@ s32 movie_cd_read_bytes_sync_0016CA78(s32 a, s32 size, u8 *b, u8 *p) {
     return 1;
 }
 
-void movie_cd_set_stream_cb_0016CAE8(s32 arg0) {
+void movie_cd_event_callback_0016CAE8(s32 arg0) {
     D_004B5728 = arg0;
     D_004B572C = sceCdGetError(arg0);
 }
 
-s32 movie_cd_call_00323b10_0016CB10(s32 arg0) {
+s32 movie_cd_set_cd_callback_0016CB10(s32 arg0) {
     s32 r = sceCdCallback(arg0);
     return r;
 }
@@ -1029,7 +1029,7 @@ extern u8 D_0047DCE0[];
 extern u8 D_0047DD08[];
 extern u8 D_0047DD18[];
 s32 movie_cd_check_tray_0016C5C0();
-void movie_show_sync_wait_0016E070();
+void movie_debug_noop_0016E070();
 s32 sceIoctl(s32, s32, void *);
 
 s32 movie_cd_sync_read_0016CCD8(s32 a, u8 *p) {
@@ -1076,7 +1076,7 @@ s32 movie_cd_sync_read_0016CCD8(s32 a, u8 *p) {
             count++;
             if (a) {
                 stub_0016FE98();
-                movie_show_sync_wait_0016E070();
+                movie_debug_noop_0016E070();
             }
         }
         printf(D_0047DD18);

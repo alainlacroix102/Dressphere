@@ -27,19 +27,19 @@ s32 shop_get_item_price_0024A380(s32 a) {
     u32 n;
     u8 *p;
     if (((a >> 12) & 0xFFF) == 2) {
-        p = (u8 *)btl_get_data_c11c_001CE6B8(a, buf);
-        n = atel_get_value_4B0D5C_00158E60();
+        p = (u8 *)btl_get_item_data_001CE6B8(a, buf);
+        n = atel_get_shop_price_percent_00158E60();
         return *(u32 *)(p + 0x84) * n / 100;
     }
-    p = (u8 *)btl_get_data_c13c_001CE858(a, buf);
-    n = atel_get_value_4B0D5C_00158E60();
+    p = (u8 *)btl_get_accessory_data_001CE858(a, buf);
+    n = atel_get_shop_price_percent_00158E60();
     return *(u32 *)(p + 0x20) * n / 100;
 }
 
 s32 shop_get_item_sell_price_0024A3F8(s32 a) {
     u8 buf[16];
-    if (((a >> 12) & 0xFFF) == 2) return *(u32 *)(btl_get_data_c11c_001CE6B8(a, buf) + 0x84) >> 2;
-    else return *(u32 *)(btl_get_data_c13c_001CE858(a, buf) + 0x20) >> 2;
+    if (((a >> 12) & 0xFFF) == 2) return *(u32 *)(btl_get_item_data_001CE6B8(a, buf) + 0x84) >> 2;
+    else return *(u32 *)(btl_get_accessory_data_001CE858(a, buf) + 0x20) >> 2;
 }
 __asm__(".balign 8");
 
@@ -57,7 +57,7 @@ void shop_item_add_dispatch_0024A480(s32 arg0) {
 
 typedef struct { u16 x0; u16 a[16]; } S_0024A4A8;
 s32 shop_count_goods_0024A4A8(void) {
- S_0024A4A8 *p = ((S_0024A4A8 *)menu_call_1ca568_00230E70(D_005416E0, D_005416EC));
+ S_0024A4A8 *p = ((S_0024A4A8 *)shop_get_goods_entry_00230E70(D_005416E0, D_005416EC));
  s32 n = 0;
  s32 i;
  
@@ -239,7 +239,7 @@ s32 return_one_0024AA40(void);
 
 s32 shop_buy_quantity_task_create_0024AA48(s32 arg0) {
     W_0024AA48 *p = (W_0024AA48 *)task_alloc_00236E20();
-    u8 *tbl = (u8 *)menu_call_1ca568_00230E70(D_005416E0, D_005416EC);
+    u8 *tbl = (u8 *)shop_get_goods_entry_00230E70(D_005416E0, D_005416EC);
     p->x3E = 1;
     p->x36 = 3;
     p->x5C = arg0;
@@ -268,7 +268,7 @@ void shop_buy_quantity_task_end_0024AB18(void) {
 void shop_buy_list_update_0024AB40(u8 *p) {
     u8 *b;
     if (*(s8 *)(D_0037C908 + 0x48) > 0) { shop_list_update_0024C728((s32)p);
-    b = (u8 *)menu_call_1ca568_00230E70(D_005416E0, D_005416EC);
+    b = (u8 *)shop_get_goods_entry_00230E70(D_005416E0, D_005416EC);
     b += *(s16 *)(p + 0x4C) * 2;
     ui_set_message_by_id_002371C0(*(u16 *)(b + 2));
     };
@@ -327,7 +327,7 @@ void shop_buy_list_draw_0024AF60(u8 *p) {
     u16 f;
     s32 v;
     s32 y;
-    tbl = (u8 *)menu_call_1ca568_00230E70(D_005416E0, D_005416EC);
+    tbl = (u8 *)shop_get_goods_entry_00230E70(D_005416E0, D_005416EC);
     f = *(u16 *)(tbl + (*(s16 *)(p + 0x4C) << 1) + 2);
     gfx_reset_scissor_0023A988();
     v = tween_get_progress_00235598(D_005417C8) / 2 + 0x800;
@@ -416,7 +416,7 @@ void shop_buy_list_task_end_0024B310(void) {
 void shop_buy_list_refresh_0024B340(void) {
     inventory_rebuild_item_accessory_lists_00246308();
     __asm__ volatile("" : : : "$2"); /* only steering: the original loads D_005416F4 via $3 */
-    if (D_005416F4) shop_list_clear_flag48_0024CD88((u8 *)D_005416F4);
+    if (D_005416F4) shop_list_restart_input_0024CD88((u8 *)D_005416F4);
 }
 
 void shop_sell_quantity_update_0024B370(void *arg) {
@@ -699,8 +699,8 @@ u8 *shop_sell_list_task_create_0024BDF8(s32 a) {
     *(s16 *)(p + 0x4C) = 0;
     *(s16 *)(p + 0x32) = 0;
     *(s16 *)(p + 0x34) = 0;
-    if (a == 0) *(s16 *)(p + 0x30) = inventory_get_count_D37CFC8_00246338();
-    else *(s16 *)(p + 0x30) = inventory_get_count_D37CFCC_00246358();
+    if (a == 0) *(s16 *)(p + 0x30) = inventory_get_item_slot_count_00246338();
+    else *(s16 *)(p + 0x30) = inventory_get_accessory_slot_count_00246358();
     p[0x46] = a;
     p[0x48] = 0;
     p[0x37] = 0;
@@ -725,7 +725,7 @@ void shop_sell_list_task_end_0024BF28(void) {
 
 void shop_sell_list_refresh_0024BF58(void) {
     s32 r = ((s32 (*)(void))inventory_rebuild_item_accessory_lists_00246308)();
-    if (D_005416F8) shop_list_clear_flag48_0024CD88((u8 *)D_005416F8);
+    if (D_005416F8) shop_list_restart_input_0024CD88((u8 *)D_005416F8);
 }
 
 void stub_0024BF88(void) {
@@ -792,8 +792,8 @@ void shop_main_task_update_0024C040(s32 *p) {
             break;
         }
         pe = &D_005416EC;
-        ((s32 (*)(s32))scene_set_result_D540FD4_00238AC0)(-0x15);
-        x = *(u16 *)menu_call_1ca568_00230E70(D_005416E0, *pe);
+        ((s32 (*)(s32))scene_set_fade_step_00238AC0)(-0x15);
+        x = *(u16 *)shop_get_goods_entry_00230E70(D_005416E0, *pe);
         D_005416E4 = x;
         shop_open_top_menu_0024A298(x);
         *st = 5;
@@ -802,7 +802,7 @@ void shop_main_task_update_0024C040(s32 *p) {
     case 5:
         menu_tabs_reopen_main_00232F10();
         menu_tabs_set_speed_main_00232FA0(0x333);
-        if (scene_get_D540FD8_00238AD0() > 0) {
+        if (scene_get_fade_level_00238AD0() > 0) {
             break;
         }
         *st = 7;
@@ -938,7 +938,7 @@ void shop_main_task_update_0024C040(s32 *p) {
         if (((M_002470C8 *)D_005416F4)->x48 == 0) {
             break;
         }
-        r = menu_call_1ca568_00230E70(D_005416E0, D_005416EC);
+        r = shop_get_goods_entry_00230E70(D_005416E0, D_005416EC);
         if (shop_can_buy_item_0024ABB0(*(u16 *)(r + (((M_002470C8 *)D_005416F4)->x4C << 1) + 2)) != 0) {
             tk_snd_play_se_default_00319508(0x80000001);
             s = 0xF;
@@ -954,7 +954,7 @@ void shop_main_task_update_0024C040(s32 *p) {
         *st = 6;
         break;
     case 17:
-        r = menu_call_1ca568_00230E70(D_005416E0, D_005416EC);
+        r = shop_get_goods_entry_00230E70(D_005416E0, D_005416EC);
         x = *(u16 *)(r + (((M_002470C8 *)D_005416F4)->x4C << 1) + 2);
         if ((x & 0xF000) == 0x2000) {
             if (save_get_item_quantity_001D36B0(x) < 0x63) {
@@ -1047,11 +1047,11 @@ void shop_main_task_update_0024C040(s32 *p) {
     case 34:
         shop_sell_list_task_end_0024BF28();
         shop_buy_list_task_end_0024B310();
-        ((s32 (*)(s32))scene_set_result_D540FD4_00238AC0)(0x15);
+        ((s32 (*)(s32))scene_set_fade_step_00238AC0)(0x15);
         *st = 0x23;
         break;
     case 35:
-        if (scene_get_D540FD8_00238AD0() < 0x80) {
+        if (scene_get_fade_level_00238AD0() < 0x80) {
             break;
         }
         *st = 0x24;
@@ -1067,7 +1067,7 @@ void shop_main_task_update_0024C040(s32 *p) {
 void stub_0024C6D8(void) {
 }
 
-void shop_call_24A290_0024C6E0(void) {
+void shop_call_stub_0024C6E0(void) {
     stub_0024A290();
 }
 
@@ -1314,7 +1314,7 @@ void shop_list_update_0024C728(s32 arg) {
     }
 }
 
-void shop_list_clear_flag48_0024CD88(u8 *arg0) {
+void shop_list_restart_input_0024CD88(u8 *arg0) {
     if (arg0) { arg0[0x48] = 0;
     *(s32 *)(arg0 + 0x28) = 3;
     };
@@ -1345,7 +1345,7 @@ void shop_list_update_help_text_0024CDA0(u8 *p) {
         r = meswin_get_id_description_00220048(*(u16 *)r);
     }
 end:
-    ui_set_message_D540CF0_b_002371E0(r);
+    ui_set_help_text_002371E0(r);
 }
 
 s32 ability_menu_get_entry_flag_0024CE28(s32 arg0, s32 arg1) {
@@ -1365,7 +1365,7 @@ void ability_menu_task_update_0024CE58(s32 *p) {
     st = p + 7;
     switch (*st) {
     case 0:
-        if (sys_test_flags_D540CE4_0023A030(0x8000) != 0) {
+        if (loading_test_loaded_flags_0023A030(0x8000) != 0) {
             ky_ability_menu_start_002FA1E8(D_00541A58);
             *st = 1;
         }
@@ -1382,13 +1382,13 @@ void ability_menu_task_update_0024CE58(s32 *p) {
         }
         break;
     case 4:
-        ability_menu_list_clear_flag48_0024E648();
+        ability_menu_list_restart_input_0024E648();
         ((M_0024EEE8 *)D_005417E8)->x45 = 1;
         ((M_0024EEE8 *)D_005417E8)->x1C = ability_menu_get_entry_flag_0024CE28;
         *st = 6;
         break;
     case 5:
-        ((s32 (*)(void))ability_menu_list_clear_flag48_b_0024E670)();
+        ((s32 (*)(void))ability_menu_list_restart_input_0024E670)();
         ((M_0024EEE8 *)D_005417E8)->x45 = 1;
         *st = 6;
         break;
@@ -1412,7 +1412,7 @@ void ability_menu_task_update_0024CE58(s32 *p) {
         *st = 5;
         break;
     case 9:
-        ability_menu_list_set_state_10_0024DF98();
+        ability_menu_list_start_exit_0024DF98();
         D_0037D088 = 0;
         *st = 0xA;
         break;
@@ -1442,7 +1442,7 @@ void ability_menu_task_update_0024CE58(s32 *p) {
         }
         break;
     case 15:
-        ((s32 (*)(void))command_menu_set_state_8_0024F668)();
+        ((s32 (*)(void))command_menu_start_exit_0024F668)();
         *st = 0x10;
         break;
     case 16:
@@ -1466,7 +1466,7 @@ void ability_menu_task_update_0024CE58(s32 *p) {
     }
 }
 
-void ability_menu_call_2FA668_0024D168(void) {
+void ability_menu_draw_0024D168(void) {
     ky_ability_menu_draw_002FA668();
 }
 
@@ -1483,14 +1483,14 @@ void ability_menu_open_0024D178(u8 *a, s32 b) {
     ability_menu_build_dressphere_table_0024E808(b);
 }
 
-void ability_menu_call_2FA500_0024D1D8(s32 arg0, s32 arg1) {
+void ability_menu_end_0024D1D8(s32 arg0, s32 arg1) {
     ky_ability_menu_end_002FA500(arg0, arg1);
 }
 
 void stub_0024D1E0(void) {
 }
 
-void ability_menu_set_D37D0AC_17_0024D1E8(void) {
+void ability_menu_request_close_0024D1E8(void) {
     D_0037D0AC = 17;
 }
 
@@ -1512,12 +1512,12 @@ void ability_menu_select_dressphere_0024D238(s32 a, s32 b) {
     ((G7D *)D_0037D090)->x1C = 2;
 }
 
-s32 ability_menu_get_D37D088_0024D290(void) {
+s32 ability_menu_is_list_open_0024D290(void) {
     return D_0037D088;
 }
 
 typedef struct { u8 pad[8]; s32 unk8; u8 pad2[0x104]; } E24D2A0;
-s32 ability_menu_get_field8_0024D2A0(s32 a, s32 b) {
+s32 ability_menu_get_mastery_percent_0024D2A0(s32 a, s32 b) {
     return ((E24D2A0 *)0x1C80000)[b & 0xFFF].unk8;
 }
 
@@ -1693,7 +1693,7 @@ void ability_menu_list_update_0024D2C0(void *arg) {
         *st = 9;
         break;
     case 9:
-        meswin_measure_string_b_0021B450(0, *(s32 *)((u8 *)p + 0x24), (s32)&v[0], (s32)&v[1]);
+        meswin_measure_string_in_window_0021B450(0, *(s32 *)((u8 *)p + 0x24), (s32)&v[0], (s32)&v[1]);
         ((s32 (*)(void *, s32, s32, s32, s32, s32))tween_start_00235410)(D_00541A38, 0, v[0] / 2 + 0x10, 0, 5, 0);
         ((s32 (*)(void *, s32, s32, s32, s32, s32))tween_start_00235410)(D_00541A38 + 0x10, 0, v[1] / 2 + 8, 0, 5, 0);
         *st = 0xA;
@@ -1774,7 +1774,7 @@ void ability_menu_list_draw_0024DA00(void *arg) {
     s32 y;
     s32 v[2];
 
-    ((s32 (*)(void))gfx_call_2EB618_0023AD10)();
+    ((s32 (*)(void))gfx_draw_screen_rect_0023AD10)();
     y = 0xD8;
     for (i = 0; i < p->x3A; i++) {
         ability_menu_draw_row_shadow_0024DFE8(p, 8, y, i * 2, 0);
@@ -1827,7 +1827,7 @@ void ability_menu_list_draw_0024DA00(void *arg) {
         }
         draw_set_scissor_corners_0020D3B8(0x100 - tween_get_value_002355A8(D_00541A38), 0xD0 - tween_get_value_002355A8(D_00541A38 + 0x10),
                       tween_get_value_002355A8(D_00541A38) + 0x100, tween_get_value_002355A8(D_00541A38 + 0x10) + 0xD0);
-        meswin_measure_string_b_0021B450(0, *(s32 *)((u8 *)p + 0x24), (s32)&v[0], (s32)&v[1]);
+        meswin_measure_string_in_window_0021B450(0, *(s32 *)((u8 *)p + 0x24), (s32)&v[0], (s32)&v[1]);
         draw_string_id_0020ABA0(0, *(s32 *)((u8 *)p + 0x24), 0x100 - v[0] / 2, 0xD0 - v[1] / 2);
         menu_end_draw_packet_00230E68();
     }
@@ -1870,7 +1870,7 @@ s32 ability_menu_list_task_create_0024DEC0(s32 a0, s32 a1) {
 }
 
 typedef struct { u8 pad0[0x28]; s32 unk28; u8 pad2C[0x16]; u8 unk42; u8 unk43; } S24DF98;
-void ability_menu_list_set_state_10_0024DF98(void) {
+void ability_menu_list_start_exit_0024DF98(void) {
     if (D_005417E8 != 0) {
         ((S24DF98 *)D_005417E8)->unk28 = 0x10;
         ((S24DF98 *)D_005417E8)->unk43 = 1;
@@ -1997,7 +1997,7 @@ void ability_menu_draw_row_0024E1A0(void *p, s32 x, s32 y, s32 n, s32 unused) {
 typedef struct { u8 pad0[0x45]; u8 x45; u8 pad46[2]; s8 x48; u8 pad49[3]; s16 x4C; u8 pad4E[0xE]; s32 x5C[15]; s32 x98; } S_0024E580;
 
 s32 meswin_get_id_description_00220048(s32 arg0);
-void ui_set_message_D540CF0_00237198(s32 arg0);
+void ui_set_help_text_00237198(s32 arg0);
 
 void ability_menu_update_help_text_0024E580(u8 *arg0) {
     S_0024E580 *p = (S_0024E580 *)arg0;
@@ -2020,17 +2020,17 @@ void ability_menu_update_help_text_0024E580(u8 *arg0) {
         }
     }
     if (p->x48 >= 0) {
-        ui_set_message_D540CF0_00237198(r);
+        ui_set_help_text_00237198(r);
     }
 }
 
-void ability_menu_list_clear_flag48_0024E648(void) {
+void ability_menu_list_restart_input_0024E648(void) {
     if (D_005417E8 != 0) { *(u8 *)(D_005417E8 + 0x48) = 0;
     *(s32 *)(D_005417E8 + 0x28) = 4;
     };
 }
 
-void ability_menu_list_clear_flag48_b_0024E670(void) {
+void ability_menu_list_restart_input_0024E670(void) {
     if (D_005417E8 != 0) { *(u8 *)(D_005417E8 + 0x48) = 0;
     *(s32 *)(D_005417E8 + 0x28) = 4;
     };
@@ -2505,7 +2505,7 @@ void command_menu_draw_0024F350(u8 *p) {
     s32 h = *(u16 *)(p + 0x3A) * 0x18;
     s32 y = 0xD8;
     s32 i;
-    gfx_call_2EB618_0023AD10();
+    gfx_draw_screen_rect_0023AD10();
     menu_draw_panel_shadow_0023B268(tween_get_value_002355A8(D_00541918), 0x90, 8, 0);
     menu_draw_panel_shadow_0023B268(tween_get_value_002355A8(D_00541928), 0xA0, 6, 0);
     gfx_apply_scissor_region_full_0023ADE0();
@@ -2568,7 +2568,7 @@ u8 *command_menu_task_create_0024F5A0(s32 a, s32 b) {
 
 typedef struct { u8 pad0[0x28]; s32 unk28; u8 pad2C[0x16]; u8 unk42; u8 unk43; } S24F668;
 void command_menu_exit_row_anims_0024FC30(void);
-void command_menu_set_state_8_0024F668(void) {
+void command_menu_start_exit_0024F668(void) {
     if (D_005417EC != 0) {
         ((S24F668 *)D_005417EC)->unk28 = 8;
         ((S24F668 *)D_005417EC)->unk43 = 1;
@@ -2655,7 +2655,7 @@ void command_menu_update_help_text_0024FAB0(u8 *a) {
     if (*(s32 *)(a + 0x98) != 0) { q = (u8 *)0x1C82200;
     q += idx * 16;
     if (*(s8 *)q != 0) r = meswin_get_id_description_00220048(*(s32 *)(q + 4));
-    } if (*(s8 *)(a + 0x48) >= 0) ui_set_message_D540CF0_00237198(r);
+    } if (*(s8 *)(a + 0x48) >= 0) ui_set_help_text_00237198(r);
 }
 
 void stub_0024FB60(void) {
@@ -2792,7 +2792,7 @@ s32 return_one_00250028(void) {
     return 1;
 }
 
-u8 *name_entry_task_create_a_00250030(s32 a) {
+u8 *name_entry_portrait_task_create_00250030(s32 a) {
     u8 *p = (u8 *)task_alloc_00236E20();
     *(s32 *)(p + 0x5C) = a;
     *(void **)(p + 8) = stub_0024FFB8;
@@ -2868,7 +2868,7 @@ s32 name_entry_option_enabled_00250290(s32 unused, s32 m) {
     return 1;
 }
 
-u8 *name_entry_task_create_b_002502D0(void) {
+u8 *name_entry_tabs_task_create_002502D0(void) {
     u8 *p = (u8 *)task_alloc_00236E20();
     *(void **)(p + 8) = stub_002500A8;
     *(void **)(p + 0xC) = stub_002500B0;
@@ -2968,7 +2968,7 @@ out:
 
 extern s32 D_00541A68;
 extern s32 D_00541A78;
-s32 scene_get_D540FD8_00238AD0(void);
+s32 scene_get_fade_level_00238AD0(void);
 void name_entry_write_back_name_0024FE00(void);
 void name_entry_append_char_00250490(void);
 void name_entry_delete_char_00250640(void);
@@ -2999,14 +2999,14 @@ void name_entry_update_00250680(u8 *p) {
     st = (s32 *)(p + 0x28);
     switch (*st) {
     case 0:
-        ui_set_message_D540CF0_00237198(D_00541A78);
+        ui_set_help_text_00237198(D_00541A78);
         *st = 1;
     case 1:
-        ui_set_message_D540CF0_00237198(D_00541A78);
+        ui_set_help_text_00237198(D_00541A78);
         *st = 2;
         break;
     case 2:
-        ((s32 (*)(s32))scene_set_result_D540FD4_00238AC0)(-0x15);
+        ((s32 (*)(s32))scene_set_fade_step_00238AC0)(-0x15);
         *st = 4;
     case 3:
         *st = 4;
@@ -3231,12 +3231,12 @@ void name_entry_update_00250680(u8 *p) {
         *st = 9;
         break;
     case 9:
-        if (!(scene_get_mask_D53F94C_00238AB0() & 0x20)) {
-            scene_set_result_D540FD4_00238AC0(0x15);
+        if (!(scene_get_open_slot_mask_00238AB0() & 0x20)) {
+            scene_set_fade_step_00238AC0(0x15);
         }
         *st = 10;
     case 10:
-        if ((scene_get_mask_D53F94C_00238AB0() & 0x20) || scene_get_D540FD8_00238AD0() >= 0x80) {
+        if ((scene_get_open_slot_mask_00238AB0() & 0x20) || scene_get_fade_level_00238AD0() >= 0x80) {
             if (*(u8 **)(p + 0x64) != 0) {
                 (*(u8 **)(p + 0x64))[0x41] = 1;
             }
@@ -3399,7 +3399,7 @@ u8 *name_entry_open_00251398(s32 a, s32 b) {
     }
     D_00541A6C = 0;
     if (a == 0) {
-        *(s32 *)(p + 0x64) = (s32)name_entry_task_create_a_00250030(b);
+        *(s32 *)(p + 0x64) = (s32)name_entry_portrait_task_create_00250030(b);
         a = 1;
         D_00541A74 = a;
         if (sys_get_language_00218E40() == 0 && config_get_bit15_001CF6E8() == 0) {
@@ -3416,7 +3416,7 @@ u8 *name_entry_open_00251398(s32 a, s32 b) {
         D_00541A74 = 0;
         D_00541A70 = 0;
     }
-    *(u8 **)(p + 0x68) = name_entry_task_create_b_002502D0();
+    *(u8 **)(p + 0x68) = name_entry_tabs_task_create_002502D0();
     name_entry_set_name_0024FE70(btl_get_player_base_record_001D0160(b));
     D_00541A7C = p;
     return p;
@@ -3437,7 +3437,7 @@ void name_entry_task_update_00251598(s32 a) {
     loop: switch (a) { case 0: *p = 1;
     a = 1;
     goto loop;
-    case 1: if (!sys_test_flags_D540CE4_0023A030(0x8000)) break;
+    case 1: if (!loading_test_loaded_flags_0023A030(0x8000)) break;
     *p = 2;
     a = 2;
     goto loop;
@@ -3496,8 +3496,8 @@ void tutorial_boot_task_update_00251720(u8 *a) {
     s32 *p;
     s32 i;
     s32 state;
-    i = ffx_get_value_005b2c60_00315578() - 1;
-    for (i = -i; i <= 0; i++) ffx_pad_get_sample_u16_6_00313D98(0, 0, i);
+    i = ffx_get_frame_vsync_count_00315578() - 1;
+    for (i = -i; i <= 0; i++) ffx_pad_get_pressed_buttons_00313D98(0, 0, i);
     p = (s32 *)(a + 0x1C);
     state = *(s32 *)(a + 0x1C);
     loop: switch (state) {
@@ -3506,7 +3506,7 @@ void tutorial_boot_task_update_00251720(u8 *a) {
     break;
     case 1: *p = 2;
     break;
-    case 2: if (sys_test_flags_D540CE4_0023A030(0x8000) && screen_get_alpha_D540FC4_00237C60() == 0x80) *p = 3;
+    case 2: if (loading_test_loaded_flags_0023A030(0x8000) && screen_get_dim_alpha_00237C60() == 0x80) *p = 3;
     break;
     case 3: D_0054EEF8 = 0x1C20000;
     D_0054EEFC = D_00541B10;
@@ -3535,23 +3535,23 @@ void tutorial_boot_task_update_00251720(u8 *a) {
     state = 6;
     goto loop;
     case 6: if (D_0037BB38 == 1) {
-        menu_call_with_lock_6_00230D98(1, 1, D_0037D2A8[D_0054EF00].x4);
+        menu_request_in_atel_context_6_00230D98(1, 1, D_0037D2A8[D_0054EF00].x4);
         printf(D_00485498, D_0054EF00, D_0037D2A8[D_0054EF00].x4);
-        ((s32 (*)(s32))scene_set_result_D540FD4_00238AC0)(-0x15);
+        ((s32 (*)(s32))scene_set_fade_step_00238AC0)(-0x15);
         *p = 7;
     }
     break;
     case 7: {
-        s32 r = scene_get_mask_D53F94C_00238AB0();
+        s32 r = scene_get_open_slot_mask_00238AB0();
         if (menu_get_pad_held_b_00230D38() & 0x800) *p = 0xB;
         if (r == 0x40000) *p = 8;
         break;
     }
     case 8: {
         s32 r;
-        tk_snd_set_flag_005b4add_00317168(0);
-        scene_set_result_D540FD4_00238AC0(0x15);
-        r = scene_get_mask_D53F94C_00238AB0();
+        tk_snd_set_se_muted_00317168(0);
+        scene_set_fade_step_00238AC0(0x15);
+        r = scene_get_open_slot_mask_00238AB0();
         printf(D_004854C0);
         printf(D_004854D8, r);
         *p = 9;
@@ -3564,8 +3564,8 @@ void tutorial_boot_task_update_00251720(u8 *a) {
     ky_load_result_plate_resident_002F6CE0();
     scene_destroy_slot_00237110(0x12);
     break;
-    case 11: tk_snd_set_flag_005b4add_00317168(0);
-    scene_set_result_D540FD4_00238AC0(0x15);
+    case 11: tk_snd_set_se_muted_00317168(0);
+    scene_set_fade_step_00238AC0(0x15);
     pad_set_override_enabled_002313F8(0);
     *(SaveD_00251720 *)D_0036C710 = *(SaveD_00251720 *)D_0054EEFC;
     save_recalc_all_players_001D0B18();
@@ -3594,7 +3594,7 @@ void stub_00251C80(void) {
 }
 
 s32 tutorial_end_00251C88(void) {
-    s32 r = menu_call_15a668_00230D90();
+    s32 r = menu_deactivate_atel_context_6_00230D90();
     D_0037BB34 = 0;
     return r;
 }
@@ -3603,7 +3603,7 @@ void member_menu_task_update_00251CB0(u8 *a) {
     menu_get_pad_held_b_00230D38();
     menu_get_pad_repeat_b_00230D58();
     menu_get_pad_trigger_b_00230D48();
-    switch (*(s32 *)(a + 0x1C)) { case 0: if (sys_test_flags_D540CE4_0023A030(0x8000)) { member_menu_task_create_00252AF8();
+    switch (*(s32 *)(a + 0x1C)) { case 0: if (loading_test_loaded_flags_0023A030(0x8000)) { member_menu_task_create_00252AF8();
     *(s32 *)(a + 0x1C) = 1;
     } break;
     case 1: if (*(s32 *)((u8 *)D_0054EF08 + 0x98) == 1) *(s32 *)(a + 0x1C) = 2;
@@ -3656,7 +3656,7 @@ void member_menu_input_update_00251E20(void *arg) {
     menu_get_pad_trigger_b_00230D48();
     gfx_get_display_buffer_00100398(0);
     config_get_ptr_001D1578();
-    if (sys_test_flags_D540CE4_0023A030(0x8000) == 0) {
+    if (loading_test_loaded_flags_0023A030(0x8000) == 0) {
         return;
     }
     st = &p->x28;
@@ -3746,7 +3746,7 @@ void member_menu_input_update_00251E20(void *arg) {
             } else {
                 p->v[p->x48 * 3 + 2]--;
                 if (p->v[p->x48 * 3 + 2] < 0) {
-                    p->v[p->x48 * 3 + 2] = menu_get_value_540ef4_00236778() - 1;
+                    p->v[p->x48 * 3 + 2] = menu_get_party_position_count_00236778() - 1;
                 }
             }
             break;
@@ -3760,7 +3760,7 @@ void member_menu_input_update_00251E20(void *arg) {
                 }
             } else {
                 p->v[p->x48 * 3 + 2]++;
-                if (p->v[p->x48 * 3 + 2] >= menu_get_value_540ef4_00236778()) {
+                if (p->v[p->x48 * 3 + 2] >= menu_get_party_position_count_00236778()) {
                     p->v[p->x48 * 3 + 2] = 0;
                 }
             }
@@ -3815,7 +3815,7 @@ void member_menu_draw_00252408(u8 *p) {
     M_00251E20 *m = (M_00251E20 *)p;
 
     y = 0x63;
-    if (sys_test_flags_D540CE4_0023A030(0x8000) == 0) {
+    if (loading_test_loaded_flags_0023A030(0x8000) == 0) {
         return;
     }
     for (i = 0; i < member_menu_get_row_count_00251DF8(); i++, y += 0x18) {
@@ -3855,7 +3855,7 @@ void member_menu_draw_row_shadow_002525E0(u8 *a0, s32 a1, s32 a2, s32 i, s32 a4)
     if (n < 0) return;
     if (n < member_menu_get_row_count_00251DF8()) {
         gfx_set_scissor_xywh_0023A978(0, 0x63, 0x1FF, 0x12A);
-        ((s32 (*)(void))gfx_call_2EB618_0023AD10)();
+        ((s32 (*)(void))gfx_draw_screen_rect_0023AD10)();
         h = a2 - 3;
         p = D_0054EF20 + i * 16;
         r = tween_get_value_002355A8(p);
@@ -4275,7 +4275,7 @@ void snd_cmd_set_output_mode_002536E8(s32 arg0) {
     snd_cmd_queue_00252F40(m, v, 0, 0, 0, 0, 0, 0);
 }
 
-void snd_cmd_06_00253720(s32 arg0) {
+void snd_cmd_set_sort_00253720(s32 arg0) {
     snd_cmd_queue_00252F40(6, arg0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -4325,7 +4325,7 @@ void snd_cmd_0D_002538E0(s32 arg0, s32 arg1, s32 arg2) {
     snd_cmd_queue_00252F40(0xD, arg0, arg1, arg2 & 0x7F, 0, 0, 0, 0);
 }
 
-void snd_cmd_0E_00253908(s32 arg0) {
+void snd_cmd_set_voice_reverb_00253908(s32 arg0) {
     snd_cmd_queue_00252F40(14, arg0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -4420,7 +4420,7 @@ void snd_rpc_07_name_00253C98(s32 arg0) {
     snd_rpc_call_00252D10(7, 0);
 }
 
-void snd_cmd_15_00253CC8(s32 arg0) {
+void snd_cmd_music_stop_00253CC8(s32 arg0) {
     snd_cmd_queue_00252F40(21, arg0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -4444,26 +4444,26 @@ void snd_cmd_17_flush_00253DE8(s32 a) {
     snd_cmd_flush_00253128();
 }
 
-void snd_cmd_14_00253E30(s32 arg0) {
+void snd_cmd_music_release_00253E30(s32 arg0) {
     snd_cmd_queue_00252F40(20, arg0, 0, 0, 0, 0, 0, 0);
 }
 
-void snd_cmd_18_00253E58(s32 a) {
+void snd_cmd_music_start_00253E58(s32 a) {
     snd_cmd_queue_00252F40(0x18, a, 0, 0, 0, 0, 0, 0);
     D_0054FA0C = 1;
 }
 
-void snd_cmd_19_00253EA0(s32 a, s32 b) {
+void snd_cmd_music_start_arg_00253EA0(s32 a, s32 b) {
     snd_cmd_queue_00252F40(0x19, a, b, 0, 0, 0, 0, 0);
     D_0054FA0C = 1;
 }
 
-void snd_cmd_1A_00253EE8(s32 a) {
+void snd_cmd_music_multi_start_00253EE8(s32 a) {
     snd_cmd_queue_00252F40(0x1A, a, 0, 0, 0, 0, 0, 0);
     D_0054FA0C = 1;
 }
 
-void snd_cmd_1B_00253F30(s32 a, s32 b) {
+void snd_cmd_music_cross_start_00253F30(s32 a, s32 b) {
     snd_cmd_queue_00252F40(0x1B, a, b, 0, 0, 0, 0, 0);
     D_0054FA0C = 1;
 }
@@ -4476,15 +4476,15 @@ void snd_cmd_24_00253FA0(s32 arg0, s32 arg1) {
     snd_cmd_queue_00252F40(36, arg0, arg1, 0, 0, 0, 0, 0);
 }
 
-void snd_cmd_1E_00253FC8(s32 arg0, s32 arg1) {
+void snd_cmd_music_volume_direct_00253FC8(s32 arg0, s32 arg1) {
     snd_cmd_queue_00252F40(30, arg0, arg1 & 0x7F, 0, 0, 0, 0, 0);
 }
 
-void snd_cmd_1F_00253FF0(s32 arg0, s32 arg1, s32 arg2) {
+void snd_cmd_music_volume_translate_00253FF0(s32 arg0, s32 arg1, s32 arg2) {
     snd_cmd_queue_00252F40(0x1F, arg0, arg1, arg2 & 0x7F, 0, 0, 0, 0);
 }
 
-void snd_cmd_26_00254018(s32 arg0, s32 arg1) {
+void snd_cmd_music_fadeout_00254018(s32 arg0, s32 arg1) {
     snd_cmd_queue_00252F40(38, arg0, arg1, 0, 0, 0, 0, 0);
 }
 
@@ -4504,11 +4504,11 @@ void snd_cmd_23_002540C0(s32 arg0, s32 arg1, s32 arg2) {
     snd_cmd_queue_00252F40(0x23, arg0, ((arg1 << 8) | arg2) & 0xFFFF, 0, 0, 0, 0, 0);
 }
 
-void snd_cmd_1D_002540F0(void) {
+void snd_cmd_play_point_keep_002540F0(void) {
     snd_cmd_queue_00252F40(29, 0, 0, 0, 0, 0, 0, 0);
 }
 
-void snd_cmd_1C_00254118(s32 arg0) {
+void snd_play_point_clear_00254118(s32 arg0) {
     snd_cmd_queue_00252F40(0x1C, arg0 > 0xFF ? -1 : arg0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -4566,7 +4566,7 @@ void snd_send_se_sequence_00254308(s32 a, s32 b, s32 c) {
     } else if (D_0037D320 & 1) printf(D_00485668, D_004855D0, b);
 }
 
-void snd_cmd_2A_002543E8(s32 a0, s32 a1) {
+void snd_save_standby_002543E8(s32 a0, s32 a1) {
     if (a1 == 1) snd_stream_begin_sync_002535B8();
     snd_cmd_queue_00252F40(0x2A, a0, a1, 0, 0, 0, 0, 0);
     snd_cmd_flush_00253128();
@@ -4607,27 +4607,27 @@ s32 snd_cmd_2C_play_002545D0(s32 a, s32 b, s32 c, s32 d, s32 e) {
     return r;
 }
 
-void snd_cmd_27_00254670(s32 arg0, s32 arg1, s32 arg2) {
+void snd_se_stop_00254670(s32 arg0, s32 arg1, s32 arg2) {
     snd_cmd_queue_00252F40(0x27, arg0, arg1, arg2, 0, 0, 0, 0);
 }
 
-void snd_cmd_2D_00254698(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void snd_se_set_volume_00254698(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     snd_cmd_queue_00252F40(0x2D, arg0, arg1, arg2, arg3 & 0x7F, 0, 0, 0);
 }
 
-void snd_cmd_2E_002546C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void snd_se_fade_volume_002546C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     snd_cmd_queue_00252F40(0x2E, arg0, arg1, arg2, arg3, arg4 & 0x7F, 0, 0);
 }
 
-void snd_cmd_33_002546F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void snd_se_stop_timed_002546F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     snd_cmd_queue_00252F40(0x33, arg0, arg1, arg2, arg3, 0, 0, 0);
 }
 
-void snd_cmd_2F_00254728(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void snd_se_set_pan_00254728(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     snd_cmd_queue_00252F40(0x2F, arg0, arg1, arg2, arg3 & 0xFF, 0, 0, 0);
 }
 
-void snd_cmd_30_00254758(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void snd_se_fade_pan_00254758(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     snd_cmd_queue_00252F40(0x30, arg0, arg1, arg2, arg3, arg4 & 0xFF, 0, 0);
 }
 
@@ -4652,11 +4652,11 @@ s32 snd_poll_voice_mask_rpc10_002547F0(s32 a) {
     } return D_0054FA10[0] | D_0054FA10[1] | D_0054FA10[2] | D_0054FA10[3];
 }
 
-void snd_cmd_34_00254880(void) {
+void snd_vag_voice_stop_00254880(void) {
     snd_cmd_queue_00252F40(52, 0, 0, 0, 0, 0, 0, 0);
 }
 
-s32 snd_get_D54F098_002548A8(void) {
+s32 snd_get_vag_voice_status_002548A8(void) {
     return D_0054F098;
 }
 
@@ -4666,25 +4666,25 @@ void snd_cmd_36_flush_002548B8(s32 a, s32 b, s32 c) {
     snd_cmd_flush_00253128();
 }
 
-void snd_cmd_37_00254918(s32 a, s32 b) {
+void snd_vag_voice_play_00254918(s32 a, s32 b) {
     snd_cmd_queue_00252F40(0x37, a & 0x7F, b & 0x7F, 0, 0, 0, 0, 0);
     D_0054FA2C = 1;
     D_0054F098 = 1;
 }
 
-void snd_cmd_3C_00254968(s32 arg0) {
+void snd_vag_voice_set_volume_00254968(s32 arg0) {
     snd_cmd_queue_00252F40(60, arg0 & 0x7F, 0, 0, 0, 0, 0, 0);
 }
 
-void snd_cmd_3D_00254990(s32 arg0, s32 arg1) {
+void snd_vag_voice_fade_volume_00254990(s32 arg0, s32 arg1) {
     snd_cmd_queue_00252F40(61, arg0, arg1 & 0x7F, 0, 0, 0, 0, 0);
 }
 
-void snd_cmd_3E_002549B8(s32 arg0) {
+void snd_vag_voice_set_pan_002549B8(s32 arg0) {
     snd_cmd_queue_00252F40(62, arg0 & 0x7F, 0, 0, 0, 0, 0, 0);
 }
 
-void snd_cmd_3F_002549E0(s32 arg0, s32 arg1) {
+void snd_vag_voice_fade_pan_002549E0(s32 arg0, s32 arg1) {
     snd_cmd_queue_00252F40(63, arg0, arg1 & 0x7F, 0, 0, 0, 0, 0);
 }
 
@@ -4758,17 +4758,17 @@ void snd_rpc_15_00254C18(s32 arg0, s32 arg1) {
     snd_rpc_call_00252D10(0x15, 0);
 }
 
-void snd_stream_stop_35_00254C38(void) {
+void snd_stream_stop_00254C38(void) {
     snd_cmd_queue_00252F40(0x35, 0, 0, 0, 0, 0, 0, 0);
     D_0054F9EC = 3;
     D_0054F9CC = 0;
 }
 
-void snd_cmd_35_1_00254C88(void) {
+void snd_stream_stop_mode1_00254C88(void) {
     snd_cmd_queue_00252F40(53, 1, 0, 0, 0, 0, 0, 0);
 }
 
-s32 snd_stream_update_position_a_00254CB0(void) {
+s32 snd_stream_update_position_00254CB0(void) {
     s32 b;
     D_0054F9C4 = ((struct S54 *)&D_0054F080)->e;
     if (D_0037D320 & 2) { printf(D_00485690, D_004855D0, D_0054F9C4);
@@ -4790,7 +4790,7 @@ extern s32 D_0054F9F0;
 
 typedef struct { s32 f0; s32 pad[5]; s32 f18; } T254DB8;
 
-s32 snd_stream_update_position_b_00254DB8(void) {
+s32 snd_stream_poll_filled_halves_00254DB8(void) {
     s32 r;
     D_0054F9C4 = D_0054F090;
     ((T254DB8 *)D_0054F9D0)->f18 = 0;
@@ -4929,15 +4929,15 @@ void snd_stream_start_3A_00255288(void) {
     D_0054F9E8 = 0;
 }
 
-void snd_cmd_40_002552E0(s32 arg0) {
+void snd_stream_set_volume_002552E0(s32 arg0) {
     snd_cmd_queue_00252F40(64, arg0 & 0x7F, 0, 0, 0, 0, 0, 0);
 }
 
-void snd_cmd_41_00255308(s32 arg0, s32 arg1) {
+void snd_stream_fade_volume_00255308(s32 arg0, s32 arg1) {
     snd_cmd_queue_00252F40(65, arg0, arg1 & 0x7F, 0, 0, 0, 0, 0);
 }
 
-s32 snd_stream_set_D54F070_00255330(s32 arg0) {
+s32 snd_stream_set_mode_get_buffer_00255330(s32 arg0) {
     D_0054F070 = arg0;
     D_0054FE48[1] = 0;
     D_0054FE48[0] = 0;
@@ -4990,7 +4990,7 @@ void snd_stream_dma_two_buffers_002553D0(s32 a, s32 b) {
     }
 }
 
-void snd_cmd_38_00255500(s32 a, s32 b, s32 c) {
+void snd_vag_voice_stream_play_00255500(s32 a, s32 b, s32 c) {
     snd_cmd_queue_00252F40(0x38, a & 1, b & 0x7F, c & 0x7F, 0, 0, 0, 0);
     D_0054FA2C = 1;
     D_0054F098 = 1;
@@ -5032,13 +5032,13 @@ void snd_dma_send_buffer_split_00255568(s32 a, s32 b) {
     }
 }
 
-void snd_cmd_39_00255650(s32 a) {
+void snd_shout_voice_play_00255650(s32 a) {
     snd_cmd_queue_00252F40(0x39, a, 0x40, 0x7F, 0, 0, 0, 0);
     D_0054FA3C = 1;
     D_0054F094 = 1;
 }
 
-s32 snd_get_D54F094_002556A0(void) {
+s32 snd_get_shout_voice_status_002556A0(void) {
     return D_0054F094;
 }
 
@@ -5212,7 +5212,7 @@ void snd_rpc_28_00255C50(void) {
     snd_rpc_call_00252D10(0x28, 0);
 }
 
-void snd_cmd_05_00255C60(s32 arg0) {
+void snd_set_video_mode_00255C60(s32 arg0) {
     snd_cmd_queue_00252F40(5, arg0, 0, 0, 0, 0, 0, 0);
 }
 

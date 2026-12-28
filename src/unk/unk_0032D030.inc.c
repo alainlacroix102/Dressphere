@@ -3228,11 +3228,11 @@ void mpeg_set_output_address_00333A68(s32 arg0) {
     *(s32 *)(*(u8 **)(D_004758D4 + 0x40) + 0xD8) = arg0;
 }
 
-s32 mpeg_get_field_cc_00333A80(void *arg0) {
+s32 mpeg_get_display_width_00333A80(void *arg0) {
     return *(s32 *)(*(u8 **)((u8 *)arg0 + 0x40) + 0xCC);
 }
 
-s32 mpeg_get_field_d0_00333A90(void *arg0) {
+s32 mpeg_get_display_height_00333A90(void *arg0) {
     return *(s32 *)(*(u8 **)((u8 *)arg0 + 0x40) + 0xD0);
 }
 
@@ -3244,14 +3244,14 @@ void *mpeg_get_info_ptr_b4_00333AB0(void *arg0) {
     return *(u8 **)((u8 *)arg0 + 0x40) + 0xB4;
 }
 
-s32 mpeg_swap_field_e8_00333AC0(void *arg0, s32 arg1) {
+s32 mpeg_set_reference_invalidate_flag_00333AC0(void *arg0, s32 arg1) {
     u8 *p = *(u8 **)((u8 *)arg0 + 0x40);
     s32 old = *(s32 *)(p + 0xE8);
     *(s32 *)(p + 0xE8) = arg1;
     return old;
 }
 
-void mpeg_set_field_f0_00333AD0(u8 *arg0, s64 arg1) {
+void mpeg_set_next_pts_00333AD0(u8 *arg0, s64 arg1) {
     u8 *p = *(u8 **)(arg0 + 0x40);
     *(s64 *)(p + 0xF0) = arg1;
     *(s32 *)(p + 0xF8) = 1;

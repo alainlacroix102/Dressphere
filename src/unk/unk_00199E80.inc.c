@@ -3,7 +3,7 @@ void vif1_send_chain_00199CD0(u32 *, s32);
 s32 bit_lowest_set16_00199E48(s32);
 extern const U16_00290690 D_00480B30; /* { 0, 0, 1, 1 } */
 
-f32 gfx_project_fog_screen_y_00199E80(u8 *p) {
+f32 gfx_project_height_to_screen_y_00199E80(u8 *p) {
     S64x8 m;
     U16_00290690 v = D_00480B30;
     f32 o[4];
@@ -59,7 +59,7 @@ void gfx_draw_scene_effect_00199F78(u8 *p) {
 
     dma_sync_vif1_with_timeout_00114AC8();
     sceGsSyncPath(0, 0);
-    if (*(s32 *)(p + 0x55960) & 1) fc = gfx_project_fog_screen_y_00199E80(p);
+    if (*(s32 *)(p + 0x55960) & 1) fc = gfx_project_height_to_screen_y_00199E80(p);
     a = 0x30000;
     gfx_get_display_buffer_00100398(&fr);
     b = 0x60000;
@@ -680,7 +680,7 @@ void color_rgba_to_hsva_0019CF98();
 void color_hsva_to_rgba_0019D1E0();
 void color_apply_matrix_vu0_0019D400();
 
-void yi_apply_filter_by_type_0019C5B8(u8 *a) {
+void yi_apply_clut_effect_by_type_0019C5B8(u8 *a) {
     s32 i;
     switch (*(u32 *)(a + 0x27EC4)) {
     case 4:
@@ -1232,7 +1232,7 @@ typedef struct { u8 hdr[0x60]; u32 col[0x100]; } E19DB28;
 typedef struct { u8 p0[0x10]; E19DB28 src[0x48]; u8 p1[0x20]; E19DB28 dst[0x48]; } A19DB28;
 extern const V4_19D968 D_00480C80;
 
-s32 color_scale_blend_vu0_0019D968(u32 *dst, u32 *src, s32 n, f32 k) {
+s32 color_adjust_contrast_vu0_0019D968(u32 *dst, u32 *src, s32 n, f32 k) {
     volatile s32 col[5][4];
     V4_19D968 v = D_00480C80;
     volatile u32 *s;
@@ -1446,7 +1446,7 @@ s32 color_update_material_cluts_0019DE60(u8 *a) {
                 u8 *table = *(u8 **)(a + 0x28B48);
                 u8 *e2 = (u8 *)(i * 0x178 + *(u32 *)(a + 0x28B5C));
                 v0[0] = *(f32 *)(table + *(s32 *)(e2 + 0x124) * 0xC0 + 0xB4);
-                color_scale_blend_vu0_0019D968(pal, *(u32 **)(e2 + 0x148), n, *(f32 *)(table + *(s32 *)(e2 + 0x124) * 0xC0 + 0xB4));
+                color_adjust_contrast_vu0_0019D968(pal, *(u32 **)(e2 + 0x148), n, *(f32 *)(table + *(s32 *)(e2 + 0x124) * 0xC0 + 0xB4));
                 switch (*(u16 *)(*(u8 **)(a + 0x28B5C) + i * 0x178 + 0x10C)) {
                 case 0x14:
                 case 0x24:

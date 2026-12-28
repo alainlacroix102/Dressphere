@@ -2705,7 +2705,7 @@ typedef struct {
 
 typedef struct { s16 col[2][4]; u8 pad[0x20]; f32 pts[0x1B][4]; f32 x1E0; f32 x1E4; f32 x1E8; s32 x1EC; s16 x1F0; u16 x1F2; u8 x1F4; } O_27D9F8;
 
-void ppp_quad_setup_gs_state_00275FC0(void *);
+void ppp_quad_load_vu0_state_00275FC0(void *);
 s32 ppp_quad_build_billboard_00276210(void *, s32);
 
 typedef struct { s16 off; s16 len; s8 flags; u8 pad5[3]; } AnimEnt_27D9F8;
@@ -2996,7 +2996,7 @@ void ppp_quad_ribbon_draw_0027D9F8(u8 *a, u8 *b, u8 *c) {
         w.scale[3] = col[3];
         w.x58 = sz[0] * len * t;
         w.x5C = sz[1] * len * t;
-        ppp_quad_setup_gs_state_00275FC0(&w);
+        ppp_quad_load_vu0_state_00275FC0(&w);
         if (ppp_quad_build_billboard_00276210(&w, b[0x63])) {
             ot_add_4096_002BA250((u8 *)D_005568C8, (u32)(w.x24 - (u8 *)D_005568C8) >> 4, w.x2C / 0x3000, 0);
             D_005568C8 = (s32)w.x24;
@@ -3108,7 +3108,7 @@ typedef struct {
     f32 x5C;
 } W_0027E428;
 
-void ppp_quad_setup_gs_state_00275FC0(void *);
+void ppp_quad_load_vu0_state_00275FC0(void *);
 s32 ppp_quad_build_billboard_00276210(void *, s32);
 
 void ppp_billboard_quad_calc_draw_0027E428(u8 *a, u8 *b, u8 *c) {
@@ -3166,7 +3166,7 @@ void ppp_billboard_quad_calc_draw_0027E428(u8 *a, u8 *b, u8 *c) {
     w.dir[0] = z;
     sceVu0ApplyMatrix(w.dir, e, w.dir);
     *(s32 *)&w.dir[3] = b[0x19];
-    ppp_quad_setup_gs_state_00275FC0(&w);
+    ppp_quad_load_vu0_state_00275FC0(&w);
     if (ppp_quad_build_billboard_00276210(&w, b[0x18])) {
         if (b[0x19] & 2) {
             ot_add_16_002BA1A0((u8 *)D_005568C8, (u32)(w.x24 - (u8 *)D_005568C8) >> 4, 4, 0);

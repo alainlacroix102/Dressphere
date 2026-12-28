@@ -183,7 +183,7 @@ extern u8 D_0047E0B0[];
 extern u8 D_0047E0D0[];
 extern u8 D_0047E0F0[];
 
-void tex_anim_load_images_00170338(s32 a) {
+void tex_anim_update_slot_00170338(s32 a) {
     u8 *tp;
     u8 *e = D_005B7228 + a * 0x30;
     S6_170338 list = D_0047E068;
@@ -388,7 +388,7 @@ void tex_anim_load_images_00170338(s32 a) {
 extern u8 D_0047E128[];
 extern u8 D_0047E148[];
 extern u8 D_0047E160[];
-extern void *chr_find_by_field_72C_0010E968(s32);
+extern void *chr_find_by_tex_anim_slot_0010E968(s32);
 typedef struct { u32 *data; s32 frame; s16 x8; s16 xA; s16 xC; s16 xE; s16 x10; s16 x12; s16 x14; s16 x16; s16 x18; s16 x1A; s16 x1C; s16 x1E; s16 x20; s16 x22; u8 pad24[0x10]; } Slot_170B58;
 typedef struct { s32 count; u8 *x4; Slot_170B58 slots[0x40]; s8 map[0x40]; s32 status; } Obj_170B58;
 
@@ -412,7 +412,7 @@ u8 *tex_anim_build_upload_packet_00170B58(s32 a, u8 *p) {
                 if (slot->x1E != 0) continue;
                 if (slot->x1C == 3) continue;
                 if (slot->data == 0) continue;
-                t = chr_get_texture_offset_a_00113758(obj->x4, slot->x20);
+                t = chr_get_texture_vram_address_00113758(obj->x4, slot->x20);
                 if (slot->x10 < slot->x8 + slot->xC) printf(D_0047E128);
                 if (slot->x12 < slot->xA + slot->xE) printf(D_0047E128);
                 p = (u8 *)((s32 (*)(u32 *, u32 *, s32, s32, s32, s32, s32, s32))gs_build_texture_upload_packet_0016D6B8)((u32 *)p, slot->data, slot->x8, slot->xA, slot->xC, slot->xE, slot->x10, t);
@@ -424,7 +424,7 @@ u8 *tex_anim_build_upload_packet_00170B58(s32 a, u8 *p) {
     len = p - start;
     if (len >= 0xA00) {
         printf(D_0047E148, len);
-        printf(D_0047E160, chr_get_name_ptr_00104628(chr_find_by_field_72C_0010E968(a)));
+        printf(D_0047E160, chr_get_name_ptr_00104628(chr_find_by_tex_anim_slot_0010E968(a)));
     }
     return p;
 }

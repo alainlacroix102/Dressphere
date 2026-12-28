@@ -61,8 +61,8 @@ See [docs/WORKFLOW.md](docs/WORKFLOW.md) for the batch decompilation workflow.
 | Source | Method | Count |
 |---|---|---|
 | EE kernel syscalls | exact 4-instruction stub + number in ps2sdk `syscallnr.h` (`tools/identify_syscalls.py`) | 124 |
-| `verified` in `config/names.txt` | library, SDK and kernel functions identified from their code, or named by the game's own strings; not checked against SDK symbol files | 731 |
-| `inferred` in `config/names.txt` | read from what the code does; the name ends in the address. Many were read only in part and some are certainly wrong | 12,055 |
+| `verified` in `config/names.txt` | library, SDK and kernel functions identified from their code, or named by the game's own strings; not checked against SDK symbol files | 737 |
+| `inferred` in `config/names.txt` | read from what the code does; the name ends in the address. A random sample after two passes found about 3% wrong and 14% vague | 12,049 |
 
 `config/names.txt` records the evidence for each name. The sources use the names; `include/names.h`
 (generated) maps them back to `func_XXXXXXXX` before compiling, so the ROM, `tools/` lists and

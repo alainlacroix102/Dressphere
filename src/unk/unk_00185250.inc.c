@@ -1,14 +1,14 @@
 
-void map_call_0019c718_00185250(s32 arg0, s32 arg1) {
+void map_apply_color_matrix_cluts_00185250(s32 arg0, s32 arg1) {
     color_apply_matrix_all_cluts_0019C718(D_004BBC00, arg0, arg1);
 }
 
-u8 *map_get_entry_a_00185268(s32 i) {
+u8 *map_get_clut_00185268(s32 i) {
     if (i >= 0x48) i = 0x47;
     return D_004BBC70 + i * 0x460;
 }
 
-u8 *map_get_entry_b_00185290(s32 i) {
+u8 *map_get_filtered_clut_00185290(s32 i) {
     if (i >= 0x48) i = 0x47;
     return D_004CF790 + i * 0x460;
 }
@@ -79,7 +79,7 @@ void map_upload_vu_data_00185468(func_00185468_obj *obj) {
     }
 }
 
-s32 get_value_003514ac_00185528(void) {
+s32 map_get_frame_count_00185528(void) {
     return D_003514AC;
 }
 
@@ -854,7 +854,7 @@ void map_add_unpack_packet_00186680();
 void map_build_view_packet_001885D0(u8 *p);
 void map_build_gs_setup_packet_001887F8(u8 *p);
 void map_add_zbuf_test_packet_001869D8(u8 *p);
-void yi_apply_filter_by_type_0019C5B8(u8 *p);
+void yi_apply_clut_effect_by_type_0019C5B8(u8 *p);
 void map_upload_vu_data_00185468();
 extern u32 D_00361DA0[];
 extern u32 D_00361DC0[];
@@ -979,7 +979,7 @@ void map_build_draw_list_00186A80(void *arg0, s32 sel) {
         add186A80(ctx, ctx->x27630, 0x4008);
     }
     if (ctx->flags & 0x100) {
-        yi_apply_filter_by_type_0019C5B8((u8 *)ctx);
+        yi_apply_clut_effect_by_type_0019C5B8((u8 *)ctx);
         add186A80(ctx, ctx->x13B20, ctx->x13B10);
     } else if (ctx->flags & 0x200) {
         add186A80(ctx, ctx->x13B20, ctx->x13B10);
@@ -2120,7 +2120,7 @@ extern const Rgba_0018A6D8 D_0047FEA0;
 extern const Rgba_0018A6D8 D_0047FEA8;
 extern const Rgba_0018A6D8 D_0047FEB0;
 
-void debug_draw_assert_frame_0018A6D8(Quad_0018A6D8 *pk, u32 a, u32 b, u32 c, s32 flag) {
+void debug_draw_time_bars_0018A6D8(Quad_0018A6D8 *pk, u32 a, u32 b, u32 c, s32 flag) {
     Rgba_0018A6D8 c0;
     Rgba_0018A6D8 c1;
     Rgba_0018A6D8 c2;

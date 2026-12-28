@@ -1,13 +1,13 @@
 
 void chr_draw_pass_wrapper_001054F0(s32 a) {
-    chr_draw_set_value_004997F8_00112C00(a);
+    chr_draw_set_pass_filter_00112C00(a);
     dma_init_packet_chain_00114690();
     chr_draw_all_00112F18();
     pkt_end_chain_00114A60();
     dma_sync_vif1_with_timeout_00114AC8();
-    chr_draw_set_value_004997F8_00112C00(0);
+    chr_draw_set_pass_filter_00112C00(0);
     gs_send_env_packet_002B8AA0();
-    if (chr_draw_get_flag_004997E9_00112028()) op_texture_reset_002E1208();
+    if (chr_draw_get_animated_texture_used_00112028()) op_texture_reset_002E1208();
 }
 
 void chr_history_clear_00105550(void) {
@@ -65,7 +65,7 @@ void chr_dump_list_00105748(void) {
     } } dbg_printf_0012A1B8(D_00479030, n);
 }
 
-s32 chr_call_11C958_type1_00105810(s32 arg0) {
+s32 chr_data_cache_exist_00105810(s32 arg0) {
     return cache_exist_0011C958(1, arg0);
 }
 
@@ -82,10 +82,10 @@ void func_2033970(void);
 void screen_effect_init_00122058(void);
 void dbgdraw_init_00128818(void);
 void stub_0012A260(void);
-void chr_anim_set_byte_00497A14_0011F670(s32 arg0);
+void chr_anim_set_frame_time_mode_0011F670(s32 arg0);
 void chr_history_clear_00105550(void);
 void tex_init_common_textures_00121490(void);
-void chr_draw_set_value_004997EA_00112330(s32 a);
+void chr_draw_set_shadow_type_override_00112330(s32 a);
 
 void chr_hardware_init_00105848(void) {
     res_init_and_load_00106398();
@@ -96,10 +96,10 @@ void chr_hardware_init_00105848(void) {
     screen_effect_init_00122058();
     dbgdraw_init_00128818();
     stub_0012A260();
-    chr_anim_set_byte_00497A14_0011F670(1);
+    chr_anim_set_frame_time_mode_0011F670(1);
     chr_history_clear_00105550();
     tex_init_common_textures_00121490();
-    chr_draw_set_value_004997EA_00112330(0);
+    chr_draw_set_shadow_type_override_00112330(0);
 }
 
 void cache_age_priorities_0011C808(void);
@@ -126,7 +126,7 @@ void chr_event_resources_reload_001058D8(void) {
 
 void EventjumpDispose(void) {
     dbg_printf_0012A1B8(D_00479040);
-    mem_set_flag_0049B235_00125268(0);
+    mem_set_debug_checks_disabled_00125268(0);
     chr_work_destroy_00103BD0();
     chr_block_free_all_001038C8();
     chr_mgrp_remove_all_non_battle_00107488();
@@ -137,20 +137,20 @@ void EventjumpDispose(void) {
 void EventjumpInit(s32 a) {
     dbg_printf_0012A1B8(D_00479078, a);
     if (a < 10) a = 10;
-    mem_set_flag_0049B235_00125268(0);
-    screen_effect_stop_0049B0FC_00121EB0();
-    screen_effect_stop_0049B0EC_00121EA0();
+    mem_set_debug_checks_disabled_00125268(0);
+    screen_effect_stop_overlay_00121EB0();
+    screen_effect_stop_color_fade_00121EA0();
     screen_blur_reset_00122028();
     screen_effect_reset_00122EC8();
-    sys_set_flag_00497989_001008C8(1);
-    sys_set_flag_0049798A_001008F0(1);
-    sys_set_flag_0049798C_00100940(1);
+    sys_set_map_enabled_001008C8(1);
+    sys_set_chr_draw_enabled_001008F0(1);
+    sys_set_meswin_dng_draw_enabled_00100940(1);
     sys_set_flag_00497986_00100850(1);
-    sys_set_flag_00497987_00100878(1);
-    sys_set_flag_0049798E_00100980(1);
-    gfx_set_flag_00497985_00100420(0);
+    sys_set_chr_update_enabled_00100878(1);
+    sys_set_chr_draw_after_map_00100980(1);
+    gfx_set_scene_draw_suppressed_00100420(0);
     ((void (*)(s32, s32))pad_set_camera_angle_offset_0011D7C0)(0, 0);
-    chr_draw_set_value_004997F8_00112C00(0);
+    chr_draw_set_pass_filter_00112C00(0);
     ((void (*)(s32))stub_0010C3B0)(1000000);
     ((void (*)(f32))stub_0010C3C8)(*(volatile f32 *)&D_00496E38);
     light_set_from_angles_001091F0(0, 0x67, 0x67, 0x67, 0x82, 0x4C);
@@ -159,12 +159,12 @@ void EventjumpInit(s32 a) {
     light_set_from_angles_001091F0(3, 0x3C, 0x3C, 0x3C, 0, 0);
     pad_set_flag_0035472C_bit1_0011D3D0(1);
     phys_reset_wind_values_0010F7D8();
-    chr_draw_set_value_004997EB_00112340(1);
-    chr_draw_set_color_004997EC_00112350(0, 0, 0);
-    chr_draw_set_pair_004997F0_001123A8(0xE1, 0x2D);
+    chr_draw_set_shadow_scanmask_00112340(1);
+    chr_draw_set_shadow_color_00112350(0, 0, 0);
+    chr_draw_set_shadow_light_angles_001123A8(0xE1, 0x2D);
     mapid_reset_event_ids_0012BF80();
     pad_init_control_0011D988();
-    sys_exchange_byte_00497A14_00100C38(1);
+    sys_exchange_frame_time_mode_00100C38(1);
     chr_event_resources_reload_001058D8();
     chr_work_create_00103C78(a);
     dbg_printf_0012A1B8(D_00479098);
@@ -806,11 +806,11 @@ void chr_mgrp_add_resident_00107268(s32 arg0, s32 arg1) {
 }
 
 void chr_file_load_by_index_00107290(s32 arg0) {
-    chr_data_request_event_motion_read_0011FF78(index_x18_plus3_00158178(atel_get_130E90_00147740(), arg0), arg0);
+    chr_data_request_event_motion_read_0011FF78(index_x18_plus3_00158178(atel_get_event_no_00147740(), arg0), arg0);
 }
 
 s32 chr_file_query_by_index_001072C8(s32 arg0) {
-    s32 r = chr_data_get_event_motion_size_0011FF50(index_x18_plus3_00158178(atel_get_130E90_00147740(), arg0));
+    s32 r = chr_data_get_event_motion_size_0011FF50(index_x18_plus3_00158178(atel_get_event_no_00147740(), arg0));
     return r;
 }
 

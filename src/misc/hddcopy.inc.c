@@ -154,7 +154,7 @@ void mscd_set_entry_flag_thunk_00176310(s32 arg0, s32 arg1) {
     hdd_file_set_enabled_00176580(arg0, arg1);
 }
 
-void call_001d0920_00176318(s32 arg0) {
+void save_spend_gil_thunk_00176318(s32 arg0) {
     save_spend_gil_001D0920(arg0);
 }
 
@@ -177,14 +177,14 @@ void request_set_mode3_00176380(s32 arg0) {
     };
 }
 
-void call_00319508_flag_001763B8(s32 arg0) {
+void tk_snd_play_se_high_bit_001763B8(s32 arg0) {
     tk_snd_play_se_default_00319508(arg0 | 0x80000000);
 }
 
 void stub_001763C8(void) {
 }
 
-void hddcopy_draw_image_a_001763D0(void) {
+void hddcopy_draw_progress_image_001763D0(void) {
     s32 a = sys_get_stack_top_003543C8_00105830();
     s32 b = sceDmaGetChan(2);
     ((void (*)(s32, u8 *, u8 *, s32, s32, s32, s32))stub_00176258)(a, D_0035F564 + 4, D_0035F564, 0x170, 0xF6, 0x80, 0x80);
@@ -193,7 +193,7 @@ void hddcopy_draw_image_a_001763D0(void) {
     sceGsSyncPath(0, 0);
 }
 
-void hddcopy_draw_image_b_00176450(void) {
+void hddcopy_draw_wall_image_00176450(void) {
     s32 a = sys_get_stack_top_003543C8_00105830();
     s32 b = sceDmaGetChan(2);
     ((void (*)(s32, u8 *, u8 *, s32, s32, s32, s32))stub_00176258)(a, D_0035F564 + 0x48, D_0035F564 + 0x44, 0, 0, 0x200, 0x200);
@@ -273,7 +273,7 @@ s32 hdd_file_table_setup_001765F8(void) {
     E_001765F8 *e;
     V_001765F8 *v;
 
-    p = (u8 *)tk_get_address_004AB7C0_001306A0() + 0x11;
+    p = (u8 *)tk_get_config_block_001306A0() + 0x11;
     e = (E_001765F8 *)D_004BB2B0;
     v = (V_001765F8 *)D_005B7E28;
     for (i = 0; i < 0x32; i++) {
@@ -286,8 +286,8 @@ s32 hdd_file_table_setup_001765F8(void) {
     return 0;
 }
 
-void hddcopy_copy_all_files_thunk_00176700(void) {
-    hddcopy_copy_all_files_001798D8();
+void hddcopy_verify_all_files_thunk_00176700(void) {
+    hddcopy_verify_all_files_001798D8();
 }
 
 void stub_00176708(void) {
@@ -819,7 +819,7 @@ extern s8 D_0035F628[];
 s32 hdd_needed_size_mb_001783B8(s32);
 s32 sceFormat(s8 *a, s8 *b, s32 *c, s32 d);
 
-s32 hdd_partition_setup_001778E0(void) {
+s32 hdd_partition_create_and_format_001778E0(void) {
     s8 buf[0x80];
     s32 size = 0x2000;
     s32 fd;
@@ -1255,7 +1255,7 @@ s32 hdd_get_install_mode_001788D0(void) {
 
 void hdd_install_end(s32 arg0, s32 arg1) {
     printf(D_0047F370, arg1);
-    mscd_set_flag_0035f4fd_00172218(0);
+    mscd_set_disc_recheck_flag_00172218(0);
     sa_menu_set_pending_call_001761D8(0);
     mscd_register_handler_00172330();
 }
@@ -1463,7 +1463,7 @@ extern s8 D_0047F578[];
 extern s8 D_0047F590[];
 extern s8 D_0047F5B0[];
 extern s8 D_0047F5C8[];
-s32 hdd_partition_setup_001778E0(void);
+s32 hdd_partition_create_and_format_001778E0(void);
 s32 hdd_copy_files_00177E80(void);
 
 typedef struct { u8 pad0[0xC]; void (*fC)(s32); u8 pad10[8]; s32 x18; } G_00179018;
@@ -1477,7 +1477,7 @@ void hdd_thread_main(void) {
     printf(D_0047F578);
     D_0035F619 = 1;
     D_0035F620 = 1;
-    r = hdd_partition_setup_001778E0();
+    r = hdd_partition_create_and_format_001778E0();
     if (r == 0) {
         prev = ((G_00179018 *)D_005B7E28)->x18;
         ((G_00179018 *)D_005B7E28)->fC(1);
@@ -1521,7 +1521,7 @@ void hdd_thread_main(void) {
         D_0035F619 = -2;
         break;
     }
-    mscd_set_flag_0035f4fd_00172218(0);
+    mscd_set_disc_recheck_flag_00172218(0);
     printf(D_0047F5C8, ((G_00179018 *)D_005B7E28)->x18);
     D_0035F620 = 0;
 }
@@ -1638,7 +1638,7 @@ void hddcopy_update_wall_display_00179708(void) {
         if (D_004974A4 >= 5) D_004974A0 = 0x270F;
         printf(D_0047F5D8, D_004974A0);
     }
-    hddcopy_draw_image_b_00176450();
+    hddcopy_draw_wall_image_00176450();
 }
 
 /* register pins only reproduce the original allocation */
@@ -1701,7 +1701,7 @@ extern void hddcopy_progress_screen_loop_001797B0();
 
 typedef struct E_001798D8 { s64 x0; s64 x8; s64 x10; } E_001798D8;
 typedef struct { E_001798D8 e[1]; } T_001798D8;
-s32 hddcopy_copy_all_files_001798D8(void) {
+s32 hddcopy_verify_all_files_001798D8(void) {
     s32 count;
     s32 fd;
     s32 done;
@@ -1859,7 +1859,7 @@ s32 hddcopy_copy_all_files_001798D8(void) {
         }
     }
     D_004BB80C[0] = 0;
-    while (!(ffx_pad_get_sample_u16_6_00313D98(0, 0, 0) & 0x40)) task_sleep_00175C50(1);
+    while (!(ffx_pad_get_pressed_buttons_00313D98(0, 0, 0) & 0x40)) task_sleep_00175C50(1);
     mem_free_00127188((s32)D_004BB80C, 6);
     mem_free_00127188(buf2, 6);
     mem_free_00127188(buf1, 6);

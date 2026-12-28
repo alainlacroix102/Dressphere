@@ -70,7 +70,7 @@ s32 kz_cam_update_0030ADE0(void) {
                     if (D_0046CAD8 >= 4) {
                         D_0046CAD8 = 0;
                     }
-                    kz_cam_set_mode_00308E20(0);
+                    kz_cam_next_00308E20(0);
                 }
             }
             cam_get_channel_pos_001B9710(0, a);
@@ -221,9 +221,9 @@ s32 kz_cam_check_hit_ray_0030B420(u8 *a0, u8 *a1) {
         px = x;
         py = y;
         pz = z;
-        x = btl_get_pair_value_0c_00203CF0(i) * k;
-        y = btl_get_pair_value_14_00203D18(i) * nk;
-        z = btl_get_pair_value_1c_00203D40(i) * nk;
+        x = btl_get_cam_ray_point_x_00203CF0(i) * k;
+        y = btl_get_cam_ray_point_y_00203D18(i) * nk;
+        z = btl_get_cam_ray_point_z_00203D40(i) * nk;
     }
     if (x == 0.0f) x = px;
     d = kz_vec_distance_xz_0030D410(a1, a0);
@@ -267,9 +267,9 @@ void kz_cam_adjust_for_obstacle_0030B5F0(s32 a, u8 *b, u8 *c) {
     for (i = 0; i < 2; i++) {
         px = x;
         py = y;
-        x = btl_get_pair_value_0c_00203CF0(i) * k;
-        y = btl_get_pair_value_14_00203D18(i) * nk;
-        z = btl_get_pair_value_1c_00203D40(i) * nk;
+        x = btl_get_cam_ray_point_x_00203CF0(i) * k;
+        y = btl_get_cam_ray_point_y_00203D18(i) * nk;
+        z = btl_get_cam_ray_point_z_00203D40(i) * nk;
     }
     sceVu0CopyVector(ve, a);
     h = ve[1];
@@ -385,10 +385,10 @@ s32 kz_cam_id_in_list_0030BAC0(s32 arg0, s8 *arg1, s32 arg2) {
 
 f32 kz_cam_average_chr_radius_0030BAF0(s8 *s, s32 n) {
     f32 r = 5.0f;
-    if (n > 0) { if (n == 1) r = ((f32 (*)(s32))btl_chr_get_size_11A318_001C7858)(s[0]);
+    if (n > 0) { if (n == 1) r = ((f32 (*)(s32))btl_chr_get_scaled_width_001C7858)(s[0]);
     else { s32 i;
     r = 0.0f;
-    for (i = 0; i < n; i++) r += ((f32 (*)(s32))btl_chr_get_size_11A318_001C7858)(s[i]);
+    for (i = 0; i < n; i++) r += ((f32 (*)(s32))btl_chr_get_scaled_width_001C7858)(s[i]);
     r /= (f32)n;
     } } return r;
 }
@@ -402,7 +402,7 @@ void kz_cam_compute_chr_center_0030BBB0(f32 *out, s8 *ids, s32 n, f32 h) {
     out[2] = 0;
     for (i = 0; i < n; i++) {
     btl_chr_get_target_pos_001C8998(ids[i], (s32 *)v);
-    ((f32 *)v)[1] += -((f32 (*)(s32))btl_chr_get_size_11A4A0_adjusted_001C78A0)(ids[i]) * h;
+    ((f32 *)v)[1] += -((f32 (*)(s32))btl_chr_get_scaled_height_520_halved_type2_001C78A0)(ids[i]) * h;
     sceVu0ScaleVectorXYZ((f32 *)v, (f32 *)v, inv);
     sceVu0AddVector((s32)out, (s32)out, (f32 *)v);
     }
@@ -429,7 +429,7 @@ f32 kz_cam_get_actor_side_angle_0030BCB0(s32 mode) {
     id = btl_get_byte_36c455_001E3480();
     if (id < 0) return 0.0f;
     btl_chr_get_target_pos_001C8998(id, (s32 *)v0);
-    v0[1] += -((f32 (*)(s32))btl_chr_get_size_11A4A0_adjusted_001C78A0)(id) * kz_cam_get_height_ratio_0030B9C8();
+    v0[1] += -((f32 (*)(s32))btl_chr_get_scaled_height_520_halved_type2_001C78A0)(id) * kz_cam_get_height_ratio_0030B9C8();
     n = kz_cam_list_target_chrs_0030BA28(id, ids);
     if (n == 0) return 0.0f;
     kz_cam_compute_chr_center_0030BBB0(v1, ids, n, kz_cam_get_height_ratio_0030B9C8());
@@ -538,7 +538,7 @@ s32 kz_cam_search_actor_view_0030BF68(f32 *out) {
         flags[k] = 1;
         for (i = 0; i < cnt; i++) {
             if (kz_cam_is_chr_targetable_00308B48(list[i]) && list[i] != id && kz_cam_id_in_list_0030BAC0(list[i], buf, n) == 0) {
-                f32 h = ((f32 (*)(s32))btl_chr_get_size_11A318_001C7858)(list[i]);
+                f32 h = ((f32 (*)(s32))btl_chr_get_scaled_width_001C7858)(list[i]);
                 f32 d;
                 s32 r;
                 ((void (*)(s32, f32 *))btl_chr_get_target_pos_001C8998)(list[i], v1);
@@ -600,7 +600,7 @@ s32 kz_cam_get_blend_point_0030C538(f32 *out, f32 t) {
     id = btl_get_byte_36c455_001E3480();
     if (id < 0) return 0;
     btl_chr_get_target_pos_001C8998(id, (s32 *)v0);
-    v0[1] += -((f32 (*)(s32))btl_chr_get_size_11A4A0_adjusted_001C78A0)(id) * kz_cam_get_height_ratio_0030B9C8();
+    v0[1] += -((f32 (*)(s32))btl_chr_get_scaled_height_520_halved_type2_001C78A0)(id) * kz_cam_get_height_ratio_0030B9C8();
     n = kz_cam_list_target_chrs_0030BA28(id, ids);
     kz_cam_compute_chr_center_0030BBB0(v1, ids, n, kz_cam_get_height_ratio_0030B9C8());
     ((void (*)(f32 *, f32 *, f32 *, f32))sceVu0InterVector)(out, v1, v0, t);
@@ -690,7 +690,7 @@ s32 kz_cam_run_tasks_0030C8F8(void) {
     i < 16;
     i++) { switch (p[i].f) { case 0: r = 0;
     break;
-    case 1: r = kz_cam_task_orbit_to_actor_0030C980((u8 *)&p[i]);
+    case 1: r = kz_cam_task_ease_to_actor_0030C980((u8 *)&p[i]);
     break;
     } if (r) p[i].f = 0;
     } return 1;
@@ -703,9 +703,9 @@ s32 return_one_0030C978(void) {
 typedef struct { s16 x0; s16 state; s16 timer; s16 pad6; s32 x8; s32 xC; s32 id; s32 n; s32 pad18[2]; f32 angle; f32 step; f32 h; f32 pad2C; f32 a30[4]; f32 a40[4]; f32 a50[4]; } E_0030C980;
 extern s8 D_005AD5C0[];
 s32 kz_cam_list_target_chrs_0030BA28(s32, s8 *);
-f32 kz_cam_project_chr_boxes_003097C0(f32 *, s8 *, s32, s32);
+f32 kz_cam_frame_chrs_003097C0(f32 *, s8 *, s32, s32);
 
-s32 kz_cam_task_orbit_to_actor_0030C980(u8 *a0) {
+s32 kz_cam_task_ease_to_actor_0030C980(u8 *a0) {
     E_0030C980 *p = (E_0030C980 *)a0;
     f32 v0[4];
     f32 v1[4];
@@ -726,7 +726,7 @@ s32 kz_cam_task_orbit_to_actor_0030C980(u8 *a0) {
         p->state = 1;
         p->h = D_005AD610;
         btl_chr_get_target_pos_001C8998(p->id, (s32 *)v0);
-        v0[1] += -((f32 (*)(s32))btl_chr_get_size_11A4A0_adjusted_001C78A0)(p->id) * dt;
+        v0[1] += -((f32 (*)(s32))btl_chr_get_scaled_height_520_halved_type2_001C78A0)(p->id) * dt;
         p->n = kz_cam_list_target_chrs_0030BA28(p->id, D_005AD5C0);
         sceVu0SubVector((s32 *)p->a50, (s32)D_005AD5F0, (s32)D_005AD600);
         sceVu0Normalize((s32)p->a50, (s32)p->a50);
@@ -744,7 +744,7 @@ s32 kz_cam_task_orbit_to_actor_0030C980(u8 *a0) {
     case 2:
     case 3:
         btl_chr_get_target_pos_001C8998(p->id, (s32 *)v0);
-        v0[1] += -((f32 (*)(s32))btl_chr_get_size_11A4A0_adjusted_001C78A0)(p->id) * dt;
+        v0[1] += -((f32 (*)(s32))btl_chr_get_scaled_height_520_halved_type2_001C78A0)(p->id) * dt;
         kz_cam_compute_chr_center_0030BBB0(v1, D_005AD5C0, p->n, dt);
         sceVu0InterVector(va, v1, p->h, v0);
         sceVu0AddVector((s32)vb, (s32)va, p->a50);
@@ -757,7 +757,7 @@ s32 kz_cam_task_orbit_to_actor_0030C980(u8 *a0) {
             for (i = 1; i < p->n + 1; i++) ids[i] = D_005AD5C0[i - 1];
             sceVu0CopyVector(vc, va);
             sceVu0CopyVector(vd, vb);
-            kz_cam_project_chr_boxes_003097C0(vc, ids, c, 5);
+            kz_cam_frame_chrs_003097C0(vc, ids, c, 5);
             k = sinf(p->angle);
             sceVu0SubVector((s32 *)va, (s32)vc, (s32)p->a30);
             sceVu0ScaleVector(va, va, k);
@@ -790,7 +790,7 @@ s32 kz_cam_task_orbit_to_actor_0030C980(u8 *a0) {
             break;
         }
         kz_cam_set_005ad5a0_0030B3C0(p->xC);
-        kz_cam_set_mode_00308E20(0);
+        kz_cam_next_00308E20(0);
         return 1;
     }
     return 0;
@@ -798,7 +798,7 @@ s32 kz_cam_task_orbit_to_actor_0030C980(u8 *a0) {
 
 f32 kz_wrap_angle_pi_0030D358(f32);
 
-void kz_cam_compute_three_points_path_0030CDD8(f32 *out, u8 *a1, u8 *a2, u8 *a3, f32 ang, f32 len0, f32 len1) {
+void kz_cam_compute_four_offset_points_0030CDD8(f32 *out, u8 *a1, u8 *a2, u8 *a3, f32 ang, f32 len0, f32 len1) {
     f32 dir[4];
     f32 m0[16];
     f32 m1[16];
@@ -857,7 +857,7 @@ void kz_cam_compute_three_points_path_0030CDD8(f32 *out, u8 *a1, u8 *a2, u8 *a3,
 s32 kz_cam_is_chr_targetable_00308B48(s32);
 f32 kz_vec_project_on_segment_0030D470(f32 *, f32 *, f32 *, f32 *);
 
-f32 kz_cam_find_occluding_chrs_0030D0F0(u8 *pos, s32 a1, s32 a2, u8 *from, u8 *to, s32 skip, s8 *arg6, s32 arg7) {
+f32 kz_cam_score_chr_visibility_0030D0F0(u8 *pos, s32 a1, s32 a2, u8 *from, u8 *to, s32 skip, s8 *arg6, s32 arg7) {
     f32 hit[4];
     f32 v[4];
     f32 p0[4];
@@ -877,7 +877,7 @@ f32 kz_cam_find_occluding_chrs_0030D0F0(u8 *pos, s32 a1, s32 a2, u8 *from, u8 *t
     margin = 5.0f;
     for (i = 0; i < n; i++) {
         id = list[i];
-        rad = ((f32 (*)(s32))btl_chr_get_size_11A318_001C7858)(id);
+        rad = ((f32 (*)(s32))btl_chr_get_scaled_width_001C7858)(id);
         if (id == skip) continue;
         if (kz_cam_id_in_list_0030BAC0(id, arg6, arg7) != 0) continue;
         if (kz_cam_is_chr_targetable_00308B48(id) == 0) continue;

@@ -10369,11 +10369,11 @@ end:
     return *(s32 *)(w + 0x334) + 0x40;
 }
 
-void md_draw_002D3758_default_002D3748(s32 a, s32 b, s32 c) {
+void md_draw_normal_uv_scale4000_002D3748(s32 a, s32 b, s32 c) {
     func_002D3758(a, b, c, 0x4000);
 }
 
-void md_draw_002D3758_wrapper_002D3750(void) {
+void md_draw_normal_uv_thunk_002D3750(void) {
     func_002D3758();
 }
 
@@ -10381,7 +10381,7 @@ extern u8 D_004055A0[];
 extern u8 D_00404B80[];
 extern s32 D_00577270[];
 
-void omd_project_screen_uv_002E28C0();
+void omd_calc_normal_uv_offset_002E28C0();
 /* The shared header declares func_002D3758 without a prototype, which cannot describe the float
  * argument: define it under an alias with the real symbol name. */
 void draw_002D3758(u8 *a, u8 *b, u8 *c, s32 d, f32 f) __asm__("func_002D3758");
@@ -10547,7 +10547,7 @@ void draw_002D3758(u8 *a, u8 *b, u8 *c, s32 d, f32 f) {
         a0 = a;
         g2 <<= 4;
         __asm__("" : : "r"(a0), "r"(g2));
-        ((void (*)(u8 *, u8 *, u8 *, s32, s32, s32, s32))omd_project_screen_uv_002E28C0)(a0, b, w, tt, fi, g1, g2);
+        ((void (*)(u8 *, u8 *, u8 *, s32, s32, s32, s32))omd_calc_normal_uv_offset_002E28C0)(a0, b, w, tt, fi, g1, g2);
     }
     *(f32 *)(w + 0x3A8) = (f32)(d / 16);
     src = *(s32 *)(w + 0x394);

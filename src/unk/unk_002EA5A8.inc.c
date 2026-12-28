@@ -83,11 +83,11 @@ void kydraw_flush_002EA878(void) {
     if (kydraw_close_packet_002EAAE0() != 0) kydraw_send_packet_002EABC8();
 }
 
-s32 get_D_005AA4D4_002EA8A0(void) {
+s32 kymem_get_heap_used_002EA8A0(void) {
     return D_005AA4D4;
 }
 
-s32 get_D_005AA4D0_002EA8B0(void) {
+s32 kymem_get_used_size_002EA8B0(void) {
     return D_005AA4D0;
 }
 
@@ -96,7 +96,7 @@ void kymem_init_002EA8C0(void) {
     *(s32 *)(D_005AA4C0 + 0x10) = 0;
 }
 
-void kymem_set_base_1F00000_002EA8F0(void) {
+void kymem_init_second_arena_002EA8F0(void) {
     u8 *p = D_005AA4C0;
     *(s32 *)(p + 0xC) = 0x1F00000;
     *(s32 *)(p + 0x1C) = 0;
@@ -185,7 +185,7 @@ u8 *kymem_alloc_marked_002EA9F8(s32 n) {
     return r;
 }
 
-void kydraw_kick_chain_1F00000_002EAA60(u32 x) {
+void kydraw_close_and_send_packet_002EAA60(u32 x) {
     u64 tag = (u64)(u32)(((s32)(x + 0xFE100000) >> 4) - 1 | 0x70000000) | ((u64)0x8000 << 48);
     u64 *d = (u64 *)0x1F00000;
     d[0] = tag;
@@ -370,8 +370,8 @@ void kypar_stop_all_002EADE0(void) {
 }
 
 void kypar_setup_002EAEB8(void) {
-    s32 a = gfx_get_addr_1B84000_if_flag2_0023A078();
-    kypar_init_002EAC88(a, get_buffer_addr_00404BC0_002BB048());
+    s32 a = particle_get_data_0023A078();
+    kypar_init_002EAC88(a, gs_get_work_buffer_at_90000_002BB048());
 }
 
 void kypar_shutdown_002EAEF0(void) {
@@ -522,7 +522,7 @@ void kypar_update_group_002EB370(s32 a);
 
 void kypar_update_and_report_002EB2D8(void) {
     kypar_update_group_002EB370(0);
-    if (sys_get_D37C9A4_0023A0B8()) {
+    if (dbg_get_display_flag_0023A0B8()) {
         s32 end = D_005568C8 - 0x20000;
         s32 used = end - D_005AC524;
 
@@ -594,7 +594,7 @@ void kydraw_model_default_002EB5A8(s32 a, s32 b) {
     u8 buf[0x40];
     s32 *p;
     kymath_matrix_rotz_at_002EF348(buf, a, b, 0);
-    p = oef_get_data_002BCFF8(gfx_get_addr_1B34000_if_flag1_0023A048(), 4, 0x3C);
+    p = oef_get_data_002BCFF8(gfx_get_plate_data_0023A048(), 4, 0x3C);
     kydraw_submit_model_blend_002EBA68(0, 0, buf, p, 0, 1, 0, 0, 0x48, 0);
 }
 
@@ -624,7 +624,7 @@ void kydraw_screen_copy_002EB680(s32 arg0) {
     sceGsSyncPath(0, 0);
 }
 
-void kydraw_submit_type34_002EB728(s32 a, s32 b, s32 c, s32 d, s32 e) {
+void kydraw_model_at_2d_002EB728(s32 a, s32 b, s32 c, s32 d, s32 e) {
     s32 buf[28];
     u8 s1[0x40];
     u8 s2[0x40];
@@ -1006,7 +1006,7 @@ void kydraw_gradient_frame_002EC4C0(Rect_002EC4C0 *r, s32 n) {
 }
 
 typedef struct { u32 x0; u32 x4; u8 *p8; } Spr_002EC848;
-void kydraw_call_00214B78_002EC848(s32 a, s32 b, s32 c, s32 d) {
+void kydraw_draw_common_icon_002EC848(s32 a, s32 b, s32 c, s32 d) {
     kydraw_flush_002EA878();
     ((Spr_002EC848 *)0x70000000)->p8 = (u8 *)draw_build_common_icon_00214B78((s32)((Spr_002EC848 *)0x70000000)->p8, a, (b + 4) * 0x455 / 1024, 0x2D, c);
     ((Spr_002EC848 *)0x70000000)->x4 = 0;
@@ -1137,7 +1137,7 @@ typedef struct { u8 p0[0x14]; s32 x14; u8 p1[0x268]; s32 x280; } SG_002ECEB0;
 void kydraw_model_2d_layered_002ECEB0(s32 a, s32 b, void *c, s32 n) {
     s32 *x;
     if ((u32)n >= 2) {
-        x = oef_get_data_002BCFF8(gfx_get_addr_1B34000_if_flag1_0023A048(), 4, n);
+        x = oef_get_data_002BCFF8(gfx_get_plate_data_0023A048(), 4, n);
     } else {
         if (n == 0) {
             if (((SG_002ECEB0 *)D_0046B3F0)->x280 != 0) ky_upload_card_images_002F6658(2);
@@ -1152,7 +1152,7 @@ void kydraw_model_2d_layered_002ECEB0(s32 a, s32 b, void *c, s32 n) {
         kydraw_set_gs_reg_002EBCC0(0x3B, 0x8000000080ULL);
         kydraw_flush_002EA878();
         sceGsSyncPath(0, 0);
-        kydraw_submit_type34_002EB728(a, b, (s32)c, (s32)x, 1);
+        kydraw_model_at_2d_002EB728(a, b, (s32)c, (s32)x, 1);
         sceGsSyncPath(0, 0);
         kydraw_begin_002EA838();
         kydraw_set_gs_reg_002EBCC0(0x4A, 0);
@@ -1160,14 +1160,14 @@ void kydraw_model_2d_layered_002ECEB0(s32 a, s32 b, void *c, s32 n) {
         kydraw_flush_002EA878();
         sceGsSyncPath(0, 0);
     } else {
-        kydraw_submit_type34_002EB728(a, b, (s32)c, (s32)x, 1);
+        kydraw_model_at_2d_002EB728(a, b, (s32)c, (s32)x, 1);
     }
 }
 
 void kydraw_model_3d_layered_002ED050(s32 a0, s32 a1, u8 *a2, s32 a3) {
     s32 *r;
     if ((u32)a3 >= 2) {
-        r = oef_get_data_002BCFF8(gfx_get_addr_1B34000_if_flag1_0023A048(), 4, a3);
+        r = oef_get_data_002BCFF8(gfx_get_plate_data_0023A048(), 4, a3);
     } else {
         if (a3 == 0) {
             u8 *p = D_0046B3F0;
@@ -1203,8 +1203,8 @@ void kydraw_model_3d_layered_002ED050(s32 a0, s32 a1, u8 *a2, s32 a3) {
 void kydraw_model_3d_two_layers_002ED208(s32 a, s32 b, s32 c, u32 d, s32 e, s32 f) {
     s32 *p;
     s32 *q;
-    if (d >= 2) { p = oef_get_data_002BCFF8(gfx_get_addr_1B34000_if_flag1_0023A048(), 4, d);
-    q = oef_get_data_002BCFF8(gfx_get_addr_1B34000_if_flag1_0023A048(), 4, d + 1);
+    if (d >= 2) { p = oef_get_data_002BCFF8(gfx_get_plate_data_0023A048(), 4, d);
+    q = oef_get_data_002BCFF8(gfx_get_plate_data_0023A048(), 4, d + 1);
     } else { u8 *g = D_0046B3F0;
     p = oef_get_data_002BCFF8(*(s32 *)(g + 0x14), 4, d);
     q = oef_get_data_002BCFF8(*(s32 *)(g + 0x14), 4, d + 1);
@@ -1859,7 +1859,7 @@ void kymath_matrix_rotz_at_002EF348(u8 *m, s32 x, s32 y, s32 ang) {
     sceVu0TransMatrix((s32)m, (s32)m, (s32)v);
 }
 
-s32 kywin_get_D_005AC76A_002EF420(void) {
+s32 kywin_get_input_active_002EF420(void) {
     return D_005AC76A;
 }
 
@@ -1890,15 +1890,15 @@ void kydraw_scrollbar_002EF430(s32 x, s32 y, s32 w, s32 total, s32 pos, s32 vis,
     }
 }
 
-void kywin_set_D_005AC768_002EF620(s32 arg0) {
+void kywin_set_cursor_move_hold_002EF620(s32 arg0) {
     D_005AC768 = arg0;
 }
 
-s32 kywin_get_D_005AC762_002EF630(void) {
+s32 kywin_get_input_locked_002EF630(void) {
     return D_005AC762;
 }
 
-void kywin_set_D_005AC762_002EF640(s32 arg0) {
+void kywin_set_input_locked_002EF640(s32 arg0) {
     D_005AC762 = arg0;
 }
 
@@ -2150,13 +2150,13 @@ s32 kywin_close_002EFC78(u8 *arg0) {
     return 0;
 }
 
-s32 kywin_set_state2_002EFCB0(u8 *arg0) {
+s32 kywin_start_move_up_002EFCB0(u8 *arg0) {
     *(s16 *)(arg0 + 0xC) = 0;
     arg0[6] = 2;
     return 0;
 }
 
-s32 kywin_set_state4_002EFCC8(u8 *arg0) {
+s32 kywin_start_move_down_002EFCC8(u8 *arg0) {
     *(s16 *)(arg0 + 0xC) = 0;
     arg0[6] = 4;
     return 0;
@@ -2407,20 +2407,20 @@ void kywin_draw_002F03E0(u8 *p) {
         kywin_draw_grid_window_002F11C8(p);
         break;
     case 3:
-        kywin_draw_box_type3_002F0FB8(p);
+        kywin_draw_box_002F0FB8(p);
         break;
     case 4:
-        kywin_draw_panels_type4_002F0E28(p);
+        kywin_draw_panels_002F0E28(p);
         break;
     case 5:
-        kywin_draw_items_type5_002F0D70(p);
+        kywin_draw_items_002F0D70(p);
         break;
     case 6:
     case 7:
-        kywin_draw_items_type6_002F0CB8(p);
+        kywin_draw_items_with_header_002F0CB8(p);
         break;
     }
-    if (sys_get_D37C9A4_0023A0B8() && *(s8 *)(p + 4) == 0) {
+    if (dbg_get_display_flag_0023A0B8() && *(s8 *)(p + 4) == 0) {
         kydraw_scroll_arrow_002EC8D0(*(s16 *)(p + 0x20), *(s16 *)(p + 0x22), *(s32 *)p, 1, 1);
     }
     s = *(s16 *)(p + 0x18);
@@ -2428,24 +2428,24 @@ void kywin_draw_002F03E0(u8 *p) {
     if (s == 2 && *(s8 *)(p + 4) != 0) return;
     if (p[4] == 0) {
         if (s == 2 && *(s16 *)(p + 0x5A) == 1) {
-            if (D_0046B674 & 1) ((s32 (*)(s32, s32, s32, s32))kydraw_call_00214B78_002EC848)(*(s16 *)(p + 0x54), *(s16 *)(p + 0x56), *(s32 *)(p + 0x5C), 0);
+            if (D_0046B674 & 1) ((s32 (*)(s32, s32, s32, s32))kydraw_draw_common_icon_002EC848)(*(s16 *)(p + 0x54), *(s16 *)(p + 0x56), *(s32 *)(p + 0x5C), 0);
         }
-        ((s32 (*)(s32, s32, s32, s32))kydraw_call_00214B78_002EC848)(*(s16 *)(p + 0x28), *(s16 *)(p + 0x2A), *(s32 *)p, 1);
+        ((s32 (*)(s32, s32, s32, s32))kydraw_draw_common_icon_002EC848)(*(s16 *)(p + 0x28), *(s16 *)(p + 0x2A), *(s32 *)p, 1);
     } else {
-        if (D_0046B674 & 1) ((s32 (*)(s32, s32, s32, s32))kydraw_call_00214B78_002EC848)(*(s16 *)(p + 0x28), *(s16 *)(p + 0x2A), *(s32 *)p, 0);
+        if (D_0046B674 & 1) ((s32 (*)(s32, s32, s32, s32))kydraw_draw_common_icon_002EC848)(*(s16 *)(p + 0x28), *(s16 *)(p + 0x2A), *(s32 *)p, 0);
     }
 }
 
-extern void kywin_draw_frame_type4_002F0978(u8 *);
-extern void kywin_draw_frame_type2_002F1318(u8 *);
-extern void kywin_draw_frame_type1_002F1148(u8 *);
+extern void kywin_draw_panels_frame_002F0978(u8 *);
+extern void kywin_draw_grid_frame_002F1318(u8 *);
+extern void kywin_draw_horizontal_list_frame_002F1148(u8 *);
 void kywin_draw_frame_models_002F0580(s32 p) {
     switch (*(s16 *)(p + 0x18)) {
-    case 0: kywin_draw_frame_type0_002F0A30((u8 *)p); break;
-    case 1: kywin_draw_frame_type1_002F1148((u8 *)p); break;
-    case 2: kywin_draw_frame_type2_002F1318((u8 *)p); break;
-    case 3: kywin_draw_frame_type3_002F10F0((u8 *)p); break;
-    case 4: kywin_draw_frame_type4_002F0978((u8 *)p); break;
+    case 0: kywin_draw_list_frame_002F0A30((u8 *)p); break;
+    case 1: kywin_draw_horizontal_list_frame_002F1148((u8 *)p); break;
+    case 2: kywin_draw_grid_frame_002F1318((u8 *)p); break;
+    case 3: kywin_draw_box_frame_002F10F0((u8 *)p); break;
+    case 4: kywin_draw_panels_frame_002F0978((u8 *)p); break;
     case 5: case 6: case 7: break;
     }
 }
@@ -2527,7 +2527,7 @@ typedef struct {
     s32 x154;
 } SG_002F0978;
 
-void kywin_draw_frame_type4_002F0978(u8 *p) {
+void kywin_draw_panels_frame_002F0978(u8 *p) {
     u8 buf[0x40];
     s32 i;
     for (i = 0; i < *(s16 *)(p + 0x1C); i++) {
@@ -2540,7 +2540,7 @@ void kywin_draw_frame_type4_002F0978(u8 *p) {
     }
 }
 
-void kywin_draw_frame_type0_002F0A30(u8 *a) {
+void kywin_draw_list_frame_002F0A30(u8 *a) {
     u8 buf[0x40];
     s32 i;
     if (*(s8 *)(a + 6) == 3) { SG_002F0A30 *g;
@@ -2582,7 +2582,7 @@ void kywin_draw_horizontal_list_002F0B50(u8 *p) {
     } };
 }
 
-void kywin_draw_items_type6_002F0CB8(u8 *a) {
+void kywin_draw_items_with_header_002F0CB8(u8 *a) {
     s16 buf[4];
     s32 i;
     void (*fn)(u8 *, s16 *, s32, s32);
@@ -2600,7 +2600,7 @@ void kywin_draw_items_type6_002F0CB8(u8 *a) {
     };
 }
 
-void kywin_draw_items_type5_002F0D70(u8 *p) {
+void kywin_draw_items_002F0D70(u8 *p) {
     s32 i;
     u16 buf[4];
     for (i = 0;
@@ -2625,7 +2625,7 @@ typedef struct {
     s32 x280;
 } SG_002F0E28;
 
-void kywin_draw_panels_type4_002F0E28(u8 *a) {
+void kywin_draw_panels_002F0E28(u8 *a) {
     u8 buf[0x40];
     s16 r[8];
     s32 t;
@@ -2656,7 +2656,7 @@ void kywin_draw_panels_type4_002F0E28(u8 *a) {
     };
 }
 
-void kywin_draw_box_type3_002F0FB8(u8 *a) {
+void kywin_draw_box_002F0FB8(u8 *a) {
     u8 buf[0x40];
     s16 r[8];
     s32 t;
@@ -2687,7 +2687,7 @@ void kywin_draw_box_type3_002F0FB8(u8 *a) {
     };
 }
 
-void kywin_draw_frame_type3_002F10F0(u8 *p) {
+void kywin_draw_box_frame_002F10F0(u8 *p) {
     u8 b[0x40];
     if (*(s16 *)(p + 0x12)) { u8 *g;
     kywin_make_panel_matrix_002F2C28(b, *(s32 *)(p + 0x2C));
@@ -2696,7 +2696,7 @@ void kywin_draw_frame_type3_002F10F0(u8 *p) {
     };
 }
 
-void kywin_draw_frame_type1_002F1148(u8 *o) {
+void kywin_draw_horizontal_list_frame_002F1148(u8 *o) {
     u8 m[0x40];
     u8 *p = *(u8 **)(o + 0x2C);
     kymath_translate_xy_m64_002EF190(m, *(s16 *)p + (s16)*(u16 *)(o + 0x24) / 2, *(s16 *)(p + 2) + (s16)*(u16 *)(p + 8) / 2);
@@ -2748,7 +2748,7 @@ void kywin_draw_grid_window_002F11C8(u8 *p) {
     }
 }
 
-void kywin_draw_frame_type2_002F1318(u8 *a) {
+void kywin_draw_grid_frame_002F1318(u8 *a) {
     u8 buf[0x40];
     s16 *p = *(s16 **)(a + 0x2C);
     kymath_cursor_matrix_dir16_002EF288(buf, p[0] + (s16)*(u16 *)(p + 3) / 2, p[1] + (s16)*(u16 *)(p + 4) / 2, *(s16 *)(a + 0xE));
@@ -3509,7 +3509,7 @@ s32 kywin_compare_priority_002F2BC8(u8 **a, u8 **b) {
     return q < p ? -1 : 0;
 }
 
-void kywin_set_field10_002F2C20(void *arg0, s32 arg1) {
+void kywin_set_plate_id_002F2C20(void *arg0, s32 arg1) {
     *(s16 *)((u8 *)arg0 + 0x10) = arg1;
 }
 

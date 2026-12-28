@@ -333,11 +333,11 @@ void chr_init_physics_settle_count_0010F8A8(u8 *p) {
 void stub_0010F900(void) {
 }
 
-void phys_set_global_004996D4_0010F908(s32 arg0) {
+void phys_set_wind_override_enabled_0010F908(s32 arg0) {
     D_004996D4 = arg0;
 }
 
-s32 phys_get_global_004996D4_0010F918(void) {
+s32 phys_get_wind_override_enabled_0010F918(void) {
     return D_004996D4;
 }
 
@@ -349,15 +349,15 @@ void phys_set_global_004996DC_0010F938(f32 arg0) {
     D_004996DC = arg0;
 }
 
-void phys_set_global_004996E0_0010F948(f32 arg0) {
+void phys_set_override_wind_strength_0010F948(f32 arg0) {
     D_004996E0 = arg0;
 }
 
-void phys_set_global_004996E4_0010F958(f32 arg0) {
+void phys_set_override_wind_yaw_0010F958(f32 arg0) {
     D_004996E4 = arg0;
 }
 
-void phys_set_global_004996E8_0010F968(f32 arg0) {
+void phys_set_override_wind_pitch_0010F968(f32 arg0) {
     D_004996E8 = arg0;
 }
 

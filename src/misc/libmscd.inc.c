@@ -1,5 +1,5 @@
 
-s32 mscd_select_by_region_a_00171A38(void) {
+s32 mscd_get_modulesize_file_index_by_region_00171A38(void) {
     s32 r;
     if (config_get_bit15_001CF6E8() != 0) goto one;
     switch (tk_sys_get_language_0031C688()) { case 2: r = region_const_16_0017A870();
@@ -23,7 +23,7 @@ s32 mscd_select_by_region_a_00171A38(void) {
     } return r;
 }
 
-s32 mscd_select_by_region_b_00171B18(void) {
+s32 mscd_get_sizetbl_file_index_00171B18(void) {
     s32 r;
     if (config_get_bit15_001CF6E8() != 0) goto one;
     switch (tk_sys_get_language_0031C688()) { case 2: r = region_const_15_0017A830();
@@ -47,7 +47,7 @@ s32 mscd_select_by_region_b_00171B18(void) {
     } return r;
 }
 
-s32 mscd_select_by_region_c_00171BF8(void) {
+s32 mscd_get_lang_env34_value_00171BF8(void) {
     s32 r;
     if (config_get_bit15_001CF6E8() != 0) goto one;
     switch (tk_sys_get_language_0031C688()) { case 2: r = region_const_279_0017A838();
@@ -71,7 +71,7 @@ s32 mscd_select_by_region_c_00171BF8(void) {
     } return r;
 }
 
-s32 mscd_select_by_region_d_00171CD8(void) {
+s32 mscd_get_cdrom_index_lsn_00171CD8(void) {
     s32 r;
     if (config_get_bit15_001CF6E8() != 0) goto one;
     switch (tk_sys_get_language_0031C688()) { case 2: r = region_const_280_0017A840();
@@ -95,7 +95,7 @@ s32 mscd_select_by_region_d_00171CD8(void) {
     } return r;
 }
 
-s32 mscd_select_by_region_e_00171DB8(void) {
+s32 mscd_get_fid_table_lsn_00171DB8(void) {
     s32 r;
     if (config_get_bit15_001CF6E8() != 0) goto one;
     switch (tk_sys_get_language_0031C688()) { case 2: r = region_const_344_0017A848();
@@ -119,7 +119,7 @@ s32 mscd_select_by_region_e_00171DB8(void) {
     } return r;
 }
 
-s32 mscd_select_by_region_f_00171E98(void) {
+s32 mscd_get_cdrom_index_size_00171E98(void) {
     s32 r;
     if (config_get_bit15_001CF6E8() != 0) goto one;
     switch (tk_sys_get_language_0031C688()) { case 2: r = region_const_x20000_0017A850();
@@ -143,7 +143,7 @@ s32 mscd_select_by_region_f_00171E98(void) {
     } return r;
 }
 
-s32 mscd_select_by_region_g_00171F78(void) {
+s32 mscd_get_lang_env40_value_00171F78(void) {
     s32 r;
     if (config_get_bit15_001CF6E8() != 0) goto one;
     switch (tk_sys_get_language_0031C688()) { case 2: r = region_const_50_0017A858();
@@ -167,7 +167,7 @@ s32 mscd_select_by_region_g_00171F78(void) {
     } return r;
 }
 
-s32 mscd_select_by_region_h_00172058(void) {
+s32 mscd_get_fid_table_size_00172058(void) {
     s32 r;
     if (config_get_bit15_001CF6E8() != 0) goto one;
     switch (tk_sys_get_language_0031C688()) { case 2: r = region_const_130_0017A860();
@@ -191,7 +191,7 @@ s32 mscd_select_by_region_h_00172058(void) {
     } return r;
 }
 
-s32 mscd_select_by_region_i_00172138(void) {
+s32 mscd_get_lang_env4c_value_00172138(void) {
     s32 r;
     if (config_get_bit15_001CF6E8() != 0) goto one;
     switch (tk_sys_get_language_0031C688()) { case 2: r = region_const_2_0017A868();
@@ -215,7 +215,7 @@ s32 mscd_select_by_region_i_00172138(void) {
     } return r;
 }
 
-void mscd_set_flag_0035f4fd_00172218(s32 arg0) {
+void mscd_set_disc_recheck_flag_00172218(s32 arg0) {
     D_0035F4FD = arg0;
 }
 
@@ -375,7 +375,7 @@ s32 mscd_get_cur_dir_file_lsn_00172708(s32 arg0) {
     return r;
 }
 
-void mscd_set_flag_0035f4fc_00172730(s32 arg0) {
+void mscd_set_disc_error_state_00172730(s32 arg0) {
     D_0035F4FC = arg0;
 }
 
@@ -401,7 +401,7 @@ s32 mscd_cd_read_start_00172740(s32 a0, s32 a1, s32 a2, void *a3) {
     } return r;
 }
 
-s32 mscd_call_021a6a8_if_flag_00172868(void) {
+s32 mscd_disc_error_empty_hook_00172868(void) {
     if (D_0035F4FC) return ((s32 (*)(void))return_zero_0021A6A8)();
 }
 
@@ -689,7 +689,7 @@ void mscd_process_read_request_00173008(u8 *s, E_00173008 *e, s32 c) {
             }
         }
         if (e->x33 != 0) {
-            if (((s8 *)tk_get_address_004AB7C0_001306A0())[0x10] != 0) {
+            if (((s8 *)tk_get_config_block_001306A0())[0x10] != 0) {
                 while (*(u8 *)&D_0035F50C != 0) task_sleep_00175C50(1);
                 D_00497498 = (u8 *)e;
                 D_0035F50C = 1;
@@ -1122,7 +1122,7 @@ void mscd_set_flag_0035f519_00174198(s32 arg0) {
     D_0035F519 = arg0;
 }
 
-void mscd_set_value_0035f51c_001741A8(s32 arg0) {
+void mscd_set_standby_on_init_flag_001741A8(s32 arg0) {
     D_0035F51C = arg0;
 }
 
@@ -1148,14 +1148,14 @@ void mscd_init_001741B8(s32 a0) {
     mscd_setup_env_vtable_00174E90(a0);
     q = D_005B7E28;
     *(s32 *)(q + 0x50) = 0;
-    *(s32 *)(q + 0x34) = mscd_select_by_region_c_00171BF8();
-    *(s32 *)(q + 0x38) = mscd_select_by_region_d_00171CD8();
-    *(s32 *)(q + 0x3C) = mscd_select_by_region_e_00171DB8();
-    *(s32 *)(q + 0x40) = mscd_select_by_region_g_00171F78();
-    *(s32 *)(q + 0x44) = mscd_select_by_region_f_00171E98();
-    *(s32 *)(q + 0x48) = mscd_select_by_region_h_00172058();
-    *(s32 *)(q + 0x4C) = mscd_select_by_region_i_00172138();
-    mscd_set_flag_0035f4f1_00174C80(0);
+    *(s32 *)(q + 0x34) = mscd_get_lang_env34_value_00171BF8();
+    *(s32 *)(q + 0x38) = mscd_get_cdrom_index_lsn_00171CD8();
+    *(s32 *)(q + 0x3C) = mscd_get_fid_table_lsn_00171DB8();
+    *(s32 *)(q + 0x40) = mscd_get_lang_env40_value_00171F78();
+    *(s32 *)(q + 0x44) = mscd_get_cdrom_index_size_00171E98();
+    *(s32 *)(q + 0x48) = mscd_get_fid_table_size_00172058();
+    *(s32 *)(q + 0x4C) = mscd_get_lang_env4c_value_00172138();
+    mscd_set_cdmode_spindle_00174C80(0);
     mem_set_next_alignment_00125AA8(0x40);
     *p30 = mem_alloc_named_00126F68(0x1800, 6, (s32)D_0047E3C0, 0x71A);
     hdd_file_table_init_00176548();
@@ -1261,8 +1261,8 @@ void mscd_init_001741B8(s32 a0) {
         D_0035F504 = 0;
         p = D_0035F4E0;
         if (p[0] == 0) {
-            sz = mscd_select_by_region_f_00171E98();
-            sec = mscd_select_by_region_d_00171CD8();
+            sz = mscd_get_cdrom_index_size_00171E98();
+            sec = mscd_get_cdrom_index_lsn_00171CD8();
         } else {
             sz = p[1];
             sec = p[0];
@@ -1284,8 +1284,8 @@ void mscd_init_001741B8(s32 a0) {
         printf(D_0047E928);
         p = D_0035F4E0;
         if (p[2] == 0) {
-            sz = mscd_select_by_region_h_00172058();
-            sec = mscd_select_by_region_e_00171DB8();
+            sz = mscd_get_fid_table_size_00172058();
+            sec = mscd_get_fid_table_lsn_00171DB8();
         } else {
             sz = p[3];
             sec = p[2];
@@ -1311,15 +1311,15 @@ void mscd_init_001741B8(s32 a0) {
         }
         mscd_set_directory_00173688(1);
         {
-            s32 a = mscd_select_by_region_b_00171B18();
-            printf(D_0047E948, a, mscd_select_by_region_b_00171B18());
+            s32 a = mscd_get_sizetbl_file_index_00171B18();
+            printf(D_0047E948, a, mscd_get_sizetbl_file_index_00171B18());
         }
-        sz = mscd_get_file_size_00172428(mscd_select_by_region_b_00171B18());
+        sz = mscd_get_file_size_00172428(mscd_get_sizetbl_file_index_00171B18());
         mem_set_next_alignment_00125AA8(0x40);
         n = sz + 0x7FF;
         printf(D_0047E960, sz);
         D_004B9948 = mem_alloc_named_00126F68(n & 0xFFFFF800, 6, (s32)D_0047E3C0, 0x800);
-        while (mscd_cd_read_start_00172740(mscd_get_file_lsn_001726A8(mscd_select_by_region_b_00171B18()), n, D_004B9948, D_0035F4F0) == 0) {
+        while (mscd_cd_read_start_00172740(mscd_get_file_lsn_001726A8(mscd_get_sizetbl_file_index_00171B18()), n, D_004B9948, D_0035F4F0) == 0) {
             do {
                 ffx_wait_vsync_00315440(0);
             } while (sceCdDiskReady(1) != 2);
@@ -1328,11 +1328,11 @@ void mscd_init_001741B8(s32 a0) {
             ffx_wait_vsync_00315440(0);
         }
         printf(D_0047E978);
-        sz = mscd_get_file_size_00172428(mscd_select_by_region_a_00171A38());
+        sz = mscd_get_file_size_00172428(mscd_get_modulesize_file_index_by_region_00171A38());
         mem_set_next_alignment_00125AA8(0x40);
         sz += 0x7FF;
         D_0049749C = mem_alloc_named_00126F68(sz & 0xFFFFF800, 6, (s32)D_0047E3C0, 0x812);
-        while (mscd_cd_read_start_00172740(mscd_get_file_lsn_001726A8(mscd_select_by_region_a_00171A38()), sz, D_0049749C, D_0035F4F0) == 0) {
+        while (mscd_cd_read_start_00172740(mscd_get_file_lsn_001726A8(mscd_get_modulesize_file_index_by_region_00171A38()), sz, D_0049749C, D_0035F4F0) == 0) {
             do {
                 ffx_wait_vsync_00315440(0);
             } while (sceCdDiskReady(1) != 2);
@@ -1385,7 +1385,7 @@ void mscd_cancel_request_00174C08(s32 id) {
     }
 }
 
-void mscd_set_flag_0035f4f1_00174C80(s32 a) {
+void mscd_set_cdmode_spindle_00174C80(s32 a) {
     switch (a) {
     case 0:
     default:
@@ -1507,7 +1507,7 @@ void mscd_setup_env_vtable_00174E90(s32 a0) {
     ((G_00174E90 *)D_005B7E28)->x64 = (void *)mscd_queue_init_001723B8;
     ((G_00174E90 *)D_005B7E28)->xC = (void *)mscd_setup_env_vtable_00174E90;
     ((G_00174E90 *)D_005B7E28)->x10 = (void *)mscd_set_directory_00173688;
-    ((G_00174E90 *)D_005B7E28)->x7C = (void *)mscd_set_flag_0035f4f1_00174C80;
+    ((G_00174E90 *)D_005B7E28)->x7C = (void *)mscd_set_cdmode_spindle_00174C80;
     ((G_00174E90 *)D_005B7E28)->x84 = (void *)mscd_set_cdmode_byte_00174CA8;
     ((G_00174E90 *)D_005B7E28)->x80 = (void *)mscd_get_request_state_00174028;
     ((G_00174E90 *)D_005B7E28)->x6C = (void *)mscd_get_dir_file_lsn_001726D8;
@@ -1572,7 +1572,7 @@ void debug_printf_dispatch_00175138(s32 fmt, s32 arg) {
             }
             if (*(s8 *)&D_0035F526 == r) func_00175EB4(buf);
         }
-    } else if (((s8 *)tk_get_address_004AB7C0_001306A0())[0xB] != 0) {
+    } else if (((s8 *)tk_get_config_block_001306A0())[0xB] != 0) {
         if (*(s8 *)&D_004BAE50 == 0) {
             func_00175EB4(buf);
         } else {

@@ -5,7 +5,7 @@ __asm__(".balign 8");
    turning it into a %gp_rel access. */
 extern volatile s32 D_0049B760_v __asm__(" D_0049B760") __attribute__((section(".sdata")));
 
-s32 vumatrix_get_value_0049B760_0012FA20(void) {
+s32 vumatrix_get_table_ptr_a_0012FA20(void) {
     return D_0049B760_v;
 }
 __asm__(".balign 16");
@@ -14,7 +14,7 @@ __asm__(".balign 16");
    the asm label keeps fix_cc_asm.py from turning it into a %gp_rel access. */
 extern volatile s32 D_0049B764_m __asm__(" D_0049B764") __attribute__((section(".sdata")));
 
-s32 vumatrix_get_value_0049B764_0012FA30(void) {
+s32 vumatrix_get_table_ptr_b_0012FA30(void) {
     return D_0049B764_m;
 }
 __asm__(".balign 16");
@@ -25,7 +25,7 @@ void vu0_set_quadword_0049B750_0012FA40(u8 *a) {
 }
 __asm__(".balign 8");
 
-u8 *vu0_skin_transform_a_0012FA58(u8 *out, u8 *data) {
+u8 *vu0_skin_gather_vertices_grouped_0012FA58(u8 *out, u8 *data) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $15, %%hi(D_0049B760)\n\t"
@@ -104,7 +104,7 @@ u8 *vu0_skin_transform_a_0012FA58(u8 *out, u8 *data) {
     return out;
 }
 
-u8 *vu0_skin_transform_b_0012FB5C(u8 *d, u8 *src, s32 n) {
+u8 *vu0_skin_gather_vertices_triples_0012FB5C(u8 *d, u8 *src, s32 n) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $8, (0x70003F00 >> 16)\n\t"
@@ -348,7 +348,7 @@ void vu0_transform_indexed_list_0012FE08(u8 *d, u8 *idx, s32 n, s32 stride) {
 void stub_0012FE60(void) {
 }
 
-void vu0_calc_node_matrices_a_0012FE68(s32 a, s32 b, void *m) {
+void vu0_skin_positions_packed_0012FE68(s32 a, s32 b, void *m) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lui $1, %%hi(D_0049B770)\n\t"
@@ -489,7 +489,7 @@ void vu0_calc_node_matrices_a_0012FE68(s32 a, s32 b, void *m) {
         : "$8", "$9", "$10", "$11", "$12", "$13", "$24", "memory");
 }
 
-void vu0_calc_node_matrices_b_00130054(s32 a, s32 b, void *m) {
+void vu0_skin_positions_weighted16_00130054(s32 a, s32 b, void *m) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "lqc2 $vf4, 0x0(%2)\n\t"
@@ -604,7 +604,7 @@ void vu0_calc_node_matrices_b_00130054(s32 a, s32 b, void *m) {
         : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$24", "memory");
 }
 
-void vu0_calc_node_matrices_c_001301E8(s32 a, s32 b, void *c) {
+void vu0_skin_normals_packed_001301E8(s32 a, s32 b, void *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         ".set noat\n\t"
@@ -755,7 +755,7 @@ void vu0_calc_node_matrices_c_001301E8(s32 a, s32 b, void *c) {
         : "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$15", "$24", "memory");
 }
 
-void vu0_calc_node_matrices_d_001303F0(s32 a, s32 b, void *c) {
+void vu0_skin_normals_weighted16_001303F0(s32 a, s32 b, void *c) {
     __asm__ volatile(
         ".set noreorder\n\t"
         ".set noat\n\t"
@@ -868,7 +868,7 @@ void vu0_calc_node_matrices_d_001303F0(s32 a, s32 b, void *c) {
         : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$24", "memory");
 }
 
-void vu0_calc_vector_lengths_00130578(s32 p, s32 n) {
+void vu0_normalize_vectors_00130578(s32 p, s32 n) {
     __asm__ volatile(
         ".set noreorder\n\t"
         "beqz %1, 2f\n\t"
@@ -898,11 +898,11 @@ void vu0_calc_vector_lengths_00130578(s32 p, s32 n) {
         : "memory");
 }
 
-void tk_save_value_0049B7A8_001305D0(void) {
+void tk_latch_language_001305D0(void) {
     D_0049B7A8 = tk_sys_get_language_0031C688();
 }
 
-s32 tk_get_value_0049B7A8_001305F8(void) {
+s32 tk_get_latched_language_001305F8(void) {
     return D_0049B7A8;
 }
 
@@ -914,7 +914,7 @@ s32 tk_get_byte_0049B7A7_00130618(void) {
     return D_0049B7A7;
 }
 
-void *tk_get_address_004AB800_00130628(void) {
+void *tk_get_vibration_data_00130628(void) {
     return &D_004AB800;
 }
 
@@ -922,7 +922,7 @@ void tk_set_byte_004761C6_00130638(s32 arg0) {
     D_004761C6 = arg0;
 }
 
-void tk_call_31C738_00130648(void) {
+void tk_get_sys_flag_004761c9_00130648(void) {
     tk_sys_get_flag_004761c9_0031C738();
 }
 
@@ -946,16 +946,16 @@ s32 tk_get_byte_004761C8_00130690(void) {
     return D_004761C8;
 }
 
-void *tk_get_address_004AB7C0_001306A0(void) {
+void *tk_get_config_block_001306A0(void) {
     return &D_004AB7C0;
 }
 
-void tk_forward_event_id_001306B0(s32 arg0) {
+void tk_give_important_item_001306B0(s32 arg0) {
     save_give_important_item_001DFF58(arg0);
     if ((u32)(arg0 - 0x700A) < 0x1A) meswin_set_font_flag_mask_002171C0(arg0 - 0x700A);
 }
 
-void tk_call_1DFFB0_001306F0(void) {
+void tk_remove_important_item_001306F0(void) {
     save_remove_important_item_001DFFB0();
 }
 
@@ -998,19 +998,19 @@ void tk_work_pop_maps_001307B0(u8 *p) {
     *(s16 *)(p + 0xA) = *(u16 *)(p + 0xCA);
 }
 
-void *tk_get_address_0049B7C0_001307F0(void) {
+void *tk_get_battle_music_file_buffer_001307F0(void) {
     return &D_0049B7C0;
 }
 
-s32 tk_get_value_004AF800_00130800(void) {
+s32 tk_get_battle_music_file_size_00130800(void) {
     return D_004AF800;
 }
 
-void tk_set_byte_0049B7A6_00130810(s32 arg0) {
+void tk_set_frame_sync_flag_00130810(s32 arg0) {
     D_0049B7A6 = arg0;
 }
 
-s32 tk_get_byte_0049B7A6_00130820(void) {
+s32 tk_get_frame_sync_flag_00130820(void) {
     return D_0049B7A6;
 }
 
@@ -1080,7 +1080,7 @@ void *tk_get_work_00130A40(void) {
     return r;
 }
 
-void tk_set_value_0049B788_00130A60(s32 arg0) {
+void tk_set_scene_change_delay_00130A60(s32 arg0) {
     D_0049B788 = arg0;
 }
 
@@ -1089,7 +1089,7 @@ void tk_set_pair_0049B790_00130A70(s32 arg0, s32 arg1) {
     D_0049B794 = arg1;
 }
 
-void tk_set_pair_0049B798_00130A88(s32 arg0, s32 arg1) {
+void tk_set_start_scene_00130A88(s32 arg0, s32 arg1) {
     D_0049B798 = arg0;
     D_0049B79C = arg1;
 }
@@ -1102,11 +1102,11 @@ s32 tk_get_value_0049B794_00130AB0(void) {
     return D_0049B794;
 }
 
-s32 tk_get_value_0049B798_00130AC0(void) {
+s32 tk_get_start_scene_id_00130AC0(void) {
     return D_0049B798;
 }
 
-s32 tk_get_value_0049B79C_00130AD0(void) {
+s32 tk_get_start_scene_entry_00130AD0(void) {
     return D_0049B79C;
 }
 
@@ -1126,8 +1126,8 @@ void tk_parse_startmap_00130AE0(u8 *p) {
 
     name[0] = 0;
     printf(D_0047B470);
-    if (sys_get_value_00351480_00100150()) {
-        printf(D_0047B490, sys_get_value_00351480_00100150());
+    if (sys_get_program_arg1_00100150()) {
+        printf(D_0047B490, sys_get_program_arg1_00100150());
         for (;;) {
             c = *p++;
             if (c == 9 || c == ' ' || c == 13 || c == 10 || c == 26 || c == 0) {
@@ -1149,8 +1149,8 @@ void tk_parse_startmap_00130AE0(u8 *p) {
                 w = word;
                 word[0] = 0;
                 if (c == 13 || c == 10 || c == 26 || c == 0) {
-                    if (active && strcmp((s32)name, sys_get_value_00351480_00100150()) == 0 && id >= 0) {
-                        tk_set_pair_0049B798_00130A88(id, val);
+                    if (active && strcmp((s32)name, sys_get_program_arg1_00100150()) == 0 && id >= 0) {
+                        tk_set_start_scene_00130A88(id, val);
                     }
                     active = 1;
                     val = 0;
@@ -1207,15 +1207,15 @@ void tk_work_set_map_00130DA8(s32 a, s32 b) {
     p[0x2A] = 0;
 }
 
-s32 tk_work_get_byte_2_00130E10(void) {
+s32 tk_work_get_prev_scene_id_00130E10(void) {
     return *(u16 *)((u8 *)tk_get_work_00130A40() + 0x2);
 }
 
-s32 tk_work_get_field_6_00130E30(void) {
+s32 tk_work_get_prev_map_id_00130E30(void) {
     return *(u16 *)((u8 *)tk_get_work_00130A40() + 0x6);
 }
 
-s32 tk_work_get_field_A_00130E50(void) {
+s32 tk_work_get_prev_map_sub_id_00130E50(void) {
     return *(u16 *)((u8 *)tk_get_work_00130A40() + 0xA);
 }
 
@@ -1223,15 +1223,15 @@ s32 tk_work_get_byte_D_00130E70(void) {
     return *((u8 *)tk_get_work_00130A40() + 0xD);
 }
 
-s32 tk_work_get_field_0_00130E90(void) {
+s32 tk_work_get_scene_id_00130E90(void) {
     return *(u16 *)((u8 *)tk_get_work_00130A40() + 0x0);
 }
 
-s32 tk_work_get_field_4_00130EB0(void) {
+s32 tk_work_get_map_id_00130EB0(void) {
     return *(u16 *)((u8 *)tk_get_work_00130A40() + 0x4);
 }
 
-s32 tk_work_get_field_8_00130ED0(void) {
+s32 tk_work_get_map_sub_id_00130ED0(void) {
     return *(u16 *)((u8 *)tk_get_work_00130A40() + 0x8);
 }
 
@@ -1297,7 +1297,7 @@ void tk_init_scene_001310B0(s32 a) {
     D_0049B7A0 = save_get_value_373ef4_001D08B0();
 }
 
-void tk_call_15DD50_set_flag_00131138(void) {
+void tk_set_scene_flag_0049B780_00131138(void) {
     stub_0015DD50();
     D_0049B780 = 1;
 }
@@ -1318,19 +1318,19 @@ void tk_scene_frame_update_00131168(void) {
     }
     atel_frame_update_0015DC90();
     D_0049B780 = 0;
-    tk_call_15DD50_set_flag_00131138();
+    tk_set_scene_flag_0049B780_00131138();
     ((void (*)(s32))stub_001480D8)(1);
     if (tk_sys_is_host_available_0031C5E8()) {
-        if (ffx_get_flag_005b2c68_00315218()) {
+        if (ffx_get_scene_vsync_flag_00315218()) {
             func_206B6D0();
-            ffx_clear_flag_005b2c68_003151F8();
+            ffx_clear_scene_vsync_flag_003151F8();
         }
     }
     tk_snd_frame_update_if_pending_00317C00();
 }
 
 void tk_flip_display_zero_00131200(void) {
-    tk_call_31D4C8_001312E0(0, 0);
+    tk_gs_sync_path_001312E0(0, 0);
 }
 
 void tk_vsync_wait_setup_00131210(s32 a) {
@@ -1348,7 +1348,7 @@ extern s32 func_2077300();
 void atel_call_20741F0_0015DE50(void);
 
 
-void tk_movie_frame_sync_00131260(a, b)
+void tk_scene_frame_flip_00131260(a, b)
 s32 a;
 s32 b;
 {
@@ -1356,19 +1356,19 @@ s32 b;
     ((s32 (*)(s32, s32))atel_call_20741F0_0015DE50)(a, b);
     r = ((s32 (*)(s32, s32, s32))func_2077300)(0, 0, 0);
     
-    if (((s32 (*)(void))tk_get_byte_0049B7A6_00130820)()) {
+    if (((s32 (*)(void))tk_get_frame_sync_flag_00130820)()) {
         ((void (*)(s32))tk_vsync_wait_setup_00131210)(r);
-        ((void (*)(s32, s32))tk_call_31D4C8_001312E0)(0, 0);
+        ((void (*)(s32, s32))tk_gs_sync_path_001312E0)(0, 0);
     }
-    ((void (*)(s32))tk_set_byte_0049B7A6_00130810)(0);
+    ((void (*)(s32))tk_set_frame_sync_flag_00130810)(0);
 }
 
-void tk_scene_call_15DD58_001312C0(void) {
+void tk_scene_draw_frame_001312C0(void) {
     atel_frame_draw_0015DD58();
     tk_snd_frame_update_if_pending_00317C00();
 }
 
-s32 tk_call_31D4C8_001312E0(s32 arg0, s32 arg1) {
+s32 tk_gs_sync_path_001312E0(s32 arg0, s32 arg1) {
     s32 r = sceGsSyncPath(arg0, arg1 & 0xFFFF);
     return r;
 }
@@ -1379,28 +1379,28 @@ void func_2073EB8(s32);
 void func_2077698(void);
 s32 func_2075F08(void);
 void tk_vsync_wait_setup_00131210(s32);
-void tk_movie_frame_sync_00131260();
+void tk_scene_frame_flip_00131260();
 
 void tk_scene_end_frame_00131300(void) {
     if (tk_sys_is_host_available_0031C5E8()) {
-        if (ffx_get_flag_005b2c68_00315218()) {
+        if (ffx_get_scene_vsync_flag_00315218()) {
             func_206B6D0();
-            ffx_clear_flag_005b2c68_003151F8();
+            ffx_clear_scene_vsync_flag_003151F8();
         }
         func_2077590(0);
         func_2073EB8(0);
         func_2077590(1);
         func_2073EB8(1);
         func_2077698();
-        if (tk_get_byte_0049B7A6_00130820()) {
+        if (tk_get_frame_sync_flag_00130820()) {
             tk_vsync_wait_setup_00131210(func_2075F08());
-            tk_call_31D4C8_001312E0(0, 0);
+            tk_gs_sync_path_001312E0(0, 0);
         }
-        tk_movie_frame_sync_00131260();
+        tk_scene_frame_flip_00131260();
     }
 }
 
-void tk_call_15DD78_001313A0(void) {
+void tk_update_letterbox_flag_001313A0(void) {
     atel_update_letterbox_flag_0015DD78();
 }
 
@@ -1417,12 +1417,12 @@ void tk_reset_scene_001313B8(void) {
     D_0049B780 = 1;
 }
 
-void tk_call_315150_001313F0(void) {
+void tk_init_pad_ports_001313F0(void) {
     ffx_pad_init_all_ports_00315150();
 }
 
 void tk_reset_all_001313F8(void) {
-    tk_call_315150_001313F0();
+    tk_init_pad_ports_001313F0();
     tk_reset_scene_001313B8();
 }
 
@@ -1433,7 +1433,7 @@ extern void ffx_threads_shutdown_00313918(void);
 extern void ffx_pad_close_port_00314EF8(s32 a, s32 b);
 
 void tk_shutdown_for_exit_00131418(void) {
-    atel_call_15DE58_00153348();
+    atel_release_resources_thunk_00153348();
     stub_0031B848();
     ffx_pad_close_port_00314EF8(-1, 0);
     ffx_threads_shutdown_00313918();
@@ -1552,7 +1552,7 @@ void stub_001318C0(void) {
 }
 
 void tk_boot_log_set_enabled_001318C8(s32 arg0) {
-    ((u8 *)tk_get_address_004AB7C0_001306A0())[0xC] = arg0;
+    ((u8 *)tk_get_config_block_001306A0())[0xC] = arg0;
 }
 
 void tk_boot_log_reset_line_001318F0(void) {
@@ -1569,7 +1569,7 @@ void tk_boot_log_print_00131938(u8 *s) {
     u8 buf[0x20];
     u8 out[0x100];
     s32 i;
-    if (!*(s8 *)((u8 *)tk_get_address_004AB7C0_001306A0() + 0xC)) return;
+    if (!*(s8 *)((u8 *)tk_get_config_block_001306A0() + 0xC)) return;
     sceGsSyncPath(0, 0);
     strncpy(buf, (s32)s, 0x17);
     for (i = strlen((s32)s); i < 0x17; i++) buf[i] = ' ';
@@ -1596,7 +1596,7 @@ void tk_init_work_00131A68(void) {
     D_00359A90 = 0;
     tk_set_byte_0049B7A7_00130608(0);
     tk_set_work_byte_2B_00130880(0);
-    tk_set_byte_0049B7A6_00130810(0);
+    tk_set_frame_sync_flag_00130810(0);
     p = tk_get_work_00130A40();
     p[4] = (p[4] | 0x2000000) & ~0x4000000;
 }
@@ -1608,13 +1608,13 @@ void tk_init_disc_callback_00131AF8(void) {
     printf(D_0047B6D0, t.b);
     printf(D_0047B6E0, t.c);
     mscd_search_data_files_001757A8(&t);
-    } } mscd_set_value_0035f51c_001741A8(0);
+    } } mscd_set_standby_on_init_flag_001741A8(0);
     printf(D_0047B6F0);
     filesystem_mode_init_0016B4C0(0);
     printf(D_0047B708);
     printf(D_0047B728);
     tk_set_pair_0049B790_00130A70(0x17, 0);
-    tk_set_pair_0049B798_00130A88(0x17, 0);
+    tk_set_start_scene_00130A88(0x17, 0);
     D_00359A94 = 0;
     if (tk_sys_is_host_available_0031C5E8()) { printf(D_0047B748);
     tk_load_startmap_file_00130CD8();
@@ -1632,7 +1632,7 @@ void TkInitReadSoundShoutFile(void) {
     printf(D_0047B790, y, x);
     tk_snd_standby_shout_stream_00319280(y, x);
     tk_boot_log_print_00131938(D_0047B7A8);
-    tk_snd_call_253498_status_0031A7D0(1);
+    tk_snd_check_transfer_busy_0031A7D0(1);
     if (y) tk_free_001309A0(y);
     printf(D_0047B7B0);
     tk_boot_log_print_00131938(D_0047B7D8);
@@ -1646,7 +1646,7 @@ void TkInitReadSoundBattleMusicFile(void) {
     printf(D_0047B818, 0xE, v);
     if (v > 0x7FFF) printf(D_0047B848);
     tk_boot_log_print_00131938(D_0047B8A8);
-    tk_file_read_into_00131628(0x26, 0xE, tk_get_address_0049B7C0_001307F0());
+    tk_file_read_into_00131628(0x26, 0xE, tk_get_battle_music_file_buffer_001307F0());
     D_004AF800 = v;
     printf(D_0047B8B8);
 }
@@ -1659,7 +1659,7 @@ void tk_init_sound_save_block_00131D68(void) {
     tk_boot_log_print_00131938(D_0047B8F0);
     snd_cmd_28_send_00254258((u8 *)h);
     tk_boot_log_print_00131938(D_0047B900);
-    tk_snd_call_253498_status_0031A7D0(1);
+    tk_snd_check_transfer_busy_0031A7D0(1);
     snd_sync_commands_002534E0(1);
     tk_boot_log_print_00131938(D_0047B910);
     tk_free_001309A0(h);
@@ -1959,8 +1959,8 @@ void tk_init_00132490(void) {
     printf(D_0047BC58);
     ((void (*)(void))tk_mc_init_0031B770)();
     ffx_wait_vsync_00315440(2);
-    memset_lib((s32)tk_get_address_004AB7C0_001306A0(), 0, 0x40);
-    d = tk_get_address_004AB7C0_001306A0();
+    memset_lib((s32)tk_get_config_block_001306A0(), 0, 0x40);
+    d = tk_get_config_block_001306A0();
     d[0xE] = D_00473A58;
     d[0xF] = 1;
     d[0x10] = 1;
@@ -1973,10 +1973,10 @@ void tk_init_00132490(void) {
     d[0x14] |= 0xA;
     if (!tk_get_byte_004761C6_00130650()) {
         printf(D_0047BC70);
-        tk_mc_read_file_0031BDC0(D_0047BC88, (s32)tk_get_address_004AB7C0_001306A0(), 0x40);
+        tk_mc_read_file_0031BDC0(D_0047BC88, (s32)tk_get_config_block_001306A0(), 0x40);
         printf(D_0047BC98);
     }
-    p = tk_get_address_004AB7C0_001306A0();
+    p = tk_get_config_block_001306A0();
     debug_printf_enable_00175380(((s8 *)p)[8]);
     printf(D_0047BCB0);
     printf(D_0047BCE8, ((s8 *)p)[8]);
@@ -1994,7 +1994,7 @@ void tk_init_00132490(void) {
     tk_init_disc_callback_00131AF8();
     mscd_register_handler_00172330();
     m = mscd_get_env_00172340();
-    t = tk_get_address_004AB7C0_001306A0();
+    t = tk_get_config_block_001306A0();
     (*(void (**)(s32))(m + 0x7C))(((s8 *)t)[0xA]);
     (*(void (**)(s32))(m + 0x84))(((s8 *)t)[0xF]);
     tk_boot_log_print_00131938(D_0047BE08);
@@ -2026,10 +2026,10 @@ void tk_init_00132490(void) {
     }
     switch (tk_sys_get_video_mode_0031C720()) {
     case 0:
-        tk_snd_call_255c60_00317988(0);
+        tk_snd_set_video_mode_00317988(0);
         break;
     case 1:
-        tk_snd_call_255c60_00317988(1);
+        tk_snd_set_video_mode_00317988(1);
         break;
     }
     fmt = D_0047BF70;
@@ -2044,7 +2044,7 @@ void tk_init_00132490(void) {
     tk_boot_log_print_00131938(D_0047BF58);
     tk_boot_log_print_00131938(D_0047BF60);
     ((void (*)(void))stub_002356F8)();
-    ((void (*)(void))tk_save_value_0049B7A8_001305D0)();
+    ((void (*)(void))tk_latch_language_001305D0)();
     printf(fmt, tk_sys_get_video_mode_0031C720());
     tk_boot_log_print_00131938(D_0047BF88);
 }
@@ -2053,20 +2053,20 @@ void *tk_get_build_date_00132908(void) {
     return &D_0047BF98;
 }
 
-s32 math_call_14A470_00132918(s32 arg0, s32 arg1, s32 arg2) {
+s32 atel_op_pop_int_00132918(s32 arg0, s32 arg1, s32 arg2) {
     s32 r = atel_pop_int_0014A470(arg0, arg2);
     return r;
 }
 
-s32 math_call_14A470_shift15_00132938(s32 arg0, s32 arg1, s32 arg2) {
+s32 atel_op_int_to_fixed15_00132938(s32 arg0, s32 arg1, s32 arg2) {
     return atel_pop_int_0014A470(arg0, arg2) << 15;
 }
 
-s32 math_call_14A538_scale32768_00132958(s32 a, s32 b, s32 c) {
+s32 atel_op_float_to_fixed15_00132958(s32 a, s32 b, s32 c) {
     return atel_pop_float_0014A538(a, c) * 32768.0f;
 }
 
-f32 math_call_14A538_315CD8_00132988(s32 arg0, s32 arg1, s32 arg2) {
+f32 atel_op_radians_to_angle15_00132988(s32 arg0, s32 arg1, s32 arg2) {
     f32 r = ((f32 (*)(f32))math_radians_to_angle15_00315CD8)(atel_pop_float_0014A538(arg0, arg2));
     return r;
 }

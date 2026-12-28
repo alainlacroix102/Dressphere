@@ -3,7 +3,7 @@ s32 tk_snd_get_sort_flag_0031AC40(void) {
     return D_005B4AE2;
 }
 
-void tk_dbg_call_253618_0031AC50(void) {
+void tk_dbg_get_snd_status_D54F080_0031AC50(void) {
     ((void (*)(void))snd_get_status_D54F080_00253618)();
 }
 
@@ -11,7 +11,7 @@ s32 tk_dbg_get_table_005b4998_0031AC70(s32 i) {
     return ((s32 *)D_005B4998)[i];
 }
 
-s32 tk_dbg_latch_new_bits_253628_0031AC88(void) {
+s32 tk_dbg_latch_new_snd_status_words_0031AC88(void) {
     s32 i;
     s32 m = snd_get_status_D54F084_00253628();
     for (i = 0; i < 16; i++) { s32 bit = 1 << i;
@@ -20,33 +20,33 @@ s32 tk_dbg_latch_new_bits_253628_0031AC88(void) {
     return m;
 }
 
-void tk_dbg_call_2537e8_0031AD20(s32 arg0, s32 arg1) {
+void tk_dbg_send_snd_cmd_0a_0031AD20(s32 arg0, s32 arg1) {
     snd_cmd_0A_002537E8(arg0, arg1);
 }
 
-void tk_dbg_call_253650_0031AD28(void) {
+void tk_dbg_get_snd_busy_flags_0031AD28(void) {
     ((void (*)(void))snd_get_busy_flags_D54F074_00253650)();
 }
 
-void tk_dbg_call_253660_0031AD48(void) {
+void tk_dbg_get_snd_status_D54F078_0031AD48(void) {
     ((void (*)(void))snd_get_D54F078_00253660)();
 }
 
-s32 tk_dbg_is_253660_negative_0031AD68(void) {
+s32 tk_dbg_is_snd_status_D54F078_negative_0031AD68(void) {
     if (snd_get_D54F078_00253660() < 0) return 1;
     return 0;
 }
 
-void tk_dbg_call_253670_0031AD88(void) {
+void tk_dbg_send_snd_cmd_00_0031AD88(void) {
     snd_cmd_00_00253670();
 }
 
 void tk_dbg_reverb_on_0031AD90(void) {
-    snd_cmd_0E_00253908(1);
+    snd_cmd_set_voice_reverb_00253908(1);
 }
 
 void tk_dbg_reverb_off_0031AD98(void) {
-    snd_cmd_0E_00253908(0);
+    snd_cmd_set_voice_reverb_00253908(0);
 }
 
 void tk_dbg_set_params_2538e0_0031ADA0(s32 a, s32 b, s32 c) {
@@ -62,7 +62,7 @@ void stub_0031ADC0(void *a, void *b, void *c) {
     *(s32 *)c = D_005B4B38;
 }
 
-void tk_dbg_set_params_253810_0031ADE8(s32 a, s32 b, s32 c, s32 d, s32 e) {
+void tk_dbg_set_snd_cmd_0b_params_0031ADE8(s32 a, s32 b, s32 c, s32 d, s32 e) {
     D_005B4B3C = a;
     D_005B4B40 = b;
     D_005B4B44 = c;

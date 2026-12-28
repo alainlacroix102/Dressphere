@@ -2468,13 +2468,13 @@ s32 ppp_trail_build_packet_00273F60(S_002752A8 *a) {
             : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "memory");
     }
 
-    void ppp_trail_draw_helper_a_00273EE0(void) {
+    void ppp_trail_load_point_vf11_00273EE0(void) {
         __asm__ volatile("lqc2 $vf11, 0x0(%0)" : : "r"(L.w->x4));
         *(W_00273F60 **)&L.w->x4 = (W_00273F60 *)(L.w->x4 + L.w->x14); /* aliases L.w in the original */
         L.w->x1C--;
     }
 
-    void ppp_trail_draw_helper_b_00273F20(void) {
+    void ppp_trail_load_point_vf12_00273F20(void) {
         __asm__ volatile("lqc2 $vf12, 0x0(%0)" : : "r"(L.w->x4));
         *(W_00273F60 **)&L.w->x4 = (W_00273F60 *)(L.w->x4 + L.w->x14); /* aliases L.w in the original */
         L.w->x1C--;
@@ -2583,13 +2583,13 @@ s32 ppp_trail_build_packet_00273F60(S_002752A8 *a) {
     if (w->x28 != 0) {
         w->x1C = w->x28;
         w->x4 = w->x30;
-        ppp_trail_draw_helper_a_00273EE0();
+        ppp_trail_load_point_vf11_00273EE0();
         if (L.w->x1C == 0) {
             L.w->x4 = L.w->x34;
             L.w->x1C = L.w->x2C;
             goto s2;
         }
-        ppp_trail_draw_helper_b_00273F20();
+        ppp_trail_load_point_vf12_00273F20();
         if (L.w->x1C == 0) {
             L.w->x4 = L.w->x34;
             L.w->x1C = L.w->x2C;
@@ -2608,9 +2608,9 @@ s32 ppp_trail_build_packet_00273F60(S_002752A8 *a) {
     } else {
         w->x4 = w->x34;
         w->x1C = w->x2C;
-        ppp_trail_draw_helper_a_00273EE0();
+        ppp_trail_load_point_vf11_00273EE0();
     s2:
-        ppp_trail_draw_helper_b_00273F20();
+        ppp_trail_load_point_vf12_00273F20();
     s3:
         ppp_trail_draw_first_quad_00273348();
     s4:
@@ -3503,7 +3503,7 @@ sceVu0MulMatrix(m, D_005566A0, q = a + 0x10);
 
 typedef struct { u64 x0 : 11; u64 p0 : 5; u64 x1 : 11; u64 p1 : 5; u64 y0 : 11; u64 p2 : 5; u64 y1 : 11; u64 p3 : 5; } Sc_00275FC0;
 
-void ppp_quad_setup_gs_state_00275FC0(void *a0) {
+void ppp_quad_load_vu0_state_00275FC0(void *a0) {
     u8 *a = a0;
     u64 t;
     u64 *p = (u64 *)op_spr_alloc(0x90);
@@ -4440,7 +4440,7 @@ void ppp_vertex_emit_spawn_pos_dir_vel_00277CF0(u8 *a, u8 *b, s16 *c, u8 **out) 
 typedef struct { s16 x, y, z; } S277E38Vtx;
 typedef struct { s16 bank; s16 count; u16 *list; } S277E38Set;
 
-void ppp_vertex_emit_twice_calc_00277E38(u8 *a, u8 *b, u8 *c) {
+void ppp_vertex_emit_pos_dir_vel_calc_00277E38(u8 *a, u8 *b, u8 *c) {
     f32 v[4];
     u16 *p;
     s32 flag;

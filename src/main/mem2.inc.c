@@ -17,12 +17,12 @@ void mem_free_tmp_001271E0(s32 arg0) {
     mem_free_00127188(arg0, 5);
 }
 
-s32 mem_realloc_high_001271E8(s32 arg0, s32 arg1) {
+s32 mem_realloc_heap1_001271E8(s32 arg0, s32 arg1) {
     s32 r = mem_realloc_core_00125EF0(1, 5, arg0, arg1);
     return r;
 }
 
-s32 mem_realloc_low_00127210(s32 arg0, s32 arg1) {
+s32 mem_realloc_heap0_00127210(s32 arg0, s32 arg1) {
     s32 r = mem_realloc_core_00125EF0(0, 5, arg0, arg1);
     return r;
 }

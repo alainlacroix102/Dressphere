@@ -38,7 +38,7 @@ void rcdt_link_reference_stub_001AC990(void) {
     bbox_init_empty_0019E8C8((s32)c);
     rcbg_psim_init_001A72F8(0);
     scrfx_update_001AF3A8(e);
-    scrfx_mirror_table_setup_001B1CB8(0, 0, 0, 0);
+    scrfx_target_table_setup_001B1CB8(0, 0, 0, 0);
 }
 
 void stub_rcdt_chunk_001ACA38(void) {

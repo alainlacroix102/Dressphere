@@ -70,7 +70,7 @@ extern s32 D_003670A0;
 extern u8 D_00518650[];
 extern f32 D_00518640;
 extern f32 D_0036A6F8;
-s32 cam_eval_advanced_move_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h);
+s32 cam_eval_target_framing_move_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h);
 void cam_eval_spline_static_001B6CE0(s32, s32, u8 *, u8 *, u8 *);
 s32 cam_apply_mesh_clip_001B84E8(s32 unused, u8 *a, u8 *c);
 void cam_eval_shake_001BB110(E_001BB110 *, f32 *, f32);
@@ -103,7 +103,7 @@ void cam_system_update_001B5010(void) {
     stride = 0x750;
     flag = 1;
     if (btl_is_active_001BE388()) {
-        if (sys_get_frame_step_count_0011D4C8() > 0) btl_call_30ADE0_00203CD0();
+        if (sys_get_frame_step_count_0011D4C8() > 0) btl_update_camera_00203CD0();
     }
     for (i = 0; i < 3; i++) D_00367600[i * 0x1050 + 0xF09] = 1;
     for (i = 0; i < 3; i++) {
@@ -143,10 +143,10 @@ void cam_system_update_001B5010(void) {
                     cam_eval_orbit_point_001B73E8(r, q);
                     break;
                 case 5:
-                    cam_eval_orbit_a_001B7648(r, q);
+                    cam_eval_orbit_set_distance_001B7648(r, q);
                     break;
                 case 6:
-                    cam_eval_orbit_b_001B7718(r, q);
+                    cam_eval_orbit_inset_distance_001B7718(r, q);
                     break;
                 case 9:
                     cam_eval_path_yaw_001B8070(r, q);
@@ -159,22 +159,22 @@ void cam_system_update_001B5010(void) {
                     cam_apply_actor_relative_001B6788(g, r, q, oq);
                     break;
                 case 11:
-                    cam_eval_advanced_move_001BA940(v, 0, r, q, o, oq);
+                    cam_eval_target_framing_move_001BA940(v, 0, r, q, o, oq);
                     break;
                 case 12:
-                    cam_eval_advanced_move_001BA940(v, 1, r, q, o, oq);
+                    cam_eval_target_framing_move_001BA940(v, 1, r, q, o, oq);
                     break;
                 case 13:
-                    cam_eval_advanced_move_001BA940(v, 2, r, q, o, oq);
+                    cam_eval_target_framing_move_001BA940(v, 2, r, q, o, oq);
                     break;
                 case 14:
                     cam_eval_spline_move_001B69A0(v, j, g, r, q);
                     break;
                 case 15:
-                    cam_eval_advanced_move_001BA940(v, 3, r, q, o, oq);
+                    cam_eval_target_framing_move_001BA940(v, 3, r, q, o, oq);
                     break;
                 case 16:
-                    cam_eval_advanced_move_001BA940(v, 4, r, q, o, oq);
+                    cam_eval_target_framing_move_001BA940(v, 4, r, q, o, oq);
                     break;
                 case 17:
                     cam_eval_spline_static_001B6CE0(v, j, r, q, oq);
@@ -751,11 +751,11 @@ void cam_eval_spline_move_001B69A0(s32 a, s32 b, u8 *c, u8 *e, u8 *s) {
     if ((mode & 3) == 3) {
         {
             s32 *d = *(s32 **)(s + 8);
-            ((s32 (*)())math_spline_eval_flag1_00316898)(pos, d + 4, d[0], *(f32 *)(s + 0x68));
+            ((s32 (*)())math_cubic_spline_position_00316898)(pos, d + 4, d[0], *(f32 *)(s + 0x68));
         }
         if (mode & 4) {
             s32 *d = *(s32 **)(s + 8);
-            ((s32 (*)())math_spline_eval_flag0_003168A0)(tan, d + 4, d[0], *(f32 *)(s + 0x68));
+            ((s32 (*)())math_cubic_spline_tangent_003168A0)(tan, d + 4, d[0], *(f32 *)(s + 0x68));
             if (*(f32 *)(s + 0x6C) >= 0.0f) {
                 vec3_add_vu0_001BBDD0(pos, pos, tan);
             } else {
@@ -765,11 +765,11 @@ void cam_eval_spline_move_001B69A0(s32 a, s32 b, u8 *c, u8 *e, u8 *s) {
     } else {
         {
             s32 *d = *(s32 **)(s + 8);
-            ((s32 (*)())math_bezier_eval_flag1_003165D0)(pos, d + 4, d[0], *(f32 *)(s + 0x68));
+            ((s32 (*)())math_quadratic_spline_position_003165D0)(pos, d + 4, d[0], *(f32 *)(s + 0x68));
         }
         if (mode & 4) {
             s32 *d = *(s32 **)(s + 8);
-            ((s32 (*)())math_bezier_eval_flag0_003165D8)(tan, d + 4, d[0], *(f32 *)(s + 0x68));
+            ((s32 (*)())math_quadratic_spline_tangent_003165D8)(tan, d + 4, d[0], *(f32 *)(s + 0x68));
             if (*(f32 *)(s + 0x6C) >= 0.0f) {
                 vec3_add_vu0_001BBDD0(pos, pos, tan);
             } else {
@@ -779,7 +779,7 @@ void cam_eval_spline_move_001B69A0(s32 a, s32 b, u8 *c, u8 *e, u8 *s) {
     }
     out = e + 0x50;
     __asm__ volatile("lq $8, 0(%1)\n\tsq $8, 0(%0)" : : "r"(out), "r"(pos) : "$8", "memory");
-    cam_set_value_f14_001B77E8(a, *(f32 *)((u8 *)pos + 0xC));
+    cam_set_roll_001B77E8(a, *(f32 *)((u8 *)pos + 0xC));
     *(f32 *)(e + 0x6C) = 0.0f;
     *(f32 *)(s + 0x68) += *(f32 *)(s + 0x6C);
     if (done || dpcmp(fptodp(*(f32 *)(s + 0x6C)), 0) == 0) {
@@ -809,11 +809,11 @@ void cam_set_spline_static_001B6BC8(s32 a, s32 b, s32 c, s32 d) {
 }
 
 static inline void h1_001B6CE0(u128 *v, s32 *s, f32 x) {
-    ((void (*)(u128 *, s32 *, s32, s64))math_spline_eval_flag1_00316898)(v, s + 4, *s, fptodp(x));
+    ((void (*)(u128 *, s32 *, s32, s64))math_cubic_spline_position_00316898)(v, s + 4, *s, fptodp(x));
 }
 
 static inline void h2_001B6CE0(u128 *v, s32 *s, f32 x) {
-    ((void (*)(u128 *, s32 *, s32, s64))math_bezier_eval_flag1_003165D0)(v, s + 4, *s, fptodp(x));
+    ((void (*)(u128 *, s32 *, s32, s64))math_quadratic_spline_position_003165D0)(v, s + 4, *s, fptodp(x));
 }
 
 void cam_eval_spline_static_001B6CE0(s32 a, s32 b, u8 *p, u8 *q, u8 *r) {
@@ -988,12 +988,12 @@ void cam_set_orbit_move_001B74C0(s32 a, s32 b, s32 flag, f32 x0, f32 x1, f32 x2,
     *(f32 *)(q + 0x54) = x3;
     *(f32 *)(q + 0x58) = x5;
     if (cam_get_active_request_001B5D68(a) != a) return;
-    if (flag) cam_eval_orbit_b_001B7718(p, q);
-    else cam_eval_orbit_a_001B7648(p, q);
+    if (flag) cam_eval_orbit_inset_distance_001B7718(p, q);
+    else cam_eval_orbit_set_distance_001B7648(p, q);
     cam_commit_channel_001B6310(a, b, 1, 0);
 }
 
-void cam_eval_orbit_a_001B7648(u8 *a, u8 *b) {
+void cam_eval_orbit_set_distance_001B7648(u8 *a, u8 *b) {
     f32 t[4];
     vec3_to_spherical_001BC208(b + 0x30, (u8 *)*(s32 *)(a + 0x8C), (s32)(a + 0x60), (s32)(a + 0x64), (s32)t);
     if ((double)*(f32 *)(b + 0x54) != 0.0) *(f32 *)(a + 0x64) += t[0] / *(f32 *)(b + 0x54);
@@ -1002,7 +1002,7 @@ void cam_eval_orbit_a_001B7648(u8 *a, u8 *b) {
     *(s32 *)(a + 0x6C) = 0;
 }
 
-void cam_eval_orbit_b_001B7718(u8 *a, u8 *b) {
+void cam_eval_orbit_inset_distance_001B7718(u8 *a, u8 *b) {
     f32 t[4];
     f32 h;
     vec3_to_spherical_001BC208(b + 0x30, (u8 *)*(s32 *)(a + 0x8C), (s32)(a + 0x60), (s32)(a + 0x64), (s32)t);
@@ -1013,7 +1013,7 @@ void cam_eval_orbit_b_001B7718(u8 *a, u8 *b) {
     *(f32 *)(a + 0x68) = t[0] - h;
 }
 
-void cam_set_value_f14_001B77E8(s32 a, f32 v) {
+void cam_set_roll_001B77E8(s32 a, f32 v) {
     u8 *e;
     S1_001B77E8 *s;
     S2_001B77E8 *f;
@@ -1027,7 +1027,7 @@ void cam_set_value_f14_001B77E8(s32 a, f32 v) {
     } };
 }
 
-void cam_set_value_f20_001B78A8(s32 a, f32 v) {
+void cam_set_screen_distance_001B78A8(s32 a, f32 v) {
     u8 *e;
     S1_001B77E8 *s;
     S2_001B77E8 *f;
@@ -1715,19 +1715,19 @@ s32 cam_cancel_tweens_001B94E0(s32 a, s32 b) {
         if (f == 0) {
             cam_set_position_001B6ED8(a, b, e + 0x50);
             if (b == 1) {
-                cam_set_value_f20_001B78A8(a, *(f32 *)(g + 0xF20));
-                cam_set_value_f14_001B77E8(a, *(f32 *)(g + 0xF14));
+                cam_set_screen_distance_001B78A8(a, *(f32 *)(g + 0xF20));
+                cam_set_roll_001B77E8(a, *(f32 *)(g + 0xF14));
             }
         }
     }
     return 0;
 }
 
-void *cam_get_world_screen_matrix_ptr_001B95F8(void) {
+void *cam_get_world_view_matrix_ptr_001B95F8(void) {
     return &D_00367060;
 }
 
-void cam_copy_matrix_367060_001B9608(s32 arg0) {
+void cam_copy_world_view_matrix_001B9608(s32 arg0) {
     sceVu0CopyMatrix(arg0, D_00367060);
 }
 
@@ -1794,8 +1794,8 @@ void cam_set_external_matrices_001B97E0(s32 flag, s32 m1, s32 m2, s32 v1, s32 v2
     }
 }
 
-void cam_call_121D30_if_active_001B9878(s32 a, s32 b) {
-    if (cam_get_active_request_001B5D68(a) == a) screen_effect_start_type1_00121D30(b);
+void cam_start_screen_effect_if_active_001B9878(s32 a, s32 b) {
+    if (cam_get_active_request_001B5D68(a) == a) screen_effect_set_frame_blend_00121D30(b);
 }
 
 void cam_get_view_angles_001B98C0(s32 arg0, s32 arg1, s32 arg2) {
@@ -1870,7 +1870,7 @@ extern u8 D_00518690[];
 extern u8 D_005186A0[];
 extern s32 D_003670A0;
 void mat4_make_lookat_roll_001BC568(u8 *, u8 *, u8 *, u8 *, f32);
-void cam_vu0_combine_vectors_001BC6D0(u8 *, u8 *, u8 *);
+void cam_make_view_screen_matrix_vu0_001BC6D0(u8 *, u8 *, u8 *);
 
 typedef struct { u8 pad0[0xA0]; f32 t[2][4]; u8 xC0; u8 xC1; u8 mode[2]; u8 padC4[0xC]; s32 xD0; s32 xD4; s32 xD8; } E_001B9AE8;
 typedef struct { u8 pad[0xF28]; s32 xF28; s32 xF2C; s32 xF30; s32 xF34; } P_001B9AE8;
@@ -1957,10 +1957,10 @@ s32 cam_build_view_001B9AE8(s32 a, s32 b) {
 
     if (D_0036A6F4 != 0) {
         if (D_0036A700 != 0) {
-            cam_vu0_combine_vectors_001BC6D0(D_005186F0, e, e + 0x10);
+            cam_make_view_screen_matrix_vu0_001BC6D0(D_005186F0, e, e + 0x10);
             mat4_make_lookat_roll_001BC568(D_005186B0, D_00518680, D_00518690, D_005186A0, D_00518670);
         } else {
-            cam_vu0_combine_vectors_001BC6D0(D_00367020, e, e + 0x10);
+            cam_make_view_screen_matrix_vu0_001BC6D0(D_00367020, e, e + 0x10);
             mat4_make_lookat_roll_001BC568(D_00367060, D_00518680, D_00518690, D_005186A0, D_00518670);
         }
     } else if (D_003670A0 == 0) {
@@ -1968,12 +1968,12 @@ s32 cam_build_view_001B9AE8(s32 a, s32 b) {
             u8 *p;
             __asm__ volatile ("lq $8, 0x0(%1)\n\tsq $8, 0x0(%0)" : : "r" (v), "r" (e + 0x10) : "$8", "memory");
             *(f32 *)(v + 0xC) = *(f32 *)((u8 *)D_0036A6F0 + 0xF1C);
-            cam_vu0_combine_vectors_001BC6D0(D_005186F0, e, v);
+            cam_make_view_screen_matrix_vu0_001BC6D0(D_005186F0, e, v);
             p = (u8 *)D_0036A6F0;
             mat4_make_lookat_roll_001BC568(D_005186B0, p + 0x7E0, p + 0x90, p, *(f32 *)(p + 0xF14));
         } else {
             u8 *p;
-            cam_vu0_combine_vectors_001BC6D0(D_00367020, e, e + 0x10);
+            cam_make_view_screen_matrix_vu0_001BC6D0(D_00367020, e, e + 0x10);
             p = (u8 *)D_0036A6F0;
             mat4_make_lookat_roll_001BC568(D_00367060, p + 0x7A0, p + 0x50, p, *(f32 *)(p + 0xF10));
         }
@@ -2000,7 +2000,7 @@ s32 cam_build_view_001B9AE8(s32 a, s32 b) {
     return -1;
 }
 
-s32 cam_set_global_36A700_001BA050(s32 arg0) {
+s32 cam_set_freeze_flag_001BA050(s32 arg0) {
     s32 old = D_0036A700;
     D_0036A700 = arg0;
     return old;
@@ -2181,19 +2181,19 @@ void cam_view_set_offset_if_active_001BA4B8(s32 a, f32 x, f32 y) {
     if (cam_get_active_request_001B5D68(a) == a) cam_view_set_offset_001BA4A0(x, y);
 }
 
-void *cam_get_world_view_matrix_ptr_001BA518(void) {
+void *cam_get_view_screen_matrix_ptr_001BA518(void) {
     return &D_00367020;
 }
 
-void cam_copy_view_matrix_001BA528(s32 arg0) {
+void cam_copy_view_screen_matrix_001BA528(s32 arg0) {
     sceVu0CopyMatrix(arg0, D_00367020);
 }
 
-void *cam_get_matrix_5186B0_001BA538(void) {
+void *cam_get_alt_world_view_matrix_ptr_001BA538(void) {
     return &D_005186B0;
 }
 
-void *cam_get_matrix_5186F0_001BA548(void) {
+void *cam_get_alt_view_screen_matrix_ptr_001BA548(void) {
     return &D_005186F0;
 }
 
@@ -2237,7 +2237,7 @@ void cam_views_reset_ids_001BA650(void) {
     };
 }
 
-void cam_views_reset_and_121F30_001BA690(void) {
+void cam_views_reset_screen_blur_001BA690(void) {
     s32 i;
     s32 m = -1;
     u8 *p = D_003670B0;
@@ -2249,9 +2249,9 @@ void cam_views_reset_and_121F30_001BA690(void) {
     } screen_blur_set_enabled_00121F30(0);
 }
 
-s32 cam_eval_advanced_move_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h);
+s32 cam_eval_target_framing_move_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h);
 
-void cam_set_advanced_move_001BA6D0(s32 id, s32 b, s32 a, s32 mode, s32 c0, s32 c1, f32 fa, f32 fb, f32 fc, f32 fd) {
+void cam_set_target_framing_move_001BA6D0(s32 id, s32 b, s32 a, s32 mode, s32 c0, s32 c1, f32 fa, f32 fb, f32 fc, f32 fd) {
     u8 *e;
     u8 *o;
     u8 *s;
@@ -2308,7 +2308,7 @@ void cam_set_advanced_move_001BA6D0(s32 id, s32 b, s32 a, s32 mode, s32 c0, s32 
         s[6] = 1;
         *(f32 *)(s + 0x64) = 0.0f;
         if (cam_get_active_request_001B5D68(id) == id) {
-            cam_eval_advanced_move_001BA940(id, mode, e, s, o, h);
+            cam_eval_target_framing_move_001BA940(id, mode, e, s, o, h);
             cam_commit_channel_001B6310(id, b, 0, 0);
         }
     }
@@ -2316,7 +2316,7 @@ void cam_set_advanced_move_001BA6D0(s32 id, s32 b, s32 a, s32 mode, s32 c0, s32 
 
 typedef struct { f32 x, y, z, w; } V4_001BA940;
 
-s32 cam_eval_advanced_move_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h) {
+s32 cam_eval_target_framing_move_001BA940(s32 flags, s32 mode, u8 *b, u8 *s, u8 *e, u8 *h) {
     f32 v[4];
     V4_001BA940 o[2];
     f32 t[4];
@@ -3191,7 +3191,7 @@ void mat4_make_lookat_roll_001BC568(u8 *d, u8 *a, u8 *b, u8 *c, f32 t) {
 
 typedef int q128_001BC6D0 __attribute__((mode(TI)));
 
-void cam_vu0_combine_vectors_001BC6D0(u8 *d, u8 *b, u8 *c) {
+void cam_make_view_screen_matrix_vu0_001BC6D0(u8 *d, u8 *b, u8 *c) {
     __asm__ __volatile__(
         "lqc2 $vf4, 0x0(%1)\n"
         "lqc2 $vf5, 0x0(%2)\n"

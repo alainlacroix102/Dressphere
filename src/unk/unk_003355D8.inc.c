@@ -3313,7 +3313,7 @@ u8 *__tf16__func_type_info(void) {
     } return D_005BB258;
 }
 
-s32 wrapper_of_0033B488_0033C768(void) {
+s32 type_info_dtor_wrapper_0033C768(void) {
     s32 r = ((s32 (*)())type_info_dtor_0033B488)();
     return r;
 }

@@ -2662,7 +2662,7 @@ static inline void pop_002D8C20(void) {
 
 /* Register pins, empty asms, the $4/$5 clobber, the split temporaries and the unused asm operands
  * only reproduce the original register allocation and scheduling. */
-s32 omd_draw_flat_colour_textured_002D8C20(s32 a0, u8 *b, f32 x) {
+s32 omd_draw_flat_colour_extruded_002D8C20(s32 a0, u8 *b, f32 x) {
     u8 *a = (u8 *)a0;
     register u8 *w asm("$20");
     register u8 *s2 asm("$21");
@@ -3319,7 +3319,7 @@ s32 omd_draw_model_002D93D0(u8 *a, u8 *b0, s32 c0) {
             omd_light_vertices_002E1CD8(a, h, s, c);
         }
     } else {
-        omd_light_vertices_flag40_002E1E98(a, h, s, c);
+        omd_transform_light_vertices_indexed_002E1E98(a, h, s, c);
     }
     {
     u8 *q0 = D_005770F0;
@@ -4276,7 +4276,7 @@ void mat_project_float_002BE068(void *, void *, void *);
 extern u8 D_004055A0[];
 extern u128 D_00405790[];
 
-void omd_draw_vertex_array_002DA6E0(Obj_002DA6E0 *a, u8 *b, u8 *c, u8 *d, u8 *e) {
+void omd_shatter_draw_streaks_002DA6E0(Obj_002DA6E0 *a, u8 *b, u8 *c, u8 *d, u8 *e) {
     f32 m[16];
     Loc_002DA6E0 loc;
     u8 *w;
@@ -5467,7 +5467,7 @@ void omd_light_model_parts_002DB8A8(u8 *a, u8 *b, void *c, void *d, s32 e, s32 f
         *(u8 **)(q + 0x38) = o + *(s32 *)(o + 8);
         *(u8 **)(q + 0x3C) = o + *(s32 *)(o + 0xC);
         if (*(s32 *)q & 0x40) {
-            omd_light_vertices_flag40_002E1E98(o, q, r, *(s32 *)a);
+            omd_transform_light_vertices_indexed_002E1E98(o, q, r, *(s32 *)a);
         } else {
             omd_light_vertices_002E1CD8(o, q, r, *(s32 *)a);
             omd_transform_vertices_fog_002E1710(o, q, r);
@@ -10847,7 +10847,7 @@ void omd_light_vertices_002E1CD8(u8 *a, u8 *b, u8 *c, s32 d) {
     ((void (*)(u8 *, s32, s32))mat4_normalize_transpose_mul_002E17E8)(p + 0x40, *(s32 *)(b + 0x28), *(s32 *)(b + 0x2C));
     ((void (*)(u8 *, u8 *, s32))mat4_normalize_transpose_mul_002E17E8)(p2, p2, *(s32 *)(b + 0x2C));
     if (d) {
-        chr_calc_shadow_vector_00112460((u8 *)d, (f32 *)(p + 0x110), (f32 *)(p + 0x114), (f32 *)(p + 0x118));
+        chr_calc_color_scale_00112460((u8 *)d, (f32 *)(p + 0x110), (f32 *)(p + 0x114), (f32 *)(p + 0x118));
     } else {
         *(f32 *)(p + 0x118) = 1.0f;
         *(f32 *)(p + 0x114) = 1.0f;
@@ -10928,7 +10928,7 @@ void omd_light_vertices_002E1CD8(u8 *a, u8 *b, u8 *c, s32 d) {
 
 extern u8 D_005885C0[];
 
-void omd_light_vertices_flag40_002E1E98(u8 *a, u8 *b, u8 *c, s32 d) {
+void omd_transform_light_vertices_indexed_002E1E98(u8 *a, u8 *b, u8 *c, s32 d) {
     u8 *p = *(u8 **)(c + 0x390);
     u8 *p2 = p + 0xC0;
     u8 buf[0x100];
@@ -10936,7 +10936,7 @@ void omd_light_vertices_flag40_002E1E98(u8 *a, u8 *b, u8 *c, s32 d) {
     ((void (*)(u8 *, u8 *))omd_setup_negated_matrix_002E1C00)(p + 0x80, p2);
     ((void (*)(u8 *, u8 *, s32))mat4_normalize_transpose_mul_002E17E8)(p2, p2, *(s32 *)(b + 0x2C));
     if (d) {
-        chr_calc_shadow_vector_00112460((u8 *)d, (f32 *)(p + 0x110), (f32 *)(p + 0x114), (f32 *)(p + 0x118));
+        chr_calc_color_scale_00112460((u8 *)d, (f32 *)(p + 0x110), (f32 *)(p + 0x114), (f32 *)(p + 0x118));
     } else {
         *(f32 *)(p + 0x118) = 1.0f;
         *(f32 *)(p + 0x114) = 1.0f;

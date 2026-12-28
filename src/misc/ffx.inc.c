@@ -7,7 +7,7 @@ void stub_00290C68(void) {
 
 extern s32 func_0025D048_0(void) __asm__("func_0025D048");
 
-s32 ppp_wrap_0025D048_00290C70(void) {
+s32 ppp_heap_alloc_forward_00290C70(void) {
     s32 r = func_0025D048_0();
     return r;
 }
@@ -139,7 +139,7 @@ void ffx_init_00290CB0(void) {
     if (((G_00290CB0 *)D_005892A0)->x14 != 0) {
         *(s16 *)(st + 0x42) = 0x2C00;
         dbg_call_207C358_002BC268(0x2C0000);
-        ffx_set_entries_flag2_00292060(0);
+        ffx_set_chr_flag2_by_inverse_00292060(0);
         op_vram_set_enable_002E1108(0);
     }
     dbg_call_2083738_002BC7F8();
@@ -174,9 +174,9 @@ void ffx_init_globals_00290F90(void) {
     memset_lib((s32)&D_00588650, 0, 0x40);
     cam_set_view_screen_002BAF10();
     op_texqueue_clear_002DF3A8();
-    ffx_queue_and_params_init_002921E8();
+    snd_state_init_002921E8();
     ffx_fog_params_init_00291F58();
-    s = (s8 *)sys_get_value_00351480_00100150();
+    s = (s8 *)sys_get_program_arg1_00100150();
     ((SD_00290F90 *)D_005892A0)->xD = 0;
     if (s) { for (i = 0; i < 7; i++) { if (D_00382C30[i] != *s) return;
     s++;
@@ -215,8 +215,8 @@ void ffx_frame_begin_002911B0(void) {
     *(Blk80_002911B0 *)(st + 0x150) = *(Blk80_002911B0 *)(src + 0x1D0);
     g = D_005892A0;
     ((void (*)(u8 *, s32))gs_init_env_wrapper_002B8A98)(st, v & 1);
-    pad_update_repeat_002BB0C8(0, 0, ((s32 (*)(s32, s32, s32))ffx_pad_get_sample_u16_4_00313D08)(0, 0, 0));
-    pad_update_repeat_002BB0C8(1, 0, ((s32 (*)(s32, s32, s32))ffx_pad_get_sample_u16_4_00313D08)(1, 0, 0));
+    pad_update_repeat_002BB0C8(0, 0, ((s32 (*)(s32, s32, s32))ffx_pad_get_held_buttons_00313D08)(0, 0, 0));
+    pad_update_repeat_002BB0C8(1, 0, ((s32 (*)(s32, s32, s32))ffx_pad_get_held_buttons_00313D08)(1, 0, 0));
     rand_vu_seed_002B8C28();
     D_00404BC4 = D_00404BC0;
     D_00404BD0 = D_00404BCC;
@@ -652,7 +652,7 @@ typedef struct {
 
 extern u8 D_00588613;
 
-void ffx_set_entries_flag2_00292060(s32 a) {
+void ffx_set_chr_flag2_by_inverse_00292060(s32 a) {
     s32 unused[0xD0];
     Ent_00292060 *p;
     s32 i;
@@ -669,17 +669,17 @@ void ffx_set_entries_flag2_00292060(s32 a) {
     }
 }
 
-void ffx_clear_all_002E0D00_00292118(void) {
+void ffx_vram_unregister_all_00292118(void) {
     op_vram_unregister_002E0D00(0xFFFFFFFF);
 }
 
-void ffx_debug_printf_a_00292128(s32 arg0) {
+void ffx_debug_print_op_line0_00292128(s32 arg0) {
     u8 b[0x400];
     sprintf((s32)b, D_00486728, (void *)arg0);
     dbg_print_line0_0015C090((s32)b);
 }
 
-void ffx_debug_printf_b_00292158(s32 arg0) {
+void ffx_debug_print_op_line18_00292158(s32 arg0) {
     u8 b[0x400];
     sprintf((s32)b, D_00486728, (void *)arg0);
     dbg_print_line18_0015C098((s32)b);
@@ -700,7 +700,7 @@ void ffx_overlay_call_2077AE0_002921C8(void) {
 extern s32 D_00566A40[];
 typedef struct { void *cmd[32]; s32 arg[32]; u16 head; u16 count; s8 state; u8 p105[3]; u32 x108; u32 x10C; } Q_002921E8;
 typedef struct { s32 a; s32 b; } P_002921E8;
-void ffx_queue_and_params_init_002921E8(void) {
+void snd_state_init_002921E8(void) {
     Q_002921E8 *q = (Q_002921E8 *)D_00566B80;
     s32 i;
     f32 *g;

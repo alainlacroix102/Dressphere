@@ -26,7 +26,7 @@ void ffx_poweroff_thread_003130E8(s32 sema) {
         while (sceDevctl(D_0048BDB8, 0x4806, 0, 0, 0, 0) < 0) {
             ffx_busy_wait_003130A0(100000);
         }
-        while (!cdvd_scmd21_00325398(buf)) {
+        while (!sceCdPowerOff_00325398(buf)) {
             ffx_busy_wait_003130A0(100000);
         }
     }
@@ -301,7 +301,7 @@ u8 *ffx_pad_get_current_sample_00313B50(s32 a, s32 b, s32 c) {
     return p + (((p[0x9C] + c) & 3) << 5);
 }
 
-void ffx_pad_set_field_9d_00313B88(s32 a, s32 b, s32 v) {
+void ffx_pad_set_vibration_enabled_00313B88(s32 a, s32 b, s32 v) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -309,7 +309,7 @@ void ffx_pad_set_field_9d_00313B88(s32 a, s32 b, s32 v) {
     e[0x9D] = v;
 }
 
-u8 ffx_pad_get_field_9d_00313BB0(s32 a, s32 b) {
+u8 ffx_pad_get_vibration_enabled_00313BB0(s32 a, s32 b) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -328,7 +328,7 @@ s32 ffx_pad_count_active_actuators_00313BD8(s32 a, s32 b) {
     return r;
 }
 
-void ffx_pad_set_field_be_00313C28(s32 a, s32 b, s32 v) {
+void ffx_pad_set_actuator0_value_00313C28(s32 a, s32 b, s32 v) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -336,7 +336,7 @@ void ffx_pad_set_field_be_00313C28(s32 a, s32 b, s32 v) {
     e[0xBE] = v;
 }
 
-void ffx_pad_set_field_bf_00313C50(s32 a, s32 b, s32 v) {
+void ffx_pad_set_actuator1_value_00313C50(s32 a, s32 b, s32 v) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -344,7 +344,7 @@ void ffx_pad_set_field_bf_00313C50(s32 a, s32 b, s32 v) {
     e[0xBF] = v;
 }
 
-u8 ffx_pad_get_field_80_00313C78(s32 a, s32 b) {
+u8 ffx_pad_get_controller_type_id_00313C78(s32 a, s32 b) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -352,7 +352,7 @@ u8 ffx_pad_get_field_80_00313C78(s32 a, s32 b) {
     return e[0x80];
 }
 
-u8 ffx_pad_get_field_82_00313CA0(s32 a, s32 b) {
+u8 ffx_pad_get_pressure_mode_flag_00313CA0(s32 a, s32 b) {
     u8 *e;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -368,7 +368,7 @@ u8 ffx_pad_get_sample_byte1_00313CE8(s32 arg0, s32 arg1, s32 arg2) {
     return *(u8 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0x1);
 }
 
-u16 ffx_pad_get_sample_u16_4_00313D08(s32 arg0, s32 arg1, s32 arg2) {
+u16 ffx_pad_get_held_buttons_00313D08(s32 arg0, s32 arg1, s32 arg2) {
     return *(u16 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0x4);
 }
 
@@ -380,19 +380,19 @@ void ffx_pad_nop_get_sample_00313D28(s32 a, s32 b, s32 c) {
     *(u16 *)(p + 0x1C) = 0;
 }
 
-u16 ffx_pad_get_sample_u16_a_00313D58(s32 arg0, s32 arg1, s32 arg2) {
+u16 ffx_pad_get_repeat_buttons_00313D58(s32 arg0, s32 arg1, s32 arg2) {
     return *(u16 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0xA);
 }
 
-u16 ffx_pad_get_sample_u16_1c_00313D78(s32 arg0, s32 arg1, s32 arg2) {
+u16 ffx_pad_get_repeat_buttons_with_stick_00313D78(s32 arg0, s32 arg1, s32 arg2) {
     return *(u16 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0x1C);
 }
 
-u16 ffx_pad_get_sample_u16_6_00313D98(s32 arg0, s32 arg1, s32 arg2) {
+u16 ffx_pad_get_pressed_buttons_00313D98(s32 arg0, s32 arg1, s32 arg2) {
     return *(u16 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0x6);
 }
 
-u16 ffx_pad_get_sample_u16_8_00313DB8(s32 arg0, s32 arg1, s32 arg2) {
+u16 ffx_pad_get_released_buttons_00313DB8(s32 arg0, s32 arg1, s32 arg2) {
     return *(u16 *)((u8 *)ffx_pad_get_current_sample_00313B50(arg0, arg1, arg2) + 0x8);
 }
 
@@ -400,7 +400,7 @@ u8 ffx_pad_get_sample_byte_00313DD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return (ffx_pad_get_current_sample_00313B50(arg0, arg1, arg3) + arg2)[0xC];
 }
 
-s32 ffx_pad_get_field_84_00313E08(s32 a, s32 b, s32 c) {
+s32 ffx_pad_get_analog_value_00313E08(s32 a, s32 b, s32 c) {
     u8 *p;
     b = b * 0xC0 + (s32)D_005B2808;
     a = a * 0xC0 + b;
@@ -759,7 +759,7 @@ void ffx_pad_filter_buttons_00314768(s32 a, s32 b, u8 *p, u8 *c) {
         c[1] = 0x22;
         break;
     }
-    if (tk_get_value_0049B7A8_001305F8() && a == 0 && b == 0) {
+    if (tk_get_latched_language_001305F8() && a == 0 && b == 0) {
         u16 old = keys;
         keys &= 0xFF9F;
         if (old & 0x40) keys |= 0x20;
@@ -1018,39 +1018,39 @@ s32 ffx_get_const_12b_003151C0(void) {
     return 12;
 }
 
-void ffx_clear_flag_005b2c64_003151C8(void) {
+void ffx_clear_snd_vsync_flag_003151C8(void) {
     D_005B2C64 = 0;
 }
 
-void ffx_set_flag_005b2c64_003151D8(void) {
+void ffx_set_snd_vsync_flag_003151D8(void) {
     D_005B2C64 = 1;
 }
 
-s32 ffx_get_flag_005b2c64_003151E8(void) {
+s32 ffx_get_snd_vsync_flag_003151E8(void) {
     return D_005B2C64;
 }
 
-void ffx_clear_flag_005b2c68_003151F8(void) {
+void ffx_clear_scene_vsync_flag_003151F8(void) {
     D_005B2C68 = 0;
 }
 
-void ffx_set_flag_005b2c68_00315208(void) {
+void ffx_set_scene_vsync_flag_00315208(void) {
     D_005B2C68 = 1;
 }
 
-s32 ffx_get_flag_005b2c68_00315218(void) {
+s32 ffx_get_scene_vsync_flag_00315218(void) {
     return D_005B2C68;
 }
 
-void ffx_clear_flag_005b2c6c_00315228(void) {
+void ffx_clear_atel_vsync_flag_00315228(void) {
     D_005B2C6C = 0;
 }
 
-void ffx_set_flag_005b2c6c_00315238(void) {
+void ffx_set_atel_vsync_flag_00315238(void) {
     D_005B2C6C = 1;
 }
 
-s32 ffx_get_flag_005b2c6c_00315248(void) {
+s32 ffx_get_atel_vsync_flag_00315248(void) {
     return D_005B2C6C;
 }
 
@@ -1159,15 +1159,15 @@ s32 ffx_wait_vsync_00315440(s32 a) {
     *(volatile s32 *)&D_005B2C40 = 1;
     ffx_enable_wakeup_others_00315400();
     *(volatile s32 *)&D_005B2C60 = c;
-    ffx_set_flag_005b2c64_003151D8();
-    ffx_set_flag_005b2c68_00315208();
-    ffx_set_flag_005b2c6c_00315238();
+    ffx_set_snd_vsync_flag_003151D8();
+    ffx_set_scene_vsync_flag_00315208();
+    ffx_set_atel_vsync_flag_00315238();
     tk_snd_clear_frame_flag_00317138();
     return c;
 }
 
 extern s32 D_005B2C70;
-s32 ffx_get_value_005b2c70_00315568(void) {
+s32 ffx_get_latched_gs_csr_00315568(void) {
     s32 r = D_005B2C70;
 /* .set nomove: exists only to reproduce the original unfilled delay slot / move form. */
     __asm__ volatile(".set nomove" : : "r"(r));
@@ -1175,7 +1175,7 @@ s32 ffx_get_value_005b2c70_00315568(void) {
 }
 __asm__(".set move");
 
-s32 ffx_get_value_005b2c60_00315578(void) {
+s32 ffx_get_frame_vsync_count_00315578(void) {
     return *(volatile s32 *)&D_005B2C60;
 }
 
@@ -1190,9 +1190,9 @@ void ffx_frame_system_init_00315598(void) {
     (*(volatile s32 *)&D_005B2C30) = 0;
     (*(volatile s32 *)&D_005B2C20) = 0;
     ((void (*)(s32, void *))ffx_register_handler_thread_00315380)(0, ffx_vsync_pad_handler_00315290);
-    ffx_set_flag_005b2c64_003151D8();
-    ffx_set_flag_005b2c68_00315208();
-    ffx_set_flag_005b2c6c_00315238();
+    ffx_set_snd_vsync_flag_003151D8();
+    ffx_set_scene_vsync_flag_00315208();
+    ffx_set_atel_vsync_flag_00315238();
 }
 
 void ffx_set_slot_value_003155F8(s32 a, u16 b, s32 c) {
@@ -1517,7 +1517,7 @@ static inline void Vu0BlendNorm_003162A0(f32 *d, f32 *w, f32 *m) {
     __asm__ volatile("lqc2 $vf4, 0x0(%1)\n\tlqc2 $vf1, 0x0(%2)\n\tlqc2 $vf2, 0x10(%2)\n\tlqc2 $vf3, 0x20(%2)\n\t.word 0x4BE409BC\n\t.word 0x4BE410BD\n\t.word 0x4BE4194A\n\t.word 0x4BE529AA\n\t.word 0x4B063181\n\t.word 0x4B063182\n\t.word 0x4A6603BE\n\tvwaitq\n\t.word 0x4BC0299C\n\t.word 0x4A200180\n\tsqc2 $vf6, 0x0(%0)" : : "r"(d), "r"(w), "r"(m) : "memory");
 }
 
-void math_bezier_eval_003162A0(f32 *out, f32 (*p)[4], s32 n, s32 flag, f32 t) {
+void math_quadratic_spline_eval_003162A0(f32 *out, f32 (*p)[4], s32 n, s32 flag, f32 t) {
     f32 w[4];
     f32 h, u, x;
     f32 (*q)[4];
@@ -1597,12 +1597,12 @@ void math_bezier_eval_003162A0(f32 *out, f32 (*p)[4], s32 n, s32 flag, f32 t) {
     }
 }
 
-void math_bezier_eval_flag1_003165D0(s32 arg0, s32 arg1, s32 arg2, f32 x) {
-    math_bezier_eval_003162A0(arg0, arg1, arg2, 1, x);
+void math_quadratic_spline_position_003165D0(s32 arg0, s32 arg1, s32 arg2, f32 x) {
+    math_quadratic_spline_eval_003162A0(arg0, arg1, arg2, 1, x);
 }
 
-void math_bezier_eval_flag0_003165D8(s32 arg0, s32 arg1, s32 arg2, f32 x) {
-    math_bezier_eval_003162A0(arg0, arg1, arg2, 0, x);
+void math_quadratic_spline_tangent_003165D8(s32 arg0, s32 arg1, s32 arg2, f32 x) {
+    math_quadratic_spline_eval_003162A0(arg0, arg1, arg2, 0, x);
 }
 
 static inline void Vu0Blend_003165E0(f32 *d, f32 *w, f32 *m) {
@@ -1612,7 +1612,7 @@ static inline void Vu0BlendNorm_003165E0(f32 *d, f32 *w, f32 *m) {
     __asm__ volatile("lqc2 $vf5, 0x0(%1)\n\tlqc2 $vf1, 0x0(%2)\n\tlqc2 $vf2, 0x10(%2)\n\tlqc2 $vf3, 0x20(%2)\n\tlqc2 $vf4, 0x30(%2)\n\t.word 0x4BE509BC\n\t.word 0x4BE510BD\n\t.word 0x4BE518BE\n\t.word 0x4BE5218B\n\t.word 0x4BE631EA\n\t.word 0x4B0739C1\n\t.word 0x4B0739C2\n\t.word 0x4A6703BE\n\tvwaitq\n\t.word 0x4BC031DC\n\t.word 0x4A2001C0\n\tsqc2 $vf7, 0x0(%0)" : : "r"(d), "r"(w), "r"(m) : "memory");
 }
 
-void math_spline_eval_003165E0(s32 a0, s32 a1, s32 n, s32 flag, f32 t) {
+void math_cubic_spline_eval_003165E0(s32 a0, s32 a1, s32 n, s32 flag, f32 t) {
     f32 (*p)[4] = (f32 (*)[4])a1;
     f32 w[4];
     f32 h, u, x;
@@ -1625,7 +1625,7 @@ void math_spline_eval_003165E0(s32 a0, s32 a1, s32 n, s32 flag, f32 t) {
 
     if (n < 4) {
         if (n < 0) goto many;
-        math_bezier_eval_003162A0((f32 *)a0, p, n, flag, x);
+        math_quadratic_spline_eval_003162A0((f32 *)a0, p, n, flag, x);
         return;
     }
 many:
@@ -1673,12 +1673,12 @@ many:
     }
 }
 
-void math_spline_eval_flag1_00316898(s32 arg0, s32 arg1, s32 arg2, f32 x) {
-    math_spline_eval_003165E0(arg0, arg1, arg2, 1, x);
+void math_cubic_spline_position_00316898(s32 arg0, s32 arg1, s32 arg2, f32 x) {
+    math_cubic_spline_eval_003165E0(arg0, arg1, arg2, 1, x);
 }
 
-void math_spline_eval_flag0_003168A0(s32 arg0, s32 arg1, s32 arg2, f32 x) {
-    math_spline_eval_003165E0(arg0, arg1, arg2, 0, x);
+void math_cubic_spline_tangent_003168A0(s32 arg0, s32 arg1, s32 arg2, f32 x) {
+    math_cubic_spline_eval_003165E0(arg0, arg1, arg2, 0, x);
 }
 
 static inline f32 func_003168A8_area(f32 px, f32 pz, f32 qx, f32 qz, f32 rx, f32 rz) {
@@ -1938,15 +1938,15 @@ void tk_snd_clear_frame_flag_00317138(void) {
     D_005B4AE0 = 0;
 }
 
-s32 tk_snd_get_flag_005b4ae0_00317148(void) {
+s32 tk_snd_get_event_played_flag_00317148(void) {
     return D_005B4AE0;
 }
 
-s32 tk_snd_get_flag_005b4ae1_00317158(void) {
+s32 tk_snd_get_event_played_index_00317158(void) {
     return D_005B4AE1;
 }
 
-void tk_snd_set_flag_005b4add_00317168(s32 arg0) {
+void tk_snd_set_se_muted_00317168(s32 arg0) {
     D_005B4ADD = arg0 != 0;
 }
 
@@ -1954,7 +1954,7 @@ void tk_snd_check_deferred_stop_00317178(void) {
     snd_cmd_flush_00253128();
     if (D_005B4AE3) return;
     if (!D_00473A58) return;
-    if (!tk_dbg_is_253660_negative_0031AD68()) return;
+    if (!tk_dbg_is_snd_status_D54F078_negative_0031AD68()) return;
     if (tk_file_sync_00131748(1)) return;
     D_00473A58 = 0;
     D_005B4AE3 = 1;
@@ -1972,25 +1972,25 @@ void tk_snd_advance_status_frame_00317208(void) {
     D_005B4AB0[1] = 0;
 }
 
-s32 tk_snd_poll_sqs_status_00317260(void) {
-    s32 r = ((s32 (*)(s32))snd_get_D54F094_002556A0)(0);
+s32 tk_snd_poll_shout_voice_status_00317260(void) {
+    s32 r = ((s32 (*)(s32))snd_get_shout_voice_status_002556A0)(0);
     D_005B4AC0[1] |= r;
     return D_005B4AC0[0] | D_005B4AC0[1];
 }
 
-s32 tk_snd_call_254148_00317298(s32 a) {
+s32 tk_snd_poll_voice_mask9_00317298(s32 a) {
     return ((s32 (*)(s32))snd_poll_voice_mask_rpc9_00254148)(a);
 }
 
-void tk_snd_call_2547f0_003172B8(void) {
+void tk_snd_poll_voice_mask10_003172B8(void) {
     ((s32 (*)(void))snd_poll_voice_mask_rpc10_002547F0)();
 }
 
-void tk_snd_call_254508_003172D8(void) {
+void tk_snd_is_se_playing_003172D8(void) {
     ((s32 (*)(void))snd_rpc_0F_get_00254508)();
 }
 
-s32 tk_snd_get_flag_005b4958_003172F8(void) {
+s32 tk_snd_get_transfer_busy_status_003172F8(void) {
     return D_005B4958;
 }
 
@@ -2018,8 +2018,8 @@ void tk_snd_print_status_00317388(void) {
     printf(D_0048C030, D_005B4958);
 }
 
-s32 tk_snd_poll_standby_status_00317420(void) {
-    s32 r = ((s32 (*)(s32))snd_get_D54F098_002548A8)(0);
+s32 tk_snd_poll_vag_voice_status_00317420(void) {
+    s32 r = ((s32 (*)(s32))snd_get_vag_voice_status_002548A8)(0);
     D_005B4AD0[1] |= r;
     return D_005B4AD0[0] | D_005B4AD0[1];
 }
@@ -2172,8 +2172,8 @@ s32 tk_snd_set_project_base_00317950(s32 arg0) {
     return r;
 }
 
-void tk_snd_call_255c60_00317988(s32 arg0) {
-    snd_cmd_05_00255C60(arg0);
+void tk_snd_set_video_mode_00317988(s32 arg0) {
+    snd_set_video_mode_00255C60(arg0);
 }
 
 s32 tk_snd_init_00317990(void) {
@@ -2184,17 +2184,17 @@ s32 tk_snd_init_00317990(void) {
     tk_snd_set_sound_type_003174F8(1);
     D_005B4960 = 0;
     tk_snd_set_project_base_00317950((s32)D_0048C0C0);
-    snd_cmd_05_00255C60(0);
+    snd_set_video_mode_00255C60(0);
     D_005B4AE3 = 0;
     D_005B4AF0[0] = 0;
     D_005B4B10[0] = 0;
     D_005B4994 = 0;
     for (i = 15; i >= 0; i--) ((s32 *)D_005B4998)[i] = 0;
-    tk_snd_set_flag_005b4add_00317168(0);
+    tk_snd_set_se_muted_00317168(0);
     return r;
 }
 
-void tk_snd_set_value_005b498c_00317A50(s32 arg0) {
+void tk_snd_set_event_source_buffer_00317A50(s32 arg0) {
     D_005B498C = arg0;
 }
 
@@ -2206,7 +2206,7 @@ s32 tk_snd_get_status_005b4950_00317A70(void) {
     return D_005B4950;
 }
 
-s32 tk_snd_get_status_005b494c_00317A80(void) {
+s32 tk_snd_get_shout_voice_status_00317A80(void) {
     return D_005B494C;
 }
 
@@ -2221,8 +2221,8 @@ s32 tk_snd_poll_read_status_now_00317A90(s32 unused) {
 extern s32 func_00253498_r(s32) __asm__("func_00253498");
 
 void tk_snd_collect_status_00317AD8(void) {
-    s32 x = tk_snd_poll_standby_status_00317420();
-    s32 y = tk_snd_poll_sqs_status_00317260();
+    s32 x = tk_snd_poll_vag_voice_status_00317420();
+    s32 y = tk_snd_poll_shout_voice_status_00317260();
 
     D_005B495C |= tk_snd_poll_status_wait_00317318(0);
     D_005B494C |= y;
@@ -2232,14 +2232,14 @@ void tk_snd_collect_status_00317AD8(void) {
 }
 
 void tk_snd_update_status_00317B80(void) {
-    if (ffx_get_flag_005b2c64_003151E8()) { tk_snd_advance_status_frame_00317208();
+    if (ffx_get_snd_vsync_flag_003151E8()) { tk_snd_advance_status_frame_00317208();
     D_005B495C = 0;
     D_005B494C = 0;
     D_005B4950 = 0;
     D_005B4948 = 0;
     D_005B4958 = 0;
     tk_snd_collect_status_00317AD8();
-    ffx_clear_flag_005b2c64_003151C8();
+    ffx_clear_snd_vsync_flag_003151C8();
     };
 }
 
@@ -2249,13 +2249,13 @@ void tk_snd_frame_update_00317BE0(void) {
 }
 
 void tk_snd_frame_update_if_pending_00317C00(void) {
-    if (ffx_get_flag_005b2c64_003151E8()) { tk_snd_process_clear_queue_00317688(1, 0);
+    if (ffx_get_snd_vsync_flag_003151E8()) { tk_snd_process_clear_queue_00317688(1, 0);
     tk_snd_frame_update_00317BE0();
     };
 }
 
 extern s32 ffx_get_vsync_count_00315280(void);
-s32 tk_snd_sync_to_vsync_00317C38(s32 a) { s32 r = ffx_get_vsync_count_00315280(); if (!a) return r; if (a != r) { ((void (*)(void))ffx_set_flag_005b2c64_003151D8)(); tk_snd_update_status_00317B80(); } return r; }
+s32 tk_snd_sync_to_vsync_00317C38(s32 a) { s32 r = ffx_get_vsync_count_00315280(); if (!a) return r; if (a != r) { ((void (*)(void))ffx_set_snd_vsync_flag_003151D8)(); tk_snd_update_status_00317B80(); } return r; }
 
 s32 tk_snd_is_busy_and_update_00317C88(void) {
     s32 a = D_005B495C | D_005B4958;
@@ -2303,7 +2303,7 @@ void tk_snd_set_voice_request_00317DA8(s32 arg0) {
     D_005B4954 = arg0;
 }
 
-void tk_snd_set_value_005b4988_00317DB8(s32 arg0) {
+void tk_snd_set_alt_event_table_00317DB8(s32 arg0) {
     D_005B4988 = arg0;
 }
 
@@ -2559,7 +2559,7 @@ void tk_snd_set_kick_mask3_bit_003186B0(s32 n, s32 on) {
     else *(s32 *)&D_005B4980 &= ~m;
 }
 
-void tk_snd_nop_3186e8_003186E8(s32 a, s32 b, s32 c, s32 d) {
+void tk_snd_set_handle_slot_003186E8(s32 a, s32 b, s32 c, s32 d) {
     *(s32 *)tk_snd_get_handle_slot_00317DC8(a, b, c) = d;
 }
 
@@ -2625,10 +2625,10 @@ void tk_snd_play_event_sound_00318768(s32 a, s32 b, s32 c, s32 d) {
             m = D_005B4978;
             break;
         case 2:
-            rumble_play_ambient_a_0015BDA0();
+            rumble_play_ambient_slot0_0015BDA0();
             return;
         case 3:
-            rumble_play_ambient_b_0015BDF8();
+            rumble_play_ambient_slot1_0015BDF8();
             return;
         case 0:
             m = D_005B4970;
@@ -2682,20 +2682,20 @@ s32 tk_snd_strip_high_bit_00318A28(s32 arg0) {
     return arg0 & 0x7FFFFFFF;
 }
 
-void tk_snd_call_254540_if_enabled_00318A38(void) {
+void tk_snd_send_se_play_unless_muted_00318A38(void) {
     if (!D_005B4ADD) ((void (*)())snd_cmd_2B_play_00254540)();
 }
 
-void tk_snd_call_254540_if_enabled2_00318A60(void) {
+void tk_snd_send_se_play_unless_muted_b_00318A60(void) {
     if (!D_005B4ADD) ((void (*)())snd_cmd_2B_play_00254540)();
 }
 
-void tk_snd_call_254670_arg2_00318A88(s32 arg0, s32 arg1) {
-    snd_cmd_27_00254670(arg0, 0, arg1);
+void tk_snd_send_stop_se_id_00318A88(s32 arg0, s32 arg1) {
+    snd_se_stop_00254670(arg0, 0, arg1);
 }
 
-void tk_snd_call_254670_arg1_00318A98(s32 arg0, s32 arg1) {
-    snd_cmd_27_00254670(arg0, arg1, 0);
+void tk_snd_send_stop_se_channel_00318A98(s32 arg0, s32 arg1) {
+    snd_se_stop_00254670(arg0, arg1, 0);
 }
 
 void tk_snd_play_se_00318AA0(s32 a) {
@@ -2839,7 +2839,7 @@ static inline s32 clear_00318EC0(u8 *p, s32 n) {
 void tk_voice_play_00318EC0(s32 id, s32 x, s32 y) {
     u8 buf[16];
     s32 e;
-    u8 *t = tk_get_address_004AB7C0_001306A0();
+    u8 *t = tk_get_config_block_001306A0();
     s32 k;
     s32 v;
     if (D_0048CEA1 && !D_00473A58) {
@@ -2889,12 +2889,12 @@ void tk_voice_request_003190E0(s32 a) {
     D_005B4954 = 1;
 }
 
-void tk_snd_call_255288_00319128(void) {
+void tk_snd_stream_start_00319128(void) {
     snd_stream_start_3A_00255288();
 }
 
-void tk_snd_call_254c38_00319130(void) {
-    snd_stream_stop_35_00254C38();
+void tk_snd_stream_stop_00319130(void) {
+    snd_stream_stop_00254C38();
 }
 
 void tk_snd_data_send_straight_stream_00319138(s32 a, s32 b, s32 c, s32 d) {
@@ -2902,16 +2902,16 @@ void tk_snd_data_send_straight_stream_00319138(s32 a, s32 b, s32 c, s32 d) {
     snd_stream_feed_buffer_00254ED8(a, b, c, d);
 }
 
-void tk_snd_call_254cb0_003191B8(void) {
-    ((void (*)(void))snd_stream_update_position_a_00254CB0)();
+void tk_snd_stream_update_position_003191B8(void) {
+    ((void (*)(void))snd_stream_update_position_00254CB0)();
 }
 
-void tk_snd_call_2552e0_003191D8(s32 arg0) {
-    snd_cmd_40_002552E0(arg0);
+void tk_snd_mpeg_audio_send_cmd40_003191D8(s32 arg0) {
+    snd_stream_set_volume_002552E0(arg0);
 }
 
 void tk_snd_call_255308_003191E0(s32 arg0, s32 arg1) {
-    snd_cmd_41_00255308(arg0, arg1);
+    snd_stream_fade_volume_00255308(arg0, arg1);
 }
 
 void tk_snd_standby_battle_stream_003191E8(s32 a, s32 b) {
@@ -2919,8 +2919,8 @@ void tk_snd_standby_battle_stream_003191E8(s32 a, s32 b) {
     snd_stream_dma_two_buffers_002553D0(a, b);
 }
 
-void tk_snd_start_255500_00319240(s32 a, s32 b, s32 c) {
-    snd_cmd_38_00255500(a, b, c);
+void tk_snd_start_stream_voice_00319240(s32 a, s32 b, s32 c) {
+    snd_vag_voice_stream_play_00255500(a, b, c);
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
 }
@@ -2930,43 +2930,43 @@ void tk_snd_standby_shout_stream_00319280(s32 a, s32 b) {
     snd_dma_send_buffer_split_00255568(a, b);
 }
 
-void tk_snd_start_255650_003192C8(s32 a, s32 b, s32 c) {
+void tk_snd_play_chr_shout_003192C8(s32 a, s32 b, s32 c) {
     s32 x = 0;
     if (config_get_bit8_00158970()) x = c;
-    ((void (*)(s32, s32, s32))snd_cmd_39_00255650)(a, b, x);
+    ((void (*)(s32, s32, s32))snd_shout_voice_play_00255650)(a, b, x);
     D_005B494C |= D_005B4AC0[1] |= 1;
 }
 
-void tk_snd_fade_all_254918_00319340(void) {
+void tk_snd_voice_start_default_00319340(void) {
     D_005B4948 |= 1;
     D_005B4950 |= 1;
     D_005B4954 = 0;
-    snd_cmd_37_00254918(0x3F, config_get_bit8_00158970() ? 0x7F : 0);
+    snd_vag_voice_play_00254918(0x3F, config_get_bit8_00158970() ? 0x7F : 0);
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
     D_005B4AD0[1] |= 1;
     D_005B4950 |= D_005B4AD0[1];
 }
 
-void tk_snd_set_254918_003193E0(s32 a, s32 b) {
+void tk_snd_voice_start_003193E0(s32 a, s32 b) {
     D_005B4950 |= 1;
     D_005B4948 = 1;
     D_005B4954 = 0;
-    snd_cmd_37_00254918(a, config_get_bit8_00158970() ? b : 0);
+    snd_vag_voice_play_00254918(a, config_get_bit8_00158970() ? b : 0);
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
     D_005B4AD0[1] |= 1;
     D_005B4950 |= D_005B4AD0[1];
 }
 
-void tk_snd_voice_stop_254880_00319490(void) {
+void tk_snd_voice_stop_00319490(void) {
     tk_snd_set_voice_request_00317DA8(0);
-    snd_cmd_34_00254880();
+    snd_vag_voice_stop_00254880();
 }
 
-void tk_snd_voice_stop_254880_b_003194B0(void) {
+void tk_snd_voice_stop_b_003194B0(void) {
     tk_snd_set_voice_request_00317DA8(0);
-    snd_cmd_34_00254880();
+    snd_vag_voice_stop_00254880();
 }
 
 s32 tk_snd_merge_status_bits_003194D0(void) {
@@ -2980,61 +2980,61 @@ s32 tk_snd_get_read_status_b_003194F8(void) {
 }
 
 void tk_snd_play_se_default_00319508(s32 a) {
-    ((void (*)(s32, s32, s32, s32))tk_snd_call_254540_if_enabled_00318A38)(tk_snd_has_no_high_bit_00318A18(a), tk_snd_strip_high_bit_00318A28(a), 0x3F, 0x7F);
+    ((void (*)(s32, s32, s32, s32))tk_snd_send_se_play_unless_muted_00318A38)(tk_snd_has_no_high_bit_00318A18(a), tk_snd_strip_high_bit_00318A28(a), 0x3F, 0x7F);
 }
 
 void tk_snd_play_se_vol_pan_00319558(s32 a, s32 b, s32 c) {
-    ((void (*)(s32, s32, s32, s32))tk_snd_call_254540_if_enabled_00318A38)(tk_snd_has_no_high_bit_00318A18(a), tk_snd_strip_high_bit_00318A28(a), b, c);
+    ((void (*)(s32, s32, s32, s32))tk_snd_send_se_play_unless_muted_00318A38)(tk_snd_has_no_high_bit_00318A18(a), tk_snd_strip_high_bit_00318A28(a), b, c);
 }
 
-void tk_snd_call_254698_003195C0(s32 a, s32 b) {
-    snd_cmd_2D_00254698(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b);
+void tk_snd_set_se_volume_003195C0(s32 a, s32 b) {
+    snd_se_set_volume_00254698(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b);
 }
 
-void tk_snd_call_254698_arg_00319618(s32 a, s32 b, s32 c) {
-    snd_cmd_2D_00254698(tk_snd_has_no_high_bit_00318A18(b), b, tk_snd_strip_high_bit_00318A28(a), c);
+void tk_snd_set_se_volume_channel_00319618(s32 a, s32 b, s32 c) {
+    snd_se_set_volume_00254698(tk_snd_has_no_high_bit_00318A18(b), b, tk_snd_strip_high_bit_00318A28(a), c);
 }
 
-void tk_snd_call_254728_00319680(s32 a, s32 b) {
-    snd_cmd_2F_00254728(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b);
+void tk_snd_set_se_pan_00319680(s32 a, s32 b) {
+    snd_se_set_pan_00254728(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b);
 }
 
-void tk_snd_call_254728_arg_003196D8(s32 a, s32 b, s32 c) {
-    snd_cmd_2F_00254728(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c);
+void tk_snd_set_se_pan_channel_003196D8(s32 a, s32 b, s32 c) {
+    snd_se_set_pan_00254728(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c);
 }
 
-void tk_snd_call_2546c8_00319738(s32 a, s32 b, s32 c) {
-    snd_cmd_2E_002546C8(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b, c);
+void tk_snd_fade_se_volume_00319738(s32 a, s32 b, s32 c) {
+    snd_se_fade_volume_002546C8(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b, c);
 }
 
-void tk_snd_call_2546c8_arg_003197A0(s32 a, s32 b, s32 c, s32 d) {
-    snd_cmd_2E_002546C8(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c, d);
+void tk_snd_fade_se_volume_channel_003197A0(s32 a, s32 b, s32 c, s32 d) {
+    snd_se_fade_volume_002546C8(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c, d);
 }
 
-void tk_snd_call_2546c8_zero_00319810(s32 a, s32 b) {
-    snd_cmd_2E_002546C8(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b, 0);
+void tk_snd_fade_se_volume_zero_00319810(s32 a, s32 b) {
+    snd_se_fade_volume_002546C8(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b, 0);
 }
 
-void tk_snd_call_2546c8_arg_zero_00319868(s32 a, s32 b, s32 c) {
-    snd_cmd_2E_002546C8(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c, 0);
+void tk_snd_fade_se_volume_zero_channel_00319868(s32 a, s32 b, s32 c) {
+    snd_se_fade_volume_002546C8(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c, 0);
 }
 
-void tk_snd_call_254758_003198D0(s32 a, s32 b, s32 c) {
-    snd_cmd_30_00254758(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b, c);
+void tk_snd_fade_se_pan_003198D0(s32 a, s32 b, s32 c) {
+    snd_se_fade_pan_00254758(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b, c);
 }
 
-void tk_snd_call_254758_arg_00319938(s32 a, s32 b, s32 c, s32 d) {
-    snd_cmd_30_00254758(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c, d);
+void tk_snd_fade_se_pan_channel_00319938(s32 a, s32 b, s32 c, s32 d) {
+    snd_se_fade_pan_00254758(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c, d);
 }
 
 void tk_snd_stop_se_003199A8(s32 a) {
-    tk_snd_call_254670_arg2_00318A88(tk_snd_has_no_high_bit_00318A18(a), tk_snd_strip_high_bit_00318A28(a));
+    tk_snd_send_stop_se_id_00318A88(tk_snd_has_no_high_bit_00318A18(a), tk_snd_strip_high_bit_00318A28(a));
 }
 
-void tk_snd_call_254670_b_003199E8(s32 a, s32 b) {
+void tk_snd_stop_se_channel_003199E8(s32 a, s32 b) {
     s32 x = tk_snd_has_no_high_bit_00318A18(a);
     tk_snd_strip_high_bit_00318A28(a);
-    tk_snd_call_254670_arg1_00318A98(x, b);
+    tk_snd_send_stop_se_channel_00318A98(x, b);
 }
 
 void tk_snd_stop_all_se_00319A38(void) {
@@ -3066,18 +3066,18 @@ s32 tk_snd_sync_status_wrapper_00319B00(s32 a) {
     return ((s32 (*)(s32))tk_snd_sync_status_00319AC0)(a);
 }
 
-void tk_snd_load_254308_wait_00319B20(s32 a, s32 b) {
+void tk_snd_send_se_sequence_wait_00319B20(s32 a, s32 b) {
     snd_send_se_sequence_00254308(a, b, 1);
     tk_snd_poll_status_wait_00317318(1);
 }
 
-void tk_snd_load_254308_async_00319B40(s32 a, s32 b) {
+void tk_snd_send_se_sequence_flag1_00319B40(s32 a, s32 b) {
     snd_send_se_sequence_00254308(a, b, 1);
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
 }
 
-void tk_snd_load_254308_noplay_00319B80(s32 a, s32 b) {
+void tk_snd_send_se_sequence_flag0_00319B80(s32 a, s32 b) {
     snd_send_se_sequence_00254308(a, b, 0);
     D_005B4AB0[1] |= 1;
     D_005B495C |= D_005B4AB0[1];
@@ -3273,7 +3273,7 @@ void tk_snd_music_start_0031A340(s32 a) {
     tk_snd_cancel_music_clear_003177F8(a);
     tk_snd_wait_status_0031A320(1);
     tk_snd_add_current_music_00317890(a);
-    snd_cmd_18_00253E58(a);
+    snd_cmd_music_start_00253E58(a);
     tk_snd_music_volume_direct_0031A8F0(a, 0x7F);
     };
 }
@@ -3283,7 +3283,7 @@ void tk_snd_music_start_arg_0031A3B0(s32 a, s32 b) {
     tk_snd_cancel_music_clear_003177F8(a);
     tk_snd_wait_status_0031A320(1);
     tk_snd_add_current_music_00317890(a);
-    snd_cmd_19_00253EA0(a, b);
+    snd_cmd_music_start_arg_00253EA0(a, b);
     tk_snd_music_volume_direct_0031A8F0(a, 0x7F);
     };
 }
@@ -3293,25 +3293,25 @@ void tk_snd_music_multi_start_0031A438(s32 a) {
     tk_snd_cancel_music_clear_003177F8(a);
     tk_snd_wait_status_0031A320(1);
     tk_snd_add_current_music_00317890(a);
-    snd_cmd_1A_00253EE8(a);
+    snd_cmd_music_multi_start_00253EE8(a);
     tk_snd_music_volume_direct_0031A8F0(a, 0x7F);
     };
 }
 
 void tk_snd_music_fadeout_start_0031A4A8(s32 a, s32 b) {
     if ((u32)a < 0x100) { printf(D_0048C8F8, a, b);
-    snd_cmd_26_00254018(a, b);
+    snd_cmd_music_fadeout_00254018(a, b);
     tk_snd_remove_current_music_00317850(a);
     tk_snd_cancel_music_clear_003177F8(a);
     };
 }
 
 void tk_snd_call_2546f8_0031A520(s32 a, s32 b) {
-    snd_cmd_33_002546F8(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b);
+    snd_se_stop_timed_002546F8(tk_snd_has_no_high_bit_00318A18(a), 0, tk_snd_strip_high_bit_00318A28(a), b);
 }
 
 void tk_snd_call_2546f8_arg_0031A578(s32 a, s32 b, s32 c) {
-    snd_cmd_33_002546F8(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c);
+    snd_se_stop_timed_002546F8(tk_snd_has_no_high_bit_00318A18(a), b, tk_snd_strip_high_bit_00318A28(a), c);
 }
 
 s32 tk_snd_music_cross_start_0031A5D8(s32 a, s32 b) {
@@ -3327,7 +3327,7 @@ s32 tk_snd_music_cross_start_0031A5D8(s32 a, s32 b) {
         tk_snd_cancel_music_clear_003177F8(a);
         tk_snd_wait_status_0031A320(1);
         tk_snd_add_current_music_00317890(a);
-        snd_cmd_1B_00253F30(a, b);
+        snd_cmd_music_cross_start_00253F30(a, b);
     }
 }
 
@@ -3347,48 +3347,48 @@ void tk_snd_call_2540c0_0031A6B8(s32 arg0, s32 arg1, s32 arg2) {
     snd_cmd_23_002540C0(arg0, arg1 & 0xFF, arg2);
 }
 
-void tk_snd_call_254968_0031A6C0(s32 a) {
-    snd_cmd_3C_00254968(((s32 (*)(s32))config_get_bit8_00158970)(a) ? a : 0);
+void tk_snd_set_voice_volume_0031A6C0(s32 a) {
+    snd_vag_voice_set_volume_00254968(((s32 (*)(s32))config_get_bit8_00158970)(a) ? a : 0);
 }
 
-void tk_snd_call_254990_0031A6F0(s32 a, s32 b) {
+void tk_snd_fade_voice_volume_0031A6F0(s32 a, s32 b) {
     s32 x = 0;
     if (config_get_bit8_00158970()) x = b;
-    snd_cmd_3D_00254990(a, x);
+    snd_vag_voice_fade_volume_00254990(a, x);
 }
 
-void tk_snd_call_2549b8_0031A730(s32 arg0) {
-    snd_cmd_3E_002549B8(arg0);
+void tk_snd_set_voice_pan_0031A730(s32 arg0) {
+    snd_vag_voice_set_pan_002549B8(arg0);
 }
 
-void tk_snd_call_2549e0_0031A738(s32 arg0, s32 arg1) {
-    snd_cmd_3F_002549E0(arg0, arg1);
+void tk_snd_fade_voice_pan_0031A738(s32 arg0, s32 arg1) {
+    snd_vag_voice_fade_pan_002549E0(arg0, arg1);
 }
 
 void tk_snd_music_release_253e30_0031A740(s32 a) {
-    if ((u32)a < 0x100) { snd_cmd_14_00253E30(a);
+    if ((u32)a < 0x100) { snd_cmd_music_release_00253E30(a);
     tk_snd_remove_current_music_00317850(a);
     };
 }
 
 void tk_snd_music_stop_0031A788(s32 a) {
-    if ((u32)a < 0x100) { snd_cmd_15_00253CC8(a);
+    if ((u32)a < 0x100) { snd_cmd_music_stop_00253CC8(a);
     tk_snd_remove_current_music_00317850(a);
     };
 }
 
-s32 tk_snd_call_253498_status_0031A7D0(s32 a) {
+s32 tk_snd_check_transfer_busy_0031A7D0(s32 a) {
     return D_005B4958 = snd_is_transfer_busy_00253498(a);
 }
 
 void tk_snd_play_point_keep_0031A7F8(void) {
     printf(D_0048C968);
-    snd_cmd_1D_002540F0();
+    snd_cmd_play_point_keep_002540F0();
 }
 
 void tk_snd_play_point_clear_0031A818(s32 a) {
     printf(D_0048C980);
-    snd_cmd_1C_00254118(a);
+    snd_play_point_clear_00254118(a);
 }
 
 void tk_snd_call_253f78_0031A848(s32 arg0) {
@@ -3403,7 +3403,7 @@ void tk_snd_music_volume_translate_0031A858(s32 a, s32 b, s32 c) {
     s32 v = 0;
     if (*(u8 *)&D_005B4ADC == 0) v = c;
     if ((u32)a < 0x100) { printf(D_0048C998, a, v);
-    snd_cmd_1F_00253FF0(a, b, v);
+    snd_cmd_music_volume_translate_00253FF0(a, b, v);
     } else printf(D_0048C9C0, a, v);
 }
 
@@ -3411,7 +3411,7 @@ void tk_snd_music_volume_direct_0031A8F0(s32 a, s32 b) {
     s32 v = 0;
     if (*(u8 *)&D_005B4ADC == 0) v = b;
     if ((u32)a < 0x100) { printf(D_0048C9E8, a, v);
-    snd_cmd_1E_00253FC8(a, v);
+    snd_cmd_music_volume_direct_00253FC8(a, v);
     } else printf(D_0048CA08, a, v);
 }
 
@@ -3440,12 +3440,12 @@ void tk_snd_call_2547b8_arg_0031AB20(s32 a, s32 b, s32 c, s8 d, s32 e) {
 void tk_snd_set_voice_reverb_0031ABA8(s32 a) {
     if (a) printf(D_0048CA30);
     else printf(D_0048CA48);
-    snd_cmd_0E_00253908(a);
+    snd_cmd_set_voice_reverb_00253908(a);
 }
 
 void tk_snd_set_sort_0031ABF0(s32 a) {
     if (a) printf(D_0048CA60);
     else printf(D_0048CA78);
     D_005B4AE2 = a;
-    snd_cmd_06_00253720(a);
+    snd_cmd_set_sort_00253720(a);
 }

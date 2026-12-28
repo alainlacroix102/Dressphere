@@ -1,5 +1,5 @@
 
-void ppp_update_view_dir_a_0028A4C0(void) {
+void ppp_cloud_update_view_dir_0028A4C0(void) {
     u8 *b = D_00566820;
     sceVu0SubVector((s32 *)b, (s32)D_00556A90, (s32)D_00556A80);
     sceVu0Normalize((s32)b, (s32)b);
@@ -1258,7 +1258,7 @@ void ppp_particle2_draw_0028DAE8(u8 *a, u8 *p, u8 *c) {
     }
 }
 
-void ppp_update_view_dir_b_0028DE78(void) {
+void ppp_particle2_update_view_dir_0028DE78(void) {
     u8 *b = D_00566830;
     sceVu0SubVector((s32 *)b, (s32)D_00556A90, (s32)D_00556A80);
     sceVu0Normalize((s32)b, (s32)b);
