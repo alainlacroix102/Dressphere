@@ -8883,7 +8883,66 @@ s32 func_00115CE8(Qw_00115CE8 *p, s32 mode) {
     return n;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_00115E48);
+typedef struct { s32 r; s32 g; s32 b; s32 a; } Rgba_00115E48 __attribute__((aligned(16)));
+typedef struct { s32 data; s32 pad4; s32 addr; s32 padC; } Ad_00115E48 __attribute__((aligned(16)));
+
+static inline void setcol_00115E48(Rgba_00115E48 *c, s32 r, s32 g, s32 b, s32 a) {
+    c->r = r;
+    c->g = g;
+    c->b = b;
+    c->a = a;
+}
+
+void func_00115E48(u8 *arg0) {
+    GifTag_0031D7E0 tag0 __attribute__((aligned(16)));
+    GifTag_0031D7E0 tag1 __attribute__((aligned(16)));
+    GifTag_0031D7E0 tag[2] __attribute__((aligned(16)));
+    Rgba_00115E48 col;
+    Ad_00115E48 ad;
+    s32 flag;
+
+    *(u128 *)&tag0 = 0;
+    tag0.NLOOP = 1;
+    tag0.EOP = 0;
+    tag0.PRE = 0;
+    tag0.FLG = 0;
+    tag0.NREG = 2;
+    tag0.REGS0 = 1;
+    tag0.REGS1 = 0xE;
+    *(u128 *)&tag[0] = 0;
+    *(u128 *)&tag1 = 0;
+    setcol_00115E48(&col, D_00499846, D_00499847, D_00499848, 0xFF);
+    ad.data = D_00499849 ? 2 : 0;
+    ad.addr = 0x22;
+    flag = D_00499843;
+    if (D_00499846 || D_00499847 || D_00499848) {
+        flag = 0;
+    }
+    tag[0].NLOOP = 0;
+    tag[0].EOP = 0;
+    tag[0].PRE = 1;
+    tag[0].PRIM = flag ? 0x350 : 0x200;
+    tag[0].FLG = 0;
+    tag[0].NREG = 2;
+    tag1.NLOOP = 1;
+    tag[0].REGS0 = 3;
+    tag[0].REGS1 = 4;
+    tag[1] = tag[0];
+    tag[0].PRIM |= 0xC;
+    tag1.EOP = 1;
+    tag1.PRE = 0;
+    tag1.FLG = 0;
+    tag[1].PRIM |= 0xB;
+    tag1.NREG = 1;
+    tag1.REGS0 = 0xE;
+    *(u128 *)(arg0 + 0x170) = *(u128 *)&tag0;
+    *(u128 *)(arg0 + 0x180) = *(u128 *)&col;
+    *(u128 *)(arg0 + 0x190) = *(u128 *)&ad;
+    *(u128 *)(arg0 + 0x1A0) = *(u128 *)&tag1;
+    *(u128 *)(arg0 + 0x1B0) = *(u128 *)&tag[0];
+    *(u128 *)(arg0 + 0x1C0) = *(u128 *)&tag[1];
+}
+__asm__(".balign 8");
 
 void func_001160F0(void *a, void *dir, s32 axes) {
     f32 (*m)[4] = a;
@@ -183897,7 +183956,77 @@ void func_002B2D28(u8 *a, u8 *b) {
     *(s32 *)(b + 0x54) = func_002BA738(*(s32 *)(b + 0x54), col, p[0xA8], p[0xA9]);
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002B2D90);
+typedef struct { f32 scale[4]; f32 pos[4]; u8 *x20; u8 *x24; u8 *x28; s32 x2C; f32 dir[4]; u64 tex0; u64 x48; u64 x50; f32 x58; f32 x5C; } W_2B2D90;
+typedef union { u8 *p; s32 i; f32 f; } F_2B2D90;
+static inline void unpack_2B2D90(void *dst, void *src) {
+    /* $3 is not used by the block; the clobber keeps the pointers in $4/$5 as in the original */
+    __asm__ volatile("lw $2, 0x0(%1)\n\tpextlb $2, $0, $2\n\tpextlh $2, $0, $2\n\tqmtc2.ni $2, $vf31\n\t.word 0x4BFFF93C /* vitof0.xyzw $vf31, $vf31 */\n\tsqc2 $vf31, 0x0(%0)" : : "r"(dst), "r"(src) : "$2", "$3", "memory");
+}
+void func_002B2D90(u8 *a, u8 *c) {
+    u8 *d = *(u8 **)(a + 0x220);
+    u16 *p;
+    W_2B2D90 *w;
+    u64 *env;
+    u8 *pkt;
+    s32 x;
+    f32 sx;
+    f32 sy;
+
+    if (D_00459DC0[d[0x18]] & d[0xB3]) {
+        return;
+    }
+    p = *(u16 **)(d + 0xA8);
+    env = (u64 *)D_005770F0;
+    w = (W_2B2D90 *)(a + 0x100);
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(w) : "memory");
+    w->scale[3] = 1.0f;
+    unpack_2B2D90(a + 0x110, d + 0xC8);
+    func_002BDF08(a + 0x80, 0.0625f);
+    __asm__ volatile("lq $2, 0x90(%1)\n\tsq $2, 0x40(%0)" : : "r"(a), "r"(d) : "$2", "memory");
+    ((void (*)(u8 *, s32, u8 *))func_002BDFB8)(a + 0xB0, func_002A7010(a, d), a + 0x40);
+    *(u128 *)(a + 0x100) = *(u128 *)(a + 0xB0);
+    w->scale[3] = 1.0f;
+    func_002BDEE0(a);
+    func_002BD9A0(a, a, d + 0x30);
+    __asm__ volatile("sq $0, 0x40(%0)" : : "r"(a) : "memory");
+    *(f32 *)(a + 0x48) = *(f32 *)(d + 0x4C) * 0.0625f;
+    ((void (*)(u8 *, u8 *, u8 *))func_002BDFB8)(a + 0x40, a, a + 0x40);
+    __asm__ volatile("sq $0, 0xB0(%0)" : : "r"(a) : "memory");
+    ((void (*)(u8 *, u8 *, u8 *))func_002BDFB8)(a, a + 0x80, a + 0x40);
+    sx = p[1];
+    sx *= 0.0625f;
+    w->x20 = a + 0x2C0;
+    sy = (f32)p[2] * 0.0625f;
+    w->x28 = a + 0x2C0;
+    w->dir[0] = ((F_2B2D90 *)a)[0].f;
+    w->dir[1] = ((F_2B2D90 *)a)[1].f;
+    x = env[4] & 0x1FF;
+    w->dir[2] = ((F_2B2D90 *)a)[2].f;
+    w->dir[3] = 0.0f;
+    w->x58 = sx * *(f32 *)(d + 0x3C) * 0.00390625f;
+    w->x5C = sy * *(f32 *)(d + 0x3C) * 0.00390625f;
+    if (p[0]) {
+        if (x) {
+            x = 0;
+        } else {
+            x = 0xD00;
+        }
+    } else if (x) {
+        x = 0xD00;
+    }
+    pkt = *(u8 **)(c + 0x54);
+    w->tex0 = x | 0x24020000 | ((u64)0x8000 << 18);
+    w->x24 = pkt + 0x10;
+    w->x48 = env[10];
+    w->x50 = env[8];
+    func_00275FC0(w);
+    if (func_00276210(w, 1)) {
+        u8 *e = w->x24;
+        *(u8 **)(c + 0x54) = e;
+        func_002BA250(pkt, (e - pkt) >> 4, w->x2C / 0x3000, 0);
+    }
+}
+__asm__(".balign 8");
 
 typedef struct { u16 *cmd; s32 w4; u8 b8; u8 b9; u8 bA; u8 bB; s16 hC; s16 hE; f32 f10; f32 f14; u32 f18; u32 w1C; u8 pad20[0xC]; u32 w2C; u8 pad30[0xC]; s16 h3C; s16 h3E; f32 f40; f32 f44; u8 pad48[4]; u16 h4C; u8 b4E; u8 pad4F; } P_002B3020;
 typedef struct { s16 h0; s16 h2; s8 b4; s8 pad5[3]; } Key_002B3020;
@@ -223348,7 +223477,56 @@ void func_002DF3A8(void) {
     ((A_2DF3A8 *)D_00588AA0)->x302 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002DF3F8);
+extern u8 D_00577290[];
+extern s32 D_00405AE8[];
+extern s32 D_00405B40[];
+typedef struct { s16 dbp, dbw, psm, x, y, w, h; } LoadRect_002DF3F8;
+void func_002DF3F8(LoadRect_002DF3F8 *p, s32 src) {
+    s32 dbg = 0;
+    LoadRect_002DF3F8 *q = p;
+    s32 size = p->w * p->h * D_00405AE8[p->psm] / 16;
+    /* q == p: these stores change nothing and emit no code. They only keep gcse from carrying p->h into
+       the loop below, as in the original (matching aid). */
+    q->w = p->w;
+    q->h = p->h;
+    if (size <= 0x3FFFF) {
+        func_0031D7E0(D_00577290, p->dbp, p->dbw, p->psm, p->x, p->y, p->w, p->h);
+        FlushCache(0);
+        func_0031D4C8(0, 0);
+        func_0031DB08(D_00577290, src);
+        func_0031D4C8(0, 0);
+    } else {
+        s32 y;
+        s32 rows;
+        s32 qwc;
+        u16 dbp;
+        u16 step;
+
+        /* Empty asm, no instruction: exists only to reproduce the original's register choice and schedule. */
+        __asm__("" : "=m"(*(f32 *)src) : "r"(p->psm * 4));
+        size = p->w * 128;
+        qwc = (size * D_00405AE8[p->psm]) >> 4;
+        step = size * D_00405B40[p->psm] / 4096;
+        rows = 0x80;
+        dbp = p->dbp;
+        for (y = 0; y < p->h; dbp += step) {
+            if (p->h < y + rows) {
+                rows = p->h - y;
+            }
+            /* Dead debug print (dbg is always 0): leaves the original's 16 unused stack bytes. */
+            if (dbg) {
+                func_0033ED50(p, 1, 2, 3, 4, 5, 6, 7, 8);
+            }
+            y += rows;
+            func_0031D7E0(D_00577290, (s16)dbp, p->dbw, p->psm, p->x, 0, p->w, (s16)rows);
+            FlushCache(0);
+            func_0031D4C8(0, 0);
+            func_0031DB08(D_00577290, src);
+            src += qwc;
+            func_0031D4C8(0, 0);
+        }
+    }
+}
 
 void func_002DF610(s16 *p, s32 b) {
     func_0031D9C8(D_005772F0, p[0], p[1], p[2], p[3], p[4], p[5], p[6]);
@@ -227557,7 +227735,54 @@ void func_002E69C0(s32 a) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002E6B58);
+typedef union { u128 q; u64 d[2]; s32 w[4]; } Q_002E6B58;
+typedef struct { u64 a, b; } Col_002E6B58;
+extern const Col_002E6B58 D_00488E10;
+void func_002E6B58(void) {
+    s32 w = 0x2000;
+    s32 h = 0x1A00;
+    s32 x = 0x7000;
+    s32 y = 0x7300;
+    u64 tex = func_002E0F18(3, 1);
+    ((Q_002E6B58 *)0x1F00000)[0].q = 0;
+    ((Q_002E6B58 *)0x1F00000)[1].d[0] = 0x1000000000008007;
+    tex |= 0x20000;
+    ((Q_002E6B58 *)0x1F00000)[1].d[1] = 0xE;
+    ((Q_002E6B58 *)0x1F00000)[2].d[0] = tex | ((u64)0xCC82 << 19);
+    ((Q_002E6B58 *)0x1F00000)[2].d[1] = 7;
+    ((Q_002E6B58 *)0x1F00000)[3].d[0] = 0x65;
+    ((Q_002E6B58 *)0x1F00000)[3].d[1] = 0x14;
+    ((Q_002E6B58 *)0x1F00000)[4].d[0] = 0x31001;
+    ((Q_002E6B58 *)0x1F00000)[4].d[1] = 0x48;
+    ((Q_002E6B58 *)0x1F00000)[5].d[0] = 0x44;
+    ((Q_002E6B58 *)0x1F00000)[5].d[1] = 0x43;
+    ((Q_002E6B58 *)0x1F00000)[6].d[1] = 0x4B;
+    ((Q_002E6B58 *)0x1F00000)[6].d[0] = 0;
+    ((Q_002E6B58 *)0x1F00000)[7].d[0] = 0x8000008080;
+    ((Q_002E6B58 *)0x1F00000)[7].d[1] = 0x3B;
+    ((Q_002E6B58 *)0x1F00000)[8].d[0] = 5;
+    ((Q_002E6B58 *)0x1F00000)[8].d[1] = 9;
+    {
+        s32 a[4] = { x - 0x10, y - 0x10, 0, 0 };
+        s32 b[4] = { x + w, y + h, 0, 0 };
+        s32 u[4] = { 0, 0, 0, 0 };
+        s32 v[4] = { w, h, 0, 0 };
+        Col_002E6B58 col = D_00488E10;
+        ((Q_002E6B58 *)0x1F00000)[9].d[0] = 0x31AB400000008002;
+        ((Q_002E6B58 *)0x1F00000)[9].d[1] = 0x431;
+        ((Q_002E6B58 *)0x1F00000)[10].q = *(u128 *)&col;
+        ((Q_002E6B58 *)0x1F00000)[11].q = *(u128 *)u;
+        ((Q_002E6B58 *)0x1F00000)[12].q = *(u128 *)a;
+        ((Q_002E6B58 *)0x1F00000)[13].q = *(u128 *)&col;
+        ((Q_002E6B58 *)0x1F00000)[14].q = *(u128 *)v;
+        ((Q_002E6B58 *)0x1F00000)[15].q = *(u128 *)b;
+        ((Q_002E6B58 *)0x1F00000)[0].w[0] = 0x7000000F;
+        FlushCache(0);
+        func_0031E940(D_005AA45C, 0x1F00000);
+        func_0031EE90(D_005AA45C, 0, 0);
+    }
+}
+__asm__(".balign 8");
 
 typedef union { u128 q; u64 d[2]; s32 w[4]; } Q_002E6DB0;
 
