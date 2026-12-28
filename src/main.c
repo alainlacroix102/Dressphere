@@ -192120,7 +192120,39 @@ f32 func_002BEDC0(u8 *out, f32 x1, f32 y1, f32 x2, f32 y2) {
 extern f32 D_00405310[];
 extern f32 D_00405320[];
 
-INCLUDE_ASM("asm/nonmatchings/main", func_002BEE60);
+extern f32 D_00405310[];
+extern f32 D_00405320[];
+
+/* Builds a matrix from the direction dir. The fallback axis depends on whether dir has any x or z part. */
+void func_002BEE60(s32 out, s32 pos, f32 *dir) {
+    f32 m[4][4];
+    f32 tmp[4];
+    register s32 n __asm__("$7");
+    s32 t;
+    /* n = (t != 0), pinned to $7 as in the original; the do-while keeps the saved registers in order and may
+       be left over from a macro. cc1 does not produce this sequence and its padding nops, and it appears nowhere else in
+       the game, so the original was probably a small inline asm block too (an inference, not proven). */
+    do { t = ((s32 *)dir)[0] | ((s32 *)dir)[2]; __asm__ volatile(
+        ".set noreorder\n\t"
+        "beqz %1, 1f\n\t"
+        "daddu %0, $0, $0\n\t"
+        "nop\n\t"
+        "addiu %0, %0, 1\n"
+        "1:\n\t"
+        "nop\n\t"
+        ".set reorder"
+        : "=&r"(n) : "r"(t)); } while (0);
+    if (n) {
+        func_00320258((s32)tmp, D_00405310, dir);
+    } else {
+        func_00320258((s32)tmp, D_00405320, dir);
+    }
+    func_00320500(m);
+    func_003202A0((s32)m[0], (s32)tmp);
+    func_003202A0((s32)m[2], (s32)dir);
+    func_00320258((s32)m[1], m[2], m[0]);
+    func_00320458(out, (s32)m, pos);
+}
 
 void func_002BEF40(u8 *d, u8 *a, u8 *b) {
     f32 v[4];
