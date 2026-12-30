@@ -1,6 +1,11 @@
-# Decompilation workflow (for continuing the work)
+# Decompilation workflow (historical)
 
-This is the batch loop used so far. Every step is verified by `make check`
+**Matching is complete: no `INCLUDE_ASM` functions remain.** The batch loop below is kept as a record
+of how the functions were matched; the matching techniques still apply when editing code. Since then
+`src/main.c` has been split into `src/**/*.inc.c` and functions have been renamed
+(`config/names.txt`), so steps that edit `main.c` or pick `func_` candidates no longer apply as written.
+
+Every step is verified by `make check`
 (byte-identical rebuild of `SLUS_206.72`). Never commit `iso/`, `asm/`,
 `build/`, `tools/compilers/` or any game data.
 
@@ -83,7 +88,7 @@ If `asm/` or `build/` is missing: `tools/setup.sh "Final Fantasy X-2 (USA, Canad
   short-loop errata), so they are not a reason to defer. Write the loop normally, e.g.
   `for (i = N; i >= 0; i--) D[i] = 0;`. (`try_c.py` now disassembles with `objdump -z`; before,
   objdump hid these zero words and short loops looked like mismatches.)
-- Vector-unit (`cfc2`/`ctc2`/`sqc2`/`v*`) functions stay as assembly.
+- Vector-unit (`cfc2`/`ctc2`/`sqc2`/`v*`) instructions are written as inline asm.
 - When adding declarations to `include/functions.h` / `include/variables.h` by hand, put them
   *before* the closing `#endif` (appending after it breaks the include guard on the next
   `apply_batch.py` run). `main.o` now depends on every header, so header edits rebuild it.

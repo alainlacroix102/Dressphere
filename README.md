@@ -1,22 +1,36 @@
 # Dressphere — Final Fantasy X-2 decompilation
 
-A work-in-progress decompilation of **Final Fantasy X-2 (USA, PS2, `SLUS_206.72`)**.
+A complete matching decompilation of the main executable of **Final Fantasy X-2 (USA, PS2,
+`SLUS_206.72`)**: all 12,574 functions (2,399,380 bytes of code) are decompiled, and the rebuilt
+executable is byte-identical to the original. Game data overlays and IOP modules (`*.IRX`) are not
+covered. Names are mostly inferred, and some code still needs inline assembly; see
+[Status / caveats](#status--caveats).
 
 Goals:
 1. **Matching decompilation** — C source that compiles back to a byte-identical
-   `SLUS_206.72` with the original toolchain (Sony EE-GCC 2.9-ee-991111-01, SDK 2.3.x).
+   `SLUS_206.72` (**done**) with the original toolchain (Sony EE-GCC 2.9-ee-991111-01, SDK 2.3.x).
    Matching is the proof that each function is decompiled *correctly*.
-2. **Moddability** — once code is in C, gameplay can be changed freely.
-3. **Native port** — later, replace the PS2 hardware layers (GS/VU/IOP/SIF/CDVD)
+2. **Moddability** — now the code is in C, work towards changing gameplay freely. Code that still
+   depends on the original layout (see the caveats) has to be cleaned up first.
+3. **Native port** — not started; replace the PS2 hardware layers (GS/VU/IOP/SIF/CDVD)
    with portable backends so the game builds natively for any host.
 
-> This repository contains **no game code or assets**. You must supply your own
+> This repository contains **no original game files or assets**. You must supply your own
 > legally obtained copy of the game. Disc images, the executable, and the
 > generated disassembly (`asm/`) are git-ignored and must never be committed.
 
 ## Progress
 
 <!-- progress-start -->
+`████████████████████████████████████████` **100.00%** of functions decompiled (12,574 / 12,574)  
+_Last updated 2026-12-31_
+
+| Metric | Done | Total | % |
+|---|---:|---:|---:|
+| Functions decompiled | 12,574 | 12,574 | **100.00%** |
+| Code bytes decompiled | 2,399,380 | 2,399,380 | **100.00%** |
+| Functions with verified names | 857 | 12,574 | 6.82% |
+| Functions with inferred names | 11,692 | 12,574 | 92.99% |
 <!-- progress-end -->
 
 See [PROGRESS.md](PROGRESS.md) for history.
@@ -54,7 +68,7 @@ make check   # rebuilds SLUS_206.72 and confirms it is byte-identical to the ori
 - splat never overwrites an existing `src/*.c`; rename functions with a tool,
   not by re-splitting.
 
-See [docs/WORKFLOW.md](docs/WORKFLOW.md) for the batch decompilation workflow.
+[docs/WORKFLOW.md](docs/WORKFLOW.md) records the matching workflow and techniques used.
 
 ## Naming sources
 
@@ -92,8 +106,7 @@ Evidence, from compiling test functions and comparing against the original:
 991111 and 991111-01 emit identical code for everything matched so far except
 `div.s`: 991111-01 pads it with `nop,nop` and keeps it out of delay slots, as
 ~700 divides in the original are. The ~10 unpadded divides after calls are the
-exception and stay unmatched for now (they may come from files built with the
-older 991111). `2.9-ee-991111a` generates identical code in every test so far. The Windows-only
+exception (they may come from files built with the older 991111). `2.9-ee-991111a` generates identical code in every test so far. The Windows-only
 SN Systems 2.95.x builds in the archive have not been tested (they need Wine).
 Leaf functions with no calls match under every compiler, so they don't help
 tell versions apart.
@@ -102,8 +115,6 @@ tell versions apart.
 
 - `make check` passes: the full executable rebuilds byte-identical
   (SHA1 `183475f01ab99b5760dd7160614f4da6ec2ff87f` for the loadable image).
-- The first 314 decompiled functions are empty functions (`void f(void) {}`),
-  verified by `make check`.
 - Whether a call becomes a tail call depends on the source: e.g. a callee
   returning `s8` into an `s32` return value keeps a normal call + frame.
 - Globals accessed as `lui/addiu base` + field offset (instead of a folded
